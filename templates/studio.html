@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShortForge Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='studio.css') }}">
+  {% if tab == 'queue' %}<script src="{{ url_for('static', filename='queue.js') }}" defer></script>{% endif %}
+</head>
+<body>
+  {% macro post(operation, job='', batch='', label='', style='button') -%}
+    <form method="post" action="{{ url_for('action', operation=operation) }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if job %}<input type="hidden" name="job" value="{{ job }}">{% endif %}
+      {% if batch %}<input type="hidden" name="batch" value="{{ batch }}">{% endif %}
+      <button class="{{ style }}">{{ label }}</button>
+    </form>
+  {%- endmacro %}
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('library') }}"><span aria-hidden="true" class="brand-mark">S</span><span>ShortForge<small>Studio</small></span></a>
+    <nav aria-label="Studio">
+      <a href="{{ url_for('library') }}"{% if tab in ['library','episode'] %} aria-current="page"{% endif %}><span aria-hidden="true">▥</span> Library</a>
+      <a href="{{ url_for('create') }}"{% if tab == 'create' %} aria-current="page"{% endif %}><span aria-hidden="true">＋</span> Create</a>
+      <a href="{{ url_for('queue') }}"{% if tab == 'queue' %} aria-current="page"{% endif %}><span aria-hidden="true">≡</span> Queue</a>
+      <a href="{{ url_for('settings') }}"{% if tab == 'settings' %} aria-current="page"{% endif %}><span aria-hidden="true">◉</span> Settings</a>
+    </nav>
+    <div class="local"><i></i> Local workspace</div>
+  </aside>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=True) %}
+      <div role="status" class="notice {{ category }}">{{ message }}</div>
+    {% endfor %}
+
+    {% if tab == 'library' %}
+      <header class="top">
+        <div><h1>{{ 'Stage-test archive' if archive else 'Production library' }}</h1><p>{{ awaiting }} awaiting review{% if not archive %} <span>·</span> {{ today }} created today{% endif %}</p></div>
+        <a class="button primary" href="{{ url_for('create') }}">＋ New batch</a>
+      </header>
+    {% endif %}
+
+    {% if selected and selected.status in ['review','approved','rejected'] and selected.qa %}
+      {% if tab == 'episode' %}<a class="back" href="{{ url_for('library') }}">← Production library</a>{% endif %}
+      <section class="review" aria-label="Review studio">
+        <div class="screen">
+          <video controls playsinline preload="metadata"
+                 aria-label="{{ selected.title }}"
+                 poster="{{ url_for('get_asset', job_id=selected.id, asset='poster') }}"
+                 src="{{ url_for('get_asset', job_id=selected.id, asset='video') }}"></video>
+        </div>
+        <div class="review-copy">
+          <div class="review-meta"><span class="eyebrow">Review studio</span><span class="tag {{ selected.status }}">{{ {'review':'Awaiting review','approved':'Approved','rejected':'Rejected'}[selected.status] }}</span></div>
+          <h2>{{ selected.title }}</h2>
+          <p class="logline">{{ selected.episode.logline }}</p>
+          <dl class="metrics">
+            <div><dt>Runtime</dt><dd>{{ '%.1f'|format(selected.qa.duration_seconds) }} s</dd></div>
+            <div><dt>Format</dt><dd>{{ 'Full HD' if selected.qa.height == 1920 else 'Preview' }} · {{ selected.qa.fps }} fps</dd></div>
+            <div><dt>Shots</dt><dd>{{ selected.episode.shots|length }}</dd></div>
+          </dl>
+          <p class="quality"><i></i> Technical QA passed
+            {% if selected.qa.warnings %}<span>· {{ selected.qa.warnings|length }} review note{{ 's' if selected.qa.warnings|length != 1 }}</span>{% endif %}
+          </p>
+          <div class="actions">
+            {% if tab == 'library' %}
+              <a class="button primary" href="{{ url_for('episode', job_id=selected.id) }}">Open review ↗</a>
+            {% else %}
+              {% if selected.status == 'approved' %}
+                {{ post('export', selected.id, label='Export MP4', style='button primary') }}
+                {{ post('publish-preview', selected.id, label='Publishing dry run') }}
+              {% else %}
+                {{ post('approved', selected.id, label='Approve draft', style='button primary') }}
+              {% endif %}
+              {% if selected.status != 'rejected' %}{{ post('rejected', selected.id, label='Reject') }}{% endif %}
+            {% endif %}
+          </div>
+        </div>
+      </section>
+    {% elif tab == 'episode' and selected %}
+      <header class="top"><div><h1>{{ selected.title or 'Production job' }}</h1><p>{{ selected.stage }}</p></div><a class="button" href="{{ url_for('queue') }}">Open queue</a></header>
+      {% if selected.episode and selected.status == 'ready' %}
+        <section class="panel">
+          <h2>Story plan</h2>
+          <p>{{ selected.episode.logline }}</p>
+          {% if selected.originality and selected.originality.direction_adjustments %}
+            <ul>{% for adjustment in selected.originality.direction_adjustments %}<li>{{ adjustment }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if selected.originality and selected.originality.visual_preflight %}
+            <ul>{% for issue in selected.originality.visual_preflight %}<li>{{ issue }}</li>{% endfor %}</ul>
+          {% endif %}
+          <ol class="shots">
+          {% for shot in selected.episode.shots %}
+            <li><p><strong>{{ shot.blocking.location|title if shot.blocking else selected.episode.setting|title }}</strong> · {{ shot.camera|title }} · {{ shot.action|title }}</p><p>{{ shot.text or 'Silent visual beat' }}</p></li>
+          {% endfor %}
+          </ol>
+          {% if not selected.originality or not selected.originality.visual_preflight %}
+            {{ post('resume', batch=selected.batch, label='Render batch', style='button primary') }}
+          {% endif %}
+        </section>
+      {% endif %}
+    {% endif %}
+
+    {% if tab == 'library' %}
+      <section class="library" aria-label="Drafts">
+        <header class="section-title"><h2>Drafts <span>{{ all_drafts }}</span></h2>
+          <form class="filters" method="get">
+            {% if archive %}<input type="hidden" name="archive" value="1">{% endif %}
+            <input type="search" name="q" aria-label="Search drafts" placeholder="Search drafts" value="{{ request.args.get('q', '') }}">
+            <select name="mode" aria-label="Format"><option value="">All formats</option>{% for mode,label in formats.items() %}<option value="{{ mode }}" {% if request.args.get('mode') == mode %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+            <select name="state" aria-label="Review status"><option value="">All statuses</option>{% for s in ['review','approved','rejected'] %}<option value="{{ s }}" {% if request.args.get('state') == s %}selected{% endif %}>{{ s|title }}</option>{% endfor %}</select>
+            <input type="date" name="date" aria-label="Created date" value="{{ request.args.get('date', '') }}">
+            <button class="button">Filter</button>
+          </form>
+        </header>
+        {% if drafts %}
+          <div class="drafts">{% for row in drafts %}
+            <a class="draft" href="{{ url_for('episode', job_id=row.id) }}">
+              <img src="{{ url_for('get_asset', job_id=row.id, asset='poster') }}" alt="" loading="lazy">
+              <span><strong>{{ row.title }}</strong><small>{{ formats[row.config.mode] }} · {{ row.status|title }}</small></span>
+              <b aria-hidden="true">↗</b>
+            </a>
+          {% endfor %}</div>
+        {% else %}
+          <div class="empty"><p>{{ 'No matching drafts.' if all_drafts else 'Finished episodes will appear here.' }}</p><a href="{{ url_for('queue') }}">View production queue →</a></div>
+        {% endif %}
+      </section>
+      {% if archive %}<a class="back archive-link" href="{{ url_for('library') }}">← Production library</a>
+      {% elif archived %}<a class="back archive-link" href="{{ url_for('library', archive=1) }}">Stage-test archive ({{ archived }}) →</a>{% endif %}
+    {% endif %}
+
+    {% if tab == 'episode' and selected.episode and selected.qa and selected.status in ['review','approved','rejected'] %}
+      <div class="detail-grid">
+        <section class="panel">
+          <h2>Storyboard and dialogue</h2>
+          <a href="{{ url_for('get_asset', job_id=selected.id, asset='contact') }}"><img class="contact" src="{{ url_for('get_asset', job_id=selected.id, asset='contact') }}" alt="Storyboard contact sheet with one frame per shot"></a>
+          <ol class="shots">{% for shot in selected.episode.shots %}
+            <li><p><strong>{{ selected.episode[shot.speaker] if shot.speaker in ['left','right'] else ('Narrator' if shot.speaker == 'narrator' else 'Silent beat') }}</strong> · {% if shot.blocking %}{{ shot.blocking.location|title }} · {% endif %}{{ shot.camera|title }} · {{ shot.action|title }}</p>
+              {% if shot.text %}<p>{{ shot.text }}</p>{% endif %}
+              <details>
+                <summary>Correct captions or rerender</summary>
+                <form method="post" action="{{ url_for('action', operation='revise') }}">
+                  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="job" value="{{ selected.id }}"><input type="hidden" name="shot" value="{{ loop.index }}">
+                  {% if shot.text %}<label>Caption correction<input name="caption" maxlength="188" placeholder="Keep the same word count" value="{{ (selected.edits or {}).get(loop.index|string, '') }}"></label>{% endif %}
+                  <button class="button">Revise shot {{ loop.index }}</button>
+                </form>
+              </details>
+            </li>
+          {% endfor %}</ol>
+        </section>
+        <aside class="panel results">
+          <h2>Technical checks</h2>
+          <dl>
+            <div><dt>Video</dt><dd>{{ selected.qa.width }} × {{ selected.qa.height }} · {{ selected.qa.video_codec|upper }}</dd></div>
+            <div><dt>Audio</dt><dd>{{ selected.qa.audio_codec|upper }} · {{ selected.qa.peak_dbfs }} dBFS peak</dd></div>
+            <div><dt>Black intervals</dt><dd>{{ selected.qa.black_intervals }}</dd></div>
+            <div><dt>Render time</dt><dd>{{ '%.1f'|format(selected.qa.performance.elapsed_seconds / 60) }} min last pass</dd></div>
+          </dl>
+          {% for note in selected.qa.warnings %}<p>{{ note }}</p>{% endfor %}
+          <p><a href="{{ url_for('get_asset', job_id=selected.id, asset='captions') }}">Timed captions (.srt) ↓</a></p>
+          {% if selected.qa.soundtrack %}<p>Background track mixed into draft · publication clearance unverified</p>{% endif %}
+          <h2>Editorial review</h2>
+          <p>Check the hook, performance, continuity, caption accuracy, audio balance and ending before approving.</p>
+          {% if selected.originality %}<p>Nearest local script or premise match: {{ '%.0f'|format(selected.originality.score * 100) }}%{% if selected.originality.closest %} · {{ selected.originality.closest }}{% endif %}</p>{% endif %}
+        </aside>
+      </div>
+    {% endif %}
+
+    {% if tab == 'create' %}
+      <header class="top"><div><h1>Create a batch</h1><p>Write with a local AI model and render to vertical MP4.</p></div></header>
+      <form class="panel create-form" method="post" action="{{ url_for('action', operation='create') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <div class="fields">
+          <label>Content format<select name="mode">{% for mode,label in formats.items() %}<option value="{{ mode }}">{{ label }}</option>{% endfor %}</select></label>
+          <label>Draft count<select name="count">{% for count in sizes %}<option>{{ count }}</option>{% endfor %}</select></label>
+          <label>Local AI model<select name="model" required>{% for model in models %}<option {% if model == default_model %}selected{% endif %}>{{ model }}</option>{% else %}<option value="">Run setup to install a model</option>{% endfor %}</select></label>
+          <label>Render quality<select name="preset">{% for preset, dimensions in presets.items() %}<option value="{{ preset }}" {% if preset == 'balanced' %}selected{% endif %}>{{ preset|title }} · {{ dimensions[1] }}p</option>{% endfor %}</select></label>
+          <label>Target length (seconds)<input type="number" name="seconds" min="20" max="150" value="115" required></label>
+          <label>Maximum runtime (minutes)<input type="number" name="minutes" min="0.1" max="1440" step="0.1" placeholder="Until the batch finishes"></label>
+        </div>
+        <label>Idea <span>optional</span><textarea name="idea" rows="3" maxlength="900" placeholder="A premise, a setting or a character you want to explore"></textarea></label>
+        <label>Script <span>optional</span><textarea name="script" rows="4" maxlength="3400" placeholder="Paste dialogue or story beats to adapt"></textarea></label>
+        <label>Video encoder<select name="encoder"><option value="cpu">CPU · x264</option><option value="amf">AMD AMF</option></select></label>
+        <label class="checkbox"><input type="checkbox" name="write_only"> Review the story plan before rendering</label>
+        <button class="button primary" {% if not models %}disabled{% endif %}>Start production →</button>
+      </form>
+    {% endif %}
+
+    {% if tab == 'queue' %}
+      <header class="top"><div><h1>Production queue</h1><p id="worker-state">{{ 'A batch is running.' if active_batch else 'Worker is idle.' }}</p></div><a class="button primary" href="{{ url_for('create') }}">＋ New batch</a></header>
+      <div class="panel queue">
+        {% for row in rows %}
+          <article class="queue-row" data-job="{{ row.id }}">
+            <div><a class="queue-name" href="{{ url_for('episode', job_id=row.id) }}">{{ row.title or 'Untitled draft' }}</a><p class="stage">{{ row.stage }}</p><p class="queue-error">{{ row.error or '' }}</p></div>
+            <span class="tag state">{{ row.status|title }}</span>
+            <div class="queue-actions">
+              {% if row.status in ['writing','rendering','ready','queued'] and row.batch == active_batch %}
+                {{ post('pause', batch=row.batch, label='Pause batch') }}
+              {% elif row.status in ['writing','rendering','paused','failed','queued','ready'] %}
+                {{ post('resume', batch=row.batch, label='Resume batch') }}
+              {% endif %}
+            </div>
+          </article>
+        {% else %}<div class="empty">No production jobs yet.</div>{% endfor %}
+      </div>
+    {% endif %}
+
+    {% if tab == 'settings' %}
+      <header class="top"><div><h1>Local settings</h1><p>Storage, render presets and model measurements.</p></div></header>
+      <section class="panel settings">
+        <h2>Storage</h2><p><strong>{{ free_gb }} GiB</strong> available</p><p class="path">{{ home }}</p>
+        <h2>Render presets</h2>
+        <dl>{% for name, value in presets.items() %}<div><dt>{{ name|title }}</dt><dd>{{ value[0] }} × {{ value[1] }} · {{ value[2] }} samples</dd></div>{% endfor %}</dl>
+        <h2>Local model benchmarks</h2>
+        {% for model, samples in metrics.items() %}<p>{{ model }} · {% if samples %}{{ '%.1f'|format(samples|sum / samples|length) }} tokens/s across {{ samples|length }} tasks{% else %}No completed samples{% endif %}</p>
+        {% else %}<p>Run the model benchmark to populate this section.</p>{% endfor %}
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>

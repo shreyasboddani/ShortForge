@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "title": "The Bell from Yesterday",
+  "logline": "A library volunteer who can replay a single sound chooses to save a nearly forgotten laugh instead of fixing an awkward moment.",
+  "mode": "block_story",
+  "setting": "archive",
+  "seed": 907,
+  "left": "Jules",
+  "right": "Inez",
+  "shots": [
+    {"camera": "insert", "speaker": "right", "actor": "right", "action": "press", "expression": "neutral", "prop": "bell", "sign": "SOUND ARCHIVE", "text": "One ring, and you can borrow any sound from yesterday."},
+    {"camera": "wide", "speaker": "left", "actor": "left", "action": "ponder", "expression": "worried", "prop": "bell", "sign": "SOUND ARCHIVE", "text": "I need to hear how badly I messed up my speech."},
+    {"camera": "right", "speaker": "right", "actor": "right", "action": "shake", "expression": "neutral", "prop": "bell", "sign": "SOUND ARCHIVE", "text": "The bell doesn't change what happened. And you only get one sound."},
+    {"camera": "left", "speaker": "left", "actor": "left", "action": "ponder", "expression": "surprised", "prop": "bell", "sign": "SOUND ARCHIVE", "text": "Wait. Can I have the noise my grandad made when the microphone fell?"},
+    {"camera": "two", "speaker": "right", "actor": "right", "action": "press", "expression": "happy", "prop": "bell", "sign": "SOUND ARCHIVE", "text": "That's easy. He laughed so loud we filed it under weather."},
+    {"camera": "insert", "speaker": "narrator", "actor": "left", "action": "press", "expression": "happy", "prop": "bell", "sign": "SOUND ARCHIVE", "text": "I borrowed it for a week."},
+    {"camera": "left", "speaker": "narrator", "actor": "left", "action": "celebrate", "expression": "happy", "prop": "bell", "sign": "SOUND ARCHIVE", "text": "I'm paying the late fees on purpose."}
+  ]
+}

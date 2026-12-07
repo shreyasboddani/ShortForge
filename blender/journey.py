@@ -1,0 +1,1243 @@
+"""Coastal story locations and travelling character shots for ShortForge."""
+
+import json
+import math
+from pathlib import Path
+import random
+import re
+import sys
+
+import bpy
+from mathutils import Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scene import area, box, disk, ellipsoid, key, label, material, pivot, rod
+from worlds import BUILDERS
+from rules import dress
+
+
+def colors(phase):
+    night = phase == 'night'
+    daylight = phase == 'day'
+    specs = {
+        'slate': ((.026, .08, .133), 0, .57, 0),
+        'ocean': ((.022, .16, .205) if night else (.06, .28, .31), .28, .25, 0),
+        'sky': ((.047, .116, .232) if night else (.33, .61, .77) if daylight else (.69, .37, .23), 0, 1, .44),
+        'mist': ((.105, .216, .35) if night else (.43, .63, .68) if daylight else (.40, .39, .48), 0, .90, .23),
+        'ink': ((.018, .035, .053), 0, .52, 0),
+        'brick': ((.29, .109, .126), 0, .76, 0),
+        'sand': ((.52, .35, .25), 0, .82, 0),
+        'cream': ((.80, .72, .56), 0, .49, 0),
+        'paint': ((.066, .263, .289), .06, .51, 0),
+        'wood': ((.204, .095, .061), 0, .71, 0),
+        'brass': ((.59, .324, .105), .57, .33, 0),
+        'gold': ((1, .55, .12), .1, .30, 2.4),
+        'prop_gold': ((.76, .45, .11), .55, .40, 0),
+        'spark': ((1, .60, .17), 0, .44, 5.5),
+        'glass': ((.10, .36, .50), .1, .26, .4),
+        'signal_blue': ((.02, .28, 1), 0, .29, 2.8),
+        'green': ((.061, .17, .128), 0, .81, 0),
+        'red': ((.62, .12, .075), 0, .48, 0),
+    }
+    return {name: material(name, *spec) for name, spec in specs.items()}
+
+
+def point(name, place, color, power, radius, parent=None):
+    bulb = bpy.data.lights.new(name, 'POINT')
+    bulb.energy, bulb.color, bulb.shadow_soft_size = power, color, radius
+    obj = bpy.data.objects.new(name, bulb)
+    bpy.context.collection.objects.link(obj)
+    obj.parent = parent
+    obj.location = place
+    return obj
+
+
+def stone(name, pos, scale, mat, rng):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1, location=pos)
+    obj = bpy.context.object
+    obj.name = name
+    obj.scale = scale
+    obj.rotation_euler.z = rng.uniform(-math.pi, math.pi)
+    obj.data.materials.append(mat)
+    return obj
+
+
+def window(x, y, z, w, h, m, lit=False):
+    box('Painted casement', (x, y, z), (w + .12, .1, h + .13), m['wood'])
+    box('Window glass', (x, y - .06, z), (w, .028, h), m['gold'] if lit else m['glass'])
+    box('Vertical muntin', (x, y - .084, z), (.036, .036, h + .02), m['cream'], .009)
+    box('Horizontal muntin', (x, y - .084, z), (w + .02, .035, .035), m['cream'], .008)
+    box('Stone sill', (x, y - .09, z - h / 2 - .08), (w + .22, .22, .09), m['sand'])
+
+
+def house(x, y, w, height, m, shade):
+    box('Plaster house', (x, y, height / 2), (w, 1.35, height), m[shade], .065)
+    for side in (-1, 1):
+        roof = box('Standing seam roof', (x + side * .28 * w, y, height + .21),
+                   (w * .65, 1.56, .13), m['slate'], .03)
+        roof.rotation_euler.y = side * .50
+    box('Chimney', (x - w * .28, y + .25, height + .56), (.23, .24, .55), m['brick'])
+    box('Door lintel', (x + .22 * w, y - .72, .78), (.48, .09, 1.28), m['wood'])
+    box('Door', (x + .22 * w, y - .78, .73), (.34, .05, 1.12), m['paint'])
+    window(x - .22 * w, y - .71, 1.0, .42, .65, m, True)
+    window(x + .13 * w, y - .71, height - .58, .48, .59, m, True)
+    for dx in (-.43, .43):
+        box('Base trim', (x + w * dx, y - .699, .24), (.12, .08, .46), m['sand'])
+
+
+def kitchen(m, rng, phase):
+    box('Kitchen subfloor', (0, 0, -.13), (16, 12, .22), m['wood'])
+    for i in range(-13, 14):
+        box('Scrubbed pine', (i * .31, 0, -.023), (.302, 9, .052),
+            m['wood'] if i % 4 else m['sand'], .009)
+    box('Limewashed wall', (0, 2.15, 2.75), (12, .22, 5.52), m['sand'])
+    box('Crossbeam', (0, 1.83, 3.26), (10, .35, .21), m['wood'])
+    box('Crown trim', (0, 1.85, 3.10), (10, .23, .067), m['cream'])
+    for x in (-3.8, -.40, 3.8):
+        box('Old ceiling timber', (x, 1.9, 1.73), (.16, .22, 3.47), m['wood'])
+    box('Shiplap dado', (0, 1.98, .48), (10, .08, .86), m['paint'])
+    for j in range(5):
+        box('Panel groove', (0, 1.927, .1 + j * .155), (10, .031, .018), m['slate'], .006)
+    window(-1.38, 1.94, 2.05, 1.51, 1.38, m, phase != 'night')
+    box('Door casing', (2.26, 1.94, 1.29), (1.03, .16, 2.49), m['wood'])
+    box('Painted back door', (2.26, 1.845, 1.28), (.82, .052, 2.32), m['paint'])
+    disk('Back door knob', (1.98, 1.803, 1.12), .052, .045, m['brass'], front=True)
+    box('Coat rack', (1.05, 1.81, 1.76), (.91, .14, .18), m['wood'])
+    for x in (.73, 1.04, 1.35):
+        rod('Hook', (x, 1.72, 1.76), (x, 1.62, 1.83), .049, m['brass'])
+    box('Wool scarf', (1.35, 1.63, 1.49), (.16, .12, .55), m['red'], .033)
+    box('Sideboard', (-2.15, 1.47, .55), (1.62, .75, 1.08), m['wood'], .045)
+    for i in range(3):
+        box('Drawer', (-2.15, 1.075, .31 + .25 * i), (1.39, .04, .19), m['sand'])
+        rod('Drawer pull', (-2.28, 1.04, .31 + .25 * i), (-2.02, 1.04, .31 + .25 * i), .034, m['brass'])
+    ellipsoid('Kettle', (-2.4, 1.35, 1.19), (.17, .14, .14), m['slate'])
+    rod('Kettle spout', (-2.28, 1.33, 1.2), (-2.16, 1.3, 1.32), .058, m['slate'])
+    for x in (-2.77, -1.75):
+        disk('Glazed mug', (x, 1.4, 1.18), .072, .17, m['cream'], vertices=16)
+    box('Breakfast table', (-.82, .24, .91), (1.67, .86, .13), m['wood'], .042)
+    for x in (-1.54, -.10):
+        for y in (-.10, .57):
+            box('Splayed table leg', (x, y, .45), (.11, .11, .89), m['wood'])
+    box('Linen table runner', (-.85, .39, .983), (.42, .64, .018), m['cream'], .005)
+    disk('Ceramic bowl', (-1.3, .38, 1.02), .16, .085, m['paint'], vertices=24)
+    for x in (-1.56, -.76):
+        box('Chair seat', (x, 1.03, .50), (.51, .42, .09), m['paint'])
+        box('Chair back', (x, 1.21, .84), (.51, .073, .45), m['paint'])
+        for dx in (-.19, .19):
+            box('Chair leg', (x + dx, 1.03, .25), (.07, .11, .5), m['wood'])
+    disk('Pendant shade', (0, .30, 2.84), .25, .11, m['slate'])
+    ellipsoid('Pendant globe', (0, .30, 2.76), (.11, .11, .072), m['gold'])
+    point('Pendant pool', (0, .38, 2.68), (1, .54, .28), 76, .38)
+
+
+def sea(m, rng):
+    water = box('Ocean surface', (0, 6.0, -.43), (130, 124, .09), m['ocean'], 0)
+    shader = water.data.materials[0].node_tree
+    tex = shader.nodes.new('ShaderNodeTexNoise')
+    tex.inputs['Scale'].default_value = 5.5
+    tex.inputs['Detail'].default_value = 2.1
+    coords = shader.nodes.new('ShaderNodeTexCoord')
+    shader.links.new(coords.outputs['Object'], tex.inputs['Vector'])
+    bump = shader.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = .29
+    bump.inputs['Distance'].default_value = .095
+    shader.links.new(tex.outputs['Fac'], bump.inputs['Height'])
+    shader.links.new(bump.outputs['Normal'], shader.nodes.get('Principled BSDF').inputs['Normal'])
+    box('Distant air', (0, 55, 5), (170, .2, 100), m['sky'], 0)
+    for i in range(14):
+        stone('Far coastline', ((i - 6) * 3.5, 24 + rng.uniform(-2, 4), -.42),
+              (rng.uniform(2.1, 4), rng.uniform(2, 4), rng.uniform(.42, 2.1)), m['mist'], rng)
+    for i in range(36):
+        x, y = rng.uniform(-14, 14), rng.uniform(2.05, 17)
+        streak = box('Ripple highlight', (x, y, -.376), (rng.uniform(.18, .93), .025, .012),
+                     m['mist'], .004)
+        streak.rotation_euler.z = rng.uniform(-.16, .16)
+
+
+def vapor():
+    mist = bpy.data.materials.new('Sea mist')
+    mist.use_nodes = True
+    graph = mist.node_tree
+    graph.nodes.clear()
+    output = graph.nodes.new('ShaderNodeOutputMaterial')
+    scattering = graph.nodes.new('ShaderNodeVolumeScatter')
+    scattering.inputs['Color'].default_value = (.38, .57, .83, 1)
+    scattering.inputs['Anisotropy'].default_value = .23
+    noise = graph.nodes.new('ShaderNodeTexNoise')
+    noise.inputs['Scale'].default_value = 2.1
+    density = graph.nodes.new('ShaderNodeMath')
+    density.operation = 'MULTIPLY'
+    density.inputs[1].default_value = .092
+    graph.links.new(noise.outputs['Fac'], density.inputs[0])
+    graph.links.new(density.outputs[0], scattering.inputs['Density'])
+    graph.links.new(scattering.outputs['Volume'], output.inputs['Volume'])
+    box('Low harbor fog', (0, 9.4, .90), (31, 14.9, 2.7), mist, 0)
+    point('Harbor haze backlight', (-3.2, 5.65, 2.4), (.24, .52, 1), 527, 1.5)
+
+
+def lamp(x, y, m, z=0):
+    disk('Cast lamp post', (x, y, z + 1.19), .045, 2.38, m['ink'], vertices=12)
+    disk('Lamp footing', (x, y, z + .12), .16, .24, m['slate'], vertices=12)
+    box('Harbor lamp glass', (x, y, z + 2.25), (.22, .21, .30), m['gold'], .035)
+    box('Lamp cap', (x, y, z + 2.43), (.30, .30, .09), m['ink'])
+    point('Amber streetlight', (x, y - .05, z + 2.22), (1, .51, .25), 47, .33)
+
+
+def village(m, rng, phase):
+    sea(m, rng)
+    box('Cobbled seawall', (0, .0, -.24), (21, 3.5, .44), m['slate'])
+    for ix in range(-12, 13):
+        for iy in range(-3, 4):
+            x, y = ix * .48 + .235 * (iy % 2), iy * .36 - .13
+            box('Wet paving', (x, y, -.018), (.465, .349, .079),
+                m['slate'] if rng.random() < .90 else m['paint'], .023)
+    for x in range(-12, 13):
+        box('Seawall cap', (x * .54, 1.72, .12), (.527, .36, .24), m['sand'])
+    for i, shade in enumerate(('brick', 'paint', 'sand', 'brick', 'paint')):
+        house((i - 2) * 2.15, 2.68 + .15 * (i % 2), 1.96, 2.2 + i % 3 * .28, m, shade)
+    for x in (-3.55, 2.27):
+        lamp(x, 1.18, m)
+    for x in (-4.8, .1, 4.85):
+        stone('Harbor stone at low tide', (x, -1.80, -.21), (.79, .47, .37), m['slate'], rng)
+    for x in (-4.3, 3.45):
+        disk('Rain barrel', (x, 1.37, .34), .23, .66, m['wood'], vertices=16)
+        for z in (.15, .52):
+            disk('Barrel hoop', (x, 1.37, z), .238, .042, m['brass'], vertices=16)
+
+
+def market(m, rng, phase):
+    sea(m, rng)
+    box('Market plaza foundations', (0, -1.5, -.23), (17, 10, .415), m['sand'])
+    for row in range(-5, 5):
+        for column in range(-9, 10):
+            x = column * .56 + .27 * (row % 2)
+            box('Old market flagstone', (x, row * .49, -.026), (.535, .465, .061),
+                m[rng.choice(('sand', 'sand', 'slate'))], .021)
+    for index, x in enumerate((-3.04, .25, 3.57)):
+        house(x, 4.05, 2.45, 2.43 + .26 * (index % 2), m, ('cream', 'paint', 'brick')[index])
+        trim = m[('brick', 'green', 'paint')[index]]
+        for j in range(9):
+            canvas = box('Striped awning', (x + (j - 4) * .244, 2.80, 2.08),
+                         (.247, 1.30, .042), trim if j % 2 else m['cream'], .009)
+            canvas.rotation_euler.x = .27
+        for k, dx in enumerate((-.66, .12)):
+            box('Stacked market crate', (x + dx, 2.19, .26 + k * .08),
+                (.65, .55, .50 + k * .16), m['wood'], .023)
+    for left in (-3.5, .42):
+        right = left + 3.75
+        rod('Pennant line', (left, 2.55, 2.86), (right, 2.55, 2.80), .018, m['ink'])
+        for j in range(7):
+            flag = box('Dyed canvas flag', (left + .5 * j + .31, 2.55, 2.70), (.23, .018, .26),
+                       m[('red', 'cream', 'paint', 'brass')[j % 4]], .007)
+            flag.rotation_euler.y = (-1) ** j * .18
+
+
+def workshop(m, rng, phase):
+    box('Workshop floor', (0, 0, -.14), (15, 12, .25), m['wood'])
+    for j in range(-15, 16):
+        box('Rough oak floor plank', (j * .315, -.30, -.027), (.30, 9, .045),
+            m[rng.choice(('wood', 'wood', 'sand'))], .007)
+    box('Workshop back wall', (0, 2.3, 2.58), (12, .24, 5.2), m['slate'])
+    for x in (-3.7, -1.8, .5, 2.7, 4.6):
+        box('Workshop upright', (x, 2.12, 1.7), (.15, .18, 3.42), m['wood'])
+    box('Workshop beam', (0, 2.03, 3.42), (10, .31, .24), m['wood'])
+    window(-1.10, 2.11, 2.15, 1.5, 1.24, m, phase != 'night')
+    box('Workbench slab', (1.13, 1.48, .89), (2.98, .92, .16), m['sand'], .052)
+    for x in (-.10, 2.37):
+        for y in (1.13, 1.84):
+            box('Workbench timber leg', (x, y, .426), (.17, .17, .85), m['wood'])
+    for z in (1.34, 2.45):
+        box('Storage shelf', (2.52, 1.97, z), (2.0, .43, .09), m['wood'])
+        for j in range(5):
+            x = 1.71 + .39 * j
+            h = rng.uniform(.15, .37)
+            disk('Glazed workshop jar', (x, 1.95, z + .053 + h / 2), .098, h, m['green'], vertices=16)
+    for x in (-1.70, 1.38):
+        disk('Hanging metal shade', (x, .94, 2.85), .23, .13, m['brass'], vertices=20)
+        point('Workshop practical', (x, .94, 2.76), (1, .61, .33), 64, .32)
+
+
+def ferry(m, frames, phase, state):
+    root = pivot('Ferry', (-2.6, 3.2, -.34))
+    box('Deep red hull', (0, 0, .18), (3.45, 1.17, .49), m['brick'], .22, root)
+    bow = box('Tapered bow', (1.48, 0, .28), (.9, .83, .37), m['brick'], .16, root)
+    bow.rotation_euler.z = .12
+    box('Waterline band', (0, -.58, .22), (2.96, .035, .064), m['cream'], .014, root)
+    box('Ferry deck', (-.10, 0, .48), (3.24, 1.12, .12), m['wood'], .05, root)
+    box('Pilot house', (-.24, 0, .88), (1.55, .85, .74), m['paint'], .084, root)
+    box('Cream roof', (-.24, 0, 1.28), (1.76, .95, .18), m['cream'], .071, root)
+    for x in (-.78, -.31, .17):
+        box('Lit pilot window', (x, -.435, .99), (.34, .069, .32), m['gold'], .029, root)
+    rod('Mast', (-.22, 0, 1.31), (-.22, 0, 1.91), .051, m['wood'], root)
+    ellipsoid('Mast lamp', (-.22, 0, 1.96), (.067, .067, .081), m['spark'], root)
+    for x in (-1.35, 1.17):
+        for y in (-.48, .48):
+            rod('Rail stanchion', (x, y, .53), (x, y, .79), .04, m['cream'], root)
+    rod('Port rail', (-1.35, -.48, .79), (1.17, -.48, .79), .042, m['cream'], root)
+    for t, x, y in ((0, -2.9, 3.37), (1, 1.6, 3.65)):
+        if phase == 'dawn' and state == 'empty':
+            x, y = 1.12 + 2.8 * t, 2.1 + 1.1 * t
+        root.location = (x, y, -.32)
+        root.rotation_euler = (.036 * math.cos(t * 8), .017 * math.sin(t * 8), -.15 + t * .23)
+        key(root, 1 + round(t * (frames - 1)), 'location', 'rotation_euler')
+    return root
+
+
+def pier(m, rng, phase, frames, state):
+    sea(m, rng)
+    for i in range(-17, 18):
+        x = i * .32
+        box('Salt-stained decking', (x, -.28, -.047), (.306, 2.62, .124),
+            m['wood'] if rng.random() < .77 else m['sand'], .014)
+    for x in (-4.54, -2.31, .0, 2.31, 4.54):
+        for y in (-1.44, .95):
+            box('Blackened pier pile', (x, y, -.25), (.19, .19, 1.0), m['wood'])
+            disk('Mooring cap', (x, y, .27), .113, .077, m['brass'], vertices=12)
+    for x in (-3.58, 3.25):
+        lamp(x, .81, m)
+    for x, y in ((-3.02, .67), (-2.53, .63), (2.51, -.61)):
+        box('Shipping crate', (x, y, .24), (.45, .51, .49), m['sand'], .033)
+        for dx in (-.15, .15):
+            box('Crate board', (x + dx, y - .26, .25), (.07, .033, .45), m['wood'])
+    for i in range(13):
+        stone('Breakwater', (3.77 + .29 * i, 3.45 + .13 * i, -.14),
+              (rng.uniform(.29, .59), rng.uniform(.36, .75), rng.uniform(.29, .76)), m['slate'], rng)
+    for a, b in (((-2.31, -.95, .27), (-1.8, .85, .29)), ((2.31, -.25, .07), (3.55, .83, .09))):
+        middle = Vector(a).lerp(Vector(b), .56)
+        middle.z -= .046
+        rod('Mooring line', a, middle, .034, m['sand'])
+        rod('Mooring line', middle, b, .034, m['sand'])
+    if phase == 'night':
+        vapor()
+    return ferry(m, frames, phase, state)
+
+
+def tower(m, rng, phase):
+    box('Slab landing', (0, -.35, -.10), (13, 7, .19), m['slate'])
+    box('Round tower interior wall', (0, 2.05, 2.18), (8.1, .49, 4.39), m['slate'])
+    for row in range(9):
+        for col in range(-7, 8):
+            x = col * .58 + (.29 if row % 2 else 0)
+            box('Masonry block', (x, 1.765, .25 + row * .49), (.55, .10, .458),
+                m['slate'] if rng.random() < .69 else m['mist'], .022)
+    for step in range(10):
+        x, z = -2.63 + step * .38, .082 + step * .113
+        box('Tower tread', (x, .07, z - .074), (.407, 1.38, .165), m['wood'])
+        box('Metal nosing', (x - .19, -.01, z + .005), (.048, 1.36, .043), m['brass'], .009)
+        if step % 2 == 0:
+            rod('Guard post', (x, .755, z), (x, .755, z + 1.05), .045, m['brass'])
+    rod('Continuous stair rail', (-2.68, .755, 1.16), (1.10, .755, 2.27), .064, m['brass'])
+    box('Light deck', (1.66, .06, 1.02), (1.74, 1.43, .19), m['wood'])
+    window(1.10, 1.64, 2.95, 1.01, 1.51, m, phase == 'dawn')
+    window(-1.80, 1.62, 1.74, .63, 1.28, m)
+    point('Stair landing light', (-2.13, 1.40, 2.17), (1, .46, .20), 68, .32)
+
+
+def cliff(m, rng, phase, state):
+    sea(m, rng)
+    box('Grass headland', (0, -.55, -.20), (9.8, 4.6, .37), m['green'], .15)
+    for i in range(29):
+        x, y = rng.uniform(-7, 7), rng.uniform(1.4, 3.2)
+        stone('Tide-worn rock', (x, y, -.15), (rng.uniform(.24, .87), rng.uniform(.43, 1.08),
+                                              rng.uniform(.28, .79)), m['slate'], rng)
+    for i in range(18):
+        x, y = rng.uniform(-5.8, 5.8), rng.uniform(-2.9, -1.9)
+        stone('Broken foreground edge', (x, y, -.23), (rng.uniform(.32, .90), rng.uniform(.31, .66),
+                                                       rng.uniform(.23, .59)), m['slate'], rng)
+    root = pivot('Lighthouse', (1.52, 1.40, -.04))
+    disk('Lighthouse foundation', (0, 0, .111), .79, .25, m['slate'], root, vertices=20)
+    for i in range(7):
+        disk('Painted circular tower course', (0, 0, .41 + i * .51), .67 - i * .021, .51,
+             m['brick'] if i in (1, 4) else m['cream'], root, vertices=32)
+    disk('Beacon gallery', (0, 0, 3.91), .75, .19, m['slate'], root, vertices=32)
+    disk('Beacon room', (0, 0, 4.23), .49, .59, m['gold'] if state in ('lit', 'open') else m['glass'],
+         root, vertices=12)
+    for i in range(12):
+        angle = math.tau * i / 12
+        x, y = .51 * math.cos(angle), .51 * math.sin(angle)
+        rod('Beacon mullion', (x, y, 3.99), (x, y, 4.55), .044, m['slate'], root)
+    disk('Lighthouse cap', (0, 0, 4.61), .57, .20, m['slate'], root, vertices=24)
+    box('Lighthouse door', (0, -.69, .70), (.51, .112, 1.19), m['paint'], .065, root)
+    for x in (-2.47, -.89, 2.55):
+        for j in range(5):
+            rod('Bent dune grass', (x + j * .035, .31, .007),
+                (x + j * .046 - .1, .365, .18 + rng.uniform(0, .16)), .025, m['sand'])
+    if state in ('lit', 'open'):
+        point('New dawn', (1.55, 1.13, 4.18), (1, .48, .12), 890, 1.3)
+        area('Beam over the water', (1.57, 1.48, 4.25), (-3, 3.66, -.30), 1150, (1, .58, .23), 1.24)
+    return root
+
+
+def rig(side, m, seed, setting, look=None):
+    left = side == 'left'
+    x = .02 if left else 1.10
+    root = pivot('Traveler' if left else 'Ferry passenger', (x, -.45, 0))
+    lead = seed % 4
+    profile = lead if left else seed // 4 % 4
+    if not left and (profile == lead or (lead, profile) == (3, 0)):
+        profile = (profile + 1) % 4 if profile != 3 else 1
+    size = (.93, .99, .87, 1.04)[profile] + (.0 if left else .08)
+    root.scale = (size,) * 3
+    skin = material('Face clay', ((.54, .29, .20), (.29, .118, .068), (.62, .34, .22),
+                                  (.40, .20, .13))[profile])
+    hair = material('Hair clay', ((.096, .039, .025), (.035, .030, .061), (.20, .065, .028),
+                                  (.09, .072, .068))[profile])
+    wardrobe = {
+        'alpine': ('red', 'cream'), 'metro': ('slate', 'brick'),
+        'garden': ('green', 'sand'), 'orbital': ('cream', 'paint'),
+    }
+    clothes = wardrobe.get(setting, (('red', 'paint'), ('paint', 'sand'),
+                                     ('green', 'brick'), ('brick', 'cream'))[seed % 4])
+    coat = m[look['jacket'] if look else clothes[0 if left else 1]]
+    torso = pivot('Jacket', (0, 0, .55), root)
+    box('Canvas jacket', (0, 0, .32), (.69, .39, .65), coat, .026, torso)
+    box('Dark zipper', (0, -.194, .32), (.043, .022, .55), m['ink'], .010, torso)
+    for z in (.14, .29, .43):
+        disk('Brass snap', (.047, -.211, z), .022, .015, m['brass'], torso, front=True)
+    for s in (-1, 1):
+        box('Utility pocket', (s * .177, -.205, .17), (.16, .036, .14), coat, .016, torso)
+    if setting in ('coast', 'alpine'):
+        scarf = m['cream'] if left else m['sand']
+        box('Knit scarf', (0, -.054, .624), (.53, .38, .12), scarf, .052, torso)
+        tail = box('Scarf end', (-.17, -.211, .47), (.14, .035, .29), scarf, .016, torso)
+        tail.rotation_euler.y = -.27 if left else .13
+    elif setting == 'orbital':
+        for x in (-.176, .176):
+            box('Crew harness webbing', (x, -.207, .357), (.055, .035, .46), m['slate'], .010, torso)
+        box('Crew marker', (.16, -.236, .508), (.115, .033, .06), m['red'] if left else m['gold'], .015, torso)
+    elif setting == 'garden':
+        box('Gardener apron', (0, -.219, .24), (.44, .041, .41), m['sand'], .021, torso)
+        box('Apron pocket', (.087, -.245, .17), (.21, .034, .12), m['wood'], .014, torso)
+    else:
+        box('City coat bib', (0, -.216, .402), (.33, .033, .27), m['ink'], .021, torso)
+    head = pivot('Head', (0, -.022, .669), torso)
+    box('Block-shaped face', (0, -.013, .225), (.61, .47, .50), skin, .036, head)
+    silhouette = (look['silhouette'] if look else
+                  ('curls' if left else 'cap', 'swept', 'long', 'cap')[profile])
+    if silhouette == 'curls':
+        box('Squared curl cap', (0, .029, .467), (.628, .485, .17), hair, .055, head)
+        for i, x in enumerate((-.23, -.137, -.04, .054, .157, .237)):
+            box('Curl', (x, -.216, .433 + .013 * i), (.115, .11, .115), hair, .037, head)
+        ellipsoid('Low ponytail', (.20, .197, .29), (.134, .13, .18), hair, head)
+        disk('Ponytail tie', (.16, .17, .38), .074, .047, m['brass'], head, vertices=14)
+    elif silhouette == 'cap':
+        ellipsoid('Dark hair', (0, .018, .396), (.282, .24, .15), hair, head)
+        box('Knitted watch cap', (0, .021, .492), (.65, .513, .205), m['slate'], .071, head)
+        box('Folded knit edge', (0, -.029, .442), (.66, .494, .082), m['paint'], .023, head)
+    elif silhouette == 'swept':
+        box('Short swept hair', (0, .041, .445), (.615, .48, .25), hair, .068, head)
+        fringe = box('Side part', (-.125, -.197, .401), (.29, .108, .13), hair, .045, head)
+        fringe.rotation_euler.y = -.28
+    else:
+        box('Shoulder-length back', (0, .172, .263), (.626, .18, .52), hair, .059, head)
+        for x in (-.217, .217):
+            box('Side lock', (x, -.020, .30), (.142, .365, .43), hair, .057, head)
+        ellipsoid('Center part', (0, .025, .439), (.285, .234, .135), hair, head)
+    eyes, pupils, brows = [], [], []
+    for s in (-1, 1):
+        x = s * .118
+        eyes.append(ellipsoid('Eye white', (x, -.242, .253), (.059, .017, .051), m['cream'], head))
+        pupils.append(ellipsoid('Pupil', (x, -.265, .253), (.027, .011, .035), m['ink'], head))
+        brows.append(box('Brow', (x, -.245, .322), (.11, .026, .029), hair, .010, head))
+        box('Ear', (.308 * s, .019, .201), (.082, .109, .135), skin, .025, head)
+    ellipsoid('Nose', (0, -.254, .188), (.039, .046, .035), skin, head)
+    mouth = ellipsoid('Mouth', (0, -.245, .110), (.063, .018, .015), m['ink'], head)
+    arms, elbows, hands, legs, feet, knees = [], [], [], [], [], []
+    for s in (-1, 1):
+        arm = pivot('Shoulder', (s * .362, 0, .53), torso)
+        box('Upper sleeve', (0, 0, -.13), (.24, .28, .29), coat, .022, arm)
+        elbow = pivot('Elbow', (0, 0, -.267), arm)
+        box('Lower sleeve', (0, 0, -.112), (.205, .225, .246), coat, .022, elbow)
+        hand = pivot('Hand', (0, -.009, -.257), elbow)
+        box('Palm', (0, 0, -.02), (.153, .16, .139), skin, .020, hand)
+        arms.append(arm)
+        elbows.append(elbow)
+        hands.append(hand)
+        leg = pivot('Hip', (s * .132, 0, .56), root)
+        box('Upper trouser leg', (0, 0, -.111), (.246, .244, .233), m['ink'], .035, leg)
+        knee = pivot('Knee', (0, 0, -.219), leg)
+        box('Lower trouser leg', (0, 0, -.111), (.231, .233, .224), m['ink'], .027, knee)
+        foot = pivot('Ankle', (0, 0, -.226), knee)
+        box('Laced boot', (0, -.065, -.047), (.237, .374, .148), m['slate'], .043, foot)
+        box('Boot sole', (0, -.063, -.105), (.239, .375, .045), m['cream'], .012, foot)
+        legs.append(leg)
+        feet.append(foot)
+        knees.append(knee)
+    return root, torso, head, eyes, pupils, brows, mouth, arms, elbows, hands, legs, feet, knees
+
+
+def shape_design(root, details, m, scale, state='rest', press_frames=None):
+    for piece in details['pieces']:
+        p = [v * scale for v in piece['position']]
+        size = [v * scale for v in piece['size']]
+        color = (piece.get('changed_color') if state == 'changed' else None) or piece['color']
+        paint = m['prop_gold'] if color == 'gold' and state != 'lit' else m[color]
+        if color == 'glass' and state == 'lit':
+            paint = m['signal_blue']
+        if press_frames and state == 'changed' and color != piece['color']:
+            original = m['prop_gold' if piece['color'] == 'gold' else piece['color']]
+            paint = paint.copy()
+            paint.name = 'Animated prop color'
+            final_color = paint.node_tree.nodes.get('Principled BSDF').inputs['Base Color']
+            changed = tuple(final_color.default_value)
+            final_color.default_value = original.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value
+            final_color.keyframe_insert(data_path='default_value', frame=round(press_frames * .42))
+            final_color.default_value = changed
+            final_color.keyframe_insert(data_path='default_value', frame=round(press_frames * .60))
+        if piece['shape'] == 'sphere':
+            ellipsoid(details['name'], p, [v / 2 for v in size], paint, root)
+        elif piece['shape'] == 'cylinder':
+            body = disk(details['name'], p, size[0] / 2, size[2], paint, root, vertices=24)
+            body.scale.y = size[1] / size[0]
+        else:
+            box(details['name'], p, size, paint, min(size) * .14, root)
+
+
+def prop(kind, m, state, design, press_frames=None):
+    root = pivot(kind, (0, 0, 0))
+    lid = orb = glow = None
+    custom = next((item for item in design.get('props', []) if item['slot'] == kind), None)
+    if custom:
+        pieces = custom['pieces']
+        mins = [min(piece['position'][axis] - piece['size'][axis] * .5 for piece in pieces) for axis in range(3)]
+        maxes = [max(piece['position'][axis] + piece['size'][axis] * .5 for piece in pieces) for axis in range(3)]
+        span = [high - low for low, high in zip(mins, maxes)]
+        grip_origin = [(mins[0] + maxes[0]) * .5, (mins[1] + maxes[1]) * .5, mins[2]]
+        centered = [piece | {'position': [coordinate - grip for coordinate, grip in
+                                         zip(piece['position'], grip_origin)]} for piece in pieces]
+        shape_design(root, custom | {'pieces': centered}, m, min(.64, .26 / max(span)), state, press_frames)  # hand-sized
+        root['custom_grip'] = True
+        root['flat_clue'] = span[2] < .22 * max(span[:2])
+        if state == 'lit' and any(piece['color'] == 'glass' for piece in custom['pieces']):
+            glow = point('Blue light from the story prop', (0, -.04, .18), (.14, .53, 1), 38, .26, root)
+    elif kind == 'tin':
+        box('Blue biscuit tin', (0, 0, .022), (.43, .32, .17), m['paint'], .045, root)
+        box('Tin interior', (0, 0, .103), (.375, .27, .018), m['ink'], .019, root)
+        box('Brass rib', (0, -.164, .007), (.35, .028, .033), m['brass'], .009, root)
+        for x in (-.137, .137):
+            box('Worn latch', (x, -.171, .057), (.055, .041, .066), m['brass'], .009, root)
+        lid = pivot('Tin hinge', (0, .148, .111), root)
+        box('Hinged lid', (0, -.148, .008), (.447, .327, .056), m['paint'], .025, lid)
+        box('Golden lid seam', (0, -.308, -.003), (.375, .012, .014), m['gold'], .004, lid)
+        orb = ellipsoid('Pocket sunrise', (0, -.015, .11), (.111, .107, .105), m['spark'], root)
+        glow = point('Light carried in the tin', (0, -.18, .19), (1, .42, .09), 38, .19, root)
+        for i in range(8):
+            a = math.tau * i / 8
+            box('Stamped lid rib', (.14 * math.cos(a), -.14 + .094 * math.sin(a), .038),
+                (.028, .023, .013), m['brass'], .003, lid)
+    elif kind == 'bag':
+        box('Canvas travel bag', (0, 0, .16), (.48, .33, .38), m['wood'], .067, root)
+        box('Bag flap', (0, -.176, .23), (.47, .071, .19), m['sand'], .041, root)
+        rod('Travel handle', (-.10, 0, .36), (.10, 0, .36), .049, m['brass'], root)
+    elif kind == 'letter':
+        box('Folded ivory letter', (0, 0, .022), (.37, .27, .041), m['cream'], .012, root)
+        box('Embossed crease', (0, 0, .047), (.32, .016, .008), m['sand'], .004, root)
+        disk('Wax seal', (0, -.042, .048), .037, .017, m['red'], root, vertices=18)
+    elif kind == 'compass':
+        disk('Brass compass shell', (0, 0, .017), .147, .065, m['brass'], root)
+        disk('Compass dial', (0, 0, .057), .113, .018, m['cream'], root)
+        box('Compass needle', (0, 0, .074), (.025, .18, .019), m['red'], .006, root)
+    elif kind == 'key':
+        disk('Old key bow', (-.106, 0, .027), .066, .045, m['brass'], root, vertices=14)
+        box('Key shaft', (.015, 0, .028), (.246, .039, .043), m['brass'], .010, root)
+        box('Key tooth', (.11, -.039, .028), (.065, .081, .043), m['brass'], .008, root)
+    elif kind == 'trail_tag':
+        tag = box('Orange trail tag', (0, .025, .032), (.25, .31, .055), m['red'], .025, root)
+        tag.rotation_euler.z = -.11
+        disk('Trail tag rivet', (0, .112, .075), .039, .028, m['brass'], root, vertices=16)
+        box('White trail mark', (0, -.011, .071), (.055, .137, .012), m['cream'], .004, root)
+    elif kind == 'pocket_watch':
+        disk('Pocket watch rim', (0, 0, .035), .143, .06, m['brass'], root)
+        disk('Pocket watch face', (0, 0, .072), .117, .02, m['cream'], root)
+        for angle in (0, math.pi / 2, math.pi, 3 * math.pi / 2):
+            disk('Watch index', (.092 * math.cos(angle), .092 * math.sin(angle), .087), .014, .012,
+                 m['ink'], root, vertices=8)
+        rod('Hour hand', (0, 0, .09), (.04, -.04, .09), .018, m['ink'], root)
+        lid = pivot('Minute pivot', (0, 0, 0), root)
+        rod('Minute hand', (0, 0, .092), (.026, .081, .092), .011, m['red'], lid)
+        box('Winding crown', (0, .152, .042), (.068, .045, .064), m['brass'], .014, root)
+    elif kind == 'seedling':
+        disk('Terracotta starter pot', (0, 0, .102), .111, .191, m['brick'], root, vertices=16)
+        disk('Clay rim', (0, 0, .193), .12, .041, m['red'], root, vertices=16)
+        rod('Green stem', (.011, 0, .197), (-.012, 0, .367), .023, m['green'], root)
+        for side in (-1, 1):
+            leaf = ellipsoid('New leaf', (side * .063, 0, .312 + .033 * side), (.083, .033, .027), m['paint'], root)
+            leaf.rotation_euler.y = side * -.42
+    elif kind == 'data_cube':
+        box('Data cube housing', (0, 0, .117), (.231, .231, .230), m['slate'], .039, root)
+        indicator = m['spark'] if state == 'lit' else m['glass']
+        box('Data status window', (0, -.117, .123), (.172, .021, .087), indicator, .013, root)
+        box('Identification strip', (0, 0, .236), (.145, .057, .017), m['cream'], .005, root)
+    elif kind == 'transit_pass':
+        box('Porcelain transit pass', (0, 0, .025), (.32, .20, .042), m['cream'], .015, root)
+        box('Red fare band', (0, .05, .050), (.284, .042, .012), m['red'], .006, root)
+        for x in (-.086, -.032, .022, .087):
+            box('Stamped fare mark', (x, -.038, .049), (.019, .048, .012), m['ink'], .004, root)
+    elif kind == 'signal_lantern':
+        lens = m['gold'] if state == 'lit' else m['glass']
+        disk('Lantern foot', (0, 0, .032), .11, .064, m['brass'], root, vertices=16)
+        disk('Lantern glass', (0, 0, .136), .087, .19, lens, root, vertices=16)
+        disk('Lantern cap', (0, 0, .246), .116, .054, m['ink'], root, vertices=16)
+        for x in (-.081, .081):
+            rod('Lantern cage', (x, -.041, .03), (x, -.041, .25), .019, m['brass'], root)
+        rod('Lantern handle', (-.071, 0, .29), (.071, 0, .29), .027, m['brass'], root)
+    elif kind == 'photograph':
+        box('Cream photograph', (0, 0, .021), (.28, .34, .034), m['cream'], .012, root)
+        box('Photo background', (0, .029, .041), (.222, .220, .010), m['glass'], .003, root)
+        for x, color in ((-.055, 'red'), (.048, 'ink')):
+            ellipsoid('Figure in the photograph', (x, .024, .054), (.035, .074, .012), m[color], root)
+    elif kind == 'rope_spool':
+        for z in (.018, .116):
+            disk('Rope spool end', (0, 0, z), .137, .032, m['wood'], root, vertices=20)
+        for z in (.037, .053, .069, .085, .101):
+            disk('Coiled rope', (0, 0, z), .107, .019, m['cream'], root, vertices=24)
+    elif kind == 'watering_can':
+        disk('Watering can body', (0, 0, .103), .114, .20, m['paint'], root, vertices=18)
+        rod('Long watering spout', (.079, 0, .075), (.248, -.023, .216), .047, m['brass'], root)
+        rod('Can handle', (-.117, 0, .122), (-.159, 0, .216), .028, m['wood'], root)
+    elif kind == 'sample_vial':
+        disk('Sample vial chamber', (0, 0, .113), .069, .221, m['glass'], root, vertices=18)
+        disk('Vial stopper', (0, 0, .231), .075, .059, m['ink'], root, vertices=18)
+        disk('Settled sample', (0, 0, .043), .063, .061, m['gold'] if state == 'lit' else m['green'], root, vertices=18)
+    return root, lid, orb, glow
+
+
+def stage_mark(side, loc, cast):
+    if loc == 'kitchen':
+        return Vector((-.11 if side == 'left' else 1.02, -.48, 0))
+    if loc == 'tower':
+        return Vector((.95 if side == 'left' else 1.69, .01, 1.105))
+    if side == 'left' or cast != 'both':
+        return Vector((-.34, -.16, 0))
+    return Vector((.89, .42, 0))
+
+
+def seat_mark(side):
+    return Vector((-.32 if side == 'left' else .82, .61, 0))
+
+
+def use_bench(shot):
+    return shot['blocking'].get('seated') or shot['action'] in ('sit', 'rise')
+
+
+def ease_between(t, begin, end):
+    fraction = max(0.0, min(1.0, (t - begin) / (end - begin)))
+    return fraction * fraction * (3 - 2 * fraction)
+
+
+def handoff_arm(side, camera):
+    return 0 if side == 'right' or camera == 'insert' else 1
+
+
+def reach_with_arm(rig, arm_index, target, amount):
+    torso, arm, elbow, hand = rig[1], rig[7][arm_index], rig[8][arm_index], rig[9][arm_index]
+    target = hand.matrix_world.translation.lerp(target, amount)
+    direction = torso.matrix_world.inverted() @ target - arm.location
+    upper, lower = .267, .257
+    distance = min(upper + lower - .003, max(.05, direction.length))
+    axis = direction.normalized()
+    down = Vector((0, -.16, -1))
+    bend = (down - axis * down.dot(axis)).normalized()
+    along = (upper * upper - lower * lower + distance * distance) / (2 * distance)
+    elbow_offset = axis * along + bend * math.sqrt(max(0, upper * upper - along * along))
+    upper_rotation = elbow_offset.to_track_quat('-Z', 'Y')
+    forearm = upper_rotation.inverted() @ (axis * distance - elbow_offset)
+    arm.rotation_euler = upper_rotation.to_euler()
+    elbow.rotation_euler = forearm.to_track_quat('-Z', 'Y').to_euler()
+
+
+def animate_handoff(actors, shot, t, frame):
+    actor = shot['actor']
+    # Step into reach, meet at one point, then let the receiving hand withdraw with the prop.
+    approach = ease_between(t, .04, .34) * (1 - ease_between(t, .68, .97))
+    contact = ease_between(t, .10, .43) * (1 - ease_between(t, .57, .91))
+    for side, rig in actors.items():
+        rig[0].location += Vector((.09, .02, 0) if side == 'left' else (-.09, -.035, 0)) * approach
+        key(rig[0], frame, 'location')
+    bpy.context.view_layer.update()
+    indices = {side: handoff_arm(side, shot['camera']) for side in actors}
+    shoulders = [rig[7][indices[side]].matrix_world.translation for side, rig in actors.items()]
+    # hands meet in front of both chests at arm's length, never inside the other body
+    midpoint = (shoulders[0] + shoulders[1]) * .5 + Vector((0, -.26, -.13))
+    for side, rig in actors.items():
+        offset = Vector((-.035 if side == 'left' else .035, .03 if side == actor else 0, 0))
+        index = indices[side]
+        if contact:
+            reach_with_arm(rig, index, midpoint + offset, contact)
+        key(rig[7][index], frame, 'rotation_euler')
+        key(rig[8][index], frame, 'rotation_euler')
+
+
+def scene_bench(m):
+    box('Wood bench seat', (.23, .67, .36), (2.05, .55, .12), m['wood'], .031)
+    for x in (-.65, 1.11):
+        box('Bench iron foot', (x, .69, .16), (.10, .48, .34), m['slate'], .021)
+        rod('Bench back support', (x, .89, .14), (x, .92, .80), .067, m['ink'])
+    for z in (.57, .76):
+        box('Bench back slat', (.23, .96, z), (2.04, .075, .115), m['wood'], .018)
+
+
+def act(actor, side, shot, job, t, frame, passenger=False):
+    root, torso, head, eyes, pupils, brows, mouth, arms, elbows, hands, legs, feet, knees = actor
+    b = shot['blocking']
+    move = shot['action'] if shot['actor'] == side else 'idle'
+    locomotion = move in ('walk', 'run', 'board', 'climb')
+    base = stage_mark(side, b['location'], b['cast'])
+    if b['location'] == 'kitchen' and shot['camera'] == 'insert':
+        base = Vector((.19 if side == 'left' else 1.05, .33, 0))
+    if passenger:
+        base = Vector((1.09, -.12, .53))
+    seated = float(b.get('seated') in (side, 'both'))
+    transition = max(0, min(1, (t - .13) / .58))
+    transition = transition * transition * (3 - 2 * transition)
+    if move in ('sit', 'rise') or seated:
+        seated = transition if move == 'sit' else 1 - transition if move == 'rise' else 1.0
+        base = seat_mark(side) - Vector((0, .37 * (1 - seated), 0))
+        base.z = seated * (.425 - .56 * root.scale.z)
+    kneel = transition if move == 'kneel' else 0
+    base.z -= .25 * kneel
+    step = t * (10 if move == 'run' else 6) * math.tau
+    if locomotion:
+        if b['location'] == 'tower':
+            x = -2.64 + 3.72 * t
+            base = Vector((x, .03, .082 + .113 * min(9, int(t * 10))))
+        else:
+            reverse = -1 if job.get('index', 0) % 3 == 1 else 1
+            base.x += reverse * (-1.58 + 3.16 * t)
+            base.y += .17 * math.sin(math.pi * t)
+            if move == 'board':
+                base.y -= .72 * (1 - t)
+    root.location = base
+    exchanging = shot['action'] == 'give'
+    other_present = b['cast'] == 'both'
+    facing_partner = other_present and (exchanging or shot['speaker'] in ('left', 'right'))
+    # Alone, a character stands three-quarters on and looks across the frame, away from the lens side, so a
+    # close-up never reads as a passport photo.
+    away = {'left': .46, 'right': -.46}.get(shot['camera'], .42 if side == 'left' else -.42)
+    root.rotation_euler.z = (
+        (.92 if side == 'left' else -.92) if exchanging else
+        ((.98 if job.get('index', 0) % 3 != 1 else -.98) if locomotion else
+         (.05 if seated else (.48 if side == 'left' else -.48) if facing_partner else away))
+    )
+    bob = .04 * abs(math.sin(step)) if locomotion else .009 * math.sin(t * math.tau)
+    torso.location.z = .55 + bob
+    beat = math.sin(math.pi * t) ** 1.6
+    torso.rotation_euler.x = -.12 if move == 'run' else -.015 + .027 * math.sin(t * math.tau)
+    head.rotation_euler.x = (.25 if move in ('open', 'close', 'ponder', 'reach') else .01) * beat
+    gaze = (.36 if side == 'left' else -.36) if facing_partner else -.36 if move == 'look' else .11
+    head.rotation_euler.z = gaze * beat
+    expr = shot['expression'] if shot['actor'] == side else 'neutral'
+    energy = job['energy'][frame - 1] if shot['speaker'] == side else 0
+    mouth.scale.z = .012 + .036 * energy + (.019 if expr == 'surprised' else 0)
+    mouth.scale.x = .074 if expr == 'happy' else .057
+    blink = .15 if frame % (86 if side == 'left' else 97) in (32, 33, 34, 35) else 1
+    carrying = b['object'] != 'none' and (shot['actor'] == side and shot['camera'] == 'insert' or
+        move in ('carry', 'run', 'walk', 'climb', 'board', 'close', 'open', 'reach', 'set_down',
+                 'pick_up', 'wind', 'press') or exchanging)
+    for i, (eye, pupil, brow, arm, elbow, leg, foot, knee) in enumerate(
+            zip(eyes, pupils, brows, arms, elbows, legs, feet, knees)):
+        s = 2 * i - 1
+        brow.rotation_euler.y = s * {'worried': -.42, 'surprised': .10, 'happy': .18, 'neutral': -.08}[expr]
+        brow.location.z = .322 + (.027 if expr == 'surprised' else 0) + .010 * beat
+        eye.scale.z = .051 * blink
+        pupil.scale.z = .035 * blink
+        pupil.location.x = s * .118 + (.014 * beat if move == 'look' else -.007)
+        arm.rotation_euler.y = -.10 * s
+        arm.rotation_euler.x = -.07 + (.34 * s * math.sin(step) if locomotion else .09 * beat)
+        elbow.rotation_euler.x = -.14 - .10 * beat
+        hand_index = handoff_arm(side, shot['camera']) if exchanging else int(shot['camera'] != 'insert')
+        if carrying and i == hand_index:
+            arm.rotation_euler.x = -.83 - .29 * beat
+            arm.rotation_euler.y = -.62 if shot['camera'] == 'insert' else .25
+            elbow.rotation_euler.x = -.57 if shot['camera'] == 'insert' else -.82
+        if move == 'press' and carrying and i == (1 if shot['camera'] == 'insert' else 0):
+            arm.rotation_euler.x = -.52 - .36 * beat
+            arm.rotation_euler.y = -.43 * s
+            elbow.rotation_euler.x = -.49 - .22 * beat
+        if move == 'reach' and not carrying and i == 1:
+            arm.rotation_euler.x = -.24 - .68 * beat
+            elbow.rotation_euler.x = -.20 - .31 * beat
+        if move == 'wave' and i == 1:
+            arm.rotation_euler.y = -1.55 - .10 * beat
+            arm.rotation_euler.x = -.39
+            elbow.rotation_euler.y = .74 + .27 * math.sin(t * math.tau * 3)
+        ramp = min(1, t / .22) * min(1, (1 - t) / .12)
+        ramp = ramp * ramp * (3 - 2 * ramp)
+        if move == 'point' and i == 1:
+            arm.rotation_euler.x = -1.42 * ramp
+            arm.rotation_euler.y = -.10
+            elbow.rotation_euler.x = -.06
+        if move == 'ponder' and i == 1 and not carrying:
+            arm.rotation_euler.x = -.95 * ramp
+            arm.rotation_euler.y = .32 * ramp
+            elbow.rotation_euler.x = -1.85 * ramp
+        if move == 'celebrate':
+            arm.rotation_euler.y = -s * (.10 + 2.45 * ramp)
+            elbow.rotation_euler.y = s * .25 * math.sin(t * math.tau * 4) * ramp
+        if move == 'shout':
+            arm.rotation_euler.x = -.30 * ramp
+            arm.rotation_euler.y = -s * .62 * ramp
+            elbow.rotation_euler.x = -.95 * ramp
+        if move == 'recoil':
+            arm.rotation_euler.x = -1.32 * ramp
+            arm.rotation_euler.y = s * .18 * ramp
+            elbow.rotation_euler.x = -1.38 * ramp
+        if move == 'cast':  # wind up, then thrust both hands at the target as the blast leaves
+            thrust = ease_between(t, .22, .36) * (1 - ease_between(t, .82, 1))
+            back = ease_between(t, .04, .22) * (1 - ease_between(t, .22, .36))
+            arm.rotation_euler.x = .55 * back - 1.48 * thrust
+            arm.rotation_euler.y = -s * (.10 + .08 * thrust)
+            elbow.rotation_euler.x = -.95 * back - .05 * thrust
+        if move == 'power':  # arms open and down, palms out, as the power rises
+            arm.rotation_euler.y = -s * (.12 + .82 * ramp)
+            arm.rotation_euler.x = -.32 * ramp
+            elbow.rotation_euler.x = -.38 * ramp
+        leg.rotation_euler.x = (s * math.sin(step) * (.52 if move == 'run' else .34) if locomotion else
+                                -1.40 * seated - (.91 if i == 0 else .33) * kneel)
+        knee.rotation_euler.x = (max(0, -.35 * s * math.sin(step)) if locomotion else
+                                 1.46 * seated + (.78 if i == 0 else .91) * kneel)
+        foot.rotation_euler.x = -.75 * (leg.rotation_euler.x + knee.rotation_euler.x)
+        for obj, chan in ((eye, 'scale'), (pupil, 'location'), (pupil, 'scale'), (brow, 'rotation_euler'),
+                          (brow, 'location'), (arm, 'rotation_euler'), (elbow, 'rotation_euler'),
+                          (leg, 'rotation_euler'), (knee, 'rotation_euler'), (foot, 'rotation_euler')):
+            key(obj, frame, chan)
+    if move in ('set_down', 'pick_up'):
+        torso.rotation_euler.x = .15 + .43 * beat
+    ramp = min(1, t / .22) * min(1, (1 - t) / .12)
+    ramp = ramp * ramp * (3 - 2 * ramp)
+    if move == 'nod':
+        head.rotation_euler.x = .24 * abs(math.sin(t * math.tau * 2.2)) * ramp
+    elif move == 'shake':
+        head.rotation_euler.z = .42 * math.sin(t * math.tau * 2.6) * ramp
+    elif move == 'shout':
+        torso.rotation_euler.x = .13 * ramp
+        head.rotation_euler.x = -.12 * ramp
+        mouth.scale.z = .012 + (.05 + .02 * abs(math.sin(t * math.tau * 5))) * ramp
+    elif move == 'recoil':
+        torso.rotation_euler.x = -.20 * ramp
+        root.location.y += .32 * ramp
+        head.rotation_euler.x = -.10 * ramp
+        mouth.scale.z = .012 + .03 * ramp
+    elif move == 'celebrate':
+        root.location.z += .14 * abs(math.sin(t * math.tau * 2.5)) * ramp
+    elif move == 'cast':
+        torso.rotation_euler.x = .16 * ease_between(t, .22, .36) * (1 - ease_between(t, .82, 1))
+        mouth.scale.z = .012 + .04 * ease_between(t, .2, .34) * (1 - ease_between(t, .5, .7))
+    elif move == 'power':
+        root.location.z += (.12 + .03 * math.sin(t * math.tau * 3)) * ramp
+        head.rotation_euler.x = -.16 * ramp
+        torso.rotation_euler.x = -.08 * ramp
+    elif move == 'point':
+        head.rotation_euler.z = 0
+    key(root, frame, 'location', 'rotation_euler')
+    key(torso, frame, 'rotation_euler', 'location')
+    key(head, frame, 'rotation_euler')
+    key(mouth, frame, 'scale')
+
+
+def stage_object(parts, actors, shot, t, frame):
+    root, lid, orb, glow = parts
+    b = shot['blocking']
+    loc, state, move = b['location'], b['state'], shot['action']
+    actor = actors.get(shot['actor'])
+    grip = Vector((0, -.028, .034)) if root.get('custom_grip') else Vector((0, -.045, .065))
+    if actor and move == 'give' and len(actors) == 2:
+        bpy.context.view_layer.update()
+        other = 'right' if shot['actor'] == 'left' else 'left'
+        start, end = (
+            actors[side][9][handoff_arm(side, shot['camera'])].matrix_world.translation
+            for side in (shot['actor'], other)
+        )
+        blend = ease_between(t, .45, .55)
+        root.location = start.lerp(end, blend) + grip
+    elif actor and move in ('set_down', 'pick_up'):
+        bpy.context.view_layer.update()
+        start = actor[9][0 if shot['camera'] == 'insert' else 1].matrix_world.translation
+        ground = actor[0].location + Vector((.06, -.54, .10 if loc == 'tower' else .035))
+        surface = Vector((-.35, .14, 1.008)) if loc == 'kitchen' and shot['camera'] == 'insert' else ground
+        blend = min(1, t * 1.65)
+        root.location = (start + grip).lerp(surface, 1 - blend if move == 'pick_up' else blend)
+    elif actor and move in ('run', 'walk', 'climb', 'board', 'carry') and shot['camera'] != 'insert':
+        bpy.context.view_layer.update()
+        hand = actor[9][1]
+        root.location = hand.matrix_world.translation + (grip if root.get('custom_grip') else Vector((.02, -.14, .047)))
+    elif loc == 'kitchen':
+        root.location = (-.35, .14, 1.059)
+    elif loc == 'tower':
+        root.location = (.44, -.51, 1.50)
+    elif actor:
+        bpy.context.view_layer.update()
+        hand = actor[9][0 if shot['camera'] == 'insert' else 1]
+        root.location = hand.matrix_world.translation + (grip if root.get('custom_grip') else Vector((.015, -.070, .060)))
+    else:
+        root.location = (-.28, -.57, .036)
+    root.rotation_euler = (0, .045 * math.sin(t * math.tau), -.10)
+    if b['object'] == 'pocket_watch':
+        root.rotation_euler.x = .66 if shot['camera'] == 'insert' else .14
+    if root.get('flat_clue') and actor and move not in ('set_down', 'pick_up'):
+        root.rotation_euler.x = .92 if shot['camera'] == 'insert' else .77 if move == 'give' else .32
+    key(root, frame, 'location', 'rotation_euler')
+    if b['object'] == 'pocket_watch':
+        motion = 0 if state == 'stopped' else 1 if state == 'reverse' else -1
+        lid.rotation_euler.z = motion * t * 1.6
+        key(lid, frame, 'rotation_euler')
+        return
+    if lid is None:
+        if glow is not None:
+            pulse = max(0.0, 1 - abs(t - .35) / .11, 1 - abs(t - .66) / .11) if move == 'press' else .65
+            glow.data.energy = 6 + 64 * pulse
+            key(glow.data, frame, 'energy')
+            lens = bpy.data.materials['signal_blue'].node_tree.nodes.get('Principled BSDF')
+            lens.inputs['Emission Strength'].default_value = .20 + 3.6 * pulse
+            lens.inputs['Emission Strength'].keyframe_insert(data_path='default_value', frame=frame)
+        return
+    ease = min(1, max(0, (t - .15) / .38))
+    ease = ease * ease * (3 - 2 * ease)
+    opened = (1 - ease if move == 'close' else ease if move == 'open' else float(state in ('lit', 'open', 'empty')))
+    strength = opened if state == 'lit' else 0
+    lid.rotation_euler.x = -1.80 * opened
+    orb.location.z = .068 + .56 * strength + .018 * math.sin(t * math.tau)
+    orb.scale = (.089 * strength + .001,) * 3
+    glow.data.energy = 11 + strength * 137 if state == 'lit' else 0
+    key(lid, frame, 'rotation_euler')
+    key(orb, frame, 'location', 'scale')
+    key(glow.data, frame, 'energy')
+
+
+def second_angle(shot, actors):
+    """The angle a line cuts to halfway through, so the picture changes every second or two like the references:
+    a wide or two-shot punches in on the face, a face cuts over the shoulder or to a heroic low angle, an over the
+    shoulder cuts to the listener's reaction and a prop insert cuts to the face holding it. Walking keeps tracking."""
+    kind, b = shot['camera'], shot['blocking']
+    actor = shot['actor'] if shot['actor'] in actors else next(iter(actors), None)
+    if not actor or kind == 'follow' or shot['action'] in ('sit', 'rise', 'board', 'walk', 'run'):
+        return None  # body moves are timed to the whole line, so they keep one angle
+    other = 'right' if actor == 'left' else 'left'
+    both = b['cast'] == 'both' and other in actors
+    if kind in ('wide', 'overhead', 'low', 'two'):
+        return dict(shot, camera='shoulder' if both and kind == 'two' else actor, actor=actor)
+    if kind in ('left', 'right'):
+        return dict(shot, camera='shoulder' if both else 'low', actor=actor)
+    if kind == 'shoulder':
+        return dict(shot, camera=other if both else actor, actor=other if both else actor,
+                    action='look' if both else shot['action'])
+    if kind == 'insert':
+        return dict(shot, camera=actor, actor=actor, blocking=dict(b, object='none'))
+    return None
+
+
+CREATURE_HEAD = None  # set when the shot shows the story's monster
+
+
+def camera_view(cam, shot, actors, parts, t):
+    b = shot['blocking']
+    loc, kind = b['location'], shot['camera']
+    actor = actors.get(shot['actor'])
+    anchor = actor[0].location.copy() if actor else Vector((0, 0, 0))
+    sitting = b.get('seated') in (shot['actor'], 'both') or shot['action'] == 'sit' and t > .6
+    face = 1.22 if sitting else 1.43
+    if kind == 'insert':
+        target = parts[0].location + Vector((0, 0, .07 if shot['action'] != 'open' else .12))
+        side = -1 if shot['actor'] == 'left' else 1
+        origin, lens = target + Vector((side * .34, -1.02 + .1 * t, .5)), 78  # a real close-up on the prop
+    elif kind == 'overhead':
+        target = (Vector((.28, .55, .55)) if not actor else anchor + Vector((0, .13, .75)))
+        if bpy.data.objects.get('Ceiling'):  # a high corner angle under the ceiling, never through it
+            origin, lens = target + Vector((-1.05 + .2 * t, -3.35 + .12 * t, 2.05)), 26
+        else:  # a high establishing angle that keeps the backdrop in frame
+            origin, lens = target + Vector((-1.7 + .3 * t, -5.6 + .2 * t, 3.6)), 30
+        if loc == 'snow_lodge':
+            origin.z, lens = 2.86, 36
+    elif kind == 'shoulder':
+        other = 'right' if shot['actor'] == 'left' else 'left'
+        focus = actor[0].location
+        foreground = actors[other][0].location
+        side = 1 if other == 'right' else -1
+        target = focus + Vector((0, 0, face + .08))
+        away = foreground - focus
+        away.z = 0
+        away = away.normalized() if away.length > .01 else Vector((side, -1, 0)).normalized()
+        across = Vector((-away.y, away.x, 0))
+        if across.y > 0:  # stay on the audience side, where the faces are
+            across = -across
+        gap = max(.6, (foreground - focus).length)
+        back = 1.2 - .1 * t
+        # slide sideways until the near head sits about 18 degrees off the lens line: in a 9:16 frame that leaves
+        # a soft sliver of it on the edge instead of a big head covering the face we are cutting to
+        aside = .3
+        while aside < 2.2 and math.atan2(aside, back) - math.atan2(aside, gap + back) < math.radians(18):
+            aside += .05
+        origin = foreground + away * back + across * aside + Vector((0, 0, 1.62))
+        lens = 46
+    elif kind == 'low':
+        target = anchor + Vector((.1, .7, 1.2))
+        origin, lens = anchor + Vector((-.62 + .22 * t, -2.35 + .2 * t, .14)), 24
+    elif kind == 'follow':  # track beside the walker, a little ahead, so we see the face and the stride
+        direction = -1 if cam.get('shot_index', 0) % 3 == 1 else 1
+        target = anchor + Vector((.3 * direction, .1, 1.05))
+        origin = anchor + Vector((1.05 * direction, -3.4, 1.3))
+        lens = 40
+    elif kind == 'wide':
+        if loc == 'cliff':
+            target = Vector((.50, .45, 1.94))
+            origin, lens = Vector((-3.30 + .31 * t, -8.12 + .32 * t, 3.08)), 43
+        elif loc == 'pier' and not actor:
+            target = Vector((.42, 2.67, .61))
+            origin, lens = Vector((-.89 + .22 * t, -3.70 + .19 * t, 2.78)), 40
+        else:
+            target = Vector((.12, .48, 1.36)) + .55 * anchor
+            side, height = {'ice_cave': (1.9, .92), 'rope_station': (-2.31, 1.15),
+                            'snow_lodge': (2.1, .59), 'snow_pass': (-2.75, .46),
+                            'street': (-2.75, .46), 'signal_room': (2.1, .63),
+                            'garden_bridge': (2.75, .46)}.get(loc, (-1.92, .92))
+            origin, lens = target + Vector((side * (1 - .11 * t), -4.92 + .25 * t, height)), 47
+    elif kind == 'two':
+        center = sum((rig[0].location for rig in actors.values()), Vector((0, 0, 0))) / max(1, len(actors))
+        target = center + Vector((0, 0, 1.19))
+        origin, lens = target + Vector((.34 - .28 * t, -4.78 + .24 * t, .6)), 49
+        if shot['action'] == 'give':
+            target.z -= .08
+            origin.y += .65
+            lens = 53
+    else:
+        side = -1 if kind == 'left' else 1
+        size = actor[0].scale.z if actor else 1.0
+        # Head and shoulders with the mark above, like the references' close-ups, with a slow push in.
+        target = anchor + Vector((.03, -.072, ((1.16 if shot['action'] == 'run' else face) + .2) * size))
+        holding = parts and b['object'] != 'none' and shot['actor'] == kind
+        if holding:  # drop to keep the held prop in frame
+            target.z -= .32
+        if not holding and (shot['action'] in ('recoil', 'shout', 'shake') or
+                            shot['expression'] in ('worried', 'surprised') and shot['action'] in ('look', 'idle')):
+            target.z -= .17  # the face, not the mark: the reaction is the shot
+            origin, lens = target + Vector((side * (.36 - .1 * t), -1.32 + .22 * t, .02)), 52
+        else:
+            origin, lens = target + Vector((side * (.6 - .18 * t), -2.0 + .38 * t, .1)), 50
+    if CREATURE_HEAD is not None and kind in ('wide', 'low', 'overhead', 'two', 'follow'):
+        # frame the cast against the monster: aim up between them and step back so it fits
+        target = target.lerp(CREATURE_HEAD, .5 if kind == 'low' else .42)
+        back = origin - target
+        back.z *= 0 if kind == 'low' else 1  # a low angle steps back along the ground, never under it
+        origin = target + back * 1.3 if kind != 'low' else Vector((target.x + back.x * 1.2, target.y + back.y * 1.2,
+                                                                    max(.14, origin.z)))
+        origin.z = max(.12, origin.z)
+    if kind in ('wide', 'two', 'overhead'):
+        origin = origin.lerp(target, .16 * t)
+    if kind != 'insert':
+        origin = origin + Vector((.018 * math.sin(t * math.tau * .7), .01 * math.sin(t * math.tau * .45),
+                                  .013 * math.cos(t * math.tau * .55)))
+    if kind in ('left', 'right', 'insert', 'shoulder'):  # a quick punch-in as each close angle starts
+        zoom = min(1.0, t / .08)
+        lens *= .84 + .16 * (1 - (1 - zoom) ** 3)
+    cam.location = origin
+    cam.rotation_euler = (target - origin).to_track_quat('-Z', 'Y').to_euler()
+    cam.data.lens = lens
+    cam.data.dof.focus_distance = (target - origin).length
+
+
+def clear_view(scene, cam, actors, parts, shot, frames, extra=()):
+    """Hide any set piece that stands between the lens and the actor or the prop, like a front door, a tree or
+    a box in front of a face. Pieces built by kit carry a 'piece' number so a whole piece hides together."""
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    mine = set()
+    for actor in actors.values():
+        mine |= {actor[0], *actor[0].children_recursive}
+    if parts:
+        mine |= {parts[0], *parts[0].children_recursive}
+    goals = []
+    if CREATURE_HEAD is not None:
+        goals.append(lambda: CREATURE_HEAD)
+    if shot['camera'] == 'insert' and parts:
+        goals.append(lambda: parts[0].matrix_world.translation)
+    for actor in actors.values():
+        goals += [lambda a=actor: a[2].matrix_world.translation + Vector((0, 0, .15)),
+                  lambda a=actor: a[1].matrix_world.translation]
+    hidden = set()
+    for frame in sorted({1, max(1, frames // 2), frames, *extra}):
+        scene.frame_set(frame)
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        start = cam.matrix_world.translation.copy()
+        for goal in goals:
+            end = goal()
+            ray = end - start
+            reach = ray.length - .25
+            origin = start
+            for _ in range(6):
+                hit, where, _, _, obj, _ = scene.ray_cast(depsgraph, origin, ray.normalized(), distance=reach)
+                if not hit or obj is None:
+                    break
+                original = obj.original if hasattr(obj, 'original') else obj
+                if original in mine or any(original.name.startswith(n) for n in (
+                        'Ground', 'Floor', 'Asphalt', 'Sidewalk', 'Back wall', 'Ceiling', 'Aura', 'Glowing')):
+                    break
+                piece = original.get('piece')
+                group = [o for o in scene.objects if piece is not None and o.get('piece') == piece] or [original]
+                for o in group:
+                    o.hide_render = o.hide_viewport = True
+                    hidden.add(o.name)
+                reach -= (where - origin).length + .01
+                origin = where + ray.normalized() * .01
+                depsgraph = bpy.context.evaluated_depsgraph_get()
+    scene.frame_set(scene.frame_start)
+    return hidden
+
+
+def main(job):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.render.engine = 'BLENDER_EEVEE'
+    scene.eevee.taa_render_samples = job['samples']
+    scene.render.resolution_x, scene.render.resolution_y = job['width'], job['height']
+    scene.render.resolution_percentage = 100
+    scene.render.fps = 30
+    scene.render.image_settings.file_format = 'JPEG'
+    scene.render.image_settings.quality = 92
+    scene.view_settings.view_transform = 'AgX'
+    scene.view_settings.look = 'AgX - Medium High Contrast'
+    shot = job['shot']
+    b = shot['blocking']
+    loc, phase = b['location'], b['light']
+    m = colors(phase)
+    setting = job['setting']
+    design = job.get('design') or {}
+    detailed = job.get('detailed_look', False)
+    rng = random.Random(job['seed'])
+    world = bpy.data.worlds.new('Coastal light')
+    world.use_nodes = True
+    background = world.node_tree.nodes.get('Background')
+    background.inputs[0].default_value = (.054, .092, .17, 1) if phase == 'night' else (.33, .25, .28, 1)
+    background.inputs[1].default_value = .42
+    scene.world = world
+    boat = None
+    story_set = next((spec for spec in job.get('sets') or [] if spec['slot'] == loc), None)
+    if story_set:
+        import kit
+
+        kit.build(story_set, phase, job['seed'] + job.get('index', 0))
+    elif setting in BUILDERS:
+        BUILDERS[setting](loc, phase, rng, m)
+    elif loc == 'pier':
+        boat = pier(m, rng, phase, job['frames'], b['state'])
+    elif loc == 'cliff':
+        cliff(m, rng, phase, b['state'])
+    else:
+        {'kitchen': kitchen, 'village': village, 'tower': tower, 'market': market, 'workshop': workshop}[
+            loc](m, rng, phase)
+    if use_bench(shot) or loc == 'concourse':
+        scene_bench(m)
+    if b.get('creature', 'none') != 'none' and job.get('creature'):
+        import creature
+
+        global CREATURE_HEAD
+        words = shot.get('text', '').casefold()
+        inside = (story_set or {}).get('kind') == 'interior'
+        # behind and between two people, or beside one person, so it is never hidden behind a body
+        where = (.3, 2.5) if b['cast'] == 'both' else (1.85, 1.9) if b['cast'] != 'right' else (-1.6, 1.9)
+        monster = creature.build(job['creature'], b['creature'], inside, job['frames'],
+                                 'rust' if 'rust' in words else 'ice' if re.search(r'ice|frozen|froze|frost', words)
+                                 else 'stone', where)
+        creature.clear_spot(monster)
+        CREATURE_HEAD = creature.head(monster, inside)
+    for detail in design.get('sets', []):
+        if detail['location'] == loc:
+            side = -1 if detail['placement'].endswith('left') else 1
+            back = detail['placement'].startswith('background')
+            anchor = pivot(detail['name'], (side * (2.45 if back else 2.15), 1.54 if back else -1.35, 0))
+            shape_design(anchor, detail, m, 1.14 if back else .68)
+    cast_look = dict(job.get('cast_look') or {})
+    if b.get('featured') is not None:  # a townsperson the line is about, in the lead's spot
+        looks = [{'silhouette': s, 'jacket': j} for s in ('curls', 'cap', 'swept', 'long')
+                 for j in ('cream', 'slate', 'red', 'brass', 'green', 'paint', 'wood')]
+        lead = cast_look.get('left') or {}
+        other = cast_look.get('right') or {}
+        looks = [look for look in looks if look['jacket'] not in (lead.get('jacket'), other.get('jacket'))
+                 and look['silhouette'] not in (lead.get('silhouette'), other.get('silhouette'))] or looks
+        cast_look['left'] = looks[(job['seed'] + 7 * job.get('index', 0)) % len(looks)]
+    actors = {side: rig(side, m, job['seed'] + (97 * job.get('index', 0) if side == 'left' and
+                                                 b.get('featured') is not None else 0), setting, cast_look.get(side))
+              for side in ('left', 'right') if b['cast'] in (side, 'both')}
+    passenger = boat is not None and 'right' in actors and shot['action'] == 'wave'
+    if passenger:
+        actors['right'][0].parent = boat
+        actors['right'][0].scale = (.74,) * 3
+    parts = prop(b['object'], m, b['state'], design, job['frames'] if shot['action'] == 'press' else None)
+    cam = bpy.data.objects.new('Story camera', bpy.data.cameras.new('Story lens'))
+    bpy.context.collection.objects.link(cam)
+    scene.camera = cam
+    cam.data.sensor_fit = 'HORIZONTAL'
+    cam['shot_index'] = job.get('index', 0)
+    cam.data.dof.use_dof = True
+    cam.data.dof.aperture_fstop = (2.2 if shot['camera'] in ('left', 'right', 'insert', 'shoulder') else
+                                   3.2 if shot['camera'] in ('low', 'two', 'follow') else 6.5)
+    night = phase == 'night'
+    daylight = phase == 'day'
+    sheltered = (story_set or {}).get('kind') == 'interior' or loc in ('ice_cave', 'snow_lodge', 'kitchen', 'tower', 'signal_room', 'garden_shed', 'machine_bay')
+    sky_power = 250 if night or loc == 'ice_cave' else 490 if sheltered else 800
+    area('Broad sky', (-3.9, -2.8, 5.2), (0, 0, .8), sky_power,
+         (.43, .65, 1) if night else (.86, .93, 1) if daylight else (1, .66, .40), 5)
+    area('Cold rim', (2.9, 3.5, 4.6), (0, 0, 1), 320 if sheltered else 490,
+         (.34, .57, 1) if night else (1, .83, .66) if daylight else (1, .49, .21), 4.2)
+    area('Soft reflected fill', (2.3, -4.2, 2.5), (0, 0, .8), 76 if night or sheltered else 145,
+         (.55, .67, 1) if night else (.75, .81, 1), 4.5)
+    if loc == 'kitchen':
+        area('Amber practical', (-2.17, 1.35, 2.23), (.25, -.50, 1.0), 111, (1, .46, .19), 2.1)
+    if detailed and story_set:
+        from look import character, finish_surfaces, night_glow, sky
+
+        if not sheltered:
+            sky(scene, world, setting, phase)
+        for side, actor in actors.items():
+            character(actor, m, setting, side)
+        from look import story_lighting
+
+        story_lighting(scene, world, story_set, phase, actors, shot)
+        finish_surfaces()
+    elif detailed:
+        from look import enhance
+
+        enhance(scene, world, setting, loc, phase, m, actors, job['seed'])
+    frames = job['frames']
+    second = second_angle(shot, actors)
+    cut = (round(frames * .5) | 1) if second and frames >= 66 else None  # odd, so the loop lands on it
+    paths = {side: [] for side in actors}
+    for frame in range(1, frames + 1, 2):
+        t = (frame - 1) / max(1, frames - 1)
+        for side, actor in actors.items():
+            act(actor, side, shot, job, t, frame, passenger and side == 'right')
+            if frame % 6 == 1:
+                paths[side].append((actor[0].location.copy(), frame))
+        if shot['action'] == 'give' and len(actors) == 2 and not passenger:
+            animate_handoff(actors, shot, t, frame)
+        stage_object(parts, actors, shot, t, frame)
+        if shot['action'] == 'press' and parts[0].get('flat_clue') and shot['actor'] in actors:
+            operator = actors[shot['actor']]
+            index = int(shot['camera'] == 'insert')
+            bpy.context.view_layer.update()
+            contact = ease_between(t, .09, .42) * (1 - ease_between(t, .55, .87))
+            target = parts[0].matrix_world @ Vector((.06, .13, .11))
+            if contact:
+                reach_with_arm(operator, index, target, contact)
+                key(operator[7][index], frame, 'rotation_euler')
+                key(operator[8][index], frame, 'rotation_euler')
+        if cut and frame == cut:  # hold the first angle until the frame before the cut
+            camera_view(cam, shot, actors, parts, min(1, (frame - 1) / max(1, cut - 1)))
+            key(cam, frame - 1, 'location', 'rotation_euler')
+            key(cam.data, frame - 1, 'lens')
+            key(cam.data.dof, frame - 1, 'focus_distance')
+        if cut and frame >= cut:
+            camera_view(cam, second, actors, parts, (frame - cut) / max(1, frames - cut))
+        else:
+            camera_view(cam, shot, actors, parts, (frame - 1) / max(1, (cut or frames + 1) - 2))
+        key(cam, frame, 'location', 'rotation_euler')
+        key(cam.data, frame, 'lens')
+        key(cam.data.dof, frame, 'focus_distance')
+    dress(rig, m, job, actors, paths, cam)
+    clear_view(scene, cam, actors, parts, shot, frames, (cut - 1, cut) if cut else ())
+    scene.frame_start = job.get('start', 1)
+    scene.frame_end = job.get('end', frames)
+    scene.render.filepath = str(Path(job['output']) / 'frame-')
+    bpy.ops.render.render(animation=True)
+
+
+if __name__ == '__main__':
+    main(json.loads(Path(sys.argv[sys.argv.index('--') + 1]).read_text(encoding='utf-8')))

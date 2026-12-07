@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "title": "Petty Weather",
+  "logline": "A rooftop customer demands a refund for a rain cloud, then discovers the weather has customer feedback of its own.",
+  "mode": "comedy",
+  "setting": "roof",
+  "seed": 160,
+  "left": "Milo",
+  "right": "Rue",
+  "shots": [
+    {"camera": "insert", "speaker": "left", "actor": "left", "action": "offer", "expression": "worried", "prop": "cloud", "sign": "WEATHER DESK", "text": "I'd like to return this cloud. It embarrassed me."},
+    {"camera": "wide", "speaker": "right", "actor": "right", "action": "ponder", "expression": "neutral", "prop": "cloud", "sign": "WEATHER DESK", "text": "Did it rain on your picnic?"},
+    {"camera": "left", "speaker": "left", "actor": "left", "action": "shake", "expression": "worried", "prop": "cloud", "sign": "WEATHER DESK", "text": "It followed me indoors and rained on my soup. My soup was already wet."},
+    {"camera": "right", "speaker": "right", "actor": "right", "action": "press", "expression": "neutral", "prop": "cloud", "sign": "WEATHER DESK", "text": "Let me check its side of the story. We record the thunder."},
+    {"camera": "two", "speaker": "right", "actor": "right", "action": "reveal", "expression": "surprised", "prop": "cloud", "sign": "WEATHER DESK", "text": "It says you ordered a drizzle and then gave it one star for being small."},
+    {"camera": "left", "speaker": "left", "actor": "left", "action": "ponder", "expression": "worried", "prop": "cloud", "sign": "WEATHER DESK", "text": "Can I apologize to the cloud?"},
+    {"camera": "two", "speaker": "right", "actor": "right", "action": "reveal", "expression": "happy", "prop": "cloud", "sign": "WEATHER DESK", "text": "It's following you home. It wants to apologize to the soup."}
+  ]
+}

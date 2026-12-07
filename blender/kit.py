@@ -1,0 +1,871 @@
+"""Story-specific sets assembled from a procedural block kit the local writer can describe.
+
+The writer names a floor, walls or backdrop, a mood and a list of pieces at named spots. Every
+piece is built here from simple block geometry in the same miniature style as the cast, so each
+episode can invent its own bedroom, attic, mansion, forest or hospital without stock assets.
+"""
+
+import math
+import random
+import re
+
+import bpy
+from mathutils import Vector
+
+from scene import area, box, disk, ellipsoid, label, material, rod
+
+KIT_COLORS = {
+    'white': (.82, .80, .76), 'cream': (.80, .72, .56), 'gray': (.34, .35, .37), 'black': (.03, .03, .035),
+    'red': (.62, .09, .07), 'orange': (.85, .36, .08), 'yellow': (.92, .72, .14), 'green': (.13, .38, .16),
+    'teal': (.05, .38, .40), 'blue': (.09, .20, .55), 'navy': (.03, .06, .18), 'purple': (.30, .12, .45),
+    'pink': (.86, .45, .55), 'brown': (.30, .15, .07), 'wood': (.42, .23, .11), 'gold': (.85, .58, .16),
+}
+SPOTS = {
+    'center': (.27, 1.25), 'back_left': (-1.55, 2.2), 'back_center': (.3, 2.45), 'back_right': (2.05, 2.2),
+    'mid_left': (-1.85, .85), 'mid_right': (2.35, .85), 'front_left': (-1.75, -1.0),
+    'front_right': (2.2, -1.0), 'far_left': (-2.8, 4.4), 'far_right': (3.2, 4.4),
+}
+_cache = {}
+
+
+def paint(name, rough=.6, metal=0, glow=0):
+    tag = (name, rough, metal, glow)
+    if tag not in _cache:
+        _cache[tag] = material(f'Kit {name}', KIT_COLORS.get(name, (.5, .5, .5)), metal, rough, glow)
+    return _cache[tag]
+
+
+def lamp_light(where, color=(1, .72, .42), power=60, radius=.25):
+    light = bpy.data.lights.new('Kit practical', 'POINT')
+    light.energy, light.color, light.shadow_soft_size = power, color, radius
+    obj = bpy.data.objects.new('Kit practical', light)
+    bpy.context.collection.objects.link(obj)
+    obj.location = where
+    return obj
+
+
+# Each builder makes a piece at (x, y) facing the camera (-Y) and returns nothing.
+
+def bed(x, y, c, text, rng):
+    box('Bed frame', (x, y, .22), (1.1, 1.9, .3), paint('wood'))
+    box('Mattress', (x, y, .45), (1.0, 1.8, .2), paint('white', .8))
+    box('Blanket', (x, y - .25, .57), (1.04, 1.25, .08), paint(c, .9))
+    box('Pillow', (x, y + .62, .6), (.7, .32, .14), paint('white', .9))
+    box('Headboard', (x, y + .95, .6), (1.1, .1, .95), paint('wood'))
+
+
+def hospital_bed(x, y, c, text, rng):
+    box('Hospital bed base', (x, y, .5), (1.0, 1.9, .14), paint('gray', .3, .6))
+    for dx in (-.42, .42):
+        for dy in (-.8, .8):
+            rod('Bed leg', (x + dx, y + dy, 0), (x + dx, y + dy, .45), .05, paint('gray', .3, .6))
+    box('Sheet', (x, y, .62), (.96, 1.86, .12), paint('white', .9))
+    box('Raised back', (x, y + .7, .85), (.92, .38, .42), paint('white', .9))
+    box('Side rail', (x + .5, y, .78), (.04, 1.1, .2), paint('gray', .3, .6))
+
+
+def monitor(x, y, c, text, rng):
+    rod('Monitor pole', (x, y, 0), (x, y, 1.3), .05, paint('gray', .3, .6))
+    box('Heart monitor', (x, y, 1.45), (.55, .2, .42), paint('black', .3))
+    box('Monitor screen', (x, y - .105, 1.47), (.46, .02, .32), paint('green', .3, 0, 3))
+    label(text or '92', (x + .12, y - .12, 1.52), .1, paint('white', .5, 0, 4))
+
+
+def table(x, y, c, text, rng):
+    box('Table top', (x, y, .74), (1.3, .8, .07), paint(c if c != 'white' else 'wood'))
+    for dx in (-.58, .58):
+        for dy in (-.33, .33):
+            box('Table leg', (x + dx, y + dy, .36), (.07, .07, .72), paint('wood'))
+
+
+def chair(x, y, c, text, rng):
+    box('Seat', (x, y, .45), (.48, .48, .06), paint(c))
+    box('Chair back', (x, y + .22, .75), (.48, .06, .6), paint(c))
+    for dx in (-.2, .2):
+        for dy in (-.2, .2):
+            box('Chair leg', (x + dx, y + dy, .22), (.05, .05, .44), paint('wood'))
+
+
+def sofa(x, y, c, text, rng):
+    box('Sofa base', (x, y, .25), (1.8, .8, .4), paint(c, .9))
+    box('Sofa back', (x, y + .33, .62), (1.8, .22, .55), paint(c, .9))
+    for dx in (-.85, .85):
+        box('Armrest', (x + dx, y, .5), (.2, .8, .35), paint(c, .9))
+    for dx in (-.45, .45):
+        box('Cushion', (x + dx, y - .05, .5), (.8, .62, .12), paint(c, .95))
+
+
+def desk(x, y, c, text, rng):
+    box('Desk top', (x, y, .76), (1.3, .65, .06), paint('wood'))
+    box('Drawer stack', (x + .45, y, .38), (.36, .6, .74), paint(c))
+    box('Desk leg', (x - .58, y, .38), (.06, .6, .74), paint('wood'))
+    box('Laptop', (x - .15, y, .8), (.42, .3, .02), paint('gray', .3, .5))
+    box('Laptop screen', (x - .15, y + .14, .95), (.42, .02, .28), paint('blue', .3, 0, 1.5))
+
+
+def bookshelf(x, y, c, text, rng):
+    box('Shelf frame', (x, y, 1.0), (1.0, .35, 2.0), paint('wood'))
+    for z in (.35, .8, 1.25, 1.7):
+        for i in range(6):
+            h = rng.uniform(.22, .36)
+            box('Book', (x - .38 + i * .15, y - .05, z + h / 2 - .14), (.11, .25, h),
+                paint(rng.choice(('red', 'blue', 'green', 'yellow', 'navy', 'cream'))))
+
+
+def fridge(x, y, c, text, rng):
+    box('Fridge', (x, y, .95), (.8, .7, 1.9), paint(c if c != 'black' else 'white', .3))
+    box('Fridge handle', (x + .3, y - .37, 1.2), (.04, .05, .5), paint('gray', .3, .7))
+    box('Photo on fridge', (x - .1, y - .36, 1.35), (.22, .01, .16), paint('cream', .5, 0, .3))
+
+
+def counter(x, y, c, text, rng):
+    box('Kitchen counter', (x, y, .45), (1.8, .65, .9), paint(c))
+    box('Counter top', (x, y, .92), (1.84, .7, .05), paint('white', .3))
+    box('Sink', (x - .4, y, .93), (.5, .4, .03), paint('gray', .2, .8))
+    for dx in (-.6, 0, .6):
+        box('Cabinet door', (x + dx, y - .33, .45), (.52, .02, .72), paint(c, .5))
+
+
+def stove(x, y, c, text, rng):
+    box('Stove', (x, y, .45), (.75, .65, .9), paint('white', .3))
+    for dx in (-.17, .17):
+        for dy in (-.15, .15):
+            disk('Burner', (x + dx, y + dy, .91), .09, .02, paint('black', .4))
+    box('Oven window', (x, y - .33, .4), (.5, .02, .3), paint('black', .2))
+
+
+def tv(x, y, c, text, rng):
+    box('TV stand', (x, y, .25), (1.3, .45, .5), paint('wood'))
+    box('TV', (x, y, .95), (1.2, .08, .7), paint('black', .3))
+    box('TV glow', (x, y - .05, .95), (1.1, .02, .6), paint(c if c != 'black' else 'blue', .3, 0, 2))
+
+
+def door(x, y, c, text, rng):
+    box('Door frame', (x, y, 1.1), (1.05, .15, 2.2), paint('white'))
+    box('Door', (x, y - .04, 1.05), (.9, .1, 2.05), paint(c))
+    disk('Door knob', (x + .33, y - .12, 1.0), .05, .05, paint('gold', .3, .8), front=True)
+
+
+def window(x, y, c, text, rng):
+    box('Window frame', (x, y, 1.5), (1.2, .12, 1.1), paint('white'))
+    box('Window glass', (x, y - .02, 1.5), (1.05, .05, .95), paint('blue', .1, 0, 1.6))
+    box('Window cross', (x, y - .07, 1.5), (1.05, .03, .05), paint('white'))
+    box('Window sill', (x, y - .1, .93), (1.3, .2, .05), paint('white'))
+
+
+def stairs(x, y, c, text, rng):
+    for i in range(8):
+        h = (i + 1) * .2
+        box('Stair step', (x, y + i * .3, h / 2), (1.0, .3, h), paint(c if c != 'white' else 'wood'), .01)
+    rod('Handrail', (x + .52, y - .15, .9), (x + .52, y + 2.2, 2.5), .05, paint('wood'))
+
+
+def ladder(x, y, c, text, rng):
+    for dx in (-.25, .25):
+        rod('Ladder rail', (x + dx, y, 0), (x + dx, y + .5, 2.6), .06, paint('wood'))
+    for i in range(1, 9):
+        z = i * .29
+        box('Rung', (x, y + z * .19, z), (.5, .05, .05), paint('wood'))
+    box('Attic hatch', (x, y + .55, 2.65), (.9, .9, .06), paint('black', .8))
+
+
+def boxes(x, y, c, text, rng):
+    for i, (dx, dy, z, s) in enumerate(((-.3, 0, 0, .55), (.32, .05, 0, .5), (0, .02, .53, .45), (.45, .4, 0, .4))):
+        box('Cardboard box', (x + dx, y + dy, z + s / 2), (s, s * .9, s), paint('brown' if i % 2 else 'cream', .9))
+        box('Box tape', (x + dx, y + dy - s * .46, z + s * .8), (s * .9, .01, .05), paint('cream', .6))
+    if text:
+        label(text, (x + .32, y - .22, .25), .1, paint('black', .5))
+
+
+def crate(x, y, c, text, rng):
+    box('Crate', (x, y, .35), (.7, .7, .7), paint('wood', .9))
+    for z in (.15, .55):
+        box('Crate slat', (x, y - .36, z), (.72, .02, .08), paint('brown', .9))
+
+
+def plant(x, y, c, text, rng):
+    box('Plant pot', (x, y, .22), (.35, .35, .44), paint(c if c != 'green' else 'orange', .7))
+    for i in range(5):
+        a = i / 5 * math.tau
+        ellipsoid('Leaf cluster', (x + .15 * math.cos(a), y + .15 * math.sin(a), .65 + .1 * (i % 2)),
+                  (.2, .2, .26), paint('green', .8))
+
+
+def tree(x, y, c, text, rng):
+    s = rng.uniform(.9, 1.25)
+    box('Tree trunk', (x, y, 1.0 * s), (.28 * s, .28 * s, 2.0 * s), paint('brown', .9))
+    leaf = paint(c if c in ('green', 'orange', 'red', 'yellow', 'pink') else 'green', .85)
+    for dx, dy, dz, r in ((0, 0, 2.3, .95), (-.5, .1, 1.9, .65), (.5, -.1, 2.0, .7), (0, .3, 2.8, .6)):
+        box('Leaf block', (x + dx * s, y + dy * s, dz * s), (r * 1.4 * s, r * 1.4 * s, r * 1.1 * s), leaf, .12)
+
+
+def pine(x, y, c, text, rng):
+    s = rng.uniform(.9, 1.3)
+    box('Pine trunk', (x, y, .4 * s), (.22, .22, .8 * s), paint('brown', .9))
+    for i, w in enumerate((1.4, 1.05, .7, .38)):
+        box('Pine tier', (x, y, (.9 + i * .55) * s), (w * s, w * s, .55 * s), paint('green', .85), .06)
+
+
+def bush(x, y, c, text, rng):
+    for dx in (-.3, .2, .05):
+        ellipsoid('Bush', (x + dx, y + rng.uniform(-.1, .1), .3), (.42, .38, .34), paint('green', .9))
+
+
+def fence(x, y, c, text, rng):
+    for i in range(7):
+        box('Picket', (x - 1.5 + i * .5, y, .45), (.12, .06, .9), paint(c if c != 'black' else 'white'))
+    for z in (.3, .65):
+        box('Fence rail', (x, y + .04, z), (3.2, .05, .08), paint(c if c != 'black' else 'white'))
+
+
+def house(x, y, c, text, rng):
+    w = rng.uniform(2.4, 3.0)
+    box('House wall', (x, y + .8, 1.4), (w, 1.6, 2.8), paint(c, .8))
+    box('Roof', (x, y + .8, 3.1), (w + .3, 1.9, .5), paint(rng.choice(('red', 'navy', 'gray', 'brown')), .8))
+    box('Porch', (x, y - .2, .1), (w * .8, .5, .2), paint('wood'))
+    door(x - .5, y - .02, rng.choice(('red', 'navy', 'green', 'wood')), '', rng)
+    box('House window', (x + .65, y - .02, 1.6), (.6, .06, .6), paint('yellow', .2, 0, 1.6))
+    box('Upper window', (x - .4, y - .02, 2.35), (.55, .06, .45), paint('yellow', .2, 0, 1.2))
+
+
+def shop(x, y, c, text, rng):
+    box('Shop wall', (x, y + .7, 1.4), (2.6, 1.4, 2.8), paint('cream', .8))
+    awning = box('Awning', (x, y - .2, 2.15), (2.7, .7, .1), paint(c))
+    awning.rotation_euler.x = .3
+    box('Shop window', (x + .4, y - .02, 1.1), (1.3, .06, 1.1), paint('yellow', .2, 0, 1.2))
+    box('Shop door', (x - .8, y - .02, .95), (.65, .06, 1.9), paint('wood'))
+    box('Shop sign', (x, y - .06, 2.55), (2.0, .05, .35), paint('navy'))
+    if text:
+        label(text, (x, y - .1, 2.55), .2, paint('white', .5, 0, 2))
+
+
+def car(x, y, c, text, rng):
+    body = paint(c, .25, .4)
+    box('Car body', (x, y, .42), (2.1, .95, .5), body)
+    box('Car cabin', (x - .1, y, .85), (1.2, .85, .42), paint('black', .1, .3))
+    for dx in (-.68, .68):
+        for dy in (-.48, .48):
+            disk('Wheel', (x + dx, y + dy, .22), .22, .16, paint('black', .7), front=True)
+    for dy in (-.3, .3):
+        box('Headlight', (x - 1.06, y + dy, .48), (.03, .18, .1), paint('white', .2, 0, 4))
+
+
+def bus(x, y, c, text, rng):
+    box('Bus body', (x, y, 1.0), (3.6, 1.2, 1.7), paint(c if c != 'black' else 'yellow', .4))
+    box('Bus windows', (x, y - .61, 1.35), (3.2, .02, .5), paint('navy', .1))
+    for dx in (-1.2, 1.2):
+        disk('Bus wheel', (x + dx, y - .5, .3), .3, .2, paint('black', .7), front=True)
+
+
+def streetlamp(x, y, c, text, rng):
+    rod('Lamp post', (x, y, 0), (x, y, 2.6), .08, paint('black', .4, .5))
+    box('Lamp head', (x, y, 2.7), (.3, .3, .3), paint('yellow', .2, 0, 6))
+    lamp_light((x, y - .2, 2.4), power=90)
+
+
+def bench(x, y, c, text, rng):
+    box('Bench seat', (x, y, .45), (1.5, .45, .07), paint(c if c != 'black' else 'wood'))
+    box('Bench back', (x, y + .2, .75), (1.5, .06, .4), paint(c if c != 'black' else 'wood'))
+    for dx in (-.6, .6):
+        box('Bench leg', (x + dx, y, .22), (.07, .4, .44), paint('black', .4, .5))
+
+
+def fountain(x, y, c, text, rng):
+    disk('Fountain basin', (x, y, .25), .9, .5, paint('gray', .6))
+    disk('Fountain water', (x, y, .47), .82, .05, paint('blue', .05, 0, .8))
+    rod('Fountain spout', (x, y, .5), (x, y, 1.2), .15, paint('gray', .6))
+
+
+def pool(x, y, c, text, rng):
+    box('Pool edge', (x, y, .05), (3.0, 1.6, .1), paint('white', .5))
+    box('Pool water', (x, y, .08), (2.7, 1.3, .06), paint('teal', .05, 0, 1.5))
+
+
+def sign(x, y, c, text, rng):
+    rod('Sign post', (x, y, 0), (x, y, 1.6), .07, paint('wood'))
+    box('Sign board', (x, y - .05, 1.75), (1.2, .06, .55), paint(c))
+    if text:
+        label(text, (x, y - .1, 1.75), .2, paint('white' if c not in ('white', 'yellow', 'cream') else 'black', .5))
+
+
+def wall_clock(x, y, c, text, rng):
+    disk('Clock face', (x, y, 2.1), .3, .05, paint('white', .4), front=True)
+    disk('Clock rim', (x, y + .02, 2.1), .33, .04, paint(c), front=True)
+    rod('Hour hand', (x, y - .04, 2.1), (x, y - .04, 2.3), .025, paint('black'))
+    rod('Minute hand', (x, y - .045, 2.1), (x + .2, y - .045, 2.1), .02, paint('black'))
+
+
+def telescope(x, y, c, text, rng):
+    for a in (0, 2.1, 4.2):
+        rod('Tripod leg', (x + .3 * math.cos(a), y + .3 * math.sin(a), 0), (x, y, 1.0), .04, paint('black', .4))
+    tube = box('Telescope tube', (x, y, 1.25), (.18, .18, 1.1), paint(c, .3, .3))
+    tube.rotation_euler.x = -.9
+
+
+def cake(x, y, c, text, rng):
+    table(x, y, 'wood', '', rng)
+    disk('Cake', (x, y, .9), .3, .26, paint('brown', .7))
+    disk('Icing', (x, y, 1.04), .31, .04, paint(c if c != 'brown' else 'pink', .5))
+    for i in range(6):
+        a = i / 6 * math.tau
+        rod('Candle', (x + .18 * math.cos(a), y + .18 * math.sin(a), 1.05),
+            (x + .18 * math.cos(a), y + .18 * math.sin(a), 1.2), .025, paint(rng.choice(('blue', 'yellow', 'pink'))))
+        ellipsoid('Flame', (x + .18 * math.cos(a), y + .18 * math.sin(a), 1.25), (.02, .02, .035),
+                  paint('orange', .3, 0, 8))
+    lamp_light((x, y, 1.4), (1, .6, .3), 25)
+
+
+def rug(x, y, c, text, rng):
+    box('Rug', (x, y, .01), (2.2, 1.5, .02), paint(c, 1))
+    box('Rug border', (x, y, .012), (1.8, 1.1, .02), paint('cream', 1))
+
+
+def frame(x, y, c, text, rng):
+    box('Picture frame', (x, y, 1.6), (.7, .05, .55), paint(c if c != 'white' else 'wood'))
+    box('Picture', (x, y - .03, 1.6), (.58, .02, .43), paint(rng.choice(('blue', 'teal', 'orange')), .5, 0, .2))
+
+
+def lamp(x, y, c, text, rng):
+    rod('Lamp stand', (x, y, 0), (x, y, 1.4), .04, paint('black', .4, .5))
+    box('Lamp shade', (x, y, 1.5), (.45, .45, .35), paint(c if c != 'black' else 'cream', .7, 0, 1.2))
+    lamp_light((x, y - .1, 1.45), power=45)
+
+
+def rock(x, y, c, text, rng):
+    for dx, s in ((0, .7), (.5, .45)):
+        r = box('Rock', (x + dx, y, s / 2), (s * 1.3, s, s), paint('gray', .9), .12)
+        r.rotation_euler.z = rng.uniform(0, 1)
+
+
+def mailbox(x, y, c, text, rng):
+    rod('Mailbox post', (x, y, 0), (x, y, 1.0), .08, paint('wood'))
+    box('Mailbox', (x, y, 1.12), (.3, .5, .28), paint(c))
+    box('Mail flag', (x + .17, y + .1, 1.25), (.03, .06, .2), paint('red'))
+
+
+def tent(x, y, c, text, rng):
+    for s in (-1, 1):
+        panel = box('Tent panel', (x + s * .45, y, .55), (1.0, 1.6, .06), paint(c, .9))
+        panel.rotation_euler.y = s * .78
+
+
+def campfire(x, y, c, text, rng):
+    for a in (0, 1.0, 2.1):
+        log = box('Fire log', (x, y, .08), (.7, .13, .13), paint('brown', .9))
+        log.rotation_euler.z = a
+    ellipsoid('Fire', (x, y, .3), (.22, .22, .3), paint('orange', .3, 0, 10))
+    lamp_light((x, y, .6), (1, .45, .15), 120, .4)
+
+
+def boat(x, y, c, text, rng):
+    box('Hull', (x, y, .35), (3.0, 1.1, .6), paint(c, .4))
+    box('Deck cabin', (x + .3, y, .9), (1.3, .9, .6), paint('white', .4))
+    box('Cabin windows', (x + .3, y - .46, .95), (1.1, .02, .25), paint('navy', .1))
+
+
+def counter_desk(x, y, c, text, rng):
+    box('Front desk', (x, y, .55), (2.0, .6, 1.1), paint(c))
+    box('Desk top', (x, y, 1.12), (2.05, .65, .05), paint('white', .3))
+    if text:
+        label(text, (x, y - .32, .7), .18, paint('white', .5, 0, 1.5))
+
+
+def safe(x, y, c, text, rng):
+    box('Safe', (x, y, .45), (.8, .7, .9), paint(c if c != 'white' else 'gray', .3, .6))
+    disk('Dial', (x, y - .36, .5), .1, .04, paint('gold', .3, .8), front=True)
+
+
+def statue(x, y, c, text, rng):
+    box('Plinth', (x, y, .5), (.7, .7, 1.0), paint('white', .5))
+    box('Statue body', (x, y, 1.45), (.35, .3, .9), paint(c, .4, .3))
+    box('Statue head', (x, y, 2.05), (.3, .3, .3), paint(c, .4, .3))
+
+
+# Story places beyond home and town: scrapyards, armories, training grounds, forges, gates, shrines, battle spots,
+# offices and classrooms, so a power story or an adventure never borrows a suburban street.
+
+def scrap_pile(x, y, c, text, rng):
+    rust = [paint(k, .85, .35) for k in ('orange', 'brown', 'gray', 'red')]
+    for i in range(9):
+        s = rng.uniform(.35, .7)
+        piece = box('Scrap', (x + rng.uniform(-.75, .75), y + rng.uniform(-.3, .4), s * .45 + (i // 4) * .38),
+                    (s, s * rng.uniform(.5, 1), s * .6), rust[i % 4], .02)
+        piece.rotation_euler = (rng.uniform(-.4, .4), rng.uniform(-.4, .4), rng.uniform(0, 3))
+    for i in range(3):
+        a = rng.uniform(0, math.tau)
+        rod('Scrap pipe', (x + .6 * math.cos(a), y + .3 * math.sin(a), .1),
+            (x - .5 * math.cos(a), y - .2 * math.sin(a), rng.uniform(.8, 1.4)), .09, paint('gray', .7, .6))
+    disk('Old tire', (x + .55, y - .35, .28), .3, .16, paint('black', .9), front=True)
+
+
+def barrel(x, y, c, text, rng):
+    body = paint(c if c not in ('white', 'cream') else 'blue', .55, .3)
+    disk('Barrel', (x, y, .45), .3, .9, body)
+    for z in (.18, .72):
+        disk('Barrel band', (x, y, z), .31, .05, paint('black', .6, .5))
+    disk('Barrel lid', (x, y, .91), .27, .02, paint('gray', .5, .5))
+
+
+def tire_stack(x, y, c, text, rng):
+    for i in range(4):
+        disk('Tire', (x + rng.uniform(-.04, .04), y, .1 + i * .19), .34, .18, paint('black', .9))
+        disk('Tire hole', (x, y, .1 + i * .19), .17, .19, paint('gray', .9))
+
+
+def weapon_rack(x, y, c, text, rng):
+    wood = paint('wood', .8)
+    for dx in (-.75, .75):
+        box('Rack post', (x + dx, y, .8), (.1, .1, 1.6), wood)
+    for z in (.35, 1.35):
+        box('Rack bar', (x, y, z), (1.6, .08, .08), wood)
+    steel = paint('white', .2, .9)
+    for k in range(4):
+        dx = -.5 + k * .33
+        box('Blade', (x + dx, y - .06, .9), (.07, .02, 1.05), steel, .01)
+        box('Guard', (x + dx, y - .07, 1.45), (.22, .04, .05), paint('gold', .4, .7))
+        box('Grip', (x + dx, y - .07, 1.58), (.05, .05, .22), paint(c if c != 'white' else 'red', .7))
+    rod('Spear', (x + .85, y + .1, 0), (x + .8, y + .1, 2.1), .04, wood)
+    box('Spear head', (x + .8, y + .1, 2.18), (.08, .02, .2), steel, .01)
+
+
+def training_dummy(x, y, c, text, rng):
+    straw = paint('yellow', .95)
+    box('Dummy post', (x, y, .55), (.1, .1, 1.1), paint('wood', .8))
+    disk('Dummy body', (x, y, 1.15), .24, .7, straw)
+    ellipsoid('Dummy head', (x, y, 1.68), (.17, .17, .19), straw)
+    box('Dummy arms', (x, y, 1.3), (.95, .1, .1), paint('wood', .8))
+    for z in (.95, 1.35):
+        disk('Dummy rope', (x, y, z), .25, .04, paint('brown', .9))
+    disk('Dummy target', (x, y - .24, 1.15), .12, .02, paint(c if c != 'yellow' else 'red', .6), front=True)
+
+
+def anvil(x, y, c, text, rng):
+    iron = paint('black', .45, .8)
+    box('Anvil stump', (x, y, .3), (.5, .5, .6), paint('wood', .9))
+    box('Anvil body', (x, y, .72), (.62, .26, .24), iron, .02)
+    box('Anvil horn', (x - .4, y, .76), (.3, .14, .12), iron, .04)
+    rod('Hammer', (x + .15, y - .05, .86), (x + .45, y - .2, .9), .04, paint('wood'))
+
+
+def forge(x, y, c, text, rng):
+    brick = paint('red', .9)
+    box('Forge', (x, y, .7), (1.4, 1.0, 1.4), brick, .03)
+    box('Forge mouth', (x, y - .51, .75), (.7, .04, .45), paint('orange', .3, 0, 9))
+    box('Chimney', (x, y + .2, 2.2), (.5, .5, 1.6), brick, .02)
+    lamp_light((x, y - .9, .8), (1, .45, .12), 160, .2)
+
+
+def gate(x, y, c, text, rng):
+    stone = paint('gray', .9)
+    for dx in (-1.35, 1.35):
+        box('Gate pillar', (x + dx, y, 1.5), (.55, .55, 3.0), stone, .03)
+        box('Pillar cap', (x + dx, y, 3.08), (.7, .7, .16), stone, .02)
+    iron = paint(c if c in ('black', 'gold', 'red') else 'black', .5, .7)
+    for k in range(9):
+        rod('Gate bar', (x - 1.0 + k * .25, y, 0), (x - 1.0 + k * .25, y, 2.5), .05, iron)
+    for z in (.4, 1.4, 2.4):
+        box('Gate rail', (x, y, z), (2.1, .06, .07), iron)
+    box('Gate arch', (x, y, 2.85), (3.2, .3, .3), stone, .03)
+    if text:
+        label(text, (x, y - .17, 2.85), .18, paint('gold', .4, .6))
+
+
+def stone_wall(x, y, c, text, rng):
+    for row in range(5):
+        for k in range(6):
+            w = .52 + rng.uniform(-.05, .05)
+            box('Wall stone', (x - 1.4 + k * .56 + (row % 2) * .28, y, .17 + row * .34), (w, .45, .32),
+                paint('gray' if (row + k) % 3 else 'cream', .95), .03)
+    for k in range(3):
+        box('Battlement', (x - 1.1 + k * 1.1, y, 1.86), (.5, .45, .35), paint('gray', .95), .03)
+
+
+def pillar(x, y, c, text, rng):
+    stone = paint(c if c in ('white', 'cream', 'gray', 'red', 'gold') else 'cream', .7)
+    box('Pillar base', (x, y, .1), (.62, .62, .2), stone, .02)
+    disk('Pillar', (x, y, 1.55), .22, 2.7, stone, vertices=16)
+    box('Pillar top', (x, y, 2.96), (.6, .6, .16), stone, .02)
+
+
+def banner(x, y, c, text, rng):
+    rod('Banner pole', (x, y, 0), (x, y, 2.9), .05, paint('black', .5, .6))
+    box('Banner bar', (x, y - .04, 2.75), (.9, .05, .05), paint('gold', .4, .7))
+    cloth = box('Banner', (x, y - .06, 2.0), (.8, .02, 1.45), paint(c if c != 'black' else 'red', .9), .01)
+    cloth.rotation_euler.x = .03
+    box('Banner emblem', (x, y - .08, 2.15), (.3, .01, .3), paint('gold', .4, .6), .01)
+    if text:
+        label(text[:6], (x, y - .09, 1.6), .12, paint('white', .5))
+
+
+def lantern(x, y, c, text, rng):
+    stone = paint('gray', .9)
+    box('Lantern base', (x, y, .25), (.4, .4, .5), stone, .03)
+    box('Lantern post', (x, y, .65), (.16, .16, .4), stone)
+    box('Lantern light', (x, y, .98), (.36, .36, .3), paint('yellow', .3, 0, 5), .02)
+    box('Lantern roof', (x, y, 1.2), (.6, .6, .14), stone, .05)
+    lamp_light((x, y - .3, 1.0), (1, .62, .3), 45, .1)
+
+
+def torii_gate(x, y, c, text, rng):
+    red = paint('red', .6)
+    for dx in (-1.0, 1.0):
+        disk('Torii post', (x + dx, y, 1.4), .14, 2.8, red, vertices=16)
+    box('Torii beam', (x, y, 2.35), (2.5, .2, .18), red)
+    top = box('Torii top', (x, y, 2.8), (3.0, .26, .2), paint('black', .7), .04)
+    top.rotation_euler.y = 0
+    box('Torii plaque', (x, y - .05, 2.58), (.4, .08, .32), paint('black', .6))
+
+
+def cherry_tree(x, y, c, text, rng):
+    tree(x, y, 'pink', text, rng)
+    for _ in range(6):
+        box('Petal', (x + rng.uniform(-1, 1), y + rng.uniform(-1, .5), .01), (.06, .06, .01), paint('pink', .8), 0)
+
+
+def filing_cabinet(x, y, c, text, rng):
+    metal = paint(c if c in ('gray', 'green', 'blue', 'cream') else 'gray', .45, .5)
+    for k, dx in enumerate((-.32, .32)):
+        box('Filing cabinet', (x + dx, y, .7), (.58, .6, 1.4), metal, .02)
+        for z in (.25, .6, .95, 1.28):
+            box('Drawer handle', (x + dx, y - .31, z), (.18, .03, .04), paint('white', .3, .8))
+            box('Drawer label', (x + dx, y - .305, z + .08), (.12, .01, .06), paint('cream', .8))
+
+
+def chalkboard(x, y, c, text, rng):
+    box('Board frame', (x, y, 1.55), (2.3, .06, 1.15), paint('wood', .8))
+    box('Chalkboard', (x, y - .03, 1.55), (2.15, .02, 1.0), paint('green', .95))
+    for k in range(4):
+        box('Chalk line', (x - .5 + rng.uniform(-.2, .2), y - .045, 1.85 - k * .2), (rng.uniform(.6, 1.2), .005, .03),
+            paint('white', .9))
+    if text:
+        label(text, (x, y - .05, 1.3), .14, paint('white', .9))
+
+
+def locker(x, y, c, text, rng):
+    metal = paint(c if c not in ('wood', 'brown') else 'blue', .4, .5)
+    for k in range(3):
+        box('Locker', (x - .42 + k * .42, y, .95), (.4, .45, 1.9), metal, .01)
+        for z in (1.6, 1.68, 1.76):
+            box('Vent', (x - .42 + k * .42, y - .23, z), (.24, .01, .03), paint('black', .6))
+        box('Locker handle', (x - .3 + k * .42, y - .24, 1.0), (.03, .03, .14), paint('white', .3, .8))
+
+
+def vending_machine(x, y, c, text, rng):
+    box('Vending machine', (x, y, .95), (.9, .75, 1.9), paint(c if c not in ('wood', 'brown') else 'red', .4), .03)
+    box('Vending glass', (x - .1, y - .38, 1.15), (.6, .02, 1.2), paint('white', .2, 0, 2.2))
+    for row in range(4):
+        for k in range(3):
+            box('Can', (x - .3 + k * .2, y - .4, .7 + row * .28), (.09, .02, .16),
+                paint(('red', 'blue', 'green', 'yellow')[(row + k) % 4], .4, 0, .6))
+    lamp_light((x, y - .9, 1.2), (.75, .9, 1), 25, .2)
+
+
+def rubble(x, y, c, text, rng):
+    for i in range(12):
+        s = rng.uniform(.18, .55)
+        chunk = box('Rubble', (x + rng.uniform(-1.1, 1.1), y + rng.uniform(-.5, .5), s * .4), (s, s * .8, s * .7),
+                    paint(rng.choice(('gray', 'cream', 'brown')), .95), .03)
+        chunk.rotation_euler = (rng.uniform(-.5, .5), rng.uniform(-.5, .5), rng.uniform(0, 3))
+    slab = box('Cracked slab', (x, y + .2, .3), (1.4, .25, .9), paint('gray', .95), .02)
+    slab.rotation_euler = (.5, .2, .3)
+    disk('Scorch mark', (x, y, .005), 1.2, .01, paint('black', .95))
+
+
+STORY_BUILDERS = {
+    'scrap_pile': scrap_pile, 'barrel': barrel, 'tire_stack': tire_stack, 'weapon_rack': weapon_rack,
+    'training_dummy': training_dummy, 'anvil': anvil, 'forge': forge, 'gate': gate, 'stone_wall': stone_wall,
+    'pillar': pillar, 'banner': banner, 'lantern': lantern, 'torii_gate': torii_gate, 'cherry_tree': cherry_tree,
+    'filing_cabinet': filing_cabinet, 'chalkboard': chalkboard, 'locker': locker,
+    'vending_machine': vending_machine, 'rubble': rubble,
+}
+
+
+BUILDERS = {
+    'bed': bed, 'hospital_bed': hospital_bed, 'heart_monitor': monitor, 'table': table, 'chair': chair,
+    'sofa': sofa, 'desk': desk, 'bookshelf': bookshelf, 'fridge': fridge, 'kitchen_counter': counter,
+    'stove': stove, 'tv': tv, 'door': door, 'window': window, 'stairs': stairs, 'ladder_hatch': ladder,
+    'boxes': boxes, 'crate': crate, 'potted_plant': plant, 'tree': tree, 'pine_tree': pine, 'bush': bush,
+    'fence': fence, 'house': house, 'shop': shop, 'car': car, 'bus': bus, 'streetlamp': streetlamp,
+    'bench': bench, 'fountain': fountain, 'pool': pool, 'signpost': sign, 'wall_clock': wall_clock,
+    'telescope': telescope, 'birthday_cake': cake, 'rug': rug, 'picture_frame': frame, 'floor_lamp': lamp,
+    'rock': rock, 'mailbox': mailbox, 'tent': tent, 'campfire': campfire, 'boat': boat,
+    'front_desk': counter_desk, 'safe': safe, 'statue': statue, **STORY_BUILDERS,
+}
+WALL_HUNG = {'window', 'wall_clock', 'picture_frame'}
+
+
+def floor(kind, interior):
+    if kind == 'wood':
+        for i in range(-12, 13):
+            box('Floor plank', (i * .36, 1, -.05), (.35, 12, .1), paint('wood' if i % 3 else 'brown', .7), .005)
+    elif kind == 'tile':
+        for i in range(-10, 11):
+            for j in range(-4, 9):
+                box('Floor tile', (i * .5, j * .5, -.05), (.49, .49, .1),
+                    paint('white' if (i + j) % 2 else 'gray', .3), .004)
+    elif kind == 'street':
+        box('Asphalt', (0, 1, -.06), (20, 14, .12), paint('navy', .35, .2), 0)
+        box('Sidewalk', (0, 2.0, .04), (20, 1.6, .12), paint('gray', .7), .01)
+        for i in range(-8, 9):
+            box('Lane mark', (i * 1.2, -1.4, .002), (.6, .1, .01), paint('white', .5), 0)
+    else:
+        tone = {'carpet': 'purple', 'grass': 'green', 'sand': 'cream', 'snow': 'white', 'stone': 'gray',
+                'dirt': 'brown', 'concrete': 'gray'}.get(kind, 'gray')
+        box('Ground', (0, 1.5, -.06), (22, 16, .12), paint(tone, .95), 0)
+        if kind == 'grass':
+            rng = random.Random(4)
+            for _ in range(60):
+                box('Grass tuft', (rng.uniform(-6, 6), rng.uniform(-2, 8), .03), (.12, .12, .08),
+                    paint('green', .9), .01)
+
+
+WALL_TONES = {  # lived-in wall colors; pale kit colors read as a gray wash once the room is lit for mood
+    'cream': (.58, .43, .27), 'white': (.55, .53, .49), 'gray': (.30, .32, .35), 'black': (.08, .08, .09),
+}
+
+
+ROOM_STYLES = (  # what kind of room a set's name describes, so a basement never looks like the living room
+    ('raw', r'basement|cellar|garage|workshop|workbench|storage|bunker|boiler|shed|warehouse|crawl'),
+    ('attic', r'attic|loft|rafter'),
+    ('tiled', r'kitchen|bath|bakery|diner|caf|restaurant|laundry|locker|shower|pantry'),
+    ('hall', r'armou?ry|arsenal|dojo|temple|shrine|castle|throne|arena|guild|barracks|great hall|training|keep\b|'
+             r'chapel|sanctum|fortress|palace|tower hall|war room|vault'),
+    ('plain', r'school|class|office|hospital|clinic|ward|shop|store|station|lobby|library|gym|hall\b|museum|bank|'
+              r'police|court|church|lab|studio|corridor|counter|archive|records|headquarters'),
+)
+
+
+def room_style(name):
+    """raw, attic, tiled, plain or home (wallpaper), from the set's name."""
+    name = str(name or '').casefold()
+    return next((style for style, pattern in ROOM_STYLES if re.search(pattern, name)), 'home')
+
+
+def shell(wall, rng, name=''):
+    """A room the size of a real bedroom or kitchen, dressed for what it is: wallpaper over wainscoting at home,
+    a tiled splashback in a kitchen, painted block in a school or shop, bare concrete and joists in a basement,
+    planks and rafters in an attic."""
+    style = room_style(name)
+    tone = WALL_TONES.get(wall) or tuple(v * .85 for v in KIT_COLORS.get(wall, (.5, .45, .4)))
+    if style == 'raw':
+        tone = (.27, .27, .28)
+    elif style == 'attic':
+        tone = (.36, .22, .12)
+    w = material(f'Room wall {style} {wall}', tone, 0, .9)
+    line = material(f'Room line {style} {wall}', tuple(v * .72 for v in tone), 0, .9)
+    trim = paint('white', .5)
+    box('Back wall', (0, 3.05, 1.6), (7, .2, 3.2), w, .01)
+    for side in (-1, 1):
+        box('Side wall', (side * 3.4, .9, 1.6), (.2, 4.6, 3.2), w, .01)
+    if style == 'raw':  # concrete block courses, open joists, a bare bulb
+        for k in range(1, 11):
+            box('Block course', (0, 2.945, k * .3), (7, .012, .018), line, 0)
+            for side in (-1, 1):
+                box('Block course', (side * 3.29, .9, k * .3), (.012, 4.6, .018), line, 0)
+        for k in range(-3, 4):
+            box('Joist', (k * .95, .9, 3.08), (.1, 4.6, .22), paint('wood', .8), .005)
+        box('Ceiling', (0, .9, 3.25), (7, 4.6, .1), paint('brown', .9), 0)
+        rod('Bulb cord', (.3, 1.4, 3.2), (.3, 1.4, 2.62), .006, paint('black'))
+        ellipsoid('Bare bulb', (.3, 1.4, 2.56), (.06, .06, .08), paint('yellow', .2, 0, 6))
+        lamp_light((.3, 1.4, 2.45), power=70, radius=.05)
+        return
+    if style == 'hall':  # dressed stone, pillars, banners and torches: an armory, a dojo, a temple, a castle
+        stone = material(f'Hall stone {wall}', (.42, .38, .33), 0, .95)
+        for obj in [o for o in bpy.data.objects if o.name.startswith(('Back wall', 'Side wall'))]:
+            obj.data.materials.clear()
+            obj.data.materials.append(stone)
+        for k in range(1, 10):
+            box('Stone course', (0, 2.945, k * .34), (7, .012, .02), line, 0)
+            for side in (-1, 1):
+                box('Stone course', (side * 3.29, .9, k * .34), (.012, 4.6, .02), line, 0)
+        banner_color = rng.choice(('red', 'navy', 'purple', 'green', 'gold'))
+        for x in (-2.4, -.8, .8, 2.4):
+            box('Hall pillar', (x, 2.75, 1.6), (.4, .4, 3.2), paint('cream', .8), .02)
+        for x in (-1.6, 1.6):
+            box('Hall banner', (x, 2.9, 2.0), (.75, .03, 1.5), paint(banner_color, .9), .01)
+            box('Hall banner emblem', (x, 2.87, 2.15), (.28, .01, .28), paint('gold', .4, .6), .01)
+            box('Torch', (x * 1.75, 2.85, 1.9), (.08, .12, .3), paint('black', .5, .6))
+            ellipsoid('Torch flame', (x * 1.75, 2.82, 2.1), (.06, .06, .11), paint('orange', .3, 0, 12))
+            lamp_light((x * 1.75, 2.5, 2.1), (1, .5, .18), 70, .08)
+        box('Ceiling', (0, .9, 3.25), (7, 4.6, .1), paint('brown', .9), 0)
+        for k in range(-3, 4):
+            box('Beam', (k * .95, .9, 3.12), (.16, 4.6, .2), paint('wood', .8), .005)
+        return
+    if style == 'attic':  # plank walls under sloping rafters
+        for k in range(-11, 12):
+            box('Wall plank', (k * .3, 2.945, 1.6), (.012, .012, 3.2), line, 0)
+        for side in (-1, 1):
+            for k in range(8):
+                box('Wall plank', (side * 3.29, -1.2 + k * .6, 1.6), (.012, .012, 3.2), line, 0)
+            slope = box('Roof slope', (side * 2.2, .9, 2.75), (2.6, 4.6, .1), paint('wood', .8), .005)
+            slope.rotation_euler.y = side * .62
+        for k in range(-2, 3):
+            box('Rafter', (k * 1.3, .9, 3.0), (.12, 4.6, .16), paint('brown', .8), .005)
+        box('Ceiling', (0, .9, 3.42), (2.4, 4.6, .1), paint('wood', .8), 0)  # keeps the high camera under the roof
+        disk('Attic bulb', (.3, 1.4, 3.0), .07, .07, paint('yellow', .2, 0, 6))
+        lamp_light((.3, 1.4, 2.85), power=60, radius=.05)
+        return
+    if style == 'tiled':  # a tiled splashback below painted wall
+        tile = paint('white', .25)
+        box('Splashback', (0, 2.93, .7), (7, .04, 1.4), tile, .004)
+        for k in range(1, 7):
+            box('Tile joint', (0, 2.905, k * .2), (7, .008, .012), paint('gray', .5), 0)
+        for k in range(-17, 18):
+            box('Tile joint', (k * .2, 2.905, .7), (.012, .008, 1.4), paint('gray', .5), 0)
+        box('Crown', (0, 2.92, 3.13), (7, .08, .1), trim, .004)
+    elif style == 'plain':  # painted block with a bulletin board and a dado line
+        box('Dado line', (0, 2.92, 1.0), (7, .05, .08), paint(rng.choice(('blue', 'teal', 'red', 'green')), .6), .004)
+        box('Notice board', (1.3, 2.93, 1.65), (1.1, .04, .7), paint('brown', .9), .01)
+        for k, color in enumerate(('cream', 'yellow', 'white', 'pink')):
+            box('Notice', (.95 + k * .24, 2.9, 1.62 + (k % 2) * .12), (.18, .01, .22), paint(color, .8), 0)
+        box('Baseboard', (0, 2.9, .07), (7, .05, .14), paint('gray', .5), .004)
+    else:  # home: wallpaper stripes over wood wainscoting
+        panel = paint(rng.choice(('wood', 'brown', 'white')), .7)
+        for side in (-1, 1):
+            box('Side wainscot', (side * 3.29, .9, .47), (.04, 4.6, .94), panel, .004)
+            for k in range(7):
+                box('Wallpaper stripe', (side * 3.29, -1.1 + k * .62, 2.05), (.012, .09, 2.2), line, 0)
+        box('Wainscot', (0, 2.93, .47), (7, .04, .94), panel, .004)
+        box('Chair rail', (0, 2.91, .95), (7, .06, .05), trim, .004)
+        box('Crown', (0, 2.92, 3.13), (7, .08, .1), trim, .004)
+        box('Baseboard', (0, 2.9, .07), (7, .05, .14), trim, .004)
+        for k in range(-11, 12):
+            box('Wallpaper stripe', (k * .3, 2.945, 2.05), (.09, .012, 2.2), line, 0)
+    box('Ceiling', (0, .9, 3.25), (7, 4.6, .1), paint('white', .9), 0)
+    disk('Ceiling light', (.3, 1.6, 3.18), .16, .04, paint('white', .3, 0, 3))
+
+
+def dress_room(spec, night, rng):
+    """Every interior gets a window, a warm practical and a rug unless the writer already placed them, so no
+    room reads as an empty box. A basement gets a small high window and no rug; an attic a round window."""
+    style = room_style(spec.get('name'))
+    kinds = {piece['kind'] for piece in spec['pieces']}
+    spots = {piece['spot'] for piece in spec['pieces']}
+    glass = material('Window night' if night else 'Window day', (.04, .08, .22) if night else (.75, .85, 1),
+                     0, .1, .8 if night else 2.4)
+    x = 2.0 if 'back_left' not in spots and 'back_right' in spots else -1.9
+    if style == 'hall':  # a tall arched slit of light, no rug or sconce
+        box('Arrow window', (x, 2.93, 2.1), (.3, .1, 1.1), paint('gray'), .01)
+        box('Window glass', (x, 2.9, 2.1), (.22, .04, 1.0), glass, 0)
+        return
+    if style == 'raw':
+        box('High window', (x, 2.93, 2.7), (.9, .1, .4), paint('gray'), .01)
+        box('Window glass', (x, 2.9, 2.7), (.8, .04, .3), glass, 0)
+        return
+    if 'window' not in kinds:
+        if style == 'attic':
+            disk('Round window', (x, 2.9, 2.1), .34, .06, glass, front=True)
+        else:
+            box('Window frame', (x, 2.93, 1.75), (1.3, .1, 1.15), paint('white'), .01)
+            box('Window glass', (x, 2.9, 1.75), (1.15, .04, 1.0), glass, 0)
+            box('Window cross', (x, 2.87, 1.75), (1.15, .03, .05), paint('white'), 0)
+            box('Window cross', (x, 2.87, 1.75), (.05, .03, 1.0), paint('white'), 0)
+            box('Window sill', (x, 2.84, 1.17), (1.4, .16, .05), paint('white'), 0)
+    if style in ('home', 'tiled') and not kinds & {'floor_lamp', 'tv', 'campfire'}:
+        x = -2.6 if 'back_left' in spots and 'back_right' not in spots else 2.7
+        box('Wall sconce', (x, 2.9, 1.95), (.22, .1, .3), paint('cream', .6, 0, 2.2), .02)
+        lamp_light((x, 2.6, 1.9), power=55 if night else 30)
+    if style in ('home', 'attic') and 'rug' not in kinds:
+        rug(.27, .55, rng.choice(('red', 'navy', 'teal', 'brown', 'purple')), '', rng)
+
+
+def backdrop(kind, night, rng):
+    if kind == 'houses':
+        for i in range(-3, 4):
+            house(i * 3.1, 6.5 + rng.uniform(0, .6), rng.choice(('blue', 'cream', 'pink', 'teal', 'white')), '', rng)
+    elif kind == 'city':
+        for i in range(-6, 7):
+            h = rng.uniform(4, 9)
+            x = i * 1.5
+            box('City block', (x, 8 + rng.uniform(0, 2), h / 2), (1.3, 1.3, h), paint(rng.choice(('navy', 'gray', 'blue'))), .02)
+            for k in range(int(h / .8)):
+                if rng.random() < .6:
+                    box('Lit window', (x + rng.uniform(-.4, .4), 7.3, .5 + k * .8), (.25, .02, .3),
+                        paint('yellow', .2, 0, 2.5 if night else .5), 0)
+    elif kind == 'trees':
+        for i in range(-7, 8):
+            (pine if i % 2 else tree)(i * 1.3 + rng.uniform(-.3, .3), 5.5 + rng.uniform(0, 3), 'green', '', rng)
+    elif kind == 'hills':
+        for i in range(-3, 4):
+            ellipsoid('Hill', (i * 4.5, 14, -1), (4.5, 3, 3.4), paint('green', .95))
+    elif kind == 'sea':
+        box('Sea', (0, 12, -.1), (60, 18, .1), paint('teal', .1, .2, .3), 0)
+    elif kind == 'walls':  # a fortress or academy wall with towers behind the courtyard
+        for i in range(-6, 7):
+            box('Rampart', (i * 1.6, 7.5, 1.6), (1.6, 1.0, 3.2), paint('gray', .95), .02)
+            if i % 2:
+                box('Merlon', (i * 1.6, 7.5, 3.45), (.7, 1.0, .5), paint('gray', .95), .02)
+        for x in (-7.5, 7.5):
+            disk('Watch tower', (x, 8.5, 3), 1.2, 6, paint('cream', .9), vertices=12)
+            box('Tower roof', (x, 8.5, 6.3), (2.6, 2.6, .6), paint(rng.choice(('red', 'navy')), .8), .05)
+        for i in range(-3, 4):
+            box('Wall banner', (i * 3.2, 6.95, 2.2), (.6, .03, 1.2), paint(rng.choice(('red', 'navy', 'gold')), .9))
+    elif kind == 'yard':  # corrugated fence, a crane and junk silhouettes
+        for i in range(-8, 9):
+            box('Corrugated sheet', (i * 1.2, 7, 1.2), (1.18, .08, 2.4), paint(('gray', 'brown', 'orange')[i % 3], .8, .5))
+        rod('Crane mast', (4.5, 9, 0), (4.5, 9, 7), .35, paint('yellow', .6, .4))
+        rod('Crane arm', (4.5, 9, 6.8), (-1.5, 9, 6.2), .25, paint('yellow', .6, .4))
+        rod('Crane cable', (-1.2, 9, 6.2), (-1.2, 9, 3.6), .03, paint('black'))
+        box('Crane magnet', (-1.2, 9, 3.5), (.9, .9, .25), paint('black', .5, .7))
+        for i in range(-5, 6):
+            h = rng.uniform(1.4, 3.2)
+            box('Junk heap', (i * 1.9, 9.5 + rng.uniform(0, 1.5), h / 2), (1.8, 1.4, h), paint(rng.choice(('brown', 'gray', 'orange')), .9, .3), .1)
+    elif kind == 'ruins':  # broken buildings after the attack, smoke columns
+        for i in range(-4, 5):
+            h = rng.uniform(2.0, 6.0)
+            box('Broken building', (i * 2.6, 8 + rng.uniform(0, 1), h / 2), (2.2, 1.6, h), paint(rng.choice(('gray', 'cream', 'brown')), .95), .02)
+            box('Broken top', (i * 2.6 + .5, 7.95, h - .2), (1.0, 1.7, .7), paint('black', .95), .02)
+        for x in (-3.5, 2.5):
+            for k in range(5):
+                ellipsoid('Smoke', (x + k * .25, 9, 4 + k * 1.1), (.9 + k * .2, .9, .7 + k * .15), paint('gray', .99))
+    elif kind == 'mountains':
+        for i in range(-3, 4):
+            peak = box('Mountain', (i * 6, 20, 2), (7, 7, 7), paint(rng.choice(('gray', 'navy', 'purple')), .95), 0)
+            peak.rotation_euler = (math.radians(45), math.radians(35), 0)
+            box('Snow cap', (i * 6, 19.2, 6.3), (2.2, 2.2, 1.0), paint('white', .9), .1)
+
+
+def build(spec, phase, seed):
+    """Build one story set. Returns True when it is enclosed (dimmer exterior lights)."""
+    rng = random.Random(seed)
+    night = phase == 'night'
+    interior = spec['kind'] == 'interior'
+    floor(spec['floor'], interior)
+    if interior:
+        shell(spec.get('walls') or 'cream', rng, spec.get('name', ''))
+    else:
+        backdrop(spec.get('backdrop', 'none'), night, rng)
+    used = set()
+    for piece in spec['pieces']:
+        builder = BUILDERS.get(piece['kind'])
+        spot = piece['spot']
+        if not builder:
+            continue
+        x, y = SPOTS[spot]
+        if interior and spot.startswith('far'):
+            x, y = x * .7, 2.4
+        if spot in used:
+            x += rng.uniform(-.5, .5)
+            y += .9
+        used.add(spot)
+        if interior and piece['kind'] in WALL_HUNG:
+            y = 2.92
+        before = set(bpy.data.objects)
+        builder(x, y, piece.get('color', 'wood'), piece.get('text', ''), rng)
+        for obj in set(bpy.data.objects) - before:
+            obj['piece'] = len(used)
+    if interior:
+        dress_room(spec, night, rng)
+    mood = spec.get('mood', 'warm')
+    tint ={'warm': (1, .7, .45), 'cool': (.55, .7, 1), 'neon': (.8, .3, 1), 'pastel': (1, .82, .86),
+            'gloomy': (.5, .55, .7)}[mood]
+    if interior:
+        area('Room light', (.3, .5, 3.0), (.3, .5, 0), 180 if not night else 110, tint, 2.5)
+    else:
+        sun = bpy.data.lights.new('Sun', 'SUN')
+        sun.energy = .25 if night else 3.2
+        sun.color = (.5, .6, 1) if night else tint
+        obj = bpy.data.objects.new('Sun', sun)
+        bpy.context.collection.objects.link(obj)
+        obj.rotation_euler = (math.radians(50), 0, math.radians(30))
+    return interior

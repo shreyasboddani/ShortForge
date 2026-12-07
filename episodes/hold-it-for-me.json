@@ -1,0 +1,353 @@
+{
+  "version": 2,
+  "title": "Hold It for Me",
+  "logline": "An apprentice trying to keep the last train on schedule learns who the station keeper is really asking it to wait for.",
+  "mode": "block_story",
+  "setting": "metro",
+  "seed": 4595,
+  "left": "Al",
+  "right": "Jo",
+  "shots": [
+    {"camera": "insert", "speaker": "narrator", "actor": "left", "action": "idle", "expression": "worried", "prop": "none", "sign": "NONE", "text": "This red marker can make the last train wait. I'm about to put it away.", "blocking": {"location": "concourse", "light": "night", "cast": "left", "object": "custom_a", "state": "changed", "sound": "room", "hold": 0.45, "seated": null}},
+    {"camera": "overhead", "speaker": "narrator", "actor": "left", "action": "look", "expression": "neutral", "prop": "none", "sign": "NONE", "text": "One woman is still sitting on the bench. She's here every night.", "blocking": {"location": "concourse", "light": "night", "cast": "both", "object": "none", "state": "rest", "sound": "room", "hold": 0.1, "seated": "right"}},
+    {"camera": "right", "speaker": "right", "actor": "right", "action": "idle", "expression": "worried", "prop": "none", "sign": "NONE", "text": "Hey, can you keep the red one out for me? Just another minute.", "blocking": {"location": "concourse", "light": "night", "cast": "right", "object": "none", "state": "rest", "sound": "room", "hold": 0.25, "seated": "right"}},
+    {"camera": "shoulder", "speaker": "left", "actor": "left", "action": "look", "expression": "worried", "prop": "none", "sign": "NONE", "text": "If it's still red at closing, I have to explain the delay. My name goes on the sheet.", "blocking": {"location": "concourse", "light": "night", "cast": "both", "object": "custom_a", "state": "changed", "sound": "room", "hold": 0.2, "seated": "right"}},
+    {"camera": "insert", "speaker": "narrator", "actor": "left", "action": "set_down", "expression": "neutral", "prop": "none", "sign": "NONE", "text": "I put the marker down. I don't even ask who she's waiting for.", "blocking": {"location": "concourse", "light": "night", "cast": "left", "object": "custom_a", "state": "rest", "sound": "room", "hold": 0.32, "seated": null}},
+    {"camera": "wide", "speaker": "narrator", "actor": "left", "action": "look", "expression": "worried", "prop": "none", "sign": "NONE", "text": "I can see the bus stop from here. Nobody's coming down the hill.", "blocking": {"location": "street", "light": "night", "cast": "left", "object": "none", "state": "rest", "sound": "room", "hold": 0.3, "seated": null}},
+    {"camera": "low", "speaker": "right", "actor": "right", "action": "look", "expression": "worried", "prop": "none", "sign": "NONE", "text": "It's not for someone coming down the hill. Can you just listen for a second?", "blocking": {"location": "street", "light": "night", "cast": "both", "object": "none", "state": "rest", "sound": "room", "hold": 0.3, "seated": null}},
+    {"camera": "left", "speaker": "narrator", "actor": "left", "action": "shake", "expression": "worried", "prop": "none", "sign": "NONE", "text": "Her name is Jo. She knows mine too. That makes it worse when I tell her no.", "blocking": {"location": "street", "light": "night", "cast": "left", "object": "none", "state": "rest", "sound": "room", "hold": 0.25, "seated": null}},
+    {"camera": "wide", "speaker": "narrator", "actor": "left", "action": "idle", "expression": "neutral", "prop": "none", "sign": "NONE", "text": "The relay room is still lit. I've got time to get one clean shift next to my name.", "blocking": {"location": "signal_room", "light": "night", "cast": "empty", "object": "none", "state": "rest", "sound": "room", "hold": 0.25, "seated": null}},
+    {"camera": "two", "speaker": "narrator", "actor": "right", "action": "set_down", "expression": "surprised", "prop": "none", "sign": "NONE", "text": "Jo sets a green clip down between us. They give you one when you can run the board alone.", "blocking": {"location": "signal_room", "light": "night", "cast": "both", "object": "custom_b", "state": "rest", "sound": "room", "hold": 0.2, "seated": null}},
+    {"camera": "insert", "speaker": "narrator", "actor": "left", "action": "pick_up", "expression": "surprised", "prop": "none", "sign": "NONE", "text": "It's mine. I've spent six months asking about it. I've never even held one.", "blocking": {"location": "signal_room", "light": "night", "cast": "left", "object": "custom_b", "state": "rest", "sound": "room", "hold": 0.42, "seated": null}},
+    {"camera": "shoulder", "speaker": "right", "actor": "right", "action": "look", "expression": "neutral", "prop": "none", "sign": "NONE", "text": "I run the board tomorrow. I was going to ask them to put you next to me.", "blocking": {"location": "signal_room", "light": "night", "cast": "both", "object": "none", "state": "rest", "sound": "room", "hold": 0.23, "seated": null}},
+    {"camera": "left", "speaker": "narrator", "actor": "left", "action": "look", "expression": "worried", "prop": "none", "sign": "NONE", "text": "I think she's trying to make me feel better. Then I see how long it takes her to look at me.", "blocking": {"location": "signal_room", "light": "night", "cast": "left", "object": "custom_b", "state": "rest", "sound": "room", "hold": 0.25, "seated": null}},
+    {"camera": "wide", "speaker": "narrator", "actor": "left", "action": "walk", "expression": "neutral", "prop": "none", "sign": "NONE", "text": "We go up to the roof. I need a second before I can look her in the eye.", "blocking": {"location": "rooftop", "light": "night", "cast": "both", "object": "none", "state": "rest", "sound": "footsteps", "hold": 0.24, "seated": null}},
+    {"camera": "right", "speaker": "right", "actor": "right", "action": "idle", "expression": "worried", "prop": "none", "sign": "NONE", "text": "I see you check that last train every night. Where do you think I go when I get off here?", "blocking": {"location": "rooftop", "light": "night", "cast": "right", "object": "none", "state": "rest", "sound": "room", "hold": 0.25, "seated": null}},
+    {"camera": "low", "speaker": "narrator", "actor": "left", "action": "ponder", "expression": "worried", "prop": "none", "sign": "NONE", "text": "I don't know. It never occurs to me to ask what you do after work.", "blocking": {"location": "rooftop", "light": "night", "cast": "left", "object": "none", "state": "rest", "sound": "room", "hold": 0.3, "seated": null}},
+    {"camera": "two", "speaker": "right", "actor": "right", "action": "look", "expression": "neutral", "prop": "none", "sign": "NONE", "text": "Home. Same as you. You don't get on because you're scared they'll say you left early.", "blocking": {"location": "rooftop", "light": "night", "cast": "both", "object": "none", "state": "rest", "sound": "room", "hold": 0.25, "seated": null}},
+    {"camera": "left", "speaker": "narrator", "actor": "left", "action": "nod", "expression": "surprised", "prop": "none", "sign": "NONE", "text": "She's asking them to hold it for me. I'm so busy keeping time I nearly miss my own train.", "blocking": {"location": "rooftop", "light": "night", "cast": "left", "object": "none", "state": "rest", "sound": "room", "hold": 0.45, "seated": null}},
+    {"camera": "follow", "speaker": "narrator", "actor": "left", "action": "run", "expression": "worried", "prop": "none", "sign": "NONE", "text": "I go back down. I can't give her that time back, but I can stop pretending I don't need it.", "blocking": {"location": "concourse", "light": "night", "cast": "left", "object": "none", "state": "rest", "sound": "footsteps", "hold": 0.29, "seated": null}},
+    {"camera": "insert", "speaker": "narrator", "actor": "left", "action": "pick_up", "expression": "neutral", "prop": "none", "sign": "NONE", "text": "My hand finds the marker right where I put it. I don't wait for her to ask again.", "blocking": {"location": "concourse", "light": "night", "cast": "left", "object": "custom_a", "state": "rest", "sound": "room", "hold": 0.2, "seated": null}},
+    {"camera": "low", "speaker": "narrator", "actor": "left", "action": "carry", "expression": "happy", "prop": "none", "sign": "NONE", "text": "I take the red marker with me. My name can go on the delay.", "blocking": {"location": "concourse", "light": "night", "cast": "left", "object": "custom_a", "state": "changed", "sound": "chime", "hold": 0.3, "seated": null}},
+    {"camera": "right", "speaker": "right", "actor": "right", "action": "idle", "expression": "surprised", "prop": "none", "sign": "NONE", "text": "You're going to tell them you got on the train?", "blocking": {"location": "concourse", "light": "night", "cast": "right", "object": "none", "state": "rest", "sound": "room", "hold": 0.22, "seated": "right"}},
+    {"camera": "two", "speaker": "left", "actor": "left", "action": "sit", "expression": "happy", "prop": "none", "sign": "NONE", "text": "Yeah. But first I'm going to sit with you for the whole minute.", "blocking": {"location": "concourse", "light": "night", "cast": "both", "object": "none", "state": "rest", "sound": "room", "hold": 0.45, "seated": "right"}},
+    {"camera": "overhead", "speaker": "none", "actor": "left", "action": "idle", "expression": "happy", "prop": "none", "sign": "NONE", "text": "", "blocking": {"location": "concourse", "light": "night", "cast": "both", "object": "none", "state": "rest", "sound": "room", "hold": 2.1, "seated": "both"}}
+  ],
+  "design": {
+    "props": [
+      {
+        "slot": "custom_a",
+        "name": "Last train stop marker",
+        "pieces": [
+          {
+            "shape": "box",
+            "position": [
+              0,
+              0,
+              0.19
+            ],
+            "size": [
+              0.23,
+              0.2,
+              0.35
+            ],
+            "color": "ink",
+            "changed_color": null
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              0,
+              0,
+              0.55
+            ],
+            "size": [
+              0.5,
+              0.5,
+              0.29
+            ],
+            "color": "brass",
+            "changed_color": null
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              0,
+              0,
+              0.72
+            ],
+            "size": [
+              0.39,
+              0.39,
+              0.048
+            ],
+            "color": "paint",
+            "changed_color": "red"
+          },
+          {
+            "shape": "box",
+            "position": [
+              0,
+              0.035,
+              0.756
+            ],
+            "size": [
+              0.235,
+              0.032,
+              0.025
+            ],
+            "color": "cream",
+            "changed_color": null
+          },
+          {
+            "shape": "box",
+            "position": [
+              0,
+              -0.065,
+              0.75
+            ],
+            "size": [
+              0.12,
+              0.027,
+              0.025
+            ],
+            "color": "cream",
+            "changed_color": null
+          }
+        ]
+      },
+      {
+        "slot": "custom_b",
+        "name": "Green relay board clip",
+        "pieces": [
+          {
+            "shape": "box",
+            "position": [
+              0,
+              0,
+              0.1
+            ],
+            "size": [
+              0.46,
+              0.28,
+              0.16
+            ],
+            "color": "green",
+            "changed_color": null
+          },
+          {
+            "shape": "box",
+            "position": [
+              0,
+              -0.05,
+              0.211
+            ],
+            "size": [
+              0.38,
+              0.106,
+              0.08
+            ],
+            "color": "brass",
+            "changed_color": null
+          },
+          {
+            "shape": "box",
+            "position": [
+              0.17,
+              0,
+              0.237
+            ],
+            "size": [
+              0.135,
+              0.3,
+              0.07
+            ],
+            "color": "ink",
+            "changed_color": null
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              -0.136,
+              0.035,
+              0.211
+            ],
+            "size": [
+              0.105,
+              0.105,
+              0.082
+            ],
+            "color": "cream",
+            "changed_color": null
+          }
+        ]
+      }
+    ],
+    "sets": [
+      {
+        "location": "signal_room",
+        "name": "Out-of-service relay with a missing lamp",
+        "placement": "background_right",
+        "pieces": [
+          {
+            "shape": "box",
+            "position": [
+              0,
+              0,
+              0.42
+            ],
+            "size": [
+              0.98,
+              0.43,
+              0.78
+            ],
+            "color": "wood",
+            "changed_color": null
+          },
+          {
+            "shape": "box",
+            "position": [
+              0,
+              -0.28,
+              1.04
+            ],
+            "size": [
+              0.91,
+              0.15,
+              0.48
+            ],
+            "color": "ink",
+            "changed_color": null
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              -0.25,
+              -0.35,
+              1.09
+            ],
+            "size": [
+              0.29,
+              0.29,
+              0.21
+            ],
+            "color": "brass",
+            "changed_color": null
+          },
+          {
+            "shape": "sphere",
+            "position": [
+              0.24,
+              -0.37,
+              1
+            ],
+            "size": [
+              0.26,
+              0.18,
+              0.3
+            ],
+            "color": "red",
+            "changed_color": null
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              0.08,
+              0.13,
+              1.62
+            ],
+            "size": [
+              0.11,
+              0.11,
+              0.93
+            ],
+            "color": "ink",
+            "changed_color": null
+          }
+        ]
+      },
+      {
+        "location": "rooftop",
+        "name": "Two red towers beyond the yard",
+        "placement": "background_left",
+        "pieces": [
+          {
+            "shape": "box",
+            "position": [
+              -0.36,
+              0,
+              0.62
+            ],
+            "size": [
+              0.38,
+              0.43,
+              1.23
+            ],
+            "color": "paint",
+            "changed_color": null
+          },
+          {
+            "shape": "box",
+            "position": [
+              0.43,
+              0.18,
+              0.87
+            ],
+            "size": [
+              0.31,
+              0.36,
+              1.64
+            ],
+            "color": "slate",
+            "changed_color": null
+          },
+          {
+            "shape": "sphere",
+            "position": [
+              -0.36,
+              0,
+              1.31
+            ],
+            "size": [
+              0.16,
+              0.16,
+              0.18
+            ],
+            "color": "gold",
+            "changed_color": null
+          },
+          {
+            "shape": "sphere",
+            "position": [
+              0.43,
+              0.18,
+              1.75
+            ],
+            "size": [
+              0.15,
+              0.15,
+              0.19
+            ],
+            "color": "red",
+            "changed_color": null
+          },
+          {
+            "shape": "box",
+            "position": [
+              0,
+              0.19,
+              0.35
+            ],
+            "size": [
+              0.82,
+              0.28,
+              0.7
+            ],
+            "color": "wood",
+            "changed_color": null
+          }
+        ]
+      }
+    ]
+  }
+}

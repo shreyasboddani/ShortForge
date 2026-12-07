@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "Two Tickets Home",
+  "logline": "A courier tries to send a tin bird on the lost-property train and learns what his sister actually wanted returned.",
+  "mode": "block_story",
+  "setting": "station",
+  "seed": 27,
+  "left": "Kit",
+  "right": "Vera",
+  "shots": [
+    {"camera": "wide", "speaker": "narrator", "actor": "left", "action": "ponder", "expression": "worried", "prop": "bird", "sign": "LOST & FOUND", "text": "The last train at Alder Station only carried lost things."},
+    {"camera": "insert", "speaker": "left", "actor": "left", "action": "offer", "expression": "worried", "prop": "bird", "sign": "LOST & FOUND", "text": "One ticket. For my sister's bird."},
+    {"camera": "right", "speaker": "right", "actor": "right", "action": "ponder", "expression": "neutral", "prop": "bird", "sign": "LOST & FOUND", "text": "How long has it been missing?"},
+    {"camera": "left", "speaker": "left", "actor": "left", "action": "shake", "expression": "worried", "prop": "bird", "sign": "LOST & FOUND", "text": "It's never been missing. I hid it so she'd have a reason to come back."},
+    {"camera": "two", "speaker": "right", "actor": "right", "action": "press", "expression": "neutral", "prop": "bird", "sign": "LOST & FOUND", "text": "Every Friday, she bought a seat on the way home. An extra seat."},
+    {"camera": "left", "speaker": "left", "actor": "left", "action": "nod", "expression": "surprised", "prop": "bird", "sign": "LOST & FOUND", "text": "For the bird?"},
+    {"camera": "right", "speaker": "right", "actor": "right", "action": "offer", "expression": "happy", "prop": "ticket", "sign": "LOST & FOUND", "text": "For you, kid. The bird can sit on your lap."},
+    {"camera": "insert", "speaker": "narrator", "actor": "left", "action": "idle", "expression": "happy", "prop": "ticket", "sign": "LOST & FOUND", "text": "She'd even saved me the window."}
+  ]
+}

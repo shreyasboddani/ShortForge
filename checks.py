@@ -1,0 +1,361 @@
+"""Three local checks before the full render, so an unattended batch fixes its own mistakes.
+
+1. Set check (text model): does every set look like the place its lines describe? Wrong pieces or backdrop are
+   replaced from the block kit.
+2. Shot check (text model, up to three rounds): does every shot show the right person, action, prop and monster
+   for its line? Fixes are applied only where they agree with the words of the line.
+3. Stills check (local vision model, up to three rounds): quick preview stills of every shot are compared with
+   their lines; a shot with a missing person or monster, a blocked lens or a black frame gets a new camera and
+   is checked again.
+
+Every check is best effort: when a model is missing, slow or returns nonsense, the story goes on unchanged.
+"""
+
+import json
+import re
+import typing
+from base64 import b64encode
+from io import BytesIO
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+import writer as W
+from story import ART_MODEL, Episode, KitPiece, ollama
+
+ACTIONS = typing.get_args(W.Beat.model_fields['action'].annotation)
+CAMERAS = ('wide', 'two', 'left', 'right', 'insert', 'overhead', 'low', 'shoulder', 'follow')
+BACKDROPS = ('houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains', 'none')
+HANDLING = ('give', 'pick_up', 'set_down', 'carry', 'press')
+
+
+# ---------------------------------------------------------------------------------------------- 1. sets
+class SetFix(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    set: int
+    problem: Annotated[str, Field(max_length=160)]
+    name: Annotated[str, Field(max_length=44)] | None = None
+    pieces: Annotated[list[KitPiece], Field(min_length=3, max_length=7)] | None = None
+    backdrop: Literal[BACKDROPS] | None = None
+
+
+class SetReview(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    fixes: list[SetFix]
+
+
+SET_CHECK = """You are the art director checking the sets of a short animated film made of blocky toy figures before
+it is filmed. Each set lists the lines filmed there, its block-kit pieces and, outdoors, its backdrop.
+Flag a set only when it would look wrong or generic for its lines: a scrapyard with houses and a mailbox, an
+armory with a sofa, a battle with no damage, a classroom with no desks, a place that looks like every other set.
+For a flagged set give the 4 to 7 pieces that make it right (the most important first) and, outdoors, the
+backdrop. houses, car and mailbox belong only on a home street. Return an empty list when every set fits."""
+
+
+def check_sets(model, beats, production, budget, say=print, rounds=2):
+    sets = [s.model_dump() for s in production.sets]
+    ends = [s['first_line'] for s in sets[1:]] + [len(beats) + 1]
+    for round_number in range(rounds):
+        listing = [{'set': k + 1, 'name': s['name'], 'kind': s['kind'], 'backdrop': s['backdrop'],
+                    'pieces': [p['kind'] for p in s['pieces']],
+                    'lines': ' '.join(beats[(s['first_line'] or 1) - 1:(end or 1) - 1])[:400]}
+                   for k, (s, end) in enumerate(zip(sets, ends))]
+        try:
+            data = W.chat(model, [{'role': 'system', 'content': SET_CHECK},
+                                  {'role': 'user', 'content': json.dumps({'sets': listing}, ensure_ascii=False)}],
+                          budget, SetReview.model_json_schema(), temperature=.2, predict=2500)
+            fixes = SetReview.model_validate(data).fixes
+        except (ValueError, KeyError, TypeError, RuntimeError, OSError) as error:
+            say(f'Set check skipped · {str(error)[:100]}')
+            break
+        changed = 0
+        for fix in fixes:
+            if not 1 <= fix.set <= len(sets):
+                continue
+            item = sets[fix.set - 1]
+            if fix.name and fix.name.strip():
+                item['name'] = fix.name.strip()[:44]
+            if fix.pieces:
+                keep = {p['kind']: p for p in item['pieces']}
+                item['pieces'] = [keep.get(kind) or {'kind': kind, 'spot': '', 'color': 'wood', 'text': ''}
+                                  for kind in dict.fromkeys(fix.pieces)]
+            if fix.backdrop and item['kind'] == 'exterior':
+                item['backdrop'] = fix.backdrop
+            changed += 1
+        if changed:
+            firsts = [s['first_line'] for s in sets]
+            sets = W.sanitize_sets(sets)
+            for item, first in zip(sets, firsts):
+                item['first_line'] = first
+        say(f'Set check {round_number + 1}/{rounds}: {changed} set{"s" if changed != 1 else ""} redressed')
+        if not changed:
+            break
+    return production.model_copy(update={'sets': [W.StorySet.model_validate(s) for s in sets]})
+
+
+# ---------------------------------------------------------------------------------------------- 2. shots
+class ShotFix(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    shot: int
+    problem: Annotated[str, Field(max_length=160)]
+    on_screen: Literal['narrator', 'other', 'both'] | None = None
+    action: Literal[ACTIONS] | None = None
+    prop_shown: bool | None = None
+    monster_shown: bool | None = None
+
+
+class ShotReview(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    fixes: list[ShotFix]
+
+
+SHOT_CHECK = """You are the script supervisor of a narrated short film. Every shot must show what its line says.
+The narrator says "I"; the other person is named. Check each shot's on_screen people, what the focus person is
+doing, whether the hero prop is shown and whether the monster is shown.
+Flag only clear mistakes: the wrong person or a missing person, a doing that contradicts the line (sitting when
+the line runs), the hero prop shown on a line about some other object or missing when the line handles it, the
+monster missing on a line where it attacks or shown on a line it is not in. For each mistake give only the
+fields that fix it. Return an empty list when every shot fits."""
+
+
+def describe(i, shot, production, sets, creature):
+    b = shot['blocking']
+    names = {'left': production.lead, 'right': production.other}
+    on = ('a townsperson' if b.get('featured') is not None else
+          {'left': names['left'], 'right': names['right'], 'both': f"{names['left']} and {names['right']}",
+           'empty': 'nobody'}[b['cast']])
+    item = {'shot': i + 1, 'line': shot['text'], 'place': sets.get(b['location'], b['location']), 'on_screen': on,
+            'focus': names.get(shot['actor']), 'doing': shot['action'], 'prop_shown': b['object'] != 'none'}
+    if creature:
+        item['monster_shown'] = b.get('creature', 'none') != 'none'
+    return item
+
+
+def apply_shot_fixes(shots, fixes, production, prop_ready, creature, anime):
+    """Apply what the words of the line back up; the model never overrides them."""
+    other_re = re.compile(rf"\b(?:{re.escape(production.other)}|he|him|his|she|her)\b", re.I)
+    applied = 0
+    for fix in fixes:
+        i = fix.shot - 1
+        if not 0 <= i < len(shots) or not shots[i]['text'] or shots[i]['blocking'].get('featured') is not None:
+            continue
+        shot, b = shots[i], shots[i]['blocking']
+        text = W.plain(shot['text'])
+        me, them = bool(W.NARRATOR.search(text)), bool(other_re.search(text))
+        before = json.dumps(shot, sort_keys=True)
+        if fix.on_screen == 'narrator' and not them:
+            b['cast'], shot['actor'] = 'left', 'left'
+        elif fix.on_screen == 'other' and not me:
+            b['cast'], shot['actor'] = 'right', 'right'
+        elif fix.on_screen == 'both':
+            b['cast'] = 'both'
+        if fix.action and (anime or fix.action not in W.POWER_ACTIONS):
+            words = W.BODY_WORDS.get(fix.action)
+            if (not words or re.search(words, text, re.I)) and (fix.action not in HANDLING or b['object'] != 'none'
+                                                                or fix.prop_shown):
+                shot['action'] = fix.action
+        if fix.prop_shown is True and prop_ready and fix.action != 'give':
+            b['object'] = 'custom_a'
+        elif fix.prop_shown is False:
+            b['object'] = 'none'
+            shot['action'] = W.HANDS_WITHOUT_PROP.get(shot['action'], shot['action'])
+        names_it = W.CREATURE.search(text) or (creature and creature.get('name') and creature['name'] in text) or (
+            re.search(r'\bit\b', text, re.I) and W.DEFEATED.search(text))
+        if fix.monster_shown is False and names_it and b.get('creature', 'none') != 'none':
+            fix.monster_shown = None  # a line about the monster keeps it, whatever the model says
+        if fix.monster_shown is not None and creature:
+            earlier = [s['blocking'].get('creature', 'none') for s in shots[:i]]
+            beaten = 'still' in earlier or bool(W.DEFEATED.search(text))
+            b['creature'] = ('still' if beaten else 'attack') if fix.monster_shown else 'none'
+            if fix.monster_shown and shot['camera'] in ('left', 'right', 'shoulder', 'two', 'insert'):
+                shot['camera'] = 'low' if not i or shots[i - 1]['camera'] != 'low' else 'wide'
+        if b['cast'] != 'both' and shot['camera'] in ('shoulder', 'two'):
+            shot['camera'] = shot['actor']
+        if shot['camera'] == 'insert' and b['object'] == 'none':
+            shot['camera'] = shot['actor']
+        if b['cast'] in ('left', 'right'):
+            shot['actor'] = b['cast']
+        applied += json.dumps(shot, sort_keys=True) != before
+    W.trust_the_line(shots)
+    W.frame_actions(shots)
+    return applied
+
+
+def check_shots(model, shots, production, prop_ready, creature, anime, budget, say=print, rounds=3):
+    sets = {s.slot: s.name for s in production.sets}
+    for round_number in range(rounds):
+        listing = [describe(i, shot, production, sets, creature) for i, shot in enumerate(shots) if shot['text']]
+        context = {'narrator': production.lead, 'other_person': production.other,
+                   'hero_prop': production.hero_prop.name, 'monster': (creature or {}).get('name'), 'shots': listing}
+        try:
+            data = W.chat(model, [{'role': 'system', 'content': SHOT_CHECK},
+                                  {'role': 'user', 'content': json.dumps(context, ensure_ascii=False)}],
+                          budget, ShotReview.model_json_schema(), temperature=.2, predict=3000)
+            fixes = ShotReview.model_validate(data).fixes
+        except (ValueError, KeyError, TypeError, RuntimeError, OSError) as error:
+            say(f'Shot check skipped · {str(error)[:100]}')
+            break
+        applied = apply_shot_fixes(shots, fixes, production, prop_ready, creature, anime)
+        say(f'Shot check {round_number + 1}/{rounds}: {applied} shot{"s" if applied != 1 else ""} corrected')
+        if not applied:
+            break
+    return shots
+
+
+# ---------------------------------------------------------------------------------------------- 3. stills
+class StillCheck(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    shot: int
+    ok: bool
+    problem: Literal['none', 'wrong_person', 'missing_person', 'missing_prop', 'missing_monster', 'blocked_view',
+                     'too_dark', 'empty_frame', 'cut_off', 'other']
+    camera: Literal[CAMERAS] | None = None
+
+
+class StillLook(BaseModel):
+    """What the vision model sees in one still. It only reports what is in the picture; code decides what is
+    wrong, because a model asked to judge names or several images at once flagged nearly every good frame."""
+    model_config = ConfigDict(extra='forbid')
+
+    people: Annotated[int, Field(ge=0, le=9)]
+    monster_visible: bool
+    small_object_in_hand: bool
+    too_dark: bool
+    view_blocked: bool
+
+
+STILL_CHECK = """You look at one preview still from a short animated film made of blocky toy figures (square heads,
+jackets, simple faces) in a 3D set. Report only what you can see:
+- people: how many blocky toy people are visible at all (a head, a face or a body counts, even when cropped)
+- monster_visible: true if a large creature, beast, giant or blob (much bigger than the people) is visible
+- small_object_in_hand: true if someone visibly holds or shows a small object
+- too_dark: true only if the frame is so dark that the people or the place cannot be made out
+- view_blocked: true only if a large object right in front of the lens covers most of the frame"""
+
+
+def still_problems(look, shot, creature):
+    """Turn what the model saw into problems, compared with what the shot is meant to show."""
+    b = shot.blocking
+    wanted = {'left': 1, 'right': 1, 'both': 2, 'empty': 0}[b.cast]
+    found = []
+    if look.too_dark:
+        found.append('too_dark')
+    if look.view_blocked:
+        found.append('blocked_view')
+    if wanted and look.people == 0:
+        found.append('missing_person' if shot.camera != 'insert' else 'empty_frame')
+    elif wanted == 2 and look.people < 2 and shot.camera in ('two', 'wide', 'overhead', 'low'):
+        found.append('missing_person')
+    if creature and b.creature != 'none' and not look.monster_visible:
+        found.append('missing_monster')
+    if shot.camera == 'insert' and b.object != 'none' and not look.small_object_in_hand:
+        found.append('missing_prop')
+    return found
+
+
+def still_path(folder, index):
+    part = folder / f'shot-{index + 1:02}'
+    found = sorted(part.glob('frame-*.jpg'))
+    return found[-1] if found else None
+
+
+def new_camera(shot, check, used):
+    b = shot['blocking']
+    both = b['cast'] == 'both'
+    face = shot['actor'] if shot['actor'] in ('left', 'right') else 'left'
+    wanted = check.camera
+    options = {'missing_monster': ('low', 'wide', 'overhead'),
+               'missing_person': ('two', 'wide') if both else (face, 'wide'),
+               'wrong_person': (face, 'two' if both else 'wide'),
+               'missing_prop': ('insert', face) if b['object'] != 'none' else (face,),
+               'cut_off': ('wide', face), 'too_dark': ('wide', face, 'low'),
+               'blocked_view': ('wide', 'overhead', face), 'empty_frame': (face, 'two' if both else 'wide')}
+    for camera in ((wanted,) if wanted else ()) + options.get(check.problem, ('wide', face)):
+        if camera == shot['camera'] or camera in used:
+            continue
+        if camera in ('two', 'shoulder') and not both:
+            continue
+        if camera == 'insert' and b['object'] == 'none':
+            continue
+        if camera == 'follow' and shot['action'] not in ('walk', 'run', 'climb'):
+            continue
+        return camera
+    return None
+
+
+def look_at(path, limits):
+    """Ask the local vision model what one still shows (one image per call, so answers cannot swap shots)."""
+    from PIL import Image
+
+    with Image.open(path) as image, BytesIO() as encoded:
+        image.thumbnail((432, 768))
+        image.convert('RGB').save(encoded, format='JPEG', quality=85)
+        picture = b64encode(encoded.getvalue()).decode('ascii')
+    response = ollama('/api/chat', {
+        'model': ART_MODEL, 'format': StillLook.model_json_schema(), 'think': False, 'stream': False,
+        'keep_alive': '4m', 'options': {'num_ctx': 4096, 'num_predict': 120, 'temperature': 0},
+        'messages': [{'role': 'system', 'content': STILL_CHECK},
+                     {'role': 'user', 'content': 'Describe this still.', 'images': [picture]}]},
+        min(90, limits.check()))
+    return StillLook.model_validate_json(response['message']['content'])
+
+
+def check_stills(episode, folder, limits, say=print, rounds=3):
+    """Preview every shot, ask the local vision model what is wrong, fix the camera and look again. Returns the
+    (possibly revised) episode and short notes for the review page."""
+    from media import preview_episode
+
+    notes = []
+    todo = [i for i, shot in enumerate(episode.shots) if shot.text]
+    tried = {}
+    for round_number in range(rounds):
+        try:
+            preview_episode(episode, folder, limits, at=.42, size=(432, 768), samples=8,
+                            shots=[i + 1 for i in todo], progress=lambda *_: None)
+        except (ValueError, KeyError, OSError, RuntimeError) as error:
+            notes.append(f'Stills check could not render previews · {str(error)[:120]}')
+            break
+        flagged = []
+        for i in todo:
+            path = still_path(folder, i)
+            if not path:
+                continue
+            try:
+                look = look_at(path, limits)
+            except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
+                notes.append(f'Stills check stopped · {str(error)[:120]}')
+                return episode, notes
+            problems = still_problems(look, episode.shots[i], episode.creature)
+            if problems:
+                flagged.append(StillCheck(shot=i + 1, ok=False, problem=problems[0]))
+        plan = episode.model_dump()
+        fixed = []
+        for check in flagged:
+            i = check.shot - 1
+            shot = plan['shots'][i]
+            used = tried.setdefault(i, {shot['camera']})
+            if i == 0 and shot['action'] in ('idle', 'look', 'ponder'):
+                used.add('wide')  # the film never opens on a wide look (coverage_preflight)
+            camera = new_camera(shot, check, used)
+            if camera:
+                tried[i].add(camera)
+                notes.append(f'Shot {check.shot}: {check.problem.replace("_", " ")}, {shot["camera"]} to {camera}')
+                shot['camera'] = camera
+                if camera in ('left', 'right'):
+                    shot['actor'] = camera if plan['shots'][i]['blocking']['cast'] in (camera, 'both') else shot['actor']
+                fixed.append(i)
+        say(f'Stills check {round_number + 1}/{rounds}: {len(flagged)} flagged, {len(fixed)} reframed')
+        if not fixed:
+            break
+        try:
+            episode = Episode.model_validate(plan)
+        except ValueError as error:
+            notes.append(f'Stills check kept the old cameras · {str(error)[:100]}')
+            break
+        todo = fixed
+    return episode, notes

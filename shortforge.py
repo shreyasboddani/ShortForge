@@ -1,0 +1,249 @@
+"""Command-line entry point for offline ShortForge Studio."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import sys
+
+from media import HOME, PRESETS, configure_soundtrack, read_json, tool
+from story import BATCH_SIZES, DEFAULT_MODEL, DEFAULT_SECONDS, MODES, WORLDS, Episode, ollama
+from studio import adopt_pilots, brand_drafts, enqueue, export, get_job, jobs, pause, review, revise, run_batch, worker_lock
+
+
+def doctor():
+    print(f'ShortForge data directory: {HOME}')
+    print(f'{platform.platform()} · Python {platform.python_version()} · {os.cpu_count()} logical CPU threads')
+    for name in ('blender', 'ffmpeg', 'ffprobe', 'ollama'):
+        try:
+            executable = tool(name)
+            process = subprocess.run([executable, '--version' if name in ('blender', 'ollama') else '-version'],
+                                     capture_output=True, text=True, timeout=20, encoding='utf-8', errors='replace')
+            lines = (process.stdout or process.stderr).splitlines()
+            print(f'{name}: {lines[0] if lines else "unavailable"}')
+        except (OSError, subprocess.SubprocessError) as error:
+            print(f'{name}: {error}')
+    for portable in ('voices/kokoro-v1.0.int8.onnx', 'voices/voices-v1.0.bin', 'voice-alignment/model.bin'):
+        print(f'{portable}: {"ready" if (HOME / portable).is_file() else "missing"}')
+    try:
+        models = ollama('/api/tags').get('models', [])
+        print('Ollama local models: ' + (', '.join(model['name'] for model in models) or 'none installed'))
+    except OSError:
+        print('Ollama is stopped. ShortForge starts it as needed for local story generation.')
+    if os.name == 'nt':
+        query = ('$cpu=(Get-CimInstance Win32_Processor).Name; '
+                 '$gpu=(Get-CimInstance Win32_VideoController).Name -join ", "; '
+                 '$ram=(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB; '
+                 '"$cpu | $gpu | $([Math]::Round($ram,1)) GiB usable RAM"')
+        try:
+            machine = subprocess.run(['powershell.exe', '-NoProfile', '-Command', query], capture_output=True,
+                                     text=True, timeout=15, check=True)
+            print(machine.stdout.strip())
+        except (OSError, subprocess.SubprocessError):
+            print('Windows hardware counters unavailable.')
+
+
+def main():
+    parser = argparse.ArgumentParser(prog='shortforge')
+    sub = parser.add_subparsers(dest='action', required=True)
+    sub.add_parser('doctor', help='Check local dependencies')
+    sub.add_parser('status', help='List production jobs')
+    sub.add_parser('studio', help='Open the native desktop studio')
+    sub.add_parser('import-pilots', help='Import completed local production benchmarks')
+    bench = sub.add_parser('benchmark', help='Run local model or rendering benchmarks', add_help=False)
+    bench.add_argument('options', nargs=argparse.REMAINDER)
+    references = sub.add_parser('references', help='Analyze local reference videos')
+    references.add_argument('videos', type=Path, nargs='+')
+    music = sub.add_parser('soundtrack', help='Set the local MP3 used for new drafts')
+    music.add_argument('--attribution', help='Required music credit for both publishing destinations')
+    music.add_argument('mp3', type=Path)
+    remix_parser = sub.add_parser('remix', help='Replace the music on a finished cut and create a new review copy')
+    remix_parser.add_argument('job')
+    remix_parser.add_argument('--soundtrack', type=Path, help='Use a different local track for this review copy')
+    branding = sub.add_parser('watermark', help='Add Plot Misprint branding to finished drafts')
+    branding.add_argument('jobs', nargs='+')
+    connect = sub.add_parser('connect', help='Authorize an existing posting account')
+    connect.add_argument('platform', choices=('youtube', 'instagram'))
+    connect.add_argument('--credentials', type=Path, help='Downloaded Google Desktop OAuth client JSON')
+    connect.add_argument('--profile-id', help='Instagram professional account ID')
+
+    run = sub.add_parser('run', help='Write and render a finite batch')
+    run.add_argument('--count', type=int, choices=BATCH_SIZES, default=1)
+    run.add_argument('--mode', choices=MODES, default='block_story')
+    run.add_argument('--idea', default='')
+    run.add_argument('--script-file', type=Path)
+    run.add_argument('--seconds', type=int, default=DEFAULT_SECONDS)
+    run.add_argument('--model', default=DEFAULT_MODEL)
+    run.add_argument('--world', choices=tuple(WORLDS), help='Choose the first story world')
+    run.add_argument('--dry-run', action='store_true')
+    run.add_argument('--write-only', action='store_true', help='Save validated stories for review before rendering')
+    render = sub.add_parser('render', help='Render one or more validated local manifests')
+    render.add_argument('manifest', type=Path, nargs='+')
+    resume = sub.add_parser('resume', help='Resume a previous batch')
+    resume.add_argument('batch')
+    resume.add_argument('--model', help='Use an installed local model for unfinished scripts in this batch')
+    stop = sub.add_parser('pause', help='Pause a running batch')
+    stop.add_argument('batch')
+    for arg in (run, render):
+        arg.add_argument('--preset', choices=tuple(PRESETS), default='balanced')
+        arg.add_argument('--encoder', choices=('cpu', 'amf'), default='cpu')
+    for arg in (run, render, resume):
+        arg.add_argument('--max-minutes', type=float)
+
+    look = sub.add_parser('preview', help='Render one still per shot of a saved plan, with its narration, fast')
+    look.add_argument('job')
+    look.add_argument('--shots', type=int, nargs='+', help='Only these shot numbers')
+    look.add_argument('--at', type=float, default=.45, help='Where in each shot to take the still, 0 to 1')
+    look.add_argument('--samples', type=int, default=16)
+    restage_parser = sub.add_parser('restage', help='Re-stage a saved story with the current staging code')
+    restage_parser.add_argument('job')
+    inspect = sub.add_parser('show', help='Show a job and its technical QA')
+    inspect.add_argument('job')
+    decision = sub.add_parser('review', help='Record a manual review decision')
+    decision.add_argument('job')
+    decision.add_argument('decision', choices=('approved', 'rejected'))
+    revision = sub.add_parser('revise', help='Regenerate one shot')
+    revision.add_argument('job')
+    revision.add_argument('shot', type=int)
+    source = revision.add_mutually_exclusive_group()
+    source.add_argument('--shot-file', type=Path)
+    source.add_argument('--caption')
+    revision.add_argument('--max-minutes', type=float)
+    delivery = sub.add_parser('export', help='Export an approved draft')
+    delivery.add_argument('job')
+    delivery.add_argument('--destination', type=Path, default=HOME / 'exports')
+    delivery.add_argument('--dry-run', action='store_true')
+
+    args = parser.parse_args()
+    try:
+        if args.action == 'doctor':
+            doctor()
+        elif args.action == 'studio':
+            from desktop import launch
+
+            return launch()
+        elif args.action == 'status':
+            for row in jobs():
+                print(row['batch'], row['id'], row['status'], row['title'] or row['stage'], row['error'] or '')
+        elif args.action == 'show':
+            from studio import job_folder
+
+            row = get_job(args.job)
+            folder = job_folder(row['id'])
+            row['files'] = str(folder)
+            if (folder / 'qa.json').is_file():
+                row['qa'] = read_json(folder / 'qa.json')
+            print(json.dumps(row, indent=2, ensure_ascii=False))
+        elif args.action == 'preview':
+            from media import Limits, preview_episode
+            from studio import job_folder
+
+            folder = job_folder(get_job(args.job)['id'])
+            episode = Episode.model_validate(read_json(folder / 'episode.json'))
+            sheet, seconds = preview_episode(episode, folder / 'preview', Limits(), at=args.at,
+                                             samples=args.samples, shots=args.shots)
+            print(f'{sheet} ({seconds}s)')
+        elif args.action == 'restage':
+            import shutil
+
+            from media import Limits, save_json
+            from studio import history, job_folder, local_writer
+            from writer import restage
+
+            row = get_job(args.job)
+            folder = job_folder(row['id'])
+            report = read_json(folder / 'originality.json')
+            old = Episode.model_validate(read_json(folder / 'episode.json'))
+            limits = Limits(40 * 60)
+            with worker_lock(), local_writer(limits):
+                episode = restage(row['config']['model'], report, old.mode, row['config']['seconds'],
+                                  history(skip=row['id']),
+                                  limits.check, old.setting, print)
+            shutil.copy(folder / 'episode.json', folder / 'episode.before-restage.json')
+            episode = episode.model_copy(update={'seed': old.seed})
+            save_json(folder / 'episode.json', episode.model_dump())
+            print(f'{episode.title}: {len(episode.shots)} shots re-staged. Preview with: shortforge.py preview {row["id"]}')
+        elif args.action == 'pause':
+            pause(args.batch)
+        elif args.action == 'review':
+            review(args.job, args.decision)
+        elif args.action == 'export':
+            print(export(args.job, args.destination, args.dry_run))
+        elif args.action == 'import-pilots':
+            adopt_pilots()
+        elif args.action == 'benchmark':
+            import benchmark
+
+            sys.argv = [sys.argv[0], *args.options]
+            benchmark.main()
+        elif args.action == 'references':
+            from media import ROOT
+
+            return subprocess.call([sys.executable, str(ROOT / 'scripts/references.py'),
+                                    *(str(path) for path in args.videos)])
+        elif args.action == 'soundtrack':
+            with worker_lock():
+                print(configure_soundtrack(args.mp3, args.attribution))
+        elif args.action == 'remix':
+            from studio import remix
+
+            print(remix(args.job, args.soundtrack))
+        elif args.action == 'watermark':
+            brand_drafts(args.jobs)
+        elif args.action == 'connect':
+            from getpass import getpass
+
+            from publishing import check_instagram, connect, instagram_profiles, meta_app, save_meta_app
+
+            if args.platform == 'instagram':
+                # Hidden prompts: the secret and token go straight to the OS credential store, never on screen.
+                if not meta_app():
+                    save_meta_app(input('Meta App ID: '), getpass('Meta App Secret (hidden, App settings > Basic): '))
+                profiles = instagram_profiles(getpass('Meta User Token from Graph API Explorer (hidden): '))
+                chosen = next((p for p in profiles if p['id'] == args.profile_id), None) or (
+                    profiles[0] if len(profiles) == 1 else None)
+                if not chosen:
+                    raise ValueError('Several profiles found; rerun with --profile-id: ' +
+                                     ', '.join(f'{p["name"]} {p["id"]}' for p in profiles))
+                with worker_lock():
+                    account = connect('instagram', profile_id=chosen['id'], page_token=chosen['page_token'])
+                print(f'Connected Instagram account {account["name"]}.')
+                print(f'Meta verified publishing access for {check_instagram()}')
+            else:
+                with worker_lock():
+                    account = connect(args.platform, credentials_file=args.credentials, profile_id=args.profile_id)
+                print(f'Connected {args.platform.title()} account {account["name"]}.')
+        else:
+            if args.action == 'run':
+                script = args.script_file.read_text(encoding='utf-8-sig') if args.script_file else ''
+                if args.dry_run:
+                    print(json.dumps(dict(count=args.count, mode=args.mode, preset=args.preset,
+                                          model=args.model, target_seconds=args.seconds, encoder=args.encoder,
+                                          max_minutes=args.max_minutes), indent=2))
+                    return 0
+                batch = enqueue(args.count, args.mode, args.preset, args.model, args.idea,
+                                script, args.seconds, args.encoder, lead_world=args.world)
+            elif args.action == 'render':
+                batch = enqueue(preset=args.preset, encoder=args.encoder, manifests=tuple(
+                    Episode.model_validate(read_json(path)) for path in args.manifest
+                ))
+            elif args.action == 'revise':
+                batch = revise(args.job, args.shot, args.shot_file, args.caption)
+            else:
+                batch = args.batch
+            print(f'Batch {batch}', flush=True)
+            result = run_batch(batch, args.max_minutes, write_only=getattr(args, 'write_only', False),
+                               model_override=args.model if args.action == 'resume' else None)
+            for row in result:
+                print(row['id'], row['status'], row['title'] or '', row['error'] or '')
+            return int(any(row['status'] == 'failed' for row in result))
+    except (ValueError, OSError, RuntimeError) as error:
+        print(f'ShortForge: {error}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

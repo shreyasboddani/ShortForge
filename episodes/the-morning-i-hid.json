@@ -1,0 +1,335 @@
+{
+  "version": 2,
+  "title": "The Morning I Hid",
+  "logline": "When Mara hides her island’s pocket-sized sunrise to delay her brother’s departure, the dark harbor forces her to choose what it means to let him go.",
+  "mode": "block_story",
+  "setting": "coast",
+  "seed": 1984,
+  "left": "Mara",
+  "right": "Ellis",
+  "shots": [
+    {
+      "camera": "insert",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "close",
+      "expression": "worried",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "I hid the sunrise in a biscuit tin the morning my brother left.",
+      "blocking": {
+        "location": "kitchen",
+        "light": "night",
+        "cast": "left",
+        "object": "tin",
+        "state": "lit",
+        "sound": "latch",
+        "hold": 0.3
+      }
+    },
+    {
+      "camera": "overhead",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "idle",
+      "expression": "neutral",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "On Gull Island, dawn was the size of an apricot. It spent the night in our kitchen.",
+      "blocking": {
+        "location": "village",
+        "light": "memory",
+        "cast": "empty",
+        "object": "none",
+        "state": "rest",
+        "sound": "waves",
+        "hold": 0.25
+      }
+    },
+    {
+      "camera": "two",
+      "speaker": "narrator",
+      "actor": "right",
+      "action": "carry",
+      "expression": "happy",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "Ellis took it up the lighthouse every day. From the window, I'd count his steps until the island turned gold.",
+      "blocking": {
+        "location": "kitchen",
+        "light": "memory",
+        "cast": "both",
+        "object": "tin",
+        "state": "lit",
+        "sound": "room",
+        "hold": 0.28
+      }
+    },
+    {
+      "camera": "right",
+      "speaker": "right",
+      "actor": "right",
+      "action": "reach",
+      "expression": "happy",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "You can stop counting at the top. I'll take it from there.",
+      "blocking": {
+        "location": "tower",
+        "light": "memory",
+        "cast": "right",
+        "object": "tin",
+        "state": "lit",
+        "sound": "room",
+        "hold": 0.26
+      }
+    },
+    {
+      "camera": "left",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "look",
+      "expression": "worried",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "But that morning his good coat was gone from its hook. His ferry left as soon as the pier lights came on.",
+      "blocking": {
+        "location": "kitchen",
+        "light": "night",
+        "cast": "left",
+        "object": "none",
+        "state": "rest",
+        "sound": "room",
+        "hold": 0.22
+      }
+    },
+    {
+      "camera": "wide",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "walk",
+      "expression": "worried",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "I carried the tin out to the seawall. If morning never started, I thought, he couldn't leave.",
+      "blocking": {
+        "location": "village",
+        "light": "night",
+        "cast": "left",
+        "object": "tin",
+        "state": "closed",
+        "sound": "footsteps",
+        "hold": 0.35
+      }
+    },
+    {
+      "camera": "wide",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "idle",
+      "expression": "worried",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "Then the ferry bell rang. The sound came from the rocks, where there wasn't supposed to be a boat.",
+      "blocking": {
+        "location": "pier",
+        "light": "night",
+        "cast": "empty",
+        "object": "none",
+        "state": "rest",
+        "sound": "bell",
+        "hold": 0.48
+      }
+    },
+    {
+      "camera": "left",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "look",
+      "expression": "worried",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "Ellis stood at the dock. The lit windows slid past him.",
+      "blocking": {
+        "location": "pier",
+        "light": "night",
+        "cast": "both",
+        "object": "none",
+        "state": "rest",
+        "sound": "waves",
+        "hold": 0.36
+      }
+    },
+    {
+      "camera": "wide",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "run",
+      "expression": "worried",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "I ran for the tower. The sun rattled against my ribs the whole way.",
+      "blocking": {
+        "location": "cliff",
+        "light": "night",
+        "cast": "left",
+        "object": "tin",
+        "state": "closed",
+        "sound": "footsteps",
+        "hold": 0.38
+      }
+    },
+    {
+      "camera": "overhead",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "climb",
+      "expression": "worried",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "At the last landing, I got to twelve and lost count. I could hear the bell again.",
+      "blocking": {
+        "location": "tower",
+        "light": "night",
+        "cast": "left",
+        "object": "tin",
+        "state": "closed",
+        "sound": "bell",
+        "hold": 0.53
+      }
+    },
+    {
+      "camera": "left",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "ponder",
+      "expression": "worried",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "All this time I'd been trying to keep him home. Now I just needed him to see the shore.",
+      "blocking": {
+        "location": "tower",
+        "light": "night",
+        "cast": "left",
+        "object": "tin",
+        "state": "closed",
+        "sound": "hush",
+        "hold": 0.52
+      }
+    },
+    {
+      "camera": "insert",
+      "speaker": "none",
+      "actor": "left",
+      "action": "open",
+      "expression": "surprised",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "",
+      "blocking": {
+        "location": "tower",
+        "light": "night",
+        "cast": "left",
+        "object": "tin",
+        "state": "lit",
+        "sound": "chime",
+        "hold": 2.35
+      }
+    },
+    {
+      "camera": "wide",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "idle",
+      "expression": "neutral",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "The light touched the ferry first. It turned, and the rocks slipped past its windows.",
+      "blocking": {
+        "location": "pier",
+        "light": "dawn",
+        "cast": "empty",
+        "object": "none",
+        "state": "open",
+        "sound": "waves",
+        "hold": 0.5
+      }
+    },
+    {
+      "camera": "wide",
+      "speaker": "narrator",
+      "actor": "right",
+      "action": "wave",
+      "expression": "happy",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "Ellis waved until I couldn't see his hand. I waved for a little longer anyway.",
+      "blocking": {
+        "location": "pier",
+        "light": "dawn",
+        "cast": "both",
+        "object": "tin",
+        "state": "empty",
+        "sound": "waves",
+        "hold": 0.72
+      }
+    },
+    {
+      "camera": "insert",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "look",
+      "expression": "happy",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "His tin had dents from years of carrying it up. I put my thumb in the smallest one.",
+      "blocking": {
+        "location": "kitchen",
+        "light": "dawn",
+        "cast": "left",
+        "object": "tin",
+        "state": "empty",
+        "sound": "room",
+        "hold": 0.55
+      }
+    },
+    {
+      "camera": "overhead",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "climb",
+      "expression": "happy",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "The next morning I took the stairs again. This time, I counted out loud.",
+      "blocking": {
+        "location": "tower",
+        "light": "dawn",
+        "cast": "left",
+        "object": "tin",
+        "state": "lit",
+        "sound": "footsteps",
+        "hold": 0.35
+      }
+    },
+    {
+      "camera": "wide",
+      "speaker": "narrator",
+      "actor": "left",
+      "action": "idle",
+      "expression": "happy",
+      "prop": "none",
+      "sign": "NONE",
+      "text": "At twelve, the harbor turned gold. It was the first sunrise I'd lit all by myself.",
+      "blocking": {
+        "location": "cliff",
+        "light": "dawn",
+        "cast": "empty",
+        "object": "none",
+        "state": "lit",
+        "sound": "chime",
+        "hold": 1.3
+      }
+    }
+  ]
+}

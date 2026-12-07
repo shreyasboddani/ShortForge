@@ -1,0 +1,523 @@
+import re
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import writer
+
+FILLER = ' '.join(f'{name} waves at me.' for name in 'Ana Ben Cal Dee Eli Fay Gus Hal Ivy Jon Kai Lu Max Ned Oz Pia Quin Rex Sol Tia Uma Val Wes Xan Yuri Zed Abe Bo Cy Dot'.split())
+from story import Episode, coverage_preflight
+
+SCRIPT = (
+    "In this town, everyone has a number floating over their head that shows how many lies they told today. "
+    "Most people get a zero by lunch. The mayor sits at a nine before breakfast. My neighbor Mrs. Pike once hit "
+    "forty at her own wedding, and nobody went to the cake. My number has been zero my whole life, which sounds "
+    "great until you realize nobody believes a kid who can't lie. My brother Theo is the opposite. He's sixteen, "
+    "his number never drops below three, and he's the only person who has ever stuck up for me. Last night Theo "
+    "came home soaked, holding a brass key, and his number was zero for the first time ever. He wouldn't say where "
+    "he'd been. So this morning I followed him. He walked past the school, past the bakery with the blue awning, "
+    "and down to the old boathouse by the lake. Inside, there were boxes stacked to the ceiling, every one labeled "
+    "with a name from our street. I opened the one with my name. It was full of birthday cards I never got. Every "
+    "single one was from Mom. Theo stepped in behind me. \"She wrote you every year,\" he said. \"Dad told you she "
+    "forgot.\" I looked at the number over Theo's head. Still zero. All those lies he told every day were to keep "
+    "Dad from finding the cards. He wasn't the liar in our house. He was protecting the truth. I took the brass key "
+    "from his hand and locked the box. Then I looked up at my own number. For the first time in my life, it said one. "
+    "Because when Dad asks where we were today, I already know what I'm going to say."
+)
+
+
+def production():
+    sets = []
+    for i, (name, kind, floor) in enumerate((('Our kitchen', 'interior', 'wood'), ('Main street', 'exterior', 'street'),
+                                             ('Old boathouse', 'interior', 'wood'), ('Lake dock', 'exterior', 'sand'))):
+        sets.append({'slot': f'set_{i + 1}', 'name': name, 'kind': kind, 'floor': floor, 'walls': 'cream',
+                     'backdrop': 'houses' if kind == 'exterior' else 'none', 'mood': 'warm',
+                     'pieces': [{'kind': 'boxes', 'spot': 'center', 'color': 'brown', 'text': 'mom'}]})
+    return {'title': 'Zero Over Theo', 'logline': 'A kid who cannot lie follows their brother and finds hidden cards.',
+            'lead': 'Me', 'other': 'Theo',
+            'rule': {'kind': 'label', 'left': {'text': '0', 'color': 'white'}, 'right': {'text': '', 'color': 'red'},
+                     'crowd': {'text': '0', 'color': 'white'}, 'changed': {'text': '1', 'color': 'gold'}},
+            'cast_look': {'left': {'silhouette': 'cap', 'jacket': 'red'}, 'right': {'silhouette': 'cap', 'jacket': 'red'}},
+            'sets': sets, 'hero_prop': {'name': 'brass key', 'looks_like': 'a small brass key with a round bow'}}
+
+
+def scene_list(count, lines):
+    """A canned scene list: count sets spread over the lines, alternating inside and outside."""
+    inside = [{'kind': k, 'spot': spot, 'color': 'wood', 'text': ''}
+              for k, spot in (('table', 'center'), ('chair', 'back_left'), ('boxes', 'back_right'))]
+    outside = [{'kind': k, 'spot': spot, 'color': 'green', 'text': ''}
+               for k, spot in (('bench', 'center'), ('tree', 'back_left'), ('bush', 'back_right'))]
+    return {'sets': [{'name': f'Spot {i + 1}',
+                      'kind': 'interior' if i % 2 else 'exterior', 'floor': 'wood' if i % 2 else 'grass',
+                      'walls': 'cream', 'backdrop': 'houses', 'mood': 'warm', 'pieces': inside if i % 2 else outside}
+                     for i in range(count)]}
+
+
+def place_map(beats, names):
+    """A canned place map: the main places in four equal stretches."""
+    return {'lines': [{'place': names[min(len(names) - 1, i * len(names) // len(beats))], 'spot': f'spot {i % 3}'}
+                      for i in range(len(beats))]}
+
+
+def designer(first):
+    """Answer the place map first, then one set per scene the step asks for."""
+    replies = [first]
+
+    def answer(model, messages, budget, schema, **kwargs):
+        if replies:
+            return replies.pop()
+        wanted = schema['properties']['sets']['minItems']
+        return scene_list(wanted, wanted)
+    return answer
+
+
+class WriterTest(unittest.TestCase):
+    def test_split_beats_keeps_every_word_and_limits_length(self):
+        beats = writer.split_beats(SCRIPT, 120)
+        self.assertEqual(' '.join(beats).split(), SCRIPT.split())
+        self.assertTrue(all(len(b.split()) <= 29 for b in beats))
+        self.assertTrue(beats[0].startswith('In this town'))
+
+    def test_sanitize_repairs_model_slips(self):
+        data = writer.sanitize_production(production())
+        self.assertEqual(data['rule']['right']['text'], '0')
+        self.assertEqual(writer.caps('mom', 12), 'MOM')
+        self.assertIn('fridge', {p['kind'] for p in data['sets'][0]['pieces']})
+        self.assertGreaterEqual(len(data['sets'][0]['pieces']), 3)
+        self.assertNotEqual(data['cast_look']['left'], data['cast_look']['right'])
+        writer.Production.model_validate(data)
+
+    def test_any_storyboard_becomes_a_valid_long_episode(self):
+        beats = writer.split_beats(SCRIPT, 120)
+        prod = writer.Production.model_validate(writer.sanitize_production(production()))
+        # A lazy storyboard: same set, same camera, same action on every line.
+        board = [writer.Beat(set='set_1', light='day', cast='left', actor='left', action='look', camera='wide',
+                             expression='neutral', hero_prop_visible=False, townspeople=0, mark='shown')] * len(beats)
+        shots = writer.director_pass(beats, board, prod, prop_ready=True)
+        writer.enforce_coverage(shots)
+        episode = Episode.model_validate({
+            'version': 2, 'title': prod.title, 'logline': prod.logline, 'mode': 'block_story', 'setting': 'coast',
+            'seed': 1, 'left': prod.lead, 'right': prod.other, 'shots': shots,
+            'design': writer.design_any_prop(prod.hero_prop.name, prod.hero_prop.looks_like).model_dump(),
+            'cast_look': prod.cast_look.model_dump(), 'rule': prod.rule.model_dump(),
+            'sets': [s.model_dump() for s in prod.sets]})
+        self.assertGreaterEqual(len({s.blocking.location for s in episode.shots}), 4)
+        self.assertEqual(episode.shots[0].blocking.crowd, 4)
+        self.assertEqual(episode.shots[-1].speaker, 'none')
+        coverage_preflight(episode, 120)
+
+    def test_set_dresser_makes_places_recognizable(self):
+        sets = [{'slot': f'set_{i}', 'name': name, 'kind': kind, 'pieces': [
+            {'kind': 'signpost', 'spot': 'center', 'color': 'wood', 'text': ''},
+            {'kind': 'boxes', 'spot': 'center', 'color': 'wood', 'text': ''}]}
+            for i, (name, kind) in enumerate((('Our kitchen', 'interior'), ("Dad's attic", 'interior'),
+                                             ('Maple Street', 'exterior'), ('The hospital', 'interior')), 1)]
+        dressed = writer.dress_sets(sets)
+        kinds = [{p['kind'] for p in s['pieces']} for s in dressed]
+        self.assertIn('fridge', kinds[0])
+        self.assertIn('boxes', kinds[1])
+        self.assertIn('house', kinds[2])
+        self.assertIn('hospital_bed', kinds[3])
+        self.assertNotIn('signpost', kinds[0])
+        for s in dressed:
+            spots = [p['spot'] for p in s['pieces']]
+            self.assertEqual(len(spots), len(set(spots)))
+
+    def test_prop_handling_is_not_repeated(self):
+        beats = writer.split_beats(SCRIPT, 120)
+        prod = writer.Production.model_validate(writer.sanitize_production(production()))
+        board = [writer.Beat(set=f'set_{1 + i * 4 // len(beats)}', light='day', cast='both', actor='left',
+                             action=('pick_up', 'set_down')[i % 2], camera=('two', 'insert')[i % 2],
+                             expression='neutral', hero_prop_visible=True, townspeople=0, mark='shown')
+                 for i in range(len(beats))]
+        shots = writer.director_pass(beats, board, prod, prop_ready=True)
+        actions = [s['action'] for s in shots]
+        self.assertLessEqual(actions.count('pick_up'), 1)
+        self.assertLessEqual(actions.count('set_down'), 1)
+        self.assertFalse(any(a in writer.HANDLING_LIMITS and b in writer.HANDLING_LIMITS
+                             for a, b in zip(actions, actions[1:])))
+
+    def test_every_shot_shows_what_its_line_says(self):
+        prod = writer.Production.model_validate(writer.sanitize_production(production()))
+        lines = ['In this town, everyone wears the number of lies they told.',
+                 'At the bus stop, Leo’s 4 bobs as he drops his sketchbook.',
+                 'My neighbor’s kid hums until his 2 flickers.',
+                 'My number is always 0.',
+                 'Every Sunday, Theo fixes the porch.',
+                 'I sit alone on the steps.',
+                 'Under the mat I see a brass key.']
+        board = [writer.Beat(set='set_1', light='day', cast='both', actor='left', action='pick_up',
+                             camera='insert', expression='neutral', hero_prop_visible=False, townspeople=0,
+                             mark='shown')] * len(lines)
+        shots = writer.director_pass(lines, board, prod, prop_ready=True)
+        self.assertEqual(shots[1]['blocking']['featured'], '4')  # curly apostrophe still names Leo
+        self.assertEqual(shots[2]['blocking']['featured'], '2')  # "my neighbor's kid" is still the town
+        self.assertIsNone(shots[3]['blocking'].get('featured'))
+        self.assertEqual(shots[4]['actor'], 'right')  # Theo leads his own line
+        self.assertNotIn('insert', [s['camera'] for s in shots[:6]])  # no close-up of a prop nobody mentions
+        self.assertEqual(shots[6]['camera'], 'insert')
+        self.assertNotIn(shots[6]['action'], ('pick_up', 'set_down'))
+        self.assertTrue(writer.other_leads('"I just wanted you to win," he says.', 'Theo', True))
+        self.assertFalse(writer.other_leads('"Tryouts are next week," I tell him.', 'Theo', True))
+        self.assertTrue(writer.other_leads('He looks up, and his mark is 9.', 'Theo', True))
+        self.assertFalse(writer.other_leads('He drops his sketchbook.', 'Theo', False))
+        writer.enforce_coverage(shots)
+        self.assertFalse(any(s['camera'] in ('left', 'right') and s['action'] in ('pick_up', 'set_down', 'reach')
+                             for s in shots))
+
+    def test_the_right_object_and_the_right_person(self):
+        prod = writer.Production.model_validate(writer.sanitize_production(production()))
+        lines = ['In this town, everyone wears the number of lies they told.',
+                 'The postman glows 3 as he rides past.',
+                 'I find an old ledger on the shelf.',  # not the key
+                 'I go to the scrapyard alone.',  # the storyboard puts Theo here
+                 'In a heartbeat, it turns to dust.',  # nobody named: keeps the narrator
+                 'Theo hands me the brass key.',
+                 'I drape a heavy chain over the gate.']
+        board = [writer.Beat(set='set_1', light='day', cast='right', actor='right', action='carry',
+                             camera='wide', expression='neutral', hero_prop_visible=True, townspeople=0,
+                             mark='shown')] * len(lines)
+        shots = writer.director_pass(lines, board, prod, prop_ready=True)
+        self.assertIsNotNone(shots[1]['blocking'].get('featured'))  # a postman is a townsperson, not Theo
+        self.assertEqual([s['blocking']['object'] for s in shots[2:7]], ['none', 'none', 'none', 'custom_a', 'none'])
+        self.assertEqual([(s['actor'], s['blocking']['cast']) for s in (shots[3], shots[4], shots[6])],
+                         [('left', 'left')] * 3)
+        self.assertNotIn(shots[2]['action'], ('carry', 'give', 'pick_up', 'set_down', 'press'))
+        self.assertEqual(writer.prop_nouns('rusted iron ring'), ['ring'])
+        self.assertEqual(writer.prop_nouns('broken_stopwatch'), ['stopwatch'])
+        self.assertEqual(writer.prop_nouns("Dad's ring of keys"), ['ring'])
+        from story import PROP_RECIPES, design_any_prop
+        for words, _ in PROP_RECIPES:  # every recipe builds a valid prop
+            self.assertTrue(design_any_prop(re.sub(r'[^a-z ]', ' ', words.split('|')[0]).strip() or 'ring', '').props)
+
+    def test_sets_are_cut_on_scene_boundaries(self):
+        prod = writer.Production.model_validate(writer.sanitize_production(production()))
+        names = [x.name for x in prod.sets]  # Our kitchen, Main street, Old boathouse, Lake dock
+        beats = ['In this town, everyone wears the number of lies they told.', 'On Main Street, the baker glows 3.',
+                 'Back in our kitchen, Theo makes toast.', 'He hums to himself.', 'I watch him butter it.',
+                 'He never lies to me.', 'Then his number flickers.', 'He grabs his coat.',
+                 'I follow him to the old boathouse.', 'The door creaks.', 'Inside, he lifts a loose board.',
+                 'There is a box of cards.', 'Each card has my name.', 'He sees me watching.',
+                 'We walk out onto the lake dock.', 'He sits on the edge.', 'I sit next to him.',
+                 'He tells me the truth.', 'My number stays at zero.', 'His drops to nothing.']
+        # The model puts the walk to the boathouse and the dock one line late; the named place wins.
+        labels = ([names[1]] * 2 + [names[0]] * 7 + [names[2]] * 6 + [names[3]] * 5)
+        reply = {'lines': [{'place': place, 'spot': f'spot {i}'} for i, place in enumerate(labels)]}
+        with mock.patch.object(writer, 'chat', side_effect=designer(reply)):
+            staged = writer.break_into_sets('m', beats, prod, lambda: 600)
+        starts = [x.first_line for x in staged.sets]
+        self.assertGreaterEqual(len(staged.sets), 15)
+        self.assertEqual(starts, sorted(set(starts)))
+        self.assertTrue({1, 3, 9, 15} <= set(starts))  # a new set exactly where the story moves
+        kitchen = [x for x in staged.sets if 3 <= x.first_line < 9 and x.kind == 'interior']
+        self.assertTrue(kitchen and all(x.floor == prod.sets[0].floor for x in kitchen))  # one place, one look
+        with mock.patch.object(writer, 'chat', side_effect=RuntimeError('offline')):
+            staged = writer.break_into_sets('m', beats, prod, lambda: 600)
+        self.assertGreaterEqual(len(staged.sets), 15)
+        self.assertTrue({9, 15} <= {x.first_line for x in staged.sets})  # named places still cut the scenes
+        porch = writer.dress_sets([{'name': 'House front porch steps', 'kind': 'exterior', 'pieces': [
+            {'kind': 'door', 'spot': 'center', 'color': 'wood', 'text': ''}]},
+            {'name': 'Hallway', 'kind': 'interior', 'pieces': [
+                {'kind': 'signpost', 'spot': 'center', 'color': 'wood', 'text': 'TOWN'}]}])
+        self.assertFalse({p['kind'] for p in porch[0]['pieces']} & writer.INDOOR_ONLY)
+        self.assertNotIn('signpost', {p['kind'] for p in porch[1]['pieces']})
+
+    def test_actions_come_from_their_own_line(self):
+        prod = writer.Production.model_validate(writer.sanitize_production(production()))
+        lines = ['In this town, everyone wears the number of lies they told.', 'My number is always 0.',
+                 'I sit on the porch steps alone.', 'Every Sunday, Theo pulls weeds in the yard.',
+                 'I see his mark drop from 9 to 0 every time I win.', 'I think about it all night.']
+        board = [writer.Beat(set='set_1', light='day', cast='left', actor='left', action=action, camera='left',
+                             expression='neutral', hero_prop_visible=False, townspeople=0, mark='shown')
+                 for action in ('look', 'sit', 'look', 'walk', 'celebrate', 'climb')]
+        shots = writer.director_pass(lines, board, prod, prop_ready=False)
+        self.assertNotEqual(shots[1]['action'], 'sit')  # "My number is always 0" says nothing about sitting
+        self.assertTrue(shots[2]['action'] == 'sit' or shots[2]['blocking']['seated'])
+        self.assertEqual((shots[3]['actor'], shots[3]['action']), ('right', 'kneel'))  # Theo, weeding
+        self.assertEqual(shots[4]['actor'], 'right')  # "his mark" shows him, not me celebrating
+        self.assertNotEqual(shots[4]['action'], 'celebrate')
+        self.assertNotEqual(shots[5]['action'], 'climb')
+
+    def test_outline_checks_catch_wandering_and_unplanted_clues(self):
+        beats = [writer.OutlineBeat(place=f'Place {i}', why_here='then', happens='x', viewer_learns='x')
+                 for i in range(10)]
+        plan = writer.Outline(narrator_age_and_situation='x', rule_in_one_sentence='x', beats=beats,
+                              clue='a silver key')
+        problems = ' '.join(writer.outline_problems(plan))
+        self.assertIn('too many', problems)
+        self.assertIn('no concrete reason', problems)
+        self.assertIn('Plant the clue', problems)
+        self.assertIn('heart', problems)
+
+    def test_ending_needs_a_spoken_line_the_keepsake_and_no_moral(self):
+        premise = writer.Pitch(title='x', rule='x', mark='1', my_exception='x', other_person='Dad', secret='x',
+                               twist='x', ending='x', keepsake='orange hoodie', line='He kept every single one.')
+        story = ('In this town, Dad and I live with numbers. ' + FILLER + ' ' +
+                 'Dad cries. I learned that love is sacrifice.')
+        problems = ' '.join(writer.story_checks(story, premise))
+        self.assertIn('in quotes', problems)
+        self.assertIn('orange hoodie', problems)
+        self.assertIn('lesson', problems)
+        good = ('In this town, Dad and I live with numbers. I wear the orange hoodie. ' + FILLER + ' ' +
+                '"He kept every single one," Dad says. I zip up the orange hoodie and sit beside him.')
+        self.assertEqual(writer.story_checks(good, premise), [])
+
+    def test_twist_must_reread_the_rule_not_bend_it(self):
+        base = dict(title='x', mark='a glowing trail', my_exception='x', other_person='Dad', secret='x', ending='x', wound='x',
+                    ritual='x', keepsake='mug', line='Drink it.',
+                    rule='In this town, your shadow moves three seconds before you do whenever danger is coming.')
+        bent = writer.Pitch(**base, everyone_assumes='my shadow is broken',
+                            what_it_really_means='it paused to watch the moment Dad died, which has not happened yet',
+                            twist='My shadow is frozen on the moment Dad died.')
+        cost = dict(what_they_secretly_gave_up='Dad takes every hit meant for me, and his arm is scarred from it',
+                    proof_i_find='the long scar on his arm')
+        reread = writer.Pitch(**base, **cost, everyone_assumes='my shadow is broken',
+                              what_it_really_means='my shadow never moves because danger is never coming for me',
+                              twist='Dad walks my route three seconds ahead of me so danger is never coming for me.')
+        self.assertTrue(writer.pitch_problems(bent))
+        self.assertEqual(writer.pitch_problems(reread), [])
+
+    def test_truth_must_cost_the_other_person_something(self):
+        base = dict(title='x', mark='a blue glow', my_exception='x', other_person='Mom', secret='x', ending='x',
+                    wound='x', ritual='x', keepsake='music box', line='I never forgot you.',
+                    rule='In this town, your glow turns blue when you think about someone you love.',
+                    everyone_assumes='Mom is sad around me', twist='Mom is thinking about someone she loves: me.')
+        soft = writer.Pitch(**base, what_it_really_means='the blue glow just means Mom thinks about someone she loves',
+                            what_they_secretly_gave_up='Mom just cares about me a lot', proof_i_find='her glow')
+        punch = writer.Pitch(**base, what_it_really_means='Mom is always thinking about someone she loves, me',
+                             what_they_secretly_gave_up='Mom gave up her night shifts and sold her car so I could stay',
+                             proof_i_find='the bus pass in her coat')
+        self.assertTrue(any('cost' in p or 'soft' in p for p in writer.pitch_problems(soft)))
+        self.assertEqual(writer.pitch_problems(punch), [])
+
+    def test_ending_cannot_paste_the_heart_as_a_moral(self):
+        premise = writer.Pitch(title='x', rule='x', mark='1', my_exception='x', other_person='Dad', secret='x',
+                               twist='x', ending='x', heart='Grief is the only force strong enough to stop time for love.')
+        story = 'In this town, Dad and I live with shadows. ' + FILLER + ' '
+        moral = writer.story_checks(story + 'Grief is the only force strong enough to stop time for love.', premise)
+        self.assertTrue(any('lesson' in p for p in moral))
+        quiet = writer.story_checks(story + 'This year, Dad walks beside me instead of ahead.', premise)
+        self.assertFalse(any('lesson' in p for p in quiet))
+
+    def test_outline_labels_never_reach_the_narration(self):
+        leaked = ('In this town, every vial fills with smoke when you shout. Dad is the other important person, named '
+                  "Dad. Something strange starts the mystery: Dad's vial is leaking. I follow it to the attic. The "
+                  'discovery. The truth that makes the opening rule mean something new. Dad opens the door.')
+        clean = writer.clean_script(leaked)
+        self.assertEqual(clean, "In this town, every vial fills with smoke when you shout. Dad's vial is leaking. "
+                                'I follow it to the attic. Dad opens the door.')
+        self.assertFalse(writer.LEAK.search(clean))
+
+    def test_prose_cannot_repeat_borrow_or_lecture(self):
+        premise = writer.Pitch(title='x', rule='x', mark='EMPTY', my_exception='x', other_person='Dad', secret='x',
+                               twist='x', ending='x')
+        glove = 'the frayed thumb of an old leather glove in my drawer'
+        story = (f'In this town, a word floats over every head. Dad works late. I find {glove}. {FILLER} I hold '
+                 f"{glove} up to the light. The word isn't a metaphor; the rule says it names what you hold. "
+                 'We sit on the porch from her photo.')
+        problems = ' '.join(writer.story_checks(story, premise))
+        self.assertIn('only once', problems)
+        self.assertIn('example story', problems)
+        self.assertIn('do not explain', problems)
+
+    def test_full_pipeline_with_canned_model(self):
+        beats = writer.split_beats(SCRIPT, 120)
+        pitch = {'pitches': [{'title': f'Pitch {i}', 'rule': 'In this town, lies show over heads.', 'mark': '0',
+                              'my_exception': 'x', 'other_person': 'Theo', 'secret': 'x', 'twist': 'x',
+                              'ending': 'x'} for i in range(5)]}
+        cameras = ['low', 'insert', 'left', 'two', 'wide', 'right', 'overhead', 'shoulder']
+        board = {'beats': [{'set': f'set_{1 + i * 4 // len(beats)}', 'light': 'day', 'cast': 'both', 'actor': 'left',
+                            'action': ['look', 'walk', 'pick_up', 'give', 'nod', 'ponder'][i % 6],
+                            'camera': cameras[i % len(cameras)], 'expression': 'worried',
+                            'hero_prop_visible': i % 5 == 1, 'townspeople': 3 if i < 2 else 0, 'mark': 'shown'}
+                           for i in range(len(beats))]}
+        judging = {'scores': [{'index': i, 'one_simple_rule': 9 if i == 2 else 5, 'hook': 8, 'personal_stakes': 8,
+                               'twist_follows_from_rule': 9 if i == 2 else 4, 'easy_to_follow': 8, 'problem': ''}
+                              for i in range(5)]}
+        places = ['Kitchen'] * 3 + ['Main street'] * 3 + ['Boathouse'] * 3 + ['Lake dock'] * 3
+        plan = {'narrator_age_and_situation': 'a twelve-year-old who cannot lie',
+                'rule_in_one_sentence': 'In this town, lies show over heads.',
+                'what_i_want': 'to find out why Theo lies', 'heart': 'Theo lied to keep me safe all along',
+                'clue': 'the brass whistle', 'clue_payoff': 'the whistle was his signal',
+                'beats': [{'place': place, 'why_here': 'the brass whistle points me to the next place',
+                           'happens': 'I find the brass whistle' if i in (2, 10) else 'x', 'viewer_learns': 'x'}
+                          for i, place in enumerate(places)]}
+        quiz = {'rule': 'lies show', 'what_is_different_about_me': 'I cannot lie',
+                'other_person_and_who_they_are_to_me': 'Theo, my brother', 'what_i_want': 'the truth',
+                'places': [{'place': 'boathouse', 'why_i_went': 'not said'}],
+                'the_clue_and_what_it_meant': 'the whistle', 'what_i_believed_before_the_truth': 'he hated me',
+                'what_the_other_person_did_for_me': 'kept me safe', 'the_twist': 'x',
+                'how_the_twist_connects_to_the_rule': 'x', 'how_the_ending_made_me_feel': 'warm',
+                'confusing_moments': []}
+        clear = {**quiz, 'places': [{'place': 'boathouse', 'why_i_went': 'the whistle'}]}
+        logic_ok = {'fixes': []}  # the logic check after each quiz
+        replies = iter([pitch, pitch, judging, plan, SCRIPT, quiz, {'fixes': ['"Mrs. Pike" is never explained']}, logic_ok,
+                        SCRIPT, clear, {'fixes': []}, logic_ok, SCRIPT, production(),
+                        place_map(beats, [x['name'] for x in production()['sets']]), scene_list(18, 18),
+                        {'fixes': []}, board, {'fixes': []}])  # set check, storyboard, shot check
+        with mock.patch.object(writer, 'chat', side_effect=lambda *a, **k: next(replies)), \
+                mock.patch.object(writer, 'design_episode', return_value=None), \
+                mock.patch.object(writer, 'borrowed', return_value=''), \
+                mock.patch.object(writer, 'reference_examples', return_value=['example']):
+            episode, report = writer.generate_story_first('m', 'block_story', '', 120, [], lambda: 600, 'coast', None)
+        self.assertEqual(report['writer_path'], 'story-first')
+        self.assertEqual(report['premise']['title'], 'Pitch 2')
+        self.assertEqual(len(report['viewer_notes']), 1)
+        self.assertIn('boathouse', report['viewer_notes'][0][0])
+        self.assertEqual(report['viewer_quiz']['places'][0]['why_i_went'], 'the whistle')
+        self.assertTrue(episode.shots[0].text.startswith('In this town'))
+        self.assertIsNotNone(episode.rule)
+        self.assertGreaterEqual(len(episode.sets), 15)  # a movie-like scene list, not four rooms
+        self.assertGreaterEqual(len({shot.blocking.location for shot in episode.shots}), 15)
+        locations = [shot.blocking.location for shot in episode.shots if shot.text]
+        self.assertEqual(locations, sorted(locations, key=lambda slot: int(slot.split('_')[1])))  # story order
+
+    def test_anime_drama_is_its_own_path(self):
+        self.assertIsNone(writer.anime_source('block_story', 'Anime: Naruto'))
+        self.assertEqual(writer.anime_source('anime_drama', 'Anime: Black Clover\nmy book is ripped'), 'Black Clover')
+        beats = writer.split_beats(SCRIPT, 120)
+        good = {'title': 'Blank Book', 'rule': 'In this town, at eighteen a magic book picks you.',
+                'mark': 'a colored glow around every person', 'my_exception': 'my book is ripped and every page is blank',
+                'other_person': 'my brother Theo', 'secret': 'my blank book cancels magic',
+                'proof_i_find': "Theo's flames go out when he touches my blank book",
+                'everyone_assumes': 'a blank book means no magic', 'what_it_really_means':
+                'the blank book is blank because it cancels magic', 'threat': 'a demon that eats every spell thrown at it',
+                'twist': 'my blank book cuts through the demon magic', 'ending': 'nobody laughs', 'wound': 'I am nobody',
+                'keepsake': 'the ripped book', 'line': 'I found someone.'}
+        pitch = {'pitches': [good] * 5}
+        judging = {'scores': [{'index': 0, 'one_simple_rule': 9, 'hook': 9, 'personal_stakes': 9,
+                               'twist_follows_from_rule': 9, 'easy_to_follow': 9, 'problem': ''}]}
+        self.assertEqual(writer.anime_problems(writer.Pitch(**good)), [])
+        self.assertTrue(writer.anime_problems(writer.Pitch(**{**good, 'threat': '', 'mark': 'a number'})))
+        places = ['Square'] * 3 + ['Training ground'] * 3 + ['Castle hall'] * 3 + ['Forest'] * 3
+        plan = {'narrator_age_and_situation': 'an eighteen-year-old with a blank book',
+                'rule_in_one_sentence': 'In this town, at eighteen a magic book picks you.',
+                'what_i_want': 'real magic of my own, but my book is blank and everyone laughs at it',
+                'heart': 'the one they laughed at saves them', 'clue': 'the ripped book', 'clue_payoff': 'it cancels magic',
+                'beats': [{'place': place, 'why_here': 'the ripped book leads me on',
+                           'happens': 'I hold the ripped book' if i in (2, 10) else 'x', 'viewer_learns': 'x'}
+                          for i, place in enumerate(places)]}
+        quiz = {'rule': 'books', 'what_is_different_about_me': 'blank book', 'other_person_and_who_they_are_to_me': 'Theo',
+                'what_i_want': 'magic', 'places': [{'place': 'square', 'why_i_went': 'the test'}],
+                'the_clue_and_what_it_meant': 'book', 'what_i_believed_before_the_truth': 'I am nobody',
+                'what_the_other_person_did_for_me': 'believed in me', 'the_twist': 'x', 'how_the_twist_connects_to_the_rule': 'x',
+                'how_the_ending_made_me_feel': 'hype', 'confusing_moments': []}
+        board = {'beats': [{'set': f'set_{1 + i * 4 // len(beats)}', 'light': 'night', 'cast': 'both', 'actor': 'left',
+                            'action': ['look', 'cast', 'walk', 'power', 'nod', 'ponder'][i % 6],
+                            'camera': ['low', 'left', 'two', 'wide', 'right', 'overhead'][i % 6], 'expression': 'worried',
+                            'hero_prop_visible': False, 'townspeople': 3 if i < 2 else 0, 'mark': 'shown'}
+                           for i in range(len(beats))]}
+        replies = iter([pitch, pitch, judging, plan, SCRIPT, quiz, {'fixes': []}, {'fixes': []}, SCRIPT, production(),
+                        place_map(beats, [x['name'] for x in production()['sets']]), scene_list(18, 18),
+                        {'fixes': []}, board, {'fixes': []}])  # set check, storyboard, shot check
+        prompts = []
+
+        def answer(model, messages, *a, **k):
+            prompts.append(messages[0]['content'])
+            return next(replies)
+        with mock.patch.object(writer, 'chat', side_effect=answer), \
+                mock.patch.object(writer, 'design_episode', return_value=None), \
+                mock.patch.object(writer, 'borrowed', return_value=''), \
+                mock.patch.object(writer, 'story_checks', return_value=[]), \
+                mock.patch.object(writer, 'anime_examples', return_value=['example']):
+            episode, report = writer.generate_story_first('m', 'anime_drama', 'Anime: Black Clover', 120, [],
+                                                          lambda: 600, 'coast', None)
+        self.assertIn('Black Clover', prompts[0])
+        self.assertIn('anime-inspired', prompts[2])
+        self.assertEqual(report['writer_path'], 'anime-drama')
+        self.assertEqual(episode.mode, 'anime_drama')
+        self.assertEqual(episode.rule.kind, 'aura')
+        self.assertTrue({'cast', 'power'} & {shot.action for shot in episode.shots})
+
+    def test_power_moves_stay_out_of_the_standard_flow(self):
+        def shot(text):
+            return {'camera': 'left', 'actor': 'left', 'action': 'look', 'expression': 'neutral', 'text': text,
+                    'blocking': {'cast': 'left', 'seated': None}}
+        anime = [shot('In this town, everyone glows.'), shot('I swung the sword at it.'), shot('My book flew open.')]
+        writer.act_out(anime, 'Black Clover')
+        self.assertEqual([s['action'] for s in anime[1:]], ['cast', 'power'])
+        plain = [shot('In this town, everyone glows.'), shot('I swung the sword at it.'), shot('My book flew open.')]
+        writer.act_out(plain)
+        self.assertFalse({'cast', 'power'} & {s['action'] for s in plain})
+        schemas = []
+        with mock.patch.object(writer, 'chat', side_effect=lambda m, msgs, b, schema, **k: schemas.append(schema) or
+                               {'beats': []}):
+            writer.storyboard('m', ['one line'], writer.Production.model_validate(
+                writer.sanitize_production(production())), lambda: 60)
+        self.assertNotIn('cast', schemas[0]['$defs']['Beat']['properties']['action']['enum'])
+
+    def test_lines_are_acted_out_with_visible_gestures(self):
+        def shot(text, action='look', camera='left'):
+            return {'camera': camera, 'actor': 'left', 'action': action, 'expression': 'neutral', 'text': text,
+                    'blocking': {'cast': 'left', 'seated': None}}
+        shots = [shot('In this town, everyone glows.', camera='low'), shot('I scream at the mirror until my throat hurts.'),
+                 shot('I gasp and stumble back from the door.'), shot('I point at the locket in her hand.'),
+                 shot('She holds a tiny key.', camera='insert'), shot('I run to the old tower before sunset.')]
+        writer.act_out(shots)
+        self.assertEqual([s['action'] for s in shots[1:4]], ['shout', 'recoil', 'point'])
+        self.assertEqual(shots[4]['action'], 'look')
+        self.assertEqual(shots[5]['action'], 'run')
+        self.assertEqual(shots[5]['camera'], 'follow')
+        self.assertEqual(shots[2]['expression'], 'worried')
+
+    def test_rule_device_matches_the_rule(self):
+        self.assertEqual(writer.rule_kind('Everyone leaves glowing footprints where they walk'), 'trail')
+        self.assertEqual(writer.rule_kind('static noise over your head gets louder when you lie'), 'label')
+        self.assertEqual(writer.rule_kind('a bright glow around everyone who is loved'), 'aura')
+        data = {'rule': {'kind': 'trail', 'left': {'text': 'silent', 'color': 'white'},
+                         'right': {'text': 'HUM', 'color': 'blue'}, 'crowd': {'text': 'NOISE', 'color': 'white'},
+                         'changed': None}, 'sets': [], 'cast_look': {}, 'hero_prop': {}}
+        rule = writer.sanitize_production(data, 'static noise over heads')['rule']
+        self.assertEqual(rule['kind'], 'label')
+        self.assertEqual(rule['left']['text'], 'SILENT')
+
+    def test_sets_drop_pieces_that_do_not_belong(self):
+        sets = [{'slot': 'set_1', 'name': 'The Sunken Woods', 'kind': 'exterior', 'pieces': [
+                    {'kind': k, 'spot': '', 'color': 'wood', 'text': ''}
+                    for k in ('hospital_bed', 'tree', 'tree', 'tree', 'rock', 'bookshelf')]},
+                {'slot': 'set_2', 'name': 'The Attic', 'kind': 'interior', 'pieces': [
+                    {'kind': k, 'spot': '', 'color': 'wood', 'text': ''}
+                    for k in ('front_desk', 'boxes', 'car', 'crate')]}]
+        woods, attic = (set(p['kind'] for p in s['pieces']) for s in writer.dress_sets(sets))
+        self.assertNotIn('hospital_bed', woods)
+        self.assertNotIn('bookshelf', woods)
+        self.assertLessEqual(sum(p['kind'] == 'tree' for p in sets[0]['pieces']), 2)
+        self.assertNotIn('front_desk', attic)
+        self.assertNotIn('car', attic)
+
+    def test_voice_is_casual_and_spoken(self):
+        stiff = ('In this town, the light radiates beneath every door, an unadulterated, opaque glow that lingers '
+                 'upon the faces of those who gaze at it, and nobody in the whole wide town ever dares to speak of it.')
+        problems = ' '.join(writer.voice_problems(stiff))
+        self.assertIn('radiat', problems)
+        self.assertIn('unadulterated', problems)
+        self.assertIn('sound written', problems)
+        casual = ("In this town, everyone glows. Like, literally glows. Mine's gray. I'm not even kidding, it's "
+                  "the only gray one at school. Dad says it's fine. It's not fine.")
+        self.assertEqual(writer.voice_problems(casual), [])
+        for reference in writer.reference_examples():
+            self.assertEqual(writer.voice_problems(reference), [])
+
+    def test_story_checks_catch_late_introductions_and_meta_lines(self):
+        premise = mock.Mock(other_person='Mom, whose static was loud until she left.')
+        late = 'In this town, everyone hums. ' + 'I walk to school and nothing happens. ' * 12 + 'Mom comes home.'
+        self.assertTrue(any('first quarter' in p for p in writer.story_checks(late, premise)))
+        early = 'In this town, everyone hums. Mom is the loudest person I know. ' + FILLER
+        self.assertEqual(writer.story_checks(early, premise), [])
+        self.assertNotIn('twist', writer.clean_script('In this town, we glow. The twist landed hard. I run.').casefold())
+
+    def test_rule_stays_visible_until_the_twist(self):
+        shots = [{'blocking': {'rule': 'hidden' if i < 8 else 'changed'}} for i in range(10)]
+        production_ = mock.Mock(rule=mock.Mock(changed={'text': 'X', 'color': 'red'}))
+        writer.show_rule(shots, production_)
+        self.assertEqual([s['blocking']['rule'] for s in shots], ['shown'] * 8 + ['changed'] * 2)
+        production_.rule.changed = None
+        writer.show_rule(shots, production_)
+        self.assertEqual({s['blocking']['rule'] for s in shots}, {'shown'})
+
+
+if __name__ == '__main__':
+    unittest.main()
