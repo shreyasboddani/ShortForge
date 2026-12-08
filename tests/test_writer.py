@@ -518,6 +518,107 @@ class WriterTest(unittest.TestCase):
         writer.show_rule(shots, production_)
         self.assertEqual({s['blocking']['rule'] for s in shots}, {'shown'})
 
+    def test_split_beats_enforces_char_limit_dedup_and_clean_empty(self):
+        self.assertEqual(writer.clean_script('   '), '')
+        long_sentence = 'In this town, ' + ' '.join(['superlongword'] * 22) + '.'
+        repeated = 'I froze. ' + FILLER + ' I froze.'
+        beats = writer.split_beats(long_sentence + ' ' + repeated, 120)
+        self.assertTrue(all(len(b) <= 188 and len(b.split()) <= 29 for b in beats))
+        lowered = [b.casefold() for b in beats]
+        self.assertEqual(len(lowered), len(set(lowered)))
+
+    def test_fit_length_reaches_120s_audio_minimum_and_storyboard_fallback_stages(self):
+        short_script = 'In this town, everyone glows. ' + ' '.join(['word'] * 330)
+        expanded = 'In this town, everyone glows. ' + ' '.join(['word'] * 425)
+        with mock.patch.object(writer, 'chat', return_value=expanded) as mocked:
+            result = writer.fit_length('m', short_script, 120, lambda: 60)
+        self.assertGreaterEqual(len(result.split()), round(writer.word_target(120) * .94))
+        mocked.assert_called_once()
+        prod = writer.Production.model_validate(writer.sanitize_production({'sets': [], 'rule': {'kind': 'label'}}))
+        self.assertEqual(len(prod.sets), 4)
+        with mock.patch.object(writer, 'design_episode', return_value=None), \
+                mock.patch.object(writer, 'break_into_sets', return_value=prod), \
+                mock.patch('checks.check_sets', side_effect=lambda m, b, p, *a: p), \
+                mock.patch('checks.check_shots', side_effect=lambda *a: None), \
+                mock.patch.object(writer, 'storyboard', side_effect=RuntimeError('timeout')):
+            episode = writer.stage_story('m', 'block_story', SCRIPT, mock.Mock(title='T', rule='In this town, lies show.'),
+                                         prod, 120, [], lambda: 600, 'coast', lambda *_: None)
+        self.assertGreaterEqual(len(episode.shots), 12)
+
+    def test_fast_pacing_set_rotation_and_active_gestures(self):
+        fast_script = ' '.join(f'Sentence number {i} moves the mystery forward fast now.' for i in range(1, 45))
+        beats = writer.split_beats(fast_script, 120)
+        self.assertGreater(len(beats), 30)
+        self.assertLessEqual(len(beats), 38)
+        self.assertTrue(all(len(b.split()) <= 22 and len(b) <= 188 for b in beats))
+
+        sets = writer.sanitize_sets([
+            {'name': 'Forest Edge', 'kind': 'exterior', 'floor': 'dirt', 'walls': 'green', 'backdrop': 'trees',
+             'mood': 'warm', 'pieces': [
+                 {'kind': 'tree', 'spot': 'center', 'color': 'green', 'text': ''},
+                 {'kind': 'bush', 'spot': 'back_left', 'color': 'green', 'text': ''},
+                 {'kind': 'bench', 'spot': 'back_right', 'color': 'wood', 'text': ''}]},
+            {'name': 'Forest Deep', 'kind': 'exterior', 'floor': 'dirt', 'walls': 'green', 'backdrop': 'trees',
+             'mood': 'warm', 'pieces': [
+                 {'kind': 'tree', 'spot': 'center', 'color': 'green', 'text': ''},
+                 {'kind': 'bush', 'spot': 'back_left', 'color': 'green', 'text': ''},
+                 {'kind': 'streetlamp', 'spot': 'back_right', 'color': 'wood', 'text': ''}]},
+        ])
+        self.assertNotEqual([p['spot'] for p in sets[0]['pieces']], [p['spot'] for p in sets[1]['pieces']][:len(sets[0]['pieces'])])
+
+        idle_shots = [
+            {'camera': 'low', 'actor': 'left', 'action': 'look', 'expression': 'neutral',
+             'text': 'In this town, numbers float.', 'blocking': {'cast': 'left'}},
+            *[{'camera': 'left', 'actor': 'left', 'action': 'idle', 'expression': 'neutral',
+               'text': f'Beat {k} keeps things moving.', 'blocking': {'cast': 'left'}} for k in range(1, 7)],
+        ]
+        writer.act_out(idle_shots)
+        self.assertFalse(any(s['action'] == 'idle' for s in idle_shots[1:]))
+
+        premise = mock.Mock(other_person='Dad', line='"Go."', keepsake='old key', heart='he cared')
+        robotic = ('In this town, footsteps glow. Dad checks his old key in the kitchen. '
+                   'I run to the alley because the trail stops there. '
+                   'I go to the bridge because his glove fell there. '
+                   'He smiles with the old key and says "You saw it right." We sit together.')
+        self.assertTrue(any('I go/run to' in p for p in writer.story_checks(robotic, premise)))
+
+        set_down_shots = [
+            {'camera': 'low', 'speaker': 'narrator', 'actor': 'left', 'action': 'look', 'expression': 'neutral',
+             'prop': 'none', 'sign': 'NONE', 'text': 'In this town, light reveals lies.',
+             'blocking': {'location': 'set_1', 'light': 'dawn', 'cast': 'left', 'object': 'none', 'state': 'rest',
+                          'sound': 'room', 'hold': .03, 'seated': None, 'transition': 'cut', 'crowd': 0, 'rule': 'shown'}},
+            *[{'camera': 'wide', 'speaker': 'narrator', 'actor': 'left', 'action': 'set_down', 'expression': 'neutral',
+               'prop': 'none', 'sign': 'NONE', 'text': f'I set the mask down carefully on step {k}.' if k == 1 else f'The crowd watches {k}.',
+               'blocking': {'location': f'set_{k % 2 + 1}', 'light': 'dawn', 'cast': 'left', 'object': 'custom_a', 'state': 'rest',
+                            'sound': 'room', 'hold': .03, 'seated': None, 'transition': 'cut', 'crowd': 0, 'rule': 'shown'}}
+              for k in range(1, 5)],
+        ]
+        writer.trust_the_line(set_down_shots)
+        writer.enforce_coverage(set_down_shots)
+        self.assertEqual(sum(s['action'] == 'set_down' for s in set_down_shots), 1)
+
+        import sound
+        self.assertEqual(sound.VOICES['narrator'], 'am_fenrir')
+        self.assertGreaterEqual(sound.SPEECH_SPEED, 1.2)
+        fake_tts = mock.Mock()
+        fake_tts.get_voices.return_value = ('am_fenrir', 'am_michael', 'am_liam', 'am_puck')
+        fake_tts.get_voice_style.side_effect = lambda name: {'am_fenrir': 10.0, 'am_michael': 20.0, 'am_liam': 30.0}[name]
+        voice_obj = sound.Voice.__new__(sound.Voice)
+        voice_obj.tts = fake_tts
+        self.assertAlmostEqual(voice_obj._voice('narrator'), 0.42 * 10 + 0.35 * 20 + 0.23 * 30)
+
+        from types import SimpleNamespace
+        past_item = SimpleNamespace(
+            title='Old Bakers', setting='coast',
+            shots=[SimpleNamespace(text='In this town, bread floats.')],
+            sets=[SimpleNamespace(name='Old Bakery'), SimpleNamespace(name='Dusty Attic')],
+            design=SimpleNamespace(props=[SimpleNamespace(name='Porcelain Mask')]),
+        )
+        recent, places, props = writer.recent_usage([past_item])
+        self.assertEqual(places, ['Old Bakery', 'Dusty Attic'])
+        self.assertEqual(props, ['Porcelain Mask'])
+        self.assertIn('world', recent[0])
+
 
 if __name__ == '__main__':
     unittest.main()

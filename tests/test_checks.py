@@ -91,6 +91,44 @@ class ChecksTest(unittest.TestCase):
         self.assertEqual(checks.still_problems(look, Shot.model_validate(beast), {'name': 'the monster'}),
                          ['missing_monster'])
 
+    def test_shot_fixes_preserve_valid_shot_and_new_camera_avoids_triples(self):
+        shots = [shot('In this town, everyone glows.', camera='wide'),
+                 shot('I hand Theo the key.', actor='left', cast='both', camera='two', action='give', obj='custom_a'),
+                 shot('I sit on the bench.', actor='left', cast='left', camera='wide', action='sit'),
+                 shot('I look around.', actor='left', cast='left', camera='wide', action='look')]
+        shots[2]['blocking']['seated'] = 'left'
+        fixes = [checks.ShotFix(shot=2, problem='x', on_screen='narrator'),
+                 checks.ShotFix(shot=3, problem='x', on_screen='other')]
+        checks.apply_shot_fixes(shots, fixes, self.prod, True, None, None)
+        from story import Shot
+        for s in shots:
+            Shot.model_validate(s)
+        # Candidate 'wide' at index 3 would create 3 consecutive ('set_1', 'wide', 'left') across indices 1..3
+        triple_shots = [shot('A', camera='wide'), shot('B', camera='wide'),
+                        shot('C', camera='left'), shot('D', camera='overhead')]
+        cam = checks.new_camera(triple_shots[2], checks.StillCheck(shot=3, ok=False, problem='too_dark'),
+                                {'left'}, triple_shots, 2)
+        self.assertEqual(cam, 'low')
+
+    def test_figurative_monster_lines_do_not_spawn_creature(self):
+        shots = [shot('In this town, shadows glow.'),
+                 shot('Everyone assumes these prints belong to monsters.'),
+                 shot('She thinks it makes them monsters in the dark.'),
+                 shot("I don't see monsters anymore."),
+                 shot('Theo smiled by the door.')]
+        self.assertIsNone(writer.show_threat(shots, self.prod))
+
+    def test_follow_camera_never_survives_non_moving_action(self):
+        follow = shot('I stare at the locked door.', camera='follow', action='walk')
+        shots = [shot('In this town, shadows glow.'), follow]
+        writer.trust_the_line(shots)
+        self.assertEqual(shots[1]['action'], 'look')
+        self.assertNotEqual(shots[1]['camera'], 'follow')
+        follow2 = shot('I stare at the locked door.', camera='follow', action='ponder')
+        writer.enforce_coverage([shot('In this town, shadows glow.'), follow2])
+        from story import Shot
+        Shot.model_validate(follow2)
+
 
 if __name__ == '__main__':
     unittest.main()

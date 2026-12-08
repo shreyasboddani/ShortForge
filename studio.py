@@ -43,6 +43,7 @@ STORY_ARCS = (
 )
 BACKUP_WRITER = 'qwen3.5:9b'
 STORY_ATTEMPTS = 3
+REQUEUE_ROUNDS = 2
 RENDER_ATTEMPTS = 3
 
 
@@ -311,14 +312,14 @@ def reframe_reviewed_shot(episode, check, sampled, seconds):
 def write_draft(job, brief, past, limits, update, attempt, problem):
     writer = job['model']
     with local_writer(limits):
-        if attempt > 1 or problem:
+        if attempt > 2 or (attempt > 1 and job['seconds'] < 90):
             models = ollama('/api/tags', timeout=min(10, limits.check())).get('models', [])
             installed = {model['name'] for model in models}
             priority = (writer, DEFAULT_MODEL, ART_MODEL, BACKUP_WRITER) if job['seconds'] < 90 else (
                 writer, DEFAULT_MODEL, ART_MODEL)
             writers = [name for name in dict.fromkeys(priority) if name in installed and local_model_tag(name)]
             if writers:
-                writer = writers[(attempt - 1) % len(writers)]
+                writer = writers[(attempt - 2) % len(writers)]
         if problem:
             brief += f'\nFix the actual problem from the previous attempt: {problem}'
             if 'art pass' in problem.casefold():
@@ -374,7 +375,7 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
     limits = Limits(max_minutes * 60 if max_minutes else None, stop, minimum_disk_gb)
     current = None
     problem = ''
-    requeued = set()  # one extra repair round per run, so a stubborn draft cannot loop forever
+    requeues = {}  # bounded repair rounds behind remaining slots so stubborn slots retry without blocking a 20-vid run
 
     def update(status, stage, **kwargs):
         if problem and status in ('writing', 'paused'):
@@ -386,7 +387,8 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
         stop.unlink(missing_ok=True)
         rows = jobs(batch)
         pending = [row for row in rows if row['status'] not in ('review', 'approved', 'rejected')]
-        prepared = [row for row in pending if (job_folder(row['id']) / 'episode.json').is_file()]
+        prepared = [row for row in pending if (job_folder(row['id']) / 'episode.json').is_file()
+                    and not (job_folder(row['id']) / 'story-repair.json').is_file()]
         to_write = [row for row in pending if row not in prepared]
         to_write.sort(key=lambda row: row['stage'] == 'Story repair queued after the other slots')
         try:
@@ -420,7 +422,8 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                 needs_story = not manifest.is_file() or repair.is_file()
                 if repair.is_file():
                     problem = read_json(repair)['problem']
-                for attempt in range(1, STORY_ATTEMPTS + 1):
+                attempts = 1 if requeues.get(current, 0) else STORY_ATTEMPTS
+                for attempt in range(1, attempts + 1):
                     limits.check()
                     if needs_story:
                         try:
@@ -433,15 +436,19 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                             repair.unlink(missing_ok=True)
                             stage = 'Story plan saved' if write_only else 'Story validated. Starting video render'
                             update('ready', stage, title=episode.title)
-                        except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
+                        except (Paused, KeyboardInterrupt):
+                            raise
+                        except Exception as error:
                             limits.check()
-                            problem = str(error)
+                            problem = str(error) or type(error).__name__
                             if repair.is_file():
                                 save_json(repair, {'problem': problem})
-                            if attempt == STORY_ATTEMPTS:
-                                if (isinstance(error, (StoryValidationError, KeyError, TypeError)) and not write_only
-                                        and current not in requeued):
-                                    requeued.add(current)
+                            if attempt == attempts:
+                                recoverable = (isinstance(error, (StoryValidationError, ValueError, KeyError, TypeError,
+                                                                  RuntimeError, OSError))
+                                               and not isinstance(error, FileNotFoundError))
+                                if recoverable and not write_only and requeues.get(current, 0) < REQUEUE_ROUNDS:
+                                    requeues[current] = requeues.get(current, 0) + 1
                                     update('queued', 'Story repair queued after the other slots', error=problem[:900])
                                     pending.append(get_job(current))
                                 else:
@@ -519,20 +526,29 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                         problem = (f'Keep the premise of {episode.title}: {episode.logline} '
                                    f'{error}')
                         save_json(repair, {'problem': problem})
-                        if attempt == STORY_ATTEMPTS:
-                            if current in requeued:
-                                update('failed', 'Story still breaks the shot rules after a repair round', error=problem[:900])
+                        if attempt == attempts:
+                            if requeues.get(current, 0) >= REQUEUE_ROUNDS:
+                                update('failed', 'Story still breaks the shot rules after repair rounds', error=problem[:900])
                             else:
-                                requeued.add(current)
+                                requeues[current] = requeues.get(current, 0) + 1
                                 update('queued', 'Story repair queued after the other slots', error=problem[:900])
                                 pending.append(get_job(current))
                             break
                         else:
                             needs_story = True
                             update('writing', f'Repairing the story before rendering · {problem[:140]}', error=problem[:900])
-                    except (ValueError, KeyError, OSError, RuntimeError) as error:
+                    except (Paused, KeyboardInterrupt):
+                        raise
+                    except Exception as error:
                         limits.check()
-                        update('failed', 'Render needs attention after retries', error=str(error)[:900])
+                        msg = (str(error) or type(error).__name__)[:900]
+                        if not isinstance(error, FileNotFoundError) and requeues.get(current, 0) < REQUEUE_ROUNDS:
+                            requeues[current] = requeues.get(current, 0) + 1
+                            shutil.rmtree(folder / 'stills-check', ignore_errors=True)
+                            update('queued', 'Render retry queued after the other slots', error=msg)
+                            pending.append(get_job(current))
+                        else:
+                            update('failed', 'Render needs attention after retries', error=msg)
                         break
             return jobs(batch)
         except (Paused, KeyboardInterrupt) as error:

@@ -492,6 +492,48 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(client.post('/action/create', base_url=base).status_code, 403)
         self.assertEqual(client.get('/episode/unknown/video', base_url=base).status_code, 404)
 
+    def test_requeued_slot_caps_repair_attempts_and_unexpected_errors_do_not_abort_batch(self):
+        batch = studio.enqueue(3)
+        rows = studio.jobs(batch)
+        calls = {}
+
+        def write(job, brief, past, limits, update, attempt, problem):
+            w = job['world']
+            calls[w] = calls.get(w, 0) + 1
+            if w == rows[0]['config']['world']:
+                raise studio.StoryValidationError('Stubborn validation error')
+            if w == rows[1]['config']['world']:
+                raise IndexError('unexpected bug in slot 2')
+            return self.episode, {'writer': job['model'], 'target_seconds': job['seconds']}
+
+        with patch.object(studio, 'STORY_ATTEMPTS', 2), patch.object(studio, 'write_draft', side_effect=write), \
+                patch.object(studio, 'render_episode'):
+            finished = studio.run_batch(batch, notify=lambda _: None)
+        # Slot 0 runs 2 attempts up front + 2 requeued repair rounds = 4 total (bounded, not infinite).
+        self.assertEqual(calls[rows[0]['config']['world']], 2 + studio.REQUEUE_ROUNDS)
+        self.assertEqual([r['status'] for r in finished], ['failed', 'failed', 'review'])
+
+    def test_recoverable_value_error_requeues_and_attempt2_keeps_primary_writer(self):
+        batch = studio.enqueue(3, seconds=120)
+        rows = studio.jobs(batch)
+        models_seen = []
+
+        def gen(model, mode, brief, script, seconds, past, budget, world, notify):
+            models_seen.append((world, model))
+            if world == rows[0]['config']['world'] and len([w for w, _ in models_seen if w == world]) <= 2:
+                raise ValueError('transient Episode model validation slip')
+            return self.episode, {'visual_preflight': []}
+
+        tags = {'models': [{'name': studio.DEFAULT_MODEL}, {'name': studio.ART_MODEL}]}
+        with patch.object(studio, 'STORY_ATTEMPTS', 2), patch.object(studio, 'local_writer'), \
+                patch.object(studio, 'ollama', return_value=tags), \
+                patch.object(studio, 'generate', side_effect=gen), \
+                patch.object(studio, 'render_episode'):
+            finished = studio.run_batch(batch, notify=lambda _: None)
+        first_models = [m for w, m in models_seen if w == rows[0]['config']['world']]
+        self.assertEqual(first_models[:2], [studio.DEFAULT_MODEL, studio.DEFAULT_MODEL])
+        self.assertEqual([r['status'] for r in finished], ['review', 'review', 'review'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -26,6 +26,19 @@ For the Plot Misprint Page owned by its Meta business portfolio, authorize `busi
 
 Meta returned a transfer error for a full-length Reel that it later marked `FINISHED`. ShortForge polls the original container before offering a retry. The Instagram transfer copy uses 720 × 1280 H.264/AAC with no MP4 edit lists. The local review master keeps its original resolution. [Meta Reel specifications](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media#reels-specs)
 
+## TikTok
+
+1. Register a Desktop app at [TikTok for Developers](https://developers.tiktok.com/), enable **Login Kit** and **Content Posting API** (`user.info.basic`, `video.publish`), and add `http://127.0.0.1:*/callback/` as a Desktop redirect URI.
+2. In **Setup**, choose **Sign in with TikTok** (or run `shortforge.py connect tiktok`), enter your app's Client Key (and Client Secret if required; leave blank for PKCE-only public clients), and authorize ShortForge in your browser.
+3. Until your TikTok Developer app passes TikTok's Content Posting API audit, TikTok accepts its Direct Post uploads only on an account set to **Private** in the TikTok app, and only as `SELF_ONLY` (**Private (Only me)**) videos. On a public account the upload fails with `unaudited_client_can_only_post_to_private_accounts`, even with `SELF_ONLY`. After audit approval, switch **TikTok privacy** on **Publish** to `PUBLIC_TO_EVERYONE`.
+
+Notes from the first live connection (December 7, 2026):
+
+- A Production app in **Draft** rejects sign-in with `unauthorized_client` (`client_key`). Before audit, use the app's **Sandbox**: it has its own Client Key and Secret (save those in ShortForge), needs the **Desktop** platform with the redirect above, **Direct Post** on, and the posting account added under **Sandbox settings > Target users**.
+- TikTok's desktop PKCE is not RFC 7636: the `S256` code challenge is the **hex** SHA-256 of the verifier, not base64url. The token exchange fails with `invalid_request` otherwise.
+- US accounts get their upload URL on `open-upload.tiktokapis.us`; ShortForge accepts `*.tiktokapis.com` and `*.tiktokapis.us` over https.
+- With only `user.info.basic`, `/v2/user/info/` must request `open_id,display_name`. Asking for `username` needs `user.info.profile` and returns `scope_not_authorized` (HTTP 401).
+
 ## Soundtrack and release
 
 The configured music is the isolated footsteps instrumental selected by the owner for future Plot Misprint episodes. The owner confirmed permission to use it for *The Blue Signal* on YouTube and Instagram. Add any music credit supplied with a licensed source to both destinations' copy. Use **Replace music** in Videos to make a separate review copy of a finished cut that has clean narration saved. The app reuses picture and captions and checks the new master. Approve the new edit separately to preserve the earlier release record. To audition another track on a single review copy, use `./shortforge.ps1 remix JOB --soundtrack PATH`. To set another licensed source as the release default, run `./shortforge.ps1 soundtrack PATH --attribution TEXT` with its required credit.

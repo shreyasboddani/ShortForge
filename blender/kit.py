@@ -600,7 +600,7 @@ def floor(kind, interior):
             box('Floor plank', (i * .36, 1, -.05), (.35, 12, .1), paint('wood' if i % 3 else 'brown', .7), .005)
     elif kind == 'tile':
         for i in range(-10, 11):
-            for j in range(-4, 9):
+            for j in range(-8, 9):
                 box('Floor tile', (i * .5, j * .5, -.05), (.49, .49, .1),
                     paint('white' if (i + j) % 2 else 'gray', .3), .004)
     elif kind == 'street':
@@ -656,7 +656,7 @@ def shell(wall, rng, name=''):
     trim = paint('white', .5)
     box('Back wall', (0, 3.05, 1.6), (7, .2, 3.2), w, .01)
     for side in (-1, 1):
-        box('Side wall', (side * 3.4, .9, 1.6), (.2, 4.6, 3.2), w, .01)
+        box('Side wall', (side * 3.4, -.8, 1.6), (.2, 8.0, 3.2), w, .01)
     if style == 'raw':  # concrete block courses, open joists, a bare bulb
         for k in range(1, 11):
             box('Block course', (0, 2.945, k * .3), (7, .012, .018), line, 0)
@@ -664,7 +664,7 @@ def shell(wall, rng, name=''):
                 box('Block course', (side * 3.29, .9, k * .3), (.012, 4.6, .018), line, 0)
         for k in range(-3, 4):
             box('Joist', (k * .95, .9, 3.08), (.1, 4.6, .22), paint('wood', .8), .005)
-        box('Ceiling', (0, .9, 3.25), (7, 4.6, .1), paint('brown', .9), 0)
+        box('Ceiling', (0, -.8, 3.25), (7, 8.0, .1), paint('brown', .9), 0)
         rod('Bulb cord', (.3, 1.4, 3.2), (.3, 1.4, 2.62), .006, paint('black'))
         ellipsoid('Bare bulb', (.3, 1.4, 2.56), (.06, .06, .08), paint('yellow', .2, 0, 6))
         lamp_light((.3, 1.4, 2.45), power=70, radius=.05)
@@ -687,7 +687,7 @@ def shell(wall, rng, name=''):
             box('Torch', (x * 1.75, 2.85, 1.9), (.08, .12, .3), paint('black', .5, .6))
             ellipsoid('Torch flame', (x * 1.75, 2.82, 2.1), (.06, .06, .11), paint('orange', .3, 0, 12))
             lamp_light((x * 1.75, 2.5, 2.1), (1, .5, .18), 70, .08)
-        box('Ceiling', (0, .9, 3.25), (7, 4.6, .1), paint('brown', .9), 0)
+        box('Ceiling', (0, -.8, 3.25), (7, 8.0, .1), paint('brown', .9), 0)
         for k in range(-3, 4):
             box('Beam', (k * .95, .9, 3.12), (.16, 4.6, .2), paint('wood', .8), .005)
         return
@@ -697,11 +697,11 @@ def shell(wall, rng, name=''):
         for side in (-1, 1):
             for k in range(8):
                 box('Wall plank', (side * 3.29, -1.2 + k * .6, 1.6), (.012, .012, 3.2), line, 0)
-            slope = box('Roof slope', (side * 2.2, .9, 2.75), (2.6, 4.6, .1), paint('wood', .8), .005)
+            slope = box('Roof slope', (side * 2.2, -.8, 2.75), (2.6, 8.0, .1), paint('wood', .8), .005)
             slope.rotation_euler.y = side * .62
         for k in range(-2, 3):
             box('Rafter', (k * 1.3, .9, 3.0), (.12, 4.6, .16), paint('brown', .8), .005)
-        box('Ceiling', (0, .9, 3.42), (2.4, 4.6, .1), paint('wood', .8), 0)  # keeps the high camera under the roof
+        box('Ceiling', (0, -.8, 3.42), (2.4, 8.0, .1), paint('wood', .8), 0)  # keeps the high camera under the roof
         disk('Attic bulb', (.3, 1.4, 3.0), .07, .07, paint('yellow', .2, 0, 6))
         lamp_light((.3, 1.4, 2.85), power=60, radius=.05)
         return
@@ -722,16 +722,16 @@ def shell(wall, rng, name=''):
     else:  # home: wallpaper stripes over wood wainscoting
         panel = paint(rng.choice(('wood', 'brown', 'white')), .7)
         for side in (-1, 1):
-            box('Side wainscot', (side * 3.29, .9, .47), (.04, 4.6, .94), panel, .004)
-            for k in range(7):
-                box('Wallpaper stripe', (side * 3.29, -1.1 + k * .62, 2.05), (.012, .09, 2.2), line, 0)
+            box('Side wainscot', (side * 3.29, -.8, .47), (.04, 8.0, .94), panel, .004)
+            for k in range(13):
+                box('Wallpaper stripe', (side * 3.29, -4.4 + k * .62, 2.05), (.012, .09, 2.2), line, 0)
         box('Wainscot', (0, 2.93, .47), (7, .04, .94), panel, .004)
         box('Chair rail', (0, 2.91, .95), (7, .06, .05), trim, .004)
         box('Crown', (0, 2.92, 3.13), (7, .08, .1), trim, .004)
         box('Baseboard', (0, 2.9, .07), (7, .05, .14), trim, .004)
         for k in range(-11, 12):
             box('Wallpaper stripe', (k * .3, 2.945, 2.05), (.09, .012, 2.2), line, 0)
-    box('Ceiling', (0, .9, 3.25), (7, 4.6, .1), paint('white', .9), 0)
+    box('Ceiling', (0, -.8, 3.25), (7, 8.0, .1), paint('white', .9), 0)
     disk('Ceiling light', (.3, 1.6, 3.18), .16, .04, paint('white', .3, 0, 3))
 
 
@@ -767,12 +767,19 @@ def dress_room(spec, night, rng):
         lamp_light((x, 2.6, 1.9), power=55 if night else 30)
     if style in ('home', 'attic') and 'rug' not in kinds:
         rug(.27, .55, rng.choice(('red', 'navy', 'teal', 'brown', 'purple')), '', rng)
+    if style in ('home', 'attic', 'plain') and 'picture_frame' not in kinds:
+        frame(-.2 if x > 0 else .2, 2.92, rng.choice(('wood', 'brown', 'gold')), '', rng)
 
 
 def backdrop(kind, night, rng):
     if kind == 'houses':
         for i in range(-3, 4):
             house(i * 3.1, 6.5 + rng.uniform(0, .6), rng.choice(('blue', 'cream', 'pink', 'teal', 'white')), '', rng)
+            if i % 2 == 0:
+                tree(i * 3.1 + 1.55, 7.6 + rng.uniform(0, .8), 'green', '', rng)
+        for i in range(-4, 5):  # expansive second street + distant tree ridge
+            house(i * 3.2 + 1.4, 13.8 + rng.uniform(0, 1.4), rng.choice(('cream', 'navy', 'brown', 'gray')), '', rng)
+            ellipsoid('Distant hill', (i * 4.2, 21.5, -.8), (4.6, 3.2, 3.2), paint('green', .95))
     elif kind == 'city':
         for i in range(-6, 7):
             h = rng.uniform(4, 9)
@@ -782,14 +789,29 @@ def backdrop(kind, night, rng):
                 if rng.random() < .6:
                     box('Lit window', (x + rng.uniform(-.4, .4), 7.3, .5 + k * .8), (.25, .02, .3),
                         paint('yellow', .2, 0, 2.5 if night else .5), 0)
+        for i in range(-7, 8):  # deep outer skyscraper skyline for parallax
+            tall = rng.uniform(6.5, 12.5)
+            x = i * 1.85 + .8
+            box('Far skyline', (x, 15.5 + rng.uniform(0, 2), tall / 2), (1.5, 1.5, tall), paint('navy', .7), .02)
+            for k in range(2, int(tall / 1.1)):
+                if rng.random() < .45:
+                    box('Far window', (x + rng.uniform(-.35, .35), 14.7, k * 1.05), (.22, .02, .26),
+                        paint('yellow', .2, 0, 1.8 if night else .3), 0)
     elif kind == 'trees':
         for i in range(-7, 8):
             (pine if i % 2 else tree)(i * 1.3 + rng.uniform(-.3, .3), 5.5 + rng.uniform(0, 3), 'green', '', rng)
+        for i in range(-8, 9):  # deep conifer treeline + distant hills
+            pine(i * 1.45 + .5, 11.2 + rng.uniform(0, 2.4), 'green', '', rng)
+        for i in range(-3, 4):
+            ellipsoid('Forest ridge', (i * 5.0, 19.5, -.6), (5.2, 3.4, 3.6), paint('green', .95))
     elif kind == 'hills':
         for i in range(-3, 4):
             ellipsoid('Hill', (i * 4.5, 14, -1), (4.5, 3, 3.4), paint('green', .95))
+            ellipsoid('Far hill', (i * 5.5 + 2.0, 22, -.5), (5.5, 3.5, 4.4), paint('teal', .95))
     elif kind == 'sea':
         box('Sea', (0, 12, -.1), (60, 18, .1), paint('teal', .1, .2, .3), 0)
+        for i in range(-3, 4):
+            ellipsoid('Far coast', (i * 6.5, 23, -.6), (5.0, 2.8, 2.5), paint('gray', .9))
     elif kind == 'walls':  # a fortress or academy wall with towers behind the courtyard
         for i in range(-6, 7):
             box('Rampart', (i * 1.6, 7.5, 1.6), (1.6, 1.0, 3.2), paint('gray', .95), .02)
@@ -800,6 +822,8 @@ def backdrop(kind, night, rng):
             box('Tower roof', (x, 8.5, 6.3), (2.6, 2.6, .6), paint(rng.choice(('red', 'navy')), .8), .05)
         for i in range(-3, 4):
             box('Wall banner', (i * 3.2, 6.95, 2.2), (.6, .03, 1.2), paint(rng.choice(('red', 'navy', 'gold')), .9))
+        for i in range(-3, 4):
+            ellipsoid('Distant keep hill', (i * 5.5, 19, -.4), (5.2, 3.2, 3.8), paint('gray', .95))
     elif kind == 'yard':  # corrugated fence, a crane and junk silhouettes
         for i in range(-8, 9):
             box('Corrugated sheet', (i * 1.2, 7, 1.2), (1.18, .08, 2.4), paint(('gray', 'brown', 'orange')[i % 3], .8, .5))
@@ -810,6 +834,8 @@ def backdrop(kind, night, rng):
         for i in range(-5, 6):
             h = rng.uniform(1.4, 3.2)
             box('Junk heap', (i * 1.9, 9.5 + rng.uniform(0, 1.5), h / 2), (1.8, 1.4, h), paint(rng.choice(('brown', 'gray', 'orange')), .9, .3), .1)
+        for i in range(-4, 5):
+            box('Yard warehouse', (i * 3.6, 16.5, 2.6), (3.1, 2.4, 5.2), paint('gray', .85), .05)
     elif kind == 'ruins':  # broken buildings after the attack, smoke columns
         for i in range(-4, 5):
             h = rng.uniform(2.0, 6.0)
@@ -818,6 +844,8 @@ def backdrop(kind, night, rng):
         for x in (-3.5, 2.5):
             for k in range(5):
                 ellipsoid('Smoke', (x + k * .25, 9, 4 + k * 1.1), (.9 + k * .2, .9, .7 + k * .15), paint('gray', .99))
+        for i in range(-5, 6):
+            box('Far ruin', (i * 3.0 + 1.2, 16, rng.uniform(2.5, 6.0) / 2), (2.4, 2.0, 5.0), paint('gray', .95), .05)
     elif kind == 'mountains':
         for i in range(-3, 4):
             peak = box('Mountain', (i * 6, 20, 2), (7, 7, 7), paint(rng.choice(('gray', 'navy', 'purple')), .95), 0)

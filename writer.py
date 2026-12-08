@@ -16,10 +16,10 @@ import re
 import zlib
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Annotated, Literal
+from typing import Annotated, Literal, get_args
 
 from story import (ART_MODEL, CUSTOM_OBJECTS, HANDLING, MOVING, POSE_ACTIONS, POWER_ACTIONS, ArtDirection, SetPiece, CastLook, Episode,
-                   LOCAL_DIRECT, MAX_SETS, OLLAMA, SetSlot, RuleLook, StorySet, StoryValidationError, character_name,
+                   KitColor, KitPiece, LOCAL_DIRECT, MAX_SETS, OLLAMA, SetSlot, Shot, RuleLook, StorySet, StoryValidationError, character_name,
                    coverage_preflight, design_any_prop, design_episode, known_prop, normalize, originality, visual_shot_issues)
 from urllib.request import Request
 
@@ -44,12 +44,13 @@ FALLBACK_EXAMPLES = (
 STORY_RULES = '''Write like the reference stories. They are told out loud by one kid or teenager in first person.
 - The first sentence is "In this town," plus a strange rule that you can SEE on people: a number, word or symbol
   floating over everyone's head, a glowing trail everyone leaves, or a colored glow around everyone.
-- Right away give three or four quick, specific, sometimes funny examples of how the whole town lives with the rule.
+- Right away give three quick, punchy examples in different spots of town showing how everyone lives with the rule (one short line each, with visible details like signs or actions).
 - Then the exception: what is different about me, and why it matters to me personally.
 - Name the one other important person by name or by what they are to me (Dad, my sister Ava) the first time they
   appear, and say what they mean to me. Introduce every place before or as I get there.
 - Build a mystery or a goal the viewer wants answered. Plant one clue or object early that pays off later.
-- Move through four or five different places, and say why I go to each one.
+- Move briskly through four to six distinct places; do not linger too long in one spot. Make each transition feel
+  natural ("I grab my bag and head to...", "Down at..."), never robotic.
 - The twist must make the opening rule mean something new. It should feel surprising but fair.
 - End on a short, punchy line: emotional, funny, or a cliffhanger.
 - VOICE: sound like a real teenager today telling their friend what happened, out loud. Casual, modern,
@@ -66,6 +67,7 @@ STORY_RULES = '''Write like the reference stories. They are told out loud by one
   remembered, or part of the background crowd.
 - Name the other important person in the first quarter of the story, before anything happens to them.
 - Every few sentences, reveal something new or raise a new question, so there is always a reason to keep watching.
+- HOOK AND RETENTION: every beat after the opening must show an action, clue, quote or physical change right now. Never spend two lines in a row on vague brooding or suspicion ("terrified of what they hide", "dark shameful secret").
 - Never talk about the story itself: no "the twist", "plot twist", "little did I know" or "this story".
 - Write actions a viewer can SEE: I run, I point, I shout, I freeze, I grab it, I sit down, I shake my head.'''
 
@@ -399,19 +401,44 @@ rule itself. 12. A short final image or line that lands the heart of the story: 
 Everything the twist needs must already be on screen earlier. No new people, objects or powers after beat 9.'''
 
 
-def pitch(model, idea, history, budget, examples, judge_model=None, rounds=2, anime=None):
+WORLD_SETTINGS = {
+    'coast': 'A coastal harbor town: storm seawalls, foggy piers, tide locks, fish cannery, cliff steps, lighthouse stair, boatyard.',
+    'alpine': 'A snow-bound alpine valley: cable-car terminal, mountain pass, frozen lake, pine ranger lodge, ice cave, ski workshop.',
+    'metro': 'A neon midnight city: elevated subway platform, wet alley arcades, rooftop greenhouse, late-night diner, archive vault.',
+    'garden': 'A botanical orchard valley: stained-glass greenhouse, creek stone bridge, cider press barn, apiary garden, seed vault.',
+    'orbital': 'A glass sky-ring station: observation dome, hydroponic bay, docking airlock, quiet cargo deck, starlight corridor.',
+}
+
+
+def recent_usage(history, limit=20):
+    recent = [{'title': item.title, 'hook': next((s.text for s in item.shots if s.text), ''),
+               'world': getattr(item, 'setting', '')} for item in history[-limit:]]
+    places, props = [], []
+    for item in history[-12:]:
+        for story_set in (getattr(item, 'sets', None) or ())[:5]:
+            if story_set.name and story_set.name not in places:
+                places.append(story_set.name)
+        design = getattr(item, 'design', None)
+        for prop_item in (getattr(design, 'props', None) or ()):
+            if prop_item.name and prop_item.name not in props:
+                props.append(prop_item.name)
+    return recent, places[-24:], props[-16:]
+
+
+def pitch(model, idea, history, budget, examples, judge_model=None, rounds=2, anime=None, world=''):
     """Pitch in two rounds (about ten premises) so the judge has a real choice; the punch is rare."""
-    recent = [{'title': item.title, 'hook': next((s.text for s in item.shots if s.text), '')}
-              for item in history[-20:]]
+    recent, used_places, used_props = recent_usage(history)
     pitches = []
     for _ in range(rounds):
         try:
             pitches += (anime_round(model, anime, idea, recent, budget, examples, [p.title for p in pitches])
-                        if anime else pitch_round(model, idea, recent, budget, examples, [p.title for p in pitches]))
+                        if anime else pitch_round(model, idea, recent, budget, examples, [p.title for p in pitches],
+                                                  world=world, used_places=used_places, used_props=used_props))
         except (ValueError, KeyError, TypeError):
             if not pitches and _ == rounds - 1:
                 raise
     taken = {normalize(item['title']) for item in recent}
+    used_prop_words = {w for name in used_props for w in content_words(name)}
     seen, unique = set(), []
     for p in pitches:
         if normalize(p.title) not in seen:
@@ -419,6 +446,10 @@ def pitch(model, idea, history, budget, examples, judge_model=None, rounds=2, an
             unique.append(p)
     fresh = [p for p in unique if normalize(p.title) not in taken] or unique
     fresh = [p for p in fresh if not repeats(p, recent)] or fresh
+    if used_prop_words:
+        novel_props = [p for p in fresh if not (content_words(p.keepsake) & used_prop_words)]
+        if novel_props:
+            fresh = novel_props
     problems = anime_problems if anime else pitch_problems
     fresh = [p for p in fresh if not problems(p)] or fresh
     return judge(judge_model or model, fresh, budget, anime=anime)
@@ -482,7 +513,7 @@ def anime_problems(p):
     return problems
 
 
-def pitch_round(model, idea, recent, budget, examples, pitched):
+def pitch_round(model, idea, recent, budget, examples, pitched, world='', used_places=(), used_props=()):
     data = chat(model, [
         {'role': 'system', 'content':
          'You invent viral short animated stories for TikTok and YouTube Shorts, told in first person by a kid or '
@@ -517,15 +548,22 @@ def pitch_round(model, idea, recent, budget, examples, pitched):
          '\n\n' + HIT_HARD + '\n\n'
          'Make the rule specific, a little out of pocket, and different from footprint colors, kill counts or a '
          'town in the sky. Keep the cast small: me, one other person, and the town.\n\n'
+         'MAKE EVERY STORY\'S SETTING, OPENING SPOT, AND KEEPSAKE COMPLETELY ORIGINAL: never default to a bakery, '
+         'bus stop, school gate, kitchen table, or attic. Build each premise inside the world_setting given below '
+         'using fresh venues (train platforms, observatories, workshops, piers, greenhouses, arcades, clinics, '
+         'archives, towers) and a keepsake object NOT in already_used_props.\n\n'
          'Work truth-first, the way the best example was built. For each pitch: (1) start from a hidden truth about '
          'someone who loves me, something they have quietly carried or done for me; (2) write the rule so its exact '
          'words are literally true of that truth, while everyone, including me, reads them the obvious wrong way; '
          '(3) only then write the rest. Before you answer, check each pitch: would a ten-year-old who heard only the '
          'rule say "oh, of course" at the truth? If the truth needs anything the rule does not say, start over.'},
         {'role': 'user', 'content': json.dumps({
+            'world_setting': WORLD_SETTINGS.get(world, idea or 'Invent a fresh town environment.'),
             'creative_direction': idea or 'Surprise me.',
             'already_made_do_not_repeat': recent,
             'already_pitched_this_time_do_something_different': pitched,
+            'already_used_places_do_not_reuse': list(used_places),
+            'already_used_props_do_not_reuse': list(used_props),
         }, ensure_ascii=False)},
     ], budget, required(Pitches.model_json_schema()), temperature=.9, predict=3500, think=True)
     return Pitches.model_validate(data).pitches
@@ -628,11 +666,13 @@ def judge(model, pitches, budget, anime=None):
              'hour later? Score 9-10 only if it would hit as hard as a kid learning their "one" was their mother dying '
              'at their birth. Before scoring, check what_it_really_means against the rule word by word: if the truth '
              'needs anything the rule does not say (time freezing, a second rule, a curse, a broken mark, a new power), '
-             'give twist_follows_from_rule 3 or less and gut_punch 4 or less. Then check what_they_secretly_gave_up: '
-             'gut_punch 8 or more ONLY if the other person paid a real, concrete, hidden cost for me (their years, '
-             'their sleep, their safety, their own mark, their dream) and proof_i_find shows it on screen. A soft '
-             'truth, where the mark just "means something nicer" and nobody paid anything, gets gut_punch 4 or less '
-             'and meaning 5 or less.\n'
+             'give twist_follows_from_rule 3 or less and gut_punch 4 or less. Also reject "noble crime / noble liar" '
+             'twists (where everyone assumed someone did X for a bad reason, and they actually did X for charity or '
+             'love—that keeps the same meaning): score those 5 or less on twist_follows_from_rule and gut_punch. '
+             'Then check what_they_secretly_gave_up: gut_punch 8 or more ONLY if the other person paid a real, '
+             'concrete, hidden cost for me (their years, their sleep, their safety, their own mark, their dream) and '
+             'proof_i_find shows it on screen. A soft truth, where the mark just "means something nicer" and nobody '
+             'paid anything, gets gut_punch 4 or less and meaning 5 or less.\n'
              'SOFT (4): "The blue glow never meant sadness, it just meant Mom was remembering me."\n'
              'PUNCH (10): "In this town, your shadow shows where you will be in three seconds. Dad\'s shadow always '
              'walks my route three seconds ahead of me, and the scar on his arm is from the car that should have '
@@ -654,13 +694,15 @@ def judge(model, pitches, budget, anime=None):
 
 
 PLAN_RULES = ('Plan the story before anyone writes it. ' + SHAPE + '''
-- Use four to six places, in story order, each with a reason to go there. You may return to the first place for the ending.
+- Use four to six DISTINCT places, in story order, each with a reason to go there; do not camp in the last place
+  for half the story—split the ending across two or three places (or return home for the final beat).
 - why_here: for every beat in a NEW place, the concrete thing from the previous beat that sends me there, like
   "the receipt in Dad's coat has the clinic's address". For a beat in the same place, write "still here".
 - what_i_want: my goal in plain words. heart: what the story is really about; the last beat must land it.
 - clue: one specific object or detail planted in the first half. clue_payoff: how that clue explains the twist.
   Mention the clue by name in an early beat and again in a late beat.
-- Every beat is caused by the beat before it. Never "then I also went to".
+- Every beat is caused by the beat before it. Never "then I also went to" and never repeat the formula "I go to X
+  because...". Show what makes me move and transition in natural action.
 - Keep the rule exactly as stated: never add a second rule. If the pitch has a contradiction, fix it here.
 - Use the pitch's wound, ritual, keepsake and line. Show the wound shaping my life in beat 4 and the ritual before
   beat 7. The clue is the keepsake or a piece of the ritual. Plant one small, unexplained sign of
@@ -703,18 +745,53 @@ power doing the impossible. Give the climax two or three beats of action. The la
 we have seen. ''' + ANIME_HIT
 
 
-def outline(model, premise, budget, anime=None):
+def sanitize_outline(data):
+    """Clamp oversized text fields and beat counts so minor model verbosity does not discard a valid outline."""
+    if not isinstance(data, dict):
+        return data
+    out = dict(data)
+    for key, limit in (('narrator_age_and_situation', 160), ('rule_in_one_sentence', 220),
+                       ('what_i_want', 200), ('heart', 200), ('clue', 120), ('clue_payoff', 220)):
+        if key in out and out[key] is not None:
+            out[key] = str(out[key]).strip()[:limit]
+    if isinstance(out.get('beats'), list):
+        beats = []
+        for beat in out['beats'][:14]:
+            if isinstance(beat, dict):
+                item = dict(beat)
+                for key, limit in (('place', 60), ('why_here', 200), ('happens', 240), ('viewer_learns', 200)):
+                    if key in item and item[key] is not None:
+                        item[key] = str(item[key]).strip()[:limit]
+                beats.append(item)
+        out['beats'] = beats
+    return out
+
+
+def outline(model, premise, budget, anime=None, world='', used_places=()):
     messages = [{'role': 'system', 'content': PLAN_RULES + (ANIME_PLAN if anime else '')},
-                {'role': 'user', 'content': json.dumps(premise.model_dump(), ensure_ascii=False)}]
+                {'role': 'user', 'content': json.dumps({
+                    **premise.model_dump(),
+                    'world_setting': WORLD_SETTINGS.get(world, ''),
+                    'places_to_avoid_reusing': list(used_places),
+                }, ensure_ascii=False)}]
     schema = required(Outline.model_json_schema())
-    plan = Outline.model_validate(chat(model, messages, budget, schema, temperature=.55, predict=2800, think=True))
+    plan = None
+    for attempt in range(2):
+        try:
+            raw = chat(model, messages, budget, schema, temperature=.55 - .15 * attempt, predict=2800, think=True)
+            plan = Outline.model_validate(sanitize_outline(raw))
+            break
+        except (ValueError, KeyError, TypeError):
+            if attempt:
+                raise
     problems = outline_problems(plan)
     if problems:
         try:
-            fixed = Outline.model_validate(chat(model, [*messages, {'role': 'assistant', 'content': plan.model_dump_json()},
-                                                       {'role': 'user', 'content': 'Fix these problems in the plan and '
-                                                        'return the whole plan again:\n- ' + '\n- '.join(problems)}],
-                                                budget, schema, temperature=.4, predict=2800))
+            raw = chat(model, [*messages, {'role': 'assistant', 'content': plan.model_dump_json()},
+                               {'role': 'user', 'content': 'Fix these problems in the plan and '
+                                'return the whole plan again:\n- ' + '\n- '.join(problems)}],
+                       budget, schema, temperature=.4, predict=2800)
+            fixed = Outline.model_validate(sanitize_outline(raw))
         except (ValueError, KeyError, TypeError):
             fixed = plan
         if len(outline_problems(fixed)) < len(problems):
@@ -723,7 +800,7 @@ def outline(model, premise, budget, anime=None):
 
 
 def word_target(seconds):
-    return round(seconds * 3.3)  # narration at 1.12x with tight cuts
+    return round(seconds * 3.72)  # narration at 1.20x with tight cuts, safely clearing 0.90*duration floor
 
 
 def write_script(model, premise, plan, seconds, budget, examples, anime=None):
@@ -735,8 +812,11 @@ def write_script(model, premise, plan, seconds, budget, examples, anime=None):
          '\n\n'.join(f'STORY {i + 1}:\n{text}' for i, text in enumerate(examples))},
         {'role': 'user', 'content':
          f'Write the full story from this outline in {words - 25} to {words + 25} words. Tell it beat by beat in '
-         'order. Spend one to three sentences per beat. When I move to a new place, say why in the same sentence, '
-         'using why_here. When the clue first appears, describe it clearly so the viewer remembers it. Say what I '
+         'order. Keep every beat tight and high-retention (one or two punchy sentences per beat, never dwelling '
+         'too long in one spot). When I move to a new place, let the viewer know why naturally through what I just '
+         'saw or grabbed—vary transitions instead of repeating "I go/run to X because...". When the clue first '
+         'appears, describe it clearly and show where I find or get it (never pull a receipt or note "from my '
+         'pocket" unless an earlier line showed me grabbing or receiving it). Say what I '
          'want early. Show the wound in small specific things I do or cannot do. Show the ritual before the '
          'middle. At the reveal I see proof_i_find with my own eyes and finally get what_they_secretly_gave_up for me; '
          'then the other person says the line in quotes. The last two sentences show the ritual '
@@ -767,7 +847,8 @@ def critique(model, script, plan, budget):
          'You are watching this short for the first time. You only hear the narration. List up to six concrete '
          'problems that would confuse you or make you scroll away: a rule that changes or gains extra conditions, '
          'a person or object mentioned before it is explained, a jump to a new place without a reason, something '
-         'that contradicts an earlier line, a twist that the rule does not explain, fancy wording, a slow opening. '
+         'that contradicts an earlier line, a twist that the rule does not explain, fancy or melodramatic wording '
+         '("shameful secret", "fragile lie"), passive brooding with no visible action, or a slow opening. '
          'Quote the words involved. Return an empty list if it is genuinely clear and gripping.'},
         {'role': 'user', 'content': script},
     ], budget, Critique.model_json_schema(), temperature=.2, predict=900)
@@ -796,10 +877,11 @@ def logic_check(model, script, premise, budget):
              'place where (1) a line contradicts the rule as first stated, (2) the mark means one thing early and '
              'the opposite later, (3) a number or mark moves the wrong way or changes value with no cause (it '
              'says 8, then 9; it should rise but drops), (4) the painful belief does not actually hurt (a mark '
-             'everyone would want is no wound), or (5) the truth needs a power, object or rule the opening never set '
-             'up. For each, '
-             'quote the line and say how to fix it so the truth follows from the rule\'s own words. Return an empty '
-             'list if the logic holds.'},
+             'everyone would want is no wound), (5) the truth needs a power, object or rule the opening never set '
+             'up, or (6) an example, workaround or clue defies simple physical logic (like tinted glasses hiding a '
+             'body glow, or a clue appearing in my pocket with no earlier line showing where I got it). For each, '
+             'quote the line and say how to fix it so everything holds up physically and follows from the rule\'s own '
+             'words. Return an empty list if the logic holds.'},
             {'role': 'user', 'content': json.dumps({'rule': premise.rule, 'intended_truth':
                                                     premise.what_it_really_means, 'story': script},
                                                    ensure_ascii=False)},
@@ -877,7 +959,8 @@ FANCY = re.compile(r"\b(?:unadulterated|saturated|opaque|profound(?:ly)?|solemn(
                    r"temporal|uncontained|mimick?(?:s|ed|ing)?|traverse[ds]?|ascend(?:s|ed)?|descend(?:s|ed)?|"
                    r"beckon(?:s|ed)?|whispers of|clutch(?:es|ed)?|bestow\w*|perhaps|indeed|thus|hence|wherein|"
                    r"behold|ere|nigh|o'er|alas|serene|tranquil|somber|sombre|forlorn|weary|vigil|reverie|"
-                   r"countenance|eyes? glisten\w*|heart (?:swells|aches)|time stood still|deafening silence)\b",
+                   r"countenance|eyes? glisten\w*|heart (?:swells|aches)|time stood still|deafening silence|"
+                   r"shameful secret|fragile lie|dark secret|great violence)\b",
                    re.I)
 
 
@@ -929,10 +1012,13 @@ def story_checks(script, premise):
     words = script.split()
     early = ' '.join(words[:max(40, len(words) * 3 // 10)]).casefold()
     other = re.sub(r'[^a-z ]', ' ', str(premise.other_person).casefold())
-    names = [w for w in other.split() if w in ('mom', 'dad', 'mother', 'father', 'grandma', 'grandpa', 'sister',
-                                                'brother', 'aunt', 'uncle', 'teacher', 'friend', 'neighbor')]
+    names = [w for w in other.split() if w in ('mom', 'dad', 'mother', 'father', 'grandma', 'grandmother', 'grandpa',
+                                                'grandfather', 'sister', 'brother', 'aunt', 'uncle', 'teacher', 'friend', 'neighbor')]
     names += re.findall(r'\b[A-Z][a-z]{2,}\b', str(premise.other_person))
+    aliases = {'mom': 'mother', 'mother': 'mom', 'dad': 'father', 'father': 'dad',
+               'grandma': 'grandmother', 'grandmother': 'grandma', 'grandpa': 'grandfather', 'grandfather': 'grandpa'}
     names = [n.casefold() for n in names if n.casefold() not in ('in', 'the', 'my', 'whose', 'who')]
+    names += [aliases[n] for n in list(names) if n in aliases]
     if names and not any(re.search(rf'\b{re.escape(n)}\b', early) for n in names):
         problems.append(f'a person mentioned before they are explained: introduce {premise.other_person.split(",")[0]} '
                         'by name in the first quarter, with one line about who they are to me')
@@ -947,9 +1033,20 @@ def story_checks(script, premise):
         seen.add(gram)
     if repeated:
         problems.append(f'say this only once, then refer to it in a few words: "{repeated[0]}"')
+    else:
+        seen_lines = set()
+        for sent in re.split(r'(?<=[.!?])\s+', script.strip()):
+            key = sent.strip().casefold()
+            if len(key.split()) >= 2 and key in seen_lines:
+                problems.append(f'say each line only once instead of repeating: "{sent.strip()}"')
+                break
+            if key:
+                seen_lines.add(key)
     if copied := borrowed(script) or (SIGNATURE.search(script) or [''])[0]:
         problems.append(f'this comes from an example story, not ours; replace it with something from our story: '
                         f'"{copied}"')
+    if len(re.findall(r'\bI (?:go|run|walk|head|rush|hurry) to [^.,!?]{2,40}\bbecause\b', script, re.I)) >= 2:
+        problems.append('do not repeat the same "I go/run to [place] because..." formula; show what I see or grab and move naturally')
     if explained := EXPLAINS.search(script):
         problems.append(f'do not explain the twist ("{explained[0]}"); show it through what we find and what the '
                         'other person says')
@@ -991,15 +1088,18 @@ def revise(model, script, plan, problems, seconds, budget):
          f'Keep the twist and the ending. Keep it between {words - 25} and {words + 25} words. Return only the '
          'full story text.\n\nPROBLEMS:\n- ' + '\n- '.join(problems) + f'\n\nSTORY:\n{script}'},
     ], budget, temperature=.5, predict=1300)
-    return clean_script(revised)
+    cleaned = clean_script(revised)
+    return cleaned if len(cleaned.split()) >= max(50, len(script.split()) // 2) else script
 
 
 def fit_length(model, script, seconds, budget):
     words = word_target(seconds)
+    min_words = words * (.94 if seconds >= 120 else .85)
+    max_words = words * 1.15
     best = script
-    for _ in range(2):  # say how far off it is; one pass often barely moves
+    for _ in range(3):  # say how far off it is; one pass often barely moves
         count = len(best.split())
-        if words * .82 <= count <= words * 1.15:
+        if min_words <= count <= max_words:
             break
         direction = (f'It is {count} words. Cut about {count - words} words by shortening descriptions and merging '
                      'sentences, keeping the dialogue and every plot point,' if count > words else
@@ -1011,7 +1111,11 @@ def fit_length(model, script, seconds, budget):
              f'{direction} to {words} words. Keep the rule, the twist and the last line. '
              f'Return only the story text.\n\n{best}'},
         ], budget, temperature=.4, predict=1300))
-        if abs(len(resized.split()) - words) >= abs(count - words):
+        new_count = len(resized.split())
+        if new_count < 50:
+            break
+        in_range = min_words <= new_count <= max_words
+        if not in_range and abs(new_count - words) >= abs(count - words):
             break  # no progress; keep the better draft
         best = resized
     return best
@@ -1039,6 +1143,8 @@ def clean_script(text):
     sentences = [drop_scaffold(x) for x in re.split(r'(?<=[.!?])\s+', text)]
     text = ' '.join(x for x in sentences if x and not META.search(x))
     text = re.sub(r'\s+', ' ', text).strip()
+    if not text:
+        return ''
     if not re.match(r'in this town\b', text, re.I):
         match = re.search(r'in this town\b', text, re.I)
         text = text[match.start():] if match and match.start() < 200 else 'In this town, ' + text[0].lower() + text[1:]
@@ -1051,22 +1157,50 @@ def split_beats(script, seconds):
     pieces = []
     for sentence in sentences:
         words = sentence.split()
-        while len(words) > 26:
+        while len(words) > 18 or len(' '.join(words)) > 180:
             text = ' '.join(words)
-            cut = max((m.end() for m in re.finditer(r'[,;:]\s', text) if 8 <= len(text[:m.end()].split()) <= 22),
-                      default=0)
-            head = text[:cut].split() if cut else words[:18]
+            cut = max((m.end() for m in re.finditer(r'[,;:]\s', text)
+                       if 6 <= len(text[:m.end()].split()) <= 16 and m.end() <= 180), default=0)
+            if cut:
+                head = text[:cut].split()
+            else:
+                end = min(len(words), 15)
+                while end > 1 and len(' '.join(words[:end])) > 180:
+                    end -= 1
+                head = words[:end]
             pieces.append(' '.join(head))
             words = words[len(head):]
         if words:
             pieces.append(' '.join(words))
-    limit = 30
-    target = min(limit, max(round(seconds / 4.4), 12))
+    limit = 38
+    target = min(limit, max(round(seconds / 3.2), 14))
     beats = list(pieces)
-    while len(beats) > target or any(len(b.split()) < 5 for b in beats[1:]):
+    # Deduplicate identical short lines deterministically so Episode.check_coverage never rejects them.
+    changed = True
+    while changed:
+        changed = False
+        seen = {}
+        for idx, b in enumerate(beats):
+            key = b.casefold()
+            if key in seen:
+                for pair in ((idx, idx + 1), (idx - 1, idx)):
+                    a, c = pair
+                    if 0 <= a and c < len(beats):
+                        merged = beats[a] + ' ' + beats[c]
+                        if len(merged.split()) <= 29 and len(merged) <= 188:
+                            beats[a:c + 1] = [merged]
+                            changed = True
+                            break
+                if changed:
+                    break
+            seen[key] = idx
+    while len(beats) > target or any(len(b.split()) < 4 for b in beats[1:]):
         lengths = [len(b.split()) for b in beats]
-        best = min(range(len(beats) - 1), key=lambda i: lengths[i] + lengths[i + 1], default=None)
-        if best is None or lengths[best] + lengths[best + 1] > (28 if len(beats) <= limit else 29):
+        max_w = 22 if len(beats) <= limit else 29
+        candidates = [i for i in range(len(beats) - 1)
+                      if lengths[i] + lengths[i + 1] <= max_w and len(beats[i]) + 1 + len(beats[i + 1]) <= 188]
+        best = min(candidates, key=lambda i: lengths[i] + lengths[i + 1], default=None)
+        if best is None:
             break
         beats[best:best + 2] = [beats[best] + ' ' + beats[best + 1]]
     if len(beats) > limit:
@@ -1081,7 +1215,7 @@ ANIME_PRODUCE = ('\n- ANIME DRAMA: rule kind is aura. Each person glows in the c
                  'square, a training ground, a castle hall, a forest, a ruined street.')
 
 
-def produce(model, script, premise, budget, places=(), anime=None):
+def produce(model, script, premise, budget, places=(), anime=None, world='', used_places=(), used_props=()):
     data = chat(model, [
         {'role': 'system', 'content':
          'You are the production designer for a short animated film made of blocky toy-like 3D characters. '
@@ -1095,16 +1229,20 @@ def produce(model, script, premise, budget, places=(), anime=None):
          '- cast_look gives the two people different silhouettes and jacket colors.\n'
          '- sets are the four to six main places in the story, in story order, slots set_1 upward. Invent each one for '
          'this story and its world, the way a film would scout it (a scrapyard, an armory, a frozen lake, a rooftop '
-         'garden), never a generic street, bus stop or porch unless the story happens there. Pick interior or '
-         'exterior, a floor, wall color, backdrop and mood, and 5 to 9 pieces that make the place instantly '
-         'recognizable. Put the most important piece at center or back_center. Pieces '
+         'garden), never a generic street, bus stop or porch unless the story happens there. Never reuse place names '
+         'from already_used_places_do_not_reuse. Pick interior or '
+         'exterior, vary floor, wall color, backdrop and mood across sets, and choose 5 to 9 pieces that make each '
+         'spot instantly recognizable. Put the most important piece at center or back_center. Pieces '
          'with words (signpost, shop, boxes, front_desk) can carry short capital text. Every set must look '
          'different from the others.\n'
-         '- hero_prop is the one small object the story turns on, something a person can hold.' +
+         '- hero_prop is the one small object the story turns on, something never reused from already_used_props.' +
          (ANIME_PRODUCE if anime else '')},
         {'role': 'user', 'content': json.dumps({'premise': premise.model_dump(), 'story': script,
+                                                'world_setting': WORLD_SETTINGS.get(world, ''),
                                                 'the_rule_mark_must_show': premise.mark,
-                                                'places_in_story_order': places},
+                                                'places_in_story_order': places,
+                                                'already_used_places_do_not_reuse': list(used_places),
+                                                'already_used_props_do_not_reuse': list(used_props)},
                                                ensure_ascii=False)},
     ], budget, Production.model_json_schema(), temperature=.5, predict=3600)
     return Production.model_validate(sanitize_production(data, 'a glow around everyone' if anime else
@@ -1247,7 +1385,7 @@ def dress_sets(sets):
             story_set['kind'] = 'exterior' if signature[0] in ('house', 'bench', 'pine_tree', 'boat', 'fence',
                                                               'pool', 'telescope') else 'interior'
         pieces = [piece for piece in story_set['pieces']  # a piece in most sets makes every place look alike
-                  if piece['kind'] in signature or counts.get(piece['kind'], 0) <= max(3, len(sets) // 3)]
+                  if piece['kind'] in signature or counts.get(piece['kind'], 0) <= max(2, len(sets) // 4)]
         pieces = [piece for piece in pieces if belongs(piece['kind'], story_set.get('kind'), name, signature)]
         seen = {}
         for piece in pieces:
@@ -1328,13 +1466,31 @@ def backdrop_for(name, given=None):
 
 def sanitize_sets(sets):
     """Number the sets, repair small slips, give exteriors a backdrop that fits the name and dress each one."""
+    valid_pieces = set(get_args(KitPiece))
+    valid_colors = set(get_args(KitColor))
+    valid_floors = {'wood', 'tile', 'carpet', 'grass', 'street', 'sand', 'snow', 'stone', 'dirt', 'concrete'}
+    valid_moods = {'warm', 'cool', 'neon', 'pastel', 'gloomy'}
+    sets = [dict(item) for item in sets if isinstance(item, dict)]
     for i, story_set in enumerate(sets):
         story_set['slot'] = f'set_{i + 1}'
-        story_set['name'] = str(story_set.get('name') or f'Place {i + 1}')[:44]
-        pieces = story_set.get('pieces') or []
+        story_set['name'] = (str(story_set.get('name') or '').strip() or f'Place {i + 1}')[:44]
+        kind = story_set.get('kind') if story_set.get('kind') in FILLERS else 'interior'
+        story_set['kind'] = kind
+        if story_set.get('floor') not in valid_floors:
+            story_set['floor'] = 'wood' if kind == 'interior' else 'street'
+        if story_set.get('walls') not in valid_colors:
+            story_set['walls'] = 'cream'
+        if story_set.get('mood') not in valid_moods:
+            story_set['mood'] = 'warm'
+        if story_set.get('backdrop') not in {'houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains', 'none'}:
+            story_set['backdrop'] = 'none' if kind == 'interior' else 'city'
+        pieces = [dict(p) for p in (story_set.get('pieces') or []) if isinstance(p, dict) and p.get('kind') in valid_pieces]
         for piece in pieces:
             piece['text'] = caps(piece.get('text'), 12)
-        kind = story_set.get('kind') if story_set.get('kind') in FILLERS else 'interior'
+            if piece.get('color') not in valid_colors:
+                piece['color'] = 'wood'
+            if piece.get('spot') not in SPOT_ORDER:
+                piece['spot'] = ''
         while len(pieces) < 3:
             pieces.append({'kind': FILLERS[kind][len(pieces)], 'spot': ('back_left', 'back_right', 'mid_left')[len(pieces)],
                            'color': 'wood', 'text': ''})
@@ -1352,43 +1508,78 @@ def sanitize_sets(sets):
             story_set['backdrop'] = backdrop_for(name, story_set.get('backdrop'))
     sets = dress_sets(sets[:MAX_SETS])
     repeat = 0
-    for before, story_set in zip(sets, sets[1:]):  # same place again: move the pieces for a fresh angle
-        same = {p['kind'] for p in before['pieces']} == {p['kind'] for p in story_set['pieces']}
+    for before, story_set in zip(sets, sets[1:]):  # same place or look again: move pieces and vary a filler for a fresh angle
+        before_kinds = {p['kind'] for p in before['pieces']}
+        here_kinds = {p['kind'] for p in story_set['pieces']}
+        same_backdrop = (before.get('kind') == story_set.get('kind')
+                         and before.get('floor') == story_set.get('floor')
+                         and before.get('backdrop') == story_set.get('backdrop'))
+        same = before_kinds == here_kinds or (same_backdrop and len(before_kinds & here_kinds) >= 2)
         repeat = repeat + 1 if same else 0
         if repeat:
             spots = [piece['spot'] for piece in story_set['pieces']]
             shift = repeat % len(spots) or 1
             for piece, spot in zip(story_set['pieces'], spots[shift:] + spots[:shift]):
                 piece['spot'] = spot
+            alt = next((k for k in FILLERS[story_set['kind']]
+                        if k not in here_kinds and k not in before_kinds), None)
+            if alt and len(story_set['pieces']) > 3 and not story_set['pieces'][-1].get('text') and \
+                    story_set['pieces'][-1].get('spot') not in ('center', 'back_center'):
+                story_set['pieces'][-1]['kind'] = alt
     return sets
 
 
 def sanitize_production(data, rule_text=''):
     """Repair the small format slips a local model makes so one good design is never thrown away."""
+    if not isinstance(data, dict):
+        data = {}
     rule = data.get('rule') or {}
+    valid_rule_colors = {'red', 'blue', 'green', 'gold', 'white', 'violet', 'black'}
     for key in ('left', 'right', 'crowd', 'changed'):
         if isinstance(rule.get(key), dict):
             rule[key]['text'] = caps(rule[key].get('text'), 7, r'[^A-Z0-9?!+%:.-]')
+            if rule[key].get('color') not in valid_rule_colors:
+                rule[key]['color'] = 'white'
+    for key in ('left', 'right', 'crowd'):
+        if not isinstance(rule.get(key), dict):
+            rule[key] = {'text': '?', 'color': 'white'}
     if kind := rule_kind(rule_text):
         rule['kind'] = kind
+    elif rule.get('kind') not in ('label', 'trail', 'aura'):
+        rule['kind'] = 'aura'
     if rule.get('kind') == 'label':
         fallback = next((rule[k]['text'] for k in ('crowd', 'right', 'left')
                          if isinstance(rule.get(k), dict) and rule[k]['text']), '?')
         for key in ('left', 'right', 'crowd'):
             if isinstance(rule.get(key), dict) and not rule[key]['text']:
                 rule[key]['text'] = fallback
-    data['sets'] = sanitize_sets(data.get('sets') or [])
+    data['rule'] = rule
+    sets = list(data.get('sets') or [])
+    while len(sets) < 4:
+        idx = len(sets) + 1
+        kind = 'exterior' if idx % 2 else 'interior'
+        sets.append({'name': f'Town Spot {idx}', 'kind': kind, 'floor': 'street' if kind == 'exterior' else 'wood',
+                     'walls': 'cream', 'backdrop': 'city' if kind == 'exterior' else 'none', 'mood': 'warm',
+                     'pieces': []})
+    data['sets'] = sanitize_sets(sets)
     look = data.get('cast_look') or {}
-    left, right = look.get('left') or {}, look.get('right') or {}
-    if left.get('silhouette') == right.get('silhouette'):
-        right['silhouette'] = next(x for x in SILHOUETTES if x != left.get('silhouette'))
-    if left.get('jacket') == right.get('jacket'):
-        right['jacket'] = next(x for x in JACKETS if x != left.get('jacket'))
+    left, right = dict(look.get('left') or {}), dict(look.get('right') or {})
+    if left.get('silhouette') not in SILHOUETTES:
+        left['silhouette'] = SILHOUETTES[0]
+    if left.get('jacket') not in JACKETS:
+        left['jacket'] = JACKETS[0]
+    if right.get('silhouette') not in SILHOUETTES or right.get('silhouette') == left.get('silhouette'):
+        right['silhouette'] = next(x for x in SILHOUETTES if x != left['silhouette'])
+    if right.get('jacket') not in JACKETS or right.get('jacket') == left.get('jacket'):
+        right['jacket'] = next(x for x in JACKETS if x != left['jacket'])
     data['cast_look'] = {'left': left, 'right': right}
+    defaults = {'title': 'Untitled', 'logline': (rule_text or 'In this town, every mark tells a hidden truth.'),
+                'lead': 'Me', 'other': 'Sam'}
     for key, limit in (('title', 44), ('logline', 200), ('lead', 30), ('other', 30)):
-        data[key] = str(data.get(key) or '').strip()[:limit]
-    prop = data.get('hero_prop') or {}
-    prop['name'] = str(prop.get('name') or 'keepsake')[:30]
+        data[key] = (str(data.get(key) or '').strip() or defaults[key])[:limit]
+    prop = dict(data.get('hero_prop') or {})
+    prop['name'] = (str(prop.get('name') or '').strip() or 'keepsake')[:30]
+    prop['looks_like'] = str(prop.get('looks_like') or f'a small {prop["name"]}').strip()
     data['hero_prop'] = prop
     return data
 
@@ -1691,7 +1882,7 @@ def director_pass(beats, board, production, prop_ready, anime=None):
                 'location': location, 'light': light, 'cast': cast, 'object': obj,
                 'state': 'rest', 'sound': ('room' if story_set.kind == 'interior' else
                                            'footsteps' if action in MOVING else 'hush' if light == 'night' else 'wind'),
-                'hold': .06 if i < len(beats) - 1 else 1.2, 'seated': None,
+                'hold': .03 if i < len(beats) - 1 else .5, 'seated': None,
                 'transition': 'memory' if light == 'memory' and (not shots or shots[-1]['blocking']['light'] != 'memory') else 'cut',
                 'crowd': b.townspeople if camera in ('wide', 'overhead', 'low', 'follow', 'two', 'shoulder') else 0,
                 'rule': b.mark,
@@ -1710,7 +1901,7 @@ def director_pass(beats, board, production, prop_ready, anime=None):
     last = shots[-1]
     shots.append({'camera': 'wide' if last['camera'] != 'wide' else 'overhead', 'speaker': 'none',
                   'actor': last['actor'], 'action': 'idle', 'expression': 'neutral', 'prop': 'none',
-                  'sign': 'NONE', 'text': '', 'blocking': dict(last['blocking'], hold=2.4, crowd=0,
+                  'sign': 'NONE', 'text': '', 'blocking': dict(last['blocking'], hold=1.3, crowd=0,
                                                                 transition='cut',
                                                                 cast=last['blocking']['cast'] if last['blocking']['cast'] != 'empty' else 'left')})
     if shots[-1]['camera'] == 'wide' and shots[-1]['action'] == 'idle' and shots[-2]['camera'] == 'wide':
@@ -1808,6 +1999,14 @@ CREATURE_COLORS = (('silver', r'mercury|silver|steel|metal|chrome|iron'), ('blac
                    ('white', r'ghost|bone|pale|white'))
 
 
+FIGURATIVE_CREATURE = re.compile(
+    r"\b(?:like|as|were|was|are|be|called?|becom\w*|seem\w*|belong\w* to|"
+    r"(?:make|makes|made) [^.,!?]+|don'?t see|didn'?t see|never see|no|not|without|kill\w*|hunt\w*) "
+    r"(?:a |the |any )?(?:monsters?|beasts?|creatures?|demons?|dragons?)\b",
+    re.I,
+)
+
+
 def show_threat(shots, production):
     """Put the story's monster on screen. Lines that name it (a creature word or its own name, "the Mercury
     Shadow"), or say "it" right after one, show it looming behind the cast; once a line beats it ("turns into a
@@ -1815,7 +2014,7 @@ def show_threat(shots, production):
     recoils. Returns the creature's look, or None when the story has no monster (fewer than two mentions)."""
     people = {production.lead.casefold(), production.other.casefold()}
     texts = [plain(s['text']) for s in shots]
-    hits = [i for i, text in enumerate(texts) if CREATURE.search(text)]
+    hits = [i for i, text in enumerate(texts) if CREATURE.search(FIGURATIVE_CREATURE.sub('', text))]
     name = None
     for i in hits:
         for j in range(max(0, i - 2), min(len(texts), i + 3)):
@@ -2003,7 +2202,7 @@ def show_rule(shots, production):
             shot['blocking']['rule'] = 'shown'
 
 
-HANDLING_LIMITS = {'pick_up': 1, 'set_down': 1, 'give': 2, 'carry': 2, 'press': 2}
+HANDLING_LIMITS = {'pick_up': 1, 'set_down': 1, 'give': 1, 'carry': 2, 'press': 1}
 
 
 def limit_handling(shots):
@@ -2100,25 +2299,57 @@ def act_out(shots, anime=None):
             break
     still = [s for s in shots[1:] if s['action'] in ('look', 'idle') and s['camera'] != 'insert'
              and s['blocking']['cast'] in (s['actor'], 'both')]
-    for k, s in enumerate(still[1::2]):
-        s['action'] = ('ponder', 'point', 'nod', 'reach', 'shake')[k % 5]
+    for k, s in enumerate(still):
+        s['action'] = ('ponder', 'point', 'nod', 'reach', 'shake', 'wave')[k % 6]
 
 
 BODY_WORDS = {
     'sit': r'\b(?:sit|sits|sat|sitting|seated)\b',
     'rise': r'\b(?:stand|stands|stood|get up|gets up|got up|rise|rises|rose)\b',
     'board': r'\b(?:board\w*|get on|gets on|got on|climb(?:s|ed)? (?:on|in)to)\b',
+    'pick_up': r'\b(?:(?:pick(?:s|ed)?|scoop(?:s|ed)?|lift(?:s|ed)?)(?:\s+[^.,!?]{1,32})?\s+up|grab(?:s|bed)?|snatch\w*|pull(?:s|ed)? out)\b',
+    'set_down': r'\b(?:(?:set(?:s)?|put(?:s|ting)?|lay(?:s|ing)?|laid|place(?:s|d)?)(?:\s+[^.,!?]{1,32})?\s+down|drop(?:s|ped)?)\b',
 }
 
 
+def repair_shot(shot):
+    """Enforce Shot.check_stage invariants deterministically so post-storyboard passes never fail validation."""
+    b = shot['blocking']
+    if b['cast'] in ('left', 'right'):
+        shot['actor'] = b['cast']
+    if shot['speaker'] in ('left', 'right') and b['cast'] not in (shot['speaker'], 'both'):
+        shot['speaker'] = 'narrator'
+    if b['cast'] == 'empty' and shot['action'] in (MOVING | HANDLING | POSE_ACTIONS | POWER_ACTIONS):
+        b['cast'] = shot['actor']
+    if shot['action'] in (MOVING | HANDLING | POSE_ACTIONS | POWER_ACTIONS) and b['cast'] not in (shot['actor'], 'both'):
+        b['cast'] = shot['actor']
+    if shot['action'] == 'give' and (b['cast'] != 'both' or b['object'] == 'none'):
+        shot['action'] = 'reach'
+    if shot['action'] in ('set_down', 'pick_up') and b['object'] == 'none':
+        shot['action'] = 'reach'
+    if shot['camera'] == 'follow' and shot['action'] not in MOVING:
+        shot['camera'] = 'wide'
+    if shot['camera'] in ('shoulder', 'two') and b['cast'] != 'both':
+        shot['camera'] = shot['actor']
+    if shot['camera'] == 'insert' and b['object'] == 'none':
+        shot['camera'] = shot['actor']
+    if b.get('seated') and (b['cast'] not in (b['seated'], 'both')
+                            or (b['seated'] in (shot['actor'], 'both') and shot['action'] in (MOVING | {'kneel'}))):
+        b['seated'] = None
+    if shot['speaker'] == 'none' and b['hold'] < .5:
+        b['hold'] = .5
+
+
 def trust_the_line(shots):
-    """A storyboard model often moves a sit, a walk or a climb one line early. A body action stays only when its
-    own line says it; otherwise the shot falls back to look and act_out reads the action from the words."""
+    """A storyboard model often puts a sit, walk, climb or prop pickup/drop onto the wrong line. A body
+    or handling action stays only when its own line says it; otherwise it falls back to look for act_out."""
     patterns = dict(GESTURES) | BODY_WORDS
     for shot in shots[1:]:
-        pattern = patterns.get(shot['action']) if shot['action'] in MOVING | POSE_ACTIONS else None
+        pattern = patterns.get(shot['action']) if shot['action'] in MOVING | POSE_ACTIONS | {'pick_up', 'set_down'} else None
         if pattern and not re.search(pattern, plain(shot['text']), re.I):
             shot['action'] = 'look'
+            if shot['camera'] == 'follow':
+                shot['camera'] = 'wide'
 
 
 def fix_seating(shots):
@@ -2129,8 +2360,26 @@ def fix_seating(shots):
             s['blocking']['seated'] = s['actor']
 
 
+def default_board(beats, production):
+    """Fallback storyboard when the local model returns malformed JSON or wrong beat count."""
+    sets = production.sets
+    starts = sorted((s.first_line or 1, s.slot) for s in sets) if all(s.first_line for s in sets) else []
+    cameras = ('low', 'wide', 'left', 'two', 'overhead', 'right')
+    board = []
+    for i in range(len(beats)):
+        slot = [s for line, s in starts if line <= i + 1][-1] if starts else sets[min(
+            i * len(sets) // max(1, len(beats)), len(sets) - 1)].slot
+        board.append(Beat(set=slot, light='dawn', cast='both', actor='left', action='look',
+                          camera=cameras[i % len(cameras)], expression='neutral',
+                          hero_prop_visible=False, townspeople=4 if i < 2 else 0, mark='shown'))
+    return board
+
+
 def enforce_coverage(shots):
     """Satisfy the long-form coverage checks: framings, angle changes, evidence and face shots."""
+    limit_handling(shots)
+    for s in shots:
+        repair_shot(s)
     cams = [s['camera'] for s in shots]
     needs = []
     if not {'insert', 'overhead'} & set(cams):
@@ -2145,28 +2394,40 @@ def enforce_coverage(shots):
     for want in needs:
         for s in shots[2:-1]:
             if s['camera'] in ('wide', 'look') or cams.count(s['camera']) > 3:
+                if s['blocking'].get('creature', 'none') != 'none' and want not in ('wide', 'low', 'overhead'):
+                    continue
                 if want in ('two', 'shoulder') and s['blocking']['cast'] != 'both':
                     continue
-                if want in ('left', 'right') and (s['blocking']['cast'] == 'empty' or s['action'] in BENDING):
+                if want in ('left', 'right') and (s['blocking']['cast'] == 'empty' or s['action'] in BENDING
+                                                  or s['blocking']['cast'] not in (want, 'both')):
                     continue
                 cams[shots.index(s)] = s['camera'] = want
                 if want in ('left', 'right'):
-                    s['actor'] = want if s['blocking']['cast'] in (want, 'both') else s['actor']
+                    s['actor'] = want
                 break
     for i in range(1, len(shots)):
-        if shots[i]['camera'] == shots[i - 1]['camera']:
-            s = shots[i]
-            for c in CAMERAS_BY_NEED:
+        s = shots[i]
+        sig = lambda x: (x['blocking']['location'], x['camera'], x['blocking']['cast'])
+        same_prev = s['camera'] == shots[i - 1]['camera']
+        triple = i >= 2 and sig(shots[i - 2]) == sig(shots[i - 1]) == sig(s)
+        if same_prev or triple:
+            pool = ('low', 'wide', 'overhead') if s['blocking'].get('creature', 'none') != 'none' else CAMERAS_BY_NEED
+            for c in pool:
                 if c == shots[i - 1]['camera'] or (i + 1 < len(shots) and c == shots[i + 1]['camera']):
                     continue
                 if c == 'insert' and s['blocking']['object'] == 'none':
                     continue
                 if c in ('shoulder', 'two') and s['blocking']['cast'] != 'both':
                     continue
-                if c in ('left', 'right') and (s['blocking']['cast'] == 'empty' or s['action'] in BENDING):
+                if c in ('left', 'right') and (s['blocking']['cast'] == 'empty' or s['action'] in BENDING
+                                               or s['blocking']['cast'] not in (c, 'both')):
                     continue
                 s['camera'] = c
+                if c in ('left', 'right'):
+                    s['actor'] = c
                 break
+    for s in shots:
+        repair_shot(s)
 
 
 def stage_story(model, mode, script, premise, production, seconds, history, budget, world, say, anime=None):
@@ -2201,21 +2462,23 @@ def stage_story(model, mode, script, premise, production, seconds, history, budg
             board = storyboard(model, beats, production, budget, anime=anime)
             if len(board) == len(beats):
                 break
-        except (ValueError, KeyError, TypeError):
-            pass
+        except (ValueError, KeyError, TypeError, RuntimeError, OSError):
+            board = None
     if not board or len(board) != len(beats):
-        raise StoryValidationError('The storyboard did not return one beat per line.')
+        say('Storyboard fallback used; continuing with deterministic direction')
+        board = default_board(beats, production)
     shots = director_pass(beats, board, production, bool(design), anime)
-    enforce_coverage(shots)
     creature = show_threat(shots, production)
     if creature:
         say(f"Putting {creature['name']} on screen in {sum(s['blocking'].get('creature', 'none') != 'none' for s in shots)} shots")
+    enforce_coverage(shots)
     try:  # check 2: every shot shows the right person, action, prop and monster, up to three rounds
         from checks import check_shots
 
         check_shots(model, shots, production, bool(design), creature, anime, budget, say)
     except (ValueError, KeyError, TypeError) as error:
         say(f'Shot check skipped · {str(error)[:100]}')
+    enforce_coverage(shots)
     data = {'version': 2, 'title': production.title[:44] or premise.title[:44], 'logline': production.logline[:200]
             if len(production.logline) >= 12 else premise.rule[:200], 'mode': mode, 'setting': world, 'seed': 0,
             'left': lead[:44], 'right': other[:44], 'shots': shots,
@@ -2230,8 +2493,11 @@ def stage_story(model, mode, script, premise, production, seconds, history, budg
             shot['camera'] = 'left' if data['shots'][number - 1]['camera'] != 'left' else 'right'
             shot['actor'] = shot['camera'] if shot['blocking']['cast'] in (shot['camera'], 'both') else shot['actor']
         if 'seated' in issue and shot['blocking']['cast'] in (shot['actor'], 'both'):
-            shot['action'] = 'look' if shot['action'] in MOVING else shot['action']
+            shot['action'] = 'look' if shot['action'] in MOVING | {'kneel'} else shot['action']
+            if shot['camera'] == 'follow' and shot['action'] not in MOVING:
+                shot['camera'] = 'wide'
             shot['blocking']['seated'] = shot['actor']
+    enforce_coverage(data['shots'])
     episode = Episode.model_validate(data)
     try:
         coverage_preflight(episode, seconds)
@@ -2255,11 +2521,12 @@ def generate_story_first(model, mode, idea, seconds, history, budget, world, not
     anime = anime_source(mode, idea)
     examples = anime_examples() if anime else reference_examples()
     creative = creative_model(model)
+    _, used_places, used_props = recent_usage(history)
     say(f'Pitching about ten {anime + "-inspired power stories" if anime else chr(34) + "In this town" + chr(34) + " premises"}'
         f' with {creative} and picking the strongest')
-    premise = pitch(creative, idea, history, budget, examples, judge_model=model, anime=anime)
+    premise = pitch(creative, idea, history, budget, examples, judge_model=model, anime=anime, world=world)
     say(f'Outlining {premise.title} beat by beat')
-    plan = outline(model, premise, budget, anime=anime)
+    plan = outline(model, premise, budget, anime=anime, world=world, used_places=used_places)
     say('Writing the full story from the outline')
     script = write_script(creative, premise, plan, seconds, budget, examples, anime=anime)
     notes = []
@@ -2285,15 +2552,22 @@ def generate_story_first(model, mode, idea, seconds, history, budget, world, not
     _, script, quiz = best
     script = fit_length(creative, script, seconds, budget)
     say('Designing the cast, the visible rule and story-specific sets')
+    places = list(dict.fromkeys(b.place for b in plan.beats))
     production = None
     for attempt in range(2):
         try:
-            production = produce(model, script, premise, budget, list(dict.fromkeys(b.place for b in plan.beats)),
-                                 anime=anime)
+            production = produce(model, script, premise, budget, places, anime=anime,
+                                 world=world, used_places=used_places, used_props=used_props)
             break
-        except (ValueError, KeyError, TypeError):
+        except (ValueError, KeyError, TypeError, RuntimeError, OSError):
             if attempt:
-                raise StoryValidationError('The production design did not validate twice.')
+                fallback_sets = [{'name': place, 'kind': 'exterior' if i % 2 == 0 else 'interior', 'pieces': []}
+                                 for i, place in enumerate(places[:MAX_SETS])]
+                production = Production.model_validate(sanitize_production({
+                    'title': premise.title, 'logline': premise.rule, 'lead': 'Me',
+                    'other': premise.other_person.split(',')[0][:30], 'sets': fallback_sets,
+                    'hero_prop': {'name': premise.keepsake or 'keepsake', 'looks_like': premise.keepsake or 'small token'},
+                }, 'a glow around everyone' if anime else f'{premise.rule} {premise.mark}'))
     episode = stage_story(model, mode, script, premise, production, seconds, history, budget, world, say,
                           anime)
     report = originality(episode, history)

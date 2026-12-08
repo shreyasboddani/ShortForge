@@ -487,7 +487,7 @@ def preview_episode(episode, folder, limits, at=.45, size=(540, 960), samples=16
     jobs, stills = [], []
     for i in picks:
         shot = episode.shots[i]
-        frames = max(45, round(len(shot.text.split()) / 3.3 * FPS) + round(shot.blocking.hold * FPS if shot.blocking
+        frames = max(45, round(len(shot.text.split()) / 3.72 * FPS) + round(shot.blocking.hold * FPS if shot.blocking
                                                                              else 0))
         frame = max(1, round(frames * at))
         part = folder / f'shot-{i + 1:02}'

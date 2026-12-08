@@ -310,3 +310,65 @@ class PublishingTests(unittest.TestCase):
         expected = [(id_, platform, copy[field]) for id_, copy in chosen.items()
                     for platform, field in (('youtube', 'youtube_description'), ('instagram', 'instagram_caption'))]
         self.assertEqual(delivered, expected)
+
+    def test_tiktok_initializes_uploads_chunks_and_polls_completion(self):
+        session = Mock()
+        session.request.side_effect = [
+            response(data={'data': {'privacy_level_options': ['SELF_ONLY', 'PUBLIC_TO_EVERYONE'],
+                                    'comment_disabled': False, 'duet_disabled': False, 'stitch_disabled': False},
+                           'error': {'code': 'ok'}}),
+            response(data={'data': {'publish_id': 'v_pub_url~v2.123456',
+                                    'upload_url': 'https://open-upload.tiktokapis.com/upload/abc'},
+                           'error': {'code': 'ok'}}),
+            response(data={'data': {'status': 'PUBLISH_COMPLETE', 'publicaly_available_post_id': ['999888777']},
+                           'error': {'code': 'ok'}}),
+        ]
+        session.put.return_value = response(201)
+        state = {'account': 'tt-open-id'}
+        item = publishing.release_item(self.id)
+        publishing.publish_tiktok(session, 'tt-token', item, ReleaseOptions(False, tiktok_privacy='SELF_ONLY'),
+                                  state, lambda **changes: state.update(changes), media.Limits(2))
+        self.assertEqual(state['remote_id'], 'v_pub_url~v2.123456')
+        self.assertEqual(state['stage'], 'Complete')
+        self.assertEqual(state['post_ids'], ['999888777'])
+        session.put.assert_called_once()
+        self.assertEqual(session.put.call_args.kwargs['headers']['Content-Range'], 'bytes 0-13/14')
+
+    def test_tiktok_upload_address_accepts_only_tiktok_hosts(self):
+        for url in ('https://open-upload.tiktokapis.com/upload/abc', 'https://open-upload.tiktokapis.us/upload/abc'):
+            publishing.validate_tiktok_upload(url)
+        for url in ('http://open-upload.tiktokapis.us/upload/abc', 'https://tiktokapis.us.example.com/upload',
+                    'https://example.com/open-upload.tiktokapis.com'):
+            with self.assertRaises(RuntimeError):
+                publishing.validate_tiktok_upload(url)
+
+    def test_tiktok_connect_and_upload_batch_respect_duplicate_prevention(self):
+        studio.review(self.id, 'approved')
+        with patch.object(publishing, 'tiktok_app', return_value={'client_key': 'tt_client_123', 'client_secret': ''}), \
+                patch.object(publishing, 'tiktok_oauth_code', return_value=('auth_code', 'http://127.0.0.1:9999/callback/', 'verifier')), \
+                patch.object(publishing, 'session_for_platform') as session_ctx, \
+                patch.object(publishing, 'store_secret') as store:
+            session = session_ctx.return_value.__enter__.return_value
+            session.request.side_effect = [
+                response(data={'access_token': 'acc_1', 'refresh_token': 'ref_1', 'expires_in': 86400}),
+                response(data={'data': {'user': {'open_id': 'tt_user_12345', 'display_name': 'Plot Misprint'}}, 'error': {'code': 'ok'}}),
+            ]
+            identity = publishing.connect('tiktok')
+        self.assertEqual(identity, {'id': 'tt_user_12345', 'name': 'Plot Misprint'})
+        # Only user.info.basic fields: asking for username without user.info.profile fails with a 401.
+        self.assertEqual(session.request.call_args_list[1].kwargs['params'], {'fields': 'open_id,display_name'})
+        store.assert_called_once()
+
+        def deliver(session, token, item, options, state, persist, limits):
+            persist(stage='Complete', remote_id='v_pub_url~v2.123456', visibility=options.tiktok_privacy)
+
+        with patch.object(publishing, 'connected_accounts', return_value={'tiktok': identity}), \
+                patch.object(publishing, 'load_secret', return_value=json.dumps({
+                    'client_key': 'tt_client_123', 'access_token': 'acc_1',
+                    'refresh_token': 'ref_1', 'expires_at': 9999999999})), \
+                patch.object(publishing, 'session_for_platform'), \
+                patch.object(publishing, 'tiktok_account', return_value=identity), \
+                patch.object(publishing, 'publish_tiktok', side_effect=deliver) as mock:
+            self.assertEqual(publishing.upload_batch(self.batch, [self.id], ['tiktok'], ReleaseOptions()), 1)
+            self.assertEqual(publishing.upload_batch(self.batch, [self.id], ['tiktok'], ReleaseOptions()), 1)
+        self.assertEqual(mock.call_count, 1)

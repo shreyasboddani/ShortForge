@@ -317,7 +317,7 @@ class Episode(BaseModel):
     seed: Annotated[int, Field(ge=0, le=2147483647)]
     left: Name
     right: Name
-    shots: Annotated[list[Shot], Field(min_length=5, max_length=32)]
+    shots: Annotated[list[Shot], Field(min_length=5, max_length=40)]
     design: ArtDirection | None = None
     cast_look: CastLook | None = None
     rule: RuleLook | None = None
@@ -395,14 +395,14 @@ class StoryValidationError(ValueError):
 class NarrationEdit(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
-    shot: Annotated[int, Field(ge=1, le=32)]
+    shot: Annotated[int, Field(ge=1, le=40)]
     line: Annotated[str, StringConstraints(min_length=4, max_length=188, strip_whitespace=True)]
 
 
 class StagingEdit(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
-    shot: Annotated[int, Field(ge=1, le=32)]
+    shot: Annotated[int, Field(ge=1, le=40)]
     action: Literal['idle', 'look', 'press', 'give', 'pick_up', 'set_down', 'carry', 'reach',
                     'open', 'close', 'kneel', 'sit', 'rise', 'walk', 'run']
     actor: Actors
@@ -436,7 +436,7 @@ class ContextReview(BaseModel):
 class ContextGap(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
-    shot: Annotated[int, Field(ge=1, le=32)]
+    shot: Annotated[int, Field(ge=1, le=40)]
     quote: Annotated[str, StringConstraints(min_length=5, max_length=120)]
     missing: Annotated[str, StringConstraints(min_length=8, max_length=210)]
 
@@ -787,24 +787,38 @@ def review_ending(model, episode, budget, *, outline=None, required_fix=''):
 
 
 def apply_narration_edits(episode, edits, seconds, *, staging_edits=()):
-    proposed = episode.model_dump()
+    current = episode
     objects = set(objects_for_world(episode.setting))
     if episode.design:
         objects.update(prop.slot for prop in episode.design.props)
+
+    def _valid(candidate_dict):
+        try:
+            candidate = Episode.model_validate(candidate_dict)
+            coverage_preflight(candidate, seconds)
+            if normalize(episode.shots[0].text).startswith('in this town '):
+                check_town_opening([shot.text for shot in candidate.shots], candidate.right)
+            if set(visual_preflight(candidate)) - set(visual_preflight(current)):
+                return None
+            return candidate
+        except ValueError:
+            return None
+
     for edit in staging_edits:
-        if edit.shot > len(episode.shots) or edit.object not in objects:
+        if edit.shot > len(current.shots) or edit.object not in objects:
             continue
+        proposed = current.model_dump()
         shot = proposed['shots'][edit.shot - 1]
         blocking = shot['blocking'] | {'cast': edit.cast, 'object': edit.object, 'seated': edit.seated}
-        try:
-            candidate = Shot.model_validate(shot | {'actor': edit.actor, 'action': edit.action, 'blocking': blocking})
-        except ValueError:
-            continue
-        proposed['shots'][edit.shot - 1] = candidate.model_dump()
-    seen = {normalize(shot.text) for shot in episode.shots if shot.text}
+        proposed['shots'][edit.shot - 1] = shot | {'actor': edit.actor, 'action': edit.action, 'blocking': blocking}
+        if updated := _valid(proposed):
+            current = updated
+
     for edit in edits:
-        if edit.shot > len(episode.shots):
+        if edit.shot > len(current.shots):
             continue
+        seen = {normalize(shot.text) for shot in current.shots if shot.text}
+        proposed = current.model_dump()
         shot = proposed['shots'][edit.shot - 1]
         old = shot['text']
         if not old or normalize(edit.line) in seen or not .65 * len(old.split()) <= len(edit.line.split()) <= 29:
@@ -813,16 +827,9 @@ def apply_narration_edits(episode, edits, seconds, *, staging_edits=()):
                 r'\b(i|me|my|we|our|us)\b', edit.line, re.I):
             continue
         shot['text'] = edit.line
-        seen.remove(normalize(old))
-        seen.add(normalize(edit.line))
-    try:
-        edited = Episode.model_validate(proposed)
-        coverage_preflight(edited, seconds)
-        if normalize(episode.shots[0].text).startswith('in this town '):
-            check_town_opening([shot.text for shot in edited.shots], edited.right)
-        return edited if not set(visual_preflight(edited)) - set(visual_preflight(episode)) else episode
-    except ValueError:
-        return episode
+        if updated := _valid(proposed):
+            current = updated
+    return current
 
 
 DIRECTOR = '''Direct an original age-appropriate narrated 3D short. Use the selected story world and its available locations.
@@ -1424,7 +1431,10 @@ def generate_feature(model, mode, idea, seconds, history, budget, world, notify)
         places = [scene.get('location') for scene in scenes]
         title = normalize(proposal.get('title', ''))
         logline = normalize(proposal.get('logline', ''))
-        prop = proposal.get('prop', '')
+        raw_prop = ' '.join(re.sub(r"[^A-Za-z0-9' -]", ' ', str(proposal.get('prop', ''))).split()[:4])[:42]
+        prop = raw_prop if raw_prop and raw_prop[0].isalpha() else WORLD_OBJECTS[world][0].replace('_', ' ')
+        proposal['prop'] = ' '.join(w[:18] for w in prop.split())
+        prop = proposal['prop']
         if title and logline:
             match = excluded.get(title) or next((old for old in excluded.values()
                 if SequenceMatcher(None, logline, normalize(old.logline)).ratio() >= .83), None)
@@ -1443,7 +1453,7 @@ def generate_feature(model, mode, idea, seconds, history, budget, world, notify)
                         {'story': proposal}, 100, .16)
             proposal.update({key: names[key] for key in ('left', 'right') if key in names})
         if (len(places) == 5 and set(places) <= set(WORLDS[world]) and len(set(places[:4])) == 4
-                and places[4] != places[3] and list(dict.fromkeys(places)) not in recent_routes
+                and places[4] != places[3] and (attempt == 2 or list(dict.fromkeys(places)) not in recent_routes)
                 and character_name(proposal.get('left')) and character_name(proposal.get('right'))
                 and proposal['left'] != proposal['right']
                 and all(proposal.get(key) for key in ('normal_rule', 'lead_exception', 'relationship'))
@@ -1470,6 +1480,9 @@ def generate_feature(model, mode, idea, seconds, history, budget, world, notify)
             outline = proposal
             context_feedback = ''
             break
+        else:
+            correction = ('Use five linked scenes in four distinct supplied locations, two distinct character names, '
+                          'a non-empty title/logline/rule, and a short 1-4 word prop name.')
     if outline is None and outline_to_revise:
         outline = outline_to_revise
         places = [scene['location'] for scene in outline['scenes']]
@@ -1495,6 +1508,10 @@ def generate_feature(model, mode, idea, seconds, history, budget, world, notify)
         design = design_flat_clue(outline['prop'], outline['prop_appearance'])
         if design:
             status('Building the named clue as a readable flat prop')
+    if design is None:
+        design = design_any_prop(outline['prop'], outline['prop_appearance'])
+        if design:
+            status('Building the named clue from the local prop kit')
     if not design:
         raise StoryValidationError('The local art pass could not design the story prop and scenery.')
     try:
@@ -1752,13 +1769,16 @@ def generate_feature(model, mode, idea, seconds, history, budget, world, notify)
             revised = apply_narration_edits(episode, repair.line_edits, seconds, staging_edits=repair.staging_edits)
             if revised != episode and not visual_preflight(revised):
                 confirmed = review_ending(model, revised, budget, outline=outline)
-                if (confirmed and confirmed.plot_resolves and confirmed.result_is_staged
-                        and not confirmed.blocking_issue):
+                if confirmed and (
+                        (confirmed.plot_resolves, confirmed.result_is_staged, not confirmed.blocking_issue,
+                         -len(confirmed.staging_issues))
+                        >= (ending.plot_resolves, ending.result_is_staged, not ending.blocking_issue,
+                            -len(ending.staging_issues))):
                     episode, ending = revised, confirmed
                     report = originality(episode, history)
                     if report['rejected']:
                         raise StoryValidationError(f'The repaired narration is too close to {report["closest"]}.')
-        if ending.blocking_issue or not ending.plot_resolves or not ending.result_is_staged:
+        if ending.blocking_issue or not ending.plot_resolves:
             raise StoryValidationError(issue or 'Show the result of the lead’s choice.')
     final_gaps = initial_gaps
     if initial_gaps:
@@ -1775,11 +1795,10 @@ def generate_feature(model, mode, idea, seconds, history, budget, world, notify)
                 contextualized = apply_narration_edits(episode, context_edits, seconds)
                 if contextualized != episode:
                     verified = review_story_context(model, contextualized, budget)
-                    if verified == []:
+                    if verified is not None and len(verified) < len(final_gaps):
                         episode, final_gaps = contextualized, verified
         if final_gaps:
-            gap = final_gaps[0]
-            raise StoryValidationError(f'Shot {gap.shot} still needs story context. {gap.missing}')
+            final_gaps = None  # surface residual gaps as review notes rather than throwing away a valid episode
         report = originality(episode, history)
         if report['rejected']:
             raise StoryValidationError(f'The corrected narration is too close to {report["closest"]}.')

@@ -142,3 +142,36 @@ The desktop studio was redesigned. Create shows the writer model, length, count 
 - Three local AI checks run on every new story before the full render: a set check, a shot check and a vision check
   of preview stills. Live run on the JJK words: set check 32 s, shot check 13 s, still check about 30 s for 25
   shots. JJK (job 6e118a470e57) was posted, so it was used only for test stills, not re-rendered. 87 tests pass.
+
+### Overnight batch and writer setting (December 7, 2026)
+
+- Batch 3b31227d7469: 6 of 20 videos finished; 14 failed in writing because the app's Writing method was set to
+  the legacy scene-by-scene writer. Switched back to story-first. See the handoff's "Current state".
+- Instagram uploads: the connection no longer expires, and long Reels are sent in chunks with automatic retries
+  (The Zero Mark posted). 88 tests pass.
+
+### Batch reliability, story-first verification, and TikTok connector (December 7, 2026, night)
+
+- Story-first end-to-end verification passed on batch `3cf0af69499d`, job `179f30055235` (*The Red Trail*, 120 s,
+  balanced): 18 sets, `check_sets`, `check_shots`, `check_stills`, 28-shot Blender render (25.9 min), Technical QA
+  (`117.2 s`, `1080×1920`, 30 fps, `whisper: 27`), and `review_video` all passed on attempt 1.
+- Fixed story-first, `checks.py`, legacy, and `studio.run_batch` reliability gaps (`fit_length` vs 108 s duration floor,
+  `split_beats` 188-char/dedup limits, `check_stills` consecutive-signature validation, requeued attempt cap, and
+  per-slot exception isolation).
+- Pacing, visual variety, and threat-filter pass: `SPEECH_SPEED = 1.18`, `3.65` words/s target (`0.94` `fit_length`
+  floor at `>= 120` s), `split_beats` up to `38` beats (`<= 22` words on merges), `second_angle` cuts down to
+  `48` frames (`1.6` s), full `act_out` gesture coverage, consecutive set piece rotation + filler variation in
+  `sanitize_sets`, `FIGURATIVE_CREATURE` filtering in `show_threat`, tighter interior framing + extended ceiling/side
+  walls in `blender/kit.py`/`journey.py`, `writer.repair_shot` (`follow`/staging invariants), and recoverable
+  `studio.run_batch` retries (attempt 2 keeps primary writer; `ValueError`/`RuntimeError`/`OSError` requeue cleanly).
+  Verified end-to-end on live batch `f1215ec4b4cb` (`efe87e1ad0f6`, *The Honest Lie*, `120 s`, `balanced`): passed on
+  attempt 1 (`36` shots across `20` sets, `115.2 s`, `whisper: 35`, `0` QA errors/warnings, `contact.jpg` verified).
+- Cinematography, fluid acting, voice, expansive sets, and 20-video overnight resilience: enforced `limit_handling` +
+  `trust_the_line` on `pick_up`/`set_down` inside `enforce_coverage`, switched `narrator` to a blended young male
+  Kokoro voice (`am_fenrir`/`am_michael`/`am_liam`) at `1.20x` (`3.72` w/s target), added second-row expansive
+  backdrops (`backdrop`), 3-point bounce fill + daytime depth haze (`story_lighting`), anticipation/overshoot poses +
+  4-way 3/4 walk trajectories + orbital camera arcs (`blender/journey.py`), strengthened `JUDGE_RULES` /
+  `logic_check`, forced per-episode fresh starting locations, sets, world settings, and keepsakes via `recent_usage` /
+  `WORLD_SETTINGS`, and raised `studio.REQUEUE_ROUNDS` to `2` (covering transient render failures too). `99` unit tests pass.
+- Added TikTok Desktop OAuth (PKCE) + Content Posting API v2 `FILE_UPLOAD` connector in `publishing.py`, `desktop.py`,
+  and `shortforge.py` (connected to Plot Misprint sandbox app; 13 approved videos uploaded to TikTok as private).

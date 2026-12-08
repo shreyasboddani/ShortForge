@@ -24,8 +24,8 @@ from PySide6.QtWidgets import (
 
 from media import HOME, PRESETS, ROOT, Limits, Paused, channel_brand, configure_soundtrack, master_audio, read_json, tool
 from publishing import (
-    YOUTUBE_CLIENT, ReleaseOptions, batch_items, check_instagram, connect, connected_accounts, disconnect, instagram_profiles,
-    meta_app, save_meta_app,
+    YOUTUBE_CLIENT, ReleaseOptions, batch_items, check_instagram, check_tiktok, connect, connected_accounts,
+    disconnect, instagram_profiles, meta_app, save_meta_app, save_tiktok_app, tiktok_app,
     load_secret, prepare_batch, selected_items, upload_batch, youtube_project,
 )
 from story import (
@@ -48,7 +48,7 @@ MODEL_CATALOG = {
     'qwen3.8:27b': 'Qwen 3.8 27B · 18 GB · mixed CPU/GPU',
     'inkling-2-mini:26b-a5b-iq4_NL': 'Inkling 2 Mini IQ4 · 19 GB · mixed CPU/GPU',
 }
-PLATFORM_NAMES = {'youtube': 'YouTube', 'instagram': 'Instagram'}
+PLATFORM_NAMES = {'youtube': 'YouTube', 'instagram': 'Instagram', 'tiktok': 'TikTok'}
 MODES = {'block_story': 'Cinematic story', 'comedy': 'Animated comedy'}
 HELP = ROOT / 'docs/PUBLISHING.md'
 SOUNDTRACK = HOME / 'music/background.mp3'
@@ -1578,8 +1578,9 @@ class StudioWindow(QMainWindow):
         self.batches = combo([])
         self.batches.currentIndexChanged.connect(lambda *_: self.load_release())
         root.addWidget(self.batches)
-        self.release = QTableWidget(0, 4)
-        self.release.setHorizontalHeaderLabels(['Select video', 'YouTube title', 'YouTube description', 'Instagram caption'])
+        self.release = QTableWidget(0, 5)
+        self.release.setHorizontalHeaderLabels(['Select video', 'YouTube title', 'YouTube description',
+                                                'Instagram caption', 'TikTok caption'])
         self.release.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.release.setWordWrap(True)
         root.addWidget(self.release, 1)
@@ -1587,10 +1588,12 @@ class StudioWindow(QMainWindow):
                                       button('Select all', lambda: self.select_release(True)),
                                       button('Clear selection', lambda: self.select_release(False)),
                                       button('Edit selected copy', self.edit_release)))
-        self.deliver_to = {name: QCheckBox(name.title()) for name in ('youtube', 'instagram')}
+        self.deliver_to = {name: QCheckBox(PLATFORM_NAMES[name]) for name in ('youtube', 'instagram', 'tiktok')}
         for destination in self.deliver_to.values():
             destination.toggled.connect(self.update_upload_label)
         self.visibility = combo([(name.title(), name) for name in ('private', 'unlisted', 'public')])
+        self.tiktok_privacy = combo([('Private (Only me)', 'SELF_ONLY'), ('Friends', 'MUTUAL_FOLLOW_FRIENDS'),
+                                     ('Followers', 'FOLLOWER_OF_CREATOR'), ('Public (Everyone)', 'PUBLIC_TO_EVERYONE')])
         self.audience = combo([('Choose an audience', None), ('General audience', False), ('Made for kids', True)])
         saved_audience = self.settings.value('youtubeAudience', '')
         if saved_audience in ('general', 'kids'):
@@ -1614,6 +1617,7 @@ class StudioWindow(QMainWindow):
         form = QFormLayout()
         form.addRow('YouTube visibility', self.visibility)
         form.addRow('YouTube audience', self.audience)
+        form.addRow('TikTok privacy', self.tiktok_privacy)
         root.addLayout(form)
         extras = QWidget()
         extras_layout = QFormLayout(extras)
@@ -1685,7 +1689,7 @@ class StudioWindow(QMainWindow):
             select.setCheckState(saved[0] if saved else Qt.CheckState.Unchecked)
             select.setData(Qt.ItemDataRole.UserRole, item['id'])
             self.release.setItem(i, 0, select)
-            for column, key in enumerate(('title', 'youtube_description', 'instagram_caption'), 1):
+            for column, key in enumerate(('title', 'youtube_description', 'instagram_caption', 'tiktok_caption'), 1):
                 self.release.setItem(i, column, QTableWidgetItem(saved[column] if saved else item[key]))
         for i in range(self.release.rowCount()):
             self.release.setRowHeight(i, 70)
@@ -1699,7 +1703,7 @@ class StudioWindow(QMainWindow):
         table = self.release
         self.release_cache[self.loaded_release_batch] = {
             table.item(row, 0).data(Qt.ItemDataRole.UserRole): (
-                table.item(row, 0).checkState(), *(table.item(row, col).text() for col in range(1, 4)))
+                table.item(row, 0).checkState(), *(table.item(row, col).text() for col in range(1, 5)))
             for row in range(table.rowCount())
         }
 
@@ -1735,7 +1739,7 @@ class StudioWindow(QMainWindow):
 
     def release_selection(self):
         selected = {}
-        keys = ('title', 'youtube_description', 'instagram_caption')
+        keys = ('title', 'youtube_description', 'instagram_caption', 'tiktok_caption')
         for row in range(self.release.rowCount()):
             cell = self.release.item(row, 0)
             if cell.checkState() == Qt.CheckState.Checked:
@@ -1774,6 +1778,7 @@ class StudioWindow(QMainWindow):
             realistic_ai=self.synthetic.isChecked(), soundtrack_cleared=self.rights.isChecked(),
             youtube_start=start, youtube_spacing_hours=self.youtube_spacing.value(),
             youtube_cover=self.youtube_cover.isChecked(),
+            tiktok_privacy=self.tiktok_privacy.currentData(),
         )
         try:
             items = selected_items(batch, selected)
@@ -1881,8 +1886,9 @@ class StudioWindow(QMainWindow):
             self.connection_labels[name] = label()
             self.connection_labels[name].setMinimumWidth(260)
             row.addWidget(self.connection_labels[name], 1)
-            row.addWidget(button('Sign in with Google' if name == 'youtube' else 'Connect with Meta',
-                                 lambda checked=False, n=name: self.connect_account(n)))
+            row.addWidget(button(
+                'Sign in with Google' if name == 'youtube' else 'Connect with Meta' if name == 'instagram' else 'Sign in with TikTok',
+                lambda checked=False, n=name: self.connect_account(n)))
             remove = button('Disconnect', lambda checked=False, n=name: self.disconnect_account(n), kind='danger')
             self.disconnect_buttons[name] = remove
             row.addWidget(remove)
@@ -1890,7 +1896,10 @@ class StudioWindow(QMainWindow):
         accounts.addLayout(layout_buttons(
             button('Check Instagram connection', lambda: self.work(
                 'Checking Instagram access', lambda: f'Meta verified publishing access for {check_instagram()}')),
+            button('Check TikTok connection', lambda: self.work(
+                'Checking TikTok access', lambda: f'TikTok verified publishing access for {check_tiktok()}')),
             button('Change Google client', lambda: self.connect_account('youtube', replace_client=True)),
+            button('Change TikTok app', lambda: self.connect_account('tiktok', replace_client=True)),
         ))
         if brand := channel_brand():
             accounts.addWidget(label(f'Channel · {brand["name"]} · {brand["handle"]}', 'muted'))
@@ -2071,6 +2080,29 @@ class StudioWindow(QMainWindow):
                     return
             self.work('Waiting for Google authorization',
                       lambda: f'Connected {connect("youtube", credentials_file=path)["name"]}')
+        elif platform == 'tiktok':
+            if not tiktok_app() or replace_client:
+                if QMessageBox.question(
+                    self, 'TikTok connection',
+                    'ShortForge uses TikTok Login Kit (Desktop) and the Content Posting API. Register a Desktop app '
+                    'at developers.tiktok.com with scopes user.info.basic and video.publish, and redirect URI '
+                    'http://127.0.0.1:*/callback/. Continue to enter your Client Key?',
+                ) != QMessageBox.StandardButton.Yes:
+                    return
+                key, okay = QInputDialog.getText(self, 'TikTok app', 'TikTok Client Key')
+                if not okay or not key.strip():
+                    return
+                secret, okay = QInputDialog.getText(self, 'TikTok app', 'TikTok Client Secret (leave blank for PKCE public client)',
+                                                    QLineEdit.EchoMode.Password)
+                if not okay:
+                    return
+                try:
+                    save_tiktok_app(key, secret)
+                except ValueError as error:
+                    QMessageBox.warning(self, 'TikTok app', str(error))
+                    return
+            self.work('Waiting for TikTok authorization',
+                      lambda: f'Connected {connect("tiktok")["name"]}')
         else:
             choice = QMessageBox(self)
             choice.setWindowTitle('Connect Instagram through Meta')

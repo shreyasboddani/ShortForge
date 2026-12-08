@@ -77,13 +77,13 @@ method in the app) to use the old scene-by-scene writer instead.
 |---|---|---|
 | Pitch two rounds (~10 premises), judge, pick best | `pitch`, `pitch_round`, `judge` | pitches carry want/heart/wound/ritual/keepsake/line plus the hidden cost and its proof; judge weights twist, easy, meaning ×2 and gut_punch ×3 |
 | Causal outline 10–14 beats | `outline`, `outline_problems` | ≤5 places, `why_here` for every move, clue planted in the first half and paid off late, heart stated; one code-checked retry |
-| Write full script | `write_script` | target words = `round(seconds * 2.95)` (measured Kokoro pace) |
+| Write full script | `write_script` | target words = `round(seconds * 3.72)` (measured `1.20x` Kokoro pace) |
 | First-viewer quiz → revise, ≤3 rounds, keep the best | `comprehension`, `story_checks`, `revise` | a fresh read of the narration answers the `ViewerQuiz` ("not said" when unclear); each gap and each difference from the plan becomes a fix. `story_checks` adds code-certain problems: other person late, meta lines, no quoted line at the reveal, keepsake not planted/returned, an ending moral. The quiz is saved as `viewer_quiz` in the report. |
 | Fit length | `fit_length` | 0.82–1.15 of target |
 | Production design | `produce` → `sanitize_production` | cast look, rule device (`rule_kind` overrides by keywords), 4–6 invented sets |
 | Set dressing | `dress_sets`, `belongs` | signature pieces per place name, drops misplaced pieces (no hospital bed in a forest, no car in an attic), max 2 of a kind |
 | Hero prop | `design_episode(ART_MODEL…)` | Gemma 26B designs the one prop |
-| Split narration into beats | `split_beats` | ~seconds/4.4 beats, never drops words (raises instead) |
+| Split narration into beats | `split_beats` | ~seconds/3.2 beats (up to 38; `Episode.shots` max 40), never drops words (raises instead) |
 | Storyboard | `storyboard` | one Beat per line |
 | Director pass (code, no retries) | `director_pass` → `show_rule` → `vary_actions` → `act_out` → `fix_seating` | guarantees 4 sets, opening crowd shot, camera changes, final hold; `show_rule` keeps the rule visible (models hide it "to avoid spoilers") and allows `changed` only in the last 35% |
 | Gestures from narration verbs | `act_out` + `GESTURES` | ran→run, yelled→shout, gasped/froze→recoil, pointed→point, "no."→shake… |
@@ -98,7 +98,7 @@ manifest's `sets` (`BUILDERS` has ~45 pieces; `SPOTS` keeps them in frame); `rul
 actions, including `nod`, `shake`, `celebrate`, `ponder`, `point`, `shout`, `recoil`.
 
 `studio.run_batch` queues, writes, renders, runs the local-vision frame review and marks jobs for review.
-A draft whose story keeps failing gets exactly one extra repair round per run (the `requeued` set), then
+A draft whose story keeps failing gets up to two extra repair rounds per run (`REQUEUE_ROUNDS = 2`), then
 fails instead of looping forever.
 
 ## Live story log (December 6, 2026)
@@ -243,14 +243,15 @@ changing anything in `blender/` instead of waiting on a full render.
   `day` only when lines say morning/noon/lunch/sunlight, otherwise `dawn`, which renders as a low golden hour.
 - Camera grammar (`film_grammar`): a new place opens wide, low (exteriors) or overhead; a repeat wide in the same
   place cuts in; a quoted line with both people present is over the shoulder. Depth of field is always on.
-- Every line of 66+ frames cuts to a second angle halfway (`journey.second_angle`): wide/two to a face, a face to
-  over the shoulder (or a low angle alone), over the shoulder to the listener, an insert to the face holding the
-  prop. Sit, rise, board, walk and run keep one angle. Close angles open with a quick lens punch-in.
+- Every line of 48+ frames cuts to a second angle halfway (`journey.second_angle`): wide/two to a face, a face to
+  over the shoulder (or a low angle alone), over the shoulder to the listener, a walk/run track to a moving face
+  reaction, an insert to the face holding the prop. Sit, rise and board keep one angle. Close angles open with a
+  quick lens punch-in.
 - Over the shoulder (`camera_view` 'shoulder') stays on the audience side and slides sideways until the near head
   is about 18 degrees off the lens line, so it is a soft edge, never a head in the middle of the frame.
-- Narration: Kokoro at `sound.SPEECH_SPEED` 1.12, 0.05 s lead, 0.1 s tail, 0.06 s hold between lines (1.2 s on the
-  last). `writer.word_target` is 3.3 words per second so the story still fills its length; `media.py` estimates
-  frames with the same rate.
+- Narration: Kokoro at `sound.SPEECH_SPEED` 1.20 (young male narrator blend `am_fenrir`/`am_michael`/`am_liam`),
+  0.03 s lead, 0.05 s tail, 0.03 s hold between lines (0.5 s on the last spoken). `writer.word_target` is 3.72
+  words per second so the story clears the `0.90 * duration` gate; `media.py` estimates frames with the same rate.
 - Captions: up to 3 words / 17 characters per group, 8.6% of the width, heavy outline, centred at 74% height,
   each group pops in (118% to 100% in 90 ms) with the spoken word highlighted.
 
@@ -319,6 +320,8 @@ changing anything in `blender/` instead of waiting on a full render.
 
 ## Open items
 
+- Check Setup > Writing method before a batch: "Legacy" (registry `HKCU\Software\ShortForge\Studio\writerEngine` = legacy) sends every 90 s+ story through `generate_feature`, which skips story sets, monsters
+  and `checks.py`, and failed 14 of 20 slots in batch 3b31227d7469. It should read Story-first.
 - Place jumps without a reason: the outline is now code-checked (`why_here`), and the viewer quiz flags any place
   without a stated reason. Check `viewer_quiz.places` in new reports to confirm it holds.
 - `act_out` only knows the verbs listed in `GESTURES`; extend it rather than adding LLM retries.

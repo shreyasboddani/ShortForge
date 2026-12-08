@@ -10,7 +10,11 @@ import numpy as np
 
 RATE = 24000
 FPS = 30
-VOICES = {'narrator': 'af_heart', 'left': 'am_adam', 'right': 'af_bella'}
+VOICES = {'narrator': 'am_fenrir', 'left': 'am_liam', 'right': 'af_bella'}
+VOICE_BLENDS = {
+    'narrator': (('am_fenrir', .42), ('am_michael', .35), ('am_liam', .23)),
+    'left': (('am_liam', .50), ('am_puck', .30), ('am_michael', .20)),
+}
 
 
 def write_wav(path, samples):
@@ -66,13 +70,24 @@ class Voice:
             self.aligner = WhisperModel(str(home / 'voice-alignment'), device='cpu', compute_type='int8',
                                         cpu_threads=4, local_files_only=True)
 
+    def _voice(self, speaker):
+        if speaker in VOICE_BLENDS and hasattr(self.tts, 'get_voice_style'):
+            try:
+                styles = getattr(self.tts, 'get_voices', lambda: ())()
+                recipe = VOICE_BLENDS[speaker]
+                if not styles or all(name in styles for name, _ in recipe):
+                    return sum(weight * self.tts.get_voice_style(name) for name, weight in recipe)
+            except (KeyError, ValueError, TypeError, AttributeError):
+                pass
+        return VOICES[speaker]
+
     def synthesize(self, shot, folder, seed, first, last):
         if shot.speaker == 'none':
             frames = max(15, math.ceil(shot.blocking.hold * FPS))
             energy = np.zeros(frames)
             write_wav(folder / 'mix.wav', effects(frames * (RATE // FPS), shot, seed, energy, first, last))
             return {'frames': frames, 'energy': energy.tolist(), 'words': [], 'timing': 'silent beat'}
-        raw, rate = self.tts.create(shot.text, voice=VOICES[shot.speaker], speed=SPEECH_SPEED, lang='en-us')
+        raw, rate = self.tts.create(shot.text, voice=self._voice(shot.speaker), speed=SPEECH_SPEED, lang='en-us')
         if rate != RATE or raw.size < RATE // 5:
             raise RuntimeError('Kokoro returned unusable dialogue')
         loud = np.flatnonzero(np.abs(raw) > .007)
@@ -91,8 +106,8 @@ class Voice:
             transcript = [(word.word.strip(), word.start, word.end)
                           for part in segments for word in (part.words or [])]
         words, timing = align_words(shot.text, transcript, len(raw) / RATE)
-        lead = .08 if first else .05
-        tail = .67 if last else .1
+        lead = .05 if first else .03
+        tail = .50 if last else .05
         if shot.blocking:
             tail += shot.blocking.hold
         frames = max(39, math.ceil((len(raw) / RATE + lead + tail) * FPS))
@@ -161,7 +176,7 @@ def location_sound(cue, time, energy, rng):
     return bed * ramp * np.repeat(1 - .36 * np.clip(energy * 9, 0, 1), RATE // FPS)
 
 
-SPEECH_SPEED = 1.12  # short-form pace: the references read fast and never leave dead air
+SPEECH_SPEED = 1.20  # short-form pace: crisp viral male narrator with zero dead air
 
 
 def caption_groups(words):

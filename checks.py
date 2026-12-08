@@ -21,7 +21,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 import writer as W
-from story import ART_MODEL, Episode, KitPiece, ollama
+from story import ART_MODEL, Episode, KitPiece, Shot, ollama
 
 ACTIONS = typing.get_args(W.Beat.model_fields['action'].annotation)
 CAMERAS = ('wide', 'two', 'left', 'right', 'insert', 'overhead', 'low', 'shoulder', 'follow')
@@ -144,6 +144,7 @@ def apply_shot_fixes(shots, fixes, production, prop_ready, creature, anime):
         if not 0 <= i < len(shots) or not shots[i]['text'] or shots[i]['blocking'].get('featured') is not None:
             continue
         shot, b = shots[i], shots[i]['blocking']
+        saved = json.loads(json.dumps(shot))
         text = W.plain(shot['text'])
         me, them = bool(W.NARRATOR.search(text)), bool(other_re.search(text))
         before = json.dumps(shot, sort_keys=True)
@@ -158,7 +159,7 @@ def apply_shot_fixes(shots, fixes, production, prop_ready, creature, anime):
             if (not words or re.search(words, text, re.I)) and (fix.action not in HANDLING or b['object'] != 'none'
                                                                 or fix.prop_shown):
                 shot['action'] = fix.action
-        if fix.prop_shown is True and prop_ready and fix.action != 'give':
+        if fix.prop_shown is True and prop_ready and shot['action'] != 'give':
             b['object'] = 'custom_a'
         elif fix.prop_shown is False:
             b['object'] = 'none'
@@ -173,15 +174,30 @@ def apply_shot_fixes(shots, fixes, production, prop_ready, creature, anime):
             b['creature'] = ('still' if beaten else 'attack') if fix.monster_shown else 'none'
             if fix.monster_shown and shot['camera'] in ('left', 'right', 'shoulder', 'two', 'insert'):
                 shot['camera'] = 'low' if not i or shots[i - 1]['camera'] != 'low' else 'wide'
+        if shot['action'] == 'give' and (b['cast'] != 'both' or b['object'] == 'none'):
+            shot['action'] = 'reach'
+        if b['cast'] == 'empty' and shot['action'] in (W.MOVING | W.HANDLING | W.POSE_ACTIONS | W.POWER_ACTIONS):
+            b['cast'] = shot['actor']
+        if b.get('seated') and (b['cast'] not in (b['seated'], 'both')
+                                or (b['seated'] in (shot['actor'], 'both') and shot['action'] in (W.MOVING | {'kneel'}))):
+            b['seated'] = None
         if b['cast'] != 'both' and shot['camera'] in ('shoulder', 'two'):
             shot['camera'] = shot['actor']
         if shot['camera'] == 'insert' and b['object'] == 'none':
             shot['camera'] = shot['actor']
+        if shot['camera'] == 'follow' and shot['action'] not in W.MOVING:
+            shot['camera'] = 'wide'
         if b['cast'] in ('left', 'right'):
             shot['actor'] = b['cast']
+        try:
+            Shot.model_validate(shot)
+        except ValueError:
+            shots[i] = saved
+            continue
         applied += json.dumps(shot, sort_keys=True) != before
     W.trust_the_line(shots)
     W.frame_actions(shots)
+    W.enforce_coverage(shots)
     return applied
 
 
@@ -264,10 +280,22 @@ def still_path(folder, index):
     return found[-1] if found else None
 
 
-def new_camera(shot, check, used):
+def _creates_triple(shots, index, camera):
+    sig = lambda k, cam=None: (shots[k]['blocking']['location'], cam or shots[k]['camera'], shots[k]['blocking']['cast'])
+    for start in range(max(0, index - 2), min(len(shots) - 2, index + 1)):
+        tri = {sig(k, camera if k == index else None) for k in range(start, start + 3)}
+        if len(tri) == 1:
+            return True
+    return len({camera if k == index else s['camera'] for k, s in enumerate(shots)}) < min(
+        3, len({s['camera'] for s in shots}))
+
+
+def new_camera(shot, check, used, shots=None, index=None):
     b = shot['blocking']
     both = b['cast'] == 'both'
     face = shot['actor'] if shot['actor'] in ('left', 'right') else 'left'
+    if b['cast'] in ('left', 'right'):
+        face = b['cast']
     wanted = check.camera
     options = {'missing_monster': ('low', 'wide', 'overhead'),
                'missing_person': ('two', 'wide') if both else (face, 'wide'),
@@ -280,9 +308,14 @@ def new_camera(shot, check, used):
             continue
         if camera in ('two', 'shoulder') and not both:
             continue
+        if camera in ('left', 'right') and (shot['action'] in W.BENDING or b['cast'] == 'empty'
+                                            or b['cast'] not in (camera, 'both')):
+            continue
         if camera == 'insert' and b['object'] == 'none':
             continue
         if camera == 'follow' and shot['action'] not in ('walk', 'run', 'climb'):
+            continue
+        if shots is not None and index is not None and _creates_triple(shots, index, camera):
             continue
         return camera
     return None
@@ -341,21 +374,23 @@ def check_stills(episode, folder, limits, say=print, rounds=3):
             used = tried.setdefault(i, {shot['camera']})
             if i == 0 and shot['action'] in ('idle', 'look', 'ponder'):
                 used.add('wide')  # the film never opens on a wide look (coverage_preflight)
-            camera = new_camera(shot, check, used)
+            camera = new_camera(shot, check, used, plan['shots'], i)
             if camera:
-                tried[i].add(camera)
-                notes.append(f'Shot {check.shot}: {check.problem.replace("_", " ")}, {shot["camera"]} to {camera}')
+                old_camera, old_actor = shot['camera'], shot['actor']
                 shot['camera'] = camera
                 if camera in ('left', 'right'):
-                    shot['actor'] = camera if plan['shots'][i]['blocking']['cast'] in (camera, 'both') else shot['actor']
+                    shot['actor'] = camera if shot['blocking']['cast'] in (camera, 'both') else shot['actor']
+                try:
+                    Episode.model_validate(plan)
+                except ValueError:
+                    shot['camera'], shot['actor'] = old_camera, old_actor
+                    continue
+                tried[i].add(camera)
+                notes.append(f'Shot {check.shot}: {check.problem.replace("_", " ")}, {old_camera} to {camera}')
                 fixed.append(i)
         say(f'Stills check {round_number + 1}/{rounds}: {len(flagged)} flagged, {len(fixed)} reframed')
         if not fixed:
             break
-        try:
-            episode = Episode.model_validate(plan)
-        except ValueError as error:
-            notes.append(f'Stills check kept the old cameras · {str(error)[:100]}')
-            break
+        episode = Episode.model_validate(plan)
         todo = fixed
     return episode, notes

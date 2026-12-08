@@ -65,9 +65,19 @@ def main():
     branding = sub.add_parser('watermark', help='Add Plot Misprint branding to finished drafts')
     branding.add_argument('jobs', nargs='+')
     connect = sub.add_parser('connect', help='Authorize an existing posting account')
-    connect.add_argument('platform', choices=('youtube', 'instagram'))
+    connect.add_argument('platform', choices=('youtube', 'instagram', 'tiktok'))
     connect.add_argument('--credentials', type=Path, help='Downloaded Google Desktop OAuth client JSON')
     connect.add_argument('--profile-id', help='Instagram professional account ID')
+    publish_cmd = sub.add_parser('publish', help='Upload approved jobs to connected platforms')
+    publish_cmd.add_argument('--platforms', nargs='+', choices=('youtube', 'instagram', 'tiktok'), required=True)
+    publish_cmd.add_argument('--jobs', nargs='+', required=True, help='Approved job IDs to upload')
+    publish_cmd.add_argument('--youtube-visibility', choices=('private', 'unlisted', 'public'), default='private')
+    publish_cmd.add_argument('--made-for-kids', action='store_true')
+    publish_cmd.add_argument('--tiktok-privacy',
+                             choices=('SELF_ONLY', 'MUTUAL_FOLLOW_FRIENDS', 'FOLLOWER_OF_CREATOR', 'PUBLIC_TO_EVERYONE'),
+                             default='SELF_ONLY')
+    publish_cmd.add_argument('--soundtrack-cleared', action='store_true')
+    publish_cmd.add_argument('--realistic-ai', action='store_true')
 
     run = sub.add_parser('run', help='Write and render a finite batch')
     run.add_argument('--count', type=int, choices=BATCH_SIZES, default=1)
@@ -195,7 +205,10 @@ def main():
         elif args.action == 'connect':
             from getpass import getpass
 
-            from publishing import check_instagram, connect, instagram_profiles, meta_app, save_meta_app
+            from publishing import (
+                check_instagram, check_tiktok, connect, instagram_profiles, meta_app, save_meta_app,
+                save_tiktok_app, tiktok_app,
+            )
 
             if args.platform == 'instagram':
                 # Hidden prompts: the secret and token go straight to the OS credential store, never on screen.
@@ -211,10 +224,33 @@ def main():
                     account = connect('instagram', profile_id=chosen['id'], page_token=chosen['page_token'])
                 print(f'Connected Instagram account {account["name"]}.')
                 print(f'Meta verified publishing access for {check_instagram()}')
+            elif args.platform == 'tiktok':
+                if not tiktok_app():
+                    save_tiktok_app(input('TikTok Client Key: '),
+                                    getpass('TikTok Client Secret (hidden, leave blank if public PKCE): '))
+                with worker_lock():
+                    account = connect('tiktok')
+                print(f'Connected TikTok account {account["name"]}.')
+                print(f'TikTok verified publishing access for {check_tiktok()}')
             else:
                 with worker_lock():
                     account = connect(args.platform, credentials_file=args.credentials, profile_id=args.profile_id)
                 print(f'Connected {args.platform.title()} account {account["name"]}.')
+        elif args.action == 'publish':
+            from publishing import ReleaseOptions, upload_batch
+
+            opts = ReleaseOptions(
+                made_for_kids=args.made_for_kids, youtube_visibility=args.youtube_visibility,
+                realistic_ai=args.realistic_ai, soundtrack_cleared=args.soundtrack_cleared,
+                tiktok_privacy=args.tiktok_privacy,
+            )
+            by_batch = {}
+            for job_id in dict.fromkeys(args.jobs):
+                by_batch.setdefault(get_job(job_id)['batch'], []).append(job_id)
+            total = 0
+            for batch_id, ids in by_batch.items():
+                total += upload_batch(batch_id, ids, tuple(args.platforms), opts, notify=print)
+            print(f'Confirmed {total} deliveries across {len(args.jobs)} jobs.')
         else:
             if args.action == 'run':
                 script = args.script_file.read_text(encoding='utf-8-sig') if args.script_file else ''

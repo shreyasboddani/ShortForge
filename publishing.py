@@ -4,13 +4,17 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from getpass import getpass
 import hashlib
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
 from pathlib import Path
 import re
+import secrets
+import threading
 import time
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 from uuid import uuid4
+import webbrowser
 
 from media import HOME, Limits, channel_brand, command, read_json, save_json, tool
 from sound import FPS
@@ -18,16 +22,23 @@ from story import Episode
 from studio import get_job, job_folder, jobs, worker_lock
 
 
-PLATFORMS = ('youtube', 'instagram')
+PLATFORMS = ('youtube', 'instagram', 'tiktok')
 YOUTUBE = 'https://youtube.googleapis.com/youtube/v3'
 YT_UPLOAD = 'https://youtube.googleapis.com/upload/youtube/v3'
 META_VERSION = 'v27.0'
 META = f'https://graph.facebook.com/{META_VERSION}'
+TIKTOK_AUTH = 'https://www.tiktok.com/v2/auth/authorize/'
+TIKTOK = 'https://open.tiktokapis.com/v2'
 CAPTION_TRACK = 'English (ShortForge)'
 CREDENTIAL_STORE = 'ShortForge Studio publishing'
 YOUTUBE_CLIENT = 'youtube-desktop-client'
 META_APP = 'meta-app'  # the user's own Meta app ID and secret, kept in the OS credential store
+TIKTOK_APP = 'tiktok-desktop-client'  # the user's own TikTok Developer app key/secret
 YOUTUBE_SCOPE = 'https://www.googleapis.com/auth/youtube.force-ssl'
+TIKTOK_SCOPES = 'user.info.basic,video.publish'
+TIKTOK_PRIVACY = ('SELF_ONLY', 'MUTUAL_FOLLOW_FRIENDS', 'FOLLOWER_OF_CREATOR', 'PUBLIC_TO_EVERYONE')
+TIKTOK_CHUNK = 10 * 1024 * 1024
+TIKTOK_MAX_SINGLE = 64 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -39,6 +50,7 @@ class ReleaseOptions:
     youtube_start: int | None = None
     youtube_spacing_hours: int = 24
     youtube_cover: bool = False
+    tiktok_privacy: str = 'SELF_ONLY'
 
 
 def digest(path):
@@ -66,14 +78,16 @@ def post_copy(episode):
         'youtube_tags': ['Plot Misprint', 'animated short', 'fictional story', '3D animation'],
         'instagram_caption': f'{hook}\n\n{title} · A Plot Misprint short.\nAI-assisted animation.\n\n'
                              + ' '.join(f'#{tag}' for tag in hashtags),
+        'tiktok_caption': f'{hook}\n\n{title} · A Plot Misprint short.\nAI-assisted animation.\n\n'
+                          + ' '.join(f'#{tag}' for tag in hashtags),
     }
 
 
 def add_soundtrack_credit(item, soundtrack):
     credit = (soundtrack or {}).get('attribution')
     if credit:
-        for field in ('youtube_description', 'instagram_caption'):
-            if credit not in item[field]:
+        for field in ('youtube_description', 'instagram_caption', 'tiktok_caption'):
+            if field in item and credit not in item[field]:
                 item[field] += f'\n\n{credit}'
 
 
@@ -116,9 +130,12 @@ def prepare_batch(batch, selection, overrides=None):
     root.mkdir(parents=True, exist_ok=True)
     payload = []
     for item in items:
-        data = {field: item[field] for field in ('id', 'title', 'youtube_description', 'youtube_tags', 'instagram_caption')}
+        data = {field: item[field] for field in (
+            'id', 'title', 'youtube_description', 'youtube_tags', 'instagram_caption', 'tiktok_caption')}
         if overrides and item['id'] in overrides:
-            data.update({key: overrides[item['id']][key] for key in ('title', 'youtube_description', 'instagram_caption')})
+            edits = overrides[item['id']]
+            data.update({key: edits[key] for key in (
+                'title', 'youtube_description', 'instagram_caption', 'tiktok_caption') if key in edits})
         data.update(video=str(item['media']), captions=str(item['captions']), editorial_status=item['status'],
                     soundtrack=item['qa'].get('soundtrack'), cover=str(item['cover']) if item['cover'] else None)
         add_soundtrack_credit(data, data['soundtrack'])
@@ -395,7 +412,177 @@ def check_instagram():
     return identity['name'] + describe_expiry(expires)
 
 
-def connect(platform, *, credentials_file=None, profile_id=None, page_token=None):
+def save_tiktok_app(client_key, client_secret=''):
+    """Keep the TikTok Developer app client key and optional secret in the OS credential store."""
+    client_key, client_secret = client_key.strip(), client_secret.strip()
+    if not re.fullmatch(r'[A-Za-z0-9_-]{8,80}', client_key):
+        raise ValueError('Enter the TikTok Client Key from your TikTok for Developers app.')
+    if client_secret and not re.fullmatch(r'[A-Za-z0-9_-]{8,128}', client_secret):
+        raise ValueError('The TikTok Client Secret contains unexpected characters.')
+    store_secret(TIKTOK_APP, json.dumps({'client_key': client_key, 'client_secret': client_secret}))
+
+
+def tiktok_app():
+    try:
+        saved = load_secret(TIKTOK_APP)
+    except RuntimeError:
+        return None
+    try:
+        app = json.loads(saved) if saved else None
+    except ValueError:
+        return None
+    return app if isinstance(app, dict) and app.get('client_key') else None
+
+
+def tiktok_request(session, method, url, token=None, *, statuses=(200,), **kwargs):
+    import requests
+
+    headers = kwargs.pop('headers', {})
+    if token:
+        headers = {'Authorization': f'Bearer {token}'} | headers
+    try:
+        reply = session.request(method, url, headers=headers, timeout=(8, 35), allow_redirects=False, **kwargs)
+    except requests.RequestException as error:
+        raise RuntimeError('TikTok connection interrupted. Resume the same batch to continue.') from error
+    try:
+        payload = reply.json()
+    except (AttributeError, TypeError, ValueError):
+        payload = {}
+    error = payload.get('error') if isinstance(payload.get('error'), dict) else {}
+    code = error.get('code') or payload.get('error')
+    if reply.status_code not in statuses or (isinstance(code, str) and code not in ('', 'ok')):
+        if code == 'scope_not_authorized':  # TikTok sends this as a 401 too, so check it before the expiry case
+            raise RuntimeError('TikTok did not grant a permission ShortForge needs. Reconnect and allow all requested access.')
+        if reply.status_code == 401 or code in ('access_token_invalid', 'invalid_grant'):
+            raise RuntimeError('TikTok authorization expired or was revoked. Reconnect TikTok in Setup.')
+        if code == 'unaudited_client_can_only_post_to_private_accounts':
+            raise RuntimeError('Until your TikTok Developer app passes audit, TikTok only accepts its posts on an account '
+                               'set to Private, and only as Private (Only me) videos.')
+        if code == 'spam_risk_too_many_posts':
+            raise RuntimeError('TikTok daily posting limit reached. Resume the remaining videos later.')
+        detail = f' ({code})' if isinstance(code, str) and re.fullmatch(r'[A-Za-z0-9_.-]{1,64}', code) else ''
+        raise RuntimeError(f'TikTok returned HTTP {reply.status_code}{detail}. Check your app settings or try again.')
+    return payload
+
+
+def tiktok_oauth_code(client_key, scopes=TIKTOK_SCOPES, timeout_seconds=180):
+    verifier = secrets.token_urlsafe(48)
+    # TikTok's desktop PKCE differs from RFC 7636: the S256 challenge is the hex SHA-256, not base64url.
+    challenge = hashlib.sha256(verifier.encode('ascii')).hexdigest()
+    state = secrets.token_urlsafe(24)
+    result = {}
+    done = threading.Event()
+
+    class Callback(BaseHTTPRequestHandler):
+        def do_GET(self):  # noqa: N802 - stdlib HTTP handler method
+            query = parse_qs(urlparse(self.path).query)
+            if query.get('state', [''])[0] != state:
+                self.send_response(400)
+                self.end_headers()
+                return
+            result['code'] = query.get('code', [''])[0]
+            result['error'] = query.get('error', [''])[0]
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(b'<html><body><p>Return to ShortForge to finish connecting your TikTok account.</p></body></html>')
+            done.set()
+
+        def log_message(self, format, *args):  # noqa: A002 - silence stdlib server logs
+            pass
+
+    server = HTTPServer(('127.0.0.1', 0), Callback)
+    server.timeout = 1
+    redirect_uri = f'http://127.0.0.1:{server.server_port}/callback/'
+    auth_url = TIKTOK_AUTH + '?' + urlencode({
+        'client_key': client_key, 'response_type': 'code', 'scope': scopes,
+        'redirect_uri': redirect_uri, 'state': state,
+        'code_challenge': challenge, 'code_challenge_method': 'S256',
+    })
+
+    def serve():
+        deadline = time.monotonic() + timeout_seconds
+        while not done.is_set() and time.monotonic() < deadline:
+            server.handle_request()
+
+    worker = threading.Thread(target=serve, daemon=True)
+    worker.start()
+    try:
+        webbrowser.open(auth_url)
+        if not done.wait(timeout_seconds):
+            raise RuntimeError('TikTok sign-in did not return to ShortForge. Complete it in your browser within three minutes.')
+    finally:
+        server.server_close()
+        worker.join(timeout=2)
+    if result.get('error'):
+        raise RuntimeError(f'TikTok declined authorization ({result["error"]}).')
+    if not result.get('code'):
+        raise RuntimeError('TikTok did not return an authorization code.')
+    return result['code'], redirect_uri, verifier
+
+
+def tiktok_exchange(session, app, params):
+    data = {'client_key': app['client_key'], **params}
+    if app.get('client_secret'):
+        data['client_secret'] = app['client_secret']
+    payload = tiktok_request(session, 'POST', f'{TIKTOK}/oauth/token/', data=data,
+                             headers={'Content-Type': 'application/x-www-form-urlencoded'})
+    token = payload.get('access_token')
+    if not token:
+        raise RuntimeError('TikTok did not return an access token.')
+    return payload
+
+
+def tiktok_token(session, secret, account_id):
+    creds = json.loads(secret)
+    if creds.get('access_token') and creds.get('expires_at', 0) > time.time() + 120:
+        return creds['access_token']
+    if not creds.get('refresh_token'):
+        raise RuntimeError('TikTok authorization needs to be renewed in Setup.')
+    payload = tiktok_exchange(session, creds, {
+        'grant_type': 'refresh_token', 'refresh_token': creds['refresh_token'],
+    })
+    updated = {
+        'client_key': creds['client_key'], 'client_secret': creds.get('client_secret', ''),
+        'access_token': payload['access_token'],
+        'refresh_token': payload.get('refresh_token') or creds['refresh_token'],
+        'expires_at': time.time() + int(payload.get('expires_in', 86400)),
+    }
+    store_secret(f'tiktok:{account_id}', json.dumps(updated))
+    return updated['access_token']
+
+
+def tiktok_account(session, token):
+    payload = tiktok_request(session, 'GET', f'{TIKTOK}/user/info/', token,
+                             params={'fields': 'open_id,display_name'})  # username needs user.info.profile
+    user = (payload.get('data') or {}).get('user') or {}
+    open_id = user.get('open_id', '')
+    if not isinstance(open_id, str) or not re.fullmatch(r'[A-Za-z0-9_.-]{5,128}', open_id):
+        raise RuntimeError('TikTok did not return your account identifier.')
+    return {'id': open_id, 'name': (user.get('display_name') or '').strip() or open_id}
+
+
+def check_tiktok():
+    identity = connected_accounts().get('tiktok')
+    if not identity:
+        raise ValueError('Connect TikTok in ShortForge first.')
+    secret = load_secret(f'tiktok:{identity["id"]}')
+    if not secret:
+        raise ValueError('Reconnect TikTok to restore its authorization.')
+    with session_for_platform() as session:
+        token = tiktok_token(session, secret, identity['id'])
+        account = tiktok_account(session, token)
+        if account['id'] != identity['id']:
+            raise ValueError('TikTok returned a different profile.')
+        info = tiktok_request(session, 'POST', f'{TIKTOK}/post/publish/creator_info/query/', token,
+                              json={}, headers={'Content-Type': 'application/json; charset=UTF-8'}).get('data') or {}
+        options = info.get('privacy_level_options') or []
+    note = f' · allowed privacy: {", ".join(options)}' if options else ''
+    return account['name'] + note
+
+
+def connect(platform, *, credentials_file=None, profile_id=None, page_token=None,
+            client_key=None, client_secret=''):
     dest = account_file(platform)
     with session_for_platform() as session:
         if platform == 'youtube':
@@ -432,6 +619,23 @@ def connect(platform, *, credentials_file=None, profile_id=None, page_token=None
             identity = youtube_account(session, creds.token, project)
             key = json.dumps({'refresh_token': creds.refresh_token, 'client_id': creds.client_id,
                               'client_secret': creds.client_secret, 'scopes': scopes})
+        elif platform == 'tiktok':
+            if client_key:
+                save_tiktok_app(client_key, client_secret)
+            app = tiktok_app()
+            if not app:
+                raise ValueError('Enter your TikTok Developer Client Key in Setup first.')
+            code, redirect_uri, verifier = tiktok_oauth_code(app['client_key'])
+            tokens = tiktok_exchange(session, app, {
+                'code': code, 'grant_type': 'authorization_code',
+                'redirect_uri': redirect_uri, 'code_verifier': verifier,
+            })
+            identity = tiktok_account(session, tokens['access_token'])
+            key = json.dumps({
+                'client_key': app['client_key'], 'client_secret': app.get('client_secret', ''),
+                'access_token': tokens['access_token'], 'refresh_token': tokens.get('refresh_token', ''),
+                'expires_at': time.time() + int(tokens.get('expires_in', 86400)),
+            })
         else:
             key = (page_token if page_token is not None else getpass('Facebook Page access token (hidden): ')).strip()
             if not key:
@@ -472,6 +676,19 @@ def disconnect(platform):
                     raise RuntimeError('Google could not revoke access. Try again or revoke it in Google settings.')
             except requests.RequestException as error:
                 raise RuntimeError('Could not reach Google to revoke access. Try again or use Google settings.') from error
+        elif platform == 'tiktok' and existing:
+            import requests
+
+            try:
+                creds = json.loads(existing)
+                if creds.get('access_token'):
+                    with session_for_platform() as session:
+                        session.post(f'{TIKTOK}/oauth/revoke/', data={
+                            'client_key': creds['client_key'], 'client_secret': creds.get('client_secret', ''),
+                            'token': creds['access_token'],
+                        }, timeout=(8, 15), allow_redirects=False)
+            except (requests.RequestException, ValueError, KeyError):
+                pass
         if existing is not None:
             backend.delete_password(CREDENTIAL_STORE, key)
         for row in jobs():
@@ -715,12 +932,104 @@ def instagram_attempt(session, token, item, record, persist, limits, last=True):
     raise RuntimeError('Instagram is still processing the video. Resume this batch to check again.')
 
 
+def validate_tiktok_upload(url):
+    parsed = urlparse(url)
+    # US accounts upload to open-upload.tiktokapis.us; everyone else to *.tiktokapis.com.
+    if parsed.scheme != 'https' or not parsed.netloc.endswith(('.tiktokapis.com', '.tiktokapis.us')):
+        raise RuntimeError('TikTok returned an unexpected upload address')
+
+
+def publish_tiktok(session, token, item, options, record, persist, limits):
+    import requests
+
+    tt = lambda method, url, **kwargs: tiktok_request(session, method, url, token, **kwargs)
+    if not record.get('remote_id'):
+        creator = tt('POST', f'{TIKTOK}/post/publish/creator_info/query/', json={},
+                     headers={'Content-Type': 'application/json; charset=UTF-8'}).get('data') or {}
+        allowed = creator.get('privacy_level_options') or []
+        if allowed and options.tiktok_privacy not in allowed:
+            raise ValueError(f'TikTok allows only {", ".join(allowed)} for this account right now.')
+        size = item['media'].stat().st_size
+        chunk_size = size if size <= TIKTOK_MAX_SINGLE else TIKTOK_CHUNK
+        total_chunks = max(1, size // chunk_size)
+        post_info = {
+            'title': item['tiktok_caption'][:2200],
+            'privacy_level': options.tiktok_privacy,
+            'disable_comment': bool(creator.get('comment_disabled')),
+            'disable_duet': bool(creator.get('duet_disabled')),
+            'disable_stitch': bool(creator.get('stitch_disabled')),
+            'is_aigc': bool(options.realistic_ai),
+        }
+        if item.get('cover'):
+            frame = int(item['cover'].stem.rsplit('-', 1)[1])
+            post_info['video_cover_timestamp_ms'] = max(0, round((frame - 1) * 1000 / FPS))
+        init = tt('POST', f'{TIKTOK}/post/publish/video/init/', json={
+            'post_info': post_info,
+            'source_info': {
+                'source': 'FILE_UPLOAD', 'video_size': size,
+                'chunk_size': chunk_size, 'total_chunk_count': total_chunks,
+            },
+        }, headers={'Content-Type': 'application/json; charset=UTF-8'}).get('data') or {}
+        publish_id = init.get('publish_id', '')
+        upload_url = init.get('upload_url', '')
+        if not isinstance(publish_id, str) or not re.fullmatch(r'[A-Za-z0-9_~.-]{5,128}', publish_id):
+            raise RuntimeError('TikTok did not return a valid publish identifier.')
+        validate_tiktok_upload(upload_url)
+        persist(remote_id=publish_id, upload_url=upload_url, chunk_size=chunk_size,
+                total_chunks=total_chunks, stage='Upload initialized')
+    publish_id = record['remote_id']
+    if not record.get('file_submitted'):
+        limits.check()
+        upload_url = record.get('upload_url', '')
+        validate_tiktok_upload(upload_url)
+        size = item['media'].stat().st_size
+        chunk_size = int(record.get('chunk_size') or (size if size <= TIKTOK_MAX_SINGLE else TIKTOK_CHUNK))
+        total_chunks = int(record.get('total_chunks') or max(1, size // chunk_size))
+        persist(file_submitted=True, stage='Sending video file')
+        with item['media'].open('rb') as media:
+            offset = 0
+            for index in range(total_chunks):
+                limits.check()
+                part = media.read() if index == total_chunks - 1 else media.read(chunk_size)
+                end = offset + len(part) - 1
+                try:
+                    reply = session.put(upload_url, data=part, timeout=(8, 120), allow_redirects=False, headers={
+                        'Content-Type': 'video/mp4',
+                        'Content-Range': f'bytes {offset}-{end}/{size}',
+                    })
+                except requests.RequestException as error:
+                    raise RuntimeError('TikTok upload interrupted. Resume the same batch to check status.') from error
+                if reply.status_code not in (200, 201, 204, 206):
+                    raise RuntimeError(f'TikTok rejected the video upload (HTTP {reply.status_code}).')
+                offset = end + 1
+    for attempt in range(12):
+        limits.check()
+        status = tt('POST', f'{TIKTOK}/post/publish/status/fetch/', json={'publish_id': publish_id},
+                    headers={'Content-Type': 'application/json; charset=UTF-8'}).get('data') or {}
+        state = status.get('status')
+        if state == 'PUBLISH_COMPLETE':
+            posts = status.get('publicaly_available_post_id') or status.get('public_post_id') or []
+            persist(stage='Complete', visibility=options.tiktok_privacy, post_ids=posts)
+            return
+        if state == 'FAILED':
+            reason = status.get('fail_reason') or 'unknown error'
+            raise RuntimeError(f'TikTok could not publish the video ({reason}).')
+        persist(stage='Processing on TikTok')
+        if attempt < 11:
+            until = time.monotonic() + 10
+            while time.monotonic() < until:
+                time.sleep(min(2, limits.check(), max(0, until - time.monotonic())))
+    raise RuntimeError('TikTok is still processing the video. Resume this batch to check again.')
+
+
 def upload_batch(batch, selection, platforms, options, overrides=None, *, notify=None):
     if not platforms or not set(platforms) <= set(PLATFORMS):
-        raise ValueError('Choose YouTube, Instagram, or both')
+        raise ValueError('Choose YouTube, Instagram, or TikTok')
     if 'youtube' in platforms and (options.made_for_kids not in (True, False)
                                    or options.youtube_visibility not in ('private', 'unlisted', 'public')):
         raise ValueError('Choose the YouTube audience and visibility')
+    if 'tiktok' in platforms and options.tiktok_privacy not in TIKTOK_PRIVACY:
+        raise ValueError('Choose a TikTok privacy setting')
     if options.youtube_start is not None and ('youtube' not in platforms or
             options.youtube_visibility != 'private' or not 1 <= options.youtube_spacing_hours <= 720):
         raise ValueError('Scheduled YouTube videos must start as private and be spaced 1 to 720 hours apart')
@@ -730,7 +1039,8 @@ def upload_batch(batch, selection, platforms, options, overrides=None, *, notify
         for index, item in enumerate(items):
             if overrides and item['id'] in overrides:
                 edits = overrides[item['id']]
-                item.update({key: edits[key] for key in ('title', 'youtube_description', 'instagram_caption')})
+                item.update({key: edits[key] for key in (
+                    'title', 'youtube_description', 'instagram_caption', 'tiktok_caption') if key in edits})
             add_soundtrack_credit(item, item['qa'].get('soundtrack'))
             if 'youtube' in platforms:
                 if (not 1 <= len(item['title']) <= 100 or not item['title'].strip() or '<' in item['title']
@@ -745,6 +1055,8 @@ def upload_batch(batch, selection, platforms, options, overrides=None, *, notify
                     item['youtube_publish_at'] = scheduled.isoformat(timespec='seconds')
             if 'instagram' in platforms and len(item['instagram_caption']) > 2200:
                 raise ValueError(f'The Instagram caption for {item["title"]} is too long')
+            if 'tiktok' in platforms and len(item['tiktok_caption']) > 2200:
+                raise ValueError(f'The TikTok caption for {item["title"]} is too long')
         identities = connected_accounts()
         secrets = {}
         for platform in platforms:
@@ -762,6 +1074,10 @@ def upload_batch(batch, selection, platforms, options, overrides=None, *, notify
                     secrets['youtube'] = youtube_token(secrets['youtube'])
                     if youtube_account(session, secrets['youtube'])['id'] != identities['youtube']['id']:
                         raise ValueError('Google authorization returned a different YouTube channel')
+                if 'tiktok' in platforms:
+                    secrets['tiktok'] = tiktok_token(session, secrets['tiktok'], identities['tiktok']['id'])
+                    if tiktok_account(session, secrets['tiktok'])['id'] != identities['tiktok']['id']:
+                        raise ValueError('TikTok authorization returned a different profile')
                 for position, item in enumerate(items, 1):
                     for platform in dict.fromkeys(platforms):
                         limits.check()
@@ -790,6 +1106,8 @@ def upload_batch(batch, selection, platforms, options, overrides=None, *, notify
 
                         if platform == 'youtube':
                             publish_youtube(session, secrets[platform], item, options, record, persist, limits)
+                        elif platform == 'tiktok':
+                            publish_tiktok(session, secrets[platform], item, options, record, persist, limits)
                         else:
                             publish_instagram(session, secrets[platform], item, record, persist, limits)
                         count += 1

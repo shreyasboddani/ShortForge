@@ -131,11 +131,11 @@ def haze(seed, night):
     cloud.inputs['W'].default_value = seed % 100
     density = nodes.new('ShaderNodeMath')
     density.operation = 'MULTIPLY'
-    density.inputs[1].default_value = .043 if night else .024
+    density.inputs[1].default_value = .043 if night else .018
     links.new(cloud.outputs['Fac'], density.inputs[0])
     links.new(density.outputs[0], scatter.inputs['Density'])
     links.new(scatter.outputs['Volume'], out.inputs['Volume'])
-    box('Low distance haze', (0, 6.7, 1.23), (28, 11.4, 2.9), mat, 0)
+    box('Low distance haze', (0, 8.5, 1.23), (34, 15.0, 3.2), mat, 0)
 
 
 def night_glow(scene):
@@ -405,7 +405,9 @@ def story_lighting(scene, world, spec, phase, actors, shot):
     else:
         key_color, rim_color = tint if interior else (1, .9, .78), (1, .86, .66)
     area('Story key', (head[0] - 2.2, head[1] - 2.6, 3.0), head, 330 if interior else 150, key_color, 1.4)
-    area('Story rim', (head[0] + 1.6, head[1] + 2.8, 3.2), head, 520 if night else 380, rim_color, 1.0)
+    area('Story rim', (head[0] + 1.6, head[1] + 2.8, 3.2), head, 540 if night else 420, rim_color, 1.0)
+    area('Story fill', (head[0] + 2.3, head[1] - 2.3, 1.4), head, 85 if interior else 75,
+         (.62, .74, 1) if night else (1, .92, .85), 2.4)
     if interior:
         window_color = (.45, .6, 1) if night else (1, .6, .32) if memory else (1, .93, .8)
         from kit import room_style
@@ -431,9 +433,11 @@ def story_lighting(scene, world, spec, phase, actors, shot):
             haze(len(spec.get('name', '')), night)
             if spec.get('backdrop') in ('houses', 'city', 'none'):
                 lamp_row(night)
+        else:
+            haze(len(spec.get('name', '')), False)
         if night:
             wet_ground()
-    if night or memory:
+    if night or memory or not interior:
         motes(len(spec.get('name', '')), interior, night)
     scene.view_settings.exposure = -.1 if night else -.05 if memory else 0
     try:
