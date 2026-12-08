@@ -760,6 +760,35 @@ class WriterTest(unittest.TestCase):
         self.assertEqual(shots[3]['blocking']['rule'], 'changed')
         self.assertGreaterEqual(writer.word_target(120), 455)
 
+        # Anti-repeat cooldowns block back-to-back rule types and cap glowing/aura videos to 1 in 5.
+        from types import SimpleNamespace
+        glow_ep = SimpleNamespace(title='Past Glow', rule=SimpleNamespace(kind='aura'),
+                                  shots=[SimpleNamespace(text='In this town, lies glow yellow.')],
+                                  sets=[], design=None)
+        num_ep = SimpleNamespace(title='Past Num', rule=SimpleNamespace(kind='label'),
+                                 shots=[SimpleNamespace(text='In this town, a timer floats over heads.')],
+                                 sets=[], design=None)
+        self.assertIn('glow', writer.cooldown_styles([glow_ep, num_ep, num_ep, num_ep]))
+        self.assertEqual(writer.cooldown_styles([glow_ep, num_ep, num_ep, num_ep, num_ep]), {'number'})
+
+        glow_pitch = {'title': 'Another Glow', 'rule': 'In this town, lies glow purple.', 'mark': 'a purple glow',
+                      'my_exception': 'mine stays green', 'other_person': 'Dad', 'secret': 's',
+                      'what_they_secretly_gave_up': 'Dad paid my debt all along so I stayed safe.',
+                      'proof_i_find': 'paid ledger', 'everyone_assumes': 'green means bad',
+                      'what_it_really_means': 'lies glow green when hidden', 'twist': 'lies glow green to shield me',
+                      'ending': 'quiet porch', 'wound': 'fear', 'ritual': 'locks box', 'keepsake': 'ring',
+                      'line': '"It was never yours."'}
+        timer_pitch = {**glow_pitch, 'title': 'Zero Clock', 'rule': 'In this town, a countdown timer floats over heads.',
+                       'mark': 'a floating timer', 'what_it_really_means': 'the timer counts backwards from birth',
+                       'twist': 'the countdown timer already hit zero'}
+        judge_pick = {'scores': [{'index': 0, 'one_simple_rule': 9, 'hook': 9, 'personal_stakes': 9,
+                                  'twist_follows_from_rule': 9, 'easy_to_follow': 9, 'meaning': 9, 'gut_punch': 9,
+                                  'problem': ''}]}
+        seq = iter([{'pitches': [glow_pitch] * 4 + [timer_pitch]}, judge_pick])
+        with mock.patch.object(writer, 'chat', side_effect=lambda *a, **k: next(seq)):
+            picked = writer.pitch('m', '', [glow_ep, num_ep], lambda: 60, ['ex'], rounds=1)
+        self.assertEqual(picked.title, 'Zero Clock')
+
 
 if __name__ == '__main__':
     unittest.main()

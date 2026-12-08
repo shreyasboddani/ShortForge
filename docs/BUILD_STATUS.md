@@ -184,5 +184,6 @@ The desktop studio was redesigned. Create shows the writer model, length, count 
   `blender/journey.py`/`blender/rules.py` (`12` silhouettes × `14` jacket colors = `168` character looks; `RuleColor`/`GLOW`
   expanded to 11 colors + `sync_rule_colors` locking spoken glow/trail colors and opening `featured` aura colors to
   the script, eliminating yellow-as-red mismatches; per-ground Z layering, backdrop-confined `motes()`, hat-safe
-  `look.character`, `word_target` `3.82` w/s + `split_beats` limit `39`, JSON fence cleanup in `_chat`). `101` unit
-  tests pass; headless Blender verified.
+  `look.character`, `word_target` `3.82` w/s + `split_beats` limit `39`, JSON fence cleanup in `_chat`, and strict rule-type
+  cooldowns via `rule_style`/`cooldown_styles` blocking back-to-back repeats and capping glow/aura rules to max 1 per 5
+  videos). `101` unit tests pass; headless Blender verified.

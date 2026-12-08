@@ -436,9 +436,41 @@ WORLD_SETTINGS = {
 }
 
 
-def recent_usage(history, limit=20):
+def rule_style(text, kind=None):
+    """Classify the story's core visual device so no rule type (especially glow/aura) repeats consecutively."""
+    if kind == 'trail':
+        return 'trail'
+    text = str(text or '').casefold()
+    if re.search(r'\b(?:foot ?prints?|footsteps?|trails?|tracks?)\b', text):
+        return 'trail'
+    if re.search(r'\b(?:glow\w*|aura|halo|shine|colou?r around|light around)\b', text):
+        return 'glow'
+    if re.search(r'\b(?:number|count\w*|timer|clock|score|percent|price|age|years?|days?|minutes?|hours?|seconds?|digits?)\b', text):
+        return 'number'
+    if kind == 'aura':
+        return 'glow'
+    if re.search(r'\b(?:word|label|letter|tag|badge|sign|name|stamp|symbol|shadow|voice|sound)\b', text):
+        return 'word'
+    return 'word' if kind == 'label' else 'other'
+
+
+def cooldown_styles(history, glow_gap=4):
+    """Block back-to-back identical rule types and cap glowing/aura stories to at most 1 per (glow_gap + 1) videos."""
+    story_first = [item for item in history if getattr(item, 'rule', None)]
+    styles = [rule_style(next((s.text for s in item.shots if s.text), ''), getattr(item.rule, 'kind', None))
+              for item in story_first]
+    blocked = set()
+    if styles:
+        blocked.add(styles[-1])
+        if 'glow' in styles[-glow_gap:]:
+            blocked.add('glow')
+    return blocked
+
+
+def recent_usage(history, limit=None):
+    items = history if limit is None else history[-limit:]
     recent = [{'title': item.title, 'hook': next((s.text for s in item.shots if s.text), ''),
-               'world': getattr(item, 'setting', '')} for item in history[-limit:]]
+               'world': getattr(item, 'setting', '')} for item in items]
     places, props = [], []
     for item in history[-12:]:
         for story_set in (getattr(item, 'sets', None) or ())[:5]:
@@ -452,14 +484,16 @@ def recent_usage(history, limit=20):
 
 
 def pitch(model, idea, history, budget, examples, judge_model=None, rounds=2, anime=None, world=''):
-    """Pitch in two rounds (about ten premises) so the judge has a real choice; the punch is rare."""
+    """Pitch in two rounds (about ten premises) so the judge has a real choice; enforce strict anti-repeat cooldowns."""
     recent, used_places, used_props = recent_usage(history)
+    blocked_styles = set() if anime else cooldown_styles(history)
     pitches = []
     for _ in range(rounds):
         try:
-            pitches += (anime_round(model, anime, idea, recent, budget, examples, [p.title for p in pitches])
-                        if anime else pitch_round(model, idea, recent, budget, examples, [p.title for p in pitches],
-                                                  world=world, used_places=used_places, used_props=used_props))
+            pitches += (anime_round(model, anime, idea, recent[-20:], budget, examples, [p.title for p in pitches])
+                        if anime else pitch_round(model, idea, recent[-20:], budget, examples,
+                                                  [p.title for p in pitches], world=world, used_places=used_places,
+                                                  used_props=used_props, blocked_styles=sorted(blocked_styles)))
         except (ValueError, KeyError, TypeError):
             if not pitches and _ == rounds - 1:
                 raise
@@ -478,6 +512,14 @@ def pitch(model, idea, history, budget, examples, judge_model=None, rounds=2, an
             fresh = novel_props
     problems = anime_problems if anime else pitch_problems
     fresh = [p for p in fresh if not problems(p)] or fresh
+    if blocked_styles:
+        diverse = [p for p in fresh if rule_style(f'{p.rule} {p.mark}') not in blocked_styles]
+        if diverse:
+            fresh = diverse
+        elif 'glow' in blocked_styles:
+            no_glow = [p for p in fresh if rule_style(f'{p.rule} {p.mark}') != 'glow']
+            if no_glow:
+                fresh = no_glow
     return judge(judge_model or model, fresh, budget, anime=anime)
 
 
@@ -539,7 +581,12 @@ def anime_problems(p):
     return problems
 
 
-def pitch_round(model, idea, recent, budget, examples, pitched, world='', used_places=(), used_props=()):
+def pitch_round(model, idea, recent, budget, examples, pitched, world='', used_places=(), used_props=(),
+                blocked_styles=()):
+    cooldown_note = (f'\nSTRICT VARIETY RULE — DO NOT USE ANY OF THESE RULE TYPES: {", ".join(blocked_styles)}. '
+                     'Never reuse a glow/aura rule when "glow" is banned; invent completely fresh rules using '
+                     'numbers, timers, words, shadows, prices, physical laws, footprints, objects, or symbols.'
+                     if blocked_styles else '')
     data = chat(model, [
         {'role': 'system', 'content':
          'You invent viral short animated stories for TikTok and YouTube Shorts, told in first person by a kid, '
@@ -577,10 +624,11 @@ def pitch_round(model, idea, recent, budget, examples, pitched, world='', used_p
          'Do NOT stay boxed inside safe mundane towns — invent ANY era, surreal geography, subculture, profession, '
          'or bizarre social law (deep-sea outpost, desert salvage rig, cursed theater, neon laundry, sky tram, night '
          'aquarium, subterranean radio bunker, gravity-inverted canyon, anything!). Keep only 2 talking leads plus '
-         'background townspeople, and never reuse venues or props from already_used_places/props.'},
+         'background townspeople, and never reuse venues or props from already_used_places/props.' + cooldown_note},
         {'role': 'user', 'content': json.dumps({
             'creative_direction': idea or 'Surprise me with 5 wildly different, unforgettable original stories.',
             'optional_mood_hint': WORLD_SETTINGS.get(world, ''),
+            'avoid_these_overused_rule_styles': list(blocked_styles),
             'already_made_do_not_repeat': recent,
             'already_pitched_this_time_do_something_different': pitched,
             'already_used_places_do_not_reuse': list(used_places),
