@@ -213,7 +213,7 @@ def chat(model, messages, budget, schema=None, temperature=.8, predict=2200, ctx
         think = False
     if think:
         try:  # thinking and the answer share num_predict; give the thinking its own room
-            return _chat(model, messages, budget, schema, temperature, predict + 16000, max(ctx, 32768), True)
+            return _chat(model, messages, budget, schema, temperature, predict + 16000, max(ctx, 16384), True)
         except ValueError:  # it thought past the limit and the answer was cut off
             pass
         except (RuntimeError, OSError) as error:  # some models cannot think; Ollama answers with an error

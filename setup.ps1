@@ -63,10 +63,10 @@ if (-not (Test-Path -LiteralPath (Join-Path $StudioData 'voice-alignment/model.b
 
 if ($PullModels) {
     if (-not $env:SHORTFORGE_OLLAMA -and -not (Get-Command ollama -ErrorAction SilentlyContinue) -and
-        -not (Test-Path -LiteralPath (Join-Path $StudioTools 'ollama-0.40.19/ollama.exe'))) {
+        -not (Test-Path -LiteralPath (Join-Path $StudioTools 'ollama-0.40.21/ollama.exe'))) {
         $Zip = Join-Path $StudioTools 'ollama-windows-amd64.zip'
-        Download-StudioFile 'https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-windows-amd64.zip' $Zip '0114B9F103D783B96F14390CF7F11D0FA360040B3EE9941F370FDEE503CCA308'
-        $Ollama = Join-Path $StudioTools ollama-0.40.19
+        Download-StudioFile 'https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-windows-amd64.zip' $Zip 'FA72024C5EFEA1161A595D09838E045F2A100FEB8AB0C01F4D5B3C9D92C64130'
+        $Ollama = Join-Path $StudioTools ollama-0.40.21
         New-Item -ItemType Directory -Force $Ollama | Out-Null
         & tar.exe -xf $Zip -C $Ollama
         if ($LASTEXITCODE -ne 0) { throw 'Extracting Ollama failed.' }

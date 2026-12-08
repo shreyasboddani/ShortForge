@@ -39,7 +39,8 @@ from studio import (
 
 
 MODEL_CATALOG = {
-    PRODUCTION_MODEL: 'Qwen 3.6 35B · 23 GB · judges, plans and stages stories (fast)',
+    PRODUCTION_MODEL: 'Qwen 3.6 35B · 23 GB · judges, plans and stages stories (fastest on 16 GB GPU)',
+    'qwen4:35b-a3b': 'Qwen 4 35B A3B · 37 GB · experimental (2x slower on 16 GB GPU due to 20B host n-gram table)',
     'hf.co/unsloth/gemma-4-31B-it-GGUF:Q3_K_S': 'Gemma 4 31B Q3 · 13 GB · invents and writes the stories (fits the GPU)',
     'gemma4:31b': 'Gemma 4 31B · 20 GB · full-size story writer (spills off a 16 GB GPU, 2x slower)',
     'gemma4:26b-a4b-it-qat': 'Gemma 4 26B QAT · 16 GB · art direction and frame checks',
