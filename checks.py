@@ -93,6 +93,10 @@ def check_sets(model, beats, production, budget, say=print, rounds=2):
         say(f'Set check {round_number + 1}/{rounds}: {changed} set{"s" if changed != 1 else ""} redressed')
         if not changed:
             break
+    firsts = [s['first_line'] for s in sets]
+    sets = W.sanitize_sets(sets)
+    for item, first in zip(sets, firsts):
+        item['first_line'] = first
     return production.model_copy(update={'sets': [W.StorySet.model_validate(s) for s in sets]})
 
 
@@ -138,7 +142,11 @@ def describe(i, shot, production, sets, creature):
 
 def apply_shot_fixes(shots, fixes, production, prop_ready, creature, anime):
     """Apply what the words of the line back up; the model never overrides them."""
-    other_re = re.compile(rf"\b(?:{re.escape(production.other)}|he|him|his|she|her)\b", re.I)
+    other_parts = [re.escape(production.other)]
+    for part in re.findall(r'[A-Za-z]{3,}', production.other):
+        if part.casefold() not in ('the', 'old', 'big', 'new', 'little', 'young'):
+            other_parts.append(re.escape(part))
+    other_re = re.compile(rf"\b(?:{'|'.join(dict.fromkeys(other_parts))}|he|him|his|she|her|hers|we|us|our)\b", re.I)
     applied = 0
     for fix in fixes:
         i = fix.shot - 1
@@ -147,14 +155,17 @@ def apply_shot_fixes(shots, fixes, production, prop_ready, creature, anime):
         shot, b = shots[i], shots[i]['blocking']
         saved = json.loads(json.dumps(shot))
         text = W.plain(shot['text'])
-        me, them = bool(W.NARRATOR.search(text)), bool(other_re.search(text))
+        me = bool(W.NARRATOR.search(text) or W.WE.search(text))
+        them = bool(other_re.search(text))
         before = json.dumps(shot, sort_keys=True)
         if fix.on_screen == 'narrator' and not them:
             b['cast'], shot['actor'] = 'left', 'left'
         elif fix.on_screen == 'other' and not me:
             b['cast'], shot['actor'] = 'right', 'right'
-        elif fix.on_screen == 'both':
+        elif fix.on_screen == 'both' or (them and me):
             b['cast'] = 'both'
+        elif them and not me and b['cast'] in ('left', 'empty'):
+            b['cast'], shot['actor'] = 'right', 'right'
         if fix.action and (anime or fix.action not in W.POWER_ACTIONS):
             words = W.BODY_WORDS.get(fix.action)
             if (not words or re.search(words, text, re.I)) and (fix.action not in HANDLING or b['object'] != 'none'
@@ -349,7 +360,7 @@ def check_stills(episode, folder, limits, say=print, rounds=3):
     tried = {}
     for round_number in range(rounds):
         try:
-            preview_episode(episode, folder, limits, at=.42, size=(432, 768), samples=8,
+            preview_episode(episode, folder, limits, at=.42, size=(324, 576), samples=6,
                             shots=[i + 1 for i in todo], progress=lambda *_: None)
         except (ValueError, KeyError, OSError, RuntimeError) as error:
             notes.append(f'Stills check could not render previews · {str(error)[:120]}')

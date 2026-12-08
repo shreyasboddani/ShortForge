@@ -43,10 +43,11 @@ def head_mark(actor, mark, camera):
     if not mark or not mark.get('text'):
         return None
     head = actor[2]
-    size = .62 if len(mark['text']) <= 4 else .62 * 4.4 / len(mark['text'])  # long words stay above the head
-    sign = label(mark['text'], (0, 0, 1.05), size, glow(mark['color'], 2.2), head)
-    sign.data.extrude = .05
-    sign.data.bevel_depth = .028
+    chars = len(mark['text'])
+    size = .44 if chars <= 2 else .36 if chars <= 4 else min(.32, 1.25 / chars)  # fits cleanly inside 9:16 close-ups
+    sign = label(mark['text'], (0, 0, .82), size, glow(mark['color'], 2.2), head)
+    sign.data.extrude = .04
+    sign.data.bevel_depth = .02
     sign.rotation_euler = (0, 0, 0)
     aim = sign.constraints.new('TRACK_TO')
     aim.target = camera

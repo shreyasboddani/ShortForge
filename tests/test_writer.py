@@ -789,6 +789,92 @@ class WriterTest(unittest.TestCase):
             picked = writer.pitch('m', '', [glow_ep, num_ep], lambda: 60, ['ex'], rounds=1)
         self.assertEqual(picked.title, 'Zero Clock')
 
+    def test_cast_naming_sets_jargon_and_30_plus_scaling(self):
+        self.assertEqual(writer.clean_character_name('Elias (Young Adult, calm, stil'), 'Elias')
+        self.assertEqual(writer.clean_character_name('ELIAS'), 'Elias')
+        self.assertEqual(writer.clean_character_name('Broker', hint='Elias, the city broker'), 'Elias')
+
+        prod = writer.Production.model_validate(writer.sanitize_production({
+            **production(), 'other': 'ELIAS (Young Adult, calm, stil',
+            'rule': {'kind': 'label', 'left': {'text': 'SILENT', 'color': 'blue'},
+                     'right': {'text': 'LISTEN', 'color': 'gold'},
+                     'crowd': {'text': 'CALM', 'color': 'white'}, 'changed': None},
+            'hero_prop': {'name': 'cracked headphones', 'looks_like': 'worn headphones'},
+        }, rule_text='In this town, everyone has a word floating above their head.',
+            premise=mock.Mock(other_person='Elias, my coworker', mark='a word over every head')))
+        self.assertEqual(prod.other, 'Elias')
+
+        lines = [
+            'In this town, everyone wears a loud word over their head.',
+            'Across the aisle, a man with "Patient" over his head laughed at a three-hour delay.',
+            'My word is SILENT.',
+            'I grab his sleeve and pull him toward the exit.',
+            'He checks his watch without speaking.',
+            'I wear the cracked headphones every morning before school.',
+        ]
+        board = [writer.Beat(set='set_1', light='day', cast='left', actor='left', action='look',
+                             camera='left', expression='neutral', hero_prop_visible=False, townspeople=0,
+                             mark='shown') for _ in lines]
+        shots = writer.director_pass(lines, board, prod, prop_ready=True)
+        self.assertEqual(shots[1]['blocking']['featured'], 'PATIENT')
+        self.assertEqual(shots[3]['blocking']['cast'], 'both')
+        self.assertEqual((shots[4]['blocking']['cast'], shots[4]['actor']), ('right', 'right'))
+        self.assertEqual(shots[5]['camera'], 'insert')
+
+        sets = writer.sanitize_sets([
+            {'name': 'Mirror Apartment Living Room', 'kind': 'interior', 'floor': 'grass', 'walls': 'gray',
+             'backdrop': 'city', 'mood': 'cool', 'pieces': [
+                 {'kind': 'clockwork_gear', 'spot': 'center', 'color': 'brass', 'text': ''},
+                 {'kind': 'sofa', 'spot': 'back_left', 'color': 'blue', 'text': ''}]},
+            {'name': 'Archive Hall', 'kind': 'interior', 'floor': 'wood', 'walls': 'cream',
+             'backdrop': 'none', 'mood': 'warm', 'pieces': [
+                 {'kind': 'clockwork_gear', 'spot': 'center', 'color': 'brass', 'text': ''},
+                 {'kind': 'bookshelf', 'spot': 'back_left', 'color': 'wood', 'text': ''}]},
+            {'name': 'Basement Desk', 'kind': 'interior', 'floor': 'wood', 'walls': 'gray',
+             'backdrop': 'none', 'mood': 'gloomy', 'pieces': [
+                 {'kind': 'clockwork_gear', 'spot': 'center', 'color': 'brass', 'text': ''},
+                 {'kind': 'desk', 'spot': 'back_right', 'color': 'wood', 'text': ''}]},
+        ])
+        self.assertEqual(sets[0]['floor'], 'wood')
+        self.assertTrue(all('clockwork_gear' in {p['kind'] for p in s['pieces']} for s in sets))
+
+        bad_places = ['Kitchen'] * 6 + ['Porch'] * 4
+        camp_plan = writer.Outline(
+            narrator_age_and_situation='x', rule_in_one_sentence='x', what_i_want='find the truth',
+            heart='he hid the bill to keep me safe', clue='receipt', clue_payoff='shows payment',
+            beats=[writer.OutlineBeat(place=p, why_here='found the receipt there', happens='found receipt',
+                                      viewer_learns='x') for p in bad_places])
+        camp_msgs = ' '.join(writer.outline_problems(camp_plan))
+        self.assertIn('too few', camp_msgs)
+        self.assertIn('Too many beats', camp_msgs)
+
+        self.assertTrue(writer.voice_problems('I stepped into the Archive Scriptorium with a calibration dial.'))
+        self.assertGreaterEqual(writer.sets_wanted(['beat'] * 36), 30)
+        import story
+        self.assertEqual(story.MAX_SETS, 40)
+
+        from types import SimpleNamespace
+        glow_ep = SimpleNamespace(title='Old Glow', rule=SimpleNamespace(kind='aura'),
+                                  shots=[SimpleNamespace(text='In this town, lies glow yellow.')],
+                                  sets=[], design=None)
+        shadow_pitch = {'title': 'Dark Tether', 'rule': 'In this town, your shadow shows fear.',
+                        'mark': 'a dark tether around people', 'my_exception': 'mine stays still',
+                        'other_person': 'Elias', 'secret': 's', 'what_they_secretly_gave_up': 'Elias hid the real trap for years.',
+                        'proof_i_find': 'note', 'everyone_assumes': 'still is weak',
+                        'what_it_really_means': 'shadow moves only when you stand in danger',
+                        'twist': 'the shadow stayed still because he stood ahead', 'ending': 'porch',
+                        'wound': 'fear', 'ritual': 'steps ahead', 'keepsake': 'badge', 'line': '"Look."'}
+        timer_pitch = {**shadow_pitch, 'title': 'Count Down', 'rule': 'In this town, a number floats over heads.',
+                       'mark': 'a floating number above heads', 'what_it_really_means': 'the number is days already lived',
+                       'twist': 'his floating number hits zero today'}
+        judge_pick = {'scores': [{'index': 0, 'one_simple_rule': 9, 'hook': 9, 'personal_stakes': 9,
+                                  'twist_follows_from_rule': 9, 'easy_to_follow': 9, 'meaning': 9, 'gut_punch': 9,
+                                  'problem': ''}]}
+        seq = iter([{'pitches': [shadow_pitch] * 4 + [timer_pitch]}, judge_pick])
+        with mock.patch.object(writer, 'chat', side_effect=lambda *a, **k: next(seq)):
+            picked = writer.pitch('m', '', [glow_ep], lambda: 60, ['ex'], rounds=1)
+        self.assertEqual(picked.title, 'Count Down')
+
 
 if __name__ == '__main__':
     unittest.main()

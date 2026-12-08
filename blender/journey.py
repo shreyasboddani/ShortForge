@@ -659,14 +659,24 @@ def prop(kind, m, state, design, press_frames=None):
     return root, lid, orb, glow
 
 
-def stage_mark(side, loc, cast):
+def stage_mark(side, loc, cast, shot_idx=0, action='look'):
     if loc == 'kitchen':
         return Vector((-.11 if side == 'left' else 1.02, -.48, 0))
     if loc == 'tower':
         return Vector((.95 if side == 'left' else 1.69, .01, 1.105))
-    if side == 'left' or cast != 'both':
-        return Vector((-.34, -.16, 0))
-    return Vector((.89, .42, 0))
+    if cast != 'both':
+        x = -.32 if side == 'left' else .32
+        return Vector((x + .14 * math.sin(shot_idx * 1.1), -.16 + .08 * math.cos(shot_idx * .7), 0))
+    layout = shot_idx % 4
+    if action == 'give':
+        return Vector((-.42 if side == 'left' else .46, -.10 if side == 'left' else .05, 0))
+    if layout == 0:  # shoulder-to-shoulder confidants
+        return Vector((-.44 if side == 'left' else .48, -.18 if side == 'left' else -.12, 0))
+    if layout == 1:  # dramatic depth stagger (foreground / midground separation)
+        return Vector((-.40 if side == 'left' else .56, -.36 if side == 'left' else .54, 0))
+    if layout == 2:  # tense wide gap / confrontation
+        return Vector((-.68 if side == 'left' else .78, -.12 if side == 'left' else .24, 0))
+    return Vector((-.30 if side == 'left' else .42, -.06 if side == 'left' else .16, 0))
 
 
 def seat_mark(side):
@@ -739,7 +749,8 @@ def act(actor, side, shot, job, t, frame, passenger=False):
     b = shot['blocking']
     move = shot['action'] if shot['actor'] == side else 'idle'
     locomotion = move in ('walk', 'run', 'board', 'climb')
-    base = stage_mark(side, b['location'], b['cast'])
+    shot_idx = job.get('index', 0)
+    base = stage_mark(side, b['location'], b['cast'], shot_idx, shot['action'])
     if b['location'] == 'kitchen' and shot['camera'] == 'insert':
         base = Vector((.19 if side == 'left' else 1.05, .33, 0))
     if passenger:
@@ -753,7 +764,8 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         base.z = seated * (.425 - .56 * root.scale.z)
     kneel = transition if move == 'kneel' else 0
     base.z -= .25 * kneel
-    shot_idx = job.get('index', 0)
+    if 'shot_idx' not in locals():
+        shot_idx = job.get('index', 0)
     phase = (shot_idx * 1.7 + (1.1 if side == 'right' else 0.0)) % math.tau
     sway = math.sin(t * math.pi + phase)
     step = t * (10 if move == 'run' else 6) * math.tau
@@ -790,22 +802,24 @@ def act(actor, side, shot, job, t, frame, passenger=False):
     other_present = b['cast'] == 'both'
     facing_partner = other_present and (exchanging or shot['speaker'] in ('left', 'right') or shot['camera'] in ('two', 'shoulder'))
     # Alone, a character stands three-quarters on and shifts naturally, never dead straight-on.
-    away = {'left': .46, 'right': -.46}.get(shot['camera'], (.44 if shot_idx % 2 == 0 else -.36) if side == 'left' else (-.44 if shot_idx % 2 == 0 else .36))
+    away = {'left': .44, 'right': -.44}.get(shot['camera'], (.42 if shot_idx % 2 == 0 else -.34) if side == 'left' else (-.42 if shot_idx % 2 == 0 else .34))
+    listener_turn = (.58 if side == 'left' else -.58) if (other_present and shot['actor'] != side) else 0
     root.rotation_euler.z = (
         (.92 if side == 'left' else -.92) if exchanging else
         (walk_facing if locomotion else
-         (.05 if seated else (.52 if side == 'left' else -.52) if facing_partner else away))
+         (.05 if seated else (.54 if side == 'left' else -.54) if facing_partner else listener_turn or away))
     )
-    bob = .045 * abs(math.sin(step)) if locomotion else .012 * math.sin(t * math.tau + phase)
+    bob = .045 * abs(math.sin(step)) if locomotion else .014 * math.sin(t * math.tau + phase)
     torso.location.z = .55 + bob
-    beat = math.sin(math.pi * t) ** 1.4
+    beat = math.sin(math.pi * t) ** 1.35
     accent = beat * (.82 + .18 * math.cos(t * math.tau * 1.5))
-    torso.rotation_euler.x = -.14 if move == 'run' else (-.04 * beat if locomotion else -.015 + .035 * math.sin(t * math.tau + phase))
-    torso.rotation_euler.z = -.09 * math.sin(step) if locomotion else (.07 if other_present else .05) * math.sin(t * math.tau * .5 + phase)
-    head.rotation_euler.x = (.25 if move in ('open', 'close', 'ponder', 'reach') else .08 * math.sin(t * math.pi * 2) ** 2 if (other_present and shot['actor'] != side) else .03) * beat
-    head.rotation_euler.y = .045 * math.sin(t * math.pi * 1.3 + phase) if not locomotion else 0.0
-    gaze = (.40 if side == 'left' else -.40) if facing_partner else (-.38 if move == 'look' else .14 * sway)
-    head.rotation_euler.z = gaze * (.4 + .6 * beat)
+    listener_lean = .04 * beat if (other_present and shot['actor'] != side and shot['expression'] in ('worried', 'surprised')) else 0
+    torso.rotation_euler.x = -.14 if move == 'run' else (-.04 * beat if locomotion else -.015 + listener_lean + .035 * math.sin(t * math.tau + phase))
+    torso.rotation_euler.z = -.09 * math.sin(step) if locomotion else (.08 if other_present else .05) * math.sin(t * math.tau * .5 + phase)
+    head.rotation_euler.x = (.25 if move in ('open', 'close', 'ponder', 'reach') else .09 * math.sin(t * math.pi * 1.5) ** 2 if (other_present and shot['actor'] != side) else .03) * beat
+    head.rotation_euler.y = .052 * math.sin(t * math.pi * 1.3 + phase) if not locomotion else 0.0
+    gaze = (.44 if side == 'left' else -.44) if (facing_partner or listener_turn) else (-.38 if move == 'look' else .16 * sway)
+    head.rotation_euler.z = gaze * (.35 + .65 * ease_between(t, .05, .45))
     expr = shot['expression'] if shot['actor'] == side else ('worried' if (other_present and shot['expression'] in ('worried', 'surprised')) else 'neutral')
     energy = job['energy'][frame - 1] if shot['speaker'] == side else 0
     mouth.scale.z = .012 + .036 * energy + (.019 if expr == 'surprised' else 0)
@@ -1005,10 +1019,8 @@ def stage_object(parts, actors, shot, t, frame):
     key(glow.data, frame, 'energy')
 
 
-def second_angle(shot, actors):
-    """The angle a line cuts to halfway through, so the picture changes every second or two like the references:
-    a wide or two-shot punches in on the face, a face cuts over the shoulder or to a heroic low angle, an over the
-    shoulder cuts to the listener's reaction, a walk cuts in to a moving reaction, and an insert cuts to the face."""
+def second_angle(shot, actors, shot_idx=0):
+    """The angle a line cuts to halfway through, rotating reaction, OTS, low hero, and reveal angles like an edited film."""
     kind, b = shot['camera'], shot['blocking']
     actor = shot['actor'] if shot['actor'] in actors else next(iter(actors), None)
     if not actor or shot['action'] in ('sit', 'rise', 'board'):
@@ -1018,9 +1030,12 @@ def second_angle(shot, actors):
     if kind == 'follow':
         return dict(shot, camera=actor, actor=actor)
     if kind in ('wide', 'overhead', 'low', 'two'):
-        return dict(shot, camera='shoulder' if both and kind == 'two' else actor, actor=actor)
+        if both:
+            return dict(shot, camera=('shoulder', 'two', other, actor)[shot_idx % 4], actor=other if shot_idx % 4 in (0, 2) else actor)
+        return dict(shot, camera=actor if shot_idx % 3 != 2 else 'low', actor=actor)
     if kind in ('left', 'right'):
-        return dict(shot, camera='shoulder' if both else 'low', actor=actor)
+        return dict(shot, camera=('shoulder', other, 'two')[shot_idx % 3] if both else ('low', 'wide')[shot_idx % 2],
+                    actor=other if both and shot_idx % 3 == 1 else actor)
     if kind == 'shoulder':
         return dict(shot, camera=other if both else actor, actor=other if both else actor,
                     action='look' if both else shot['action'])
@@ -1037,7 +1052,8 @@ def camera_view(cam, shot, actors, parts, t):
     loc, kind = b['location'], shot['camera']
     idx = cam.get('shot_index', 0)
     side_dir = -1 if idx % 2 == 0 else 1
-    arc_mode = idx % 3
+    arc_mode = idx % 4
+    ease_t = t * t * (3 - 2 * t)
     actor = actors.get(shot['actor'])
     anchor = actor[0].location.copy() if actor else Vector((0, 0, 0))
     sitting = b.get('seated') in (shot['actor'], 'both') or shot['action'] == 'sit' and t > .6
@@ -1045,15 +1061,16 @@ def camera_view(cam, shot, actors, parts, t):
     if kind == 'insert':
         target = parts[0].location + Vector((0, 0, .07 if shot['action'] != 'open' else .12))
         side = -1 if shot['actor'] == 'left' else 1
-        origin, lens = target + Vector((side * (.38 - .14 * t), -1.04 + .14 * t, .50 - .05 * t)), 78  # close-up dolly on prop
+        orbit = (.38 - .28 * ease_t) if arc_mode % 2 == 0 else (-.26 + .32 * ease_t)
+        origin, lens = target + Vector((side * orbit, -1.04 + .18 * ease_t, .46 - .08 * ease_t)), 74 + 6 * ease_t
     elif kind == 'overhead':
         target = (Vector((.28, .55, .55)) if not actor else anchor + Vector((0, .13, .75)))
-        if bpy.data.objects.get('Ceiling'):  # alternate corners/crane inside room under ceiling
-            sx = side_dir * (1.15 - .45 * t) if arc_mode != 2 else (.35 - .70 * t)
-            origin, lens = target + Vector((sx, -3.35 + .35 * t, 2.02 - .18 * t)), 27
-        else:  # alternating high orbital establishing crane outdoors
-            sx = side_dir * (1.85 - .65 * t) if arc_mode != 2 else (-.45 + .90 * t)
-            origin, lens = target + Vector((sx, -5.4 + .55 * t, 3.5 - .30 * t)), 31
+        if bpy.data.objects.get('Ceiling'):  # dynamic crane sweep inside room under ceiling
+            sx = side_dir * (1.25 - .85 * ease_t) if arc_mode < 2 else (-.55 + 1.10 * ease_t)
+            origin, lens = target + Vector((sx, -3.40 + .55 * ease_t, 2.04 - .28 * ease_t)), 27 + 3 * ease_t
+        else:  # alternating high orbital crane arc outdoors
+            sx = side_dir * (2.05 - 1.10 * ease_t) if arc_mode < 2 else (-.85 + 1.70 * ease_t)
+            origin, lens = target + Vector((sx, -5.5 + .85 * ease_t, 3.6 - .48 * ease_t)), 31 + 3 * ease_t
         if loc == 'snow_lodge':
             origin.z, lens = 2.86, 36
     elif kind == 'shoulder':
@@ -1069,69 +1086,93 @@ def camera_view(cam, shot, actors, parts, t):
         if across.y > 0:  # stay on the audience side, where the faces are
             across = -across
         gap = max(.6, (foreground - focus).length)
-        back = 1.22 - .18 * t
-        aside = .3
+        back = 1.24 - .24 * ease_t
+        aside = .32
         while aside < 2.2 and math.atan2(aside, back) - math.atan2(aside, gap + back) < math.radians(18):
             aside += .05
-        origin = foreground + away * back + across * (aside + .08 * math.sin(math.pi * t)) + Vector((0, 0, 1.62 - .06 * t))
-        lens = 46 + 4 * t
+        origin = foreground + away * back + across * (aside + .12 * ease_t) + Vector((0, 0, 1.62 - .08 * ease_t))
+        lens = 46 + 5 * ease_t
     elif kind == 'low':
-        target = anchor + Vector((.08 * side_dir, .65, 1.24))
-        origin, lens = anchor + Vector((side_dir * (.85 - .45 * t), -2.35 + .40 * t, .14 + .26 * t)), 25 + 4 * t
+        target = anchor + Vector((.10 * side_dir, .55, 1.26))
+        lat = side_dir * (1.05 - .65 * ease_t) if arc_mode % 2 == 0 else side_dir * (.45 + .55 * ease_t)
+        origin, lens = anchor + Vector((lat, -2.40 + .55 * ease_t, .14 + .32 * ease_t)), 25 + 5 * ease_t
     elif kind == 'follow':  # dynamic 3/4 track: leading ahead, low stride, or sweeping alongside
         if arc_mode == 0:  # leading front-3/4 dolly
             target = anchor + Vector((.18 * side_dir, .08, 1.16))
-            origin, lens = anchor + Vector((.95 * side_dir - .35 * t, -2.65 + .30 * t, 1.32 - .10 * t)), 44
+            origin, lens = anchor + Vector((.95 * side_dir - .45 * ease_t, -2.65 + .35 * ease_t, 1.32 - .12 * ease_t)), 44
         elif arc_mode == 1:  # low heroic walking angle
             target = anchor + Vector((0, .1, 1.05))
-            origin, lens = anchor + Vector((1.15 * side_dir, -2.55 + .25 * t, .48 + .18 * t)), 34
+            origin, lens = anchor + Vector((1.15 * side_dir, -2.55 + .30 * ease_t, .46 + .22 * ease_t)), 34
         else:  # sweeping lateral track
             target = anchor + Vector((.28 * side_dir, .1, 1.12))
-            origin, lens = anchor + Vector((1.25 * side_dir - .50 * side_dir * t, -3.15 + .35 * t, 1.28)), 42
+            origin, lens = anchor + Vector((1.25 * side_dir - .65 * side_dir * ease_t, -3.15 + .40 * ease_t, 1.28)), 42
     elif kind == 'wide':
         if loc == 'cliff':
             target = Vector((.50, .45, 1.94))
-            origin, lens = Vector((-3.30 + .45 * t, -8.12 + .45 * t, 3.08)), 43
+            origin, lens = Vector((-3.30 + .45 * ease_t, -8.12 + .45 * ease_t, 3.08)), 43
         elif loc == 'pier' and not actor:
             target = Vector((.42, 2.67, .61))
-            origin, lens = Vector((-.89 + .35 * t, -3.70 + .35 * t, 2.78)), 40
+            origin, lens = Vector((-.89 + .35 * ease_t, -3.70 + .35 * ease_t, 2.78)), 40
         else:
             if bpy.data.objects.get('Ceiling'):
                 target = Vector((.12, .55, 1.24)) + .55 * anchor
-                side = side_dir * (.95 - .40 * t)
-                h = (.45, .64, .78)[arc_mode] - .12 * t
-                origin, lens = target + Vector((side, -3.65 + .42 * t, h)), 42 + 3 * t
+                if arc_mode == 0:  # lateral slider truck across room
+                    origin, lens = target + Vector((side_dir * (1.15 - 1.10 * ease_t), -3.55, .58)), 42
+                elif arc_mode == 1:  # descending diagonal push
+                    origin, lens = target + Vector((side_dir * .85, -3.75 + .60 * ease_t, .92 - .28 * ease_t)), 41 + 4 * ease_t
+                elif arc_mode == 2:  # low-ish corner reveal pulling slightly out
+                    origin, lens = target + Vector((-side_dir * .95, -3.20 - .40 * ease_t, .42 + .18 * ease_t)), 43
+                else:  # classic smooth dolly push
+                    origin, lens = target + Vector((side_dir * (.80 - .35 * ease_t), -3.65 + .45 * ease_t, .62 - .10 * ease_t)), 42 + 3 * ease_t
             else:
                 target = Vector((.12, .48, 1.36)) + .55 * anchor
                 fixed = {'ice_cave': (1.9, .92), 'rope_station': (-2.31, 1.15),
                          'snow_lodge': (2.1, .59), 'snow_pass': (-2.75, .46),
                          'street': (-2.75, .46), 'signal_room': (2.1, .63),
                          'garden_bridge': (2.75, .46)}.get(loc)
-                side, height = fixed if fixed else (side_dir * 2.05, (.52, .85, 1.12)[arc_mode])
-                origin, lens = target + Vector((side * (1 - .25 * t), -4.85 + .45 * t, height)), 47
+                if fixed:
+                    side, height = fixed
+                    origin, lens = target + Vector((side * (1 - .25 * ease_t), -4.85 + .45 * ease_t, height)), 47
+                elif arc_mode == 0:  # sweeping lateral slider truck outdoors
+                    origin, lens = target + Vector((side_dir * (2.25 - 1.85 * ease_t), -4.75, .72)), 44
+                elif arc_mode == 1:  # crane down and push in
+                    origin, lens = target + Vector((side_dir * 1.65, -5.15 + .80 * ease_t, 1.35 - .55 * ease_t)), 45 + 3 * ease_t
+                elif arc_mode == 2:  # slow wide pull-back reveal
+                    origin, lens = target + Vector((-side_dir * 1.45, -4.20 - .65 * ease_t, .55 + .25 * ease_t)), 46
+                else:
+                    origin, lens = target + Vector((side_dir * (1.85 - .55 * ease_t), -4.85 + .55 * ease_t, .82)), 47
     elif kind == 'two':
         center = sum((rig[0].location for rig in actors.values()), Vector((0, 0, 0))) / max(1, len(actors))
         target = center + Vector((0, 0, 1.19))
         if shot['action'] == 'give':
-            origin, lens = target + Vector((.34 - .28 * t, -4.13 + .24 * t, .6)), 53
+            origin, lens = target + Vector((.34 - .28 * ease_t, -4.13 + .24 * ease_t, .6)), 53
             target.z -= .08
         elif bpy.data.objects.get('Ceiling'):
-            origin, lens = target + Vector((side_dir * (1.05 - .42 * t), -3.75 + .40 * t, .44 - .06 * t)), 46 + 4 * t
+            lat = side_dir * (1.10 - .75 * ease_t) if arc_mode % 2 == 0 else (-side_dir * .65 + side_dir * .95 * ease_t)
+            origin, lens = target + Vector((lat, -3.78 + .48 * ease_t, .46 - .08 * ease_t)), 46 + 4 * ease_t
         else:
-            origin, lens = target + Vector((side_dir * (1.25 - .48 * t), -4.65 + .45 * t, .58 - .08 * t)), 48 + 4 * t
+            lat = side_dir * (1.35 - .85 * ease_t) if arc_mode % 2 == 0 else (-side_dir * .75 + side_dir * 1.05 * ease_t)
+            origin, lens = target + Vector((lat, -4.65 + .55 * ease_t, .58 - .10 * ease_t)), 48 + 4 * ease_t
     else:
         side = -1 if kind == 'left' else 1
         size = actor[0].scale.z if actor else 1.0
-        target = anchor + Vector((.03, -.072, ((1.16 if shot['action'] == 'run' else face) + .2) * size))
+        target = anchor + Vector((.03, -.072, ((1.16 if shot['action'] == 'run' else face) + .16) * size))
         holding = parts and b['object'] != 'none' and shot['actor'] == kind
         if holding:  # drop to keep the held prop in frame
-            target.z -= .32
+            target.z -= .30
         if not holding and (shot['action'] in ('recoil', 'shout', 'shake') or
                             shot['expression'] in ('worried', 'surprised') and shot['action'] in ('look', 'idle')):
-            target.z -= .17  # the face, not the mark: the reaction is the shot
-            origin, lens = target + Vector((side * (.45 - .22 * t), -1.52 + .26 * t, .04 - .04 * t)), 48 + 4 * t
-        else:
-            origin, lens = target + Vector((side * (.68 - .32 * t), -2.02 + .42 * t, .12 - .06 * t)), 49 + 4 * t
+            target.z -= .12  # keep reaction expressive while labels fit inside top frame
+            arc_x = side * (.60 - .34 * ease_t) if arc_mode % 2 == 0 else side * (.34 + .28 * ease_t)
+            origin, lens = target + Vector((arc_x, -1.80 + .28 * ease_t, -.04 + .10 * ease_t)), 44 + 4 * ease_t
+        elif arc_mode == 1:  # slow 3/4 orbital cheek sweep
+            origin, lens = target + Vector((side * (.92 - .62 * ease_t), -2.28 + .15 * ease_t, .08)), 45
+        elif arc_mode == 2:  # subtle low-to-eye tension rise
+            origin, lens = target + Vector((side * .58, -2.36 + .32 * ease_t, -.06 + .20 * ease_t)), 44 + 3 * ease_t
+        elif arc_mode == 3:  # emotional breath pull-back
+            origin, lens = target + Vector((side * (.48 + .24 * ease_t), -2.05 - .28 * ease_t, .10)), 46 - 2 * ease_t
+        else:  # crisp close push-in
+            origin, lens = target + Vector((side * (.74 - .34 * ease_t), -2.32 + .42 * ease_t, .10 - .05 * ease_t)), 45 + 3 * ease_t
     if CREATURE_HEAD is not None and kind in ('wide', 'low', 'overhead', 'two', 'follow'):
         # frame the cast against the monster: aim up between them and step back so it fits
         target = target.lerp(CREATURE_HEAD, .5 if kind == 'low' else .42)
@@ -1319,8 +1360,9 @@ def main(job):
 
         enhance(scene, world, setting, loc, phase, m, actors, job['seed'])
     frames = job['frames']
-    second = second_angle(shot, actors)
-    cut = (round(frames * .5) | 1) if second and frames >= 48 else None  # odd, so the loop lands on it
+    shot_idx = job.get('index', 0)
+    second = second_angle(shot, actors, shot_idx)
+    cut = (round(frames * .5) | 1) if second and frames >= 28 else None  # crisp mid-beat angle cut from ~0.95s up
     paths = {side: [] for side in actors}
     for frame in range(1, frames + 1, 2):
         t = (frame - 1) / max(1, frames - 1)

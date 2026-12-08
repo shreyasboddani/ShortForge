@@ -187,3 +187,15 @@ The desktop studio was redesigned. Create shows the writer model, length, count 
   `look.character`, `word_target` `3.82` w/s + `split_beats` limit `39`, JSON fence cleanup in `_chat`, and strict rule-type
   cooldowns via `rule_style`/`cooldown_styles` blocking back-to-back repeats and capping glow/aura rules to max 1 per 5
   videos). `101` unit tests pass; headless Blender verified.
+- **Overnight `f746ae354f34` overhaul — grounded Zero-Mark stories, 30+ sets, cinematics, cast visibility & QC (December 8, 2026):**
+  - Raised `story.MAX_SETS` to `40` (`MIN_SETS = 30` in `writer.py`, chunked `break_into_sets` JSON generation), banned
+    outdoor floors in interiors, protected bespoke `PieceKind` objects in `dress_sets`/`sanitize_sets`, enforced
+    `>= 4` places and `<= 3` consecutive beats in `outline_problems`, spread opening town examples in `map_places`,
+    overhauled prompts/filters (`FANCY`, `STORY_RULES`, `SHAPE`, `WORLD_SETTINGS`, `clean_script` plain synonyms) to
+    eliminate sci-fi puzzle slop, normalized `lead`/`other` (`clean_character_name`), fixed pronoun/`we`/quoted-label
+    casting (`match_lines`, `checks.apply_shot_fixes`), capped single-camera dominance (`enforce_coverage`,
+    `coverage_preflight`), kept `head_mark` labels uncropped in close-ups (`blender/rules.py`/`journey.py`), added
+    4-formation `stage_mark`, active listener acting, multi-mode `camera_view` choreography and `28`-frame `second_angle`
+    cuts (`blender/journey.py`), locked `num_ctx=16384` + `qwen3.6:35b-a3b` GPU affinity to eliminate Ollama model reloads
+    and `<think>` timeouts, and verified `102` passing unit tests + headless Blender previews (re-staged `ca03bb96bb59`/
+    `723b184de6e6` plus live 37-set / 40-shot *Echo Cost* run).

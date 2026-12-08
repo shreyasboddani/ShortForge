@@ -86,7 +86,7 @@ class Blocking(BaseModel):
                       'snow_lodge', 'snow_pass', 'rope_station', 'street', 'concourse', 'rooftop',
                       'greenhouse', 'orchard', 'garden_bridge', 'habitat', 'observatory', 'airlock',
                       'ice_cave', 'signal_room', 'garden_shed', 'machine_bay', 'weather_station', 'seed_market',
-                      *[f'set_{i}' for i in range(1, 21)]]
+                      *[f'set_{i}' for i in range(1, 41)]]
     light: Literal['night', 'memory', 'dawn', 'day']
     cast: Literal['left', 'right', 'both', 'empty']
     object: Literal['none', 'tin', 'letter', 'compass', 'key', 'bag', 'trail_tag',
@@ -212,7 +212,7 @@ class ArtDirection(BaseModel):
         return self
 
 
-MAX_SETS = 20
+MAX_SETS = 40
 SET_SLOTS = tuple(f'set_{i}' for i in range(1, MAX_SETS + 1))
 SetSlot = Literal[SET_SLOTS]
 KitColor = Literal['white', 'cream', 'gray', 'black', 'red', 'orange', 'yellow', 'green', 'teal', 'blue',
@@ -1317,9 +1317,13 @@ def coverage_preflight(episode, seconds):
         return
     if len(shots) < round(seconds / 5.3):
         raise ValueError('Add distinct story beats and reaction cuts to earn the requested length')
-    if len(set(locations)) < 4 or sum(a != b for a, b in zip(locations, locations[1:])) < 4:
-        raise ValueError('Use four distinct sets and at least four motivated location changes')
+    set_count = len(episode.sets or ())
+    if len(set(locations)) < (8 if set_count >= 10 else 4) or sum(
+            a != b for a, b in zip(locations, locations[1:])) < (6 if set_count >= 10 else 4):
+        raise ValueError('Use distinct sets and motivated location changes across the story')
+    max_single_cam = max(5, round(len(shots) * .42 if set_count < 10 else len(shots) * .36))
     if (len(sizes) < 5 or sum(a.camera != b.camera for a, b in zip(shots, shots[1:])) < (len(shots) - 1) * .65
+            or max(sum(s.camera == c for s in shots) for c in sizes) > max_single_cam
             or not sizes & {'insert', 'overhead'} or not sizes & {'left', 'right', 'shoulder'}):
         raise ValueError('Cut between evidence, faces and geography. Use five framings and change angle on most cuts')
     if sum(shot.action in MOVING for shot in shots) > len(shots) * .32 or len({s.action for s in shots}) < 5:
