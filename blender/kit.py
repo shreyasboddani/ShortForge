@@ -8,6 +8,7 @@ episode can invent its own bedroom, attic, mansion, forest or hospital without s
 import math
 import random
 import re
+import zlib
 
 import bpy
 from mathutils import Vector
@@ -316,8 +317,8 @@ def cake(x, y, c, text, rng):
 
 
 def rug(x, y, c, text, rng):
-    box('Rug', (x, y, .01), (2.2, 1.5, .02), paint(c, 1))
-    box('Rug border', (x, y, .012), (1.8, 1.1, .02), paint('cream', 1))
+    box('Rug', (x, y, .007), (2.2, 1.5, .014), paint(c, 1))
+    box('Rug border', (x, y, .010), (1.8, 1.1, .010), paint('cream', 1))
 
 
 def frame(x, y, c, text, rng):
@@ -571,6 +572,268 @@ def rubble(x, y, c, text, rng):
     disk('Scorch mark', (x, y, .005), 1.2, .01, paint('black', .95))
 
 
+def piano(x, y, c, text, rng):
+    box('Piano body', (x, y, .55), (1.35, .65, .9), paint(c if c != 'wood' else 'black', .25), .03)
+    box('Piano fallboard', (x, y - .32, .68), (1.28, .22, .12), paint('white', .3), .01)
+    for k in range(10):
+        box('Key', (x - .54 + k * .12, y - .38, .75), (.08, .12, .03), paint('white' if k % 3 else 'black', .3), 0)
+    box('Piano bench', (x, y - .72, .25), (.85, .36, .45), paint('brown', .6), .02)
+
+
+def aquarium(x, y, c, text, rng):
+    box('Tank stand', (x, y, .35), (1.5, .7, .7), paint('navy', .5), .02)
+    box('Aquarium glass', (x, y, 1.1), (1.45, .65, .85), paint('teal', .15, 0, .9), .02)
+    for k in range(-2, 3):
+        ellipsoid('Coral', (x + k * .26, y, .82 + .08 * abs(k)), (.11, .11, .22), paint(('pink', 'orange', 'purple', 'gold')[abs(k) % 4], .6, 0, .4))
+    lamp_light((x, y - .3, 1.2), (.3, .85, 1), 35, .35)
+
+
+def turnstile(x, y, c, text, rng):
+    for dx in (-.65, 0, .65):
+        box('Turnstile gate', (x + dx, y, .52), (.18, .9, 1.04), paint('gray', .3, .7), .02)
+        box('Gate reader', (x + dx, y - .42, 1.02), (.16, .12, .08), paint('teal', .3, 0, 1.4), .01)
+    for dx in (-.32, .32):
+        rod('Turnstile bar', (x + dx - .22, y - .2, .72), (x + dx + .22, y - .2, .72), .03, paint('gold', .3, .8))
+
+
+def arcade(x, y, c, text, rng):
+    box('Arcade cab', (x, y, .92), (.78, .75, 1.84), paint(c if c != 'wood' else 'purple', .4), .03)
+    box('Arcade screen', (x, y - .34, 1.25), (.62, .04, .52), paint('teal', .2, 0, 2.2), .01)
+    box('Marquee', (x, y - .36, 1.72), (.68, .08, .22), paint('yellow', .3, 0, 2.5), .01)
+    if text:
+        label(text[:8], (x, y - .42, 1.72), .16, paint('white', .3, 0, 1))
+    lamp_light((x, y - .6, 1.3), (.4, .8, 1), 30, .25)
+
+
+def lighthouse(x, y, c, text, rng):
+    disk('Tower base', (x, y, 1.4), .68, 2.8, paint('white', .7), vertices=14)
+    disk('Red stripe', (x, y, 1.4), .70, .65, paint('red', .7), vertices=14)
+    disk('Beacon glass', (x, y, 3.0), .48, .55, paint('yellow', .15, 0, 3.5), vertices=14)
+    disk('Lantern cap', (x, y, 3.45), .55, .35, paint('black', .4, .6), vertices=14)
+    lamp_light((x, y - .3, 3.0), (1, .88, .55), 80, .35)
+
+
+def gazebo(x, y, c, text, rng):
+    disk('Gazebo deck', (x, y, .08), 1.4, .16, paint(c, .8), vertices=8)
+    for a in range(6):
+        ang = a * math.tau / 6
+        rod('Gazebo post', (x + 1.15 * math.cos(ang), y + 1.15 * math.sin(ang), .16),
+            (x + 1.15 * math.cos(ang), y + 1.15 * math.sin(ang), 2.1), .06, paint('white', .7))
+    disk('Gazebo roof', (x, y, 2.3), 1.55, .45, paint('teal' if c == 'wood' else c, .7), vertices=8)
+
+
+def mirror(x, y, c, text, rng):
+    box('Mirror frame', (x, y, 1.15), (.9, .1, 1.9), paint(c if c != 'white' else 'gold', .4, .5), .02)
+    box('Mirror glass', (x, y - .05, 1.15), (.72, .03, 1.7), paint('teal', .05, .95, .3), 0)
+
+
+def easel(x, y, c, text, rng):
+    for dx, dz in ((-.32, -.1), (.32, .1)):
+        leg = rod('Easel leg', (x + dx, y - .15, 0), (x, y + .15, 1.65), .035, paint('wood', .8))
+    box('Canvas', (x, y - .18, 1.18), (.78, .05, .64), paint('cream', .8), .01)
+    box('Paint blot', (x - .08, y - .21, 1.2), (.36, .02, .28), paint(c if c != 'cream' else 'blue', .6), 0)
+
+
+def cello(x, y, c, text, rng):
+    ellipsoid('Cello body', (x, y, .72), (.26, .12, .45), paint('brown', .4), None)
+    rod('Cello neck', (x, y, 1.1), (x, y, 1.58), .035, paint('wood', .5))
+    rod('Standpin', (x, y, 0), (x, y, .32), .02, paint('gray', .3, .8))
+
+
+def hourglass(x, y, c, text, rng):
+    for z in (.12, 1.38):
+        disk('Cap', (x, y, z), .42, .12, paint('wood', .6), vertices=12)
+    ellipsoid('Top bulb', (x, y, 1.0), (.32, .32, .34), paint('cream', .2, 0, .5))
+    ellipsoid('Bottom bulb', (x, y, .48), (.32, .32, .34), paint('gold', .4, 0, .6))
+
+
+def radio_console(x, y, c, text, rng):
+    box('Console desk', (x, y, .45), (1.6, .75, .9), paint('gray', .5, .4), .02)
+    box('Radio dial', (x - .3, y - .38, .7), (.7, .04, .32), paint('yellow', .3, 0, 1.8), .01)
+    rod('Antenna', (x + .6, y + .2, .9), (x + .6, y + .2, 2.3), .025, paint('white', .3, .8))
+    ellipsoid('Beacon tip', (x + .6, y + .2, 2.34), (.05, .05, .05), paint('red', .2, 0, 4))
+
+
+def windmill(x, y, c, text, rng):
+    disk('Mill body', (x, y, 1.5), .75, 3.0, paint(c if c != 'wood' else 'cream', .8), vertices=10)
+    disk('Mill roof', (x, y, 3.15), .82, .5, paint('red', .7), vertices=10)
+    for ang in (0, math.pi * .5, math.pi, math.pi * 1.5):
+        blade = box('Mill blade', (x + 1.0 * math.cos(ang), y - .78, 2.5 + 1.0 * math.sin(ang)), (1.8, .05, .28), paint('white', .8), .01)
+        blade.rotation_euler.y = -ang
+
+
+def train_seat(x, y, c, text, rng):
+    for dx in (-.55, .55):
+        box('Seat cushion', (x + dx, y, .26), (.85, .55, .42), paint(c if c != 'wood' else 'teal', .8), .04)
+        box('Seat back', (x + dx, y + .24, .65), (.85, .14, .58), paint(c if c != 'wood' else 'teal', .8), .04)
+
+
+def control_panel(x, y, c, text, rng):
+    box('Control bay', (x, y, .65), (1.7, .7, 1.3), paint('slate' if 'slate' in KIT_COLORS else 'gray', .4, .6), .02)
+    for dx, col in ((-.5, 'teal'), (0, 'yellow'), (.5, 'red')):
+        box('Display', (x + dx, y - .36, .95), (.4, .03, .36), paint(col, .2, 0, 2.0), .01)
+    lamp_light((x, y - .5, 1.0), (.4, .85, 1), 25, .2)
+
+
+def microscope(x, y, c, text, rng):
+    box('Lab bench', (x, y, .45), (1.3, .7, .9), paint('white', .5), .02)
+    box('Scope base', (x, y - .05, .96), (.26, .3, .08), paint('gray', .3, .8), .01)
+    rod('Scope tube', (x, y - .05, 1.05), (x, y - .12, 1.42), .045, paint('white', .2, .7))
+
+
+def stage_mic(x, y, c, text, rng):
+    disk('Mic base', (x, y, .03), .24, .06, paint('black', .4, .7), vertices=14)
+    rod('Mic stand', (x, y, .06), (x, y, 1.45), .025, paint('gray', .3, .9))
+    ellipsoid('Mic head', (x, y - .04, 1.48), (.07, .09, .07), paint('gold', .3, .8))
+
+
+def display_case(x, y, c, text, rng):
+    box('Case pedestal', (x, y, .45), (.8, .8, .9), paint(c, .6), .02)
+    box('Case glass', (x, y, 1.25), (.72, .72, .7), paint('teal', .1, 0, .5), .01)
+    ellipsoid('Artifact', (x, y, 1.22), (.16, .16, .16), paint('gold', .3, .8, .8))
+
+
+def bell(x, y, c, text, rng):
+    for sx in (-.48, .48):
+        rod('Bell post', (x + sx, y, 0), (x + sx, y, 1.9), .08, paint('wood', .8))
+    rod('Bell beam', (x - .55, y, 1.9), (x + .55, y, 1.9), .09, paint('wood', .8))
+    disk('Bronze bell', (x, y, 1.45), .32, .48, paint('gold', .3, .85), vertices=14)
+
+
+def bar_counter(x, y, c, text, rng):
+    box('Counter', (x, y, .52), (2.2, .75, 1.04), paint(c, .6), .02)
+    for dx in (-.65, 0, .65):
+        disk('Stool', (x + dx, y - .62, .38), .22, .08, paint('red', .6), vertices=12)
+        rod('Stool leg', (x + dx, y - .62, 0), (x + dx, y - .62, .36), .04, paint('gray', .4, .8))
+
+
+def neon_sign(x, y, c, text, rng):
+    box('Sign back', (x, y, 1.45), (1.6, .12, .75), paint('black', .6), .02)
+    col = c if c not in ('black', 'wood', 'brown') else 'pink'
+    box('Neon rim', (x, y - .07, 1.45), (1.5, .04, .65), paint(col, .2, 0, 3.0), .02)
+    if text:
+        label(text[:9], (x, y - .11, 1.45), .18, paint('yellow', .2, 0, 2.2))
+    lamp_light((x, y - .4, 1.45), (1, .4, .8), 45, .3)
+
+
+def projector(x, y, c, text, rng):
+    box('Tripod block', (x, y, .65), (.28, .28, 1.3), paint('black', .5, .6), .02)
+    box('Projector', (x, y, 1.38), (.45, .65, .35), paint('gray', .3, .7), .02)
+    disk('Reel', (x - .25, y + .12, 1.65), .22, .06, paint('gold', .4, .8), vertices=14, front=False)
+
+
+def cauldron(x, y, c, text, rng):
+    ellipsoid('Pot', (x, y, .48), (.52, .52, .42), paint('black', .4, .7))
+    disk('Brew glow', (x, y, .82), .42, .05, paint(c if c not in ('black', 'wood') else 'green', .2, 0, 2.4), vertices=14)
+    lamp_light((x, y, .95), (.4, 1, .5), 35, .25)
+
+
+def pedestal(x, y, c, text, rng):
+    box('Pedestal', (x, y, .62), (.7, .7, 1.24), paint(c if c != 'wood' else 'cream', .7), .02)
+    ellipsoid('Relic', (x, y, 1.4), (.2, .2, .24), paint('gold', .3, .8, 1.0))
+
+
+def gear_wheel(x, y, c, text, rng):
+    disk('Gear rim', (x, y, 1.15), .85, .18, paint('gold' if c == 'wood' else c, .35, .8), vertices=16, front=True)
+    for k in range(8):
+        ang = k * math.tau / 8
+        box('Tooth', (x + .92 * math.cos(ang), y, 1.15 + .92 * math.sin(ang)), (.18, .2, .18), paint('gold', .35, .8), .01)
+
+
+def bridge(x, y, c, text, rng):
+    box('Deck', (x, y, .28), (2.8, 1.4, .18), paint(c, .8), .02)
+    for dy in (-.62, .62):
+        for dx in (-1.2, 0, 1.2):
+            rod('Rail post', (x + dx, y + dy, .35), (x + dx, y + dy, 1.05), .05, paint('wood', .7))
+        rod('Rail', (x - 1.25, y + dy, 1.05), (x + 1.25, y + dy, 1.05), .045, paint('wood', .7))
+
+
+def arch(x, y, c, text, rng):
+    for sx in (-.9, .9):
+        box('Arch pier', (x + sx, y, 1.2), (.45, .5, 2.4), paint(c if c != 'wood' else 'cream', .8), .03)
+    box('Arch lintel', (x, y, 2.55), (2.3, .55, .45), paint(c if c != 'wood' else 'cream', .8), .04)
+    if text:
+        label(text[:8], (x, y - .3, 2.55), .18, paint('gold', .4, .6))
+
+
+def kiln(x, y, c, text, rng):
+    disk('Kiln dome', (x, y, .85), .85, 1.7, paint('brown', .9), vertices=12)
+    box('Kiln mouth', (x, y - .75, .65), (.55, .25, .65), paint('orange', .2, 0, 3.2), .02)
+    lamp_light((x, y - 1.0, .65), (1, .45, .12), 55, .3)
+
+
+def ramen_cart(x, y, c, text, rng):
+    box('Cart base', (x, y, .52), (1.7, .85, 1.04), paint(c, .7), .02)
+    for sx in (-.75, .75):
+        rod('Cart pole', (x + sx, y - .35, 1.0), (x + sx, y - .35, 2.15), .04, paint('wood', .8))
+    box('Canopy', (x, y - .05, 2.2), (1.9, 1.1, .18), paint('red', .7), .02)
+    lantern(x - .95, y - .42, 'red', '', rng)
+    if text:
+        label(text[:8], (x, y - .62, 2.2), .16, paint('cream', .3, 0, 1))
+
+
+def printing_press(x, y, c, text, rng):
+    box('Press bed', (x, y, .52), (1.6, .9, 1.04), paint('gray', .4, .7), .02)
+    disk('Roller', (x, y - .1, 1.18), .25, 1.2, paint('gold', .35, .8), vertices=14)
+    box('Paper stack', (x + .45, y - .2, 1.12), (.4, .35, .18), paint('white', .9), 0)
+
+
+def custom_piece(kind, x, y, c, text, rng):
+    """Synthesize a crisp, readable 3D silhouette for any story-invented object name."""
+    low = kind.casefold()
+    for keys, fn in (
+        (('piano', 'organ', 'synth', 'harp'), piano),
+        (('aquarium', 'coral', 'fish', 'tank', 'terrarium'), aquarium),
+        (('turnstile', 'subway', 'ticket_gate'), turnstile),
+        (('arcade', 'kiosk', 'slot'), arcade),
+        (('lighthouse', 'beacon', 'prism'), lighthouse),
+        (('gazebo', 'pavilion', 'Bandstand'), gazebo),
+        (('mirror', 'vanity'), mirror),
+        (('easel', 'canvas', 'painting'), easel),
+        (('cello', 'violin', 'guitar'), cello),
+        (('hourglass', 'timer', 'sundial'), hourglass),
+        (('radio', 'broadcast', 'tower', 'dish'), radio_console),
+        (('windmill', 'turbine', 'propeller'), windmill),
+        (('train', 'tram', 'booth', 'carriage'), train_seat),
+        (('console', 'panel', 'radar', 'sonar', 'terminal', 'switchboard'), control_panel),
+        (('microscope', 'lab', 'centrifuge'), microscope),
+        (('mic', 'podium', 'stage'), stage_mic),
+        (('case', 'trophy', 'cabinet', 'vitrine'), display_case),
+        (('bell', 'gong', 'chime'), bell),
+        (('bar', 'counter', 'cafe', 'tea_bar', 'espresso'), bar_counter),
+        (('neon', 'billboard', 'marquee'), neon_sign),
+        (('projector', 'cinema', 'camera'), projector),
+        (('cauldron', 'vat', 'still', 'kettle'), cauldron),
+        (('pedestal', 'altar', 'shrine', 'plinth'), pedestal),
+        (('gear', 'clockwork', 'orrery', 'cog'), gear_wheel),
+        (('bridge', 'walkway', 'overpass', 'dock', 'pier'), bridge),
+        (('arch', 'portal', 'gatehouse'), arch),
+        (('kiln', 'furnace', 'foundry', 'smelter'), kiln),
+        (('cart', 'stall', 'ramen', 'noodle', 'bakery_cart'), ramen_cart),
+        (('press', 'loom', 'lathe'), printing_press),
+    ):
+        if any(k in low for k in keys):
+            return fn(x, y, c, text, rng)
+    h = zlib.crc32(kind.encode('utf-8'))
+    tone = c if c in KIT_COLORS else 'wood'
+    accent = ('gold', 'teal', 'red', 'cream', 'orange', 'purple')[h % 6]
+    shape = h % 3
+    if shape == 0:  # framed mechanical or glowing display assembly
+        box(f'{kind} base', (x, y, .42), (1.1, .7, .84), paint(tone, .65), .03)
+        box(f'{kind} frame', (x, y - .06, 1.2), (.92, .22, .72), paint(accent, .35, .4), .02)
+        disk(f'{kind} core', (x, y - .18, 1.2), .18, .08, paint(accent, .2, 0, 1.4), vertices=12, front=True)
+    elif shape == 1:  # tall vertical column / monument / instrument
+        disk(f'{kind} plinth', (x, y, .18), .52, .36, paint(tone, .7), vertices=10)
+        rod(f'{kind} mast', (x, y, .36), (x, y, 1.78), .14, paint(tone, .5, .4))
+        ellipsoid(f'{kind} crown', (x, y, 1.92), (.28, .28, .22), paint(accent, .3, .5, .8))
+    else:  # stepped workstation / shrine / table cluster
+        box(f'{kind} tier 1', (x, y, .32), (1.35, .8, .64), paint(tone, .7), .03)
+        box(f'{kind} tier 2', (x - .18, y + .05, .82), (.68, .52, .38), paint(accent, .5), .02)
+        disk(f'{kind} finial', (x + .32, y - .08, .78), .16, .28, paint('gold', .3, .8), vertices=12)
+    if text:
+        label(text[:8], (x, y - .42, .95), .14, paint('white', .3, 0, .8))
+
+
 STORY_BUILDERS = {
     'scrap_pile': scrap_pile, 'barrel': barrel, 'tire_stack': tire_stack, 'weapon_rack': weapon_rack,
     'training_dummy': training_dummy, 'anvil': anvil, 'forge': forge, 'gate': gate, 'stone_wall': stone_wall,
@@ -589,7 +852,15 @@ BUILDERS = {
     'bench': bench, 'fountain': fountain, 'pool': pool, 'signpost': sign, 'wall_clock': wall_clock,
     'telescope': telescope, 'birthday_cake': cake, 'rug': rug, 'picture_frame': frame, 'floor_lamp': lamp,
     'rock': rock, 'mailbox': mailbox, 'tent': tent, 'campfire': campfire, 'boat': boat,
-    'front_desk': counter_desk, 'safe': safe, 'statue': statue, **STORY_BUILDERS,
+    'front_desk': counter_desk, 'safe': safe, 'statue': statue,
+    'piano': piano, 'aquarium': aquarium, 'turnstile': turnstile, 'arcade': arcade, 'lighthouse': lighthouse,
+    'gazebo': gazebo, 'mirror': mirror, 'easel': easel, 'cello': cello, 'hourglass': hourglass,
+    'radio_console': radio_console, 'windmill': windmill, 'train_seat': train_seat, 'control_panel': control_panel,
+    'microscope': microscope, 'stage_mic': stage_mic, 'display_case': display_case, 'bell': bell,
+    'bar_counter': bar_counter, 'neon_sign': neon_sign, 'projector': projector, 'cauldron': cauldron,
+    'pedestal': pedestal, 'gear_wheel': gear_wheel, 'bridge': bridge, 'arch': arch, 'kiln': kiln,
+    'ramen_cart': ramen_cart, 'printing_press': printing_press,
+    **STORY_BUILDERS,
 }
 WALL_HUNG = {'window', 'wall_clock', 'picture_frame'}
 
@@ -851,6 +1122,42 @@ def backdrop(kind, night, rng):
             peak = box('Mountain', (i * 6, 20, 2), (7, 7, 7), paint(rng.choice(('gray', 'navy', 'purple')), .95), 0)
             peak.rotation_euler = (math.radians(45), math.radians(35), 0)
             box('Snow cap', (i * 6, 19.2, 6.3), (2.2, 2.2, 1.0), paint('white', .9), .1)
+    elif kind == 'desert':
+        for i in range(-4, 5):
+            ellipsoid('Sand dune', (i * 4.5, 11.5 + rng.uniform(0, 3), -.5), (4.8, 3.2, 2.6), paint('sand' if 'sand' in KIT_COLORS else 'cream', .95))
+            if i % 2:
+                rod('Saguaro', (i * 3.1, 7.2, 0), (i * 3.1, 7.2, 2.4), .16, paint('green', .9))
+        for i in range(-3, 4):
+            box('Desert mesa', (i * 6.5, 20.5, 2.4), (4.2, 2.8, 4.8), paint('orange', .95), .08)
+    elif kind == 'canyon':
+        for i in range(-4, 5):
+            h = rng.uniform(4.0, 9.0)
+            box('Canyon cliff', (i * 3.4, 9.5 + rng.uniform(0, 2.5), h / 2), (3.1, 2.4, h), paint(rng.choice(('orange', 'brown', 'red')), .95), .06)
+            box('Far mesa', (i * 5.2 + 1.4, 18.5, 4.5), (4.5, 3.0, 9.0), paint('brown', .95), .08)
+    elif kind == 'neon':
+        for i in range(-6, 7):
+            h = rng.uniform(4.5, 9.5)
+            x = i * 1.6
+            box('Neon tower', (x, 8 + rng.uniform(0, 2), h / 2), (1.35, 1.35, h), paint('navy', .6), .02)
+            box('Neon billboard', (x, 7.25, 2.2 + (i % 3) * 1.1), (.95, .05, .42),
+                paint(('pink', 'teal', 'yellow', 'purple')[abs(i) % 4], .2, 0, 2.8 if night else 1.1), .01)
+        for i in range(-6, 7):
+            tall = rng.uniform(7.5, 13.0)
+            box('Deep tower', (i * 2.0 + .7, 16.0, tall / 2), (1.6, 1.5, tall), paint('black', .7), .02)
+    elif kind == 'harbor':
+        box('Harbor sea', (0, 12, -.12), (60, 18, .1), paint('teal', .12, .2, .3), 0)
+        for i in range(-3, 4):
+            boat(i * 4.2, 7.5 + rng.uniform(0, 2), 'wood', '', rng)
+        lighthouse(6.2, 13.5, 'red', '', rng)
+        for i in range(-3, 4):
+            ellipsoid('Coast ridge', (i * 6.5, 22, -.5), (5.2, 3.0, 2.8), paint('gray', .95))
+    elif kind == 'forest_mist':
+        for i in range(-6, 7):
+            (cherry_tree if i % 3 == 0 else pine)(i * 1.5 + rng.uniform(-.3, .3), 5.8 + rng.uniform(0, 3), 'green', '', rng)
+        for i in range(-7, 8):
+            pine(i * 1.6 + .6, 12.0 + rng.uniform(0, 2.5), 'green', '', rng)
+        for i in range(-3, 4):
+            ellipsoid('Misty ridge', (i * 5.4, 20.5, -.5), (5.5, 3.5, 4.0), paint('teal', .95))
 
 
 def build(spec, phase, seed):
@@ -865,10 +1172,9 @@ def build(spec, phase, seed):
         backdrop(spec.get('backdrop', 'none'), night, rng)
     used = set()
     for piece in spec['pieces']:
-        builder = BUILDERS.get(piece['kind'])
+        kind = piece['kind']
+        builder = BUILDERS.get(kind)
         spot = piece['spot']
-        if not builder:
-            continue
         x, y = SPOTS[spot]
         if interior and spot.startswith('far'):
             x, y = x * .7, 2.4
@@ -876,10 +1182,13 @@ def build(spec, phase, seed):
             x += rng.uniform(-.5, .5)
             y += .9
         used.add(spot)
-        if interior and piece['kind'] in WALL_HUNG:
+        if interior and kind in WALL_HUNG:
             y = 2.92
         before = set(bpy.data.objects)
-        builder(x, y, piece.get('color', 'wood'), piece.get('text', ''), rng)
+        if builder:
+            builder(x, y, piece.get('color', 'wood'), piece.get('text', ''), rng)
+        else:
+            custom_piece(kind, x, y, piece.get('color', 'wood'), piece.get('text', ''), rng)
         for obj in set(bpy.data.objects) - before:
             obj['piece'] = len(used)
     if interior:

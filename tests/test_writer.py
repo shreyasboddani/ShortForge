@@ -354,7 +354,9 @@ class WriterTest(unittest.TestCase):
                 'confusing_moments': []}
         clear = {**quiz, 'places': [{'place': 'boathouse', 'why_i_went': 'the whistle'}]}
         logic_ok = {'fixes': []}  # the logic check after each quiz
-        replies = iter([pitch, pitch, judging, plan, SCRIPT, quiz, {'fixes': ['"Mrs. Pike" is never explained']}, logic_ok,
+        outline_judge = {'scores': [{'index': 0, 'causal_drive': 7, 'clue_payoff': 7, 'setting_variety': 6, 'impact': 7, 'problem': ''},
+                                    {'index': 1, 'causal_drive': 9, 'clue_payoff': 9, 'setting_variety': 8, 'impact': 9, 'problem': ''}]}
+        replies = iter([pitch, pitch, judging, plan, plan, outline_judge, SCRIPT, quiz, {'fixes': ['"Mrs. Pike" is never explained']}, logic_ok,
                         SCRIPT, clear, {'fixes': []}, logic_ok, SCRIPT, production(),
                         place_map(beats, [x['name'] for x in production()['sets']]), scene_list(18, 18),
                         {'fixes': []}, board, {'fixes': []}])  # set check, storyboard, shot check
@@ -410,7 +412,9 @@ class WriterTest(unittest.TestCase):
                             'camera': ['low', 'left', 'two', 'wide', 'right', 'overhead'][i % 6], 'expression': 'worried',
                             'hero_prop_visible': False, 'townspeople': 3 if i < 2 else 0, 'mark': 'shown'}
                            for i in range(len(beats))]}
-        replies = iter([pitch, pitch, judging, plan, SCRIPT, quiz, {'fixes': []}, {'fixes': []}, SCRIPT, production(),
+        outline_judge = {'scores': [{'index': 0, 'causal_drive': 9, 'clue_payoff': 9, 'setting_variety': 8, 'impact': 9, 'problem': ''},
+                                    {'index': 1, 'causal_drive': 7, 'clue_payoff': 7, 'setting_variety': 7, 'impact': 7, 'problem': ''}]}
+        replies = iter([pitch, pitch, judging, plan, plan, outline_judge, SCRIPT, quiz, {'fixes': []}, {'fixes': []}, SCRIPT, production(),
                         place_map(beats, [x['name'] for x in production()['sets']]), scene_list(18, 18),
                         {'fixes': []}, board, {'fixes': []}])  # set check, storyboard, shot check
         prompts = []
@@ -529,7 +533,7 @@ class WriterTest(unittest.TestCase):
 
     def test_fit_length_reaches_120s_audio_minimum_and_storyboard_fallback_stages(self):
         short_script = 'In this town, everyone glows. ' + ' '.join(['word'] * 330)
-        expanded = 'In this town, everyone glows. ' + ' '.join(['word'] * 425)
+        expanded = 'In this town, everyone glows. ' + ' '.join(['word'] * 440)
         with mock.patch.object(writer, 'chat', return_value=expanded) as mocked:
             result = writer.fit_length('m', short_script, 120, lambda: 60)
         self.assertGreaterEqual(len(result.split()), round(writer.word_target(120) * .94))
@@ -618,6 +622,143 @@ class WriterTest(unittest.TestCase):
         self.assertEqual(places, ['Old Bakery', 'Dusty Attic'])
         self.assertEqual(props, ['Porcelain Mask'])
         self.assertIn('world', recent[0])
+
+    def test_open_ended_pieces_backdrops_and_genre_freedom(self):
+        import checks
+        import story
+
+        sanitized = writer.sanitize_sets([
+            {
+                'name': 'Neon Night Market',
+                'kind': 'exterior',
+                'floor': 'street',
+                'walls': 'slate',
+                'mood': 'neon',
+                'backdrop': 'city',
+                'pieces': [
+                    {'kind': 'ramen-cart!!', 'spot': 'center', 'color': 'red', 'text': 'NOODLES'},
+                    {'kind': 'coral_tank', 'spot': 'back_left', 'color': 'paint', 'text': ''},
+                    {'kind': 'arcade_cabinet', 'spot': 'back_right', 'color': 'gold', 'text': 'WIN'},
+                ],
+            },
+            {
+                'name': 'Red Desert Mesa',
+                'kind': 'exterior',
+                'floor': 'sand',
+                'walls': 'wood',
+                'mood': 'warm',
+                'backdrop': 'desert',
+                'pieces': [
+                    {'kind': 'solar_orrery', 'spot': 'center', 'color': 'brass', 'text': ''},
+                    {'kind': 'piano', 'spot': 'mid_right', 'color': 'wood', 'text': ''},
+                ],
+            },
+        ])
+        self.assertEqual(sanitized[0]['backdrop'], 'neon')
+        self.assertEqual(sanitized[1]['backdrop'], 'desert')
+        first_kinds = {p['kind'] for p in sanitized[0]['pieces']}
+        self.assertTrue({'ramen_cart', 'coral_tank', 'arcade_cabinet'} <= first_kinds)
+        self.assertEqual(writer.backdrop_for('Harbor Cannery Pier'), 'harbor')
+        self.assertEqual(writer.backdrop_for('Red Rock Canyon'), 'canyon')
+        self.assertEqual(writer.backdrop_for('Ancient Mist Grove'), 'forest_mist')
+        for raw_set in sanitized:
+            story.StorySet.model_validate(raw_set)
+        checks.SetFix.model_validate({'set': 1, 'problem': 'needs marine look', 'name': 'Sunken Aquarium',
+                                      'backdrop': 'harbor', 'pieces': ['coral_tank', 'neon_sign', 'arcade_cabinet']})
+
+        comedy_irony = writer.Pitch(
+            title='Millionaire Watch',
+            rule='In this town, whatever happens upstairs happens downstairs twenty-four hours later.',
+            mark='a silver wristwatch tag',
+            my_exception='My upstairs neighbor lives in a penthouse so I bet my whole savings.',
+            other_person='Mr. Vance',
+            secret='Vance hires overnight cleaners to wear his watch while scrubbing his garage.',
+            what_they_secretly_gave_up='I blew my savings renting tools and took the night cleaning shift.',
+            proof_i_find='the laminated night cleaner badge stamped with my apartment number',
+            everyone_assumes='wearing the penthouse watch tomorrow means I finally got rich',
+            what_it_really_means='driving that car and wearing that watch tomorrow happens because I took the cleaning shift upstairs',
+            twist='My future self driving the sports car was cleaning Mr. Vance\'s car on the night shift.',
+            ending='Please do not tell me I have to scrub that yacht too.',
+            wound='I wanted an easy shortcut out of broke summer jobs.',
+            ritual='Every night Vance leaves a fresh keycard by the service elevator.',
+            keepsake='the keycard',
+            line='"Keep the engine dry while you wax the hood, kid."',
+        )
+        self.assertEqual(writer.pitch_problems(comedy_irony), [])
+
+        # Competing story plans are weighed cold and all 12 silhouettes + 14 jacket colors validate cleanly.
+        for sil in writer.SILHOUETTES:
+            for col in writer.JACKETS[:2]:
+                story.CharacterLook.model_validate({'silhouette': sil, 'jacket': col})
+        for col in writer.JACKETS:
+            story.CharacterLook.model_validate({'silhouette': 'hood', 'jacket': col})
+        places_a = ['Harbor'] * 3 + ['Cannery'] * 3 + ['Beacon'] * 3 + ['Breakwater'] * 3
+        places_b = ['Clocktower'] * 3 + ['Tunnel'] * 3 + ['Observatory'] * 3 + ['Roof'] * 3
+        plan_a = {'narrator_age_and_situation': 'night watchman kid', 'rule_in_one_sentence': 'In this town, salt reveals lies.',
+                  'what_i_want': 'learn why the ledger is blank', 'heart': 'truth costs something real',
+                  'clue': 'brass whistle', 'clue_payoff': 'the whistle opened the hatch',
+                  'beats': [{'place': p, 'why_here': 'the brass whistle points me onward',
+                             'happens': 'I find the brass whistle' if i in (2, 10) else 'I search', 'viewer_learns': 'hint'}
+                            for i, p in enumerate(places_a)]}
+        plan_b = {**plan_a, 'beats': [{**b, 'place': p} for b, p in zip(plan_a['beats'], places_b)]}
+        judging_plans = {'scores': [
+            {'index': 0, 'causal_drive': 6, 'clue_payoff': 6, 'setting_variety': 6, 'impact': 6, 'problem': ''},
+            {'index': 1, 'causal_drive': 10, 'clue_payoff': 10, 'setting_variety': 9, 'impact': 10, 'problem': ''},
+        ]}
+        seq = iter([plan_a, plan_b, judging_plans])
+        with mock.patch.object(writer, 'chat', side_effect=lambda *a, **k: next(seq)):
+            chosen = writer.outline('m', comedy_irony, lambda: 60)
+        self.assertEqual(chosen.beats[0].place, 'Clocktower')
+
+    def test_rule_colors_match_story_and_pacing_floor(self):
+        import story
+        honest_script = (
+            'In this town, every lie glows around your shoulders. The baker glows yellow when she tells a small lie. '
+            'I never lie so my light stays blue. I see my dad standing by the gate, glowing a bright yellow light. '
+            'I hate that yellow light. At night Dad turns his glow white to calm me down, and his yellow glow '
+            'steadies against my blue.'
+        )
+        raw = {
+            'title': 'The Honest Lie', 'logline': 'Lies glow around you.', 'lead': 'Me', 'other': 'Dad',
+            'rule': {'kind': 'aura', 'left': {'text': '', 'color': 'red'}, 'right': {'text': '', 'color': 'red'},
+                     'crowd': {'text': '', 'color': 'blue'}, 'changed': {'text': '', 'color': 'white'}},
+            'sets': [{'name': f'Spot {k}', 'kind': 'exterior', 'floor': 'street', 'walls': 'slate',
+                      'mood': 'cool', 'backdrop': 'city', 'pieces': []} for k in range(1, 5)],
+            'hero_prop': {'name': 'ledger', 'looks_like': 'small red book'},
+        }
+        sanitized = writer.sanitize_production(raw, 'a colored glow around everyone', script=honest_script)
+        self.assertEqual(sanitized['rule']['right']['color'], 'yellow')
+        self.assertEqual(sanitized['rule']['left']['color'], 'blue')
+        story.RuleLook.model_validate(sanitized['rule'])
+
+        prod = writer.Production.model_validate(sanitized)
+        shots = [
+            {'camera': 'wide', 'speaker': 'narrator', 'actor': 'left', 'action': 'look', 'expression': 'neutral',
+             'prop': 'none', 'sign': 'NONE', 'text': 'In this town, every lie glows around your shoulders.',
+             'blocking': {'location': 'set_1', 'light': 'dawn', 'cast': 'left', 'object': 'none', 'state': 'rest',
+                          'sound': 'wind', 'hold': .03, 'seated': None, 'transition': 'cut', 'crowd': 3, 'rule': 'shown'}},
+            {'camera': 'wide', 'speaker': 'narrator', 'actor': 'left', 'action': 'look', 'expression': 'neutral',
+             'prop': 'none', 'sign': 'NONE', 'text': 'Mrs. Bell the baker glows yellow when she smiles.',
+             'blocking': {'location': 'set_1', 'light': 'dawn', 'cast': 'left', 'object': 'none', 'state': 'rest',
+                          'sound': 'wind', 'hold': .03, 'seated': None, 'transition': 'cut', 'crowd': 0, 'rule': 'shown'}},
+            {'camera': 'left', 'speaker': 'narrator', 'actor': 'left', 'action': 'look', 'expression': 'neutral',
+             'prop': 'none', 'sign': 'NONE', 'text': 'I hate my own blue light when I run home.',
+             'blocking': {'location': 'set_2', 'light': 'dawn', 'cast': 'left', 'object': 'none', 'state': 'rest',
+                          'sound': 'wind', 'hold': .03, 'seated': None, 'transition': 'cut', 'crowd': 0, 'rule': 'shown'}},
+            {'camera': 'two', 'speaker': 'narrator', 'actor': 'right', 'action': 'look', 'expression': 'neutral',
+             'prop': 'none', 'sign': 'NONE', 'text': '"You are safe," Dad says as his glow turns white.',
+             'blocking': {'location': 'set_2', 'light': 'night', 'cast': 'both', 'object': 'none', 'state': 'rest',
+                          'sound': 'hush', 'hold': .03, 'seated': None, 'transition': 'cut', 'crowd': 0, 'rule': 'shown'}},
+            {'camera': 'wide', 'speaker': 'none', 'actor': 'right', 'action': 'idle', 'expression': 'neutral',
+             'prop': 'none', 'sign': 'NONE', 'text': '',
+             'blocking': {'location': 'set_2', 'light': 'night', 'cast': 'both', 'object': 'none', 'state': 'rest',
+                          'sound': 'hush', 'hold': 1.3, 'seated': None, 'transition': 'cut', 'crowd': 0, 'rule': 'shown'}},
+        ]
+        writer.match_lines(shots, prod, False)
+        writer.show_rule(shots, prod)
+        self.assertEqual(shots[1]['blocking']['featured'], 'YELLOW')
+        self.assertEqual(shots[3]['blocking']['rule'], 'changed')
+        self.assertGreaterEqual(writer.word_target(120), 455)
 
 
 if __name__ == '__main__':

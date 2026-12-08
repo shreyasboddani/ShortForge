@@ -9,7 +9,8 @@ from mathutils import Vector
 from scene import box, disk, key, label, material
 
 GLOW = {
-    'red': (1, .05, .04), 'blue': (.08, .35, 1), 'green': (.10, 1, .30), 'gold': (1, .62, .10),
+    'red': (1, .05, .04), 'blue': (.08, .35, 1), 'green': (.10, 1, .30), 'gold': (1, .58, .08),
+    'yellow': (1, .88, .06), 'orange': (1, .34, .03), 'pink': (1, .24, .65), 'cyan': (.06, .88, 1),
     'white': (.92, .95, 1), 'violet': (.62, .18, 1), 'black': (.02, .02, .03),
 }
 MOVING = ('walk', 'run', 'climb', 'board')
@@ -25,6 +26,13 @@ def mark_for(rule, side, shot):
     state = shot['blocking'].get('rule', 'shown')
     if state == 'hidden':
         return None
+    featured = shot['blocking'].get('featured')
+    if featured and side == 'left':
+        if rule.get('kind') in ('aura', 'trail') and featured.casefold() in GLOW:
+            return {'text': '', 'color': featured.casefold()}
+        if rule.get('kind') == 'label':
+            base = rule.get('crowd') or rule.get(side) or {'color': 'white', 'text': ''}
+            return {**base, 'text': featured}
     if state == 'changed' and side == shot['actor'] and rule.get('changed'):
         return rule['changed']
     return rule.get(side)
@@ -109,7 +117,7 @@ def aura(actor, mark):
     shell.data.materials.append(veil(mark['color'], .6 if dark else .36, 0 if dark else 2.8))
     bpy.ops.object.shade_smooth()
     shell.parent, shell.location = root, (0, 0, .86)
-    disk('Aura halo', (0, 0, .012), .78, .02, material('Aura void', (.01, .01, .012), 0, .9) if dark
+    disk('Aura halo', (0, 0, .022), .78, .016, material('Aura void', (.01, .01, .012), 0, .9) if dark
          else glow(mark['color'], 2.4), root, vertices=48)
     if dark:
         return
@@ -140,8 +148,8 @@ def trail(actor, mark, path):
             heading = math.atan2(ahead.y, ahead.x) if ahead.length > 1e-4 else 0
             side = .12 * (1 if i % 2 else -1)
             offset = Vector((-math.sin(heading) * side, math.cos(heading) * side, 0))
-            step = box('Glowing footprint', (where.x + offset.x, where.y + offset.y, .012),
-                       (.27, .15, .02), m, 0)
+            step = box('Glowing footprint', (where.x + offset.x, where.y + offset.y, .028),
+                       (.27, .15, .016), m, 0)
             step.rotation_euler.z = heading
             if frame > 2:
                 step.scale = (.001,) * 3
@@ -152,10 +160,10 @@ def trail(actor, mark, path):
     base = actor[0].location
     for i in range(8):
         side = .12 * (1 if i % 2 else -1)
-        box('Glowing footprint', (base.x + side, base.y + .45 + .32 * i, .012), (.15, .27, .02), m, 0)
+        box('Glowing footprint', (base.x + side, base.y + .45 + .32 * i, .028), (.15, .27, .016), m, 0)
 
 
-POWER_COLORS = ('red', 'blue', 'green', 'gold', 'white', 'violet')
+POWER_COLORS = ('red', 'blue', 'green', 'gold', 'yellow', 'orange', 'pink', 'cyan', 'white', 'violet')
 
 
 def power_color(mark):
@@ -234,8 +242,11 @@ def townsfolk(rig, m, seed, setting, rule, frames, count, camera, varied=False):
     In an anime drama everyone has a different power, so their glows come in different colors.
     """
     rng = random.Random(seed * 31 + 7)
-    looks = [{'silhouette': s, 'jacket': j} for s in ('curls', 'cap', 'swept', 'long')
-             for j in ('cream', 'slate', 'red', 'brass', 'green', 'paint', 'wood')]
+    looks = [{'silhouette': s, 'jacket': j}
+             for s in ('curls', 'cap', 'swept', 'long', 'beanie', 'ponytail', 'hood', 'bun', 'bob',
+                       'mohawk', 'fedora', 'spiky')
+             for j in ('cream', 'slate', 'red', 'brass', 'green', 'paint', 'wood', 'navy', 'purple',
+                       'orange', 'teal', 'coral', 'charcoal', 'gold')]
     rng.shuffle(looks)
     spots = [(-2.3, .9), (2.5, 1.0), (-1.6, 1.7), (3.0, 1.8), (-3.2, .2), (3.4, .3)]
     rng.shuffle(spots)

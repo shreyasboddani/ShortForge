@@ -223,12 +223,13 @@ KitPiece = Literal['bed', 'hospital_bed', 'heart_monitor', 'table', 'chair', 'so
                    'streetlamp', 'bench', 'fountain', 'pool', 'signpost', 'wall_clock', 'telescope',
                    'birthday_cake', 'rug', 'picture_frame', 'floor_lamp', 'rock', 'mailbox', 'tent', 'campfire',
                    'boat', 'front_desk', 'safe', 'statue', 'scrap_pile', 'barrel', 'tire_stack', 'weapon_rack', 'training_dummy', 'anvil', 'forge', 'gate', 'stone_wall', 'pillar', 'banner', 'lantern', 'torii_gate', 'cherry_tree', 'filing_cabinet', 'chalkboard', 'locker', 'vending_machine', 'rubble']
+PieceKind = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=32, pattern=r'^[a-z0-9_]{2,32}$')]
 
 
 class SetPiece(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
-    kind: KitPiece
+    kind: PieceKind
     spot: Literal['center', 'back_left', 'back_center', 'back_right', 'mid_left', 'mid_right',
                   'front_left', 'front_right', 'far_left', 'far_right']
     color: KitColor
@@ -244,13 +245,14 @@ class StorySet(BaseModel):
     kind: Literal['interior', 'exterior']
     floor: Literal['wood', 'tile', 'carpet', 'grass', 'street', 'sand', 'snow', 'stone', 'dirt', 'concrete']
     walls: KitColor
-    backdrop: Literal['houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains', 'none']
+    backdrop: Literal['houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains',
+                      'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'none']
     mood: Literal['warm', 'cool', 'neon', 'pastel', 'gloomy']
     pieces: Annotated[list[SetPiece], Field(min_length=3, max_length=12)]
     first_line: Annotated[int, Field(ge=1, le=99)] | None = None  # where the story arrives here
 
 
-RuleColor = Literal['red', 'blue', 'green', 'gold', 'white', 'violet', 'black']
+RuleColor = Literal['red', 'blue', 'green', 'gold', 'yellow', 'orange', 'pink', 'cyan', 'white', 'violet', 'black']
 
 
 class RuleMark(BaseModel):
@@ -280,8 +282,10 @@ class RuleLook(BaseModel):
 class CharacterLook(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
-    silhouette: Literal['curls', 'cap', 'swept', 'long']
-    jacket: Literal['cream', 'slate', 'red', 'brass', 'green', 'paint', 'wood']
+    silhouette: Literal['curls', 'cap', 'swept', 'long', 'beanie', 'ponytail', 'hood', 'bun', 'bob',
+                        'mohawk', 'fedora', 'spiky']
+    jacket: Literal['cream', 'slate', 'red', 'brass', 'green', 'paint', 'wood', 'navy', 'purple',
+                    'orange', 'teal', 'coral', 'charcoal', 'gold']
 
 
 class CreatureLook(BaseModel):

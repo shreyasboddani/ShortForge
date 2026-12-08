@@ -300,7 +300,7 @@ def interior(setting, location, m):
                 ellipsoid('Fern foliage', (x + dx, y, scale + .33), (.21, .15, scale), m['green'])
 
 
-def character(rig, m, setting, side):
+def character(rig, m, setting, side, silhouette=None):
     _, torso, head, eyes, pupils, brows, mouth, arms, elbows, hands, legs, feet, knees = rig
     tint = m['sand'] if setting == 'garden' else m['brass'] if setting != 'orbital' else m['paint']
     for s, elbow, hand, leg, foot, pupil, knee in zip((-1, 1), elbows, hands, legs, feet, pupils, knees):
@@ -314,9 +314,10 @@ def character(rig, m, setting, side):
         ellipsoid('Thumb', (-.052 * s, -.029, -.030), (.031, .052, .047), hand.children[0].data.materials[0], hand)
     box('Lapel fold', (-.155, -.219, .50), (.103, .034, .209), tint, .014, torso).rotation_euler.y = -.26
     box('Pocket stitch', (.193, -.232, .215), (.10, .015, .012), tint, .004, torso)
-    for j in range(3):
-        ellipsoid('Hair texture lock', ((j - 1) * .112, .138, .400 - .019 * j),
-                  (.062, .038, .055), m['ink'], head)
+    if silhouette not in ('cap', 'beanie', 'hood', 'bun', 'fedora', 'ponytail', 'mohawk'):
+        for j in range(3):
+            ellipsoid('Hair texture lock', ((j - 1) * .112, .138, .400 - .019 * j),
+                      (.062, .038, .055), m['ink'], head)
 
 
 def glare(scene, threshold, strength):
@@ -354,14 +355,18 @@ def wet_ground():
 
 
 def motes(seed, interior, night):
-    """Dust in the lamp light indoors, fireflies and drifting sparks outside: tiny glows the shallow focus turns
-    into soft bokeh, like the floating particles in the references."""
+    """Dust in the distant air and fireflies behind the actors: depth sparkles kept clear of faces."""
     rng = random.Random(seed + 991)
     glow = material('Floating motes', (1, .78, .45) if interior or not night else (.75, .95, .55), 0, .5,
-                    5 if interior else 9)
-    for _ in range(26 if interior else 40):
-        size = rng.uniform(.008, .02)
-        ellipsoid('Mote', (rng.uniform(-3, 3), rng.uniform(-1.2, 4.5), rng.uniform(.3, 2.7)), (size,) * 3, glow)
+                    1.5 if interior else 2.2)
+    for k in range(18 if interior else 28):
+        size = rng.uniform(.005, .010)
+        if k % 2 == 0:
+            x, y = rng.uniform(-3.2, 3.2), rng.uniform(1.6, 5.0)
+        else:
+            x = rng.choice((-1, 1)) * rng.uniform(1.55, 3.4)
+            y = rng.uniform(.4, 4.4)
+        ellipsoid('Mote', (x, y, rng.uniform(.4, 2.7)), (size,) * 3, glow)
 
 
 def story_lighting(scene, world, spec, phase, actors, shot):

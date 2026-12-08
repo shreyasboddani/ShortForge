@@ -38,6 +38,12 @@ def colors(phase):
         'signal_blue': ((.02, .28, 1), 0, .29, 2.8),
         'green': ((.061, .17, .128), 0, .81, 0),
         'red': ((.62, .12, .075), 0, .48, 0),
+        'navy': ((.035, .075, .24), 0, .62, 0),
+        'purple': ((.26, .08, .36), 0, .58, 0),
+        'orange': ((.78, .27, .05), 0, .52, 0),
+        'teal': ((.04, .34, .38), .05, .48, 0),
+        'coral': ((.72, .22, .20), 0, .55, 0),
+        'charcoal': ((.07, .08, .10), 0, .66, 0),
     }
     return {name: material(name, *spec) for name, spec in specs.items()}
 
@@ -428,6 +434,57 @@ def rig(side, m, seed, setting, look=None):
         box('Short swept hair', (0, .041, .445), (.615, .48, .25), hair, .068, head)
         fringe = box('Side part', (-.125, -.197, .401), (.29, .108, .13), hair, .045, head)
         fringe.rotation_euler.y = -.28
+    elif silhouette == 'beanie':
+        box('Knit beanie', (0, .025, .49), (.645, .51, .21), m['coral'] if left else m['teal'], .072, head)
+        box('Beanie cuff', (0, -.025, .435), (.66, .49, .088), m['cream'], .024, head)
+        ellipsoid('Pom pom', (0, .05, .625), (.095, .095, .095), m['cream'], head)
+        for sx in (-.34, .34):
+            disk('Headphone cup', (sx, .01, .23), .115, .075, m['ink'], head, vertices=14)
+        rod('Headband arch', (-.33, .01, .34), (.33, .01, .34), .028, m['brass'], head)
+    elif silhouette == 'ponytail':
+        box('Sleek crown', (0, .035, .455), (.62, .485, .20), hair, .058, head)
+        box('Forehead bangs', (0, -.21, .41), (.42, .08, .12), hair, .032, head)
+        disk('Hair band', (0, .27, .41), .085, .055, m['gold'], head, vertices=12, front=True)
+        tail = box('High ponytail', (0, .37, .24), (.17, .19, .42), hair, .048, head)
+        tail.rotation_euler.x = .26
+    elif silhouette == 'hood':
+        box('Hoodie cowl', (0, .04, .29), (.71, .56, .58), coat, .055, head)
+        box('Hoodie rim', (0, -.18, .31), (.66, .12, .52), coat, .04, head)
+        box('Inside hair bangs', (0, -.20, .43), (.44, .09, .11), hair, .03, head)
+        for sx in (-.10, .10):
+            rod('Hood drawstring', (sx, -.215, .55), (sx, -.22, .38), .016, m['cream'], torso)
+    elif silhouette == 'bun':
+        box('Parted crown', (0, .03, .45), (.62, .485, .19), hair, .056, head)
+        ellipsoid('Top bun', (0, .06, .595), (.17, .17, .145), hair, head)
+        rod('Hairpin', (-.18, .06, .60), (.18, .06, .60), .016, m['gold'], head)
+        for sx in (-.118, .118):
+            box('Glass frame', (sx, -.26, .253), (.15, .022, .11), m['ink'], .008, head)
+        rod('Glasses bridge', (-.05, -.26, .258), (.05, -.26, .258), .014, m['ink'], head)
+    elif silhouette == 'bob':
+        box('Bob top', (0, .025, .455), (.635, .50, .19), hair, .055, head)
+        for sx in (-.26, .26):
+            box('Bob cheek lock', (sx, -.01, .255), (.125, .41, .37), hair, .045, head)
+        box('Bob back', (0, .20, .255), (.61, .14, .37), hair, .045, head)
+        for sx in (-.118, .118):
+            for z0 in (.205, .30):
+                rod('Glass rim h', (sx - .072, -.26, z0), (sx + .072, -.26, z0), .012, m['brass'], head)
+            for dx in (-.072, .072):
+                rod('Glass rim v', (sx + dx, -.26, .205), (sx + dx, -.26, .30), .012, m['brass'], head)
+    elif silhouette == 'mohawk':
+        box('Side taper left', (-.26, .02, .41), (.08, .44, .12), hair, .025, head)
+        box('Side taper right', (.26, .02, .41), (.08, .44, .12), hair, .025, head)
+        for k, (y_off, h_off) in enumerate(((-.14, .15), (0, .20), (.14, .17))):
+            box('Mohawk spike', (0, y_off, .51 + .03 * (k == 1)), (.12, .13, h_off),
+                m['teal'] if silhouette == 'mohawk' and left else hair, .022, head)
+    elif silhouette == 'fedora':
+        disk('Hat brim', (0, 0, .44), .46, .045, m['charcoal'], head, vertices=16)
+        box('Hat crown', (0, .01, .53), (.52, .46, .18), m['charcoal'], .042, head)
+        box('Hat ribbon', (0, .01, .475), (.535, .475, .055), coat, .018, head)
+    elif silhouette == 'spiky':
+        box('Spiky base', (0, .03, .445), (.62, .48, .18), hair, .052, head)
+        for dx, dy, rot in ((-.16, -.10, -.32), (0, -.13, 0), (.16, -.10, .32), (-.12, .09, -.25), (.12, .09, .25)):
+            sp = box('Hair spike', (dx, dy, .555), (.13, .13, .19), hair, .025, head)
+            sp.rotation_euler.y = rot
     else:
         box('Shoulder-length back', (0, .172, .263), (.626, .18, .52), hair, .059, head)
         for x in (-.217, .217):
@@ -1130,7 +1187,7 @@ def clear_view(scene, cam, actors, parts, shot, frames, extra=()):
                     break
                 original = obj.original if hasattr(obj, 'original') else obj
                 if original in mine or any(original.name.startswith(n) for n in (
-                        'Ground', 'Floor', 'Asphalt', 'Sidewalk', 'Back wall', 'Ceiling', 'Aura', 'Glowing')):
+                        'Ground', 'Floor', 'Asphalt', 'Sidewalk', 'Rug', 'Back wall', 'Ceiling', 'Aura', 'Glowing')):
                     break
                 piece = original.get('piece')
                 group = [o for o in scene.objects if piece is not None and o.get('piece') == piece] or [original]
@@ -1208,8 +1265,11 @@ def main(job):
             shape_design(anchor, detail, m, 1.14 if back else .68)
     cast_look = dict(job.get('cast_look') or {})
     if b.get('featured') is not None:  # a townsperson the line is about, in the lead's spot
-        looks = [{'silhouette': s, 'jacket': j} for s in ('curls', 'cap', 'swept', 'long')
-                 for j in ('cream', 'slate', 'red', 'brass', 'green', 'paint', 'wood')]
+        looks = [{'silhouette': s, 'jacket': j}
+                 for s in ('curls', 'cap', 'swept', 'long', 'beanie', 'ponytail', 'hood', 'bun', 'bob',
+                           'mohawk', 'fedora', 'spiky')
+                 for j in ('cream', 'slate', 'red', 'brass', 'green', 'paint', 'wood', 'navy', 'purple',
+                           'orange', 'teal', 'coral', 'charcoal', 'gold')]
         lead = cast_look.get('left') or {}
         other = cast_look.get('right') or {}
         looks = [look for look in looks if look['jacket'] not in (lead.get('jacket'), other.get('jacket'))
@@ -1249,7 +1309,7 @@ def main(job):
         if not sheltered:
             sky(scene, world, setting, phase)
         for side, actor in actors.items():
-            character(actor, m, setting, side)
+            character(actor, m, setting, side, (cast_look.get(side) or {}).get('silhouette'))
         from look import story_lighting
 
         story_lighting(scene, world, story_set, phase, actors, shot)

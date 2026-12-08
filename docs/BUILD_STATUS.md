@@ -175,3 +175,14 @@ The desktop studio was redesigned. Create shows the writer model, length, count 
   `WORLD_SETTINGS`, and raised `studio.REQUEUE_ROUNDS` to `2` (covering transient render failures too). `99` unit tests pass.
 - Added TikTok Desktop OAuth (PKCE) + Content Posting API v2 `FILE_UPLOAD` connector in `publishing.py`, `desktop.py`,
   and `shortforge.py` (connected to Plot Misprint sandbox app; 13 approved videos uploaded to TikTok as private).
+- **Open creativity & unlimited procedural 3D props (December 8, 2026):** relaxed closed prop/world/plot lists across
+  `story.py` (`PieceKind` open `snake_case` slugs + 5 new `StorySet` backdrops + `design.sets` preserved in `stage_story`),
+  `checks.py`, `studio.py` (`STORY_SPARKS` replaces canned arcs on `>= 90 s` story-first batches), `writer.py` (cross-genre
+  pitching/judging/rules across heartbreak, horror, sci-fi mystery, and comedy irony; competing 2-route `outline` weighed
+  by `judge_outlines`; `sanitize_piece_kind` & contextual `ROOM_FILLERS`), `blender/kit.py` (29 new builders, deterministic
+  `custom_piece()` procedural 3D generator, 5 new backdrops; fixed `label()` call args), and
+  `blender/journey.py`/`blender/rules.py` (`12` silhouettes × `14` jacket colors = `168` character looks; `RuleColor`/`GLOW`
+  expanded to 11 colors + `sync_rule_colors` locking spoken glow/trail colors and opening `featured` aura colors to
+  the script, eliminating yellow-as-red mismatches; per-ground Z layering, backdrop-confined `motes()`, hat-safe
+  `look.character`, `word_target` `3.82` w/s + `split_beats` limit `39`, JSON fence cleanup in `_chat`). `101` unit
+  tests pass; headless Blender verified.

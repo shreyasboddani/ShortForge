@@ -21,11 +21,12 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 import writer as W
-from story import ART_MODEL, Episode, KitPiece, Shot, ollama
+from story import ART_MODEL, Episode, PieceKind, Shot, ollama
 
 ACTIONS = typing.get_args(W.Beat.model_fields['action'].annotation)
 CAMERAS = ('wide', 'two', 'left', 'right', 'insert', 'overhead', 'low', 'shoulder', 'follow')
-BACKDROPS = ('houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains', 'none')
+BACKDROPS = ('houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains',
+             'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'none')
 HANDLING = ('give', 'pick_up', 'set_down', 'carry', 'press')
 
 
@@ -36,7 +37,7 @@ class SetFix(BaseModel):
     set: int
     problem: Annotated[str, Field(max_length=160)]
     name: Annotated[str, Field(max_length=44)] | None = None
-    pieces: Annotated[list[KitPiece], Field(min_length=3, max_length=7)] | None = None
+    pieces: Annotated[list[PieceKind], Field(min_length=3, max_length=7)] | None = None
     backdrop: Literal[BACKDROPS] | None = None
 
 

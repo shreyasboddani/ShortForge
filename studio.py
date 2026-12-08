@@ -31,6 +31,14 @@ STORY_DIRECTIONS = {
     'garden': 'Lead with a visual rule that belongs to a living place. Give the protagonist an unexpected personal reason to change it.',
     'orbital': 'Build a personal conflict around a simple fictional rule tied to the view of space. Make the final answer visible. Show no floating people.',
 }
+STORY_SPARKS = (
+    'Tone spark: eerie psychological dread or supernatural suspense that clicks into place on the last line.',
+    'Tone spark: razor-sharp ironic comedy where a scheme, brag, or misunderstanding backfires spectacularly.',
+    'Tone spark: high-stakes sci-fi or surreal mystery where an everyday town habit hides a shocking physical truth.',
+    'Tone spark: bittersweet, quiet emotional gut-punch that makes the viewer rethink every clue from line one.',
+    'Tone spark: tense cat-and-mouse thriller or survival riddle with a ticking deadline and zero wasted motion.',
+    'Tone spark: dark fairytale or urban legend atmosphere in an unforgettable original setting nobody has seen before.',
+)
 STORY_ARCS = (
     ('discovery', 'Open on a contradiction. Let two pieces of evidence change the original explanation and reveal the real cause.'),
     ('relationship', 'Start with an act that strains a relationship. A costly gesture should reveal what the lead values.'),
@@ -415,9 +423,15 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                 world = settings.get('world', 'coast')
                 brief = settings['idea']
                 if not settings['script'] and settings['mode'] != 'anime_drama' and (len(rows) > 1 or not brief.strip()):
-                    direction = STORY_DIRECTIONS.get(world, '')
-                    arc = dict(STORY_ARCS).get(settings.get('arc'), '')
-                    brief = f'{brief}\nDistinct direction for this episode: {direction}\nStory structure: {arc}'
+                    if settings.get('seconds', 120) >= 90 and os.getenv('SHORTFORGE_WRITER') != 'legacy':
+                        idx = rows.index(row) if row in rows else 0
+                        spark = STORY_SPARKS[idx % len(STORY_SPARKS)]
+                        brief = (f'{brief}\n{spark}\nInvent any completely original setting, genre, visual premise, '
+                                 'and character dynamic — never copy canned plots or stock towns.').strip()
+                    else:
+                        direction = STORY_DIRECTIONS.get(world, '')
+                        arc = dict(STORY_ARCS).get(settings.get('arc'), '')
+                        brief = f'{brief}\nDistinct direction for this episode: {direction}\nStory structure: {arc}'
                 past = None
                 needs_story = not manifest.is_file() or repair.is_file()
                 if repair.is_file():

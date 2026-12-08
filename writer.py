@@ -46,7 +46,7 @@ STORY_RULES = '''Write like the reference stories. They are told out loud by one
   floating over everyone's head, a glowing trail everyone leaves, or a colored glow around everyone.
 - Right away give three quick, punchy examples in different spots of town showing how everyone lives with the rule (one short line each, with visible details like signs or actions).
 - Then the exception: what is different about me, and why it matters to me personally.
-- Name the one other important person by name or by what they are to me (Dad, my sister Ava) the first time they
+- Name the one other important person by name or role (my best friend Leo, Mrs. Park, Dad, my sister Ava) the first time they
   appear, and say what they mean to me. Introduce every place before or as I get there.
 - Build a mystery or a goal the viewer wants answered. Plant one clue or object early that pays off later.
 - Move briskly through four to six distinct places; do not linger too long in one spot. Make each transition feel
@@ -71,23 +71,20 @@ STORY_RULES = '''Write like the reference stories. They are told out loud by one
 - Never talk about the story itself: no "the twist", "plot twist", "little did I know" or "this story".
 - Write actions a viewer can SEE: I run, I point, I shout, I freeze, I grab it, I sit down, I shake my head.'''
 
-HIT_HARD = '''Why the best example (the number over every head) hits so hard, and what every story must copy:
-- THE WOUND: the rule makes me believe something painful about myself or someone I love ("Mom left because she
-  saw my number"). That belief shapes my whole life in small specific ways the viewer can see (no bikes, no
-  sleepovers, eating lunch alone).
-- THE RITUAL: the other person does one strange thing again and again that I do not understand (every birthday
-  Dad goes up to the locked attic). Show it early. The truth explains it.
-- THE KEEPSAKE: one ordinary object shown early (the photo on the fridge, an orange hoodie) whose meaning flips
-  at the end.
-- THE WANT: I go looking for something specific because of the wound ("if Mom tells me it wasn't my fault...").
-- THE TRUTH: it uses the rule exactly as stated, proves my painful belief wrong, and reveals that the other person
-  has been quietly carrying something for me out of love. The viewer instantly rereads the whole story.
-- THE LINE: at the reveal, the other person says one short, plain sentence in quotes that breaks your heart
-  ("She held you for one minute. She said you were perfect.").
-- THE CHANGED RITUAL: the last image is the ritual done differently, often in the place from the keepsake (this
-  year Dad doesn't go to the attic; we sit on the porch from her photo). End on a quiet, plain last line, never a
-  moral or a lesson.
-Horror and comedy endings use the same parts: the wound becomes a fear, the truth flips it, the last line bites.'''
+HIT_HARD = '''Why the best reference stories hit so hard — regardless of whether the story is heartbreak, horror, sci-fi mystery, or comedy:
+- THE WOUND / HOOK: the rule makes me believe or want something high-stakes ("everyone thinks my mark means X",
+  "if I pull this off tonight I'll never work again", or "something out there follows red footprints").
+- THE PATTERN (RITUAL): someone (me or the other person) does one strange repeating habit I don't understand yet.
+  Show it early; the twist explains why they really did it.
+- THE KEEPSAKE / OBJECT: one ordinary object shown early (a brass transit key, an apron badge, an old cracked dial)
+  whose meaning flips upside-down at the end.
+- THE WANT: I chase something specific right now because of the rule — no passive moping, active pursuit!
+- THE TRUTH: it uses the rule's EXACT literal words, proves everyone's obvious assumption wrong, and snaps the story
+  into sharp focus — through a hidden sacrifice out of love, a chilling horror betrayal, OR a hilarious ironic catch.
+  The viewer instantly rereads the whole story.
+- THE LINE: at the reveal, someone says one short, plain sentence in quotes that detonates the twist or breaks you.
+- THE FINAL IMAGE: the pattern or object seen differently on the very last beat, landing the gut-punch, chill, or punchline.
+End on one crisp, punchy last line — never a preachy moral or a lesson.'''
 
 TWIST_MECHANISM = '''How every great twist here works: the rule is never broken or bent. The truth is a SECOND, literal reading of
 the rule's own words that was true the whole time and that everyone, including me, read the wrong way.
@@ -244,7 +241,14 @@ def _chat(model, messages, budget, schema, temperature, predict, ctx, think):
     text = ''.join(pieces).strip()
     if think and not text:
         raise ValueError('The model used its whole budget thinking')
-    return json.loads(text) if schema else text
+    if not schema:
+        return text
+    cleaned = re.sub(r'^```(?:json)?\s*|\s*```$', '', text, flags=re.I).strip()
+    try:
+        return json.loads(cleaned)
+    except ValueError:
+        match = re.search(r'\{.*\}', cleaned, re.S)
+        return json.loads(match[0]) if match else json.loads(cleaned)
 
 
 def reference_examples(home=None):
@@ -337,6 +341,23 @@ class Outline(BaseModel):
     beats: Annotated[list[OutlineBeat], Field(min_length=10, max_length=14)]
 
 
+class OutlineScore(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    index: int
+    causal_drive: Annotated[int, Field(ge=1, le=10)]
+    clue_payoff: Annotated[int, Field(ge=1, le=10)]
+    setting_variety: Annotated[int, Field(ge=1, le=10)]
+    impact: Annotated[int, Field(ge=1, le=10)]
+    problem: str = ''
+
+
+class OutlineJudging(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    scores: list[OutlineScore]
+
+
 class ViewerPlace(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
@@ -402,11 +423,16 @@ Everything the twist needs must already be on screen earlier. No new people, obj
 
 
 WORLD_SETTINGS = {
-    'coast': 'A coastal harbor town: storm seawalls, foggy piers, tide locks, fish cannery, cliff steps, lighthouse stair, boatyard.',
-    'alpine': 'A snow-bound alpine valley: cable-car terminal, mountain pass, frozen lake, pine ranger lodge, ice cave, ski workshop.',
-    'metro': 'A neon midnight city: elevated subway platform, wet alley arcades, rooftop greenhouse, late-night diner, archive vault.',
-    'garden': 'A botanical orchard valley: stained-glass greenhouse, creek stone bridge, cider press barn, apiary garden, seed vault.',
-    'orbital': 'A glass sky-ring station: observation dome, hydroponic bay, docking airlock, quiet cargo deck, starlight corridor.',
+    'coast': ('Open creative canvas (light salt/water/harbor mood optional, OR break free into any totally original '
+              'biome, surreal town, era, or fantasy/sci-fi setting nobody has seen before).'),
+    'alpine': ('Open creative canvas (light cold/altitude/night-watch mood optional, OR break free into any totally '
+               'original biome, surreal town, era, or fantasy/sci-fi setting nobody has seen before).'),
+    'metro': ('Open creative canvas (light crowded-city/neon/after-hours mood optional, OR break free into any totally '
+              'original biome, surreal town, era, or fantasy/sci-fi setting nobody has seen before).'),
+    'garden': ('Open creative canvas (light overgrown/desert/biome/living-world mood optional, OR break free into any '
+               'totally original surreal town, era, or fantasy/sci-fi setting nobody has seen before).'),
+    'orbital': ('Open creative canvas (light impossible-sky/astronomy/physics mood optional, OR break free into any '
+                'totally original surreal town, era, or fantasy/sci-fi setting nobody has seen before).'),
 }
 
 
@@ -516,56 +542,51 @@ def anime_problems(p):
 def pitch_round(model, idea, recent, budget, examples, pitched, world='', used_places=(), used_props=()):
     data = chat(model, [
         {'role': 'system', 'content':
-         'You invent viral short animated stories for TikTok and YouTube Shorts, told in first person by a kid or '
-         'teenager. These are the stories to match:\n\n' +
+         'You invent viral short animated stories for TikTok and YouTube Shorts, told in first person by a kid, '
+         'teenager, or young worker. Here are the wildly different viral hits to match in variety and punch:\n\n' +
          '\n\n'.join(f'EXAMPLE {i + 1}: {text}' for i, text in enumerate(examples)) +
-         '\n\nPitch five completely new premises. Each field is ONE short sentence, not a story.\n'
+         '\n\nPitch five RADICALLY DIFFERENT, original premises spanning at least 3 distinct genres/tones '
+         '(e.g. a bittersweet emotional gut-punch, an eerie horror/thriller twist, an ironic dark-comedy backfire, '
+         'a surreal sci-fi/physics riddle, a high-stakes mystery). NEVER repeat the same template 5 times, NEVER '
+         'clone the reference stories, and vary the second person (a boss, rival, sibling, best friend, stranger, '
+         'teacher, neighbor, parent, etc.). Each field is ONE short sentence, not a story.\n'
          '- title: a catchy two-to-four-word title for this story, never "Pitch 1".\n'
-         '- rule: "In this town, ..." ONE simple rule with ONE meaning, no extra conditions or exceptions.\n'
-         '- mark: how the rule shows on people. It must be one of: a short number or word (up to 5 characters) '
-         'floating over every head; a glowing trail of footprints in a color; a colored glow around every person.\n'
-         '- my_exception: what is different about my mark and why it matters to me.\n'
-         '- other_person: one person, named or by relationship (Dad, my sister Ava), and what they mean to me.\n'
-         '- secret: what is going on that I do not understand yet.\n'
-         '- what_they_secretly_gave_up: the real, concrete thing the other person has been giving up or paying for '
-         'me in secret, every day, without telling me: their years, their sleep, their own mark, their dream, their '
-         'safety. Never just "they cared" or "it meant something else".\n'
-         '- proof_i_find: the physical thing I see at the reveal that proves the cost, like a stack of receipts, a '
-         'scar, a number that dropped, a worn-out shoe. It must show on screen.\n'
-         '- everyone_assumes: what my mark seems to mean, the way everyone (and I) read the rule.\n'
-         '- what_it_really_means: the second, literal reading of the rule\'s OWN WORDS that was true all along. '
-         'Reuse the rule\'s key words.\n'
-         '- twist: the truth as it is revealed in the story, so a viewer says "oh, of course".\n'
-         '- ending: the final image or line.\n'
-         '- want: what I want badly, in plain words, and what stands in the way.\n'
-         '- heart: what the story is really about underneath, one feeling or truth the ending makes you feel, like '
-         '"Dad gave up his own happiness so I could keep mine".\n'
-         '- wound: the painful thing the rule makes me believe about myself or someone I love, which the truth '
-         'proves wrong.\n'
-         '- ritual: the strange thing the other person does again and again, which the truth explains.\n'
-         '- keepsake: one ordinary object shown early whose meaning flips at the end.\n'
-         '- line: the short sentence the other person says out loud at the reveal.\n\n' + TWIST_MECHANISM +
+         '- rule: "In this town, ..." ONE wild, specific, unforgettable rule with ONE clear meaning.\n'
+         '- mark: how the rule shows on people on screen (maps to a floating number/word/timer over heads, a glowing '
+         'footprint/shadow trail, or a colored glow/aura around people).\n'
+         '- my_exception: what is weird, dangerous, funny, or tempting about my mark or situation.\n'
+         '- other_person: one other person (any dynamic: best friend, boss, neighbor, rival, sibling, parent, etc.).\n'
+         '- secret: what is really going on behind the scenes that I misunderstand at first.\n'
+         '- what_they_secretly_gave_up: the concrete price, trap, gamble, double life, or consequence at stake (a '
+         'secret debt/sacrifice paid for me, the danger/scheme they hid, or the exhausting catch I accidentally '
+         'signed up for). Never vague platitudes like "they cared".\n'
+         '- proof_i_find: the physical object, sign, badge, scar, or record I see at the reveal that snaps the truth '
+         'into place on screen.\n'
+         '- everyone_assumes: the obvious wrong way everyone (and I) reads the rule.\n'
+         '- what_it_really_means: a SECOND, crystal-clear LITERAL reading of the rule\'s OWN WORDS that was true the '
+         'whole time. Reuse the rule\'s key words.\n'
+         '- twist: the reveal as it lands, so the viewer goes "NO WAY / oh, of course".\n'
+         '- ending: a razor-sharp final image or punchline (devastating, chilling, or hilarious).\n'
+         '- want: my immediate, concrete goal right now.\n'
+         '- heart: what makes the story unforgettable underneath (the emotional sting, dread, or comedic irony).\n'
+         '- wound: the fear, flaw, regret, or wrong belief driving my actions early on.\n'
+         '- ritual: one odd repeating habit or pattern shown early whose real reason the twist exposes.\n'
+         '- keepsake: one ordinary object shown early whose meaning flips upside down at the end.\n'
+         '- line: the short spoken sentence in quotes at the reveal.\n\n' + TWIST_MECHANISM +
          '\n\n' + HIT_HARD + '\n\n'
-         'Make the rule specific, a little out of pocket, and different from footprint colors, kill counts or a '
-         'town in the sky. Keep the cast small: me, one other person, and the town.\n\n'
-         'MAKE EVERY STORY\'S SETTING, OPENING SPOT, AND KEEPSAKE COMPLETELY ORIGINAL: never default to a bakery, '
-         'bus stop, school gate, kitchen table, or attic. Build each premise inside the world_setting given below '
-         'using fresh venues (train platforms, observatories, workshops, piers, greenhouses, arcades, clinics, '
-         'archives, towers) and a keepsake object NOT in already_used_props.\n\n'
-         'Work truth-first, the way the best example was built. For each pitch: (1) start from a hidden truth about '
-         'someone who loves me, something they have quietly carried or done for me; (2) write the rule so its exact '
-         'words are literally true of that truth, while everyone, including me, reads them the obvious wrong way; '
-         '(3) only then write the rest. Before you answer, check each pitch: would a ten-year-old who heard only the '
-         'rule say "oh, of course" at the truth? If the truth needs anything the rule does not say, start over.'},
+         'Do NOT stay boxed inside safe mundane towns — invent ANY era, surreal geography, subculture, profession, '
+         'or bizarre social law (deep-sea outpost, desert salvage rig, cursed theater, neon laundry, sky tram, night '
+         'aquarium, subterranean radio bunker, gravity-inverted canyon, anything!). Keep only 2 talking leads plus '
+         'background townspeople, and never reuse venues or props from already_used_places/props.'},
         {'role': 'user', 'content': json.dumps({
-            'world_setting': WORLD_SETTINGS.get(world, idea or 'Invent a fresh town environment.'),
-            'creative_direction': idea or 'Surprise me.',
+            'creative_direction': idea or 'Surprise me with 5 wildly different, unforgettable original stories.',
+            'optional_mood_hint': WORLD_SETTINGS.get(world, ''),
             'already_made_do_not_repeat': recent,
             'already_pitched_this_time_do_something_different': pitched,
             'already_used_places_do_not_reuse': list(used_places),
             'already_used_props_do_not_reuse': list(used_props),
         }, ensure_ascii=False)},
-    ], budget, required(Pitches.model_json_schema()), temperature=.9, predict=3500, think=True)
+    ], budget, required(Pitches.model_json_schema()), temperature=.95, predict=3500, think=True)
     return Pitches.model_validate(data).pitches
 
 
@@ -576,7 +597,9 @@ BENT = re.compile(r"\b(?:froze|frozen|freez\w*|paus\w*|stops? time|time (?:loop|
 SOFT = re.compile(r"\b(?:just|only|actually|really) (?:means?|meant|shows?|showed)\b|\bnot (?:sadness|anger|"
                   r"bad|danger)\b|\bremember\w*\b", re.I)
 COST = re.compile(r"\b(?:gave|give|giving|gives|traded|trade|trading|paid|pay|paying|sold|sell|selling|took|take|"
-                  r"taking|skipp\w*|lost|los\w*|spent|spend\w*|sacrific\w*|instead of|so (?:that )?I|for me)\b",
+                  r"taking|skipp\w*|lost|los\w*|spent|spend\w*|sacrific\w*|instead of|so (?:that )?I|for me|"
+                  r"hid\w*|trap\w*|stole\w*|faked?|lied|debt\w*|hired|fired|killed?|died|dead|danger|escaped?|"
+                  r"blew|bet|prison|arrest\w*|hunt\w*|target\w*|work(?:ed|ing)|shift|owed|scrub\w*|clean\w*)\b",
                   re.I)
 
 
@@ -628,8 +651,9 @@ def pitch_problems(p):
         problems.append('the truth does not reuse the rule\'s own words')
     if BENT.search(truth):
         problems.append('the truth bends the rule (freezing, pausing, curses or a broken mark)')
-    if not re.search(r'number|digit|word|label|letter|footprint|footstep|trail|glow|aura|light|halo', p.mark, re.I):
-        problems.append('the mark is not a label over the head, a glowing trail or a glow')
+    if not re.search(r'number|digit|word|label|letter|footprint|footstep|trail|glow|aura|light|halo|shadow|'
+                     r'timer|clock|tag|badge|ring|stamp|scar|symbol|sign|colou?r', p.mark, re.I):
+        problems.append('the mark is not a visible label, trail, shadow or glow on people')
     if not all(str(getattr(p, k)).strip() for k in ('wound', 'ritual', 'keepsake', 'line')):
         problems.append('missing a wound, ritual, keepsake or line')
     if len(str(p.what_they_secretly_gave_up).split()) < 5 or not str(p.proof_i_find).strip():
@@ -656,27 +680,21 @@ def judge(model, pitches, budget, anime=None):
     try:
         data = chat(model, [
             {'role': 'system', 'content': ANIME_JUDGE} if anime else {'role': 'system', 'content':
-             'You are a tough story editor for a channel that only posts hits. Score each pitch from 1 to 10. '
+             'You are a tough story editor for a viral animated shorts channel that only posts unforgettable hits '
+             '(heartbreak, horror, sci-fi twists, and ironic comedy equally). Score each pitch from 1 to 10. '
              'one_simple_rule: can a ten-year-old repeat the rule after hearing it once? hook: would you stop '
-             'scrolling? personal_stakes: does the narrator have something real to lose? twist_follows_from_rule: '
-             'is the twist surprising AND explained only by the rule as stated? easy_to_follow: no contradictions, '
-             'no extra rules, no vague magic. meaning: does the ending make you feel the heart, so the story is '
-             'about something? gut_punch: does the truth prove the narrator\'s painful belief wrong and reveal what '
-             'someone quietly did for them, so you reread the whole story in one second and still think about it an '
-             'hour later? Score 9-10 only if it would hit as hard as a kid learning their "one" was their mother dying '
-             'at their birth. Before scoring, check what_it_really_means against the rule word by word: if the truth '
-             'needs anything the rule does not say (time freezing, a second rule, a curse, a broken mark, a new power), '
-             'give twist_follows_from_rule 3 or less and gut_punch 4 or less. Also reject "noble crime / noble liar" '
-             'twists (where everyone assumed someone did X for a bad reason, and they actually did X for charity or '
-             'love—that keeps the same meaning): score those 5 or less on twist_follows_from_rule and gut_punch. '
-             'Then check what_they_secretly_gave_up: gut_punch 8 or more ONLY if the other person paid a real, '
-             'concrete, hidden cost for me (their years, their sleep, their safety, their own mark, their dream) and '
-             'proof_i_find shows it on screen. A soft truth, where the mark just "means something nicer" and nobody '
-             'paid anything, gets gut_punch 4 or less and meaning 5 or less.\n'
-             'SOFT (4): "The blue glow never meant sadness, it just meant Mom was remembering me."\n'
-             'PUNCH (10): "In this town, your shadow shows where you will be in three seconds. Dad\'s shadow always '
-             'walks my route three seconds ahead of me, and the scar on his arm is from the car that should have '
-             'hit me." problem: the biggest weakness in a few words.\n\n' + TWIST_MECHANISM},
+             'scrolling in 2 seconds? personal_stakes: does the narrator have something huge, scary, or hilarious on '
+             'the line? twist_follows_from_rule: is the twist surprising AND explained cleanly by the rule\'s literal '
+             'words? easy_to_follow: no contradictions, no extra rules, no vague magic. meaning: does the ending hit '
+             'emotionally, deliver a genuine chill, or snap shut with wicked ironic wit? gut_punch: would you rewatch '
+             'it immediately or send it to a friend? Score 9-10 for ANY pitch that matches the impact of the best '
+             'viral hits — whether emotional heartbreak, chilling horror reveal, or sharp ironic backfire — ONLY if '
+             'it does NOT bend the rule (time freezing, curses, second rules) and is NOT a weak "noble liar / it just '
+             'meant love" fluff twist. Reward truly original settings and premise variety; penalize boring clones of '
+             '"Dad works overtime for me" if the reveal has no real teeth. problem: the biggest weakness in a few words.'
+             '\nSOFT (4): "The blue glow never meant sadness, it just meant Mom was remembering me."\n'
+             'PUNCH (10): Any twist with real teeth — sacrifice, horror reversal, or ironic trap — proved on screen by '
+             'proof_i_find.\n\n' + TWIST_MECHANISM},
             {'role': 'user', 'content': json.dumps(
                 [dict(index=i, **p.model_dump()) for i, p in enumerate(pitches)], ensure_ascii=False)},
         ], budget, required(Judging.model_json_schema()), temperature=.2, predict=1800, think=True)
@@ -704,11 +722,10 @@ PLAN_RULES = ('Plan the story before anyone writes it. ' + SHAPE + '''
 - Every beat is caused by the beat before it. Never "then I also went to" and never repeat the formula "I go to X
   because...". Show what makes me move and transition in natural action.
 - Keep the rule exactly as stated: never add a second rule. If the pitch has a contradiction, fix it here.
-- Use the pitch's wound, ritual, keepsake and line. Show the wound shaping my life in beat 4 and the ritual before
-  beat 7. The clue is the keepsake or a piece of the ritual. Plant one small, unexplained sign of
-  what_they_secretly_gave_up early (tired eyes, a limp, a number that keeps dropping). At the discovery I see
-  proof_i_find and understand the cost. The reveal beat has the other person say the line.
-  The last beat shows the ritual changed, in a place we have seen, and lands the heart.
+- Use the pitch's wound, ritual, keepsake and line. Show the wound/goal early in beat 4 and the repeating ritual before
+  beat 7. Plant one subtle visual clue of the hidden truth early. At the reveal I see proof_i_find with my own eyes
+  and understand what_they_secretly_gave_up (the real price, trap, or twist); someone says the reveal line.
+  The last beat shows the ritual or keepsake flipped, in a seen place, and lands the heart or punchline.
 
 ''' + HIT_HARD)
 
@@ -767,25 +784,11 @@ def sanitize_outline(data):
     return out
 
 
-def outline(model, premise, budget, anime=None, world='', used_places=()):
-    messages = [{'role': 'system', 'content': PLAN_RULES + (ANIME_PLAN if anime else '')},
-                {'role': 'user', 'content': json.dumps({
-                    **premise.model_dump(),
-                    'world_setting': WORLD_SETTINGS.get(world, ''),
-                    'places_to_avoid_reusing': list(used_places),
-                }, ensure_ascii=False)}]
-    schema = required(Outline.model_json_schema())
-    plan = None
-    for attempt in range(2):
-        try:
-            raw = chat(model, messages, budget, schema, temperature=.55 - .15 * attempt, predict=2800, think=True)
-            plan = Outline.model_validate(sanitize_outline(raw))
-            break
-        except (ValueError, KeyError, TypeError):
-            if attempt:
-                raise
-    problems = outline_problems(plan)
-    if problems:
+def _repair_outline(model, messages, plan, schema, budget):
+    for _ in range(2):
+        problems = outline_problems(plan)
+        if not problems:
+            return plan
         try:
             raw = chat(model, [*messages, {'role': 'assistant', 'content': plan.model_dump_json()},
                                {'role': 'user', 'content': 'Fix these problems in the plan and '
@@ -793,14 +796,80 @@ def outline(model, premise, budget, anime=None, world='', used_places=()):
                        budget, schema, temperature=.4, predict=2800)
             fixed = Outline.model_validate(sanitize_outline(raw))
         except (ValueError, KeyError, TypeError):
-            fixed = plan
-        if len(outline_problems(fixed)) < len(problems):
-            plan = fixed
+            break
+        if len(outline_problems(fixed)) >= len(problems):
+            break
+        plan = fixed
     return plan
 
 
+def judge_outlines(model, plans, premise, budget, anime=None):
+    """Weigh competing beat outlines cold with reasoning and pick the strongest causal arc."""
+    if len(plans) == 1:
+        return plans[0]
+    try:
+        data = chat(model, [
+            {'role': 'system', 'content':
+             'You are a sharp story architect weighing competing beat-by-beat outlines for the same premise. '
+             'Score each outline 1 to 10 on: causal_drive (every move forced by what just happened, zero filler), '
+             'clue_payoff (the clue is planted invisibly early and detonates cleanly at the twist), setting_variety '
+             '(4 to 6 vivid, visually distinct places instead of generic stops), and impact (depth, meaning, '
+             'emotional gut-punch, chill, or comedic punchline). Pick the outline that will make viewers stay until '
+             'the last second.'},
+            {'role': 'user', 'content': json.dumps({
+                'premise': premise.model_dump(),
+                'outlines': [dict(index=i, **p.model_dump()) for i, p in enumerate(plans)],
+            }, ensure_ascii=False)},
+        ], budget, required(OutlineJudging.model_json_schema()), temperature=.2, predict=1400, think=True)
+        scores = OutlineJudging.model_validate(data).scores
+    except (ValueError, KeyError, TypeError):
+        return min(plans, key=lambda p: len(outline_problems(p)))
+    total = {
+        s.index: 2 * s.causal_drive + 2 * s.clue_payoff + s.setting_variety + 3 * s.impact
+        - 12 * len(outline_problems(plans[s.index]))
+        for s in scores if 0 <= s.index < len(plans)
+    }
+    if not total:
+        return min(plans, key=lambda p: len(outline_problems(p)))
+    return plans[max(total, key=total.get)]
+
+
+def outline(model, premise, budget, anime=None, world='', used_places=(), candidates=2):
+    schema = required(Outline.model_json_schema())
+    plans = []
+    avoid_places = list(used_places)
+    angles = (
+        'Build a tight causal route prioritizing vivid visual clues and relentless momentum.',
+        'Build a BOLDLY DIFFERENT route: invent distinct venues from round 1 and push a deeper emotional/dramatic '
+        'or sharper ironic escalation.',
+    )
+    for idx in range(max(1, candidates)):
+        messages = [{'role': 'system', 'content': PLAN_RULES + (ANIME_PLAN if anime else '')},
+                    {'role': 'user', 'content': json.dumps({
+                        **premise.model_dump(),
+                        'world_setting': WORLD_SETTINGS.get(world, ''),
+                        'places_to_avoid_reusing': avoid_places,
+                        'structural_approach': angles[idx % len(angles)],
+                    }, ensure_ascii=False)}]
+        plan = None
+        for attempt in range(2):
+            try:
+                temp = (.55 if idx == 0 else .80) - .15 * attempt
+                raw = chat(model, messages, budget, schema, temperature=temp, predict=2800, think=True)
+                plan = Outline.model_validate(sanitize_outline(raw))
+                break
+            except (ValueError, KeyError, TypeError):
+                if attempt and not plans:
+                    raise
+        if plan is not None:
+            plan = _repair_outline(model, messages, plan, schema, budget)
+            plans.append(plan)
+            avoid_places = list(dict.fromkeys([*avoid_places, *(b.place for b in plan.beats)]))[-30:]
+    return judge_outlines(model, plans, premise, budget, anime=anime)
+
+
 def word_target(seconds):
-    return round(seconds * 3.72)  # narration at 1.20x with tight cuts, safely clearing 0.90*duration floor
+    return round(seconds * 3.82)  # narration at 1.20x with tight cuts, safely clearing 0.90*duration floor on pass 1
 
 
 def write_script(model, premise, plan, seconds, budget, examples, anime=None):
@@ -817,10 +886,10 @@ def write_script(model, premise, plan, seconds, budget, examples, anime=None):
          'saw or grabbed—vary transitions instead of repeating "I go/run to X because...". When the clue first '
          'appears, describe it clearly and show where I find or get it (never pull a receipt or note "from my '
          'pocket" unless an earlier line showed me grabbing or receiving it). Say what I '
-         'want early. Show the wound in small specific things I do or cannot do. Show the ritual before the '
-         'middle. At the reveal I see proof_i_find with my own eyes and finally get what_they_secretly_gave_up for me; '
-         'then the other person says the line in quotes. The last two sentences show the ritual '
-         'changed, so the viewer FEELS the heart through what we do and say. Never write the heart, or any life '
+         'want early. Show the wound/flaw in specific actions. Show the repeating ritual before the middle. At the reveal '
+         'I see proof_i_find with my own eyes and grasp the real stakes or twist (what_they_secretly_gave_up); then the '
+         'line is spoken in quotes. The last two sentences flip the ritual or keepsake, so the viewer FEELS the impact '
+         '(heartbreak, dread, or ironic punchline) through action and image. Never write the heart or any life '
          'lesson, as a sentence: the last line is something I see, do or say. Say each thing ONCE: never repeat a '
          'phrase or a description. Show the truth through what we find, do and say; never explain it with "the rule '
          'says". Never reuse objects, places or lines from the example stories or rules (no attic, porch photo, '
@@ -980,7 +1049,7 @@ EXAMPLE_GRAMS = None
 # The birthday story's wound details, which drafts paraphrase past the five-word check ("I avoid bikes and eat lunch
 # alone" in story eight).
 SIGNATURE = re.compile(r"\b(?:no|avoid\w*|never ride|without) (?:\w+ )?bikes?\b|\bsleepovers?\b|\b(?:eat|ate|eating) "
-                       r"(?:my )?lunch alone\b", re.I)
+                       r"(?:my )?lunch alone\b|\bporch from her photo\b", re.I)
 
 
 def grams(text, size=5):
@@ -1094,10 +1163,10 @@ def revise(model, script, plan, problems, seconds, budget):
 
 def fit_length(model, script, seconds, budget):
     words = word_target(seconds)
-    min_words = words * (.94 if seconds >= 120 else .85)
-    max_words = words * 1.15
+    min_words = words * (.95 if seconds >= 120 else .85)
+    max_words = words * 1.14
     best = script
-    for _ in range(3):  # say how far off it is; one pass often barely moves
+    for _ in range(4):  # say how far off it is; keep resizing until comfortably inside the safe TTS window
         count = len(best.split())
         if min_words <= count <= max_words:
             break
@@ -1172,7 +1241,7 @@ def split_beats(script, seconds):
             words = words[len(head):]
         if words:
             pieces.append(' '.join(words))
-    limit = 38
+    limit = 39
     target = min(limit, max(round(seconds / 3.2), 14))
     beats = list(pieces)
     # Deduplicate identical short lines deterministically so Episode.check_coverage never rejects them.
@@ -1203,6 +1272,14 @@ def split_beats(script, seconds):
         if best is None:
             break
         beats[best:best + 2] = [beats[best] + ' ' + beats[best + 1]]
+    while len(beats) > limit:
+        lengths = [len(b.split()) for b in beats]
+        candidates = [i for i in range(len(beats) - 1)
+                      if lengths[i] + lengths[i + 1] <= 29 and len(beats[i]) + 1 + len(beats[i + 1]) <= 188]
+        best = min(candidates, key=lambda i: lengths[i] + lengths[i + 1], default=None)
+        if best is None:
+            break
+        beats[best:best + 2] = [beats[best] + ' ' + beats[best + 1]]
     if len(beats) > limit:
         raise StoryValidationError(f'The story needs {len(beats)} shots. Shorten it to fit {limit}.')
     return beats
@@ -1224,17 +1301,22 @@ def produce(model, script, premise, budget, places=(), anime=None, world='', use
          'what they are called in the story, like Dad or Ava.\n'
          '- rule shows the town rule on screen. kind label floats text over heads: text is up to 7 capital letters '
          'or digits, like 0, 1, 3D, LIAR, 99%, SILENT. kind trail leaves glowing footprints in the color. kind aura puts a '
-         'colored glow around each person. crowd is what ordinary townspeople show, left is the narrator, right is '
-         'the other person, changed is what the twist reveals when that person\'s mark changes.\n'
-         '- cast_look gives the two people different silhouettes and jacket colors.\n'
+         'colored glow around each person. Valid colors: red, blue, green, gold, yellow, orange, pink, cyan, white, '
+         'violet, black — ALWAYS match the EXACT color word named in the story (e.g. if the story says yellow glow, '
+         'use yellow, never red!). crowd is what ordinary townspeople show, left is the narrator, right is '
+         'the other person, changed is what the twist reveals when someone\'s mark changes.\n'
+         '- cast_look gives the two people contrasting silhouettes (curls, cap, swept, long, beanie, ponytail, hood, '
+         'bun, bob, mohawk, fedora, spiky) and contrasting jacket colors suited to their personalities.\n'
          '- sets are the four to six main places in the story, in story order, slots set_1 upward. Invent each one for '
          'this story and its world, the way a film would scout it (a scrapyard, an armory, a frozen lake, a rooftop '
          'garden), never a generic street, bus stop or porch unless the story happens there. Never reuse place names '
          'from already_used_places_do_not_reuse. Pick interior or '
          'exterior, vary floor, wall color, backdrop and mood across sets, and choose 5 to 9 pieces that make each '
-         'spot instantly recognizable. Put the most important piece at center or back_center. Pieces '
-         'with words (signpost, shop, boxes, front_desk) can carry short capital text. Every set must look '
-         'different from the others.\n'
+         'spot instantly recognizable. You may use classic block pieces (table, bench, tree, streetlamp, window, door...) '
+         'OR INVENT ANY bespoke snake_case piece specific to this story (e.g. grand_piano, coral_tank, subway_turnstile, '
+         'lighthouse_lens, ramen_cart, arcade_cabinet, clockwork_gear, pottery_kiln, neon_sign, telescope_array). '
+         'Put the most important piece at center or back_center. Pieces with words can carry short capital text. '
+         'Every set must look distinct.\n'
          '- hero_prop is the one small object the story turns on, something never reused from already_used_props.' +
          (ANIME_PRODUCE if anime else '')},
         {'role': 'user', 'content': json.dumps({'premise': premise.model_dump(), 'story': script,
@@ -1245,16 +1327,23 @@ def produce(model, script, premise, budget, places=(), anime=None, world='', use
                                                 'already_used_props_do_not_reuse': list(used_props)},
                                                ensure_ascii=False)},
     ], budget, Production.model_json_schema(), temperature=.5, predict=3600)
-    return Production.model_validate(sanitize_production(data, 'a glow around everyone' if anime else
-                                                         f'{premise.rule} {premise.mark}'))
+    return Production.model_validate(sanitize_production(
+        data, 'a glow around everyone' if anime else f'{premise.rule} {premise.mark}',
+        script=script, premise=premise))
 
 
 def caps(value, limit, allowed=r"[^A-Z0-9 '!?&.-]"):
     return re.sub(allowed, '', str(value or '').upper())[:limit].strip()
 
 
-FILLERS = {'interior': ('rug', 'floor_lamp', 'picture_frame'), 'exterior': ('tree', 'bush', 'streetlamp')}
-ROOM_FILLERS = (  # what fills out a room or a yard of this kind, so an armory never gets a rug and a floor lamp
+FILLERS = {'interior': ('floor_lamp', 'crate', 'pillar'), 'exterior': ('streetlamp', 'signpost', 'rock')}
+ROOM_FILLERS = (  # what fills out a room or yard when extra background is needed
+    (r'desert|dune|oasis|canyon|mesa|badland|quarry', ('rock', 'signpost', 'lantern')),
+    (r'neon|arcade|night market|cyber|ramen|retro|jazz', ('neon_sign', 'streetlamp', 'bar_counter')),
+    (r'harbou?r|dock|pier|shipyard|wharf|lighthouse|ferry', ('lantern', 'barrel', 'boat')),
+    (r'observatory|planetarium|radio|radar|clock|tower|lab', ('gear_wheel', 'control_panel', 'hourglass')),
+    (r'stage|theater|concert|piano|music|studio', ('piano', 'stage_mic', 'mirror')),
+    (r'greenhouse|aquarium|reef|coral|gardens?', ('aquarium', 'potted_plant', 'gazebo')),
     (r'armou?ry|arsenal|dojo|temple|shrine|castle|throne|arena|guild|barracks|great hall|training|keep\b|chapel|'
      r'fortress|palace|vault', ('pillar', 'banner', 'lantern')),
     (r'basement|cellar|garage|workshop|storage|bunker|boiler|shed|warehouse|factory', ('boxes', 'crate', 'barrel')),
@@ -1413,7 +1502,7 @@ def dress_sets(sets):
                 piece['spot'] = spot
             pieces = main + rest
         for kind in fillers(name, story_set.get('kind')):
-            if len(pieces) >= 5:
+            if len(pieces) >= 4:
                 break
             if kind not in have:
                 pieces.append({'kind': kind, 'spot': '', 'color': 'wood', 'text': ''})
@@ -1424,8 +1513,10 @@ def dress_sets(sets):
             taken.add(piece['spot'])
         story_set['pieces'] = pieces[:12]
     return sets
-SILHOUETTES = ('curls', 'cap', 'swept', 'long')
-JACKETS = ('red', 'slate', 'green', 'cream', 'brass', 'paint', 'wood')
+SILHOUETTES = ('curls', 'cap', 'swept', 'long', 'beanie', 'ponytail', 'hood', 'bun', 'bob',
+               'mohawk', 'fedora', 'spiky')
+JACKETS = ('red', 'slate', 'green', 'cream', 'brass', 'paint', 'wood', 'navy', 'purple',
+           'orange', 'teal', 'coral', 'charcoal', 'gold')
 
 
 def rule_kind(text):
@@ -1442,34 +1533,47 @@ def rule_kind(text):
 
 
 BACKDROPS = (
+    ('desert', r'desert|dune|oasis|sandstone|cactus|caravan|mesa|mirage'),
+    ('canyon', r'canyon|gorge|mesa|badland|quarry|red rock|chasm'),
+    ('neon', r'neon|arcade|cyber|night market|nightmarket|billboard|club|ramen|retro'),
+    ('harbor', r'harbou?r|dock|pier|shipyard|wharf|cannery|lighthouse|ferry'),
+    ('forest_mist', r'ancient woods|redwood|bamboo|deep forest|mist|swamp|marsh|grove'),
     ('yard', r'scrap|junk|salvage|dump|landfill|factory|industrial|construction'),
     ('ruins', r'battle|ruin|crater|wreck|monster|destroy|attack|war\b|aftermath|rubble'),
     ('walls', r'armou?ry|castle|fortress|gate|training|arena|dojo|barracks|keep\b|courtyard|academy|guild|temple|'
               r'shrine|palace'),
-    ('mountains', r'mountain|peak|cliff|summit|pass\b|canyon|ridge'),
-    ('sea', r'beach|sea|ocean|harbou?r|pier|dock|shore|coast'),
-    ('trees', r'forest|wood|park|trail|camp|lake|river|grove|garden'),
-    ('hills', r'farm|field|hill|meadow|valley|ranch'),
-    ('city', r'city|downtown|metro|skyscraper|office|tower|alley|subway|mall|market|plaza|square|station|school'),
+    ('mountains', r'mountain|peak|cliff|summit|pass\b|ridge|volcano|glacier|observatory'),
+    ('sea', r'beach|sea|ocean|shore|coast|island|coral|tide'),
+    ('trees', r'forest|wood|park|trail|camp|lake|river|garden|orchard'),
+    ('hills', r'farm|field|hill|meadow|valley|ranch|windmill'),
+    ('city', r'city|downtown|metro|skyscraper|office|tower|alley|subway|mall|market|plaza|square|station|school|depot'),
     ('houses', r'street|road|house|home|porch|front yard|backyard|back yard|neighbo|lawn|driveway|suburb|block|bus stop|village|lane'),
 )
 
 
-def backdrop_for(name, given=None):
-    """The horizon behind an outdoor set comes from what the place is. A row of houses only stands behind a home
-    street; a scrapyard gets fences and a crane, a battle spot ruins, an academy its walls."""
-    found = next((kind for kind, pattern in BACKDROPS if re.search(pattern, name)), None)
-    if found:
-        return found
-    return given if given and given not in ('houses', 'none') else 'city' if 'town' in name else 'hills'
+def backdrop_for(name, current=''):
+    """Give an outdoor set a skyline that matches what the place actually is."""
+    text = str(name or '').casefold()
+    for kind, pattern in BACKDROPS:
+        if re.search(pattern, text):
+            return kind
+    if current and current != 'none':
+        return current
+    return 'city'
+
+
+def sanitize_piece_kind(value):
+    slug = re.sub(r'[^a-z0-9_]+', '_', str(value or '').strip().casefold()).strip('_')[:32]
+    return slug if len(slug) >= 2 else ''
 
 
 def sanitize_sets(sets):
-    """Number the sets, repair small slips, give exteriors a backdrop that fits the name and dress each one."""
-    valid_pieces = set(get_args(KitPiece))
+    """Number the sets, repair small slips, preserve bespoke piece names, dress each set and give fitting backdrops."""
     valid_colors = set(get_args(KitColor))
     valid_floors = {'wood', 'tile', 'carpet', 'grass', 'street', 'sand', 'snow', 'stone', 'dirt', 'concrete'}
     valid_moods = {'warm', 'cool', 'neon', 'pastel', 'gloomy'}
+    valid_backdrops = {'houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains',
+                       'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'none'}
     sets = [dict(item) for item in sets if isinstance(item, dict)]
     for i, story_set in enumerate(sets):
         story_set['slot'] = f'set_{i + 1}'
@@ -1482,15 +1586,22 @@ def sanitize_sets(sets):
             story_set['walls'] = 'cream'
         if story_set.get('mood') not in valid_moods:
             story_set['mood'] = 'warm'
-        if story_set.get('backdrop') not in {'houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains', 'none'}:
+        if story_set.get('backdrop') not in valid_backdrops:
             story_set['backdrop'] = 'none' if kind == 'interior' else 'city'
-        pieces = [dict(p) for p in (story_set.get('pieces') or []) if isinstance(p, dict) and p.get('kind') in valid_pieces]
-        for piece in pieces:
+        pieces = []
+        for raw_piece in (story_set.get('pieces') or []):
+            if not isinstance(raw_piece, dict):
+                continue
+            cleaned_kind = sanitize_piece_kind(raw_piece.get('kind'))
+            if not cleaned_kind:
+                continue
+            piece = dict(raw_piece, kind=cleaned_kind)
             piece['text'] = caps(piece.get('text'), 12)
             if piece.get('color') not in valid_colors:
                 piece['color'] = 'wood'
             if piece.get('spot') not in SPOT_ORDER:
                 piece['spot'] = ''
+            pieces.append(piece)
         while len(pieces) < 3:
             pieces.append({'kind': FILLERS[kind][len(pieces)], 'spot': ('back_left', 'back_right', 'mid_left')[len(pieces)],
                            'color': 'wood', 'text': ''})
@@ -1529,17 +1640,111 @@ def sanitize_sets(sets):
     return sets
 
 
-def sanitize_production(data, rule_text=''):
-    """Repair the small format slips a local model makes so one good design is never thrown away."""
+COLOR_ALIASES = {
+    'red': 'red', 'crimson': 'red', 'scarlet': 'red', 'ruby': 'red',
+    'blue': 'blue', 'cobalt': 'blue', 'sapphire': 'blue',
+    'green': 'green', 'emerald': 'green', 'lime': 'green', 'mint': 'green',
+    'gold': 'gold', 'golden': 'gold', 'amber': 'gold', 'bronze': 'gold',
+    'yellow': 'yellow',
+    'orange': 'orange', 'tangerine': 'orange',
+    'pink': 'pink', 'rose': 'pink', 'magenta': 'pink',
+    'cyan': 'cyan', 'aqua': 'cyan', 'teal': 'cyan', 'turquoise': 'cyan', 'sky': 'cyan',
+    'white': 'white', 'silver': 'white', 'grey': 'white', 'gray': 'white', 'pale': 'white',
+    'violet': 'violet', 'purple': 'violet', 'lavender': 'violet', 'lilac': 'violet', 'indigo': 'violet',
+    'black': 'black', 'dark': 'black', 'void': 'black', 'shadow': 'black', 'empty': 'black',
+}
+COLOR_WORD_RE = re.compile(r'\b(' + '|'.join(sorted(COLOR_ALIASES, key=len, reverse=True)) + r')\b', re.I)
+GLOW_WORD_RE = re.compile(r'\b(?:glow\w*|aura|halo|light\w*|flicker\w*|shine\w*|footprints?|footsteps?|'
+                          r'trails?|steps?|mark|color)\b', re.I)
+
+
+def _norm_rule_color(value, default='white'):
+    key = str(value or '').strip().casefold()
+    return COLOR_ALIASES.get(key, default)
+
+
+def sync_rule_colors(rule, script='', premise=None, lead='', other=''):
+    """Align on-screen aura/trail/mark colors with the exact color words spoken in the story."""
+    if not script and not premise:
+        return
+    if rule.get('kind') == 'label' and not GLOW_WORD_RE.search(f'{script} {getattr(premise, "mark", "")}'):
+        return
+    other_words = [re.escape(w) for w in re.findall(r'[A-Za-z]{2,}', str(other or ''))
+                   if w.casefold() not in ('the', 'my', 'his', 'her', 'our', 'and', 'friend', 'best')]
+    other_pat = '|'.join([*other_words, 'dad', 'mom', 'mother', 'father', 'brother', 'sister',
+                          'grandma', 'grandpa', 'he', 'him', 'his', 'she', 'her'])
+    other_re = re.compile(rf'\b(?:{other_pat})\b', re.I)
+    self_re = re.compile(r"\b(?:I|I'm|I've|me|my|mine)\b", re.I)
+    crowd_re = re.compile(r'\b(?:everyone|town|most people|ordinary people|crowd|all of them)\b', re.I)
+    flip_re = re.compile(r'\b(?:turn(?:s|ed)?|chang\w*|shift\w*|fade\w*|steadi\w*|steadies|becom\w*|actually|really)\b', re.I)
+    sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+', str(script or '')) if s.strip()]
+    right_colors, left_colors, crowd_colors = [], [], []
+    last_owner = None
+    for idx, sent in enumerate(sentences):
+        low = sent.casefold()
+        found = [COLOR_ALIASES[m.casefold()] for m in COLOR_WORD_RE.findall(low) if m.casefold() in COLOR_ALIASES]
+        if not found or not GLOW_WORD_RE.search(low):
+            if other_re.search(sent):
+                last_owner = 'right'
+            elif crowd_re.search(sent):
+                last_owner = 'crowd'
+            elif self_re.search(sent):
+                last_owner = 'left'
+            continue
+        has_other = bool(other_re.search(sent))
+        has_crowd = bool(crowd_re.search(sent))
+        has_self = bool(self_re.search(sent))
+        for col in found:
+            # Phrases like "his yellow glow steadies against my blue" assign the first color to him and second to me
+            pos = low.find(col) if col in low else 0
+            near_other = bool(other_re.search(sent[max(0, pos - 24):pos + 24]))
+            near_self = bool(re.search(r"\bmy\b|\bI\b", sent[max(0, pos - 20):pos + 10], re.I))
+            if near_other and not near_self:
+                right_colors.append((idx, col, bool(flip_re.search(sent))))
+                last_owner = 'right'
+            elif near_self and not near_other:
+                left_colors.append((idx, col, bool(flip_re.search(sent))))
+                last_owner = 'left'
+            elif has_other and not has_crowd:
+                right_colors.append((idx, col, bool(flip_re.search(sent))))
+                last_owner = 'right'
+            elif has_crowd and not has_self:
+                crowd_colors.append(col)
+                last_owner = 'crowd'
+            elif has_self and last_owner == 'right' and re.search(r'\b(?:that|the) ' + re.escape(col), low):
+                right_colors.append((idx, col, bool(flip_re.search(sent))))
+            elif has_self:
+                left_colors.append((idx, col, bool(flip_re.search(sent))))
+                last_owner = 'left'
+            elif last_owner == 'right':
+                right_colors.append((idx, col, bool(flip_re.search(sent))))
+    if left_colors:
+        rule['left']['color'] = left_colors[0][1]
+    if right_colors:
+        rule['right']['color'] = right_colors[0][1]
+    if crowd_colors:
+        rule['crowd']['color'] = crowd_colors[0]
+    late_cut = max(1, len(sentences) * 3 // 5)
+    changed_color = next((c for idx, c, flipped in reversed(right_colors)
+                          if idx >= late_cut and flipped and c != rule['right']['color']), None)
+    if not changed_color:
+        changed_color = next((c for idx, c, flipped in reversed(left_colors)
+                              if idx >= late_cut and flipped and c != rule['left']['color']), None)
+    if changed_color and isinstance(rule.get('changed'), dict):
+        rule['changed']['color'] = changed_color
+
+
+def sanitize_production(data, rule_text='', script='', premise=None):
+    """Repair small format slips and lock on-screen rule colors to the colors spoken in the story."""
     if not isinstance(data, dict):
         data = {}
     rule = data.get('rule') or {}
-    valid_rule_colors = {'red', 'blue', 'green', 'gold', 'white', 'violet', 'black'}
+    valid_rule_colors = {'red', 'blue', 'green', 'gold', 'yellow', 'orange', 'pink', 'cyan', 'white', 'violet', 'black'}
     for key in ('left', 'right', 'crowd', 'changed'):
         if isinstance(rule.get(key), dict):
             rule[key]['text'] = caps(rule[key].get('text'), 7, r'[^A-Z0-9?!+%:.-]')
-            if rule[key].get('color') not in valid_rule_colors:
-                rule[key]['color'] = 'white'
+            norm = _norm_rule_color(rule[key].get('color'), '')
+            rule[key]['color'] = norm if norm in valid_rule_colors else 'white'
     for key in ('left', 'right', 'crowd'):
         if not isinstance(rule.get(key), dict):
             rule[key] = {'text': '?', 'color': 'white'}
@@ -1553,6 +1758,7 @@ def sanitize_production(data, rule_text=''):
         for key in ('left', 'right', 'crowd'):
             if isinstance(rule.get(key), dict) and not rule[key]['text']:
                 rule[key]['text'] = fallback
+    sync_rule_colors(rule, script, premise, data.get('lead', ''), data.get('other', ''))
     data['rule'] = rule
     sets = list(data.get('sets') or [])
     while len(sets) < 4:
@@ -1633,7 +1839,8 @@ class SetIdea(BaseModel):
     floor: Literal['wood', 'tile', 'carpet', 'grass', 'street', 'sand', 'snow', 'stone', 'dirt', 'concrete']
     walls: Literal['white', 'cream', 'gray', 'black', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'navy',
                    'purple', 'pink', 'brown', 'wood', 'gold']
-    backdrop: Literal['houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains', 'none']
+    backdrop: Literal['houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains',
+                      'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'none']
     mood: Literal['warm', 'cool', 'neon', 'pastel', 'gloomy']
     pieces: Annotated[list[SetPiece], Field(min_length=3, max_length=8)]
 
@@ -1750,9 +1957,9 @@ Design the {wanted} sets of the film's scene list, so the picture keeps moving l
 - Sets in the same place are different parts or angles of it (the kitchen table, then the kitchen window) and
   keep that place's floor and walls, so it reads as one location.
 - name says exactly where we are, like "Dad's workbench" or "Bus stop on Maple Street".
-- pieces: 4 to 7 block-kit pieces that make the spot instantly recognizable and show what the lines describe,
-  the most important one at center or back_center. Pieces with words (signpost, shop, boxes, front_desk, gate,
-  banner, chalkboard) can carry short capital text.
+- pieces: 4 to 9 story-specific objects (standard names OR ANY bespoke snake_case object this spot calls for,
+  like coral_tank, subway_turnstile, ramen_cart, grand_piano, pottery_kiln, arcade_cabinet, lighthouse_lens,
+  telescope_array, printing_press, windmill), the most important one at center or back_center. Pieces with words can carry short capital text.
 - Use pieces that ARE the place: a scrapyard is scrap_pile, tire_stack, barrel; an armory weapon_rack, pillar,
   banner; a training ground training_dummy, weapon_rack; a forge forge, anvil; a battle spot rubble, stone_wall; a
   gate or fortress gate, stone_wall, banner; a shrine torii_gate, lantern, cherry_tree; a classroom chalkboard,
@@ -2124,7 +2331,9 @@ def match_lines(shots, production, prop_ready):
         number = re.search(r'\b\d{1,3}\b', text) or re.search(r'\b(' + '|'.join(NUMBER_WORDS) + r')\b', text, re.I)
         mark = (number[0] if number and number[0].isdigit() else NUMBER_WORDS.get(number[1].casefold(), '')
                 if number else '') if rule.kind == 'label' else ''
-        b['featured'] = (mark or (rule.crowd.text if rule.kind == 'label' else ''))[:7].upper()
+        color_hit = COLOR_WORD_RE.search(text) if rule.kind in ('aura', 'trail') and GLOW_WORD_RE.search(text) else None
+        color_mark = COLOR_ALIASES.get(color_hit[1].casefold(), '').upper() if color_hit else ''
+        b['featured'] = (mark or color_mark or (rule.crowd.text if rule.kind == 'label' else ''))[:7].upper()
         b['cast'], shot['actor'] = 'left', 'left'
         shot['camera'] = 'left' if shot['camera'] in ('shoulder', 'two', 'insert', 'follow') else shot['camera']
         b['crowd'] = max(b['crowd'], 2) if shot['camera'] in ('wide', 'low', 'overhead') else 0
@@ -2192,14 +2401,30 @@ def match_lines(shots, production, prop_ready):
 def show_rule(shots, production):
     """The town rule stays visible on everyone, like the references. Only the twist section may change a mark.
 
-    Storyboard models hide the mark on most shots "to avoid spoilers", which leaves the rule invisible.
+    Storyboard models hide the mark on most shots "to avoid spoilers", which leaves the rule invisible, or
+    omit the reveal-shot change cleanly when `production.rule.changed` differs from the start state.
     """
     twist_from = int(len(shots) * .65)
-    can_change = bool(production.rule and production.rule.changed)
+    rule = production.rule
+    can_change = bool(rule and rule.changed)
     for i, shot in enumerate(shots):
         state = shot['blocking'].get('rule', 'shown')
         if state == 'hidden' or state == 'changed' and (i < twist_from or not can_change):
             shot['blocking']['rule'] = 'shown'
+    if can_change and not any(s['blocking'].get('rule') == 'changed' for s in shots[twist_from:]):
+        differs_left = (rule.changed.color != rule.left.color or rule.changed.text != rule.left.text)
+        differs_right = (rule.changed.color != rule.right.color or rule.changed.text != rule.right.text)
+        if differs_left or differs_right:
+            target = next((s for s in reversed(shots[twist_from:-1])
+                           if rule.changed.color in s['text'].casefold() or
+                           (rule.changed.text and rule.changed.text in s['text'].upper()) or
+                           '"' in plain(s['text'])), None)
+            if target:
+                target['blocking']['rule'] = 'changed'
+                if not differs_left and differs_right and target['blocking']['cast'] in ('right', 'both'):
+                    target['actor'] = 'right'
+                elif not differs_right and differs_left and target['blocking']['cast'] in ('left', 'both'):
+                    target['actor'] = 'left'
 
 
 HANDLING_LIMITS = {'pick_up': 1, 'set_down': 1, 'give': 1, 'carry': 2, 'press': 1}
@@ -2440,12 +2665,13 @@ def stage_story(model, mode, script, premise, production, seconds, history, budg
         design = design_any_prop(production.hero_prop.name[:44], production.hero_prop.looks_like)
     try:
         design = design or design_episode(ART_MODEL, world, script, None, production.hero_prop.model_dump(), history,
-                                budget, hero_prop=production.hero_prop.name[:44])
+                                          budget, hero_prop=production.hero_prop.name[:44],
+                                          scene_locations=[s.slot for s in production.sets[:5]])
     except (OSError, RuntimeError):
         design = None
     design = design or design_any_prop(production.hero_prop.name[:44], production.hero_prop.looks_like)
     if design:
-        design = ArtDirection(props=design.props[:1], sets=[])
+        design = ArtDirection(props=design.props[:1], sets=design.sets[:4])
     beats = split_beats(script, seconds)
     say(f'Breaking {len(beats)} lines into a scene list of {sets_wanted(beats)}+ sets')
     production = break_into_sets(model, beats, production, budget, anime, say)
@@ -2479,6 +2705,9 @@ def stage_story(model, mode, script, premise, production, seconds, history, budg
     except (ValueError, KeyError, TypeError) as error:
         say(f'Shot check skipped · {str(error)[:100]}')
     enforce_coverage(shots)
+    used_locs = {s['blocking']['location'] for s in shots}
+    if design and any(d.location not in used_locs for d in design.sets):
+        design = ArtDirection(props=design.props[:1], sets=[d for d in design.sets if d.location in used_locs])
     data = {'version': 2, 'title': production.title[:44] or premise.title[:44], 'logline': production.logline[:200]
             if len(production.logline) >= 12 else premise.rule[:200], 'mode': mode, 'setting': world, 'seed': 0,
             'left': lead[:44], 'right': other[:44], 'shots': shots,
@@ -2511,7 +2740,8 @@ def restage(model, report, mode, seconds, history, budget, world, notify=None):
     say = notify or (lambda message: None)
     premise = Pitch.model_validate(report['premise'])
     production = Production.model_validate(sanitize_production(dict(report['production']),
-                                                               f'{premise.rule} {premise.mark}'))
+                                                               f'{premise.rule} {premise.mark}',
+                                                               script=report['script'], premise=premise))
     return stage_story(model, mode, report['script'], premise, production, seconds, history, budget, world, say,
                        anime_source(mode, report.get('inspired_by') and f"Anime: {report['inspired_by']}"))
 
@@ -2525,7 +2755,7 @@ def generate_story_first(model, mode, idea, seconds, history, budget, world, not
     say(f'Pitching about ten {anime + "-inspired power stories" if anime else chr(34) + "In this town" + chr(34) + " premises"}'
         f' with {creative} and picking the strongest')
     premise = pitch(creative, idea, history, budget, examples, judge_model=model, anime=anime, world=world)
-    say(f'Outlining {premise.title} beat by beat')
+    say(f'Outlining & weighing 2 story plans for {premise.title}')
     plan = outline(model, premise, budget, anime=anime, world=world, used_places=used_places)
     say('Writing the full story from the outline')
     script = write_script(creative, premise, plan, seconds, budget, examples, anime=anime)
@@ -2567,7 +2797,8 @@ def generate_story_first(model, mode, idea, seconds, history, budget, world, not
                     'title': premise.title, 'logline': premise.rule, 'lead': 'Me',
                     'other': premise.other_person.split(',')[0][:30], 'sets': fallback_sets,
                     'hero_prop': {'name': premise.keepsake or 'keepsake', 'looks_like': premise.keepsake or 'small token'},
-                }, 'a glow around everyone' if anime else f'{premise.rule} {premise.mark}'))
+                }, 'a glow around everyone' if anime else f'{premise.rule} {premise.mark}',
+                    script=script, premise=premise))
     episode = stage_story(model, mode, script, premise, production, seconds, history, budget, world, say,
                           anime)
     report = originality(episode, history)
