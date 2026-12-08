@@ -499,6 +499,15 @@ def rig(side, m, seed, setting, look=None):
         box('Ear', (.308 * s, .019, .201), (.082, .109, .135), skin, .025, head)
     ellipsoid('Nose', (0, -.254, .188), (.039, .046, .035), skin, head)
     mouth = ellipsoid('Mouth', (0, -.245, .110), (.063, .018, .015), m['ink'], head)
+    tear_mat = material('Character tear', (.45, .82, 1.0), 0, .1, .75)
+    tears = [box(f'Tear stream {i}', (s * .115, -.250, .185), (.038, .014, .062), tear_mat, .006, head)
+             for i, s in enumerate((-1, 1))]
+    sweat = ellipsoid('Sweat drop', (.235, -.245, .325), (.022, .014, .036), tear_mat, head)
+    for tr in tears:
+        tr.scale = (.001, .001, .001)
+    sweat.scale = (.001, .001, .001)
+    head['tears'] = tears
+    head['sweat'] = sweat
     arms, elbows, hands, legs, feet, knees = [], [], [], [], [], []
     for s in (-1, 1):
         arm = pivot('Shoulder', (s * .362, 0, .53), torso)
@@ -562,9 +571,17 @@ def prop(kind, m, state, design, press_frames=None):
         grip_origin = [(mins[0] + maxes[0]) * .5, (mins[1] + maxes[1]) * .5, mins[2]]
         centered = [piece | {'position': [coordinate - grip for coordinate, grip in
                                          zip(piece['position'], grip_origin)]} for piece in pieces]
-        shape_design(root, custom | {'pieces': centered}, m, min(.64, .26 / max(span)), state, press_frames)  # hand-sized
+        scale = min(.64, .26 / max(span))
+        shape_design(root, custom | {'pieces': centered}, m, scale, state, press_frames)  # hand-sized
         root['custom_grip'] = True
         root['flat_clue'] = span[2] < .22 * max(span[:2])
+        prop_words = custom['name'].upper()
+        if root['flat_clue'] or re.search(
+                r'CERTIFIC|LETTER|NOTE|PHOTO|RECEIPT|BADGE|CARD|TICKET|BRACELET|BOOK|DIARY|LEDGER|RECORD|FILE|PHONE',
+                prop_words):
+            top_z = span[2] * scale + .007
+            plaque = label(prop_words[:13], (0, -.006, top_z), .030, m['ink'], root)
+            plaque.rotation_euler = (0, 0, 0)
         if state == 'lit' and any(piece['color'] == 'glass' for piece in custom['pieces']):
             glow = point('Blue light from the story prop', (0, -.04, .18), (.14, .53, 1), 38, .26, root)
     elif kind == 'tin':
@@ -824,6 +841,15 @@ def act(actor, side, shot, job, t, frame, passenger=False):
     energy = job['energy'][frame - 1] if shot['speaker'] == side else 0
     mouth.scale.z = .012 + .036 * energy + (.019 if expr == 'surprised' else 0)
     mouth.scale.x = .074 if expr == 'happy' else .057
+    show_tears = (expr == 'worried' and (move in ('recoil', 'shake', 'ponder', 'nod') or b.get('light') == 'memory'))
+    show_sweat = (expr == 'surprised' and move in ('shout', 'recoil', 'ponder'))
+    for tr in head.get('tears') or ():
+        tr.scale = (.9 + .15 * math.sin(t * math.tau * 2),) * 3 if show_tears else (.001, .001, .001)
+        key(tr, frame, 'scale')
+    if head.get('sweat'):
+        sw = head['sweat']
+        sw.scale = (1.0 + .15 * math.sin(t * math.tau * 2),) * 3 if show_sweat else (.001, .001, .001)
+        key(sw, frame, 'scale')
     blink = .15 if frame % (86 if side == 'left' else 97) in (32, 33, 34, 35) else 1
     carrying = b['object'] != 'none' and (shot['actor'] == side and shot['camera'] == 'insert' or
         move in ('carry', 'run', 'walk', 'climb', 'board', 'close', 'open', 'reach', 'set_down',
@@ -1093,9 +1119,14 @@ def camera_view(cam, shot, actors, parts, t):
         origin = foreground + away * back + across * (aside + .12 * ease_t) + Vector((0, 0, 1.62 - .08 * ease_t))
         lens = 46 + 5 * ease_t
     elif kind == 'low':
-        target = anchor + Vector((.10 * side_dir, .55, 1.26))
-        lat = side_dir * (1.05 - .65 * ease_t) if arc_mode % 2 == 0 else side_dir * (.45 + .55 * ease_t)
-        origin, lens = anchor + Vector((lat, -2.40 + .55 * ease_t, .14 + .32 * ease_t)), 25 + 5 * ease_t
+        if cam.get('rule_kind') == 'trail' and shot['action'] in MOVING and arc_mode % 2 == 0:
+            # ankle-height POV looking forward along the glowing footprints while walking, like Reference 6
+            target = anchor + Vector((.06 * side_dir, 1.35, .62))
+            origin, lens = anchor + Vector((.28 * side_dir, -1.65 + .45 * ease_t, .20)), 26 + 4 * ease_t
+        else:
+            target = anchor + Vector((.10 * side_dir, .55, 1.26))
+            lat = side_dir * (1.05 - .65 * ease_t) if arc_mode % 2 == 0 else side_dir * (.45 + .55 * ease_t)
+            origin, lens = anchor + Vector((lat, -2.40 + .55 * ease_t, .14 + .32 * ease_t)), 25 + 5 * ease_t
     elif kind == 'follow':  # dynamic 3/4 track: leading ahead, low stride, or sweeping alongside
         if arc_mode == 0:  # leading front-3/4 dolly
             target = anchor + Vector((.18 * side_dir, .08, 1.16))
@@ -1162,9 +1193,14 @@ def camera_view(cam, shot, actors, parts, t):
             target.z -= .30
         if not holding and (shot['action'] in ('recoil', 'shout', 'shake') or
                             shot['expression'] in ('worried', 'surprised') and shot['action'] in ('look', 'idle')):
-            target.z -= .12  # keep reaction expressive while labels fit inside top frame
-            arc_x = side * (.60 - .34 * ease_t) if arc_mode % 2 == 0 else side * (.34 + .28 * ease_t)
-            origin, lens = target + Vector((arc_x, -1.80 + .28 * ease_t, -.04 + .10 * ease_t)), 44 + 4 * ease_t
+            if cam.get('rule_kind') != 'label' and shot['action'] in ('recoil', 'shout'):
+                target.z -= .10  # extreme tight expression crop on dramatic reactions when no floating head word
+                arc_x = side * (.36 - .18 * ease_t)
+                origin, lens = target + Vector((arc_x, -1.42 + .22 * ease_t, .02)), 50 + 4 * ease_t
+            else:
+                target.z -= .12  # keep reaction expressive while labels fit inside top frame
+                arc_x = side * (.60 - .34 * ease_t) if arc_mode % 2 == 0 else side * (.34 + .28 * ease_t)
+                origin, lens = target + Vector((arc_x, -1.80 + .28 * ease_t, -.04 + .10 * ease_t)), 44 + 4 * ease_t
         elif arc_mode == 1:  # slow 3/4 orbital cheek sweep
             origin, lens = target + Vector((side * (.92 - .62 * ease_t), -2.28 + .15 * ease_t, .08)), 45
         elif arc_mode == 2:  # subtle low-to-eye tension rise
@@ -1329,6 +1365,7 @@ def main(job):
     scene.camera = cam
     cam.data.sensor_fit = 'HORIZONTAL'
     cam['shot_index'] = job.get('index', 0)
+    cam['rule_kind'] = (job.get('rule') or {}).get('kind', '')
     cam.data.dof.use_dof = True
     cam.data.dof.aperture_fstop = (1.8 if shot['camera'] in ('left', 'right', 'insert', 'shoulder') else
                                    2.8 if shot['camera'] in ('low', 'two', 'follow') else 5.6)
@@ -1397,6 +1434,25 @@ def main(job):
         key(cam.data.dof, frame, 'focus_distance')
     dress(rig, m, job, actors, paths, cam)
     clear_view(scene, cam, actors, parts, shot, frames, (cut - 1, cut) if cut else ())
+    # Smooth all actor/prop F-curves with AUTO_CLAMPED Bezier handles while keeping camera cuts crisp
+    cam_actions = {a for obj in (cam, cam.data, cam.data.dof)
+                   if getattr(obj, 'animation_data', None) and obj.animation_data.action
+                   for a in (obj.animation_data.action,)}
+    for act_data in bpy.data.actions:
+        curves = list(getattr(act_data, 'fcurves', ()) or ())
+        for layer in getattr(act_data, 'layers', ()) or ():
+            for strip in getattr(layer, 'strips', ()) or ():
+                for bag in getattr(strip, 'channelbags', ()) or ():
+                    curves.extend(getattr(bag, 'fcurves', ()) or ())
+        for fcu in curves:
+            pts = fcu.keyframe_points
+            for kp in pts:
+                if cut and act_data in cam_actions and int(round(kp.co.x)) == cut - 1:
+                    kp.interpolation = 'CONSTANT'
+                else:
+                    kp.interpolation = 'BEZIER'
+                    kp.handle_left_type = 'AUTO_CLAMPED'
+                    kp.handle_right_type = 'AUTO_CLAMPED'
     scene.frame_start = job.get('start', 1)
     scene.frame_end = job.get('end', frames)
     scene.render.filepath = str(Path(job['output']) / 'frame-')

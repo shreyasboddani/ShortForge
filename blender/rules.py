@@ -237,7 +237,7 @@ def power_fx(actor, mark, move, frames):
         light.keyframe_insert('energy', frame=at(t, frames))
 
 
-def townsfolk(rig, m, seed, setting, rule, frames, count, camera, varied=False):
+def townsfolk(rig, m, seed, setting, rule, frames, count, camera, varied=False, camera_kind='wide'):
     """Background residents. Each carries the town's ordinary mark so the rule reads as universal.
 
     In an anime drama everyone has a different power, so their glows come in different colors.
@@ -249,7 +249,9 @@ def townsfolk(rig, m, seed, setting, rule, frames, count, camera, varied=False):
              for j in ('cream', 'slate', 'red', 'brass', 'green', 'paint', 'wood', 'navy', 'purple',
                        'orange', 'teal', 'coral', 'charcoal', 'gold')]
     rng.shuffle(looks)
-    spots = [(-2.3, .9), (2.5, 1.0), (-1.6, 1.7), (3.0, 1.8), (-3.2, .2), (3.4, .3)]
+    spots = ([(-2.3, .9), (2.5, 1.0), (-1.6, 1.7), (3.0, 1.8), (-3.2, .2), (3.4, .3)]
+             if camera_kind in ('wide', 'low', 'overhead', 'follow')
+             else [(-2.4, 2.3), (2.4, 2.5), (-1.4, 3.1), (1.7, 3.3), (-3.1, 2.9), (3.2, 3.6)])
     rng.shuffle(spots)
     kind = rule.get('kind')
     mark = rule.get('crowd')
@@ -308,6 +310,6 @@ def dress(rig, m, job, actors, paths, camera):
         power_fx(actors[shot['actor']], mark_for(rule, shot['actor'], shot) if kind else None, shot['action'],
                  job['frames'])
     count = shot['blocking'].get('crowd', 0)
-    if count and shot['camera'] in WIDE:
+    if count and shot['camera'] != 'insert':
         townsfolk(rig, m, job['seed'], job['setting'], rule, job['frames'], min(6, count), camera,
-                  varied=job.get('mode') == 'anime_drama')
+                  varied=job.get('mode') == 'anime_drama', camera_kind=shot['camera'])

@@ -70,20 +70,22 @@ relatable human emotion, sharp suspense, or wicked irony:
 - Never talk about the story ("the twist", "this story"). End on a short visual image or spoken line that hits
   hard, never a preachy moral.'''
 
-HIT_HARD = '''Why the best reference stories hit so hard — regardless of whether the story is heartbreak, horror, sci-fi mystery, or comedy:
-- THE WOUND / HOOK: the rule makes me believe or want something high-stakes ("everyone thinks my mark means X",
-  "if I pull this off tonight I'll never work again", or "something out there follows red footprints").
-- THE PATTERN (RITUAL): someone (me or the other person) does one strange repeating habit I don't understand yet.
-  Show it early; the twist explains why they really did it.
-- THE KEEPSAKE / OBJECT: one ordinary object shown early (a brass transit key, an apron badge, an old cracked dial)
-  whose meaning flips upside-down at the end.
-- THE WANT: I chase something specific right now because of the rule — no passive moping, active pursuit!
-- THE TRUTH: it uses the rule's EXACT literal words, proves everyone's obvious assumption wrong, and snaps the story
-  into sharp focus — through a hidden sacrifice out of love, a chilling horror betrayal, OR a hilarious ironic catch.
-  The viewer instantly rereads the whole story.
-- THE LINE: at the reveal, someone says one short, plain sentence in quotes that detonates the twist or breaks you.
-- THE FINAL IMAGE: the pattern or object seen differently on the very last beat, landing the gut-punch, chill, or punchline.
-End on one crisp, punchy last line — never a preachy moral or a lesson.'''
+HIT_HARD = '''Why the best viral "In this town" stories hit like Zero Mark, Footsteps, and Upside-Down Town:
+- ONE CRYSTAL RULE ANYONE REPEATS IN 10 WORDS: no sub-rules, no technical jargon.
+- REAL HUMAN STAKES & WOUND: how the rule shapes everyday kid/teen life (avoiding bikes/eating lunch alone because
+  of a 1 over your head, hiding a label on your sleeve, $12 in the bank, sitting silently on the drive to school).
+- THE ODD HABIT (RITUAL): the other person does one quiet, real-world habit I don't get yet (locking the attic
+  on birthdays, checking a cross by the oak tree, covering every shift) — NEVER locked sci-fi vaults or valves.
+- REAL-WORLD PROOF ON SCREEN (keepsake + discovery): an everyday object or document a viewer reads in 1 second
+  (death certificate dated my birthday, hospital bracelet, $200 cleaning invoice, bedside cross with flowers, old
+  polaroid in the bottom of a box) — NEVER canisters, vials, secret chambers, codes, or laboratory devices!
+- THE DOUBLE-TAKE FLIP: uses the opening rule's EXACT plain words literally so the whole opening snaps backwards:
+  * Tragedy/Sacrifice ("how many you'll kill" -> Mom died giving birth to me; "nobody sits by me" -> I didn't survive the crash, Dad did).
+  * Thriller/Twist ("never follow red footprints" -> my parents leave them; "100% loyalty" -> loyalty to the highest bidder).
+  * Ironic Trap ("future self in a Lambo" -> cleaning his mansion for $200).
+- THE QUOTED LINE + CALLBACK IMAGE: one short gut-punch quote at the reveal ("She held you for one minute" /
+  "Buddy, I can't keep doing this" / "I wasn't going to be a millionaire"), followed by a visual callback (often a
+  1-sentence past-tense memory cut, then back to the porch/object seen differently). Never state a moral.'''
 
 TWIST_MECHANISM = '''How every great twist here works: the rule is never broken or bent. The truth is a SECOND, literal reading of
 the rule's own words that was true the whole time and that everyone, including me, read the wrong way.
@@ -744,8 +746,11 @@ def judge(model, pitches, budget, anime=None):
              'it immediately or send it to a friend? Score 9-10 for ANY pitch that matches the impact of the best '
              'viral hits — whether emotional heartbreak, chilling horror reveal, or sharp ironic backfire — ONLY if '
              'it does NOT bend the rule (time freezing, curses, second rules) and is NOT a weak "noble liar / it just '
-             'meant love" fluff twist. Reward truly original settings and premise variety; penalize boring clones of '
-             '"Dad works overtime for me" if the reveal has no real teeth. problem: the biggest weakness in a few words.'
+             'meant love" fluff twist. Reveal cleanly through a real-world proof_i_find (a death certificate, cleaning '
+             'invoice, roadside cross, hospital bracelet, unlocked photo, or phone contact) — zero sci-fi machines, vials, '
+             'canisters, or secret underground labs! A 12-year-old must understand the entire plot and feel the gut-punch, '
+             'dread, or joke in one watch. Score 1-3 for ANY sci-fi gadget plot or vague "noble lie / it just meant love" '
+             'fluff twist. problem: the biggest weakness in a few words.'
              '\nSOFT (4): "The blue glow never meant sadness, it just meant Mom was remembering me."\n'
              'PUNCH (10): Any twist with real teeth — sacrifice, horror reversal, or ironic trap — proved on screen by '
              'proof_i_find.\n\n' + TWIST_MECHANISM},
@@ -1097,7 +1102,8 @@ FANCY = re.compile(r"\b(?:unadulterated|saturated|opaque|profound(?:ly)?|solemn(
                    r"scriptorium|calibration|micro-?sprocket|override code|pressure valve|cooling vats?|conduit|"
                    r"diagnostic terminal|tissue death|resonance chamber|echo bazaar|prism archives?|obsidian city|"
                    r"servants'? pantry|fog-?shrouded|tether|effervescent|unburdened|furtive|magnetized|diluting|"
-                   r"persona|canister|suppressed|charcoal-?gray)\b",
+                   r"persona|canister|suppressed|charcoal-?gray|microchip|laboratory|serum|protocol|specimen|"
+                   r"calibration|valve)\b",
                    re.I)
 
 
@@ -2535,7 +2541,9 @@ def match_lines(shots, production, prop_ready):
         b['featured'] = (mark or color_mark or (rule.crowd.text if rule.kind == 'label' else ''))[:7].upper()
         b['cast'], shot['actor'] = 'left', 'left'
         shot['camera'] = 'left' if shot['camera'] in ('shoulder', 'two', 'insert', 'follow') else shot['camera']
-        b['crowd'] = max(b['crowd'], 2) if shot['camera'] in ('wide', 'low', 'overhead') else 0
+        in_set = next((s for s in production.sets if s.slot == b['location']), None)
+        is_ext = in_set and in_set.kind == 'exterior'
+        b['crowd'] = max(b['crowd'], 3 if is_ext else 2) if (shot['camera'] in ('wide', 'low', 'overhead') or is_ext) else 0
         b['object'] = 'none'
         if shot['action'] in ('give', 'pick_up', 'set_down', 'carry', 'press'):
             shot['action'] = 'look'

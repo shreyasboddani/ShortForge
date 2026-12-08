@@ -849,9 +849,12 @@ class WriterTest(unittest.TestCase):
         self.assertIn('Too many beats', camp_msgs)
 
         self.assertTrue(writer.voice_problems('I stepped into the Archive Scriptorium with a calibration dial.'))
+        self.assertTrue(writer.voice_problems('We opened a secret canister valve in the laboratory.'))
         self.assertGreaterEqual(writer.sets_wanted(['beat'] * 36), 30)
-        import story
+        import sound, story
         self.assertEqual(story.MAX_SETS, 40)
+        groups = list(sound.caption_groups([['In', 0, .2], ['this', .2, .4], ['town,', .4, .7], ['lies', .7, 1.0], ['burn.', 1.0, 1.3]]))
+        self.assertTrue(all(len(g) <= 2 for g in groups))
 
         from types import SimpleNamespace
         glow_ep = SimpleNamespace(title='Old Glow', rule=SimpleNamespace(kind='aura'),

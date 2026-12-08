@@ -34,7 +34,9 @@ def sky(scene, world, setting, phase):
     horizon, zenith = palettes[setting]
     if phase == 'night':
         horizon, zenith = ((.16, .25, .51), (.009, .025, .106)) if setting != 'orbital' else palettes[setting]
-    elif phase in ('memory', 'dawn') and setting != 'orbital':
+    elif phase == 'memory':
+        horizon, zenith = (.74, .78, .86), (.42, .48, .58)
+    elif phase == 'dawn' and setting != 'orbital':
         horizon = tuple(.55 * a + .45 * b for a, b in zip(horizon, (.93, .28, .14)))
 
     nodes, links = world.node_tree.nodes, world.node_tree.links
@@ -320,18 +322,28 @@ def character(rig, m, setting, side, silhouette=None):
                       (.062, .038, .055), m['ink'], head)
 
 
-def glare(scene, threshold, strength):
-    """Bloom on bright and glowing things (marks, lamps, windows). The references glow at every hour."""
+def glare(scene, threshold, strength, memory=False):
+    """Bloom on bright and glowing things plus pale dream desaturation on flashback cuts."""
     graph = bpy.data.node_groups.new('Story glow', 'CompositorNodeTree')
     scene.compositing_node_group = graph
     graph.interface.new_socket(name='Image', in_out='OUTPUT', socket_type='NodeSocketColor')
     render = graph.nodes.new('CompositorNodeRLayers')
     glow = graph.nodes.new('CompositorNodeGlare')
     glow.inputs['Type'].default_value = 'Fog Glow'
-    glow.inputs['Threshold'].default_value = threshold
-    glow.inputs['Strength'].default_value = strength
+    glow.inputs['Threshold'].default_value = .95 if memory else threshold
+    glow.inputs['Strength'].default_value = .44 if memory else strength
     result = graph.nodes.new('NodeGroupOutput')
     graph.links.new(render.outputs['Image'], glow.inputs['Image'])
+    if memory:
+        try:
+            hsv = graph.nodes.new('CompositorNodeHueSat')
+            hsv.inputs['Saturation'].default_value = .58
+            hsv.inputs['Value'].default_value = 1.08
+            graph.links.new(glow.outputs['Image'], hsv.inputs['Image'])
+            graph.links.new(hsv.outputs['Image'], result.inputs['Image'])
+            return
+        except (RuntimeError, KeyError):
+            pass
     graph.links.new(glow.outputs['Image'], result.inputs['Image'])
 
 
@@ -376,7 +388,7 @@ def story_lighting(scene, world, spec, phase, actors, shot):
     Day exteriors get a low warm sun; nights get deep blue air, amber lamps and a cold rim; interiors get a
     window light from one side and warm lamps, never an even wash.
     """
-    night, memory = phase == 'night', phase in ('memory', 'dawn')
+    night, memory = phase == 'night', phase == 'memory'
     interior = spec.get('kind') == 'interior'
     tint = {'warm': (1, .74, .5), 'cool': (.62, .74, 1), 'neon': (.85, .4, 1), 'pastel': (1, .84, .86),
             'gloomy': (.62, .66, .8)}.get(spec.get('mood'), (1, .74, .5))
@@ -406,15 +418,15 @@ def story_lighting(scene, world, spec, phase, actors, shot):
     if night:
         key_color, rim_color = (1, .62, .32), (.35, .55, 1)
     elif memory:
-        key_color, rim_color = (1, .68, .4), (1, .55, .3)
+        key_color, rim_color = (.88, .92, 1.0), (.78, .85, 1.0)
     else:
         key_color, rim_color = tint if interior else (1, .9, .78), (1, .86, .66)
     area('Story key', (head[0] - 2.2, head[1] - 2.6, 3.0), head, 330 if interior else 150, key_color, 1.4)
     area('Story rim', (head[0] + 1.6, head[1] + 2.8, 3.2), head, 540 if night else 420, rim_color, 1.0)
-    area('Story fill', (head[0] + 2.3, head[1] - 2.3, 1.4), head, 85 if interior else 75,
-         (.62, .74, 1) if night else (1, .92, .85), 2.4)
+    area('Story fill', (head[0] + 2.3, head[1] - 2.3, 1.4), head, 55 if night else 85 if interior else 75,
+         (.62, .74, 1) if night else (.86, .90, 1.0) if memory else (1, .92, .85), 2.4)
     if interior:
-        window_color = (.45, .6, 1) if night else (1, .6, .32) if memory else (1, .93, .8)
+        window_color = (.45, .6, 1) if night else (.88, .93, 1.0) if memory else (.98, .72, .45) if phase == 'dawn' else (1, .93, .8)
         from kit import room_style
         enclosed = room_style(spec.get('name')) in ('raw', 'attic')
         area('Window light', (-3.1, .4, 2.3), (0, 1.0, .9), (120 if enclosed else 200) if night else
@@ -444,12 +456,12 @@ def story_lighting(scene, world, spec, phase, actors, shot):
             wet_ground()
     if night or memory or not interior:
         motes(len(spec.get('name', '')), interior, night)
-    scene.view_settings.exposure = -.1 if night else -.05 if memory else 0
+    scene.view_settings.exposure = -.12 if night else .12 if memory else 0
     try:
         scene.view_settings.look = 'AgX - Punchy'
     except TypeError:
         pass
-    glare(scene, .95 if night else 1.6, .45 if night else .25)
+    glare(scene, .95 if night else 1.6, .45 if night else .25, memory=memory)
 
 
 def enhance(scene, world, setting, location, phase, m, actors, seed):

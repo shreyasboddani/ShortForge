@@ -182,7 +182,7 @@ SPEECH_SPEED = 1.20  # short-form pace: crisp viral male narrator with zero dead
 def caption_groups(words):
     group = []
     for word in words:
-        if group and (len(group) == 3 or len(' '.join(w[0] for w in group)) + len(word[0]) > 17):
+        if group and (len(group) == 2 or len(' '.join(w[0] for w in group)) + len(word[0]) > 13):
             yield group
             group = []
         group.append(word)
@@ -206,10 +206,10 @@ def captions(shot, words, width, height, title=None, chapter=None):
     if shot.blocking:
         accent = 'FFD380' if shot.speaker in ('narrator', 'left', 'none') else 'A1DCEB'
     color = accent[4:6] + accent[2:4] + accent[0:2]
-    text_size = round(width * .086)
-    stroke = max(3, round(width * .0085))
+    text_size = round(width * .090)
+    stroke = max(4, round(width * .0095))
     heading_size = round(width * .048)
-    start_x, start_y = round(width * .5), round(height * .74)
+    start_x, start_y = round(width * .5), round(height * .68)
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}

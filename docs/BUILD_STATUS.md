@@ -197,5 +197,7 @@ The desktop studio was redesigned. Create shows the writer model, length, count 
     `coverage_preflight`), kept `head_mark` labels uncropped in close-ups (`blender/rules.py`/`journey.py`), added
     4-formation `stage_mark`, active listener acting, multi-mode `camera_view` choreography and `28`-frame `second_angle`
     cuts (`blender/journey.py`), locked `num_ctx=16384` + `qwen3.6:35b-a3b` GPU affinity to eliminate Ollama model reloads
-    and `<think>` timeouts, and verified `102` passing unit tests + headless Blender previews (re-staged `ca03bb96bb59`/
-    `723b184de6e6` plus live 37-set / 40-shot *Echo Cost* run).
+    and `<think>` timeouts, and added frame-by-frame viral reference parity upgrades (animated tears/sweat drops,
+    engraved clue prop labels, desaturated `'memory'` flashback grading, outdoor background `townsfolk`, ankle-POV
+    moving trail shots, `AUTO_CLAMPED` Bezier curve smoothing, `<= 2`-word crisp captions, and anti-gadget twist rules).
+    Verified across `102` unit tests and live `37`-set / `40`-shot *The Whisper Tax* build (`check_stills` `0` flagged).
