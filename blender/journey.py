@@ -13,7 +13,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scene import area, box, cone, decal_glyph, disk, ellipsoid, key, label, material, pivot, rod, torus
 from worlds import BUILDERS
-from rules import dress
+from rules import MOVING, dress
 
 
 def colors(phase):

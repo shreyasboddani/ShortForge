@@ -72,9 +72,17 @@ def drain_cloud_queue(wait_active=False, notify=print):
                 while running_worker() is not None:
                     time.sleep(5)
                 time.sleep(3)
-                if active_batch and any(row['status'] == 'paused' for row in jobs(active_batch)):
-                    notify(f'Active batch {active_batch} was paused; leaving pending Cloud queue untouched.')
-                    return 0
+                if active_batch:
+                    remaining = jobs(active_batch)
+                    if any(row['status'] == 'paused' for row in remaining):
+                        notify(f'Active batch {active_batch} was paused; leaving pending Cloud queue untouched.')
+                        return 0
+                    if any(row['status'] in ('queued', 'ready') for row in remaining):
+                        notify(f'Finishing remaining slots in batch {active_batch}...')
+                        res = run_batch(active_batch, notify=notify)
+                        fin = [row['id'] for row in res if row['status'] in ('review', 'approved')]
+                        if fin:
+                            prepare_batch(active_batch, fin)
         while queue_file.is_file():
             try:
                 data = json.loads(queue_file.read_text(encoding='utf-8-sig'))

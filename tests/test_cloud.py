@@ -361,6 +361,59 @@ class CloudHybridTest(unittest.TestCase):
             prep.assert_called_once()
             self.assertEqual(win._load_pending_cloud(), [])
 
+    def test_all_blender_scripts_have_no_undefined_globals(self):
+        import ast
+        import builtins
+
+        builtin_names = set(dir(builtins)) | {'__file__', '__name__', '__package__', 'bpy', 'mathutils'}
+        blender_dir = Path(__file__).resolve().parents[1] / 'blender'
+        problems = []
+        for path in sorted(blender_dir.glob('*.py')):
+            tree = ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+            top = set(builtin_names)
+            for node in tree.body:
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    top.add(node.name)
+                elif isinstance(node, ast.Import):
+                    for a in node.names:
+                        top.add(a.asname or a.name.split('.')[0])
+                elif isinstance(node, ast.ImportFrom):
+                    for a in node.names:
+                        top.add(a.asname or a.name)
+                elif isinstance(node, ast.Assign):
+                    for tgt in node.targets:
+                        for n in ast.walk(tgt):
+                            if isinstance(n, ast.Name):
+                                top.add(n.id)
+            for fn in (n for n in tree.body if isinstance(n, ast.FunctionDef)):
+                scope = set(top)
+                for a in fn.args.args + fn.args.kwonlyargs + getattr(fn.args, 'posonlyargs', []):
+                    scope.add(a.arg)
+                if fn.args.vararg:
+                    scope.add(fn.args.vararg.arg)
+                if fn.args.kwarg:
+                    scope.add(fn.args.kwarg.arg)
+                for sub in ast.walk(fn):
+                    if isinstance(sub, (ast.FunctionDef, ast.ClassDef)):
+                        scope.add(sub.name)
+                    elif isinstance(sub, ast.Lambda):
+                        for a in sub.args.args + sub.args.kwonlyargs + getattr(sub.args, 'posonlyargs', []):
+                            scope.add(a.arg)
+                    elif isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Store):
+                        scope.add(sub.id)
+                    elif isinstance(sub, ast.alias):
+                        scope.add(sub.asname or sub.name.split('.')[0])
+                    elif isinstance(sub, ast.ExceptHandler) and sub.name:
+                        scope.add(sub.name)
+                    elif isinstance(sub, ast.comprehension):
+                        for t in ast.walk(sub.target):
+                            if isinstance(t, ast.Name):
+                                scope.add(t.id)
+                for sub in ast.walk(fn):
+                    if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Load) and sub.id not in scope:
+                        problems.append(f'{path.name}:{sub.lineno} ({fn.name}): {sub.id}')
+        self.assertEqual(problems, [])
+
 
 if __name__ == '__main__':
     unittest.main()
