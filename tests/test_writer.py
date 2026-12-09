@@ -602,14 +602,17 @@ class WriterTest(unittest.TestCase):
         self.assertEqual(sum(s['action'] == 'set_down' for s in set_down_shots), 1)
 
         import sound
-        self.assertEqual(sound.VOICES['narrator'], 'am_fenrir')
+        self.assertEqual(sound.VOICES['narrator'], 'am_eric')
+        self.assertEqual(sound.VOICES['left'], 'am_eric')
         self.assertGreaterEqual(sound.SPEECH_SPEED, 1.2)
+        self.assertGreaterEqual(sound.VOICE_PITCH['narrator'], 1.15)
         fake_tts = mock.Mock()
-        fake_tts.get_voices.return_value = ('am_fenrir', 'am_michael', 'am_liam', 'am_puck')
-        fake_tts.get_voice_style.side_effect = lambda name: {'am_fenrir': 10.0, 'am_michael': 20.0, 'am_liam': 30.0}[name]
         voice_obj = sound.Voice.__new__(sound.Voice)
         voice_obj.tts = fake_tts
-        self.assertAlmostEqual(voice_obj._voice('narrator'), 0.42 * 10 + 0.35 * 20 + 0.23 * 30)
+        voice_obj.ffmpeg = None
+        self.assertEqual(voice_obj._voice('narrator'), 'am_eric')
+        sample = sound.np.zeros(400, dtype=sound.np.float32)
+        self.assertIs(voice_obj._pitch_shift(sample, 'narrator', Path('.')), sample)
 
         from types import SimpleNamespace
         past_item = SimpleNamespace(

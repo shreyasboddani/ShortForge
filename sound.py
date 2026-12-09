@@ -2,7 +2,11 @@
 
 from difflib import SequenceMatcher
 import math
+import os
+from pathlib import Path
 import re
+import shutil
+import subprocess
 import wave
 
 import numpy as np
@@ -10,11 +14,9 @@ import numpy as np
 
 RATE = 24000
 FPS = 30
-VOICES = {'narrator': 'am_fenrir', 'left': 'am_liam', 'right': 'af_bella'}
-VOICE_BLENDS = {
-    'narrator': (('am_fenrir', .42), ('am_michael', .35), ('am_liam', .23)),
-    'left': (('am_liam', .50), ('am_puck', .30), ('am_michael', .20)),
-}
+VOICES = {'narrator': 'am_eric', 'left': 'am_eric', 'right': 'af_bella'}
+VOICE_BLENDS = {}
+VOICE_PITCH = {'narrator': 1.18, 'left': 1.18}  # Lift bright male narrator & lead to ~182 Hz viral pace
 
 
 def write_wav(path, samples):
@@ -58,11 +60,28 @@ def align_words(text, transcript, length):
     return timings, 'whisper'
 
 
+def _find_ffmpeg(home):
+    """Locate ffmpeg for clean formant-preserving pitch shifts."""
+    override = os.getenv('SHORTFORGE_FFMPEG')
+    if override:
+        return str(Path(override).expanduser().resolve())
+    on_path = shutil.which('ffmpeg')
+    if on_path:
+        return on_path
+    suffix = '.exe' if os.name == 'nt' else ''
+    filename = f'ffmpeg{suffix}'
+    for pattern in (f'*/*/{filename}', f'*/{filename}'):
+        for path in sorted((Path(home) / 'tools').glob(pattern), reverse=True):
+            return str(path)
+    return None
+
+
 class Voice:
     def __init__(self, home):
         from kokoro_onnx import Kokoro
 
         self.tts = Kokoro(str(home / 'voices/kokoro-v1.0.int8.onnx'), str(home / 'voices/voices-v1.0.bin'))
+        self.ffmpeg = _find_ffmpeg(home)
         self.aligner = None
         if (home / 'voice-alignment/model.bin').is_file():
             from faster_whisper import WhisperModel
@@ -81,6 +100,27 @@ class Voice:
                 pass
         return VOICES[speaker]
 
+    def _pitch_shift(self, raw, speaker, folder):
+        factor = VOICE_PITCH.get(speaker, 1.0)
+        ff = getattr(self, 'ffmpeg', None)
+        if not ff or abs(factor - 1.0) <= 1e-3:
+            return raw
+        src = folder / 'voice.raw.wav'
+        dst = folder / 'voice.shifted.wav'
+        try:
+            write_wav(src, raw)
+            subprocess.run(
+                [ff, '-hide_banner', '-v', 'error', '-y', '-i', str(src), '-ac', '1', '-ar', str(RATE),
+                 '-af', f'rubberband=pitch={factor:.3f}:formant=preserved', str(dst)],
+                check=True, capture_output=True, timeout=15,
+            )
+            return read_wav(dst)
+        except (OSError, subprocess.SubprocessError, ValueError):
+            return raw
+        finally:
+            src.unlink(missing_ok=True)
+            dst.unlink(missing_ok=True)
+
     def synthesize(self, shot, folder, seed, first, last):
         if shot.speaker == 'none':
             frames = max(15, math.ceil(shot.blocking.hold * FPS))
@@ -94,6 +134,7 @@ class Voice:
         if not loud.size:
             raise RuntimeError('Kokoro returned silent dialogue')
         raw = raw[max(0, loud[0] - 600):loud[-1] + 800]
+        raw = self._pitch_shift(raw, shot.speaker, folder)
         raw = raw * (.61 / max(.23, float(np.max(np.abs(raw)))))
         voice_path = folder / 'voice.wav'
         write_wav(voice_path, raw)
