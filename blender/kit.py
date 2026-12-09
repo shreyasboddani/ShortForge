@@ -1001,6 +1001,14 @@ def custom_piece(kind, x, y, c, text, rng):
         (('lunch_bag', 'trash_bag', 'paper_bag'), lunch_bag),
         (('bike', 'bicycle', 'scooter'), bicycle),
         (('dumpster', 'trash_bin', 'bin'), dumpster),
+        (('chair', 'stool', 'armchair', 'recliner'), chair),
+        (('bench', 'bleacher', 'pew', 'seating'), bench),
+        (('table', 'dining', 'worktable', 'workbench'), table),
+        (('shelf', 'bookcase', 'rack', 'standing_shelf'), bookshelf),
+        (('board', 'schedule', 'bulletin', 'chart', 'menu'), whiteboard),
+        (('clock', 'watch_face'), wall_clock),
+        (('plant', 'fern', 'succulent', 'flower'), plant),
+        (('cubby', 'cabinet', 'cupboard', 'wardrobe'), locker),
     ):
         if any(k in low for k in keys):
             return fn(x, y, c, text, rng)

@@ -280,6 +280,7 @@ class RuleLook(BaseModel):
     right: RuleMark
     crowd: RuleMark
     changed: RuleMark | None = None
+    changed_side: Literal['left', 'right'] | None = None
 
     @model_validator(mode='after')
     def readable(self):

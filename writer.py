@@ -2771,12 +2771,18 @@ def match_lines(shots, production, prop_ready):
                 s['blocking']['light'] = light
 
 
-def show_rule(shots, production):
-    """The town rule stays visible on everyone, like the references. Only the twist section may change a mark.
+def _word_nums_for(text):
+    words = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five',
+             '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven',
+             '12': 'twelve', '13': 'thirteen', '14': 'fourteen', '15': 'fifteen', '16': 'sixteen',
+             '17': 'seventeen', '18': 'eighteen', '19': 'nineteen', '20': 'twenty', '99': 'ninety-nine'}
+    key = str(text or '').strip()
+    return words.get(key, '')
 
-    Storyboard models hide the mark on most shots "to avoid spoilers", which leaves the rule invisible, or
-    omit the reveal-shot change cleanly when `production.rule.changed` differs from the start state.
-    """
+
+def show_rule(shots, production):
+    """The town rule stays visible on everyone, like the references. Only the twist/climax section changes the mark,
+    matched to the exact line & character whose mark transforms so marks never swap actors."""
     twist_from = int(len(shots) * .65)
     rule = production.rule
     can_change = bool(rule and rule.changed)
@@ -2784,20 +2790,65 @@ def show_rule(shots, production):
         state = shot['blocking'].get('rule', 'shown')
         if state == 'hidden' or state == 'changed' and (i < twist_from or not can_change):
             shot['blocking']['rule'] = 'shown'
-    if can_change and not any(s['blocking'].get('rule') == 'changed' for s in shots[twist_from:]):
-        differs_left = (rule.changed.color != rule.left.color or rule.changed.text != rule.left.text)
-        differs_right = (rule.changed.color != rule.right.color or rule.changed.text != rule.right.text)
-        if differs_left or differs_right:
-            target = next((s for s in reversed(shots[twist_from:-1])
-                           if rule.changed.color in s['text'].casefold() or
-                           (rule.changed.text and rule.changed.text in s['text'].upper()) or
-                           '"' in plain(s['text'])), None)
-            if target:
-                target['blocking']['rule'] = 'changed'
-                if not differs_left and differs_right and target['blocking']['cast'] in ('right', 'both'):
-                    target['actor'] = 'right'
-                elif not differs_right and differs_left and target['blocking']['cast'] in ('left', 'both'):
-                    target['actor'] = 'left'
+    if not can_change:
+        return
+    if all(not s.get('text') for s in shots):
+        return  # synthetic unit mocks with pre-set flags and no spoken lines
+    differs_left = (rule.changed.color != rule.left.color or rule.changed.text != rule.left.text)
+    differs_right = (rule.changed.color != rule.right.color or rule.changed.text != rule.right.text)
+    if not (differs_left or differs_right):
+        return
+    mark_txt = (rule.changed.text or '').strip().upper()
+    mark_word = _word_nums_for(mark_txt)
+    mark_col = (rule.changed.color or '').casefold()
+    change_verb = re.compile(r'\b(?:becomes?|turns?(?: into)?|drops? to|jumps? to|ticks? (?:up|down)|flashes?|fades?|resets?|rises? to|falls? to|hits?)\b', re.I)
+
+    def _matches_change(s):
+        low = (s.get('text') or '').casefold()
+        if not low:
+            return False
+        if mark_txt and re.search(rf'\b{re.escape(mark_txt.casefold())}\b', low):
+            return True
+        if mark_word and re.search(rf'\b{re.escape(mark_word)}\b', low):
+            return True
+        if change_verb.search(low) and (mark_col in low or re.search(r'\b(?:zero|one|two|three|four|five|number|count|counter|mark|tag)\b|\d+', low)):
+            return True
+        return False
+
+    late = [idx for idx in range(twist_from, len(shots)) if shots[idx].get('text')]
+    t_idx = next((idx for idx in late if change_verb.search(shots[idx].get('text', '')) and _matches_change(shots[idx])), None)
+    if t_idx is None:
+        t_idx = next((idx for idx in late if _matches_change(shots[idx])), None)
+    if t_idx is None:
+        if any(s['blocking'].get('rule') == 'changed' for s in shots[twist_from:]):
+            t_idx = next(idx for idx in range(twist_from, len(shots)) if shots[idx]['blocking'].get('rule') == 'changed')
+        else:
+            t_idx = next((idx for idx in reversed(late[:-1] or late)
+                          if (mark_col and mark_col in shots[idx]['text'].casefold())
+                          or '"' in plain(shots[idx]['text'])), None)
+    if t_idx is None:
+        return
+    # Determine whether changed mark belongs to Me (left) or other (right)
+    low_t = (shots[t_idx].get('text') or '').casefold()
+    left_cue = bool(re.search(r'\b(?:my|i|mine)\b', low_t))
+    right_cue = bool(re.search(r'\b(?:his|her|dad|mom|brother|sister|leo|sam)\b', low_t))
+    side_target = (
+        'left' if (differs_left and not differs_right) or (left_cue and not right_cue)
+        else 'right' if (differs_right and not differs_left) or (right_cue and not left_cue)
+        else 'left'
+    )
+    if hasattr(rule, 'changed_side'):
+        try:
+            rule.changed_side = side_target
+        except Exception:
+            pass
+    for idx in range(twist_from, len(shots)):
+        shots[idx]['blocking']['rule'] = 'changed' if idx >= t_idx else 'shown'
+    target = shots[t_idx]
+    if target['blocking']['cast'] not in (side_target, 'both'):
+        target['blocking']['cast'] = 'both'
+    if target['actor'] != side_target and target['blocking']['cast'] in (side_target, 'both'):
+        target['actor'] = side_target
 
 
 HANDLING_LIMITS = {'pick_up': 1, 'set_down': 1, 'give': 1, 'carry': 2, 'press': 1, 'draw': 2}

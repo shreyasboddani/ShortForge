@@ -348,6 +348,13 @@ def new_camera(shot, check, used, shots=None, index=None):
     return None
 
 
+def _unload_vision_model():
+    try:
+        ollama('/api/chat', {'model': ART_MODEL, 'keep_alive': 0, 'messages': []}, 5)
+    except OSError:
+        pass
+
+
 def look_at(path, limits):
     """Ask the local vision model what one still shows (one image per call, so answers cannot swap shots)."""
     from PIL import Image
@@ -358,16 +365,17 @@ def look_at(path, limits):
         picture = b64encode(encoded.getvalue()).decode('ascii')
     response = ollama('/api/chat', {
         'model': ART_MODEL, 'format': StillLook.model_json_schema(), 'think': False, 'stream': False,
-        'keep_alive': '4m', 'options': {'num_ctx': 4096, 'num_predict': 120, 'temperature': 0},
+        'keep_alive': '2m', 'options': {'num_ctx': 4096, 'num_predict': 120, 'temperature': 0},
         'messages': [{'role': 'system', 'content': STILL_CHECK},
                      {'role': 'user', 'content': 'Describe this still.', 'images': [picture]}]},
-        min(90, limits.check()))
+        min(45, limits.check()))
     return StillLook.model_validate_json(response['message']['content'])
 
 
-def check_stills(episode, folder, limits, say=print, rounds=3):
+def check_stills(episode, folder, limits, say=print, rounds=2, local_ctx=None):
     """Preview every shot, ask the local vision model what is wrong, fix the camera and look again. Returns the
     (possibly revised) episode and short notes for the review page."""
+    from contextlib import nullcontext
     from media import preview_episode
 
     notes = []
@@ -376,23 +384,28 @@ def check_stills(episode, folder, limits, say=print, rounds=3):
     for round_number in range(rounds):
         try:
             preview_episode(episode, folder, limits, at=.42, size=(324, 576), samples=6,
-                            shots=[i + 1 for i in todo], progress=lambda *_: None)
+                            shots=[i + 1 for i in todo], progress=say)
         except (ValueError, KeyError, OSError, RuntimeError) as error:
             notes.append(f'Stills check could not render previews · {str(error)[:120]}')
             break
         flagged = []
-        for i in todo:
-            path = still_path(folder, i)
-            if not path:
-                continue
-            try:
-                look = look_at(path, limits)
-            except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
-                notes.append(f'Stills check stopped · {str(error)[:120]}')
-                return episode, notes
-            problems = still_problems(look, episode.shots[i], episode.creature)
-            if problems:
-                flagged.append(StillCheck(shot=i + 1, ok=False, problem=problems[0]))
+        ctx_factory = local_ctx or nullcontext
+        with ctx_factory():
+            for pos, i in enumerate(todo, 1):
+                path = still_path(folder, i)
+                if not path:
+                    continue
+                say(f'Local vision checking still {pos}/{len(todo)} (round {round_number + 1}/{rounds})')
+                try:
+                    look = look_at(path, limits)
+                except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
+                    notes.append(f'Stills check stopped · {str(error)[:120]}')
+                    _unload_vision_model()
+                    return episode, notes
+                problems = still_problems(look, episode.shots[i], episode.creature)
+                if problems:
+                    flagged.append(StillCheck(shot=i + 1, ok=False, problem=problems[0]))
+            _unload_vision_model()
         plan = episode.model_dump()
         fixed = []
         for check in flagged:

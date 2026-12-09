@@ -152,6 +152,80 @@ class CloudHybridTest(unittest.TestCase):
         self.assertIn('bank_counter', all_pieces)
         self.assertTrue(any(s.action == 'draw' and s.blocking.state == 'changed' for s in ep.shots))
 
+    def test_stills_check_separates_gpu_vram_and_reports_progress(self):
+        from contextlib import contextmanager
+        import checks
+        import story
+
+        ep_story = cloud_story.parse_cloud_payload(cloud_story.CHAT_SETUP_PROMPT[cloud_story.CHAT_SETUP_PROMPT.index('{\n  "stories"'):])[0]
+        with mock.patch.object(cloud_story, 'os_has_local_model', return_value=False):
+            ep, _ = cloud_story.compile_cloud_story(ep_story, seconds=60)
+        events = []
+
+        @contextmanager
+        def fake_ctx():
+            events.append('enter_ctx')
+            yield
+            events.append('exit_ctx')
+
+        def fake_preview(*args, **kwargs):
+            events.append('preview')
+            return None
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            shot1 = folder / 'shot-01'
+            shot1.mkdir()
+            (shot1 / 'frame-0001.jpg').write_bytes(b'x')
+            with mock.patch.object(media, 'preview_episode', side_effect=fake_preview), \
+                 mock.patch.object(checks, 'still_path', return_value=shot1 / 'frame-0001.jpg'), \
+                 mock.patch.object(checks, 'look_at', return_value=checks.StillLook(people=2, monster_visible=True, small_object_in_hand=True, too_dark=False, view_blocked=False)), \
+                 mock.patch.object(checks, '_unload_vision_model'):
+                msgs = []
+                _, notes = checks.check_stills(ep, folder, media.Limits(60), say=msgs.append, rounds=2, local_ctx=fake_ctx)
+        self.assertEqual(events[:3], ['preview', 'enter_ctx', 'exit_ctx'])
+        self.assertTrue(any('Local vision checking still' in m for m in msgs))
+
+    def test_changed_mark_tracks_correct_side_and_transition_word(self):
+        script = (
+            'In this town, floating numbers count mistakes every day. '
+            'At the crosswalk, a kid runs past with two glowing yellow overhead. '
+            'Inside the corner bakery, a man drops bread while his tag climbs to four. '
+            'On the sidewalk outside, Dad Ben holds a badge shining calm green zero. '
+            'My counter stays stubborn red twelve across every class and hallway at school. '
+            '"I carry a tiny piece for you on every trip," Dad says gently. '
+            'My twelve becomes thirteen right as Dad slips the piece inside his badge. '
+            'I step beside him toward our kitchen with thirteen shining brightly.'
+        )
+        payload = json.dumps({
+            'stories': [{
+                'title': 'Thirteen Badge Test',
+                'rule': 'In this town, floating numbers count mistakes.',
+                'mark_kind': 'label',
+                'left_mark': '12',
+                'left_color': 'red',
+                'right_mark': '0',
+                'right_color': 'green',
+                'crowd_mark': '2',
+                'crowd_color': 'gold',
+                'changed_mark': '13',
+                'changed_color': 'red',
+                'other_person': 'Ben, my dad',
+                'hero_prop': 'photo print',
+                'places': ['Crosswalk', 'Bakery', 'Kitchen'],
+                'script': script,
+            }]
+        })
+        story_obj = cloud_story.parse_cloud_payload(payload)[0]
+        with mock.patch.object(cloud_story, 'os_has_local_model', return_value=False):
+            ep, _ = cloud_story.compile_cloud_story(story_obj, seconds=35)
+        self.assertEqual(ep.rule.changed_side, 'left')
+        for sh in ep.shots:
+            if 'I carry a piece' in sh.text:
+                self.assertEqual(sh.blocking.rule, 'shown')
+            if 'becomes thirteen' in sh.text:
+                self.assertEqual(sh.blocking.rule, 'changed')
+
 
 if __name__ == '__main__':
     unittest.main()

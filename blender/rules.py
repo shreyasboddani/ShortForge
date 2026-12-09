@@ -33,8 +33,10 @@ def mark_for(rule, side, shot):
         if rule.get('kind') == 'label':
             base = rule.get('crowd') or rule.get(side) or {'color': 'white', 'text': ''}
             return {**base, 'text': featured}
-    if state == 'changed' and side == shot['actor'] and rule.get('changed'):
-        return rule['changed']
+    if state == 'changed' and rule.get('changed'):
+        target_side = rule.get('changed_side') or shot['actor']
+        if side == target_side:
+            return rule['changed']
     return rule.get(side)
 
 

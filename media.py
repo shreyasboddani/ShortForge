@@ -128,21 +128,45 @@ class Limits:
             raise Paused(f'Free disk space fell below {self.disk_gb:g} GiB')
 
 
-def command(args, limits, cwd=None, logfile=None):
+def command(args, limits, cwd=None, logfile=None, on_line=None):
     with logfile.open('w', encoding='utf-8') if logfile else open(os.devnull, 'w', encoding='utf-8') as log:
+        use_pipe = (logfile is None) or (on_line is not None)
         process = subprocess.Popen([str(v) for v in args], cwd=cwd, stdin=subprocess.DEVNULL,
-                                   stdout=log if logfile else subprocess.PIPE, stderr=subprocess.STDOUT,
+                                   stdout=subprocess.PIPE if use_pipe else log, stderr=subprocess.STDOUT,
                                    text=True, encoding='utf-8', errors='replace',
                                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
         try:
-            while True:
-                try:
-                    stdout, _ = process.communicate(timeout=min(2, limits.check()))
-                    break
-                except subprocess.TimeoutExpired:
-                    continue
+            lines = []
+            if use_pipe and on_line is not None:
+                import threading
+
+                def _pump():
+                    for line in process.stdout:
+                        if logfile:
+                            log.write(line)
+                            log.flush()
+                        lines.append(line)
+                        try:
+                            on_line(line)
+                        except Exception:
+                            pass
+
+                pump = threading.Thread(target=_pump, daemon=True)
+                pump.start()
+                while pump.is_alive():
+                    limits.check()
+                    pump.join(timeout=min(1.0, limits.check()))
+                process.wait(timeout=5)
+                stdout = ''.join(lines)
+            else:
+                while True:
+                    try:
+                        stdout, _ = process.communicate(timeout=min(2, limits.check()))
+                        break
+                    except subprocess.TimeoutExpired:
+                        continue
             if process.returncode:
-                detail = f' See {logfile}.' if logfile else f' {stdout[-700:]}'
+                detail = f' See {logfile}.' if logfile else f' {(stdout or "")[-700:]}'
                 raise RuntimeError(f'{Path(args[0]).name} exited with {process.returncode}.{detail}')
             return stdout or ''
         finally:
@@ -556,8 +580,14 @@ def preview_episode(episode, folder, limits, at=.45, size=(540, 960), samples=16
     save_json(folder / 'jobs.json', jobs)
     progress(f'Rendering {len(jobs)} preview stills')
     clock = time.perf_counter()
+
+    def _on_preview_line(line):
+        hit = re.match(r'\s*PREVIEW\s+(\d+)/(\d+)', line)
+        if hit:
+            progress(f'Preview still {hit[1]}/{hit[2]}')
+
     command([tool('blender'), *gpu_args(), '-b', '-t', '8', '--python-exit-code', '1', '-P', str(ROOT / 'blender/preview.py'),
-             '--', folder / 'jobs.json'], limits, logfile=folder / 'render.log')
+             '--', folder / 'jobs.json'], limits, logfile=folder / 'render.log', on_line=_on_preview_line)
     columns, w, h, text_h = 4, 270, 480, 92
     sheet = Image.new('RGB', (columns * w, math.ceil(len(stills) / columns) * (h + text_h)), '#101518')
     draw = ImageDraw.Draw(sheet)

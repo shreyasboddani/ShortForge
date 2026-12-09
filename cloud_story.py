@@ -620,10 +620,12 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
     groups = W.scene_groups(mapped, W.sets_wanted(beats))
     mains = production.sets
     sets_list = []
-    location_briefs = {}
+    unique_briefs = {}
+    unique_slots = {}
     for k, (place, lines, spots) in enumerate(groups):
         main = mains[place].model_dump(exclude={'slot', 'first_line'})
         slot_id = f'set_{k + 1}'
+        base_key = main['name'].strip().casefold()
         line_text = ' '.join(beats[line - 1] for line in lines)
         base_pieces = [dict(p) for p in main.get('pieces', ())]
         shift = k % max(1, len(base_pieces))
@@ -639,21 +641,23 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
                 break
         idea = dict(main, name=f"{main['name'][:26]} #{k + 1}", pieces=rotated, slot=slot_id, first_line=lines[0])
         sets_list.append(idea)
-        place_spec = next((p for p in cloud_story.places
-                           if isinstance(p, CloudPlace) and p.name.strip().casefold() == main['name'].casefold()), None)
-        brief_parts = [main['name']]
-        if place_spec:
-            if place_spec.visual_brief:
-                brief_parts.append(place_spec.visual_brief)
-            if place_spec.architecture:
-                brief_parts.append(f'Architecture: {place_spec.architecture}')
-            if place_spec.lighting:
-                brief_parts.append(f'Lighting: {place_spec.lighting}')
-            if place_spec.materials:
-                brief_parts.append(f'Materials: {place_spec.materials}')
-            if place_spec.key_objects:
-                brief_parts.append('Objects: ' + ', '.join(place_spec.key_objects))
-        location_briefs[slot_id] = ' | '.join(brief_parts)
+        unique_slots.setdefault(base_key, []).append(slot_id)
+        if base_key not in unique_briefs:
+            place_spec = next((p for p in cloud_story.places
+                               if isinstance(p, CloudPlace) and p.name.strip().casefold() == base_key), None)
+            brief_parts = [main['name']]
+            if place_spec:
+                if place_spec.visual_brief:
+                    brief_parts.append(place_spec.visual_brief)
+                if place_spec.architecture:
+                    brief_parts.append(f'Architecture: {place_spec.architecture}')
+                if place_spec.lighting:
+                    brief_parts.append(f'Lighting: {place_spec.lighting}')
+                if place_spec.materials:
+                    brief_parts.append(f'Materials: {place_spec.materials}')
+                if place_spec.key_objects:
+                    brief_parts.append('Objects: ' + ', '.join(place_spec.key_objects))
+            unique_briefs[slot_id] = (base_key, ' | '.join(brief_parts))
 
     production = production.model_copy(update={
         'sets': [W.StorySet.model_validate(s) for s in W.sanitize_sets(sets_list)]
@@ -663,8 +667,10 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
     board = W.default_board(beats, production)
 
     if want_local_art:
-        say(f'Gemma 26B sculpting unseen props, edits, and {len(location_briefs)} sets...')
-        design = design_unseen_props_and_sets(
+        location_briefs = {slot_id: brief for slot_id, (_, brief) in unique_briefs.items()}
+        slot_to_base = {slot_id: base_key for slot_id, (base_key, _) in unique_briefs.items()}
+        say(f'Gemma 26B sculpting unseen props, edits, and {len(location_briefs)} unique places...')
+        raw_design = design_unseen_props_and_sets(
             ART_MODEL,
             production.hero_prop.name[:44],
             production.hero_prop.looks_like,
@@ -672,6 +678,14 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
             location_briefs,
             cloud_story.extra_props,
         )
+        expanded_sets = []
+        for detail in raw_design.sets:
+            base_key = slot_to_base.get(detail.location)
+            targets = unique_slots.get(base_key, [detail.location]) if base_key else [detail.location]
+            for target_slot in targets:
+                if len(expanded_sets) < 24 and all(s.location != target_slot for s in expanded_sets):
+                    expanded_sets.append(detail.model_copy(update={'location': target_slot}))
+        design = ArtDirection(props=raw_design.props[:4], sets=expanded_sets)
     else:
         props_out = [apply_prop_edit_overlay(
             design_any_prop(production.hero_prop.name[:44], production.hero_prop.looks_like).props[0],
@@ -724,24 +738,45 @@ def save_cloud_package(raw_text, label='batch'):
 
 
 def enqueue_cloud_batch(raw_or_path, mode='block_story', preset='balanced', seconds=DEFAULT_SECONDS,
-                        encoder='amf', notify=None):
+                        encoder='amf', notify=None, use_local_writer=True):
     """Compile every CloudStory and save ready `episode.json` manifests into a Queue batch for local GPU rendering."""
+    say = notify or (lambda msg: None)
     stories = parse_cloud_payload(raw_or_path)
     batch = enqueue(len(stories), mode, preset, 'chatgpt-cloud', '', '', seconds, encoder)
-    from studio import history as studio_history, jobs
+    from contextlib import nullcontext
+    from media import Limits
+    from story import ollama
+    from studio import history as studio_history, jobs, local_writer
     rows = jobs(batch)
     past = studio_history()
-    for row, story_obj in zip(rows, stories):
-        jid = row['id']
+
+    def _compile_all():
+        for idx, (row, story_obj) in enumerate(zip(rows, stories), 1):
+            jid = row['id']
+            try:
+                say(f'Staging cloud story {idx}/{len(stories)}: {story_obj.title}')
+                set_job(jid, 'writing', f'Staging cloud story ({idx}/{len(stories)}): {story_obj.title}')
+                episode, report = compile_cloud_story(story_obj, mode=mode, seconds=seconds, history=past, notify=notify)
+                folder = job_folder(jid)
+                folder.mkdir(parents=True, exist_ok=True)
+                save_json(folder / 'originality.json', report)
+                save_json(folder / 'episode.json', episode.model_dump())
+                set_job(jid, 'ready', 'Cloud story staged · ready for local RX 9070 XT render', title=episode.title)
+                past.insert(0, episode)
+            except Exception as error:
+                set_job(jid, 'failed', f'Cloud story import error · {str(error)[:120]}', error=str(error)[:900])
+
+    if use_local_writer:
         try:
-            set_job(jid, 'writing', f'Staging cloud story: {story_obj.title}')
-            episode, report = compile_cloud_story(story_obj, mode=mode, seconds=seconds, history=past, notify=notify)
-            folder = job_folder(jid)
-            folder.mkdir(parents=True, exist_ok=True)
-            save_json(folder / 'originality.json', report)
-            save_json(folder / 'episode.json', episode.model_dump())
-            set_job(jid, 'ready', 'Cloud story staged · ready for local RX 9070 XT render', title=episode.title)
-            past.insert(0, episode)
-        except Exception as error:
-            set_job(jid, 'failed', f'Cloud story import error · {str(error)[:120]}', error=str(error)[:900])
+            with local_writer(Limits(420)):
+                _compile_all()
+                try:
+                    ollama('/api/chat', {'model': ART_MODEL, 'keep_alive': 0, 'messages': []}, 5)
+                except OSError:
+                    pass
+            return batch, len(stories)
+        except Exception:
+            pass
+    with nullcontext():
+        _compile_all()
     return batch, len(stories)

@@ -494,8 +494,8 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                                 from checks import check_stills
 
                                 progress('Checking preview stills with local vision')
-                                with local_writer(limits):
-                                    episode, notes = check_stills(episode, folder / 'stills-check', limits, progress)
+                                episode, notes = check_stills(episode, folder / 'stills-check', limits, progress,
+                                                              local_ctx=lambda: local_writer(limits))
                                 save_json(manifest, episode.model_dump())
                                 production['stills_check'] = notes or ['Every preview still matched its line']
                                 save_json(original, production)

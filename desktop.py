@@ -938,19 +938,32 @@ class StudioWindow(QMainWindow):
         if not raw:
             self.error('Paste ChatGPT JSON output or upload a .json file first.')
             return
+        preset = self.preset.currentData()
+        seconds = self.cloud_seconds.value()
+        encoder = self.encoder.currentData()
+        minutes = self.minutes.value() or None
         try:
             self.check_music()
-            from cloud_story import enqueue_cloud_batch
+            from cloud_story import parse_cloud_payload
 
-            batch, n = enqueue_cloud_batch(raw, mode='block_story', preset=self.preset.currentData(),
-                                           seconds=self.cloud_seconds.value(), encoder=self.encoder.currentData(),
-                                           notify=self.note_activity)
+            parsed = parse_cloud_payload(raw)
         except Exception as error:
             self.error(error)
             return
-        self.cloud_status.setText(f'Staged {n} cloud story{"s" if n != 1 else ""} into Queue batch {batch}. Starting RX 9070 XT render...')
-        self.start_render(batch, self.minutes.value() or None, False)
-        self.update_home()
+
+        self.cloud_status.setText(f'Staging {len(parsed)} Cloud stor{"ies" if len(parsed) != 1 else "y"} + Gemma 26B 3D assets in background...')
+
+        def task():
+            from cloud_story import enqueue_cloud_batch
+
+            batch, n = enqueue_cloud_batch(
+                raw, mode='block_story', preset=preset, seconds=seconds, encoder=encoder,
+                notify=lambda msg: self.events.text.emit(msg),
+            )
+            run_batch(batch, max_minutes=minutes, notify=lambda msg: self.events.text.emit(msg))
+            return f'Completed Cloud + Local batch {batch} ({n} video{"s" if n != 1 else ""})'
+
+        self.work(f'Cloud + Local · {len(parsed)} video{"s" if len(parsed) != 1 else ""}', task)
 
     def run_cloud_chrome(self):
         if self.producing():
