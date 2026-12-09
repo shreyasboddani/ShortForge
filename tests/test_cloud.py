@@ -82,7 +82,8 @@ class CloudHybridTest(unittest.TestCase):
             self.assertIn(phrase, cloud_story.CHAT_SETUP_PROMPT)
         for phrase in ('SYSTEM UPGRADE PATCH', 'UNLIMITED UNSEEN LOCATIONS', 'hero_prop_edit_looks_like', 'extra_props'):
             self.assertIn(phrase, cloud_story.CHAT_UPDATE_PROMPT)
-        for phrase in ('BANNED WORDS', 'hero_prop_edit_looks_like', 'visual_brief', 'extra_props'):
+        for phrase in ('BANNED WORDS', 'hero_prop_edit_looks_like', 'visual_brief', 'extra_props',
+                       'OVERHEAD MARK & COLOR LOCK', 'KINETIC 1.6s', '"lighting":', '"materials":', 'mars | space | moon'):
             self.assertIn(phrase, prompt)
         # Verify the embedded gold-standard JSON example inside CHAT_SETUP_PROMPT parses & compiles cleanly
         ex_json = cloud_story.CHAT_SETUP_PROMPT[cloud_story.CHAT_SETUP_PROMPT.index('{\n  "stories"'):]

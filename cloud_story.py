@@ -326,42 +326,103 @@ def build_batch_prompt(count=5, seconds=120, theme='', mode='block_story'):
     mode_rule = (
         'MODE: ANIME DRAMA — mark_kind="aura", weak dim white/black underdog power facing a loud flashy threat, escalating energy clashes, winning via smart counter.'
         if mode == 'anime_drama' else
-        'MODE: GROUNDED "IN THIS TOWN" DRAMA — rotate mark_kind (mostly "label" and "trail", max 1 "aura" per 5 stories) and genres (family sacrifice, suspense, betrayal/loyalty, sharp irony).'
+        'MODE: GROUNDED "IN THIS TOWN" DRAMA — rotate mark_kind (mostly "label" and "trail", AT MOST 1 "aura" per 5 stories) and genres (family sacrifice, eerie suspense, betrayal/loyalty, sharp irony).'
     )
     theme_line = f'\nCREATOR THEME / DIRECTION: {theme.strip()}\n' if theme and theme.strip() else ''
     return f"""PRODUCTION ORDER — GENERATE {count} ORIGINAL HIGH-RETENTION 3D STORY SCRIPT{"S" if count != 1 else ""}
 
-Treat every rule AND the full output schema below as mandatory (never drift to short/shallow schemas):
+Treat EVERY rule, craft blueprint, overhead-mark lock, and full JSON schema below as 100% mandatory in full (do NOT rely on shortened memory from earlier turns):
 
-1. LENGTH & VOICE (STRICT):
-   - Target {lo}-{hi} spoken words per story (~{seconds}s at 1.20x speed). Hard limit: NEVER below {max(220, lo - 30)} or above {hi + 15} words.
-   - Spoken American teen/YA English: contractions (`I'm`, `don't`, `won't`), punchy 6–13 word sentences (max 18 words/sentence). Consistent math on all numbers/times.
-   - BANNED WORDS & SLOP: beneath, whilst, upon, amidst, murmur, crimson, azure, obsidian, visage, linger, solace, reckoning, redemption, tapestry, unspoken truth, fragile lie, shameful secret, labyrinth, scriptorium, conduit, larynx, cumulative, deletion, calibration, valve, canister, microchip, battery pack, radio tower, resonance chamber, "the twist", "in this story".
+======================================================================
+1. SCROLL-STOP RETENTION, VOICE & BANNED SLOP
+======================================================================
+- LENGTH & PACING: Target {lo}-{hi} spoken words per story (~{seconds}s at 1.20x speed / ~3.82 words/sec). Hard limit: NEVER < {max(220, lo - 30)} or > {hi + 15} words.
+- KINETIC 1.6s CAMERA CUT ENGINE: Engine builds 30–38 unique set angles with mid-beat camera switches & 1–2 word bottom captions. ZERO slow exposition, ZERO throat-clearing, ZERO standing still across 2+ lines. Every punchy 6–13 word sentence (max 18 words) must show movement, action, clue, or confrontation!
+- SPOKEN TEEN VOICE: Natural modern American 15-year-old English with contractions (`I'm`, `don't`, `won't`, `didn't`). Consistent arithmetic on all counts, times, days, and money totals.
+- STRICTLY BANNED WORDS & TROPES: beneath, whilst, upon, amidst, murmur, crimson, azure, obsidian, visage, linger, solace, reckoning, redemption, tapestry, unspoken truth, fragile lie, shameful secret, quietly vowed, labyrinth, scriptorium, conduit, larynx, cumulative, deletion, calibration, valve, canister, microchip, battery pack, radio tower, resonance chamber, "the twist", "in this story".
 
-2. STORY ARCHITECTURE, FAST-PACED RETENTION & ZERO TELEPORTING:
-   - Scroll-Stop Pacing (~1.6s Camera Cuts): Written for 1.20x narration (~3.82 words/sec), 30–38 unique set cuts, mid-beat camera switches, and 1–2 word captions. ZERO slow throat-clearing or padding — every 6–13 word sentence must visually escalate tension, show physical action, or move places!
-   - Start Sentence 1 literally with `"In this town, ..."` stating ONE visual rule (`label` / `aura` / `trail`) for an instant 2-second hook.
-   - Show 2–3 distinct public town reactions across separate locations -> MY painful exception (`left_mark`, `wound`, `ritual`).
-   - Introduce `other_person` by name & relationship within first 25%, plus palm-sized `hero_prop`.
-   - Move causally across 6–10 unique places (each move triggered by what happened right before — zero random scene jumps!).
-   - Peak reveal: visible physical proof found by Me + `other_person` speaks in quotes (`"..."`) re-reading Sentence 1 literally (ZERO magic loopholes, ZERO second rules).
-   - Closing: Concrete visual action / keepsake or ritual flip. ZERO moralizing lesson sentences.
-   - Anti-Collision: Strict 2 speaking rigs (`Me` + `other_person`) + generic background nouns (`baker`, `bank teller`, `businessman`, `kid`, `bus driver`). NEVER put place words inside `hero_prop` or casually name unrelated rooms mid-scene.
+======================================================================
+2. PROVEN BLUEPRINTS, TWIST LOGIC & CAST DISCIPLINE
+======================================================================
+Match the emotional depth & plot fairness of *Zero Mark*, *Footsteps*, and *Upside-Down Town*:
+- 2-SECOND HOOK: Sentence 1 MUST start literally with `"In this town, ..."` stating ONE visual rule (`label` overhead counter/word, `aura` body glow, or `trail` glowing footsteps). Note: if people have floating glowing numbers/tags overhead, ALWAYS set `"mark_kind": "label"`.
+- TOWN PROOF -> WOUND: Immediately show 2–3 public town reactions in separate named locations, then reveal MY painful exception (`left_mark`, `wound`, `ritual`).
+- EARLY PERSON + KEEPSAKE: Introduce `other_person` by name & relationship within first 25% + one handheld `hero_prop`.
+- CAUSAL 6–10 UNIQUE PLACES: Move seamlessly from location to location — every move caused by what just happened (never random teleporting!).
+- LITERAL DOUBLE-TAKE REVEAL + NO MORALS: First show physical visible proof with my own eyes -> `other_person` speaks in quotes (`"..."`) re-reading Sentence 1 verbatim (ZERO magic loopholes or second rules). End on a concrete physical action/ritual flip — NEVER preachy moral sentences (`"I learned that..."`).
+- 2-RIG CAST + ANTI-COLLISION: Speaking animated rigs hold ONLY `Me` and `other_person`. Use generic nouns (`bank teller`, `baker`, `businessman`, `bus driver`, `kid`, `student`) for strangers. NEVER put place words inside `hero_prop`/`extra_props` (`"lunch bag"` safe, `"bus pass"` unsafe if School Bus is a place), and keep each sentence anchored in ONE place right now.
+- OVERHEAD MARK & COLOR LOCK: `left_mark`, `right_mark`, `crowd_mark`, `changed_mark` (`<= 7` uppercase chars) MUST stay consistent from line 1 until the exact flip line! If `mark` is a color word (e.g. `"WHITE"`), its `*_color` MUST match (`"white"`). If `left_mark` changes late, write the exact flip explicitly (`"My twelve becomes thirteen"`) and set `changed_mark` + `changed_color`. Never clone props, twists, or closing venues across stories in this batch or earlier in this chat.
 
-3. DETAILED GEMMA 26B PROP, EDIT, ANIMAL & UNSEEN-LOCATION DESCRIPTIONS (REQUIRED):
-   - Supply rich 3D visual details so local Gemma 26B can sculpt unseen worlds & props accurately:
-     * `"hero_prop_looks_like"`: shape, material, colors BEFORE any edit.
-     * `"hero_prop_edit_looks_like"` + `"hero_prop_edit_trigger"`: exact drawn/scratched/cracked visual edit + script phrase where it changes (so the edit animates live on screen!).
-     * `"extra_props"`: `[{{"name", "looks_like", "where"}}]` for any companion animals (`cat`, `dog`) or secondary items (`pencil`, `lunchbox`).
-     * `"places"`: 6–10 full objects (Crosswalk, Bakery, Bank, Vault, Mars Colony, Subway, etc.), EACH with `name`, `kind`, `floor`, `walls`, `backdrop`, `mood`, `visual_brief`, `architecture`, `lighting`, `materials`, and `key_objects` (3–6 items).
-     * `"beats"`: pivotal acting/camera/prop-edit cues `[{{"line", "place", "cast", "camera", "action", "expression", "prop_state", "extra_prop"}}]`.
-   - Zero duplicate venues, keepsakes, or twists across stories in this batch or earlier in this chat.
+======================================================================
+3. UNLIMITED UNSEEN LOCATIONS, LIVE PROP EDITS & EXPRESSIVE 3D ACTING
+======================================================================
+- UNLIMITED UNSEEN PLACES: You may use ANY environment (Crosswalk, Bakery, First National Bank, Vault, Mars Colony, Space Station, Subway, Treehouse, Hospital ER, Rooftop, etc.). EVERY `"places"` item MUST be a full object with `visual_brief`, `architecture`, `lighting`, `materials`, and `key_objects` (3–6 specific 3D structures/items/animals) so local Gemma 26B sculpts it cleanly.
+- LIVE PROP EDITS: If a character draws on, writes on, tears, or alters the keepsake (`"Dad Ben draws a smiley face onto the brown lunch bag"`), set BOTH `hero_prop_looks_like` (before), `hero_prop_edit_looks_like` (after + colors/markings), AND `hero_prop_edit_trigger` (exact phrase where edit happens).
+- ANIMALS & EXTRA PROPS: Declare companions (`tabby cat`, `golden retriever dog`) or key secondary props (`wooden pencil`, `metal lunchbox`) inside `"extra_props"`.
+- ACTING & EXPRESSIONS: Include `"beats"` on key emotional, close-up (`"camera": "insert"`), and prop-edit lines (`"action": "draw"`!).
 
-4. EXACT JSON SCHEMA TO EMIT:
-   `{{"stories": [{{"title", "logline", "rule", "mark", "mark_kind", "left_mark", "left_color", "right_mark", "right_color", "crowd_mark", "crowd_color", "changed_mark", "changed_color", "other_person", "hero_prop", "hero_prop_looks_like", "hero_prop_edit_looks_like", "hero_prop_edit_trigger", "extra_props": [{{"name", "looks_like", "where"}}], "winding", "ritual", "places": [{{"name", "kind", "floor", "walls", "backdrop", "mood", "visual_brief", "architecture", "lighting", "materials", "key_objects"}}], "beats": [{{"line", "place", "cast", "camera", "action", "expression", "prop_state", "extra_prop"}}], "script"}}]}}`
-
-5. {mode_rule}{theme_line}
-6. OUTPUT: Respond ONLY with valid JSON matching `{{"stories": [...]}}` (or downloadable `.json` file), zero extra commentary."""
+======================================================================
+4. {mode_rule}{theme_line}
+======================================================================
+5. EXACT JSON OUTPUT SCHEMA (RESPOND ONLY WITH VALID JSON / `.json` FILE — ZERO EXTRA TEXT)
+======================================================================
+{{
+  "stories": [
+    {{
+      "title": "2-4 Word Title",
+      "logline": "One clear sentence summary.",
+      "rule": "In this town, ...",
+      "mark": "what viewers see on screen",
+      "mark_kind": "label | aura | trail",
+      "left_mark": "<=7 CHARS (e.g. 12, STILL)",
+      "left_color": "red | blue | green | gold | yellow | orange | pink | cyan | white | violet | black",
+      "right_mark": "<=7 CHARS (e.g. 0, WHITE)",
+      "right_color": "red | blue | green | gold | yellow | orange | pink | cyan | white | violet | black",
+      "crowd_mark": "<=7 CHARS (e.g. 2, CALM)",
+      "crowd_color": "red | blue | green | gold | yellow | orange | pink | cyan | white | violet | black",
+      "changed_mark": "optional <=7 CHARS when left_mark flips late (e.g. 13, 1)",
+      "changed_color": "optional valid color when mark flips late",
+      "other_person": "Name, relationship (e.g. Ben, my dad)",
+      "hero_prop": "clean object name with NO place nouns (e.g. brown lunch bag)",
+      "hero_prop_looks_like": "exact 3D silhouette, shape, material & color BEFORE edit",
+      "hero_prop_edit_looks_like": "exact visual change + drawn marks + color AFTER edit (or empty string)",
+      "hero_prop_edit_trigger": "exact short phrase in script where edit happens (or empty string)",
+      "extra_props": [
+        {{"name": "orange tabby cat", "looks_like": "3D silhouette, coat color, markings & pose", "where": "Place Name"}}
+      ],
+      "winding": "specific physical tense habit",
+      "ritual": "specific daily habit caused by the wound",
+      "places": [
+        {{
+          "name": "First National Bank",
+          "kind": "interior | exterior",
+          "floor": "wood | tile | carpet | grass | street | sand | snow | stone | dirt | concrete",
+          "walls": "white | cream | gray | black | red | orange | yellow | green | teal | blue | navy | purple | pink | brown | wood | gold",
+          "backdrop": "houses | city | trees | hills | sea | walls | yard | ruins | mountains | desert | canyon | neon | harbor | forest_mist | mars | space | moon | suburban | schoolyard | plaza | alley | bank_street | orbit | none",
+          "mood": "warm | cool | neon | pastel | gloomy",
+          "visual_brief": "Rich 1-sentence 3D visual description for Gemma 26B",
+          "architecture": "Walls, ceiling/dome, counter/vault, layout & focal structures",
+          "lighting": "Direction & tint of lights (e.g. warm brass desk lamps under cool skylight)",
+          "materials": "Dominant textures (e.g. veined marble, brushed brass, crinkled kraft paper)",
+          "key_objects": ["3 to 6 concrete 3D props, landmarks, furniture, or animals here"]
+        }}
+      ],
+      "beats": [
+        {{
+          "line": "exact snippet from sentence in script",
+          "place": "Matching Place Name",
+          "cast": "left | right | both",
+          "camera": "wide | two | left | right | insert | overhead | low | shoulder | follow",
+          "action": "draw | give | point | shout | recoil | kneel | walk | run | sit | reach | nod | shake | wave | celebrate | look",
+          "expression": "happy | sad | angry | scared | surprised | worried | determined | smirk | neutral",
+          "prop_state": "rest | changed",
+          "extra_prop": "optional extra_props[].name in this shot"
+        }}
+      ],
+      "script": "In this town, ... ({lo}-{hi} spoken words)"
+    }}
+  ]
+}}"""
 
 
 def extract_json_text(raw):
