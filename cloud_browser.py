@@ -25,7 +25,9 @@ import sys
 import time
 import urllib.request
 
-from cloud_story import build_batch_prompt, enqueue_cloud_batch, extract_json_text, save_cloud_package
+from cloud_story import (
+    CHAT_SETUP_PROMPT, build_batch_prompt, enqueue_cloud_batch, extract_json_text, save_cloud_package,
+)
 from media import HOME
 from story import DEFAULT_SECONDS
 
@@ -255,7 +257,7 @@ def ensure_chrome(port=DEFAULT_PORT, url='https://chatgpt.com/', profile=DEFAULT
 
 def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT_SECONDS, theme='',
                                mode='block_story', port=DEFAULT_PORT, profile=DEFAULT_PROFILE,
-                               timeout_seconds=420, say=print, cancel_check=None):
+                               include_setup=False, timeout_seconds=420, say=print, cancel_check=None):
     """Drive ChatGPT inside the user's Chrome window (selected profile, e.g. Work / Profile 3) cleanly."""
     cdp = ensure_chrome(port=port, profile=profile, say=say)
     try:
@@ -317,8 +319,14 @@ def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT
             time.sleep(1.8)
 
         baseline_count = cdp.eval_js("document.querySelectorAll('[data-message-author-role=\"assistant\"]').length") or 0
-        prompt = build_batch_prompt(count=count, seconds=seconds, theme=theme, mode=mode)
-        say(f'Sending batch prompt for {count} story{"s" if count != 1 else ""} to "{chat_title}"...')
+        batch_prompt = build_batch_prompt(count=count, seconds=seconds, theme=theme, mode=mode)
+        # If this ChatGPT thread is blank/new (0 replies yet) or caller requested setup, include the Master Prompt automatically
+        if baseline_count == 0 or include_setup:
+            prompt = f'{CHAT_SETUP_PROMPT}\n\n---\nFIRST BATCH REQUEST:\n{batch_prompt}'
+            say(f'Thread has no prior context — sending Master Setup Prompt + batch request ({count} stories)...')
+        else:
+            prompt = batch_prompt
+            say(f'Sending batch prompt for {count} story{"s" if count != 1 else ""} to "{chat_title}"...')
         ok = cdp.eval_js(f"""(async () => {{
             const ed = document.querySelector('#prompt-textarea, div.ProseMirror[contenteditable="true"]');
             if (!ed) return false;

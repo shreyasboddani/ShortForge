@@ -76,6 +76,8 @@ class CloudHybridTest(unittest.TestCase):
         self.assertGreaterEqual(media.render_workers(), 1)
         self.assertIsInstance(media.gpu_args(), tuple)
         self.assertIn('ShortForge Content Generator', cloud_browser.DEFAULT_CHAT)
+        for phrase in ('Zero Mark', '410 to 465', '"stories"', 'BANNED WORDS', 'In this town'):
+            self.assertIn(phrase, cloud_story.CHAT_SETUP_PROMPT)
         self.assertIn('bus', writer.place_words('School Bus'))
         self.assertIn('gym', writer.place_words('School Gym'))
         with mock.patch.object(cloud_browser, 'discover_chrome_profiles',
