@@ -1016,10 +1016,13 @@ def logic_check(model, script, premise, budget):
              'the opposite later, (3) a number or mark moves the wrong way or changes value with no cause (it '
              'says 8, then 9; it should rise but drops), (4) the painful belief does not actually hurt (a mark '
              'everyone would want is no wound), (5) the truth needs a power, object or rule the opening never set '
-             'up, or (6) an example, workaround or clue defies simple physical logic (like tinted glasses hiding a '
-             'body glow, or a clue appearing in my pocket with no earlier line showing where I got it). For each, '
-             'quote the line and say how to fix it so everything holds up physically and follows from the rule\'s own '
-             'words. Return an empty list if the logic holds.'},
+             'or (6) an example, workaround or clue defies simple physical logic (like tinted glasses hiding a '
+             'body glow, or a clue appearing in my pocket with no earlier line showing where I got it), or (7) numbers, '
+             'dates, durations, or arithmetic are wrong or contradict each other (like saying "365 days" is "ten '
+             'years", or "ten years" turns out to be "ten seconds"), or the plot invents a sci-fi gadget/contraption '
+             '(like a battery pack capturing glowing bubbles). For each, quote the line and say how to fix it so '
+             'everything holds up physically and follows ordinary math and the rule\'s own words. Return an empty list '
+             'if the logic holds.'},
             {'role': 'user', 'content': json.dumps({'rule': premise.rule, 'intended_truth':
                                                     premise.what_it_really_means, 'story': script},
                                                    ensure_ascii=False)},
@@ -1103,7 +1106,8 @@ FANCY = re.compile(r"\b(?:unadulterated|saturated|opaque|profound(?:ly)?|solemn(
                    r"diagnostic terminal|tissue death|resonance chamber|echo bazaar|prism archives?|obsidian city|"
                    r"servants'? pantry|fog-?shrouded|tether|effervescent|unburdened|furtive|magnetized|diluting|"
                    r"persona|canister|suppressed|charcoal-?gray|microchip|laboratory|serum|protocol|specimen|"
-                   r"calibration|valve)\b",
+                   r"calibration|valve|larynx|cumulative|deletion|battery pack|radio tower|lead-?lined|"
+                   r"frequency|decibel|transmitter|amplitude|acoustic|counterweight|soundproof\w*|residue)\b",
                    re.I)
 
 
@@ -1236,32 +1240,96 @@ def revise(model, script, plan, problems, seconds, budget):
     return cleaned if len(cleaned.split()) >= max(50, len(script.split()) // 2) else script
 
 
+class PruneIndices(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    drop_indices: list[int]
+
+
+def _prune_to_budget(model, best, words, min_words, max_words, budget):
+    sentences = [s.strip() for s in re.split(r'(?:(?<=[.!?])|(?<=[.!?]["”’\']))\s+(?=["“A-Z0-9])', best.strip()) if s.strip()]
+    if len(sentences) <= 6 or len(best.split()) <= max_words:
+        return best
+    protected = {0, len(sentences) - 2, len(sentences) - 1}
+    protected |= {i for i, s in enumerate(sentences) if '"' in s or '“' in s or 'in this town' in s.casefold()}
+    removable = [i for i in range(len(sentences)) if i not in protected]
+    need_cut = len(best.split()) - words
+    if removable and model:
+        try:
+            numbered = [{'i': i, 'words': len(s.split()), 'protected': i in protected, 'text': s}
+                        for i, s in enumerate(sentences)]
+            data = chat(model, [
+                {'role': 'system', 'content':
+                 'Trim this script cleanly to hit the spoken word budget. Pick ONLY index numbers i (where protected is '
+                 'false) that add repetitive mood/description without removing any plot point, clue, place transition, '
+                 'or reveal. Never pick protected lines.'},
+                {'role': 'user', 'content': json.dumps({
+                    'cut_about_words': need_cut, 'sentences': numbered}, ensure_ascii=False)},
+            ], budget, required(PruneIndices.model_json_schema()), temperature=.1, predict=400)
+            chosen = [i for i in PruneIndices.model_validate(data).drop_indices if i in removable]
+        except (ValueError, KeyError, TypeError, RuntimeError, OSError):
+            chosen = []
+    else:
+        chosen = []
+    kept = list(range(len(sentences)))
+    total_w = sum(len(sentences[i].split()) for i in kept)
+    for idx in chosen:
+        if total_w <= max_words:
+            break
+        w = len(sentences[idx].split())
+        if total_w - w >= min_words * .9:
+            kept.remove(idx)
+            total_w -= w
+    # Deterministic fallback if LLM selection left too many redundant lines: trim non-protected mood/brooding lines
+    if total_w > max_words:
+        ranked = sorted([i for i in kept if i in removable],
+                        key=lambda i: (1 if re.search(r'\b(?:feel|look|air|wind|eyes|breath|silence)\b', sentences[i], re.I) else 0,
+                                       len(sentences[i].split())), reverse=True)
+        for idx in ranked:
+            if total_w <= max_words:
+                break
+            w = len(sentences[idx].split())
+            if total_w - w >= min_words * .88:
+                kept.remove(idx)
+                total_w -= w
+    return ' '.join(sentences[i] for i in kept)
+
+
 def fit_length(model, script, seconds, budget):
     words = word_target(seconds)
-    min_words = words * (.95 if seconds >= 120 else .85)
-    max_words = words * 1.14
+    min_words = round(words * (.93 if seconds >= 120 else .82))
+    max_words = round(words * 1.07)
     best = script
-    for _ in range(4):  # say how far off it is; keep resizing until comfortably inside the safe TTS window
+    for attempt in range(4):  # keep trimming until safely inside the TTS duration cap so runtime never overflows
         count = len(best.split())
         if min_words <= count <= max_words:
             break
-        direction = (f'It is {count} words. Cut about {count - words} words by shortening descriptions and merging '
-                     'sentences, keeping the dialogue and every plot point,' if count > words else
+        direction = (f'It is {count} words, which is TOO LONG. Cut at least {count - words} words strictly by '
+                     f'shortening wordy lines and merging sentences, keeping the dialogue and every plot point. '
+                     f'Target {words} words (strict maximum {max_words} words),' if count > max_words else
                      f'It is {count} words. Expand it by about {words - count} words with concrete actions and '
                      'reactions, not new plot,')
         resized = clean_script(chat(model, [
             {'role': 'system', 'content': STORY_RULES},
             {'role': 'user', 'content':
-             f'{direction} to {words} words. Keep the rule, the twist and the last line. '
+             f'{direction} aim for {words} words. Keep the rule, the twist and the last line. '
              f'Return only the story text.\n\n{best}'},
-        ], budget, temperature=.4, predict=1300))
+        ], budget, temperature=.3 if count > max_words else .4, predict=1300))
         new_count = len(resized.split())
         if new_count < 50:
             break
-        in_range = min_words <= new_count <= max_words
-        if not in_range and abs(new_count - words) >= abs(count - words):
-            break  # no progress; keep the better draft
-        best = resized
+        if count > max_words:
+            if new_count < count and new_count >= min_words * .78:
+                best = resized
+            elif attempt >= 2:
+                break
+        else:
+            in_range = min_words <= new_count <= max_words
+            if not in_range and abs(new_count - words) >= abs(count - words):
+                break
+            best = resized
+    if len(best.split()) > max_words:
+        best = _prune_to_budget(model, best, words, min_words, max_words, budget)
     return best
 
 
@@ -1308,8 +1376,8 @@ def clean_script(text):
 
 
 def split_beats(script, seconds):
-    """Cut the narration into spoken beats of about one sentence each, the pace the references cut at."""
-    sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+(?=["“A-Z0-9])', script) if s.strip()]
+    """Cut the narration into spoken beats of about one sentence each, keeping closing quotes together."""
+    sentences = [s.strip() for s in re.split(r'(?:(?<=[.!?])|(?<=[.!?]["”’\']))\s+(?=["“A-Z0-9])', script) if s.strip()]
     pieces = []
     for sentence in sentences:
         words = sentence.split()
@@ -1394,10 +1462,10 @@ def produce(model, script, premise, budget, places=(), anime=None, world='', use
          'the other person, changed is what the twist reveals when someone\'s mark changes.\n'
          '- cast_look gives the two people contrasting silhouettes (curls, cap, swept, long, beanie, ponytail, hood, '
          'bun, bob, mohawk, fedora, spiky) and contrasting jacket colors suited to their personalities.\n'
-         '- sets are the six to eight main places in the story, in story order, slots set_1 upward. Keep them grounded, '
-         'immediately recognizable places a viewer pictures in half a second (our kitchen, front porch, school hall, '
-         'corner bakery, bus stop, basement stairs, clinic lobby, lakeside dock). Never reuse place names '
-         'from already_used_places_do_not_reuse. Pick interior or '
+         '- sets are the six to eight main places in the story, in story order, slots set_1 upward. Always include BOTH '
+         'distinct outdoor public places mentioned or implied (town crosswalk, city park, bus stop, main street) AND '
+         'specific indoor spaces (our kitchen, bakery counter, clinic desk, bedroom) so outdoor lines NEVER render indoors. '
+         'Never reuse place names from already_used_places_do_not_reuse. Pick interior or '
          'exterior, vary floor, wall color, backdrop and mood across sets, and choose 4 to 7 pieces that make each '
          'spot instantly recognizable. Put the most important piece at center or back_center. Every set must look distinct.\n'
          '- hero_prop is the one small object the story turns on, something never reused from already_used_props.' +
@@ -1419,13 +1487,18 @@ def caps(value, limit, allowed=r"[^A-Z0-9 '!?&.-]"):
     return re.sub(allowed, '', str(value or '').upper())[:limit].strip()
 
 
-FILLERS = {'interior': ('floor_lamp', 'crate', 'pillar'), 'exterior': ('streetlamp', 'signpost', 'rock')}
+FILLERS = {'interior': ('floor_lamp', 'potted_plant', 'bookshelf'), 'exterior': ('streetlamp', 'signpost', 'rock')}
 ROOM_FILLERS = (  # what fills out a room or yard when extra background is needed
     (r'desert|dune|oasis|canyon|mesa|badland|quarry', ('rock', 'signpost', 'lantern')),
     (r'neon|arcade|night market|cyber|ramen|retro|jazz', ('neon_sign', 'streetlamp', 'bar_counter')),
     (r'harbou?r|dock|pier|shipyard|wharf|lighthouse|ferry', ('lantern', 'barrel', 'boat')),
     (r'observatory|planetarium|radio|radar|clock|tower|lab', ('gear_wheel', 'control_panel', 'hourglass')),
     (r'stage|theater|concert|piano|music|studio', ('piano', 'stage_mic', 'mirror')),
+    (r'school bus|city bus|\bbus\b|transit car|subway car', ('bus_seat_row', 'bus_driver_cab', 'window', 'handrail')),
+    (r'cafeteria|lunchroom|canteen', ('cafeteria_table', 'serving_counter', 'wall_clock', 'door')),
+    (r'bakery|patisserie|donut|pastry', ('pastry_case', 'bar_counter', 'table', 'window')),
+    (r'lighthouse|stairwell|beacon|watchtower', ('spiral_stairs', 'lantern', 'window', 'barrel')),
+    (r'crosswalk|intersection', ('crosswalk_stripe', 'traffic_light', 'streetlamp', 'car')),
     (r'studio|loft|apartment|condo|flat', ('sofa', 'window', 'desk', 'floor_lamp')),
     (r'atrium|memorial|monument|gallery|exhibit|auditorium', ('statue', 'pillar', 'bench', 'lantern')),
     (r'balcony|terrace|overlook|catwalk|bridge|overpass', ('bench', 'fence', 'lantern', 'streetlamp')),
@@ -1445,6 +1518,11 @@ ROOM_FILLERS = (  # what fills out a room or yard when extra background is neede
     (r'city|downtown|alley|subway|metro|mall', ('streetlamp', 'vending_machine', 'bench')),
 )
 PLACE_KIT = (
+    (r'school bus|city bus|\bbus\b|transit car|subway car', ('bus_seat_row', 'bus_driver_cab', 'window', 'handrail')),
+    (r'cafeteria|lunchroom|canteen', ('cafeteria_table', 'serving_counter', 'wall_clock', 'door')),
+    (r'bakery|patisserie|donut|pastry', ('pastry_case', 'bar_counter', 'table', 'window')),
+    (r'lighthouse|stairwell|beacon|watchtower', ('spiral_stairs', 'lantern', 'window', 'barrel')),
+    (r'crosswalk|intersection', ('crosswalk_stripe', 'traffic_light', 'streetlamp', 'car')),
     (r'studio|loft|apartment|condo|flat', ('sofa', 'window', 'desk', 'floor_lamp')),
     (r'atrium|memorial|monument|gallery|exhibit|auditorium', ('statue', 'pillar', 'bench', 'lantern')),
     (r'balcony|terrace|overlook|catwalk|bridge|overpass', ('bench', 'fence', 'lantern', 'streetlamp')),
@@ -1468,7 +1546,7 @@ PLACE_KIT = (
     (r'attic|basement|storage|garage|cellar', ('boxes', 'crate', 'ladder_hatch', 'floor_lamp')),
     (r'hospital|clinic|ward|doctor', ('hospital_bed', 'heart_monitor', 'window', 'chair')),
     (r'school|class|library|office|study', ('desk', 'bookshelf', 'wall_clock', 'chair')),
-    (r'caf[eé]|coffee|diner|restaurant|bakery|shop|store|market', ('front_desk', 'table', 'chair', 'window')),
+    (r'caf[eé]|coffee|diner|restaurant|shop|store|market', ('front_desk', 'table', 'chair', 'window')),
     (r'hotel|lobby|bank|station|museum', ('front_desk', 'statue', 'bench', 'wall_clock')),
     (r'street|road|town|block|neighbo|sidewalk|corner', ('house', 'streetlamp', 'car', 'mailbox')),
     (r'forest|wood|trail|camp', ('pine_tree', 'tree', 'rock', 'campfire')),
@@ -1660,9 +1738,15 @@ def backdrop_for(name, current=''):
     return 'city'
 
 
+JUNK_PIECE_RE = re.compile(r'(?:_blur|_detail|_view|_angle|_surface|_shadow|_light|_corner|_profile|'
+                            r'^prop$|^focal$|impact_lines|^background$|wrist|hand_holding)', re.I)
+
+
 def sanitize_piece_kind(value):
     slug = re.sub(r'[^a-z0-9_]+', '_', str(value or '').strip().casefold()).strip('_')[:32]
-    return slug if len(slug) >= 2 else ''
+    if len(slug) < 2 or JUNK_PIECE_RE.search(slug):
+        return ''
+    return slug
 
 
 def sanitize_sets(sets):
@@ -1698,7 +1782,8 @@ def sanitize_sets(sets):
             if not cleaned_kind:
                 continue
             piece = dict(raw_piece, kind=cleaned_kind)
-            piece['text'] = caps(piece.get('text'), 12)
+            raw_txt = caps(piece.get('text'), 12)
+            piece['text'] = '' if raw_txt in ('PROP', 'FOCAL', 'CONCRETE B', 'TOLL BOOTH', 'WALL TILE') else raw_txt
             if piece.get('color') not in valid_colors:
                 piece['color'] = 'wood'
             if piece.get('spot') not in SPOT_ORDER:
@@ -1710,8 +1795,12 @@ def sanitize_sets(sets):
         story_set['pieces'] = pieces[:12]
     for story_set in sets:
         name = str(story_set.get('name', '')).casefold()
+        if story_set.get('kind') == 'interior' and re.search(r'lighthouse|beacon|stairwell|cafeteria|bus\b|bakery', name):
+            story_set['pieces'] = [p for p in story_set['pieces'] if p['kind'] not in ('sofa', 'tv', 'bed', 'rug')]
+        if story_set.get('kind') == 'interior' and re.search(r'school bus|city bus|\bbus\b|transit car|subway car', name):
+            story_set['floor'] = 'concrete'
         if story_set.get('kind') == 'interior' and re.search(r'armou?ry|arsenal|dojo|temple|shrine|castle|throne|'
-                                                             r'arena|barracks|training|fortress|palace|vault', name):
+                                                             r'arena|barracks|training|fortress|palace|vault|lighthouse', name):
             story_set['floor'] = 'stone' if story_set.get('floor') in ('carpet', 'tile', 'wood') else story_set['floor']
         if story_set.get('kind') == 'interior' and re.search(r'basement|cellar|bunker|attic|crawl', name):
             story_set['mood'] = 'gloomy'
@@ -1853,7 +1942,7 @@ GENERIC_ROLE_WORDS = {'broker', 'boss', 'partner', 'stranger', 'neighbor', 'neig
 
 
 def clean_character_name(value, default='Sam', hint='', avoid=''):
-    """Extract a clean name matching `character_name()` (strips parenthetical traits, roles, and ALLCAPS)."""
+    """Extract a clean name matching `character_name()` (strips parenthetical traits, roles, possessives and ALLCAPS)."""
     candidates = []
     for raw in (value, hint):
         text = str(raw or '').strip()
@@ -1862,6 +1951,8 @@ def clean_character_name(value, default='Sam', hint='', avoid=''):
         text = re.sub(r'\s*\([^)]*\)?', '', text)
         text = re.split(r'\s*[,—–:-]\s*', text)[0].strip()
         text = re.sub(r'^(?:my|the|a|an)\s+', '', text, flags=re.I).strip()
+        if default == 'Me' and ("'s" in text or "’s" in text or re.search(r'\bfriend\b', text, re.I)):
+            return 'Me'
         if len(text) > 2 and text.isupper():
             text = text.title()
         elif text.islower():
@@ -1917,8 +2008,37 @@ def sanitize_production(data, rule_text='', script='', premise=None):
             if isinstance(rule.get(key), dict) and not rule[key]['text']:
                 rule[key]['text'] = fallback
     sync_rule_colors(rule, script, premise, data.get('lead', ''), data.get('other', ''))
+    if rule.get('kind') == 'label' and re.search(r'\b(?:number|count|second|minute|hour|day|year|percent|%)\b|\d', rule_text, re.I):
+        rt = rule['right'].get('text', '')
+        ct = rule['crowd'].get('text', '')
+        lt = rule['left'].get('text', '')
+        low_script = str(script or '').casefold()
+        if script and re.search(r'\bmy\b[^.!?]{0,40}\b(?:zero|bare|blank|empty)\b|\bstarted at zero\b', low_script):
+            rule['left']['text'] = '0'
+        elif lt and not re.search(r'\d|[%?+-]', lt) and lt.casefold() not in low_script:
+            rule['left']['text'] = '0'
+        if rt and not re.search(r'\d|[%?+-]', rt) and rt.casefold() not in low_script:
+            rule['right']['text'] = ct if re.search(r'\d', ct) else '0'
     data['rule'] = rule
     sets = list(data.get('sets') or [])
+    ext_specs = (
+        (r'\bcrosswalk\b|\bsignal\b|\bintersection\b', 'Town Crosswalk', 'street', 'city', ('streetlamp', 'car', 'signpost')),
+        (r'\bpark\b|\bplayground\b|\bbench\b', 'City Park', 'grass', 'trees', ('bench', 'tree', 'fountain', 'streetlamp')),
+        (r'\bbus stop\b|\bsidewalk\b|\bstreet\b', 'Main Street', 'street', 'city', ('streetlamp', 'bus', 'mailbox', 'tree')),
+    )
+    existing_ext = sum(1 for s in sets if isinstance(s, dict) and s.get('kind') == 'exterior')
+    existing_names = ' '.join(str(s.get('name') or '') for s in sets if isinstance(s, dict)).casefold()
+    for pat, ename, efloor, eback, epieces in ext_specs:
+        if existing_ext >= 2:
+            break
+        if script and re.search(pat, script, re.I) and ename.casefold() not in existing_names and len(sets) < MAX_SETS:
+            sets.insert(min(1, len(sets)), {
+                'name': ename, 'kind': 'exterior', 'floor': efloor, 'walls': 'cream', 'backdrop': eback, 'mood': 'warm',
+                'pieces': [{'kind': k, 'spot': SPOT_ORDER[idx % len(SPOT_ORDER)], 'color': 'wood', 'text': ''}
+                           for idx, k in enumerate(epieces)],
+            })
+            existing_ext += 1
+            existing_names += f' {ename.casefold()}'
     while len(sets) < 4:
         idx = len(sets) + 1
         kind = 'exterior' if idx % 2 else 'interior'
@@ -2007,9 +2127,9 @@ class SetBreakdown(BaseModel):
 
 MIN_SETS = 30
 def sets_wanted(beats):
-    """A fast-paced movie cut: 30 to 40 distinct set angles/spots for full episodes (30+ beats), and 15 to 20
+    """A fast-paced movie cut: 30 to 40 distinct set angles/spots for full episodes (31+ beats), and 15 to 20
     on shorter scripts."""
-    if len(beats) >= 30:
+    if len(beats) > 30:
         return max(1, min(MAX_SETS, len(beats), max(MIN_SETS, len(beats) - 2)))
     return max(1, min(MAX_SETS, len(beats), max(15, math.ceil(len(beats) / 1.5))))
 
@@ -2041,11 +2161,13 @@ class PlaceMap(BaseModel):
 
 
 GENERIC_PLACE = {'room', 'place', 'area', 'spot', 'view', 'corner', 'front', 'back', 'side', 'close', 'detail',
-                 'interior', 'exterior', 'inside', 'outside', 'their', 'your', 'this', 'that', 'with', 'house', 'home'}
+                 'interior', 'exterior', 'inside', 'outside', 'their', 'your', 'this', 'that', 'with', 'house', 'home',
+                 'from', 'have', 'they', 'them', 'what', 'when', 'were', 'then', 'than', 'just', 'like', 'into', 'over',
+                 'the', 'and', 'for', 'our', 'his', 'her', 'she', 'you', 'are', 'not', 'but', 'was', 'had', 'out', 'off'}
 
 
 def place_words(name):
-    return {w.rstrip('s') for w in re.findall(r'[a-z]{4,}', name.casefold().replace("'s", ''))} - GENERIC_PLACE
+    return {w.rstrip('s') if len(w) > 3 else w for w in re.findall(r'[a-z]{3,}', name.casefold().replace("'s", ''))} - GENERIC_PLACE
 
 
 def map_places(model, beats, production, budget):
@@ -2071,20 +2193,32 @@ def map_places(model, beats, production, budget):
     except (ValueError, KeyError, TypeError, RuntimeError, OSError):
         labels = []
     words = [place_words(name) for name in names]
+    ext_idx = [j for j, s in enumerate(production.sets) if s.kind == 'exterior']
+    ext_line_re = re.compile(r'\b(?:on|at|in|along|down|outside|across)\b[^.!?]{0,24}'
+                             r'\b(?:crosswalk|sidewalk|street|park|playground|bus stop|front yard|backyard|'
+                             r'back yard|porch|bridge|courtyard|plaza|alley|beach|dock|woods|forest)\b|'
+                             r'\b(?:outside|outdoors)\b', re.I)
+    in_line_re = re.compile(r'\b(?:bakery|cafe|coffee|shop|store|kitchen|bedroom|living room|classroom|exam room|'
+                            r'clinic|hospital|lobby|attic|basement|hallway)\b', re.I)
     mapped = []
     for i, text in enumerate(beats):
         place, spot = labels[i] if i < len(labels) else (mapped[-1][0] if mapped else 0, '')
-        said = {w.rstrip('s') for w in re.findall(r'[a-z]{4,}', plain(text).casefold())}
+        said = {w.rstrip('s') if len(w) > 3 else w for w in re.findall(r'[a-z]{3,}', plain(text).casefold())} - GENERIC_PLACE
         named = [j for j, keys in enumerate(words) if keys & said]
         if len(named) == 1:
             place = named[0]
+        elif ext_idx and ext_line_re.search(plain(text)) and not in_line_re.search(plain(text)):
+            ext_named = [j for j in ext_idx if words[j] & said]
+            place = ext_named[0] if ext_named else (place if place in ext_idx else ext_idx[i % len(ext_idx)])
         mapped.append((place, spot))
-    # Never let one venue camp too many beats consecutively if other places exist: keep opening & mid scenes moving
+    # Vary only un-anchored opening beats cleanly instead of leaving all four inside one room
     if len(names) >= 4 and len(mapped) >= 8:
         used_open = []
         for i in range(min(4, len(mapped))):
             p, sp = mapped[i]
-            if p in used_open and not (len([j for j, keys in enumerate(words) if keys & set(re.findall(r'[a-z]{4,}', plain(beats[i]).casefold()))]) == 1):
+            said_i = {w.rstrip('s') if len(w) > 3 else w for w in re.findall(r'[a-z]{3,}', plain(beats[i]).casefold())} - GENERIC_PLACE
+            anchored = len([j for j, keys in enumerate(words) if keys & said_i]) == 1 or bool(ext_line_re.search(plain(beats[i])))
+            if p in used_open and not anchored:
                 alt = next((idx for idx in range(len(names)) if idx not in used_open), p)
                 mapped[i] = (alt, sp or names[alt])
             used_open.append(mapped[i][0])
@@ -2310,7 +2444,8 @@ TOWNSPERSON = re.compile(r"\b(?:Mr|Mrs|Ms|Miss)\.? [A-Z][a-z]+|\b(?:neighbou?r|b
                          r"coach|cashier|blacksmith|smith|shopkeeper|farmer|fisherman|guard|soldier|librarian|janitor|"
                          r"chef|cook|waiter|waitress|clerk|pilot|plumber|mechanic|vendor|merchant|principal|"
                          r"elder|stranger|beggar|passenger|customer|patient|client|child|student|worker|scientist|"
-                         r"artist|musician|patron|"
+                         r"artist|musician|patron|barista|businessman|businesswoman|commuter|passerby|pedestrian|"
+                         r"jogger|teen|teenager|"
                          r"kid|girl|boy|man|woman|lady|guy|old \w+)\b|\b[A-Z][a-z]{2,}(?='s\b)", re.I)
 NEIGHBOURS = r"(?:neighbou?r|friend|teacher|coach|boss|partner|landlord|bus driver|barber|baker|dad|mom|mother|father|sister|brother|grandma|grandpa)"
 NARRATOR = re.compile(rf"\b(?:I|[Mm]e|[Mm]ine)\b|\b[Mm]y\b(?! {NEIGHBOURS}'?s?\b)")
@@ -2347,11 +2482,11 @@ PROP_ADJECTIVES = {'broken', 'small', 'tiny', 'little', 'shiny', 'old', 'rusted'
 
 
 def prop_nouns(name):
-    """The words that mean the hero prop in a line: its noun, not its adjectives, so "rusted iron ring" is found
-    in "my ring" but not in "rusted sculptures", and "broken_stopwatch" in "the stopwatch"."""
+    """The words that mean the hero prop in a line: its noun(s), not its adjectives, so "earbud case" is found
+    in "my earbuds" and "rusted iron ring" in "my ring"."""
     words = re.findall(r"[a-z]{3,}", re.sub(r"'s\b", '', name.casefold().replace('_', ' ')).split(' of ')[0])
     nouns = [w for w in words if w not in PROP_ADJECTIVES]
-    return nouns[-1:] or words[-1:]
+    return nouns or words[-1:]
 
 
 def cast_from_line(shots, i, mentions, b):
@@ -2548,9 +2683,15 @@ def match_lines(shots, production, prop_ready):
         if shot['action'] in ('give', 'pick_up', 'set_down', 'carry', 'press'):
             shot['action'] = 'look'
     inserts = 0
-    mentions = [bool(other_re.search(plain(s['text'])) or i >= exception and (
-        OTHER_PRONOUN.search(plain(s['text'])) or WE.search(plain(s['text']))))
-        for i, s in enumerate(shots)]
+    other_item_re = re.compile(rf'\b(?:note|letter|photo|picture|card|gift|box|message|handwriting)\s+(?:from|of|by)\s+(?:{other})\b', re.I)
+    mentions = []
+    for i, s in enumerate(shots):
+        txt = plain(s['text'])
+        has_other = bool(other_re.search(txt) or i >= exception and (OTHER_PRONOUN.search(txt) or WE.search(txt)))
+        # "Inside is a note from Leo" in my room shows me finding it, unless Leo is also speaking/acting in the line
+        if has_other and other_item_re.search(txt) and not (OTHER_PRONOUN.search(txt) or '"' in txt or WE.search(txt)):
+            has_other = False
+        mentions.append(has_other)
     for i, shot in enumerate(shots):
         text, b = plain(shot['text']), shot['blocking']
         if b.get('featured') is not None:

@@ -98,9 +98,21 @@ def main():
     stop.add_argument('batch')
     for arg in (run, render):
         arg.add_argument('--preset', choices=tuple(PRESETS), default='balanced')
-        arg.add_argument('--encoder', choices=('cpu', 'amf'), default='cpu')
+        arg.add_argument('--encoder', choices=('cpu', 'amf'), default='amf')
     for arg in (run, render, resume):
         arg.add_argument('--max-minutes', type=float)
+
+    cloud = sub.add_parser('cloud', help='Fetch or import ChatGPT Cloud stories and render locally')
+    cloud.add_argument('--file', type=Path, help='Import a ChatGPT .json file directly instead of driving Chrome')
+    cloud.add_argument('--count', type=int, default=5)
+    cloud.add_argument('--chat', default='ShortForge Content Generator')
+    cloud.add_argument('--seconds', type=int, default=DEFAULT_SECONDS)
+    cloud.add_argument('--theme', default='')
+    cloud.add_argument('--port', type=int, default=9222)
+    cloud.add_argument('--profile', default='Work', help='Chrome profile name/dir (e.g. Work, Shreyas(Work), Profile 3)')
+    cloud.add_argument('--preset', choices=tuple(PRESETS), default='balanced')
+    cloud.add_argument('--encoder', choices=('cpu', 'amf'), default='amf')
+    cloud.add_argument('--render', action='store_true', help='Start RX 9070 XT rendering right after import')
 
     look = sub.add_parser('preview', help='Render one still per shot of a saved plan, with its narration, fast')
     look.add_argument('job')
@@ -175,6 +187,20 @@ def main():
             episode = episode.model_copy(update={'seed': old.seed})
             save_json(folder / 'episode.json', episode.model_dump())
             print(f'{episode.title}: {len(episode.shots)} shots re-staged. Preview with: shortforge.py preview {row["id"]}')
+        elif args.action == 'cloud':
+            from cloud_browser import fetch_stories_from_chatgpt
+            from cloud_story import enqueue_cloud_batch
+
+            source = args.file if args.file else fetch_stories_from_chatgpt(
+                count=args.count, chat_title=args.chat, seconds=args.seconds, theme=args.theme,
+                port=args.port, profile=args.profile,
+            )
+            batch, count = enqueue_cloud_batch(source, preset=args.preset, seconds=args.seconds,
+                                               encoder=args.encoder, notify=print)
+            print(f'Batch {batch} staged ({count} cloud stories)')
+            if args.render:
+                result = run_batch(batch, notify=print)
+                return int(any(row['status'] == 'failed' for row in result))
         elif args.action == 'pause':
             pause(args.batch)
         elif args.action == 'review':

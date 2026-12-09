@@ -403,6 +403,15 @@ class StudioWindow(QMainWindow):
         nav.insertWidget(nav.indexOf(self.navigation[0]) + 1, anime_nav)
         self.navigation.append(anime_nav)
         self.pages.addWidget(self.build_anime())
+        cloud_index = self.pages.count()
+        cloud_nav = button('Cloud + Local', lambda checked=False, i=cloud_index: self.go(i))
+        cloud_nav.setCheckable(True)
+        cloud_nav.setProperty('nav', True)
+        cloud_nav.setProperty('base', 'Cloud + Local')
+        cloud_nav.setToolTip('Generate stories in ChatGPT Chrome chat and render locally on RX 9070 XT GPU')
+        nav.insertWidget(nav.indexOf(anime_nav) + 1, cloud_nav)
+        self.navigation.append(cloud_nav)
+        self.pages.addWidget(self.build_cloud())
         nav.addStretch(1)
         self.worker_badge = label('Idle', 'muted')
         nav.addWidget(self.worker_badge)
@@ -810,6 +819,173 @@ class StudioWindow(QMainWindow):
         self.start_render(batch, self.minutes.value() or None, write_only)
         self.update_home()
 
+    def build_cloud(self):
+        from cloud_browser import DEFAULT_CHAT, DEFAULT_PORT, discover_chrome_profiles
+
+        widget, root = self.page(
+            'Cloud + Local Generation',
+            'Generate deeper, grounded stories in Chrome ChatGPT ("ShortForge Content Generator") '
+            'and render all 30+ 3D sets locally on your RX 9070 XT GPU.',
+        )
+        columns = QHBoxLayout()
+        columns.setSpacing(16)
+
+        chrome_card, left = card('1 · Fetch from ChatGPT in Chrome')
+        left.addWidget(label('Chrome profile (logged-in session)', 'muted'))
+        self.cloud_profile = combo([(lbl, key) for key, lbl in discover_chrome_profiles()])
+        saved_prof = self.settings.value('cloudProfile', '')
+        if saved_prof and (idx := self.cloud_profile.findData(saved_prof)) >= 0:
+            self.cloud_profile.setCurrentIndex(idx)
+        left.addWidget(self.cloud_profile)
+        left.addWidget(label('ChatGPT conversation title', 'muted'))
+        self.cloud_chat = QLineEdit(self.settings.value('cloudChat', DEFAULT_CHAT))
+        self.cloud_chat.setPlaceholderText(DEFAULT_CHAT)
+        self.cloud_chat.setMinimumHeight(36)
+        left.addWidget(self.cloud_chat)
+
+        grid = QGridLayout()
+        grid.setHorizontalSpacing(12)
+        grid.setVerticalSpacing(5)
+        self.cloud_count = combo([(f'{n} video{"s" if n != 1 else ""}', n) for n in BATCH_SIZES])
+        self.cloud_count.setCurrentIndex(self.cloud_count.findData(5))
+        self.cloud_seconds = QSpinBox()
+        self.cloud_seconds.setRange(MIN_SECONDS, MAX_SECONDS)
+        self.cloud_seconds.setSingleStep(10)
+        self.cloud_seconds.setSuffix(' seconds')
+        self.cloud_seconds.setValue(DEFAULT_SECONDS)
+        self.cloud_port = QSpinBox()
+        self.cloud_port.setRange(1024, 65535)
+        self.cloud_port.setValue(int(self.settings.value('cloudPort', DEFAULT_PORT)))
+        for col, (title, ctl) in enumerate((('Videos', self.cloud_count), ('Length', self.cloud_seconds),
+                                            ('Chrome port', self.cloud_port))):
+            grid.addWidget(label(title, 'muted'), 0, col)
+            grid.addWidget(ctl, 1, col)
+        left.addLayout(grid)
+
+        left.addWidget(label('Theme / custom instructions for this batch (optional)', 'muted'))
+        self.cloud_theme = multiline(placeholder='e.g. Focus on school bus, cafeteria, and bakery stories with a heartbreaking family twist.', height=64)
+        self.cloud_theme.setMaximumHeight(82)
+        left.addWidget(self.cloud_theme)
+
+        self.cloud_render_check = QCheckBox('Render locally right after Chrome fetch')
+        self.cloud_render_check.setChecked(True)
+        self.cloud_fetch_btn = button('Fetch from Chrome & Render', self.run_cloud_chrome, True)
+        self.cloud_fetch_btn.setMinimumHeight(42)
+        left.addLayout(layout_buttons(self.cloud_fetch_btn, self.cloud_render_check))
+        left.addLayout(layout_buttons(
+            button('Copy Setup Prompt (New / Branch Chat)', self.copy_cloud_setup_prompt),
+            button('Copy Batch Prompt', self.copy_cloud_batch_prompt),
+        ))
+        left.addWidget(label('Tip: When your ChatGPT thread gets long, branch & rename the new branch to '
+                             f'"{DEFAULT_CHAT}" and paste the Setup Prompt.', 'hint'))
+        left.addStretch(1)
+
+        import_card, right = card('2 · Upload or Paste ChatGPT JSON Output')
+        right.addLayout(layout_buttons(
+            button('Upload .json File from ChatGPT...', self.pick_cloud_json_file),
+            button('Stage & Render Now', self.import_cloud_paste_and_render, True),
+        ))
+        right.addWidget(label('Or paste the ChatGPT JSON output / code block directly below:', 'muted'))
+        self.cloud_json_box = multiline(placeholder='{\n  "stories": [\n    {\n      "title": "...",\n      "rule": "In this town, ...",\n      "script": "..."\n    }\n  ]\n}', height=220)
+        right.addWidget(self.cloud_json_box, 1)
+        self.cloud_status = label('Ready for ChatGPT Chrome fetch or JSON upload.', 'hint')
+        right.addWidget(self.cloud_status)
+
+        columns.addWidget(chrome_card, 1)
+        columns.addWidget(import_card, 1)
+        root.addLayout(columns)
+        return widget
+
+    def copy_cloud_setup_prompt(self):
+        from cloud_story import CHAT_SETUP_PROMPT
+
+        QApplication.clipboard().setText(CHAT_SETUP_PROMPT)
+        self.cloud_status.setText('Copied master setup prompt to clipboard.')
+        self.note_activity('Copied Cloud + Local master setup prompt to clipboard')
+
+    def copy_cloud_batch_prompt(self):
+        from cloud_story import build_batch_prompt
+
+        prompt = build_batch_prompt(
+            count=self.cloud_count.currentData(),
+            seconds=self.cloud_seconds.value(),
+            theme=self.cloud_theme.toPlainText().strip(),
+        )
+        QApplication.clipboard().setText(prompt)
+        self.cloud_status.setText(f'Copied batch prompt for {self.cloud_count.currentData()} videos to clipboard.')
+        self.note_activity('Copied Cloud batch prompt to clipboard')
+
+    def pick_cloud_json_file(self):
+        path, _ = QFileDialog.getOpenFileName(self, 'Select ChatGPT Story JSON File',
+                                              str(HOME / 'cloud_batches'), 'JSON Files (*.json);;All Files (*)')
+        if path:
+            self.cloud_json_box.setPlainText(Path(path).read_text(encoding='utf-8-sig'))
+            self.cloud_status.setText(f'Loaded {Path(path).name}. Click Stage & Render Now.')
+
+    def import_cloud_paste_and_render(self):
+        if self.producing():
+            self.error('Finish or pause the active task before starting another batch.')
+            return
+        raw = self.cloud_json_box.toPlainText().strip()
+        if not raw:
+            self.error('Paste ChatGPT JSON output or upload a .json file first.')
+            return
+        try:
+            self.check_music()
+            from cloud_story import enqueue_cloud_batch
+
+            batch, n = enqueue_cloud_batch(raw, mode='block_story', preset=self.preset.currentData(),
+                                           seconds=self.cloud_seconds.value(), encoder=self.encoder.currentData(),
+                                           notify=self.note_activity)
+        except Exception as error:
+            self.error(error)
+            return
+        self.cloud_status.setText(f'Staged {n} cloud story{"s" if n != 1 else ""} into Queue batch {batch}. Starting RX 9070 XT render...')
+        self.start_render(batch, self.minutes.value() or None, False)
+        self.update_home()
+
+    def run_cloud_chrome(self):
+        if self.producing():
+            self.error('Finish or pause the active task before starting Chrome fetch.')
+            return
+        chat_title = self.cloud_chat.text().strip() or 'ShortForge Content Generator'
+        count = self.cloud_count.currentData()
+        seconds = self.cloud_seconds.value()
+        theme = self.cloud_theme.toPlainText().strip()
+        port = self.cloud_port.value()
+        profile = self.cloud_profile.currentData() or 'Work'
+        preset = self.preset.currentData()
+        encoder = self.encoder.currentData()
+        render_now = self.cloud_render_check.isChecked()
+        self.settings.setValue('cloudChat', chat_title)
+        self.settings.setValue('cloudPort', port)
+        self.settings.setValue('cloudProfile', profile)
+        try:
+            if render_now:
+                self.check_music()
+        except ValueError as error:
+            self.error(error)
+            return
+
+        def task():
+            from cloud_browser import fetch_stories_from_chatgpt
+            from cloud_story import enqueue_cloud_batch
+
+            out_path = fetch_stories_from_chatgpt(
+                count=count, chat_title=chat_title, seconds=seconds, theme=theme,
+                port=port, profile=profile, say=lambda msg: self.events.text.emit(msg),
+                cancel_check=self.cancel_download.is_set,
+            )
+            batch, n = enqueue_cloud_batch(out_path, mode='block_story', preset=preset,
+                                           seconds=seconds, encoder=encoder,
+                                           notify=lambda msg: self.events.text.emit(msg))
+            if render_now:
+                run_batch(batch, notify=lambda msg: self.events.text.emit(msg))
+                return f'Completed Cloud + Local batch {batch} ({n} videos)'
+            return f'Queued {n} Cloud stories in batch {batch} ({out_path.name})'
+
+        self.work(f'Cloud + Local · {chat_title}', task)
+
     def toggle_advanced(self):
         expanded = self.advanced.isHidden()
         self.advanced.setVisible(expanded)
@@ -854,6 +1030,8 @@ class StudioWindow(QMainWindow):
         self.create_button.setEnabled(bool(self.model.count()) and not busy)
         if hasattr(self, 'anime_button'):
             self.anime_button.setEnabled(bool(self.model.count()) and not busy)
+        if hasattr(self, 'cloud_fetch_btn'):
+            self.cloud_fetch_btn.setEnabled(not busy)
         elapsed = ''
         started = (time.monotonic() - self.work_started if self.work_started else
                    time.time() - self.outside['started'] if self.outside and self.outside.get('started') else None)

@@ -358,7 +358,7 @@ class WriterTest(unittest.TestCase):
                                     {'index': 1, 'causal_drive': 9, 'clue_payoff': 9, 'setting_variety': 8, 'impact': 9, 'problem': ''}]}
         replies = iter([pitch, pitch, judging, plan, plan, outline_judge, SCRIPT, quiz, {'fixes': ['"Mrs. Pike" is never explained']}, logic_ok,
                         SCRIPT, clear, {'fixes': []}, logic_ok, SCRIPT, production(),
-                        place_map(beats, [x['name'] for x in production()['sets']]), scene_list(18, 18),
+                        place_map(beats, [x['name'] for x in production()['sets']]), scene_list(20, 20),
                         {'fixes': []}, board, {'fixes': []}])  # set check, storyboard, shot check
         with mock.patch.object(writer, 'chat', side_effect=lambda *a, **k: next(replies)), \
                 mock.patch.object(writer, 'design_episode', return_value=None), \
@@ -415,7 +415,7 @@ class WriterTest(unittest.TestCase):
         outline_judge = {'scores': [{'index': 0, 'causal_drive': 9, 'clue_payoff': 9, 'setting_variety': 8, 'impact': 9, 'problem': ''},
                                     {'index': 1, 'causal_drive': 7, 'clue_payoff': 7, 'setting_variety': 7, 'impact': 7, 'problem': ''}]}
         replies = iter([pitch, pitch, judging, plan, plan, outline_judge, SCRIPT, quiz, {'fixes': []}, {'fixes': []}, SCRIPT, production(),
-                        place_map(beats, [x['name'] for x in production()['sets']]), scene_list(18, 18),
+                        place_map(beats, [x['name'] for x in production()['sets']]), scene_list(20, 20),
                         {'fixes': []}, board, {'fixes': []}])  # set check, storyboard, shot check
         prompts = []
 
@@ -877,6 +877,44 @@ class WriterTest(unittest.TestCase):
         with mock.patch.object(writer, 'chat', side_effect=lambda *a, **k: next(seq)):
             picked = writer.pitch('m', '', [glow_ep], lambda: 60, ['ex'], rounds=1)
         self.assertEqual(picked.title, 'Count Down')
+
+        # Live c195c58363fb failure-mode regressions: ASS non-overlap, lead naming, prop nouns, exterior routing
+        self.assertEqual(writer.clean_character_name("Leo's Friend", 'Me'), 'Me')
+        self.assertIn('earbud', writer.prop_nouns('Earbud Case'))
+        self.assertTrue(writer.voice_problems('Her larynx was trapped in a cumulative deletion battery pack.'))
+        self.assertNotIn('pillar', writer.FILLERS['interior'])
+        from story import Shot
+        s_obj = Shot(camera='left', speaker='narrator', actor='left', action='idle', expression='neutral',
+                     prop='none', sign='NONE', text='In this town, lies hurt.')
+        ass_text = sound.captions(s_obj, [['In', .05, .13], ['this', .13, .26], ['town,', .21, .79], ['every', .79, 1.02]], 432, 768)
+        ev_times = [line.split(',')[1:3] for line in ass_text.splitlines() if line.startswith('Dialogue: 0,')]
+        for (_, prev_end), (next_start, _) in zip(ev_times, ev_times[1:]):
+            self.assertLessEqual(prev_end, next_start)
+        num_prod = writer.sanitize_production({
+            'title': 'Count Fix', 'lead': "Leo's Friend", 'other': 'Leo',
+            'rule': {'kind': 'label', 'left': {'text': '10YRS', 'color': 'red'},
+                     'right': {'text': 'HEAR', 'color': 'cyan'}, 'crowd': {'text': '0', 'color': 'orange'}},
+            'sets': [{'name': 'Bakery', 'kind': 'interior', 'pieces': []},
+                     {'name': 'Bedroom', 'kind': 'interior', 'pieces': []}],
+            'hero_prop': {'name': 'Earbud Case', 'looks_like': 'a white case'},
+        }, rule_text='In this town, every lie adds a second of silence.', script='On the crosswalk, a businessman freezes. In the park, a kid stops.')
+        self.assertEqual(num_prod['lead'], 'Me')
+        self.assertEqual(num_prod['rule']['right']['text'], '0')
+        self.assertTrue(any(s['kind'] == 'exterior' for s in num_prod['sets']))
+
+        # 31dd8a7210f8 regressions: quote-split boundary, junk piece filtering, label sync, hard word cap pruning
+        beats_q = writer.split_beats('In this town, rules hurt. "I pay that debt every day." I stare at the band on the counter.', 120)
+        self.assertFalse(any(b.endswith(' I') or b == 'I' for b in beats_q))
+        self.assertEqual(writer.sanitize_piece_kind('elara_wrist_detail'), '')
+        self.assertEqual(writer.sanitize_piece_kind('prop'), '')
+        long_draft = 'In this town, numbers float over heads. ' + ' '.join(
+            [f'Line {k} shows another detail about the long walk across town every single day.' for k in range(55)]) + ' "It was always you." I drop my bag and smile.'
+        trimmed = writer._prune_to_budget(None, long_draft, 200, 170, 215, lambda: 60)
+        self.assertLessEqual(len(trimmed.split()), 215)
+        self.assertIn('It was always you.', trimmed)
+        self.assertIn('smile.', trimmed)
+
+
 
 
 if __name__ == '__main__':

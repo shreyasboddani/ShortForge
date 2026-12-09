@@ -686,17 +686,19 @@ def stage_mark(side, loc, cast, shot_idx=0, action='look'):
         return Vector((x + .14 * math.sin(shot_idx * 1.1), -.16 + .08 * math.cos(shot_idx * .7), 0))
     layout = shot_idx % 4
     if action == 'give':
-        return Vector((-.42 if side == 'left' else .46, -.10 if side == 'left' else .05, 0))
-    if layout == 0:  # shoulder-to-shoulder confidants
-        return Vector((-.44 if side == 'left' else .48, -.18 if side == 'left' else -.12, 0))
+        return Vector((-.56 if side == 'left' else .58, -.12 if side == 'left' else .08, 0))
+    if layout == 0:  # shoulder-to-shoulder confidants with clear breathing room
+        return Vector((-.68 if side == 'left' else .70, -.16 if side == 'left' else -.10, 0))
     if layout == 1:  # dramatic depth stagger (foreground / midground separation)
-        return Vector((-.40 if side == 'left' else .56, -.36 if side == 'left' else .54, 0))
+        return Vector((-.54 if side == 'left' else .68, -.36 if side == 'left' else .54, 0))
     if layout == 2:  # tense wide gap / confrontation
-        return Vector((-.68 if side == 'left' else .78, -.12 if side == 'left' else .24, 0))
-    return Vector((-.30 if side == 'left' else .42, -.06 if side == 'left' else .16, 0))
+        return Vector((-.82 if side == 'left' else .86, -.12 if side == 'left' else .24, 0))
+    return Vector((-.58 if side == 'left' else .64, -.22 if side == 'left' else .28, 0))
 
 
-def seat_mark(side):
+def seat_mark(side, loc='', set_name=''):
+    if 'bus' in set_name:
+        return Vector((-.78 if side == 'left' else .78, .28, 0))
     return Vector((-.32 if side == 'left' else .82, .61, 0))
 
 
@@ -773,12 +775,16 @@ def act(actor, side, shot, job, t, frame, passenger=False):
     if passenger:
         base = Vector((1.09, -.12, .53))
     seated = float(b.get('seated') in (side, 'both'))
+    set_name = shot.get('_set_name', '')
+    in_bus = 'bus' in set_name and shot.get('_set_kind') == 'interior'
+    if in_bus and not locomotion:
+        seated = 1.0
     transition = max(0, min(1, (t - .13) / .58))
     transition = transition * transition * (3 - 2 * transition)
     if move in ('sit', 'rise') or seated:
         seated = transition if move == 'sit' else 1 - transition if move == 'rise' else 1.0
-        base = seat_mark(side) - Vector((0, .37 * (1 - seated), 0))
-        base.z = seated * (.425 - .56 * root.scale.z)
+        base = seat_mark(side, b['location'], set_name) - Vector((0, .37 * (1 - seated), 0))
+        base.z = seated * (.425 - .56 * root.scale.z) + (.012 * math.sin(t * math.tau * 2.3) if in_bus else 0)
     kneel = transition if move == 'kneel' else 0
     base.z -= .25 * kneel
     if 'shot_idx' not in locals():
@@ -813,7 +819,8 @@ def act(actor, side, shot, job, t, frame, passenger=False):
             if move == 'board':
                 base.y -= .72 * (1 - t)
     elif not seated and not passenger:
-        base.x += .022 * sway
+        base.x += .065 * sway
+        base.y += .025 * math.sin(t * math.tau * .5 + phase)
     root.location = base
     exchanging = shot['action'] == 'give'
     other_present = b['cast'] == 'both'
@@ -848,7 +855,8 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         key(tr, frame, 'scale')
     if head.get('sweat'):
         sw = head['sweat']
-        sw.scale = (1.0 + .15 * math.sin(t * math.tau * 2),) * 3 if show_sweat else (.001, .001, .001)
+        pulse = 1.0 + .15 * math.sin(t * math.tau * 2)
+        sw.scale = (.022 * pulse, .014 * pulse, .036 * pulse) if show_sweat else (.001, .001, .001)
         key(sw, frame, 'scale')
     blink = .15 if frame % (86 if side == 'left' else 97) in (32, 33, 34, 35) else 1
     carrying = b['object'] != 'none' and (shot['actor'] == side and shot['camera'] == 'insert' or
@@ -1111,13 +1119,13 @@ def camera_view(cam, shot, actors, parts, t):
         across = Vector((-away.y, away.x, 0))
         if across.y > 0:  # stay on the audience side, where the faces are
             across = -across
-        gap = max(.6, (foreground - focus).length)
-        back = 1.24 - .24 * ease_t
-        aside = .32
-        while aside < 2.2 and math.atan2(aside, back) - math.atan2(aside, gap + back) < math.radians(18):
+        gap = max(.95, (foreground - focus).length)
+        back = 1.66 - .22 * ease_t
+        aside = .66
+        while aside < 2.2 and math.atan2(aside, back) - math.atan2(aside, gap + back) < math.radians(20):
             aside += .05
-        origin = foreground + away * back + across * (aside + .12 * ease_t) + Vector((0, 0, 1.62 - .08 * ease_t))
-        lens = 46 + 5 * ease_t
+        origin = foreground + away * back + across * (aside + .12 * ease_t) + Vector((0, 0, 1.56 - .06 * ease_t))
+        lens = 48 + 5 * ease_t
     elif kind == 'low':
         if cam.get('rule_kind') == 'trail' and shot['action'] in MOVING and arc_mode % 2 == 0:
             # ankle-height POV looking forward along the glowing footprints while walking, like Reference 6
@@ -1247,12 +1255,31 @@ def clear_view(scene, cam, actors, parts, shot, frames, extra=()):
         goals.append(lambda: parts[0].matrix_world.translation)
     for actor in actors.values():
         goals += [lambda a=actor: a[2].matrix_world.translation + Vector((0, 0, .15)),
+                  lambda a=actor: a[2].matrix_world.translation + Vector((-.24, 0, .05)),
+                  lambda a=actor: a[2].matrix_world.translation + Vector((.24, 0, .05)),
                   lambda a=actor: a[1].matrix_world.translation]
     hidden = set()
+    ignore_names = ('Ground', 'Floor', 'Asphalt', 'Sidewalk', 'Rug', 'Back wall', 'Ceiling', 'Aura', 'Glowing')
     for frame in sorted({1, max(1, frames // 2), frames, *extra}):
         scene.frame_set(frame)
         depsgraph = bpy.context.evaluated_depsgraph_get()
         start = cam.matrix_world.translation.copy()
+        # Hide any foreground set piece whose bounding box grazes or sits inside the camera's near clearance bubble
+        for obj in list(scene.objects):
+            if obj in mine or obj.hide_render or obj.type != 'MESH' or obj.get('piece') is None:
+                continue
+            if any(obj.name.startswith(n) for n in ignore_names):
+                continue
+            pts = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+            mins = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+            maxs = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+            closest = Vector((min(max(start.x, mins.x), maxs.x), min(max(start.y, mins.y), maxs.y),
+                              min(max(start.z, mins.z), maxs.z)))
+            if (closest - start).length < .72:
+                piece = obj.get('piece')
+                for o in [o for o in scene.objects if o.get('piece') == piece]:
+                    o.hide_render = o.hide_viewport = True
+                    hidden.add(o.name)
         for goal in goals:
             end = goal()
             ray = end - start
@@ -1263,8 +1290,7 @@ def clear_view(scene, cam, actors, parts, shot, frames, extra=()):
                 if not hit or obj is None:
                     break
                 original = obj.original if hasattr(obj, 'original') else obj
-                if original in mine or any(original.name.startswith(n) for n in (
-                        'Ground', 'Floor', 'Asphalt', 'Sidewalk', 'Rug', 'Back wall', 'Ceiling', 'Aura', 'Glowing')):
+                if original in mine or any(original.name.startswith(n) for n in ignore_names):
                     break
                 piece = original.get('piece')
                 group = [o for o in scene.objects if piece is not None and o.get('piece') == piece] or [original]
@@ -1307,6 +1333,8 @@ def main(job):
     boat = None
     story_set = next((spec for spec in job.get('sets') or [] if spec['slot'] == loc), None)
     if story_set:
+        shot['_set_name'] = story_set.get('name', '').casefold()
+        shot['_set_kind'] = story_set.get('kind', 'interior')
         import kit
 
         kit.build(story_set, phase, job['seed'] + job.get('index', 0))

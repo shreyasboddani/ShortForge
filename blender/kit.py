@@ -772,6 +772,77 @@ def ramen_cart(x, y, c, text, rng):
         label(text[:8], (x, y - .62, 2.2), .16, paint('cream', .3, 0, 1))
 
 
+def bus_seat_row(x, y, c, text, rng):
+    """Padded double vinyl bus seats with grab handles."""
+    seat_mat = paint('navy' if c in ('wood', 'brown') else c, .55)
+    for dy in (-.45, .55):
+        box('Bus seat base', (x, y + dy, .24), (.82, .44, .44), paint('slate', .6), .02)
+        box('Bus cushion', (x, y + dy - .02, .48), (.84, .46, .10), seat_mat, .02)
+        box('Bus seatback', (x, y + dy + .19, .86), (.84, .11, .72), seat_mat, .03)
+        rod('Grab bar', (x - .36, y + dy + .21, 1.24), (x + .36, y + dy + .21, 1.24), .02, paint('gray', .3, .8))
+
+
+def bus_driver_cab(x, y, c, text, rng):
+    box('Bus dash', (x, y, .58), (1.3, .5, .95), paint('slate', .5), .03)
+    rod('Steering column', (x - .25, y - .15, .65), (x - .25, y - .38, 1.05), .035, paint('black', .6))
+    disk('Steering wheel', (x - .25, y - .40, 1.08), .22, .04, paint('black', .5), front=True)
+
+
+def cafeteria_table(x, y, c, text, rng):
+    """Long school cafeteria folding table with attached round bench stools."""
+    top = paint('cream' if c == 'wood' else c, .35)
+    box('Cafeteria table', (x, y, .74), (2.25, .86, .08), top, .02)
+    box('Table frame', (x, y, .37), (1.9, .14, .70), paint('slate', .4, .7), .01)
+    for dy in (-.56, .56):
+        for sx in (-.72, 0, .72):
+            rod('Stool post', (x + sx, y + dy, .02), (x + sx, y + dy, .45), .035, paint('slate', .4, .7))
+            disk('Cafeteria stool', (x + sx, y + dy, .47), .17, .06, paint('orange' if sx == 0 else 'blue', .45), vertices=14)
+    for sx, tc in ((-.55, 'orange'), (.45, 'blue')):
+        box('Lunch tray', (x + sx, y - .12, .795), (.38, .26, .03), paint(tc, .4), .006)
+        box('Milk carton', (x + sx + .11, y - .15, .845), (.06, .06, .08), paint('white', .5), .005)
+
+
+def serving_counter(x, y, c, text, rng):
+    box('Serving counter', (x, y, .46), (2.4, .74, .92), paint('gray', .35, .6), .02)
+    box('Steel top', (x, y, .94), (2.44, .78, .06), paint('white', .2, .7), .01)
+    box('Sneeze guard', (x, y - .24, 1.24), (2.35, .03, .45), paint('teal', .08), 0)
+    for dx in (-.65, 0, .65):
+        box('Food tray', (x + dx, y, 1.0), (.45, .36, .08), paint('orange' if dx == 0 else 'yellow', .4), .01)
+
+
+def pastry_case(x, y, c, text, rng):
+    """Glass bakery display cabinet stocked with layered pastries and cakes."""
+    box('Case base', (x, y, .36), (1.95, .74, .72), paint(c if c != 'black' else 'cream', .55), .02)
+    box('Glass hood', (x, y, 1.04), (1.9, .68, .62), paint('cream', .08), .01)
+    for row_z, pc in ((.78, 'gold'), (1.06, 'pink'), (1.24, 'brown')):
+        for k in range(-2, 3):
+            disk('Pastry', (x + k * .32, y - .04, row_z), .11, .08, paint(pc, .65), vertices=12)
+
+
+def spiral_stairs(x, y, c, text, rng):
+    """Curved stone & brass spiral steps wrapping a central tower column."""
+    rod('Center spire', (x, y, 0), (x, y, 2.8), .14, paint('black', .4, .7))
+    for k in range(10):
+        ang = k * .48 - 1.2
+        r = .78
+        step = box('Stair tread', (x + r * math.cos(ang), y + r * math.sin(ang), .14 + k * .22), (.92, .38, .12), paint('gray', .8), .02)
+        step.rotation_euler.z = ang
+        rod('Stair baluster', (x + 1.15 * math.cos(ang), y + 1.15 * math.sin(ang), .18 + k * .22),
+            (x + 1.15 * math.cos(ang), y + 1.15 * math.sin(ang), .95 + k * .22), .025, paint('gold', .3, .8))
+
+
+def crosswalk_stripe(x, y, c, text, rng):
+    for k in range(-3, 4):
+        box('Crosswalk stripe', (x + k * .58, y - .3, .012), (.32, 1.85, .02), paint('white', .75), .004)
+
+
+def traffic_light(x, y, c, text, rng):
+    rod('Signal pole', (x, y, 0), (x, y, 2.75), .06, paint('black', .4, .6))
+    box('Signal housing', (x, y - .12, 2.45), (.28, .24, .72), paint('black', .5), .02)
+    for z, lc, on in ((2.65, 'red', 3.0), (2.45, 'yellow', .2), (2.25, 'green', .2)):
+        disk('Signal lamp', (x, y - .25, z), .07, .03, paint(lc, .2, 0, on), front=True, vertices=12)
+
+
 def printing_press(x, y, c, text, rng):
     box('Press bed', (x, y, .52), (1.6, .9, 1.04), paint('gray', .4, .7), .02)
     disk('Roller', (x, y - .1, 1.18), .25, 1.2, paint('gold', .35, .8), vertices=14)
@@ -811,27 +882,31 @@ def custom_piece(kind, x, y, c, text, rng):
         (('kiln', 'furnace', 'foundry', 'smelter'), kiln),
         (('cart', 'stall', 'ramen', 'noodle', 'bakery_cart'), ramen_cart),
         (('press', 'loom', 'lathe'), printing_press),
+        (('toll', 'booth', 'kiosk', 'ticket'), counter_desk),
+        (('kettle', 'teapot', 'coffee', 'tea'), bar_counter),
+        (('drawer', 'dresser', 'nightstand', 'closet', 'wardrobe'), desk),
+        (('bus_seat', 'aisle_seat', 'passenger_seat'), bus_seat_row),
+        (('driver', 'wheel', 'cab'), bus_driver_cab),
+        (('cafeteria', 'lunch', 'canteen', 'booth'), cafeteria_table),
+        (('serving', 'salad', 'steam_table'), serving_counter),
+        (('pastry', 'croissant', 'pie', 'cupcake', 'bakery'), pastry_case),
+        (('spiral', 'stairwell', 'stairs', 'step'), spiral_stairs),
+        (('crosswalk', 'zebra'), crosswalk_stripe),
+        (('traffic', 'signal'), traffic_light),
     ):
         if any(k in low for k in keys):
             return fn(x, y, c, text, rng)
     h = zlib.crc32(kind.encode('utf-8'))
     tone = c if c in KIT_COLORS else 'wood'
     accent = ('gold', 'teal', 'red', 'cream', 'orange', 'purple')[h % 6]
-    shape = h % 3
-    if shape == 0:  # framed mechanical or glowing display assembly
-        box(f'{kind} base', (x, y, .42), (1.1, .7, .84), paint(tone, .65), .03)
-        box(f'{kind} frame', (x, y - .06, 1.2), (.92, .22, .72), paint(accent, .35, .4), .02)
-        disk(f'{kind} core', (x, y - .18, 1.2), .18, .08, paint(accent, .2, 0, 1.4), vertices=12, front=True)
-    elif shape == 1:  # tall vertical column / monument / instrument
-        disk(f'{kind} plinth', (x, y, .18), .52, .36, paint(tone, .7), vertices=10)
-        rod(f'{kind} mast', (x, y, .36), (x, y, 1.78), .14, paint(tone, .5, .4))
-        ellipsoid(f'{kind} crown', (x, y, 1.92), (.28, .28, .22), paint(accent, .3, .5, .8))
-    else:  # stepped workstation / shrine / table cluster
-        box(f'{kind} tier 1', (x, y, .32), (1.35, .8, .64), paint(tone, .7), .03)
-        box(f'{kind} tier 2', (x - .18, y + .05, .82), (.68, .52, .38), paint(accent, .5), .02)
-        disk(f'{kind} finial', (x + .32, y - .08, .78), .16, .28, paint('gold', .3, .8), vertices=12)
-    if text:
-        label(text[:8], (x, y - .42, .95), .14, paint('white', .3, 0, .8))
+    shape = h % 2
+    if shape == 0:  # framed waist-height cabinet / display workstation
+        box(f'{kind} base', (x, y, .38), (1.05, .62, .76), paint(tone, .65), .03)
+        box(f'{kind} top', (x, y - .04, .82), (.88, .48, .12), paint(accent, .4, .3), .02)
+    else:  # stepped low workbench / sideboard table
+        box(f'{kind} tier 1', (x, y, .32), (1.25, .72, .64), paint(tone, .7), .03)
+        box(f'{kind} tier 2', (x - .14, y + .05, .76), (.64, .46, .26), paint(accent, .5), .02)
+        disk(f'{kind} tray', (x + .28, y - .08, .70), .14, .12, paint('gold', .3, .7), vertices=12)
 
 
 STORY_BUILDERS = {
@@ -860,6 +935,10 @@ BUILDERS = {
     'bar_counter': bar_counter, 'neon_sign': neon_sign, 'projector': projector, 'cauldron': cauldron,
     'pedestal': pedestal, 'gear_wheel': gear_wheel, 'bridge': bridge, 'arch': arch, 'kiln': kiln,
     'ramen_cart': ramen_cart, 'printing_press': printing_press,
+    'bus_seat_row': bus_seat_row, 'bus_driver_cab': bus_driver_cab,
+    'cafeteria_table': cafeteria_table, 'serving_counter': serving_counter,
+    'pastry_case': pastry_case, 'spiral_stairs': spiral_stairs,
+    'crosswalk_stripe': crosswalk_stripe, 'traffic_light': traffic_light,
     **STORY_BUILDERS,
 }
 WALL_HUNG = {'window', 'wall_clock', 'picture_frame'}
@@ -895,10 +974,12 @@ WALL_TONES = {  # lived-in wall colors; pale kit colors read as a gray wash once
 }
 
 
-ROOM_STYLES = (  # what kind of room a set's name describes, so a basement never looks like the living room
+ROOM_STYLES = (  # what kind of room a set's name describes, so a bus or lighthouse never looks like a living room
+    ('bus', r'school bus|city bus|\bbus\b|transit car|subway car|train car|shuttle'),
+    ('lighthouse', r'lighthouse|lantern tower|watchtower|stairwell|beacon'),
     ('raw', r'basement|cellar|garage|workshop|workbench|storage|bunker|boiler|shed|warehouse|crawl'),
     ('attic', r'attic|loft|rafter'),
-    ('tiled', r'kitchen|bath|bakery|diner|caf|restaurant|laundry|locker|shower|pantry'),
+    ('tiled', r'kitchen|bath|bakery|diner|caf|cafeteria|restaurant|laundry|locker|shower|pantry'),
     ('hall', r'armou?ry|arsenal|dojo|temple|shrine|castle|throne|arena|guild|barracks|great hall|training|keep\b|'
              r'chapel|sanctum|fortress|palace|tower hall|war room|vault'),
     ('plain', r'school|class|office|hospital|clinic|ward|shop|store|station|lobby|library|gym|hall\b|museum|bank|'
@@ -925,9 +1006,37 @@ def shell(wall, rng, name=''):
     w = material(f'Room wall {style} {wall}', tone, 0, .9)
     line = material(f'Room line {style} {wall}', tuple(v * .72 for v in tone), 0, .9)
     trim = paint('white', .5)
+    if style == 'bus':  # narrow bus aisle with passenger windows along both sides, overhead poles & dash
+        cabin = paint('yellow' if 'school' in name.casefold() else 'cream', .5)
+        trim_b = paint('blue', .5)
+        box('Bus back bulkhead', (0, 2.95, 1.55), (2.7, .18, 2.8), cabin, .02)
+        box('Rear emergency glass', (0, 2.85, 1.65), (.9, .04, .95), paint('teal', .08, 0, .8), .01)
+        box('Rubber aisle mat', (0, .8, .008), (.88, 6.2, .016), paint('black', .85), 0)
+        for side in (-1, 1):
+            box('Bus lower wall', (side * 1.42, -.2, .52), (.14, 7.6, 1.04), cabin, .01)
+            box('Bus trim stripe', (side * 1.34, -.2, .95), (.04, 7.6, .10), trim_b, 0)
+            box('Bus roof pillar', (side * 1.42, -.2, 2.35), (.14, 7.6, .52), paint('cream', .5), .01)
+            for yw in (-1.5, .1, 1.7):
+                box('Bus window pillar', (side * 1.40, yw - .75, 1.55), (.12, .12, 1.08), paint('black', .5), .01)
+                box('Bus side glass', (side * 1.43, yw, 1.55), (.04, 1.32, .96), paint('teal', .08, 0, .9), 0)
+            rod('Overhead grab rail', (side * .62, -2.5, 2.25), (side * .62, 2.5, 2.25), .024, paint('gray', .2, .8))
+        box('Ceiling', (0, -.2, 2.65), (2.8, 7.8, .12), paint('cream', .7), .02)
+        for yw in (-1.2, .6, 2.0):
+            box('Bus dome lamp', (0, yw, 2.58), (.35, .18, .04), paint('white', .2, 0, 3.2), 0)
+        return
     box('Back wall', (0, 3.05, 1.6), (7, .2, 3.2), w, .01)
     for side in (-1, 1):
         box('Side wall', (side * 3.4, -.8, 1.6), (.2, 8.0, 3.2), w, .01)
+    if style == 'lighthouse':  # curved stone tower walls + brass beam accents (no living room wallpaper)
+        stone = material(f'Lighthouse stone {wall}', (.46, .45, .43), 0, .92)
+        for obj in [o for o in bpy.data.objects if o.name.startswith(('Back wall', 'Side wall'))]:
+            obj.data.materials.clear()
+            obj.data.materials.append(stone)
+        for k in range(1, 10):
+            box('Tower stone ring', (0, 2.945, k * .32), (7, .012, .02), line, 0)
+        box('Ceiling', (0, -.8, 3.25), (7, 8.0, .1), paint('slate', .85), 0)
+        lamp_light((0, 1.2, 2.6), (1, .72, .35), 95, .25)
+        return
     if style == 'raw':  # concrete block courses, open joists, a bare bulb
         for k in range(1, 11):
             box('Block course', (0, 2.945, k * .3), (7, .012, .018), line, 0)
@@ -1015,6 +1124,12 @@ def dress_room(spec, night, rng):
     glass = material('Window night' if night else 'Window day', (.04, .08, .22) if night else (.75, .85, 1),
                      0, .1, .8 if night else 2.4)
     x = 2.0 if 'back_left' not in spots and 'back_right' in spots else -1.9
+    if style == 'bus':
+        return
+    if style == 'lighthouse':
+        disk('Tower porthole frame', (x, 2.92, 1.85), .36, .08, paint('brass', .3, .8), front=True)
+        disk('Tower porthole glass', (x, 2.89, 1.85), .28, .04, glass, front=True)
+        return
     if style == 'hall':  # a tall arched slit of light, no rug or sconce
         box('Arrow window', (x, 2.93, 2.1), (.3, .1, 1.1), paint('gray'), .01)
         box('Window glass', (x, 2.9, 2.1), (.22, .04, 1.0), glass, 0)

@@ -119,23 +119,17 @@ def practical(name, location, tint, power, radius=.30):
 
 
 def haze(seed, night):
+    if not night:
+        return  # Daytime scenes use horizon sky + distant aerial colors; skip expensive 4D volume march
     mat = bpy.data.materials.new('Soft air between the sets')
     mat.use_nodes = True
     nodes, links = mat.node_tree.nodes, mat.node_tree.links
     nodes.clear()
     out = nodes.new('ShaderNodeOutputMaterial')
     scatter = nodes.new('ShaderNodeVolumeScatter')
-    scatter.inputs['Color'].default_value = (.42, .56, .84, 1) if night else (.77, .85, .89, 1)
+    scatter.inputs['Color'].default_value = (.42, .56, .84, 1)
     scatter.inputs['Anisotropy'].default_value = .21
-    cloud = nodes.new('ShaderNodeTexNoise')
-    cloud.inputs['Scale'].default_value = 3.4
-    cloud.noise_dimensions = '4D'
-    cloud.inputs['W'].default_value = seed % 100
-    density = nodes.new('ShaderNodeMath')
-    density.operation = 'MULTIPLY'
-    density.inputs[1].default_value = .043 if night else .018
-    links.new(cloud.outputs['Fac'], density.inputs[0])
-    links.new(density.outputs[0], scatter.inputs['Density'])
+    scatter.inputs['Density'].default_value = .018
     links.new(scatter.outputs['Volume'], out.inputs['Volume'])
     box('Low distance haze', (0, 8.5, 1.23), (34, 15.0, 3.2), mat, 0)
 
@@ -393,8 +387,12 @@ def story_lighting(scene, world, spec, phase, actors, shot):
     tint = {'warm': (1, .74, .5), 'cool': (.62, .74, 1), 'neon': (.85, .4, 1), 'pastel': (1, .84, .86),
             'gloomy': (.62, .66, .8)}.get(spec.get('mood'), (1, .74, .5))
     try:
+        scene.eevee.shadow_pool_size = '1024'  # prevent Shadow buffer full (2964/2048) stalls on 16 GB AMD GPUs
+        scene.eevee.shadow_step_count = 4
+        scene.eevee.use_shadow_jitter_viewport = False
         scene.eevee.use_raytracing = True
-        scene.eevee.ray_tracing_options.resolution_scale = '2'
+        scene.eevee.ray_tracing_options.resolution_scale = '4'
+        scene.eevee.fast_gi_step_count = 4
     except (AttributeError, TypeError):
         pass
     for light in [obj for obj in bpy.data.objects if obj.type == 'LIGHT']:

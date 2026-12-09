@@ -233,9 +233,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         label = r'{\c&H' + color + r'&\fs' + str(round(heading_size * .7)) + '}'
         line = tag + label + prefix + r'\N{\rChapter}' + title
         events.append(f'Dialogue: 1,0:00:00.00,0:00:02.70,Chapter,,0,0,0,,{line}')
-    for group in caption_groups(words):
+    groups = list(caption_groups(words))
+    for g_idx, group in enumerate(groups):
+        next_start = groups[g_idx + 1][0][1] if g_idx + 1 < len(groups) else None
         for i, (_, start, end) in enumerate(group):
             until = group[i + 1][1] if i + 1 < len(group) else end + .055
+            if next_start is not None:
+                until = min(until, next_start - .002)
             if until - start < .018:
                 continue
             tokens = [escape_ass(w[0]) for w in group]

@@ -1,6 +1,8 @@
 """Resumable Blender → captions → FFmpeg production."""
 
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import hashlib
 import json
 import math
@@ -10,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import wave
 
@@ -31,6 +34,31 @@ DETAILED_LOOK = ROOT / 'blender/look.py'
 RULES = ROOT / 'blender/rules.py'
 KIT = ROOT / 'blender/kit.py'
 ENCODE_VERSION = 2
+
+
+@lru_cache(maxsize=1)
+def gpu_args():
+    """Use Blender Vulkan GPU backend when supported on this machine (RX 9070 XT etc.)."""
+    forced = os.getenv('SHORTFORGE_GPU_BACKEND', '').strip().lower()
+    if forced == 'opengl':
+        return ()
+    if os.name == 'nt' or forced == 'vulkan':
+        try:
+            probe = subprocess.run([tool('blender'), '--gpu-backend', 'vulkan', '--gpu-device', 'help'],
+                                   capture_output=True, text=True, timeout=8, encoding='utf-8', errors='replace')
+            if probe.returncode == 0 and ('AMD' in probe.stdout or 'NVIDIA' in probe.stdout or 'Intel' in probe.stdout or forced == 'vulkan'):
+                return ('--gpu-backend', 'vulkan')
+        except (OSError, subprocess.SubprocessError, FileNotFoundError):
+            pass
+    return ()
+
+
+def render_workers():
+    """Parallel shot pipelines tuned for 16 GB GPUs + multi-core CPUs."""
+    raw = os.getenv('SHORTFORGE_RENDER_WORKERS', '').strip()
+    if raw.isdigit() and int(raw) >= 1:
+        return min(4, int(raw))
+    return 2 if (os.cpu_count() or 4) >= 8 else 1
 
 
 def tool(name):
@@ -199,20 +227,23 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
     if target_seconds and measured < max(MIN_SECONDS, minimum_ratio * target_seconds):
         raise StoryDurationError(f'The spoken cut is {measured:.1f}s for a {target_seconds}s brief. '
                                  'The story needs more developed beats before rendering.')
-    for i, (shot, audio) in enumerate(zip(episode.shots, ready_audio)):
+    progress_lock = threading.Lock()
+    done_count = 0
+    total_shots = len(episode.shots)
+
+    def render_one(i, shot, audio):
+        nonlocal done_count
         limits.check()
         limits.space()
         part, signature, metadata, old, subtitle_text, timeline = audio
         clocks = dict(old)
         frames = timeline['frames']
-        alignments[timeline['timing']] += 1
         caption_words = timeline['words']
         if subtitle_text:
             new = subtitle_text.split()
             if len(new) != len(caption_words):
                 raise ValueError('Caption corrections must preserve the word count')
             caption_words = [[word, previous[1], previous[2]] for word, previous in zip(new, caption_words)]
-        words.append(caption_words)
         clip = part / 'picture.mp4'
         cached = (old.get('picture_ready') == ENCODE_VERSION and clip.is_file()
                   and old.get('subtitle_text') == subtitle_text)
@@ -240,7 +271,8 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
                             first_missing = frames
             frame_key.write_text(signature, encoding='ascii')
             if first_missing <= frames:
-                progress(f'Blender · shot {i + 1}/{len(episode.shots)} · frame {first_missing}/{frames}')
+                with progress_lock:
+                    progress(f'Blender · shot {i + 1}/{total_shots} · frame {first_missing}/{frames}')
                 payload = {
                     'width': width, 'height': height, 'samples': samples, 'start': first_missing,
                     'frames': frames, 'energy': timeline['energy'], 'setting': episode.setting,
@@ -257,8 +289,8 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
                 save_json(job, payload)
                 clock = time.perf_counter()
                 renderer = JOURNEY if episode.version == 2 else SCENE
-                command([tool('blender'), '-b', '-t', '8', '--python-exit-code', '1', '-P', renderer,
-                         '--', job], limits, logfile=part / 'render.log')
+                command([tool('blender'), *gpu_args(), '-b', '-t', '8', '--python-exit-code', '1',
+                         '-P', renderer, '--', job], limits, logfile=part / 'render.log')
                 clocks['blender_seconds'] = round(old.get('blender_seconds', 0) + elapsed(clock), 3)
             chapter = {'station': 'ALDER STATION', 'roof': 'THE WEATHER DESK',
                        'archive': 'THE SOUND ARCHIVE', 'coast': 'SHORTFORGE ORIGINAL'}
@@ -266,7 +298,9 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
                 shot, caption_words, width, height, episode.title if i == 0 and episode.version == 1 else None,
                 brand['name'].upper() if brand else chapter.get(episode.setting, 'SHORTFORGE ORIGINAL'),
             ), encoding='utf-8')
-            progress(f'Encoding · shot {i + 1}/{len(episode.shots)}')
+            with progress_lock:
+                done_count += 1
+                progress(f'Encoding · shot {i + 1}/{total_shots} ({done_count}/{total_shots})')
             clock = time.perf_counter()
             amf = ['-c:v', 'h264_amf', '-quality', 'quality', '-rc', 'cqp', '-qp_i', '19', '-qp_p', '21']
             cpu = ['-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-threads', '6']
@@ -283,9 +317,23 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
             (part / 'picture.pending.mp4').replace(clip)
             clocks.update(encode_seconds=elapsed(clock), picture_ready=ENCODE_VERSION, subtitle_text=subtitle_text)
             save_json(metadata, clocks)
-        durations.append(frames / FPS)
-        stages.append({key: clocks[key] for key in ('voice_seconds', 'blender_seconds', 'encode_seconds')
-                       if key in clocks} | {'frames': frames, 'cache_hit': bool(cached)})
+        return timeline['timing'], caption_words, frames / FPS, {
+            key: clocks[key] for key in ('voice_seconds', 'blender_seconds', 'encode_seconds') if key in clocks
+        } | {'frames': frames, 'cache_hit': bool(cached)}
+
+    workers = 1 if len(episode.shots) <= 1 else render_workers()
+    if workers <= 1:
+        results = [render_one(i, shot, audio) for i, (shot, audio) in enumerate(zip(episode.shots, ready_audio))]
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(render_one, i, shot, audio)
+                       for i, (shot, audio) in enumerate(zip(episode.shots, ready_audio))]
+            results = [fut.result() for fut in futures]
+    for timing, caption_words, dur, stage in results:
+        alignments[timing] += 1
+        words.append(caption_words)
+        durations.append(dur)
+        stages.append(stage)
 
     progress('Assembling and mastering')
     clock = time.perf_counter()
@@ -508,7 +556,7 @@ def preview_episode(episode, folder, limits, at=.45, size=(540, 960), samples=16
     save_json(folder / 'jobs.json', jobs)
     progress(f'Rendering {len(jobs)} preview stills')
     clock = time.perf_counter()
-    command([tool('blender'), '-b', '-t', '8', '--python-exit-code', '1', '-P', str(ROOT / 'blender/preview.py'),
+    command([tool('blender'), *gpu_args(), '-b', '-t', '8', '--python-exit-code', '1', '-P', str(ROOT / 'blender/preview.py'),
              '--', folder / 'jobs.json'], limits, logfile=folder / 'render.log')
     columns, w, h, text_h = 4, 270, 480, 92
     sheet = Image.new('RGB', (columns * w, math.ceil(len(stills) / columns) * (h + text_h)), '#101518')

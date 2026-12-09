@@ -37,6 +37,7 @@ class SetFix(BaseModel):
     set: int
     problem: Annotated[str, Field(max_length=160)]
     name: Annotated[str, Field(max_length=44)] | None = None
+    kind: Literal['interior', 'exterior'] | None = None
     pieces: Annotated[list[PieceKind], Field(min_length=3, max_length=7)] | None = None
     backdrop: Literal[BACKDROPS] | None = None
 
@@ -78,13 +79,14 @@ def check_sets(model, beats, production, budget, say=print, rounds=2):
             item = sets[fix.set - 1]
             if fix.name and fix.name.strip():
                 item['name'] = fix.name.strip()[:44]
+            if fix.kind in ('interior', 'exterior'):
+                item['kind'] = fix.kind
             if fix.pieces:
                 keep = {p['kind']: p for p in item['pieces']}
                 item['pieces'] = [keep.get(kind) or {'kind': kind, 'spot': '', 'color': 'wood', 'text': ''}
                                   for kind in dict.fromkeys(fix.pieces)]
             if fix.backdrop and item['kind'] == 'exterior':
                 item['backdrop'] = fix.backdrop
-            changed += 1
         if changed:
             firsts = [s['first_line'] for s in sets]
             sets = W.sanitize_sets(sets)
@@ -93,6 +95,18 @@ def check_sets(model, beats, production, budget, say=print, rounds=2):
         say(f'Set check {round_number + 1}/{rounds}: {changed} set{"s" if changed != 1 else ""} redressed')
         if not changed:
             break
+    out_re = re.compile(r'\b(?:on|at|in|along|down|outside|across)\b[^.!?]{0,24}'
+                        r'\b(?:crosswalk|sidewalk|street|park|playground|bus stop|front yard|backyard|back yard|'
+                        r'porch|bridge|courtyard|plaza|alley|beach|dock|woods|forest)\b|\b(?:outside|outdoors)\b', re.I)
+    in_re = re.compile(r'\b(?:bakery|cafe|coffee|shop|store|kitchen|bedroom|living room|classroom|exam room|'
+                       r'clinic|hospital|lobby|attic|basement|hallway)\b', re.I)
+    for item, end in zip(sets, ends):
+        text_here = f"{item['name']} " + ' '.join(beats[(item['first_line'] or 1) - 1:(end or 1) - 1])
+        if item['kind'] == 'interior' and out_re.search(text_here) and not in_re.search(text_here):
+            item['kind'] = 'exterior'
+            item['floor'] = 'grass' if re.search(r'\b(?:park|yard|woods|forest|lawn)\b', text_here, re.I) else 'street'
+            item['backdrop'] = W.backdrop_for(text_here, 'city')
+            item['pieces'] = [p for p in item['pieces'] if p['kind'] not in W.INDOOR_ONLY]
     firsts = [s['first_line'] for s in sets]
     sets = W.sanitize_sets(sets)
     for item, first in zip(sets, firsts):
