@@ -76,8 +76,22 @@ class CloudHybridTest(unittest.TestCase):
         self.assertGreaterEqual(media.render_workers(), 1)
         self.assertIsInstance(media.gpu_args(), tuple)
         self.assertIn('ShortForge Content Generator', cloud_browser.DEFAULT_CHAT)
-        for phrase in ('Zero Mark', '410 to 465', '"stories"', 'BANNED WORDS', 'In this town'):
+        for phrase in ('@PlotMisprint', 'Zero Mark', 'Footsteps', 'Upside-Down Town', '415 to 465',
+                       '"stories"', 'School Bus', 'School Cafeteria', '1.20x', 'ANTI-COLLISION',
+                       'STRICTLY BANNED WORDS'):
             self.assertIn(phrase, cloud_story.CHAT_SETUP_PROMPT)
+        # Verify the embedded gold-standard JSON example inside CHAT_SETUP_PROMPT parses & compiles cleanly
+        ex_json = cloud_story.CHAT_SETUP_PROMPT[cloud_story.CHAT_SETUP_PROMPT.index('{\n  "stories"'):]
+        example_stories = cloud_story.parse_cloud_payload(ex_json)
+        self.assertEqual(len(example_stories), 1)
+        self.assertGreaterEqual(len(example_stories[0].script.split()), 410)
+        self.assertLessEqual(len(example_stories[0].script.split()), 470)
+        with mock.patch.object(cloud_story, 'os_has_local_model', return_value=False):
+            ex_ep, ex_rep = cloud_story.compile_cloud_story(example_stories[0], seconds=120)
+        self.assertEqual(ex_rep['writer'], 'chatgpt-cloud')
+        self.assertGreaterEqual(len(ex_ep.sets), 20)
+        doc_md = (Path(__file__).resolve().parents[1] / 'docs' / 'CLOUD_MASTER_PROMPT.md').read_text(encoding='utf-8')
+        self.assertIn(cloud_story.CHAT_SETUP_PROMPT, doc_md)
         self.assertIn('bus', writer.place_words('School Bus'))
         self.assertIn('gym', writer.place_words('School Gym'))
         with mock.patch.object(cloud_browser, 'discover_chrome_profiles',
