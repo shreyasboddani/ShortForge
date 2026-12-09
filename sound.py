@@ -1,12 +1,16 @@
 """Local voice synthesis, word alignment, original effects and ASS captions."""
 
+import asyncio
 from difflib import SequenceMatcher
+import json
 import math
 import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import urllib.error
+import urllib.request
 import wave
 
 import numpy as np
@@ -14,9 +18,87 @@ import numpy as np
 
 RATE = 24000
 FPS = 30
-VOICES = {'narrator': 'am_eric', 'left': 'am_eric', 'right': 'af_bella'}
-VOICE_BLENDS = {}
-VOICE_PITCH = {'narrator': 1.18, 'left': 1.18}  # Lift bright male narrator & lead to ~182 Hz viral pace
+VOICES = {'narrator': 'am_adam', 'left': 'am_adam', 'right': 'af_bella'}
+VOICE_BLENDS = {
+    'narrator': (('am_adam', .60), ('am_fenrir', .40)),
+    'left': (('am_adam', .55), ('am_liam', .25), ('am_fenrir', .20)),
+}
+DEFAULT_VOICE_PRESET = 'adam_free'
+ELEVENLABS_ADAM_ID = 'pNInz6obpgDQGcFmaJgB'
+VOICE_PRESETS = {
+    'adam_free': {
+        'label': 'ElevenLabs Adam Style (Free Neural · Andrew Bright)',
+        'backend': 'edge',
+        'voices': {
+            'narrator': ('en-US-AndrewMultilingualNeural', '+16%', '+5Hz'),
+            'left': ('en-US-AndrewMultilingualNeural', '+16%', '+5Hz'),
+            'right': ('en-US-AvaMultilingualNeural', '+14%', '+2Hz'),
+        },
+    },
+    'adam_classic': {
+        'label': 'ElevenLabs Adam Classic (Free Neural · Brian Deep)',
+        'backend': 'edge',
+        'voices': {
+            'narrator': ('en-US-BrianMultilingualNeural', '+16%', '+2Hz'),
+            'left': ('en-US-BrianMultilingualNeural', '+16%', '+2Hz'),
+            'right': ('en-US-AvaMultilingualNeural', '+14%', '+2Hz'),
+        },
+    },
+    'adam_high': {
+        'label': 'TikTok Storyteller Bright (Free Neural · Guy Crisp)',
+        'backend': 'edge',
+        'voices': {
+            'narrator': ('en-US-GuyNeural', '+16%', '+4Hz'),
+            'left': ('en-US-GuyNeural', '+16%', '+4Hz'),
+            'right': ('en-US-JennyNeural', '+14%', '+2Hz'),
+        },
+    },
+    'local_kokoro': {
+        'label': '100% Offline Local (Kokoro Adam + Fenrir Blend)',
+        'backend': 'kokoro',
+    },
+    'elevenlabs': {
+        'label': 'Official ElevenLabs API (Optional · Requires Your API Key)',
+        'backend': 'elevenlabs',
+        'voice_id': ELEVENLABS_ADAM_ID,
+    },
+}
+
+
+def load_voice_settings(home):
+    """Return configured narrator voice preset & optional ElevenLabs voice ID."""
+    cfg = {'preset': DEFAULT_VOICE_PRESET, 'elevenlabs_voice_id': ELEVENLABS_ADAM_ID}
+    path = Path(home) / 'voice.json' if home else None
+    if path and path.is_file():
+        try:
+            saved = json.loads(path.read_text(encoding='utf-8-sig'))
+            if isinstance(saved, dict):
+                if saved.get('preset') in VOICE_PRESETS:
+                    cfg['preset'] = saved['preset']
+                if saved.get('elevenlabs_voice_id'):
+                    cfg['elevenlabs_voice_id'] = str(saved['elevenlabs_voice_id']).strip()
+        except (OSError, json.JSONDecodeError, TypeError, ValueError):
+            pass
+    override = os.getenv('SHORTFORGE_VOICE', '').strip()
+    if override in VOICE_PRESETS:
+        cfg['preset'] = override
+    return cfg
+
+
+def save_voice_settings(home, preset, elevenlabs_voice_id=ELEVENLABS_ADAM_ID):
+    """Persist selected narrator preset locally outside Git."""
+    if preset not in VOICE_PRESETS:
+        raise ValueError(f'Unknown voice preset: {preset}')
+    path = Path(home) / 'voice.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        'preset': preset,
+        'elevenlabs_voice_id': (elevenlabs_voice_id or ELEVENLABS_ADAM_ID).strip(),
+    }
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(payload, indent=2) + '\n', encoding='utf-8')
+    temp.replace(path)
+    return payload
 
 
 def write_wav(path, samples):
@@ -61,13 +143,15 @@ def align_words(text, transcript, length):
 
 
 def _find_ffmpeg(home):
-    """Locate ffmpeg for clean formant-preserving pitch shifts."""
+    """Locate ffmpeg for decoding neural audio streams to 24 kHz mono PCM."""
     override = os.getenv('SHORTFORGE_FFMPEG')
     if override:
         return str(Path(override).expanduser().resolve())
     on_path = shutil.which('ffmpeg')
     if on_path:
         return on_path
+    if not home:
+        return None
     suffix = '.exe' if os.name == 'nt' else ''
     filename = f'ffmpeg{suffix}'
     for pattern in (f'*/*/{filename}', f'*/{filename}'):
@@ -76,17 +160,69 @@ def _find_ffmpeg(home):
     return None
 
 
+def _run_coro(factory):
+    """Run an async coroutine cleanly even if the caller thread already has an event loop."""
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(factory())
+    result, error = [], []
+
+    def runner():
+        try:
+            result.append(asyncio.run(factory()))
+        except BaseException as exc:  # pragma: no cover - thread boundary
+            error.append(exc)
+
+    import threading
+    t = threading.Thread(target=runner, daemon=True)
+    t.start()
+    t.join()
+    if error:
+        raise error[0]
+    return result[0]
+
+
+def synthesize_preview(home, out_path, preset=None, text=None):
+    """Generate a quick standalone WAV preview for the configured narrator voice."""
+    from types import SimpleNamespace
+
+    prev = os.environ.get('SHORTFORGE_VOICE')
+    try:
+        if preset in VOICE_PRESETS:
+            os.environ['SHORTFORGE_VOICE'] = preset
+        voice = Voice(home)
+        raw, rate = voice._dialogue_samples(
+            text or 'In this town, everyone whispers behind locked doors until noon.',
+            'narrator',
+        )
+        if rate != RATE or raw.size < RATE // 5:
+            raise RuntimeError('Voice preview returned unusable audio')
+        loud = np.flatnonzero(np.abs(raw) > .007)
+        if loud.size:
+            raw = raw[max(0, loud[0] - 400):loud[-1] + 600]
+        raw = raw * (.65 / max(.23, float(np.max(np.abs(raw)))))
+        write_wav(out_path, raw)
+        return Path(out_path)
+    finally:
+        if prev is None:
+            os.environ.pop('SHORTFORGE_VOICE', None)
+        else:
+            os.environ['SHORTFORGE_VOICE'] = prev
+
+
 class Voice:
     def __init__(self, home):
         from kokoro_onnx import Kokoro
 
-        self.tts = Kokoro(str(home / 'voices/kokoro-v1.0.int8.onnx'), str(home / 'voices/voices-v1.0.bin'))
-        self.ffmpeg = _find_ffmpeg(home)
+        self.home = Path(home)
+        self.tts = Kokoro(str(self.home / 'voices/kokoro-v1.0.int8.onnx'), str(self.home / 'voices/voices-v1.0.bin'))
+        self.ffmpeg = _find_ffmpeg(self.home)
         self.aligner = None
-        if (home / 'voice-alignment/model.bin').is_file():
+        if (self.home / 'voice-alignment/model.bin').is_file():
             from faster_whisper import WhisperModel
 
-            self.aligner = WhisperModel(str(home / 'voice-alignment'), device='cpu', compute_type='int8',
+            self.aligner = WhisperModel(str(self.home / 'voice-alignment'), device='cpu', compute_type='int8',
                                         cpu_threads=4, local_files_only=True)
 
     def _voice(self, speaker):
@@ -100,26 +236,95 @@ class Voice:
                 pass
         return VOICES[speaker]
 
-    def _pitch_shift(self, raw, speaker, folder):
-        factor = VOICE_PITCH.get(speaker, 1.0)
+    def _decode_mp3(self, mp3_bytes):
         ff = getattr(self, 'ffmpeg', None)
-        if not ff or abs(factor - 1.0) <= 1e-3:
-            return raw
-        src = folder / 'voice.raw.wav'
-        dst = folder / 'voice.shifted.wav'
+        if not ff or not mp3_bytes:
+            raise RuntimeError('FFmpeg or audio bytes missing for neural voice decode')
+        proc = subprocess.run(
+            [ff, '-hide_banner', '-v', 'error', '-f', 'mp3', '-i', 'pipe:0',
+             '-f', 's16le', '-ac', '1', '-ar', str(RATE), 'pipe:1'],
+            input=mp3_bytes, capture_output=True, check=True, timeout=20,
+        )
+        samples = np.frombuffer(proc.stdout, dtype='<i2').astype(np.float32) / 32768
+        if samples.size < RATE // 5:
+            raise RuntimeError('Decoded neural audio was empty')
+        return samples, RATE
+
+    def _synth_edge(self, text, speaker, preset_spec):
+        import edge_tts
+
+        voice_name, rate, pitch = preset_spec['voices'].get(speaker, preset_spec['voices']['narrator'])
+
+        async def fetch():
+            comm = edge_tts.Communicate(text, voice_name, rate=rate, pitch=pitch)
+            buf = bytearray()
+            async for chunk in comm.stream():
+                if chunk.get('type') == 'audio':
+                    buf.extend(chunk['data'])
+            return bytes(buf)
+
+        last_err = None
+        for _ in range(2):
+            try:
+                audio = _run_coro(lambda: asyncio.wait_for(fetch(), timeout=20))
+                if audio:
+                    return self._decode_mp3(audio)
+            except (OSError, TimeoutError, asyncio.TimeoutError, RuntimeError, subprocess.SubprocessError, ValueError) as exc:
+                last_err = exc
+        raise RuntimeError(f'Edge neural voice failed: {last_err}')
+
+    def _elevenlabs_key(self):
+        if key := os.getenv('ELEVENLABS_API_KEY', '').strip():
+            return key
         try:
-            write_wav(src, raw)
-            subprocess.run(
-                [ff, '-hide_banner', '-v', 'error', '-y', '-i', str(src), '-ac', '1', '-ar', str(RATE),
-                 '-af', f'rubberband=pitch={factor:.3f}:formant=preserved', str(dst)],
-                check=True, capture_output=True, timeout=15,
-            )
-            return read_wav(dst)
-        except (OSError, subprocess.SubprocessError, ValueError):
-            return raw
-        finally:
-            src.unlink(missing_ok=True)
-            dst.unlink(missing_ok=True)
+            from publishing import load_secret
+
+            return (load_secret('elevenlabs_api_key') or '').strip()
+        except Exception:
+            return ''
+
+    def _synth_elevenlabs(self, text, speaker, voice_id):
+        key = self._elevenlabs_key()
+        if not key:
+            raise RuntimeError('No ElevenLabs API key configured')
+        vid = voice_id if speaker != 'right' else 'EXAVITQu4vr4xnSDxMaL'  # Sarah for right dialogue
+        payload = json.dumps({
+            'text': text,
+            'model_id': 'eleven_turbo_v2_5',
+            'voice_settings': {'stability': 0.44, 'similarity_boost': 0.78, 'style': 0.25},
+        }).encode('utf-8')
+        req = urllib.request.Request(
+            f'https://api.elevenlabs.io/v1/text-to-speech/{vid}',
+            data=payload,
+            headers={'xi-api-key': key, 'Content-Type': 'application/json', 'Accept': 'audio/mpeg'},
+            method='POST',
+        )
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            return self._decode_mp3(resp.read())
+
+    def _synth_kokoro(self, text, speaker):
+        return self.tts.create(text, voice=self._voice(speaker), speed=SPEECH_SPEED, lang='en-us')
+
+    def _dialogue_samples(self, text, speaker):
+        cfg = load_voice_settings(getattr(self, 'home', None))
+        preset_key = cfg['preset']
+        spec = VOICE_PRESETS.get(preset_key, VOICE_PRESETS[DEFAULT_VOICE_PRESET])
+        backend = spec['backend']
+        if backend == 'elevenlabs' and getattr(self, 'ffmpeg', None):
+            try:
+                return self._synth_elevenlabs(text, speaker, cfg.get('elevenlabs_voice_id') or ELEVENLABS_ADAM_ID)
+            except Exception:
+                # Fall back cleanly to free Edge Adam neural voice, then local Kokoro
+                try:
+                    return self._synth_edge(text, speaker, VOICE_PRESETS['adam_free'])
+                except Exception:
+                    pass
+        elif backend == 'edge' and getattr(self, 'ffmpeg', None):
+            try:
+                return self._synth_edge(text, speaker, spec)
+            except Exception:
+                pass
+        return self._synth_kokoro(text, speaker)
 
     def synthesize(self, shot, folder, seed, first, last):
         if shot.speaker == 'none':
@@ -127,14 +332,13 @@ class Voice:
             energy = np.zeros(frames)
             write_wav(folder / 'mix.wav', effects(frames * (RATE // FPS), shot, seed, energy, first, last))
             return {'frames': frames, 'energy': energy.tolist(), 'words': [], 'timing': 'silent beat'}
-        raw, rate = self.tts.create(shot.text, voice=self._voice(shot.speaker), speed=SPEECH_SPEED, lang='en-us')
+        raw, rate = self._dialogue_samples(shot.text, shot.speaker)
         if rate != RATE or raw.size < RATE // 5:
-            raise RuntimeError('Kokoro returned unusable dialogue')
+            raise RuntimeError('TTS engine returned unusable dialogue')
         loud = np.flatnonzero(np.abs(raw) > .007)
         if not loud.size:
-            raise RuntimeError('Kokoro returned silent dialogue')
+            raise RuntimeError('TTS engine returned silent dialogue')
         raw = raw[max(0, loud[0] - 600):loud[-1] + 800]
-        raw = self._pitch_shift(raw, shot.speaker, folder)
         raw = raw * (.61 / max(.23, float(np.max(np.abs(raw)))))
         voice_path = folder / 'voice.wav'
         write_wav(voice_path, raw)

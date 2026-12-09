@@ -25,9 +25,10 @@ from PySide6.QtWidgets import (
 from media import HOME, PRESETS, ROOT, Limits, Paused, channel_brand, configure_soundtrack, master_audio, read_json, tool
 from publishing import (
     YOUTUBE_CLIENT, ReleaseOptions, batch_items, check_instagram, check_tiktok, connect, connected_accounts,
-    disconnect, instagram_profiles, meta_app, save_meta_app, save_tiktok_app, tiktok_app,
+    disconnect, instagram_profiles, meta_app, save_meta_app, save_tiktok_app, store_secret, tiktok_app,
     load_secret, prepare_batch, selected_items, upload_batch, youtube_project,
 )
+from sound import ELEVENLABS_ADAM_ID, VOICE_PRESETS, load_voice_settings, save_voice_settings, synthesize_preview
 from story import (
     ART_MODEL, BATCH_SIZES, DEFAULT_MODEL, DEFAULT_SECONDS, LOCAL_DIRECT, MAX_SECONDS, MIN_SECONDS, OLLAMA,
     PRODUCTION_MODEL, direct_batch, local_model_tag,
@@ -121,6 +122,7 @@ class WorkerEvents(QObject):
     direction = Signal(object)
     instagram = Signal(object)
     health = Signal(object)
+    preview = Signal(str, str)
 
 
 class VideoPreview(QWidget):
@@ -348,6 +350,7 @@ class StudioWindow(QMainWindow):
         self.events.direction.connect(self.accept_direction)
         self.events.instagram.connect(self.pick_instagram)
         self.events.health.connect(self.show_health)
+        self.events.preview.connect(self._finish_voice_preview)
         self.worker = None
         self.outside = None  # a production worker started by another window or the command line
         self.active_batch = None
@@ -2232,6 +2235,39 @@ class StudioWindow(QMainWindow):
         music.addLayout(layout_buttons(button('Select background MP3', self.pick_soundtrack)))
         root.addWidget(music_card)
 
+        voice_card, voice_box = card('Narrator voice')
+        voice_box.addWidget(label('Uses the free ElevenLabs-Adam-style neural storyteller by default, with automatic '
+                                  'offline fallback so batches never fail.', 'muted'))
+        voice_cfg = load_voice_settings(HOME)
+        voice_form = QFormLayout()
+        self.voice_preset = combo([(spec['label'], key) for key, spec in VOICE_PRESETS.items()])
+        self.voice_preset.setCurrentIndex(max(0, self.voice_preset.findData(voice_cfg['preset'])))
+        self.voice_preset.currentIndexChanged.connect(self.save_voice_choice)
+        voice_form.addRow('Voice style', self.voice_preset)
+        self.voice_preview_btn = button('Preview voice', self.preview_narrator_voice)
+        self.voice_status = label('', 'hint')
+        voice_box.addLayout(voice_form)
+        self.elevenlabs_box = QWidget()
+        el_form = QFormLayout(self.elevenlabs_box)
+        el_form.setContentsMargins(0, 4, 0, 0)
+        self.elevenlabs_key = QLineEdit()
+        self.elevenlabs_key.setEchoMode(QLineEdit.EchoMode.Password)
+        self.elevenlabs_key.setPlaceholderText('Optional ElevenLabs xi-api-key (stored locally in Windows vault)')
+        self.elevenlabs_voice_id = QLineEdit(voice_cfg.get('elevenlabs_voice_id') or ELEVENLABS_ADAM_ID)
+        self.elevenlabs_voice_id.setPlaceholderText(ELEVENLABS_ADAM_ID)
+        el_form.addRow('ElevenLabs API key', self.elevenlabs_key)
+        el_form.addRow('Voice ID (Adam default)', self.elevenlabs_voice_id)
+        el_form.addRow('', button('Save ElevenLabs key', self.save_elevenlabs_voice))
+        voice_box.addWidget(self.elevenlabs_box)
+        voice_box.addLayout(layout_buttons(self.voice_preview_btn))
+        voice_box.addWidget(self.voice_status)
+        self.voice_preview_player = QMediaPlayer(self)
+        self.voice_preview_audio = QAudioOutput(self)
+        self.voice_preview_audio.setVolume(.85)
+        self.voice_preview_player.setAudioOutput(self.voice_preview_audio)
+        self._sync_voice_ui()
+        root.addWidget(voice_card)
+
         accounts_card, accounts = card('Publishing accounts')
         self.connection_labels = {}
         self.disconnect_buttons = {}
@@ -2347,6 +2383,55 @@ class StudioWindow(QMainWindow):
         self.settings.setValue('writerEngine', engine)
         apply_writer_engine(engine)
         self.note_activity(f'Writing method · {WRITER_ENGINES[engine]}')
+
+    def _sync_voice_ui(self):
+        preset = self.voice_preset.currentData()
+        self.elevenlabs_box.setVisible(preset == 'elevenlabs')
+        spec = VOICE_PRESETS.get(preset, {})
+        self.voice_status.setText(f'Active · {spec.get("label", preset)}')
+
+    def save_voice_choice(self):
+        preset = self.voice_preset.currentData()
+        voice_id = self.elevenlabs_voice_id.text().strip() if hasattr(self, 'elevenlabs_voice_id') else ELEVENLABS_ADAM_ID
+        save_voice_settings(HOME, preset, voice_id or ELEVENLABS_ADAM_ID)
+        self._sync_voice_ui()
+        self.note_activity(f'Narrator voice set to {VOICE_PRESETS[preset]["label"]}')
+
+    def save_elevenlabs_voice(self):
+        key = self.elevenlabs_key.text().strip()
+        if key:
+            store_secret('elevenlabs_api_key', key)
+            self.elevenlabs_key.clear()
+        self.save_voice_choice()
+        self.voice_status.setText('Saved ElevenLabs key to Windows credential vault.')
+
+    def preview_narrator_voice(self):
+        preset = self.voice_preset.currentData()
+        self.voice_preview_btn.setEnabled(False)
+        self.voice_status.setText('Generating voice preview...')
+        out_path = HOME / 'voice_preview.wav'
+
+        def gen():
+            try:
+                synthesize_preview(HOME, out_path, preset=preset)
+                err = ''
+            except Exception as exc:
+                err = str(exc)
+            try:
+                self.events.preview.emit(str(out_path), err)
+            except RuntimeError:
+                pass
+
+        threading.Thread(target=gen, daemon=True, name='shortforge-voice-preview').start()
+
+    def _finish_voice_preview(self, path, err):
+        self.voice_preview_btn.setEnabled(True)
+        if err:
+            self.voice_status.setText(f'Preview failed: {err}')
+            return
+        self.voice_preview_player.setSource(QUrl.fromLocalFile(path))
+        self.voice_preview_player.play()
+        self.voice_status.setText('Playing narrator preview...')
 
     def refresh_soundtrack(self):
         settings = SOUNDTRACK.with_suffix('.json')

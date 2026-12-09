@@ -1,5 +1,6 @@
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -602,17 +603,30 @@ class WriterTest(unittest.TestCase):
         self.assertEqual(sum(s['action'] == 'set_down' for s in set_down_shots), 1)
 
         import sound
-        self.assertEqual(sound.VOICES['narrator'], 'am_eric')
-        self.assertEqual(sound.VOICES['left'], 'am_eric')
+        self.assertEqual(sound.VOICES['narrator'], 'am_adam')
+        self.assertEqual(sound.DEFAULT_VOICE_PRESET, 'adam_free')
+        self.assertIn('adam_free', sound.VOICE_PRESETS)
+        self.assertIn('local_kokoro', sound.VOICE_PRESETS)
         self.assertGreaterEqual(sound.SPEECH_SPEED, 1.2)
-        self.assertGreaterEqual(sound.VOICE_PITCH['narrator'], 1.15)
         fake_tts = mock.Mock()
+        fake_tts.get_voices.return_value = ('am_adam', 'am_fenrir', 'am_liam')
+        fake_tts.get_voice_style.side_effect = lambda name: {'am_adam': 10.0, 'am_fenrir': 20.0, 'am_liam': 30.0}[name]
         voice_obj = sound.Voice.__new__(sound.Voice)
         voice_obj.tts = fake_tts
         voice_obj.ffmpeg = None
-        self.assertEqual(voice_obj._voice('narrator'), 'am_eric')
-        sample = sound.np.zeros(400, dtype=sound.np.float32)
-        self.assertIs(voice_obj._pitch_shift(sample, 'narrator', Path('.')), sample)
+        voice_obj.home = None
+        self.assertAlmostEqual(voice_obj._voice('narrator'), 0.60 * 10 + 0.40 * 20)
+        # Edge failure falls back cleanly to offline Kokoro without crashing
+        voice_obj.ffmpeg = 'ffmpeg'
+        sample = sound.np.zeros(sound.RATE, dtype=sound.np.float32)
+        with mock.patch.object(voice_obj, '_synth_edge', side_effect=OSError('offline')), \
+             mock.patch.object(voice_obj, '_synth_kokoro', return_value=(sample, sound.RATE)) as fb:
+            out_s, out_r = voice_obj._dialogue_samples('Hello world.', 'narrator')
+        fb.assert_called_once()
+        self.assertEqual(out_r, sound.RATE)
+        with tempfile.TemporaryDirectory() as vdir:
+            sound.save_voice_settings(vdir, 'adam_classic')
+            self.assertEqual(sound.load_voice_settings(vdir)['preset'], 'adam_classic')
 
         from types import SimpleNamespace
         past_item = SimpleNamespace(
