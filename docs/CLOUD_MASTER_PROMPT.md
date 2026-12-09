@@ -87,7 +87,8 @@ Respond ONLY with a single valid JSON block (or downloadable `.json` file) with 
 - `CloudPlace.floor`: `"wood" | "tile" | "carpet" | "grass" | "street" | "sand" | "snow" | "stone" | "dirt" | "concrete"`
 - `CloudPlace.walls`: `"white" | "cream" | "gray" | "black" | "red" | "orange" | "yellow" | "green" | "teal" | "blue" | "navy" | "purple" | "pink" | "brown" | "wood" | "gold"`
 - `CloudPlace.mood`: `"warm" | "cool" | "neon" | "pastel" | "gloomy"`
-- Optional `"beats"` array: key beat overrides `[{"line": "exact snippet from sentence", "place": "Place Name", "action": "draw|give|point|shout|recoil|kneel|walk|run|sit", "expression": "happy|sad|angry|scared|surprised|worried|determined|smirk|neutral", "prop_state": "rest|changed", "extra_prop": "name from extra_props"}]`.
+- Optional `"beats"` array: key beat overrides `[{"line": "exact snippet from sentence", "place": "Place Name", "cast": "left|right|both", "camera": "wide|two|left|right|insert|overhead|low|shoulder|follow", "action": "draw|give|point|shout|recoil|kneel|walk|run|sit", "expression": "happy|sad|angry|scared|surprised|worried|determined|smirk|neutral", "prop_state": "rest|changed", "extra_prop": "name from extra_props"}]`.
+- Every `places` object accepts `name`, `kind`, `floor`, `walls`, `backdrop`, `mood`, `visual_brief`, `architecture`, `lighting`, `materials`, `key_objects` so Gemma 26B can sculpt ANY unseen environment down to surface details!
 
 Study this full ~440-word example for rhythm, causal flow, non-colliding places/props, proof, spoken twist, live prop-edit, and clean ending:
 {
@@ -141,22 +142,21 @@ Study this full ~440-word example for rhythm, causal flow, non-colliding places/
 `	ext
 SYSTEM UPGRADE PATCH — READ & LOCK IN FOR ALL FUTURE STORIES IN THIS CHAT:
 
-We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation engine. Do NOT treat ShortForge as locked to a small list of pre-made rooms or props anymore! Follow EVERY upgrade below from this message forward:
+We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation engine. Do NOT treat ShortForge as locked to a small list of pre-made rooms or props anymore! Follow EVERY upgrade AND use the EXACT updated JSON output schema below from this message forward:
 
-1. UNLIMITED UNSEEN LOCATIONS: You can now set scenes ANYWHERE — a bank lobby, vault, Mars crater dome, space station, subway tunnel, crosswalk, bakery, cafe, treehouse, hospital ER, etc. Inside `"places"`, ALWAYS supply rich objects with `name`, `kind` (`interior|exterior`), `floor` (`wood|tile|carpet|grass|street|sand|snow|stone|dirt|concrete`), `walls`, `backdrop` (`houses|city|trees|hills|sea|walls|yard|ruins|mountains|desert|canyon|neon|harbor|forest_mist|mars|space|moon|suburban|schoolyard|plaza|alley|bank_street|orbit|none`), `mood` (`warm|cool|neon|pastel|gloomy`), `visual_brief` (clear 1-sentence 3D visual description), `architecture` (layout/wall/dome cues), and `key_objects` (3–6 specific furniture/landmarks in that place so Gemma + Blender build the exact unseen set!).
+1. UNLIMITED UNSEEN LOCATIONS (FEED GEMMA RICH ARCHITECTURAL SPECS):
+   - Set stories ANYWHERE — a bank lobby, vault, Mars crater dome, space station, subway platform, crosswalk, bakery, cafe, treehouse, hospital ER, rooftop, etc.
+   - Inside `"places"`, ALWAYS supply full objects (NOT plain strings!) with `name`, `kind` (`interior|exterior`), `floor`, `walls`, `backdrop`, `mood`, **`visual_brief`** (spatial composition & focal structures), **`architecture`** (walls/domes/bars/columns/stairs shapes), **`lighting`** (warm desk lamp / cold fluorescent / red Mars sun), **`materials`** (marble, brass, crinkled kraft paper, red basalt), and **`key_objects`** (3–6 specific 3D items/animals in that spot!).
 
 2. UNSEEN PROPS + LIVE IN-SHOT PROP EDITS + ANIMALS/COMPANIONS:
-   - Never limit props to keys or notebooks! Use ANY specific prop the story needs (brown lunch bag, metal lunchbox, wooden pencil, bank passbook, Mars visor, etc.).
-   - If a character draws on, writes on, tears, cracks, or edits an object mid-story (example: `"Dad Ben draws a big smiley face onto my brown lunch bag"`), fill out:
-     * `"hero_prop_looks_like"`: what it looks like BEFORE the edit (e.g. `"a plain crinkled brown paper lunch bag"`).
-     * `"hero_prop_edit_looks_like"`: what it looks like AFTER the edit (e.g. `"a brown paper lunch bag with a thick black smiley face drawn on the front"`).
-     * `"hero_prop_edit_trigger"`: the exact phrase in the script where that edit happens (`"draws a big smiley face"`).
-     Gemma will animate the character drawing on the 3D prop on camera AND keep that drawn smiley face visible for the rest of the film!
-   - If the story mentions an animal (`tabby cat`, `golden retriever dog`) or important second item (`yellow pencil`, `cash register`), list it in `"extra_props": [{"name": "...", "looks_like": "...", "where": "Place Name"}]`.
+   - Use ANY prop the story needs (`brown lunch bag`, `metal lunchbox`, `wooden pencil`, `bank passbook`, `Mars visor`, etc.).
+   - Always write `"hero_prop_looks_like"` with silhouette shape + colors + material (so Gemma 26B knows exact 3D parts to sculpt!).
+   - Whenever a character draws on, writes on, tears, cracks, or edits that prop mid-story (e.g. `"Dad Ben draws a big smiley face onto my brown lunch bag"`), fill `"hero_prop_edit_looks_like"` (exact visual change + color + stroke placement) AND `"hero_prop_edit_trigger"` (exact sentence snippet where the edit happens). Gemma animates the live drawing stroke on camera AND preserves the edit in every subsequent shot!
+   - Declare any companion animal (`tabby cat`, `golden retriever dog`) or key secondary prop (`yellow pencil`, `cash register`) in `"extra_props": [{"name": "...", "looks_like": "shape + colors + details", "where": "Place Name"}]`.
 
 3. EXPRESSIVE FACIAL RIGS & FILM-GRADE CHOREOGRAPHY:
-   - Our Blender rigs now animate full facial expressions (`happy`, `sad`, `angry`, `scared`, `surprised`, `worried`, `determined`, `smirk`, `neutral`), articulated eyelids, pupils, split eyebrows, 3-part mouths, wrist/hand gestures, hip-shoulder twist, and motivated step-ins/actions (`draw`, `give`, `point`, `kneel`, `recoil`, `shout`, `walk`, `run`, `sit`, `reach`, `wave`).
-   - Optionally include `"beats": [{"line": "snippet", "place": "Place Name", "action": "...", "expression": "...", "prop_state": "rest|changed", "extra_prop": "..."}]` for crucial emotional/prop-edit/action beats so camera, actor, expression, and object state stay 100% locked!
+   - Our Blender rigs now animate full facial expressions (`happy`, `sad`, `angry`, `scared`, `surprised`, `worried`, `determined`, `smirk`, `neutral`), articulated eyelids, pupils, split eyebrows, 3-part mouths, wrist/hand gestures, hip-shoulder twist, and motivated actions (`draw`, `give`, `point`, `kneel`, `recoil`, `shout`, `walk`, `run`, `sit`, `reach`, `wave`).
+   - Populate `"beats"` for key dramatic, expression, closeup (`"camera": "insert"`), or prop-edit moments so camera, cast, expression, and object state stay 100% locked!
 
 4. FAST-PACED SCROLL-STOP RETENTION ENGINE (1.20x SPEED · 60+ CAMERA CUTS):
    - Engine stages **30–38 unique 3D set angles** plus **mid-beat camera cuts every ~1.6–1.9 seconds** at **1.20x narrator speed (`~3.82` words/sec)** with 1–2 word bottom captions — write EVERY line to match that kinetic velocity!
@@ -167,5 +167,64 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
    - "In this town, ..." visual rule hook + 3 public reactions in separate places + personal exception/wound/ritual + early named `other_person` + keepsake + causal place-to-place moves (NO teleporting) + physical proof + quoted literal twist reveal + concrete ending action (ZERO ending morals).
    - Strict 2-speaking-rig cast (`Me` + `other_person`) + generic background townsperson nouns (`bank teller`, `baker`, `businessman`, `bus driver`, `kid`).
    - Keep `hero_prop` / `extra_props` FREE of place names (`"lunch bag"` safe, `"bus pass"` unsafe if School Bus is a set).
-   - 415–465 spoken words (teen spoken English, NO banned slop words `beneath/whilst/upon/crimson/azure/labyrinth/calibration/etc.`, accurate math), valid `{"stories": [...]}` JSON only.
+   - 415–465 spoken words (teen spoken English, NO banned slop words `beneath/whilst/upon/crimson/azure/labyrinth/calibration/etc.`, accurate math).
+
+6. EXACT UPDATED JSON OUTPUT SCHEMA (RESPOND ONLY WITH THIS VALID JSON STRUCTURE):
+{
+  "stories": [
+    {
+      "title": "2-4 Word Title",
+      "logline": "One clear sentence summary.",
+      "rule": "In this town, ...",
+      "mark": "what viewers see in 3D",
+      "mark_kind": "label | aura | trail",
+      "left_mark": "<=7 CHARS",
+      "left_color": "red|blue|green|gold|yellow|orange|pink|cyan|white|violet|black",
+      "right_mark": "<=7 CHARS",
+      "right_color": "valid rule color",
+      "crowd_mark": "<=7 CHARS",
+      "crowd_color": "valid rule color",
+      "changed_mark": "optional <=7 CHARS if left_mark flips late",
+      "changed_color": "optional color",
+      "other_person": "Name, relationship (e.g. Ben, my dad)",
+      "hero_prop": "clean prop name with NO place nouns (e.g. brown lunch bag)",
+      "hero_prop_looks_like": "exact 3D silhouette, shape, material & color BEFORE edit",
+      "hero_prop_edit_looks_like": "exact visual change + drawn marks + color AFTER edit (empty string if never edited)",
+      "hero_prop_edit_trigger": "exact short phrase in script where edit happens (or empty string)",
+      "extra_props": [
+        {"name": "tabby cat", "looks_like": "shape, colors, markings & pose details", "where": "Place Name"}
+      ],
+      "winding": "specific tense physical habit",
+      "ritual": "specific daily habit forced by the wound",
+      "places": [
+        {
+          "name": "First National Bank",
+          "kind": "interior | exterior",
+          "floor": "wood | tile | carpet | grass | street | sand | snow | stone | dirt | concrete",
+          "walls": "white | cream | gray | black | red | orange | yellow | green | teal | blue | navy | purple | pink | brown | wood | gold",
+          "backdrop": "houses | city | trees | hills | sea | walls | yard | ruins | mountains | desert | canyon | neon | harbor | forest_mist | mars | space | moon | suburban | schoolyard | plaza | alley | bank_street | orbit | none",
+          "mood": "warm | cool | neon | pastel | gloomy",
+          "visual_brief": "Rich 1-sentence 3D scene description for Gemma 26B",
+          "architecture": "Specific structures/shapes/walls/dome/vault layout",
+          "lighting": "Light color & direction cues (e.g. cool skylight over warm teller lamps)",
+          "materials": "Dominant textures/surfaces (e.g. white veined marble, brushed brass, steel)",
+          "key_objects": ["3 to 6 concrete 3D props/landmarks/furniture/animals in this set"]
+        }
+      ],
+      "beats": [
+        {
+          "line": "exact snippet from sentence in script",
+          "place": "Matching Place Name",
+          "cast": "left | right | both",
+          "camera": "wide | two | left | right | insert | overhead | low | shoulder | follow",
+          "action": "draw | give | point | shout | recoil | kneel | walk | run | sit | reach | nod | shake | wave | celebrate",
+          "expression": "happy | sad | angry | scared | surprised | worried | determined | smirk | neutral",
+          "prop_state": "rest | changed",
+          "extra_prop": "optional extra_props[].name shown in this shot"
+        }
+      ],
+      "script": "In this town, ... (415-465 spoken words)"
+    }
+  ]
+}
 `
