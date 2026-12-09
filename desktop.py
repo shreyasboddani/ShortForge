@@ -874,6 +874,7 @@ class StudioWindow(QMainWindow):
         left.addLayout(layout_buttons(self.cloud_fetch_btn, self.cloud_render_check))
         left.addLayout(layout_buttons(
             button('Copy Setup Prompt (New / Branch Chat)', self.copy_cloud_setup_prompt),
+            button('Copy Update Prompt (Existing Chat)', self.copy_cloud_update_prompt),
             button('Copy Batch Prompt', self.copy_cloud_batch_prompt),
         ))
         left.addWidget(label('Tip: When your ChatGPT thread gets long, branch & rename the new branch to '
@@ -902,6 +903,13 @@ class StudioWindow(QMainWindow):
         QApplication.clipboard().setText(CHAT_SETUP_PROMPT)
         self.cloud_status.setText('Copied master setup prompt to clipboard.')
         self.note_activity('Copied Cloud + Local master setup prompt to clipboard')
+
+    def copy_cloud_update_prompt(self):
+        from cloud_story import CHAT_UPDATE_PROMPT
+
+        QApplication.clipboard().setText(CHAT_UPDATE_PROMPT)
+        self.cloud_status.setText('Copied existing-chat update prompt to clipboard.')
+        self.note_activity('Copied Cloud + Local update prompt to clipboard')
 
     def copy_cloud_batch_prompt(self):
         from cloud_story import build_batch_prompt

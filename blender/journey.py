@@ -11,7 +11,7 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from scene import area, box, disk, ellipsoid, key, label, material, pivot, rod
+from scene import area, box, cone, decal_glyph, disk, ellipsoid, key, label, material, pivot, rod, torus
 from worlds import BUILDERS
 from rules import dress
 
@@ -385,9 +385,9 @@ def rig(side, m, seed, setting, look=None):
     size = (.93, .99, .87, 1.04)[profile] + (.0 if left else .08)
     root.scale = (size,) * 3
     skin = material('Face clay', ((.54, .29, .20), (.29, .118, .068), (.62, .34, .22),
-                                  (.40, .20, .13))[profile])
+                                  (.40, .20, .13))[profile], roughness=.38, subsurf=.14)
     hair = material('Hair clay', ((.096, .039, .025), (.035, .030, .061), (.20, .065, .028),
-                                  (.09, .072, .068))[profile])
+                                  (.09, .072, .068))[profile], roughness=.52)
     wardrobe = {
         'alpine': ('red', 'cream'), 'metro': ('slate', 'brick'),
         'garden': ('green', 'sand'), 'orbital': ('cream', 'paint'),
@@ -490,15 +490,33 @@ def rig(side, m, seed, setting, look=None):
         for x in (-.217, .217):
             box('Side lock', (x, -.020, .30), (.142, .365, .43), hair, .057, head)
         ellipsoid('Center part', (0, .025, .439), (.285, .234, .135), hair, head)
-    eyes, pupils, brows = [], [], []
+    eyes, pupils, brows, brow_outers, lids_top, lids_bot = [], [], [], [], [], []
+    iris_palette = ((.12, .32, .52), (.26, .16, .08), (.14, .42, .26), (.40, .24, .09))
+    iris_mat = material(f'Iris {side}', iris_palette[(profile + (1 if not left else 0)) % 4], 0, .08)
+    lid_mat = material(f'Eyelid {side}', ((.48, .25, .17), (.25, .10, .058), (.56, .30, .19), (.36, .17, .11))[profile], 0, .42)
     for s in (-1, 1):
         x = s * .118
-        eyes.append(ellipsoid('Eye white', (x, -.242, .253), (.059, .017, .051), m['cream'], head))
-        pupils.append(ellipsoid('Pupil', (x, -.265, .253), (.027, .011, .035), m['ink'], head))
-        brows.append(box('Brow', (x, -.245, .322), (.11, .026, .029), hair, .010, head))
+        eyes.append(ellipsoid('Eye white', (x, -.242, .253), (.062, .018, .054), m['cream'], head))
+        ellipsoid('Iris', (x, -.258, .253), (.038, .012, .042), iris_mat, head)
+        pupils.append(ellipsoid('Pupil', (x, -.266, .253), (.024, .011, .030), m['ink'], head))
+        lids_top.append(box('Upper eyelid', (x, -.260, .292), (.124, .032, .052), lid_mat, .008, head))
+        lids_bot.append(box('Lower eyelid', (x, -.260, .212), (.122, .028, .040), lid_mat, .008, head))
+        brows.append(box('Brow', (x - s * .018, -.246, .325), (.076, .028, .028), hair, .010, head))
+        brow_outers.append(box('Brow outer', (x + s * .036, -.245, .325), (.054, .026, .024), hair, .009, head))
         box('Ear', (.308 * s, .019, .201), (.082, .109, .135), skin, .025, head)
     ellipsoid('Nose', (0, -.254, .188), (.039, .046, .035), skin, head)
-    mouth = ellipsoid('Mouth', (0, -.245, .110), (.063, .018, .015), m['ink'], head)
+    mouth = ellipsoid('Mouth', (0, -.246, .108), (.052, .019, .015), m['ink'], head)
+    mouth_corners = [
+        ellipsoid(f'Mouth corner {s}', (s * .055, -.244, .108), (.026, .015, .012), m['ink'], head)
+        for s in (-1, 1)
+    ]
+    teeth = box('Teeth', (0, -.250, .112), (.074, .012, .016), m['cream'], .004, head)
+    teeth.scale = (.001, .001, .001)
+    head['lids_top'] = lids_top
+    head['lids_bot'] = lids_bot
+    head['brow_outers'] = brow_outers
+    head['mouth_corners'] = mouth_corners
+    head['teeth'] = teeth
     tear_mat = material('Character tear', (.45, .82, 1.0), 0, .1, .75)
     tears = [box(f'Tear stream {i}', (s * .115, -.250, .185), (.038, .014, .062), tear_mat, .006, head)
              for i, s in enumerate((-1, 1))]
@@ -532,8 +550,27 @@ def rig(side, m, seed, setting, look=None):
     return root, torso, head, eyes, pupils, brows, mouth, arms, elbows, hands, legs, feet, knees
 
 
+def _animate_edit_scale(obj, scale_target, press_frames, is_show):
+    if press_frames and is_show:
+        obj.scale = (.001, .001, .001)
+        obj.keyframe_insert(data_path='scale', frame=1)
+        obj.scale = (.001, .001, .001)
+        obj.keyframe_insert(data_path='scale', frame=max(2, round(press_frames * .34)))
+        obj.scale = scale_target
+        obj.keyframe_insert(data_path='scale', frame=max(3, round(press_frames * .58)))
+    elif not is_show:
+        obj.scale = (.001, .001, .001)
+        obj.keyframe_insert(data_path='scale', frame=1)
+
+
 def shape_design(root, details, m, scale, state='rest', press_frames=None):
     for piece in details['pieces']:
+        vis_rule = piece.get('show_when', 'always')
+        if vis_rule == 'rest' and state == 'changed':
+            if not press_frames:
+                continue
+        if vis_rule == 'changed' and state != 'changed':
+            continue
         p = [v * scale for v in piece['position']]
         size = [v * scale for v in piece['size']]
         color = (piece.get('changed_color') if state == 'changed' else None) or piece['color']
@@ -550,13 +587,37 @@ def shape_design(root, details, m, scale, state='rest', press_frames=None):
             final_color.keyframe_insert(data_path='default_value', frame=round(press_frames * .42))
             final_color.default_value = changed
             final_color.keyframe_insert(data_path='default_value', frame=round(press_frames * .60))
-        if piece['shape'] == 'sphere':
-            ellipsoid(details['name'], p, [v / 2 for v in size], paint, root)
+        decal_kind = piece.get('decal') or 'none'
+        if decal_kind != 'none':
+            obj = decal_glyph(decal_kind, p, max(size[0], size[2]), paint, root)
+        elif piece['shape'] == 'sphere':
+            obj = ellipsoid(details['name'], p, [v / 2 for v in size], paint, root)
         elif piece['shape'] == 'cylinder':
-            body = disk(details['name'], p, size[0] / 2, size[2], paint, root, vertices=24)
-            body.scale.y = size[1] / size[0]
+            obj = disk(details['name'], p, size[0] / 2, size[2], paint, root, vertices=24)
+            obj.scale.y = size[1] / max(.01, size[0])
+        elif piece['shape'] == 'cone':
+            obj = cone(details['name'], p, max(.01, max(size[0], size[1]) / 2), size[2], paint, root, vertices=20)
+            if abs(size[0] - size[1]) > .004:
+                obj.scale.y = size[1] / max(.01, size[0])
+        elif piece['shape'] == 'torus':
+            obj = torus(details['name'], p, max(.015, max(size[0], size[1]) * .36), max(.005, size[2] * .45), paint, root, front=True)
         else:
-            box(details['name'], p, size, paint, min(size) * .14, root)
+            obj = box(details['name'], p, size, paint, min(size) * .14, root)
+        rot = piece.get('rotation')
+        if rot and len(rot) == 3:
+            obj.rotation_euler = tuple(math.radians(a) for a in rot)
+        if piece.get('text'):
+            lbl = label(str(piece['text'])[:12], (p[0], p[1] - size[1] * .52 - .005, p[2]), max(.022, min(.065, size[2] * .35)),
+                        m['ink'] if color not in ('ink', 'black') else m['cream'], root)
+            if vis_rule == 'changed' and press_frames:
+                _animate_edit_scale(lbl, tuple(lbl.scale), press_frames, True)
+        if vis_rule == 'changed' and press_frames:
+            _animate_edit_scale(obj, tuple(obj.scale), press_frames, True)
+        elif vis_rule == 'rest' and state == 'changed' and press_frames:
+            obj.scale = tuple(obj.scale)
+            obj.keyframe_insert(data_path='scale', frame=1)
+            obj.scale = (.001, .001, .001)
+            obj.keyframe_insert(data_path='scale', frame=max(3, round(press_frames * .50)))
 
 
 def prop(kind, m, state, design, press_frames=None):
@@ -819,8 +880,15 @@ def act(actor, side, shot, job, t, frame, passenger=False):
             if move == 'board':
                 base.y -= .72 * (1 - t)
     elif not seated and not passenger:
-        base.x += .065 * sway
-        base.y += .025 * math.sin(t * math.tau * .5 + phase)
+        # Motivated step-in / lean shift instead of floating in one spot
+        step_dir = 1.0 if side == 'left' else -1.0
+        if move in ('shout', 'point', 'reach', 'draw'):
+            stride = ease_between(t, .08, .42)
+            base.x += step_dir * .20 * stride
+            base.y -= .16 * stride
+        else:
+            base.x += .11 * math.sin(t * math.pi + phase)
+            base.y += .06 * math.cos(t * math.tau * .5 + phase)
     root.location = base
     exchanging = shot['action'] == 'give'
     other_present = b['cast'] == 'both'
@@ -837,19 +905,41 @@ def act(actor, side, shot, job, t, frame, passenger=False):
     torso.location.z = .55 + bob
     beat = math.sin(math.pi * t) ** 1.35
     accent = beat * (.82 + .18 * math.cos(t * math.tau * 1.5))
-    listener_lean = .04 * beat if (other_present and shot['actor'] != side and shot['expression'] in ('worried', 'surprised')) else 0
-    torso.rotation_euler.x = -.14 if move == 'run' else (-.04 * beat if locomotion else -.015 + listener_lean + .035 * math.sin(t * math.tau + phase))
-    torso.rotation_euler.z = -.09 * math.sin(step) if locomotion else (.08 if other_present else .05) * math.sin(t * math.tau * .5 + phase)
-    head.rotation_euler.x = (.25 if move in ('open', 'close', 'ponder', 'reach') else .09 * math.sin(t * math.pi * 1.5) ** 2 if (other_present and shot['actor'] != side) else .03) * beat
-    head.rotation_euler.y = .052 * math.sin(t * math.pi * 1.3 + phase) if not locomotion else 0.0
-    gaze = (.44 if side == 'left' else -.44) if (facing_partner or listener_turn) else (-.38 if move == 'look' else .16 * sway)
-    head.rotation_euler.z = gaze * (.35 + .65 * ease_between(t, .05, .45))
-    expr = shot['expression'] if shot['actor'] == side else ('worried' if (other_present and shot['expression'] in ('worried', 'surprised')) else 'neutral')
+    listener_lean = .06 * beat if (other_present and shot['actor'] != side and shot['expression'] in ('worried', 'surprised', 'sad', 'scared')) else 0
+    # Hip/shoulder contrapposto: upper body counter-twists softly & head anticipates turns by shifting gaze lead
+    torso.rotation_euler.x = -.14 if move == 'run' else (-.04 * beat if locomotion else -.015 + listener_lean + .042 * math.sin(t * math.tau + phase))
+    torso.rotation_euler.y = (.045 * sway) if not locomotion else -.04 * math.sin(step)
+    torso.rotation_euler.z = -.09 * math.sin(step) if locomotion else (.11 if other_present else .07) * math.sin(t * math.tau * .5 + phase)
+    head.rotation_euler.x = (.25 if move in ('open', 'close', 'ponder', 'reach', 'draw') else .11 * math.sin(t * math.pi * 1.5) ** 2 if (other_present and shot['actor'] != side) else .035) * beat
+    head.rotation_euler.y = (.075 * math.sin(t * math.pi * 1.3 + phase)) if not locomotion else 0.0
+    gaze = (.48 if side == 'left' else -.48) if (facing_partner or listener_turn) else (-.42 if move == 'look' else .20 * sway)
+    head.rotation_euler.z = gaze * (.30 + .70 * ease_between(t, .03, .38)) - torso.rotation_euler.z * .35
+    listener_expr = 'sad' if shot['expression'] in ('sad', 'worried') else 'surprised' if shot['expression'] in ('surprised', 'scared') else 'angry' if shot['expression'] in ('angry',) else 'happy' if shot['expression'] == 'happy' else 'neutral'
+    expr = shot['expression'] if shot['actor'] == side else (listener_expr if other_present else 'neutral')
     energy = job['energy'][frame - 1] if shot['speaker'] == side else 0
-    mouth.scale.z = .012 + .036 * energy + (.019 if expr == 'surprised' else 0)
-    mouth.scale.x = .074 if expr == 'happy' else .057
-    show_tears = (expr == 'worried' and (move in ('recoil', 'shake', 'ponder', 'nod') or b.get('light') == 'memory'))
-    show_sweat = (expr == 'surprised' and move in ('shout', 'recoil', 'ponder'))
+    jaw_open = (.014 if expr in ('surprised', 'scared') else .008 if expr == 'happy' else 0) + .038 * energy
+    mouth.scale.z = .011 + jaw_open
+    mouth.scale.x = {'happy': .068, 'smirk': .058, 'surprised': .038, 'scared': .042, 'angry': .052, 'determined': .050}.get(expr, .054)
+    mouth.location.z = .108 - .006 * energy + (.004 if expr == 'happy' else -.005 if expr in ('sad', 'worried', 'angry') else 0)
+    lids_top = head.get('lids_top') or ()
+    lids_bot = head.get('lids_bot') or ()
+    brow_outers = head.get('brow_outers') or ()
+    mouth_corners = head.get('mouth_corners') or ()
+    teeth = head.get('teeth')
+    for ci, mc in enumerate(mouth_corners):
+        cs = 2 * ci - 1
+        corner_dz = {'happy': .014, 'smirk': (.015 if ci == 1 else -.002), 'sad': -.013, 'worried': -.010,
+                     'angry': -.012, 'determined': -.006, 'scared': -.009, 'surprised': -.005}.get(expr, 0)
+        mc.location = (cs * (.058 if expr == 'happy' else .052), -.244, .108 + corner_dz - .005 * energy)
+        mc.rotation_euler.y = cs * (0.28 if expr in ('happy',) else 0.30 * ci if expr == 'smirk' else -0.25 if expr in ('sad', 'worried', 'angry') else 0)
+        key(mc, frame, 'location', 'rotation_euler')
+    if teeth is not None:
+        show_teeth = (expr in ('happy', 'angry', 'surprised', 'scared') and energy > .15) or (expr == 'happy' and beat > .35)
+        teeth.scale = (1.0, 1.0, .65 + .45 * min(1.0, energy)) if show_teeth else (.001, .001, .001)
+        teeth.location.z = .112 - .003 * energy
+        key(teeth, frame, 'scale', 'location')
+    show_tears = (expr in ('worried', 'sad') and (move in ('recoil', 'shake', 'ponder', 'nod') or b.get('light') == 'memory'))
+    show_sweat = (expr in ('surprised', 'scared') and move in ('shout', 'recoil', 'ponder'))
     for tr in head.get('tears') or ():
         tr.scale = (.9 + .15 * math.sin(t * math.tau * 2),) * 3 if show_tears else (.001, .001, .001)
         key(tr, frame, 'scale')
@@ -858,31 +948,67 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         pulse = 1.0 + .15 * math.sin(t * math.tau * 2)
         sw.scale = (.022 * pulse, .014 * pulse, .036 * pulse) if show_sweat else (.001, .001, .001)
         key(sw, frame, 'scale')
-    blink = .15 if frame % (86 if side == 'left' else 97) in (32, 33, 34, 35) else 1
+    blink = .15 if frame % (86 if side == 'left' else 97) in (32, 33) else 1
     carrying = b['object'] != 'none' and (shot['actor'] == side and shot['camera'] == 'insert' or
         move in ('carry', 'run', 'walk', 'climb', 'board', 'close', 'open', 'reach', 'set_down',
-                 'pick_up', 'wind', 'press') or exchanging)
+                 'pick_up', 'wind', 'press', 'draw') or exchanging)
     g_arm = 0 if (shot_idx % 4 == 2 and not carrying and shot['camera'] != 'insert') else 1
-    for i, (eye, pupil, brow, arm, elbow, leg, foot, knee) in enumerate(
-            zip(eyes, pupils, brows, arms, elbows, legs, feet, knees)):
+    for i, (eye, pupil, brow, arm, elbow, hand, leg, foot, knee) in enumerate(
+            zip(eyes, pupils, brows, arms, elbows, hands, legs, feet, knees)):
         s = 2 * i - 1
-        brow.rotation_euler.y = s * {'worried': -.42, 'surprised': .10, 'happy': .18, 'neutral': -.08}[expr]
-        brow.location.z = .322 + (.027 if expr == 'surprised' else 0) + .010 * beat
-        eye.scale.z = .051 * blink
-        pupil.scale.z = .035 * blink
-        pupil.location.x = s * .118 + (.014 * beat if move == 'look' else -.007)
+        inner_tilt = {'worried': -.44, 'sad': -.50, 'angry': .42, 'determined': .28, 'surprised': .16,
+                      'scared': -.22, 'happy': .16, 'smirk': (.26 if i == 1 else -.08), 'neutral': -.06}[expr]
+        outer_tilt = {'worried': -.18, 'sad': -.26, 'angry': .24, 'determined': .18, 'surprised': .22,
+                      'scared': .12, 'happy': .22, 'smirk': (.28 if i == 1 else -.04), 'neutral': -.04}[expr]
+        brow_z = .325 + {'surprised': .034, 'scared': .032, 'happy': .014, 'sad': .010, 'worried': .008,
+                         'angry': -.024, 'determined': -.016, 'smirk': (.018 if i == 1 else -.006)}.get(expr, 0) + .010 * beat
+        brow.rotation_euler.y = s * inner_tilt
+        brow.location.z = brow_z
+        if i < len(brow_outers):
+            brow_outers[i].rotation_euler.y = s * outer_tilt
+            brow_outers[i].location.z = brow_z - (.008 if expr in ('sad', 'worried') else -.006 if expr in ('angry', 'surprised') else 0)
+            key(brow_outers[i], frame, 'rotation_euler', 'location')
+        lid_drop = {'angry': .48, 'determined': .40, 'smirk': .30, 'sad': .28, 'worried': .18,
+                    'surprised': -.22, 'scared': -.28, 'happy': .08}.get(expr, 0.0)
+        cheek_lift = {'happy': .42, 'smirk': .25, 'angry': .28, 'determined': .20, 'scared': -.12, 'surprised': -.15}.get(expr, 0.0)
+        if i < len(lids_top):
+            lids_top[i].location.z = .294 - .030 * lid_drop if blink > .5 else .254
+            lids_top[i].rotation_euler.y = s * (-.22 if expr in ('sad', 'worried') else .18 if expr in ('angry', 'determined') else 0)
+            lids_top[i].scale.z = 1.6 if blink < .5 else max(.55, 1.0 + .45 * lid_drop)
+            key(lids_top[i], frame, 'location', 'rotation_euler', 'scale')
+        if i < len(lids_bot):
+            lids_bot[i].location.z = .210 + .018 * cheek_lift
+            key(lids_bot[i], frame, 'location')
+        eye_wide = 1.15 if expr in ('surprised', 'scared') else .86 if expr in ('angry', 'determined') else 1.0
+        eye.scale.z = .054 * blink * eye_wide
+        pupil.scale.z = .030 * blink * (1.12 if expr in ('surprised', 'scared') else .92 if expr == 'angry' else 1.0)
+        pupil.location.x = s * .118 + (.015 * beat if move == 'look' else -.007)
         arm.rotation_euler.y = -.11 * s
-        arm.rotation_euler.x = -.07 + (.38 * s * math.sin(step) if locomotion else .11 * s * math.sin(t * math.pi + phase))
-        elbow.rotation_euler.x = -.18 - (.24 * max(0, s * math.sin(step - .55)) if locomotion else .10 * beat)
+        arm.rotation_euler.x = -.07 + (.38 * s * math.sin(step) if locomotion else .13 * s * math.sin(t * math.pi + phase))
+        elbow.rotation_euler.x = -.18 - (.24 * max(0, s * math.sin(step - .55)) if locomotion else .12 * beat)
+        # Expressive wrist articulation (never stiff mannequin hands)
+        hand.rotation_euler = (
+            (.35 * math.sin(t * math.tau * 2.5 + i) if energy > .12 else .10 * sway),
+            s * (.22 if expr in ('happy', 'surprised') else -.18 if expr == 'angry' else .05),
+            (.24 * math.sin(t * math.tau * 3) if move in ('draw', 'wave') else 0.0),
+        )
         hand_index = handoff_arm(side, shot['camera']) if exchanging else int(shot['camera'] != 'insert')
         if carrying and i == hand_index:
             arm.rotation_euler.x = -.83 - .29 * beat
             arm.rotation_euler.y = -.62 if shot['camera'] == 'insert' else .25
             elbow.rotation_euler.x = -.57 if shot['camera'] == 'insert' else -.82
-        if move == 'press' and carrying and i == (1 if shot['camera'] == 'insert' else 0):
-            arm.rotation_euler.x = -.52 - .36 * accent
-            arm.rotation_euler.y = -.43 * s
+        if move in ('press', 'draw') and carrying and i == (1 if shot['camera'] == 'insert' else 0):
+            sketch_x = .18 * math.sin(t * math.tau * 3.5) if move == 'draw' else 0.0
+            sketch_y = .14 * math.cos(t * math.tau * 3.5) if move == 'draw' else 0.0
+            arm.rotation_euler.x = -.52 - .36 * accent + sketch_y
+            arm.rotation_euler.y = -.43 * s + sketch_x
             elbow.rotation_euler.x = -.49 - .22 * accent
+            hand.rotation_euler = (-.38 + sketch_y * 1.4, s * sketch_x * 1.4, sketch_x * 1.2)
+        elif move == 'draw' and not carrying and i == g_arm:
+            sketch = ease_between(t, .12, .88)
+            arm.rotation_euler.x = -.78 * sketch + .14 * math.sin(t * math.tau * 4)
+            elbow.rotation_euler.x = -.72 * sketch + .18 * math.cos(t * math.tau * 4)
+            hand.rotation_euler = (.30 * math.sin(t * math.tau * 4), s * .25 * math.cos(t * math.tau * 4), 0)
         if move == 'reach' and not carrying and i == g_arm:
             anticipate = -ease_between(t, .0, .10) * .15 + ease_between(t, .10, .34) * 1.08 - ease_between(t, .34, .65) * .08
             pose_curve = anticipate * (1 - ease_between(t, .78, 1.0))
@@ -943,7 +1069,8 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         foot.rotation_euler.x = -.75 * (leg.rotation_euler.x + knee.rotation_euler.x)
         for obj, chan in ((eye, 'scale'), (pupil, 'location'), (pupil, 'scale'), (brow, 'rotation_euler'),
                           (brow, 'location'), (arm, 'rotation_euler'), (elbow, 'rotation_euler'),
-                          (leg, 'rotation_euler'), (knee, 'rotation_euler'), (foot, 'rotation_euler')):
+                          (hand, 'rotation_euler'), (leg, 'rotation_euler'), (knee, 'rotation_euler'),
+                          (foot, 'rotation_euler')):
             key(obj, frame, chan)
     if move in ('set_down', 'pick_up'):
         torso.rotation_euler.x = .15 + .43 * beat
@@ -981,7 +1108,7 @@ def act(actor, side, shot, job, t, frame, passenger=False):
     key(root, frame, 'location', 'rotation_euler')
     key(torso, frame, 'rotation_euler', 'location')
     key(head, frame, 'rotation_euler')
-    key(mouth, frame, 'scale')
+    key(mouth, frame, 'scale', 'location')
 
 
 def stage_object(parts, actors, shot, t, frame):
@@ -1200,7 +1327,7 @@ def camera_view(cam, shot, actors, parts, t):
         if holding:  # drop to keep the held prop in frame
             target.z -= .30
         if not holding and (shot['action'] in ('recoil', 'shout', 'shake') or
-                            shot['expression'] in ('worried', 'surprised') and shot['action'] in ('look', 'idle')):
+                            shot['expression'] in ('worried', 'surprised', 'sad', 'angry', 'scared', 'smirk', 'determined') and shot['action'] in ('look', 'idle')):
             if cam.get('rule_kind') != 'label' and shot['action'] in ('recoil', 'shout'):
                 target.z -= .10  # extreme tight expression crop on dramatic reactions when no floating head word
                 arc_x = side * (.36 - .18 * ease_t)
@@ -1387,7 +1514,7 @@ def main(job):
     if passenger:
         actors['right'][0].parent = boat
         actors['right'][0].scale = (.74,) * 3
-    parts = prop(b['object'], m, b['state'], design, job['frames'] if shot['action'] == 'press' else None)
+    parts = prop(b['object'], m, b['state'], design, job['frames'] if shot['action'] in ('press', 'draw') else None)
     cam = bpy.data.objects.new('Story camera', bpy.data.cameras.new('Story lens'))
     bpy.context.collection.objects.link(cam)
     scene.camera = cam
@@ -1438,7 +1565,7 @@ def main(job):
         if shot['action'] == 'give' and len(actors) == 2 and not passenger:
             animate_handoff(actors, shot, t, frame)
         stage_object(parts, actors, shot, t, frame)
-        if shot['action'] == 'press' and parts[0].get('flat_clue') and shot['actor'] in actors:
+        if shot['action'] in ('press', 'draw') and parts[0].get('flat_clue') and shot['actor'] in actors:
             operator = actors[shot['actor']]
             index = int(shot['camera'] == 'insert')
             bpy.context.view_layer.update()

@@ -26,7 +26,8 @@ from story import ART_MODEL, Episode, PieceKind, Shot, ollama
 ACTIONS = typing.get_args(W.Beat.model_fields['action'].annotation)
 CAMERAS = ('wide', 'two', 'left', 'right', 'insert', 'overhead', 'low', 'shoulder', 'follow')
 BACKDROPS = ('houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains',
-             'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'none')
+             'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'mars', 'space', 'moon',
+             'suburban', 'schoolyard', 'plaza', 'alley', 'bank_street', 'orbit', 'none')
 HANDLING = ('give', 'pick_up', 'set_down', 'carry', 'press')
 
 

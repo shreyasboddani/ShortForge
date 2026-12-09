@@ -13,7 +13,7 @@ import zlib
 import bpy
 from mathutils import Vector
 
-from scene import area, box, disk, ellipsoid, label, material, rod
+from scene import area, box, cone, disk, ellipsoid, label, material, rod, torus
 
 KIT_COLORS = {
     'white': (.82, .80, .76), 'cream': (.80, .72, .56), 'gray': (.34, .35, .37), 'black': (.03, .03, .035),
@@ -819,6 +819,101 @@ def pastry_case(x, y, c, text, rng):
             disk('Pastry', (x + k * .32, y - .04, row_z), .11, .08, paint(pc, .65), vertices=12)
 
 
+def bank_counter(x, y, c, text, rng):
+    """Bank teller partition with brass bars and glass security pane."""
+    box('Marble bank base', (x, y, .52), (2.3, .76, 1.04), paint('cream' if c == 'wood' else c, .35), .02)
+    box('Security glass', (x, y - .12, 1.48), (2.2, .05, .86), paint('teal', .08), 0)
+    for sx in (-.9, -.3, .3, .9):
+        rod('Teller bar', (x + sx, y - .14, 1.04), (x + sx, y - .14, 1.92), .028, paint('gold', .25, .8))
+    if text:
+        label(text[:8], (x, y - .40, .82), .14, paint('gold', .3, .7))
+
+
+def vault_door(x, y, c, text, rng):
+    """Heavy steel circular bank vault door with locking spokes."""
+    box('Vault frame', (x, y, 1.35), (2.1, .35, 2.5), paint('gray', .3, .7), .04)
+    disk('Vault wheel door', (x, y - .16, 1.28), .86, .18, paint('slate', .25, .85), front=True, vertices=24)
+    torus('Vault wheel ring', (x, y - .30, 1.28), .28, .04, paint('gold', .25, .85), front=True)
+
+
+def cash_register(x, y, c, text, rng):
+    box('Register drawer', (x, y, .46), (.85, .62, .90), paint('wood'), .02)
+    box('Register body', (x, y, 1.06), (.48, .38, .28), paint('slate', .3, .7), .02)
+    box('Register screen', (x - .08, y - .12, 1.26), (.28, .05, .18), paint('teal', .2, 0, 1.4), .01)
+
+
+def whiteboard(x, y, c, text, rng):
+    box('Board frame', (x, y, 1.45), (1.9, .10, 1.05), paint('gray', .4, .5), .02)
+    box('Dry erase board', (x, y - .06, 1.45), (1.76, .03, .92), paint('white', .25), 0)
+    if text:
+        label(text[:10], (x, y - .09, 1.50), .13, paint('blue', .5))
+
+
+def mars_rover(x, y, c, text, rng):
+    box('Rover chassis', (x, y, .42), (1.1, .75, .36), paint('white', .4, .5), .02)
+    box('Solar deck', (x, y + .12, .62), (1.25, .62, .06), paint('navy', .2, .7), .01)
+    for dx in (-.48, 0, .48):
+        for dy in (-.42, .42):
+            wheel = disk('Rover wheel', (x + dx, y + dy, .16), .16, .10, paint('black', .8), vertices=14)
+            wheel.rotation_euler.y = math.pi / 2
+    rod('Mast neck', (x - .3, y - .25, .58), (x - .3, y - .25, 1.15), .045, paint('gray', .3, .7))
+    box('Mast cam', (x - .3, y - .28, 1.18), (.24, .16, .14), paint('cream', .3, .4), .02)
+
+
+def rocket(x, y, c, text, rng):
+    disk('Rocket hull', (x, y, 1.45), .42, 2.3, paint('white', .3, .4), vertices=18)
+    cone('Nose cone', (x, y, 2.95), .43, .75, paint('red' if c == 'wood' else c, .4), vertices=18)
+    for ang in (0, math.tau / 3, 2 * math.tau / 3):
+        box('Rocket fin', (x + .45 * math.cos(ang), y + .45 * math.sin(ang), .45), (.28, .08, .55), paint('red', .5), .02)
+    cone('Engine glow', (x, y, .18), .26, .35, paint('orange', .2, 0, 3.5), vertices=14).rotation_euler.x = math.pi
+
+
+def cat_statue(x, y, c, text, rng):
+    tone = 'orange' if c in ('wood', 'brown') else c
+    box('Cat body', (x, y + .05, .18), (.26, .42, .22), paint(tone, .8), .05)
+    ellipsoid('Cat head', (x, y - .18, .32), (.13, .12, .11), paint(tone, .8))
+    for sx in (-.08, .08):
+        cone('Cat ear', (x + sx, y - .18, .44), .045, .10, paint(tone, .8), vertices=10)
+    rod('Cat tail', (x, y + .24, .22), (x + .06, y + .42, .44), .04, paint(tone, .8))
+
+
+def dog_statue(x, y, c, text, rng):
+    tone = 'gold' if c in ('wood', 'brown') else c
+    box('Dog body', (x, y + .06, .24), (.30, .54, .26), paint(tone, .8), .06)
+    ellipsoid('Dog head', (x, y - .22, .40), (.14, .16, .13), paint(tone, .8))
+    for sx in (-.13, .13):
+        box('Floppy ear', (x + sx, y - .22, .35), (.05, .09, .15), paint('brown', .85), .02)
+    rod('Dog tail', (x, y + .32, .28), (x, y + .48, .44), .045, paint(tone, .8))
+
+
+def pencil_prop(x, y, c, text, rng):
+    rod('Pencil shaft', (x - .35, y, .12), (x + .35, y, .12), .08, paint('yellow' if c == 'wood' else c, .5))
+    cone('Pencil tip', (x + .42, y, .12), .042, .14, paint('cream', .7), vertices=12).rotation_euler.z = -math.pi / 2
+
+
+def lunchbox(x, y, c, text, rng):
+    box('Lunchbox body', (x, y, .20), (.52, .34, .28), paint('red' if c == 'wood' else c, .45), .03)
+    torus('Lunchbox handle', (x, y, .38), .10, .025, paint('slate', .5), front=True)
+
+
+def lunch_bag(x, y, c, text, rng):
+    box('Brown lunch bag', (x, y, .26), (.42, .26, .48), paint('cream' if c == 'wood' else c, .88), .02)
+    box('Folded bag top', (x, y, .52), (.40, .14, .10), paint('brown', .9), .01)
+
+
+def bicycle(x, y, c, text, rng):
+    for dx in (-.52, .52):
+        w = torus('Bike wheel', (x + dx, y, .34), .30, .035, paint('black', .7), front=True)
+        w.rotation_euler = (math.pi / 2, 0, 0)
+    rod('Bike frame', (x - .50, y, .34), (x + .48, y, .58), .04, paint('red' if c == 'wood' else c, .3, .6))
+    rod('Bike fork', (x + .42, y, .34), (x + .38, y, .82), .04, paint('gray', .3, .7))
+
+
+def dumpster(x, y, c, text, rng):
+    box('Dumpster bin', (x, y, .52), (1.7, 1.0, 1.0), paint('green' if c == 'wood' else c, .65, .3), .03)
+    box('Dumpster lid', (x, y + .05, 1.06), (1.76, 1.04, .10), paint('black', .75), .02)
+
+
 def spiral_stairs(x, y, c, text, rng):
     """Curved stone & brass spiral steps wrapping a central tower column."""
     rod('Center spire', (x, y, 0), (x, y, 2.8), .14, paint('black', .4, .7))
@@ -893,6 +988,19 @@ def custom_piece(kind, x, y, c, text, rng):
         (('spiral', 'stairwell', 'stairs', 'step'), spiral_stairs),
         (('crosswalk', 'zebra'), crosswalk_stripe),
         (('traffic', 'signal'), traffic_light),
+        (('bank', 'teller', 'cashier_desk'), bank_counter),
+        (('vault', 'safe_door'), vault_door),
+        (('register', 'pos', 'checkout'), cash_register),
+        (('whiteboard', 'dry_erase', 'bulletin'), whiteboard),
+        (('rover', 'mars', 'probe', 'lander'), mars_rover),
+        (('rocket', 'shuttle', 'spaceship', 'capsule'), rocket),
+        (('cat', 'kitten', 'feline'), cat_statue),
+        (('dog', 'puppy', 'hound'), dog_statue),
+        (('pencil', 'crayon', 'marker'), pencil_prop),
+        (('lunchbox', 'bento'), lunchbox),
+        (('lunch_bag', 'trash_bag', 'paper_bag'), lunch_bag),
+        (('bike', 'bicycle', 'scooter'), bicycle),
+        (('dumpster', 'trash_bin', 'bin'), dumpster),
     ):
         if any(k in low for k in keys):
             return fn(x, y, c, text, rng)
@@ -939,6 +1047,10 @@ BUILDERS = {
     'cafeteria_table': cafeteria_table, 'serving_counter': serving_counter,
     'pastry_case': pastry_case, 'spiral_stairs': spiral_stairs,
     'crosswalk_stripe': crosswalk_stripe, 'traffic_light': traffic_light,
+    'bank_counter': bank_counter, 'vault_door': vault_door, 'cash_register': cash_register,
+    'whiteboard': whiteboard, 'mars_rover': mars_rover, 'rocket': rocket,
+    'cat': cat_statue, 'dog': dog_statue, 'pencil': pencil_prop,
+    'lunchbox': lunchbox, 'lunch_bag': lunch_bag, 'bicycle': bicycle, 'dumpster': dumpster,
     **STORY_BUILDERS,
 }
 WALL_HUNG = {'window', 'wall_clock', 'picture_frame'}
@@ -1273,6 +1385,32 @@ def backdrop(kind, night, rng):
             pine(i * 1.6 + .6, 12.0 + rng.uniform(0, 2.5), 'green', '', rng)
         for i in range(-3, 4):
             ellipsoid('Misty ridge', (i * 5.4, 20.5, -.5), (5.5, 3.5, 4.0), paint('teal', .95))
+    elif kind == 'mars':
+        for i in range(-4, 5):
+            ellipsoid('Red crater rim', (i * 4.2, 10.5 + rng.uniform(0, 2.5), -.4), (3.8, 2.6, 1.9), paint('orange', .92))
+            box('Mars basalt ridge', (i * 5.2 + 1.1, 18.0, 2.2), (3.6, 2.5, 4.4), paint('red', .94), .12)
+        ellipsoid('Habitat dome', (-5.5, 11.5, .2), (2.4, 2.4, 1.9), paint('cream', .35))
+        mars_rover(4.5, 8.2, 'white', '', rng)
+        ellipsoid('Mars moon', (-3.2, 24, 9.5), (1.1, 1.1, 1.1), paint('cream', .4, 0, .8))
+    elif kind in ('space', 'orbit', 'moon'):
+        for i in range(-18, 19):
+            ellipsoid('Star', (i * .9 + rng.uniform(-.3, .3), 24, rng.uniform(2.5, 11.0)), (.05, .05, .05),
+                      paint('white', .1, 0, 4.0))
+        ellipsoid('Planet curve', (0, 22, -9.5), (14, 14, 14), paint('teal' if kind != 'moon' else 'gray', .5, 0, .35))
+        torus('Orbital ring', (4.8, 17, 4.6), 2.4, .09, paint('gold', .3, .6), front=False)
+    elif kind in ('suburban', 'schoolyard'):
+        for i in range(-3, 4):
+            house(i * 3.4, 7.2, rng.choice(('cream', 'blue', 'pink', 'white')), '', rng)
+            fence(i * 2.1, 5.2, 'white', '', rng)
+        for i in range(-3, 4):
+            tree(i * 3.8 + 1.5, 11.2, 'green', '', rng)
+    elif kind in ('plaza', 'bank_street', 'alley'):
+        for i in range(-5, 6):
+            h = rng.uniform(4.5, 8.5)
+            x = i * 2.1
+            box('Stone facade', (x, 8.2 + rng.uniform(0, 1.2), h / 2), (1.8, 1.5, h),
+                paint('cream' if kind == 'bank_street' else 'gray' if kind == 'alley' else 'brown', .75), .03)
+            box('Shopfront beam', (x, 7.4, 2.3), (1.6, .08, .25), paint('gold' if kind == 'bank_street' else 'navy', .4), 0)
 
 
 def build(spec, phase, seed):

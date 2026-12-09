@@ -17,7 +17,7 @@ Actors = Literal['left', 'right']
 MODES = ('block_story', 'comedy', 'anime_drama')
 BATCH_SIZES = (1, 3, 5, 10, 20)
 MOVING = {'walk', 'run', 'board', 'climb'}
-HANDLING = {'open', 'close', 'reach', 'wave', 'carry', 'give', 'set_down', 'pick_up', 'wind'}
+HANDLING = {'open', 'close', 'reach', 'wave', 'carry', 'give', 'set_down', 'pick_up', 'wind', 'draw'}
 POSE_ACTIONS = {'sit', 'rise', 'kneel'}
 POWER_ACTIONS = {'cast', 'power'}  # anime drama: firing a power, powering up
 DEFAULT_SECONDS = 120
@@ -44,7 +44,7 @@ WORLD_OBJECTS = {
     'metro': ('pocket_watch', 'transit_pass'), 'garden': ('seedling', 'watering_can'),
     'orbital': ('data_cube', 'sample_vial'),
 }
-CUSTOM_OBJECTS = ('custom_a', 'custom_b')
+CUSTOM_OBJECTS = ('custom_a', 'custom_b', 'custom_c', 'custom_d')
 Color = Literal['cream', 'slate', 'red', 'brass', 'green', 'paint', 'glass', 'wood', 'gold', 'ink']
 BLUE_SIGNAL_DIRECTION = (
     'Use The Blue Signal as a directing example. It opens on a visible action that raises a question. '
@@ -91,7 +91,7 @@ class Blocking(BaseModel):
     cast: Literal['left', 'right', 'both', 'empty']
     object: Literal['none', 'tin', 'letter', 'compass', 'key', 'bag', 'trail_tag',
                     'pocket_watch', 'seedling', 'data_cube', 'signal_lantern', 'photograph', 'rope_spool',
-                    'transit_pass', 'watering_can', 'sample_vial', 'custom_a', 'custom_b']
+                    'transit_pass', 'watering_can', 'sample_vial', 'custom_a', 'custom_b', 'custom_c', 'custom_d']
     state: Literal['rest', 'closed', 'lit', 'open', 'empty', 'stopped', 'reverse', 'changed']
     sound: Literal['room', 'waves', 'wind', 'bell', 'footsteps', 'latch', 'chime', 'hush']
     hold: Annotated[float, Field(ge=0, le=3.5)] = 0
@@ -113,9 +113,9 @@ class Shot(BaseModel):
     actor: Actors
     action: Literal['idle', 'offer', 'press', 'reveal', 'nod', 'shake', 'ponder', 'celebrate',
                     'walk', 'run', 'board', 'climb', 'close', 'open', 'carry', 'reach', 'wave', 'look',
-                    'give', 'set_down', 'pick_up', 'wind', 'sit', 'rise', 'kneel', 'point', 'shout', 'recoil',
+                    'give', 'set_down', 'pick_up', 'wind', 'draw', 'sit', 'rise', 'kneel', 'point', 'shout', 'recoil',
                     'cast', 'power']
-    expression: Literal['neutral', 'worried', 'happy', 'surprised']
+    expression: Literal['neutral', 'worried', 'happy', 'surprised', 'sad', 'angry', 'scared', 'determined', 'smirk']
     prop: Literal['none', 'bird', 'ticket', 'parcel', 'cloud', 'book', 'bell']
     sign: Sign
     text: Annotated[str, StringConstraints(strip_whitespace=True, max_length=188)]
@@ -172,22 +172,30 @@ class Shot(BaseModel):
         return self
 
 
+Angle = Annotated[float, Field(ge=-180.0, le=180.0)]
+DecalKind = Literal['none', 'smiley', 'heart', 'star', 'cross', 'check', 'arrow', 'crack']
+
+
 class ArtPiece(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
-    shape: Literal['box', 'sphere', 'cylinder']
+    shape: Literal['box', 'sphere', 'cylinder', 'cone', 'torus']
     position: Annotated[list[Unit], Field(min_length=3, max_length=3)]
     size: Annotated[list[Positive], Field(min_length=3, max_length=3)]
     color: Color
     changed_color: Color | None = None
+    rotation: Annotated[list[Angle], Field(min_length=3, max_length=3)] | None = None
+    show_when: Literal['always', 'rest', 'changed'] = 'always'
+    decal: DecalKind = 'none'
+    text: Annotated[str, Field(max_length=12)] | None = None
 
 
 class StoryProp(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
-    slot: Literal['custom_a', 'custom_b']
+    slot: Literal['custom_a', 'custom_b', 'custom_c', 'custom_d']
     name: Name
-    pieces: Annotated[list[ArtPiece], Field(min_length=3, max_length=12)]
+    pieces: Annotated[list[ArtPiece], Field(min_length=3, max_length=24)]
 
 
 class SetDetail(BaseModel):
@@ -196,14 +204,14 @@ class SetDetail(BaseModel):
     location: Name
     name: Name
     placement: Literal['background_left', 'background_right', 'foreground_left', 'foreground_right']
-    pieces: Annotated[list[ArtPiece], Field(min_length=3, max_length=12)]
+    pieces: Annotated[list[ArtPiece], Field(min_length=3, max_length=24)]
 
 
 class ArtDirection(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
-    props: Annotated[list[StoryProp], Field(max_length=2)]
-    sets: Annotated[list[SetDetail], Field(max_length=5)]
+    props: Annotated[list[StoryProp], Field(max_length=4)]
+    sets: Annotated[list[SetDetail], Field(max_length=24)]
 
     @model_validator(mode='after')
     def unique_design(self):
@@ -246,7 +254,8 @@ class StorySet(BaseModel):
     floor: Literal['wood', 'tile', 'carpet', 'grass', 'street', 'sand', 'snow', 'stone', 'dirt', 'concrete']
     walls: KitColor
     backdrop: Literal['houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains',
-                      'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'none']
+                      'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'mars', 'space', 'moon',
+                      'suburban', 'schoolyard', 'plaza', 'alley', 'bank_street', 'orbit', 'none']
     mood: Literal['warm', 'cool', 'neon', 'pastel', 'gloomy']
     pieces: Annotated[list[SetPiece], Field(min_length=3, max_length=12)]
     first_line: Annotated[int, Field(ge=1, le=99)] | None = None  # where the story arrives here
@@ -1009,7 +1018,8 @@ def prop_profile(prop):
                         tuple(round(value, 1) for value in piece.position)) for piece in prop.pieces))
 
 
-def design_episode(model, world, idea, narration, pitches, history, budget, *, hero_prop=None, scene_locations=None):
+def design_episode(model, world, idea, narration, pitches, history, budget, *, hero_prop=None, scene_locations=None,
+                   edit_looks_like='', location_briefs=None, extra_props=()):
     details = narration.model_dump() if narration else {'idea': idea, 'pitches': pitches}
     schema = ArtDirection.model_json_schema()
     schema['properties']['props']['minItems'] = 1
@@ -1019,26 +1029,27 @@ def design_episode(model, world, idea, narration, pitches, history, budget, *, h
     if hero_prop:
         schema['properties'].pop('props')
         schema['properties']['prop_pieces'] = schema['$defs'].pop('StoryProp')['properties']['pieces']
-        schema['properties']['sets'].update(minItems=0, maxItems=2)
+        schema['properties']['sets'].update(minItems=0, maxItems=min(24, max(2, len(locations))))
         schema['required'] = ['prop_pieces', 'sets']
     payload = {
         'model': model, 'format': schema, 'think': False, 'keep_alive': '4m' if hero_prop else 0,
-        'options': {'num_ctx': 8192, 'num_predict': 3300, 'temperature': .6},
+        'options': {'num_ctx': 16384, 'num_predict': 4500, 'temperature': .55},
         'messages': [
             {'role': 'system', 'content':
-             'Design a plot-specific hero prop and two distinctive pieces of scenery for a miniature film. '
-             'Follow the supplied story. Make the item readable from its shape and color alone. Combine 3–8 '
-             'colored pieces per object. Separate each piece by its x, y, z position and describe its width, '
-             'depth, height through the size array. Values are relative model units. A hand-held prop should '
-             'fit within a 1-unit cube above z=0. Use changed_color only where a story event changes the object. '
-             'For each set detail use a different available location, one placement, and pieces spanning no more '
-             'than 2 units above z=0. Each cluster dresses the background or a corner and never blocks the action. '
-             'Give named, silhouette-readable designs. If the title is supplied, put only its pieces in prop_pieces. '
-             'Add scenery in an available location when it matters to the story. Dress each location with a different '
-             'shape, purpose and silhouette. A clue has to look like the thing a character names. For example, a '
-             'tag is thin with a readable notch or stripe. Avoid generic tins, letters and stacks of centered cylinders.'},
+             'Design a plot-specific hero prop and expressive 3D scenery structures for a miniature animated film. '
+             'Follow the supplied story and any unseen location descriptions or prop-edit instructions closely. '
+             'Use shapes: box, sphere, cylinder, cone, torus, plus optional Euler rotation [rx, ry, rz] in degrees! '
+             'Combine 4–16 colored pieces per object with clear x, y, z positions (within a 1-unit cube above z=0 for handheld props, '
+             'or up to 2 units for set structures). '
+             'CRITICAL FOR PROP EDITS (e.g. dad draws a smiley face on a lunch bag, torn corner, inked X): '
+             'set show_when="changed" on added ink/drawing/sticker pieces and use decal="smiley|heart|star|cross|check|arrow|crack" '
+             'so those edits draw onto the 3D prop ONLY after the edit event! Set changed_color where an existing part changes color. '
+             'For set details, create rich recognizable landmarks/furniture for unseen locations (Bank teller counter, Mars dome/rover, '
+             'Bakery display, Crosswalk signals, etc.) placed in background_left/background_right/corners without blocking center actors.'},
             {'role': 'user', 'content': json.dumps({
-                'locations': locations, 'story': details, 'exact_hero_prop_name': hero_prop,
+                'locations': locations, 'location_briefs': location_briefs or {},
+                'story': details, 'exact_hero_prop_name': hero_prop,
+                'hero_prop_edit': edit_looks_like, 'extra_props': list(extra_props or ()),
                 'previous_designs': [{'name': p.name, 'shapes': [piece.shape for piece in p.pieces]}
                                      for episode in history[-14:] if episode.design for p in episode.design.props],
             }, ensure_ascii=False)},
@@ -1065,6 +1076,123 @@ def design_episode(model, world, idea, narration, pitches, history, budget, *, h
         return ArtDirection.model_validate(recipe)
     except (AttributeError, KeyError, TypeError, ValueError):
         return None
+
+
+def _decal_from_text(text):
+    low = normalize(text)
+    for kind, pat in (
+        ('smiley', r'\bsmil(?:ey|e|ing)\b|\bhappy face\b|\bgrinn?ing face\b'),
+        ('heart', r'\bheart\b|\blove note\b'),
+        ('star', r'\bstar\b|\bgold star\b'),
+        ('check', r'\bcheck(?:mark)?\b|\btick\b'),
+        ('arrow', r'\barrow\b|\bpointer\b'),
+        ('crack', r'\bcrack\w*|\bshatter\w*|\bfractur\w*'),
+        ('cross', r'\bcross(?:ed)? out\b|\bx mark\b|\bstrike\w*|\bred x\b'),
+    ):
+        if re.search(pat, low):
+            return kind
+    return 'none'
+
+
+def apply_prop_edit_overlay(story_prop, edit_description):
+    """Ensure a visible edited state (e.g. smiley drawn on lunch bag) exists in StoryProp even without LLM help."""
+    if not edit_description or not edit_description.strip():
+        return story_prop
+    if any(piece.show_when == 'changed' or piece.decal != 'none' or piece.changed_color for piece in story_prop.pieces):
+        return story_prop
+    decal_kind = _decal_from_text(edit_description)
+    high_z = max(p.position[2] + p.size[2] * .5 for p in story_prop.pieces)
+    front_y = min(p.position[1] - p.size[1] * .5 for p in story_prop.pieces)
+    palette = {'red': 'red', 'green': 'green', 'blue': 'paint', 'white': 'cream', 'yellow': 'gold',
+               'gold': 'gold', 'orange': 'brass', 'black': 'ink'}
+    color = next((palette[w] for w in normalize(edit_description).split() if w in palette), 'ink')
+    if decal_kind != 'none':
+        overlay = ArtPiece(
+            shape='box',
+            position=[0.0, max(-.45, front_y - .015), max(.08, min(.55, high_z * .55))],
+            size=[.32, .025, .32],
+            color=color,
+            show_when='changed',
+            decal=decal_kind,
+        )
+    else:
+        overlay = ArtPiece(
+            shape='box',
+            position=[0.0, max(-.45, front_y - .015), max(.08, min(.55, high_z * .55))],
+            size=[.28, .025, .14],
+            color=color if color != 'ink' else 'red',
+            show_when='changed',
+            text=edit_description.strip().upper()[:10],
+        )
+    pieces = list(story_prop.pieces[:23]) + [overlay]
+    return story_prop.model_copy(update={'pieces': pieces})
+
+
+def design_unseen_props_and_sets(model, hero_name, hero_looks, edit_looks, location_briefs, extra_props=(),
+                                 budget=lambda: 180):
+    """Multi-pass Gemma sculptor for unseen props, prop edits (e.g. smiley drawn on bag), animals, and unseen locations."""
+    props_out = []
+    main_prop = design_any_prop(hero_name[:44], hero_looks).props[0]
+    try:
+        art = design_episode(
+            model, 'coast', f'{hero_name}: {hero_looks}. Edit: {edit_looks}', None, {}, (),
+            budget, hero_prop=hero_name[:44], scene_locations=list(location_briefs.keys()) or ['set_1'],
+            edit_looks_like=edit_looks, location_briefs=location_briefs,
+            extra_props=[e.get('name', '') if isinstance(e, dict) else str(e) for e in extra_props],
+        )
+        if art and art.props:
+            main_prop = art.props[0]
+        sets_out = list(art.sets) if art else []
+    except (OSError, RuntimeError, ValueError, TypeError):
+        sets_out = []
+    main_prop = apply_prop_edit_overlay(main_prop, edit_looks)
+    props_out.append(main_prop)
+    # Also ensure up to 3 unseen companions / secondary objects (cat, dog, pencil, lunchbox, etc.) have real 3D models
+    for idx, item in enumerate(list(extra_props or ())[:3]):
+        slot = f'custom_{chr(ord("b") + idx)}'
+        ename = (item.get('name', '') if isinstance(item, dict) else str(item)).strip()[:44]
+        elooks = (item.get('looks_like', '') if isinstance(item, dict) else ename).strip()
+        if not ename:
+            continue
+        sub = design_any_prop(ename, elooks or ename).props[0]
+        props_out.append(sub.model_copy(update={'slot': slot}))
+    # Pass 2: if Gemma missed unseen locations because batch exceeded first pass, request sculptures for remaining spots
+    missing_locs = [loc for loc, brief in (location_briefs or {}).items()
+                    if brief and loc not in {s.location for s in sets_out}]
+    for start in range(0, min(16, len(missing_locs)), 6):
+        batch_locs = missing_locs[start:start + 6]
+        schema = ArtDirection.model_json_schema()
+        schema['properties'].pop('props')
+        schema['$defs']['SetDetail']['properties']['location']['enum'] = batch_locs
+        schema['properties']['sets'].update(minItems=1, maxItems=len(batch_locs))
+        schema['required'] = ['sets']
+        payload = {
+            'model': model, 'format': schema, 'think': False, 'keep_alive': '4m',
+            'options': {'num_ctx': 16384, 'num_predict': 3600, 'temperature': .5},
+            'messages': [
+                {'role': 'system', 'content':
+                 'Sculpt 1 recognizable 3D architectural focal piece or unseen scene object for each listed film location '
+                 '(Mars habitat dome/rover, Bank teller window/vault, Bakery oven rack, Alleyway cart, etc.). '
+                 'Use 4-14 pieces per set with shapes box, sphere, cylinder, cone, torus and optional Euler rotation [rx, ry, rz]. '
+                 'Keep heights within 2.0 units above z=0, positioned in background_left or background_right so actors stay clear.'},
+                {'role': 'user', 'content': json.dumps({
+                    'locations': {loc: location_briefs[loc] for loc in batch_locs},
+                    'hero_prop': hero_name,
+                }, ensure_ascii=False)},
+            ],
+        }
+        try:
+            res = stream_story(payload, budget)
+            for raw in res.get('sets', []):
+                try:
+                    detail = SetDetail.model_validate(raw)
+                except ValueError:
+                    continue
+                if detail.location in batch_locs and all(s.location != detail.location for s in sets_out):
+                    sets_out.append(detail)
+        except (AttributeError, KeyError, TypeError, ValueError, RuntimeError, OSError):
+            break
+    return ArtDirection(props=props_out[:4], sets=sets_out[:24])
 
 
 def design_flat_clue(name, appearance):
@@ -1130,6 +1258,35 @@ PROP_RECIPES = (
     (r'necklace|locket|pendant|medal|coin|badge|charm', (
         ('cylinder', (0, 0, .03), (.5, .5, .05), None), ('cylinder', (0, 0, .055), (.36, .36, .02), 'brass'),
         ('box', (0, .3, .04), (.06, .16, .03), None))),
+    (r'\b(?:lunch ?bag|paper bag|trash ?bag|sack|pouch)\b', (
+        ('box', (0, 0, .24), (.46, .28, .48), None),
+        ('box', (0, 0, .52), (.42, .12, .12), 'cream'),
+        ('box', (0, -.145, .42), (.46, .02, .06), 'wood'))),
+    (r'\b(?:lunchbox|bento|cooler)\b', (
+        ('box', (0, 0, .18), (.62, .42, .34), None),
+        ('box', (0, 0, .36), (.64, .44, .06), 'cream'),
+        ('torus', (0, 0, .43), (.22, .22, .06), 'slate'))),
+    (r'\b(?:pencil|pen|marker|crayon|chalk|paintbrush|wand)\b', (
+        ('cylinder', (0, 0, .22), (.09, .09, .48), None),
+        ('cone', (0, 0, .52), (.09, .09, .14), 'cream'),
+        ('cone', (0, 0, .59), (.04, .04, .05), 'ink'),
+        ('cylinder', (0, 0, .02), (.10, .10, .07), 'red'))),
+    (r'\b(?:cat|kitten|tabby)\b', (
+        ('box', (0, .04, .18), (.30, .48, .24), None),
+        ('sphere', (0, -.22, .34), (.28, .26, .24), None),
+        ('cone', (-.09, -.22, .49), (.09, .09, .12), None),
+        ('cone', (.09, -.22, .49), (.09, .09, .12), None),
+        ('cylinder', (0, .30, .24), (.07, .07, .28), None))),
+    (r'\b(?:dog|puppy|retriever|hound)\b', (
+        ('box', (0, .05, .20), (.32, .54, .26), None),
+        ('sphere', (0, -.24, .36), (.28, .32, .24), None),
+        ('box', (-.14, -.24, .32), (.07, .10, .18), 'wood'),
+        ('box', (.14, -.24, .32), (.07, .10, .18), 'wood'),
+        ('cylinder', (0, .34, .26), (.07, .07, .24), None))),
+    (r'\b(?:flashlight|torch)\b', (
+        ('cylinder', (0, 0, .18), (.14, .14, .38), 'slate'),
+        ('cone', (0, 0, .42), (.24, .24, .14), None),
+        ('cylinder', (0, 0, .49), (.22, .22, .03), 'glass'))),
 )
 
 

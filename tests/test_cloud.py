@@ -77,9 +77,13 @@ class CloudHybridTest(unittest.TestCase):
         self.assertIsInstance(media.gpu_args(), tuple)
         self.assertIn('ShortForge Content Generator', cloud_browser.DEFAULT_CHAT)
         for phrase in ('@PlotMisprint', 'Zero Mark', 'Footsteps', 'Upside-Down Town', '415 to 465',
-                       '"stories"', 'School Bus', 'School Cafeteria', '1.20x', 'ANTI-COLLISION',
-                       'STRICTLY BANNED WORDS'):
+                       '"stories"', 'UNLIMITED UNSEEN SETTINGS', '1.20x', 'ANTI-COLLISION',
+                       'STRICTLY BANNED WORDS', 'hero_prop_edit_looks_like'):
             self.assertIn(phrase, cloud_story.CHAT_SETUP_PROMPT)
+        for phrase in ('SYSTEM UPGRADE PATCH', 'UNLIMITED UNSEEN LOCATIONS', 'hero_prop_edit_looks_like', 'extra_props'):
+            self.assertIn(phrase, cloud_story.CHAT_UPDATE_PROMPT)
+        for phrase in ('BANNED WORDS', 'hero_prop_edit_looks_like', 'visual_brief', 'extra_props'):
+            self.assertIn(phrase, prompt)
         # Verify the embedded gold-standard JSON example inside CHAT_SETUP_PROMPT parses & compiles cleanly
         ex_json = cloud_story.CHAT_SETUP_PROMPT[cloud_story.CHAT_SETUP_PROMPT.index('{\n  "stories"'):]
         example_stories = cloud_story.parse_cloud_payload(ex_json)
@@ -90,14 +94,63 @@ class CloudHybridTest(unittest.TestCase):
             ex_ep, ex_rep = cloud_story.compile_cloud_story(example_stories[0], seconds=120)
         self.assertEqual(ex_rep['writer'], 'chatgpt-cloud')
         self.assertGreaterEqual(len(ex_ep.sets), 20)
+        self.assertTrue(any(p.decal == 'star' and p.show_when == 'changed' for p in ex_ep.design.props[0].pieces))
         doc_md = (Path(__file__).resolve().parents[1] / 'docs' / 'CLOUD_MASTER_PROMPT.md').read_text(encoding='utf-8')
         self.assertIn(cloud_story.CHAT_SETUP_PROMPT, doc_md)
+        self.assertIn(cloud_story.CHAT_UPDATE_PROMPT, doc_md)
         self.assertIn('bus', writer.place_words('School Bus'))
         self.assertIn('gym', writer.place_words('School Gym'))
         with mock.patch.object(cloud_browser, 'discover_chrome_profiles',
                                return_value=[('Profile 3', 'Work [Profile 3]'), ('Default', 'Your Chrome [Default]')]):
             self.assertEqual(cloud_browser.resolve_chrome_profile('Shreyas(Work)'), 'Profile 3')
             self.assertEqual(cloud_browser.resolve_chrome_profile('Work'), 'Profile 3')
+
+    def test_unseen_bank_mars_and_lunchbag_smiley_edit(self):
+        script = (
+            'In this town, every promise you keep leaves a bright gold line on your wrist. '
+            'At the crosswalk, a banker rushes past with five shining stripes on his cuff. '
+            'Inside the corner bakery, the baker grins while serving warm buns. '
+            'Inside the bank lobby, the teller stamps papers behind tall brass bars while my wrist stays blank. '
+            'Dad Ben meets me inside our warm kitchen carrying a plain brown lunch bag. '
+            'He uncorks a thick marker and slowly draws a smiley face onto the brown lunch bag. '
+            'Our ginger tabby cat hops onto a chair watching him finish the round eyes cleanly. '
+            'Outside by the front porch, I hold the smiley lunch bag tight as cold wind hits. '
+            'On the sidewalk, kids point and laugh at my empty cuff beside the smiley lunch bag. '
+            'After school I follow Dad into the vault hallway at the bank after closing time. '
+            'Behind the steel door sit fifty savings books with my name dated every Friday. '
+            '"Every gold mark on my wrist came from keeping your college savings alive," Dad says quietly. '
+            'I squeeze the smiley lunch bag tight and step beside him toward home.'
+        )
+        payload = json.dumps({
+            'stories': [{
+                'title': 'Smiley Bag Promise',
+                'rule': 'In this town, every promise you keep leaves a bright gold line on your wrist.',
+                'mark_kind': 'label',
+                'other_person': 'Ben, my dad',
+                'hero_prop': 'lunch bag',
+                'hero_prop_looks_like': 'a plain crinkled brown paper lunch bag',
+                'hero_prop_edit_looks_like': 'a brown paper lunch bag with a black smiley face drawn on front',
+                'hero_prop_edit_trigger': 'draws a smiley face',
+                'extra_props': [{'name': 'tabby cat', 'looks_like': 'an orange tabby cat', 'where': 'Our Kitchen'}],
+                'places': [
+                    {'name': 'Town Crosswalk', 'kind': 'exterior', 'floor': 'street', 'backdrop': 'city', 'key_objects': ['crosswalk_stripe', 'traffic_light']},
+                    {'name': 'Corner Bakery', 'kind': 'interior', 'floor': 'tile', 'key_objects': ['pastry_case', 'cash_register']},
+                    {'name': 'First National Bank', 'kind': 'interior', 'floor': 'tile', 'backdrop': 'none', 'key_objects': ['bank_counter', 'vault_door']},
+                    {'name': 'Our Kitchen', 'kind': 'interior', 'floor': 'wood', 'key_objects': ['table', 'cat']},
+                    {'name': 'Front Porch', 'kind': 'exterior', 'floor': 'wood', 'backdrop': 'suburban', 'key_objects': ['bench']},
+                ],
+                'script': script,
+            }]
+        })
+        stories = cloud_story.parse_cloud_payload(payload)
+        with mock.patch.object(cloud_story, 'os_has_local_model', return_value=False):
+            ep, _ = cloud_story.compile_cloud_story(stories[0], seconds=60)
+        # Verify unseen bank builders, Mars/custom primitives, cat prop, and live smiley decal
+        self.assertTrue(any(p.decal == 'smiley' and p.show_when == 'changed' for p in ep.design.props[0].pieces))
+        self.assertTrue(any(p.slot == 'custom_b' and 'cat' in p.name.lower() for p in ep.design.props))
+        all_pieces = {p.kind for s in ep.sets for p in s.pieces}
+        self.assertIn('bank_counter', all_pieces)
+        self.assertTrue(any(s.action == 'draw' and s.blocking.state == 'changed' for s in ep.shots))
 
 
 if __name__ == '__main__':

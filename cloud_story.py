@@ -14,7 +14,11 @@ import time
 from pydantic import BaseModel, ConfigDict, Field
 
 from media import HOME, save_json
-from story import DEFAULT_SECONDS, LOCAL_DIRECT, MAX_SECONDS, MIN_SECONDS, Episode, coverage_preflight
+from story import (
+    ART_MODEL, DEFAULT_SECONDS, LOCAL_DIRECT, MAX_SECONDS, MIN_SECONDS,
+    ArtDirection, Episode, apply_prop_edit_overlay, coverage_preflight,
+    design_any_prop, design_unseen_props_and_sets,
+)
 from studio import database, enqueue, job_folder, originality, set_job
 import writer as W
 
@@ -31,6 +35,30 @@ class CloudPlace(BaseModel):
     walls: str = 'cream'
     backdrop: str = 'city'
     mood: str = 'warm'
+    visual_brief: str = ''
+    architecture: str = ''
+    key_objects: list[str] = Field(default_factory=list)
+
+
+class CloudExtraProp(BaseModel):
+    model_config = ConfigDict(extra='ignore')
+
+    name: str
+    looks_like: str = ''
+    where: str = ''
+
+
+class CloudBeat(BaseModel):
+    model_config = ConfigDict(extra='ignore')
+
+    line: str = ''
+    place: str = ''
+    cast: str = ''
+    actor: str = ''
+    action: str = ''
+    expression: str = ''
+    prop_state: str = ''
+    extra_prop: str = ''
 
 
 class CloudStory(BaseModel):
@@ -50,11 +78,15 @@ class CloudStory(BaseModel):
     changed_mark: str = ''
     changed_color: str = ''
     other_person: str = 'Sam'
-    hero_prop: str = 'brass key'
+    hero_prop: str = 'pocket notebook'
     hero_prop_looks_like: str = ''
+    hero_prop_edit_looks_like: str = ''
+    hero_prop_edit_trigger: str = ''
+    extra_props: list[CloudExtraProp | str] = Field(default_factory=list)
     winding: str = ''
     ritual: str = ''
     places: list[CloudPlace | str] = Field(default_factory=list)
+    beats: list[CloudBeat] = Field(default_factory=list)
     script: str
 
 
@@ -64,9 +96,11 @@ class CloudPackage(BaseModel):
     stories: list[CloudStory]
 
 
-CHAT_SETUP_PROMPT = r"""You are the head story writer & director for ShortForge Studio (@PlotMisprint style) — a vertical 9:16 animated 3D short-film channel known for high-retention viral "In this town" stories (like Zero Mark, Footsteps, Upside-Down Town, and The Blue Signal).
+CHAT_SETUP_PROMPT = r"""You are the head story writer & 3D animation director for ShortForge Studio (@PlotMisprint style) — a vertical 9:16 animated 3D short-film channel known for high-retention viral "In this town" stories (like Zero Mark, Footsteps, Upside-Down Town, and The Blue Signal).
 
-Every story you write feeds directly into an automated local Blender 3D animation pipeline, TTS voiceover at 1.20x speed (~3.82 words/sec), 1–2 word synced bottom captions, and emotional music. Read ALL sections below carefully — this entire system depends on how you structure scenes, props, places, and twist logic.
+Every story you output feeds directly into an upgraded hybrid AI + Gemma 26B 3D Sculptor + Blender 3D animation pipeline with TTS narration at 1.20x speed (~3.82 words/sec), 1–2 word synced bottom captions, expressive 3D faces (`happy`, `sad`, `angry`, `scared`, `surprised`, `worried`, `determined`, `smirk`), and dynamic body/prop animation across 30+ 3D camera cuts.
+
+You are NOT locked to any fixed list of pre-made rooms or props. Our local Gemma 26B 3D sculptor + Blender engine dynamically builds UNLIMITED UNSEEN SETTINGS (a bank vault, a Mars crater colony, a subway platform, a treehouse, an underwater lab, a crosswalk, a bakery), UNSEEN OBJECTS & ANIMALS (pencil, lunchbox, brown lunch bag, tabby cat, golden retriever dog, bicycle, Mars rover), AND LIVE IN-SHOT PROP EDITS (like a dad drawing a smiley face on a lunch bag, tearing a ticket, crossing out a name) — as long as your JSON gives clear visual descriptions!
 
 ======================================================================
 1. CHANNEL GOAL & REFERENCE CRAFT BLUEPRINTS
@@ -87,13 +121,15 @@ Viewers swipe within 2 seconds unless Beat 1 hooks them immediately and every 2.
    - Immediately follow with 2–3 specific public town reactions in SEPARATE named public settings (e.g., Town Crosswalk, Corner Bakery, School Bus) showing regular town people living under that exact rule.
    - Then reveal MY personal exception (`left_mark`), what everyone unfairly assumes about it (`wound`), and the daily lonely habit (`ritual`) it forces on me.
 
-2) ONE CLOSE PERSON + ONE PALM-SIZED KEEPSAKE (First 25% of script):
-   - Introduce ONE named close person (`other_person`, e.g., `"Leo, my older brother"`, `"Maya, my little sister"`, `"Grandpa Arthur"`) within the first quarter of the story and make their bond/tension clear right away.
-   - Plant ONE specific handheld keepsake (`hero_prop`, e.g., `"pocket notebook"`, `"silver locker key"`, `"diner receipt"`, `"bent brass lighter"`, `"faded polaroid"`) in physical action early so viewers recognize it when it returns at the climax.
+2) ONE CLOSE PERSON + KEEPSAKE PROP + LIVE PROP EDITS (First 25%):
+   - Introduce ONE named close person (`other_person`, e.g., `"Ben, my dad"`, `"Leo, my older brother"`, `"Maya, my sister"`) within the first 25% of the script and make their bond/tension unmistakable.
+   - Plant ONE specific handheld keepsake (`hero_prop`, e.g., `"brown lunch bag"`, `"pocket notebook"`, `"wooden pencil"`, `"metal lunchbox"`) in physical action early.
+   - If a character edits/alters the keepsake during the story (e.g., `"Dad picks up a marker and draws a smiley face on the brown lunch bag"` or `"I scratch a check mark onto the coin"`), populate BOTH `hero_prop_looks_like` (before edit) AND `hero_prop_edit_looks_like` + `hero_prop_edit_trigger` (the exact sentence phrase where it transforms!) so Gemma sculpts the smiley face / edit onto the 3D prop on-screen AND keeps it visible in every later scene!
+   - If the story includes an animal or secondary prop (`tabby cat`, `golden dog`, `yellow pencil`, `cashbox`), declare it in `extra_props` so Blender builds and stages it!
 
-3) CAUSAL 6–8 LOCATION PROGRESSION (No Random Teleporting!):
-   - Every transition to a new place MUST be triggered by what just happened in the current scene ("After school we walk to...", "His wet bag points toward...", "Wait — I run up the stairs after him..."). Never teleport randomly or stall 6 sentences in one static room!
-   - Write concrete body & object actions (`walk`, `run`, `climb`, `board`, `sit`, `stand`, `kneel`, `point`, `shout`, `flinch`, `nod`, `shake`, `reach`, `wave`, `pick up`, `set down`, `hand`, `open`, `close`, `press`, `stare`). Characters MUST move and interact physically — never just stand brooding while the camera pans.
+3) SEAMLESS CAUSAL 6–10 LOCATION PROGRESSION (Movie-Style Flow):
+   - Never jump randomly between places or linger statically in one spot! Every move to a new place MUST be visibly motivated by what just happened ("I follow her sticky footprints out of the bank to...", "Dad points toward the crosswalk...", "A Martian dust chime pulls me into the dome...").
+   - Write concrete visible actions (`walk`, `run`, `climb`, `board`, `sit`, `stand`, `kneel`, `point`, `shout`, `flinch`, `nod`, `shake`, `reach`, `wave`, `pick up`, `set down`, `draw`, `hand`, `open`, `close`, `press`) + vivid facial emotion (`happy`, `sad`, `angry`, `scared`, `surprised`, `worried`, `determined`, `smirk`).
 
 4) DOUBLE-TAKE LITERAL TWIST + GUT-PUNCH CLOSING (NO MORALS!):
    - First, I uncover physical, visible proof with my own eyes (piles of slips, scratched dates, hidden receipts, unlocked compartment).
@@ -103,18 +139,16 @@ Viewers swipe within 2 seconds unless Beat 1 hooks them immediately and every 2.
    - FORBIDDEN ENDINGS: Never write moralizing wrap-ups (`"I learned that..."`, `"true love is..."`, `"that day I realized..."`). Cut cleanly on an unforgettable concrete action or image.
 
 ======================================================================
-3. SHORTFORGE 3D BLENDER ENGINE RULES (CRITICAL FOR VISUAL ACCURACY!)
+3. SHORTFORGE 3D BLENDER & GEMMA SCULPTING ENGINE RULES
 ======================================================================
-Because ShortForge stages EVERY story into 30+ 3D Blender sets & camera cuts based on your text, follow these engine rules strictly:
-- STRICT 2-SPEAKING-RIG CAST: Only 2 named speaking characters appear (`Me` on left, `other_person` on right). Never add 3rd or 4th named speaking characters (like `"Mrs. Chen and Tommy laughed together"`). Any strangers in public scenes MUST use plain generic nouns (`businessman`, `baker`, `barista`, `teacher`, `bus driver`, `doctor`, `nurse`, `officer`, `cashier`, `firefighter`, `kid`, `boy`, `girl`, `stranger`, `jogger`, `commuter`, `customer`, `student`).
-- BUILT-IN ARCHITECTURAL 3D SETS (Name these cleanly in `"places"` AND in their scenes to trigger custom 3D models!):
-  * Bespoke Interiors: `School Bus` (real yellow bus interior with aisle seat rows & driver cab), `School Cafeteria` (long lunch tables & serving counter), `Corner Bakery` / `Bakery` (glass pastry case & counter), `Lighthouse Stairwell` (curved stone wall + spiral stairs), `Our Kitchen`, `My Bedroom`, `Living Room`, `Hospital Room` / `Clinic`, `Classroom`, `Library`, `School Gym`, `Arcade`, `Diner`, `Coffee Shop`, `Workshop`, `Attic`, `Basement`, `Train Car`.
-  * Bespoke Exteriors: `Town Crosswalk` (zebra crosswalk stripes + glowing traffic light), `City Park` / `Park Bench`, `Harbor Dock` / `Pier`, `Front Porch`, `Main Street` / `Sidewalk`, `Forest Trail`, `Train Platform`, `Rooftop`, `Sports Field`.
-- ANTI-COLLISION PLACE-KEYWORD RULE (DO NOT BREAK THIS!):
-  * Our 3D stage mapper routes each sentence to a 3D set using the place words in that sentence!
-  * NEVER put any place word inside `hero_prop`! (BAD: `"yellow bus pass"` — saying `"bus"` in the Kitchen pulls the School Bus 3D set into the Kitchen! GOOD: `"pocket notebook"`, `"yellow punch card"`, `"silver locker key"`? Wait — avoid `"locker"` if you have a School Hallway; `"silver whistle"`, `"tin compass"`, `"folded ticket"` are safe!).
-  * NEVER casually mention *another* location inside the wrong scene (e.g., don't write `"unlike the bakery"` while standing inside the Lighthouse, or `"harbor rain"` when standing inside the Lighthouse — write `"coastal rain"` instead). Keep each sentence anchored visually to the single location happening right now.
-  * Keep indoor details indoors and outdoor details outdoors.
+- STRICT 2-SPEAKING-RIG CAST + BACKGROUND TOWNSPEOPLE:
+  * Speaking animated character rigs hold Me (left) and other_person (right). Never invent 3–4 separate named talking friends in the same scene! Use plain nouns (`bank teller`, `baker`, `businessman`, `bus driver`, `teacher`, `barista`, `officer`, `kid`, `boy`, `girl`, `stranger`, `commuter`, `astronaut`) for background town reactions.
+- UNLIMITED UNSEEN SETTINGS (`places`):
+  * For EVERY location in `"places"`, pass an object with `name`, `kind` (`interior` or `exterior`), `floor`, `walls`, `backdrop`, `mood`, `visual_brief`, `architecture`, and `key_objects` (`["marble bank counter", "brass teller bars", "steel vault door"]` or `["red sand dunes", "white habitat dome", "solar rover"]`). Gemma + Blender use those exact specs to build each unseen set!
+- ANTI-COLLISION KEYWORD RULE (CRITICAL!):
+  * Never put any place name inside `hero_prop` or `extra_props` (`"lunch bag"` or `"pocket notebook"` = SAFE; `"yellow bus pass"` = UNSAFE if `"School Bus"` is a scene!).
+  * Keep each sentence anchored cleanly in the ONE location happening right now — don't casually name other venues (`"unlike the bakery..."`) inside a Bank or Mars scene.
+  * Keep indoors indoors and outdoors outdoors.
 
 ======================================================================
 4. BATCH VARIETY, VOICE, MATH & ZERO AI-SLOP BAN
@@ -140,9 +174,13 @@ Respond ONLY with a single valid JSON block (or downloadable `.json` file) with 
 - Valid `mark_kind`: `"label"` | `"aura"` | `"trail"`
 - Valid colors (`left_color`, `right_color`, `crowd_color`, `changed_color`): ONLY `"red"`, `"blue"`, `"green"`, `"gold"`, `"yellow"`, `"orange"`, `"pink"`, `"cyan"`, `"white"`, `"violet"`, `"black"`
 - Marks (`left_mark`, `right_mark`, `crowd_mark`, `changed_mark`): short uppercase strings `<= 7` chars (`"0"`, `"99"`, `"STILL"`, `"COLD"`, `"LOCKED"`). Use `changed_mark` / `changed_color` ONLY when `left_mark` visibly flips during the climax/ending!
-- `"places"`: 6–8 distinct location names in story order as plain strings OR objects `{"name": "...", "kind": "interior|exterior", "floor": "wood|tile|carpet|grass|street|sand|snow|stone|dirt|concrete", "walls": "cream|slate|red|brass|green|paint|glass|wood|gold|ink", "backdrop": "houses|city|trees|hills|sea|walls|yard|ruins|mountains|desert|canyon|neon|harbor|forest_mist|none", "mood": "warm|cool|neon|pastel|gloomy"}`.
+- `CloudPlace.backdrop`: `"houses" | "city" | "trees" | "hills" | "sea" | "walls" | "yard" | "ruins" | "mountains" | "desert" | "canyon" | "neon" | "harbor" | "forest_mist" | "mars" | "space" | "moon" | "suburban" | "schoolyard" | "plaza" | "alley" | "bank_street" | "orbit" | "none"`
+- `CloudPlace.floor`: `"wood" | "tile" | "carpet" | "grass" | "street" | "sand" | "snow" | "stone" | "dirt" | "concrete"`
+- `CloudPlace.walls`: `"white" | "cream" | "gray" | "black" | "red" | "orange" | "yellow" | "green" | "teal" | "blue" | "navy" | "purple" | "pink" | "brown" | "wood" | "gold"`
+- `CloudPlace.mood`: `"warm" | "cool" | "neon" | "pastel" | "gloomy"`
+- Optional `"beats"` array: key beat overrides `[{"line": "exact snippet from sentence", "place": "Place Name", "action": "draw|give|point|shout|recoil|kneel|walk|run|sit", "expression": "happy|sad|angry|scared|surprised|worried|determined|smirk|neutral", "prop_state": "rest|changed", "extra_prop": "name from extra_props"}]`.
 
-Study this full ~440-word example for rhythm, causal flow, non-colliding places/props, proof, spoken twist, and clean ending:
+Study this full ~440-word example for rhythm, causal flow, non-colliding places/props, proof, spoken twist, live prop-edit, and clean ending:
 {
   "stories": [
     {
@@ -162,37 +200,95 @@ Study this full ~440-word example for rhythm, causal flow, non-colliding places/
       "other_person": "Leo, my older brother",
       "hero_prop": "pocket notebook",
       "hero_prop_looks_like": "a beat-up small tan spiral notebook with bent corners",
+      "hero_prop_edit_looks_like": "a bright gold star drawn across the front cover of the tan notebook",
+      "hero_prop_edit_trigger": "draw a bright gold star onto my pocket notebook",
+      "extra_props": [
+        {"name": "orange tabby cat", "looks_like": "a small fluffy orange cat sitting calmly by the kitchen doorway", "where": "Our Kitchen"}
+      ],
       "winding": "avoiding eye contact and keeping both hands on the notebook on every bus ride",
       "ritual": "sitting alone in the back bus row clutching my pocket notebook",
       "places": [
-        "Town Crosswalk",
-        "Corner Bakery",
-        "School Bus",
-        "School Cafeteria",
-        "Harbor Dock",
-        "Lighthouse Stairwell",
-        {"name": "Our Kitchen", "kind": "interior", "floor": "wood", "walls": "cream", "backdrop": "none", "mood": "warm"}
+        {"name": "Town Crosswalk", "kind": "exterior", "floor": "street", "walls": "gray", "backdrop": "city", "mood": "cool", "visual_brief": "Busy city intersection with painted zebra crosswalk and glowing traffic signals", "key_objects": ["crosswalk_stripe", "traffic_light", "streetlamp"]},
+        {"name": "Corner Bakery", "kind": "interior", "floor": "tile", "walls": "cream", "backdrop": "none", "mood": "warm", "visual_brief": "Cozy sunlit neighborhood bakery with glass pastry display and counter register", "key_objects": ["pastry_case", "cash_register", "table"]},
+        {"name": "School Bus", "kind": "interior", "floor": "wood", "walls": "yellow", "backdrop": "none", "mood": "warm", "visual_brief": "Inside a bumpy yellow school bus lined with dark vinyl seat rows", "key_objects": ["bus_seat_row", "bus_driver_cab"]},
+        {"name": "School Cafeteria", "kind": "interior", "floor": "tile", "walls": "white", "backdrop": "none", "mood": "cool", "visual_brief": "Loud tiled high school cafeteria with long folding lunch tables and trays", "key_objects": ["cafeteria_table", "serving_counter"]},
+        {"name": "Harbor Dock", "kind": "exterior", "floor": "wood", "walls": "navy", "backdrop": "harbor", "mood": "gloomy", "visual_brief": "Rain-slick wooden pier beside creaking boats and gray harbor mist", "key_objects": ["boat", "bench", "streetlamp"]},
+        {"name": "Lighthouse Stairwell", "kind": "interior", "floor": "stone", "walls": "gray", "backdrop": "none", "mood": "cool", "visual_brief": "Narrow spiral stone tower stairwell lit by a brass porthole", "key_objects": ["spiral_stairs"]},
+        {"name": "Our Kitchen", "kind": "interior", "floor": "wood", "walls": "cream", "backdrop": "none", "mood": "warm", "visual_brief": "Warm timber family kitchen with wooden dining table and stove while rain taps outside", "key_objects": ["table", "stove", "cat"]}
       ],
-      "script": "In this town, a glowing number floats over your head and ticks up whenever someone pays for your mess. At the crosswalk, a businessman drops his coffee, and his wife steps in while his tag jumps to four. Inside the corner bakery, a kid knocks over muffins, and the baker sighs as the kid's mark hits two. On the morning school bus, students wave low ones and twos down the yellow aisle while boarding. My floating tag stays stuck at black ninety-nine, so nobody walks near my seat. Kids whisper that ninety-nine proves I wreck everything and leave strangers holding the bill. I stay quiet by the frosted window, clutching my torn pocket notebook like a shield. Only my older brother Leo sits across the aisle with a calm green zero shining above him. Later in the school cafeteria, a tall player bumps my lunch tray off the steel table. Cold milk splatters across the tile, yet my ninety-nine never even twitches by a single tick. Leo kneels beside me, sets his own sandwich down, and wipes the puddle clean with his jacket. After school, we walk along the harbor dock while grey rain taps the timber planks. Boats creak near the pier while I stare hard at my black reflection in a puddle. \"How are you still zero after wrecking dad's bumper last fall?\" I snap. Leo doesn't blink; he drops his wet bag on a bench and jogs toward the old lighthouse. A torn pink slip sticks out of his open zipper like a bright warning flag. I pull it out and freeze — ninety-nine stacked repair bills and fine slips. Every single slip has my messy name scratched out at the top and Leo's signature at the bottom. I sprint up the lighthouse spiral stairs, two stone steps at a time, lungs burning. On the stone landing, Leo leans against the rail staring out into coastal rain. As I hold up the bundled pink slips, his green zero flickers out. For one split second, red light flashes ninety-nine above him, and I freeze. \"Someone paid your debts early before the town count ever touched you,\" he says quietly. \"Wait — so your zero meant nobody ever covered for you once?\" I whisper back. \"I worked double cargo shifts so your count would clear cleanly,\" Leo says. Back inside our warm kitchen that night, rain taps the glass window. Across the table, Leo's red mark fades into a soft gold zero. I toss the pink slips in the drawer and hand him my pocket notebook. I finally sit beside him, and for the first time, my black counter drops to one."
+      "beats": [
+        {"line": "I pull it out and freeze", "place": "Harbor Dock", "action": "recoil", "expression": "scared", "prop_state": "rest"},
+        {"line": "\"Someone paid your debts early", "place": "Lighthouse Stairwell", "action": "look", "expression": "sad", "prop_state": "rest"},
+        {"line": "draw a bright gold star onto my pocket notebook", "place": "Our Kitchen", "action": "draw", "expression": "happy", "prop_state": "changed", "extra_prop": "orange tabby cat"}
+      ],
+      "script": "In this town, a glowing number floats over your head and ticks up whenever someone pays for your mess. At the crosswalk, a businessman drops his coffee, and his wife steps in while his tag jumps to four. Inside the corner bakery, a kid knocks over muffins, and the baker sighs as the kid's mark hits two. On the morning school bus, students wave low ones and twos down the yellow aisle while boarding. My floating tag stays stuck at black ninety-nine, so nobody walks near my seat. Kids whisper that ninety-nine proves I wreck everything and leave strangers holding the bill. I stay quiet by the frosted window, clutching my torn pocket notebook like a shield. Only my older brother Leo sits across the aisle with a calm green zero shining above him. Later in the school cafeteria, a tall player bumps my lunch tray off the steel table. Cold milk splatters across the tile, yet my ninety-nine never even twitches by a single tick. Leo kneels beside me, sets his own sandwich down, and wipes the puddle clean with his jacket. After school, we walk along the harbor dock while grey rain taps the timber planks. Boats creak near the pier while I stare hard at my black reflection in a puddle. \"How are you still zero after wrecking dad's bumper last fall?\" I snap. Leo doesn't blink; he drops his wet bag on a bench and jogs toward the old lighthouse. A torn pink slip sticks out of his open zipper like a bright warning flag. I pull it out and freeze — ninety-nine stacked repair bills and fine slips. Every single slip has my messy name scratched out at the top and Leo's signature at the bottom. I sprint up the lighthouse spiral stairs, two stone steps at a time, lungs burning. On the stone landing, Leo leans against the rail staring out into coastal rain. As I hold up the bundled pink slips, his green zero flickers out. For one split second, red light flashes ninety-nine above him, and I freeze. \"Someone paid your debts early before the town count ever touched you,\" he says quietly. \"Wait — so your zero meant nobody ever covered for you once?\" I whisper back. \"I worked double cargo shifts so your count would clear cleanly,\" Leo says. Back inside our warm kitchen that night, rain taps the glass window as our orange tabby cat purrs by the table. Across the table, Leo's red mark fades into a soft gold zero. I toss the pink slips in the drawer and draw a bright gold star onto my pocket notebook. I finally sit beside him, and for the first time, my black counter drops to one."
     }
   ]
 }"""
 
 
+CHAT_UPDATE_PROMPT = r"""SYSTEM UPGRADE PATCH — READ & LOCK IN FOR ALL FUTURE STORIES IN THIS CHAT:
+
+We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation engine. Do NOT treat ShortForge as locked to a small list of pre-made rooms or props anymore! Follow EVERY upgrade below from this message forward:
+
+1. UNLIMITED UNSEEN LOCATIONS: You can now set scenes ANYWHERE — a bank lobby, vault, Mars crater dome, space station, subway tunnel, crosswalk, bakery, cafe, treehouse, hospital ER, etc. Inside `"places"`, ALWAYS supply rich objects with `name`, `kind` (`interior|exterior`), `floor` (`wood|tile|carpet|grass|street|sand|snow|stone|dirt|concrete`), `walls`, `backdrop` (`houses|city|trees|hills|sea|walls|yard|ruins|mountains|desert|canyon|neon|harbor|forest_mist|mars|space|moon|suburban|schoolyard|plaza|alley|bank_street|orbit|none`), `mood` (`warm|cool|neon|pastel|gloomy`), `visual_brief` (clear 1-sentence 3D visual description), `architecture` (layout/wall/dome cues), and `key_objects` (3–6 specific furniture/landmarks in that place so Gemma + Blender build the exact unseen set!).
+
+2. UNSEEN PROPS + LIVE IN-SHOT PROP EDITS + ANIMALS/COMPANIONS:
+   - Never limit props to keys or notebooks! Use ANY specific prop the story needs (brown lunch bag, metal lunchbox, wooden pencil, bank passbook, Mars visor, etc.).
+   - If a character draws on, writes on, tears, cracks, or edits an object mid-story (example: `"Dad Ben draws a big smiley face onto my brown lunch bag"`), fill out:
+     * `"hero_prop_looks_like"`: what it looks like BEFORE the edit (e.g. `"a plain crinkled brown paper lunch bag"`).
+     * `"hero_prop_edit_looks_like"`: what it looks like AFTER the edit (e.g. `"a brown paper lunch bag with a thick black smiley face drawn on the front"`).
+     * `"hero_prop_edit_trigger"`: the exact phrase in the script where that edit happens (`"draws a big smiley face"`).
+     Gemma will animate the character drawing on the 3D prop on camera AND keep that drawn smiley face visible for the rest of the film!
+   - If the story mentions an animal (`tabby cat`, `golden retriever dog`) or important second item (`yellow pencil`, `cash register`), list it in `"extra_props": [{"name": "...", "looks_like": "...", "where": "Place Name"}]`.
+
+3. EXPRESSIVE FACIAL RIGS & FILM-GRADE CHOREOGRAPHY:
+   - Our Blender rigs now animate full facial expressions (`happy`, `sad`, `angry`, `scared`, `surprised`, `worried`, `determined`, `smirk`, `neutral`), articulated eyelids, pupils, split eyebrows, 3-part mouths, wrist/hand gestures, hip-shoulder twist, and motivated step-ins/actions (`draw`, `give`, `point`, `kneel`, `recoil`, `shout`, `walk`, `run`, `sit`, `reach`, `wave`).
+   - Optionally include `"beats": [{"line": "snippet", "place": "Place Name", "action": "...", "expression": "...", "prop_state": "rest|changed", "extra_prop": "..."}]` for crucial emotional/prop-edit/action beats so camera, actor, expression, and object state stay 100% locked!
+
+4. KEEP ALL CORE STORY RULES LOCKED:
+   - "In this town, ..." visual rule hook + 3 public reactions in separate places + personal exception/wound/ritual + early named `other_person` + keepsake + causal place-to-place moves (NO teleporting) + physical proof + quoted literal twist reveal + concrete ending action (ZERO ending morals).
+   - Strict 2-speaking-rig cast (`Me` + `other_person`) + generic background townsperson nouns (`bank teller`, `baker`, `businessman`, `bus driver`, `kid`).
+   - Keep `hero_prop` / `extra_props` FREE of place names (`"lunch bag"` safe, `"bus pass"` unsafe if School Bus is a set).
+   - 415–465 spoken words (teen spoken English, NO banned slop words `beneath/whilst/upon/crimson/azure/labyrinth/calibration/etc.`, accurate math), valid `{"stories": [...]}` JSON only."""
+
+
 def build_batch_prompt(count=5, seconds=120, theme='', mode='block_story'):
     words = W.word_target(seconds)
     lo, hi = max(240, round(words * 0.90)), round(words * 1.03)
-    notes = [
-        f'Generate {count} completely original, high-retention "In this town" 3D story script{"s" if count != 1 else ""} following EVERY craft, voice, 3D-set, and anti-slop rule from our setup prompt.',
-        f'Target {lo}-{hi} spoken words per story (~{seconds}s runtime at 1.20x speed). Never go over {hi + 15} words.',
-        'Rotate mark_kind (max 1 "aura" per 5 stories), genres, keepsake props (NO place words inside keepsake names!), and 6-8 distinct built-in locations per story with zero prop/venue repeats from earlier stories in this chat.',
-    ]
-    if mode == 'anime_drama':
-        notes.append('Mode: anime underdog power story (mark_kind="aura", glowing aura colors, weak-looking ability that cancels a town threat).')
-    if theme and theme.strip():
-        notes.append(f'Theme / direction from creator: {theme.strip()}')
-    notes.append('Return ONLY valid JSON following our exact {"stories": [...]} schema (or provide it as a downloadable .json file).')
-    return '\n'.join(notes)
+    mode_rule = (
+        'MODE: ANIME DRAMA — mark_kind="aura", weak dim white/black underdog power facing a loud flashy threat, escalating energy clashes, winning via smart counter.'
+        if mode == 'anime_drama' else
+        'MODE: GROUNDED "IN THIS TOWN" DRAMA — rotate mark_kind (mostly "label" and "trail", max 1 "aura" per 5 stories) and genres (family sacrifice, suspense, betrayal/loyalty, sharp irony).'
+    )
+    theme_line = f'\nCREATOR THEME / DIRECTION: {theme.strip()}\n' if theme and theme.strip() else ''
+    return f"""PRODUCTION ORDER — GENERATE {count} ORIGINAL HIGH-RETENTION 3D STORY SCRIPT{"S" if count != 1 else ""}
+
+Treat every rule below as mandatory in full (do NOT rely on shortened memory from earlier turns):
+
+1. LENGTH & VOICE (STRICT):
+   - Target {lo}-{hi} spoken words per story (~{seconds}s at 1.20x speed). Hard limit: NEVER below {max(220, lo - 30)} or above {hi + 15} words.
+   - Spoken American teen/YA English: contractions (`I'm`, `don't`, `won't`), punchy 6–13 word sentences (max 18 words/sentence). Consistent math on all numbers/times.
+   - BANNED WORDS & SLOP: beneath, whilst, upon, amidst, murmur, crimson, azure, obsidian, visage, linger, solace, reckoning, redemption, tapestry, unspoken truth, fragile lie, shameful secret, labyrinth, scriptorium, conduit, larynx, cumulative, deletion, calibration, valve, canister, microchip, battery pack, radio tower, resonance chamber, "the twist", "in this story".
+
+2. STORY ARCHITECTURE & ZERO TELEPORTING:
+   - Start Sentence 1 literally with `"In this town, ..."` stating ONE visual rule (`label` / `aura` / `trail`).
+   - Show 2–3 distinct public town reactions across separate locations -> MY painful exception (`left_mark`, `wound`, `ritual`).
+   - Introduce `other_person` by name & relationship within first 25%, plus palm-sized `hero_prop`.
+   - Move causally across 6–10 unique places (each move triggered by what happened right before — zero random scene jumps!).
+   - Peak reveal: visible physical proof found by Me + `other_person` speaks in quotes (`"..."`) re-reading Sentence 1 literally (ZERO magic loopholes, ZERO second rules).
+   - Closing: Concrete visual action / keepsake or ritual flip. ZERO moralizing lesson sentences.
+   - Anti-Collision: Strict 2 speaking rigs (`Me` + `other_person`) + generic background nouns (`baker`, `bank teller`, `businessman`, `kid`, `bus driver`). NEVER put place words inside `hero_prop` or casually name unrelated rooms mid-scene.
+
+3. UNSEEN 3D SETTINGS, PROP EDITS, ANIMALS & FILM EXPRESSIONS (REQUIRED FOR GEMMA + BLENDER):
+   - You have UNLIMITED location freedom (Crosswalk, Bakery, Bank, Vault, Mars Colony, Space Station, Subway, Hospital, Playground, etc.). Every entry in `"places"` MUST be a full object with `name`, `kind` (`interior|exterior`), `floor`, `walls`, `backdrop`, `mood`, `visual_brief`, `architecture`, and `key_objects` (3–6 specific 3D objects/landmarks in that set).
+   - If the keepsake gets drawn on, written on, cracked, or altered mid-story (e.g. drawing a smiley face on a brown lunch bag), set `"hero_prop_looks_like"`, `"hero_prop_edit_looks_like"`, AND `"hero_prop_edit_trigger"` so our 3D sculptor renders the edit live on-screen and preserves it afterward!
+   - Declare any companion animal or key second object (`cat`, `dog`, `pencil`, `lunchbox`, etc.) in `"extra_props"`.
+   - Supply `"beats"` for pivotal acting/expression/edit moments (`action`: `draw|give|point|shout|recoil|kneel|walk|run|sit|reach`, `expression`: `happy|sad|angry|scared|surprised|worried|determined|smirk|neutral`, `prop_state`: `rest|changed`).
+   - Zero duplicate venues, keepsakes, or twists across stories in this chat or this batch.
+
+4. {mode_rule}{theme_line}
+5. OUTPUT: Respond ONLY with valid JSON matching `{{"stories": [...]}}` (or downloadable `.json` file), zero extra commentary."""
 
 
 def extract_json_text(raw):
@@ -248,7 +344,7 @@ def parse_cloud_payload(raw_or_path):
 
 
 def _deterministic_places_from_story(story):
-    """Build clean interior/exterior SetIdea dicts from a CloudStory's named places + script cues."""
+    """Build unlimited interior/exterior SetIdea dicts + rich key_objects from CloudStory places."""
     names = []
     for p in story.places:
         nm = p.name.strip() if isinstance(p, CloudPlace) else str(p).strip()
@@ -261,16 +357,110 @@ def _deterministic_places_from_story(story):
         if d.casefold() not in {x.casefold() for x in names}:
             names.append(d)
     out = []
-    ext_kw = re.compile(r'\b(?:crosswalk|street|park|porch|yard|bridge|dock|pier|harbor|outside|bus stop|sidewalk|courtyard|plaza|alley)\b', re.I)
-    for idx, nm in enumerate(names[:8]):
+    ext_kw = re.compile(
+        r'\b(?:crosswalk|street|park|porch|yard|bridge|dock|pier|harbor|outside|bus stop|sidewalk|'
+        r'courtyard|plaza|alley|mars|moon|crater|space|orbit|rooftop|schoolyard|suburb|forest|trail|field|beach)\b',
+        re.I,
+    )
+    spot_cycle = ('back_left', 'back_right', 'mid_left', 'mid_right', 'back_center', 'far_left', 'far_right')
+    for idx, nm in enumerate(names[:20]):
         spec = next((p for p in story.places if isinstance(p, CloudPlace) and p.name.strip().casefold() == nm.casefold()), None)
         kind = spec.kind if spec and spec.kind in ('interior', 'exterior') else ('exterior' if ext_kw.search(nm) else 'interior')
-        floor = spec.floor if spec else ('street' if kind == 'exterior' else 'wood')
+        floor = spec.floor if spec else ('sand' if 'mars' in nm.casefold() else 'street' if kind == 'exterior' else 'wood')
         walls = spec.walls if spec else 'cream'
         backdrop = spec.backdrop if spec else (W.backdrop_for(nm, 'city') if kind == 'exterior' else 'none')
         mood = spec.mood if spec else ('cool' if 'night' in nm.casefold() else 'warm')
-        out.append({'name': nm, 'kind': kind, 'floor': floor, 'walls': walls, 'backdrop': backdrop, 'mood': mood, 'pieces': []})
+        pieces = []
+        if spec and spec.key_objects:
+            for j, obj_name in enumerate(spec.key_objects[:6]):
+                slug = W.sanitize_piece_kind(obj_name)
+                if slug:
+                    pieces.append({'kind': slug, 'spot': spot_cycle[j % len(spot_cycle)], 'color': 'wood', 'text': ''})
+        out.append({'name': nm, 'kind': kind, 'floor': floor, 'walls': walls, 'backdrop': backdrop, 'mood': mood, 'pieces': pieces})
     return out
+
+
+def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design):
+    """Apply explicit ChatGPT beat cues, prop-edit transitions (e.g. smiley on lunch bag), and extra props."""
+    edit_pat = None
+    if cloud_story.hero_prop_edit_trigger.strip():
+        words = [re.escape(w) for w in re.findall(r'[a-z0-9]+', cloud_story.hero_prop_edit_trigger.casefold()) if len(w) > 2]
+        if words:
+            edit_pat = re.compile(r'\b(?:' + '|'.join(words[:5]) + r')\b', re.I)
+    edit_verb_re = re.compile(r'\b(?:draws?|drew|drawing|sketch\w*|doodl\w*|writes?|wrote|scribbl\w*|paint\w*|stamps?|scratches?|carves?)\b', re.I)
+    valid_exprs = {'neutral', 'worried', 'happy', 'surprised', 'sad', 'angry', 'scared', 'determined', 'smirk'}
+    valid_acts = {'idle', 'press', 'draw', 'nod', 'shake', 'ponder', 'celebrate', 'walk', 'run', 'board', 'climb',
+                  'reach', 'wave', 'look', 'give', 'set_down', 'pick_up', 'sit', 'rise', 'kneel', 'point', 'shout', 'recoil'}
+    prop_slots = {item.name.casefold(): item.slot for item in (design.props if design else ())}
+    place_slots = {s.name.split('#')[0].strip().casefold(): s.slot for s in production.sets}
+    role_words = [w for w in ('dad', 'father', 'mom', 'mother', 'brother', 'sister', 'grandpa', 'grandfather', 'grandma', 'grandmother', 'uncle', 'aunt')
+                  if re.search(rf'\b{w}\b', cloud_story.other_person.casefold())]
+    role_re = re.compile(r'\b(?:' + '|'.join(role_words) + r')\b', re.I) if role_words else None
+
+    edited = False
+    edit_index = None
+    for i, shot in enumerate(shots):
+        text_low = shot['text'].casefold()
+        b = shot['blocking']
+        if role_re and b.get('featured') is None and role_re.search(text_low):
+            has_self = bool(W.NARRATOR.search(shot['text']) or W.WE.search(shot['text']))
+            b['cast'] = 'both' if has_self else 'right'
+            if b['cast'] == 'right':
+                shot['actor'] = 'right'
+            elif W.re.match(rf'^\s*(?:my\s+)?(?:{"|".join(role_words)})\b', text_low):
+                shot['actor'] = 'right'
+        hint = None
+        for cb in cloud_story.beats:
+            if cb.line and cb.line.strip().casefold() in text_low:
+                hint = cb
+                break
+        if hint:
+            if hint.expression in valid_exprs:
+                shot['expression'] = hint.expression
+            if hint.action in valid_acts:
+                shot['action'] = hint.action
+                if hint.action == 'give':
+                    b['cast'] = 'both'
+            if hint.cast in ('left', 'right', 'both') and b.get('featured') is None:
+                b['cast'] = hint.cast
+                if hint.cast in ('left', 'right'):
+                    shot['actor'] = hint.cast
+            if hint.prop_state == 'changed':
+                edited = True
+                if edit_index is None:
+                    edit_index = i
+                b['object'] = 'custom_a'
+            if hint.extra_prop:
+                slot = prop_slots.get(hint.extra_prop.strip().casefold())
+                if slot and b['object'] == 'none':
+                    b['object'] = slot
+            if hint.place:
+                pslot = place_slots.get(hint.place.strip().casefold())
+                if pslot:
+                    b['location'] = pslot
+
+        has_edit_cue = (
+            bool(edit_pat and len(edit_pat.findall(text_low)) >= max(2, len(cloud_story.hero_prop_edit_trigger.split()) // 2))
+            or bool(cloud_story.hero_prop_edit_looks_like and edit_verb_re.search(text_low) and b['object'] == 'custom_a')
+        )
+        if has_edit_cue and not edited:
+            edited = True
+            edit_index = i
+            shot['action'] = 'draw'
+            b['object'] = 'custom_a'
+            b['state'] = 'changed'
+            if b['cast'] not in ('left', 'right', 'both'):
+                b['cast'] = shot['actor']
+        elif edited and b['object'] == 'custom_a':
+            b['state'] = 'changed'
+
+        if b['object'] == 'none':
+            for ep_name, ep_slot in prop_slots.items():
+                if ep_slot != 'custom_a' and len(ep_name) >= 3 and re.search(rf'\b{re.escape(ep_name.split()[-1])}\b', text_low):
+                    b['object'] = ep_slot
+                    break
+        W.repair_shot(shot)
+    return edit_index
 
 
 def _deterministic_place_map(beats, mains, prop_name=''):
@@ -302,8 +492,8 @@ class _OfflineStagingModel:
 
 
 def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS, history=(), world='coast',
-                        notify=None, use_local_art=False):
-    """Compile a CloudStory (written by ChatGPT) into a verified Episode ready for local RX 9070 XT rendering."""
+                        notify=None, use_local_art=None):
+    """Compile a CloudStory (written by ChatGPT) into a verified Episode using Gemma 26B unseen sculptor + Blender."""
     say = notify or (lambda msg: None)
     script = W.clean_script(cloud_story.script)
     if len(script.split()) < 80:
@@ -349,55 +539,85 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
     production = W.Production.model_validate(prod_dict)
     beats = W.split_beats(script, seconds)
     say(f'Staging cloud story "{production.title}" ({len(beats)} beats across {len(production.sets)} main places)')
-    if use_local_art and os_has_local_model():
-        from story import DEFAULT_MODEL
-        episode = W.stage_story(DEFAULT_MODEL, mode, script, premise, production, seconds, history,
-                                lambda: 180, world, say, W.anime_source(mode, cloud_story.rule))
+    want_local_art = os_has_local_model() if use_local_art is None else bool(use_local_art)
+
+    mapped = _deterministic_place_map(beats, production.sets, production.hero_prop.name)
+    groups = W.scene_groups(mapped, W.sets_wanted(beats))
+    mains = production.sets
+    sets_list = []
+    location_briefs = {}
+    for k, (place, lines, spots) in enumerate(groups):
+        main = mains[place].model_dump(exclude={'slot', 'first_line'})
+        slot_id = f'set_{k + 1}'
+        line_text = ' '.join(beats[line - 1] for line in lines)
+        base_pieces = [dict(p) for p in main.get('pieces', ())]
+        shift = k % max(1, len(base_pieces))
+        rotated = base_pieces[shift:] + base_pieces[:shift]
+        have_k = {p['kind'] for p in rotated}
+        for pat, kind_p, where in W.LINE_PIECES:
+            if kind_p not in have_k and re.search(pat, line_text, re.I) and where in (None, main['kind']) and \
+                    W.belongs(kind_p, main['kind'], main['name'].casefold(), (kind_p,)):
+                if rotated:
+                    rotated[-1] = {'kind': kind_p, 'spot': '', 'color': 'wood', 'text': ''}
+                else:
+                    rotated.append({'kind': kind_p, 'spot': '', 'color': 'wood', 'text': ''})
+                break
+        idea = dict(main, name=f"{main['name'][:26]} #{k + 1}", pieces=rotated, slot=slot_id, first_line=lines[0])
+        sets_list.append(idea)
+        place_spec = next((p for p in cloud_story.places
+                           if isinstance(p, CloudPlace) and p.name.strip().casefold() == main['name'].casefold()), None)
+        brief_parts = [main['name']]
+        if place_spec:
+            if place_spec.visual_brief:
+                brief_parts.append(place_spec.visual_brief)
+            if place_spec.architecture:
+                brief_parts.append(place_spec.architecture)
+            if place_spec.key_objects:
+                brief_parts.append('Objects: ' + ', '.join(place_spec.key_objects))
+        location_briefs[slot_id] = ' | '.join(brief_parts)
+
+    production = production.model_copy(update={
+        'sets': [W.StorySet.model_validate(s) for s in W.sanitize_sets(sets_list)]
+    })
+    for idx, s in enumerate(production.sets):
+        s.first_line = groups[idx][1][0]
+    board = W.default_board(beats, production)
+
+    if want_local_art:
+        say(f'Gemma 26B sculpting unseen props, edits, and {len(location_briefs)} sets...')
+        design = design_unseen_props_and_sets(
+            ART_MODEL,
+            production.hero_prop.name[:44],
+            production.hero_prop.looks_like,
+            cloud_story.hero_prop_edit_looks_like,
+            location_briefs,
+            cloud_story.extra_props,
+        )
     else:
-        mapped = _deterministic_place_map(beats, production.sets, production.hero_prop.name)
-        groups = W.scene_groups(mapped, W.sets_wanted(beats))
-        mains = production.sets
-        sets_list = []
-        for k, (place, lines, spots) in enumerate(groups):
-            main = mains[place].model_dump(exclude={'slot', 'first_line'})
-            line_text = ' '.join(beats[line - 1] for line in lines)
-            base_pieces = [dict(p) for p in main.get('pieces', ())]
-            shift = k % max(1, len(base_pieces))
-            rotated = base_pieces[shift:] + base_pieces[:shift]
-            have_k = {p['kind'] for p in rotated}
-            for pat, kind_p, where in W.LINE_PIECES:
-                if kind_p not in have_k and re.search(pat, line_text, re.I) and where in (None, main['kind']) and \
-                        W.belongs(kind_p, main['kind'], main['name'].casefold(), (kind_p,)):
-                    if rotated:
-                        rotated[-1] = {'kind': kind_p, 'spot': '', 'color': 'wood', 'text': ''}
-                    else:
-                        rotated.append({'kind': kind_p, 'spot': '', 'color': 'wood', 'text': ''})
-                    break
-            idea = dict(main, name=f"{main['name'][:26]} #{k + 1}", pieces=rotated, slot=f'set_{k + 1}', first_line=lines[0])
-            sets_list.append(idea)
-        production = production.model_copy(update={
-            'sets': [W.StorySet.model_validate(s) for s in W.sanitize_sets(sets_list)]
-        })
-        for idx, s in enumerate(production.sets):
-            s.first_line = groups[idx][1][0]
-        board = W.default_board(beats, production)
-        design = None
-        if W.known_prop(production.hero_prop.name):
-            design = W.design_any_prop(production.hero_prop.name[:44], production.hero_prop.looks_like)
-        design = design or W.design_any_prop(production.hero_prop.name[:44], production.hero_prop.looks_like)
-        if design:
-            design = W.ArtDirection(props=design.props[:1], sets=design.sets[:4])
-        shots = W.director_pass(beats, board, production, bool(design), None)
-        creature = W.show_threat(shots, production)
-        W.enforce_coverage(shots)
-        ep_dict = {
-            'version': 2, 'title': production.title[:44], 'logline': production.logline[:200],
-            'mode': mode, 'setting': world, 'seed': 0, 'left': 'Me', 'right': production.other[:44],
-            'shots': shots, 'design': design.model_dump() if design else None,
-            'cast_look': production.cast_look.model_dump(), 'rule': production.rule.model_dump(),
-            'sets': [s.model_dump() for s in production.sets], 'creature': creature,
-        }
-        episode = Episode.model_validate(ep_dict)
+        props_out = [apply_prop_edit_overlay(
+            design_any_prop(production.hero_prop.name[:44], production.hero_prop.looks_like).props[0],
+            cloud_story.hero_prop_edit_looks_like,
+        )]
+        for idx, item in enumerate(list(cloud_story.extra_props or ())[:3]):
+            slot = f'custom_{chr(ord("b") + idx)}'
+            ename = (item.name if isinstance(item, CloudExtraProp) else str(item)).strip()[:44]
+            elooks = (item.looks_like if isinstance(item, CloudExtraProp) else ename).strip()
+            if ename:
+                props_out.append(design_any_prop(ename, elooks or ename).props[0].model_copy(update={'slot': slot}))
+        design = ArtDirection(props=props_out[:4], sets=[])
+
+    shots = W.director_pass(beats, board, production, bool(design), None)
+    _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design)
+    creature = W.show_threat(shots, production)
+    W.enforce_coverage(shots)
+    ep_dict = {
+        'version': 2, 'title': production.title[:44], 'logline': production.logline[:200],
+        'mode': mode, 'setting': world, 'seed': 0, 'left': 'Me', 'right': production.other[:44],
+        'shots': shots, 'design': design.model_dump() if design else None,
+        'cast_look': production.cast_look.model_dump(), 'rule': production.rule.model_dump(),
+        'sets': [s.model_dump() for s in production.sets], 'creature': creature,
+    }
+    episode = Episode.model_validate(ep_dict)
     digest = blake2s(f'{episode.title}\n{episode.logline}'.encode(), digest_size=4).digest()
     episode = episode.model_copy(update={'seed': int.from_bytes(digest, 'big') & 0x7fffffff})
     report = originality(episode, history)

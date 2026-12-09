@@ -186,11 +186,11 @@ class Beat(BaseModel):
     light: Literal['night', 'memory', 'dawn', 'day']
     cast: Literal['left', 'right', 'both', 'empty']
     actor: Literal['left', 'right']
-    action: Literal['idle', 'press', 'nod', 'shake', 'ponder', 'celebrate', 'walk', 'run', 'climb', 'carry',
+    action: Literal['idle', 'press', 'draw', 'nod', 'shake', 'ponder', 'celebrate', 'walk', 'run', 'climb', 'carry',
                     'reach', 'wave', 'look', 'give', 'set_down', 'pick_up', 'sit', 'rise', 'kneel',
                     'point', 'shout', 'recoil', 'cast', 'power']
     camera: Literal['wide', 'two', 'left', 'right', 'insert', 'overhead', 'low', 'shoulder', 'follow']
-    expression: Literal['neutral', 'worried', 'happy', 'surprised']
+    expression: Literal['neutral', 'worried', 'happy', 'surprised', 'sad', 'angry', 'scared', 'determined', 'smirk']
     hero_prop_visible: bool
     townspeople: Annotated[int, Field(ge=0, le=6)]
     mark: Literal['shown', 'hidden', 'changed']
@@ -1709,6 +1709,10 @@ def rule_kind(text):
 
 
 BACKDROPS = (
+    ('mars', r'mars|red planet|martian|crater dome|mars colony|rover'),
+    ('orbit', r'orbit|space station|airlock|zero[- ]g'),
+    ('moon', r'moon\b|lunar|moonbase'),
+    ('space', r'outer space|galaxy|nebula|cosmos|starship|spaceship'),
     ('desert', r'desert|dune|oasis|sandstone|cactus|caravan|mesa|mirage'),
     ('canyon', r'canyon|gorge|mesa|badland|quarry|red rock|chasm'),
     ('neon', r'neon|arcade|cyber|night market|nightmarket|billboard|club|ramen|retro'),
@@ -1722,7 +1726,12 @@ BACKDROPS = (
     ('sea', r'beach|sea|ocean|shore|coast|island|coral|tide'),
     ('trees', r'forest|wood|park|trail|camp|lake|river|garden|orchard'),
     ('hills', r'farm|field|hill|meadow|valley|ranch|windmill'),
+    ('bank_street', r'\bbank\b|vault|courthouse|financial|treasury'),
+    ('alley', r'alley|backstreet|dumpster|loading dock'),
+    ('plaza', r'plaza|town square|courtyard'),
+    ('schoolyard', r'schoolyard|recess|playground|bleachers|campus'),
     ('city', r'city|downtown|metro|skyscraper|office|tower|alley|subway|mall|market|plaza|square|station|school|depot'),
+    ('suburban', r'suburb|cul[- ]de[- ]sac|driveway'),
     ('houses', r'street|road|house|home|porch|front yard|backyard|back yard|neighbo|lawn|driveway|suburb|block|bus stop|village|lane'),
 )
 
@@ -1756,7 +1765,8 @@ def sanitize_sets(sets):
     exterior_floors = {'street', 'grass', 'dirt', 'sand', 'snow', 'stone', 'concrete', 'wood'}
     valid_moods = {'warm', 'cool', 'neon', 'pastel', 'gloomy'}
     valid_backdrops = {'houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains',
-                       'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'none'}
+                       'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'mars', 'space', 'moon',
+                       'suburban', 'schoolyard', 'plaza', 'alley', 'bank_street', 'orbit', 'none'}
     sets = [dict(item) for item in sets if isinstance(item, dict)]
     for i, story_set in enumerate(sets):
         story_set['slot'] = f'set_{i + 1}'
@@ -2114,7 +2124,8 @@ class SetIdea(BaseModel):
     walls: Literal['white', 'cream', 'gray', 'black', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'navy',
                    'purple', 'pink', 'brown', 'wood', 'gold']
     backdrop: Literal['houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains',
-                      'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'none']
+                      'desert', 'canyon', 'neon', 'harbor', 'forest_mist', 'mars', 'space', 'moon',
+                      'suburban', 'schoolyard', 'plaza', 'alley', 'bank_street', 'orbit', 'none']
     mood: Literal['warm', 'cool', 'neon', 'pastel', 'gloomy']
     pieces: Annotated[list[SetPiece], Field(min_length=3, max_length=8)]
 
@@ -2378,11 +2389,11 @@ def director_pass(beats, board, production, prop_ready, anime=None):
         location = b.set if b.set in used_sets else order[min(i * len(order) // len(beats), len(order) - 1)]
         cast, actor, action, camera = b.cast, b.actor, b.action, b.camera
         obj = 'custom_a' if prop_ready and (b.hero_prop_visible or camera == 'insert' or action in (
-            'give', 'pick_up', 'set_down', 'carry', 'press')) else 'none'
+            'give', 'pick_up', 'set_down', 'carry', 'press', 'draw')) else 'none'
         if i == 0:  # every film opens differently: a low hero angle, a high establishing view or a close-up
             camera = ('low', 'overhead', 'left')[zlib.crc32(text.encode('utf-8')) % 3]
             action, cast, actor = 'look', 'left', 'left'
-        if action in ('give', 'pick_up', 'set_down', 'carry', 'press') and obj == 'none':
+        if action in ('give', 'pick_up', 'set_down', 'carry', 'press', 'draw') and obj == 'none':
             action = 'reach'
         if action == 'give':
             cast = 'both'
@@ -2470,12 +2481,18 @@ LINE_PIECES = (
     (r'campfire|\bfire\b', 'campfire', 'exterior'), (r'clock', 'wall_clock', 'interior'),
     (r'boxes|\bbox(?:es)?\b', 'boxes', None), (r'ladder|hatch', 'ladder_hatch', 'interior'),
     (r'photo|picture|frame', 'picture_frame', 'interior'), (r'\blamp\b', 'floor_lamp', 'interior'),
+    (r'\bteller\b|\bbank counter\b', 'bank_counter', 'interior'), (r'\bvault\b', 'vault_door', 'interior'),
+    (r'\bwhiteboard\b|\bchalkboard\b', 'whiteboard', 'interior'),
+    (r'\bbicycle\b|\bbike\b', 'bicycle', 'exterior'), (r'\bdumpster\b', 'dumpster', 'exterior'),
+    (r'\brover\b', 'mars_rover', 'exterior'), (r'\brocket\b|\bspaceship\b', 'rocket', 'exterior'),
+    (r'\bcat\b|\bkitten\b', 'cat', None), (r'\bdog\b|\bpuppy\b', 'dog', None),
+    (r'\bpencil\b', 'pencil', None), (r'\blunchbox\b', 'lunchbox', None), (r'\blunch bag\b', 'lunch_bag', None),
 )
 
 
 OTHER_PRONOUN = re.compile(r"\b(?:he|him|his|she|her|hers)\b", re.I)
 WE = re.compile(r"\b(?:we|us|our)\b", re.I)
-HANDS_WITHOUT_PROP = {'give': 'reach', 'pick_up': 'reach', 'set_down': 'reach', 'carry': 'look', 'press': 'reach'}
+HANDS_WITHOUT_PROP = {'give': 'reach', 'pick_up': 'reach', 'set_down': 'reach', 'carry': 'look', 'press': 'reach', 'draw': 'reach'}
 PROP_ADJECTIVES = {'broken', 'small', 'tiny', 'little', 'shiny', 'old', 'rusted', 'rusty', 'iron', 'silver', 'gold',
                    'golden', 'brass', 'copper', 'wooden', 'glass', 'red', 'blue', 'green', 'black', 'white', 'cracked',
                    'worn', 'dusty', 'faded', 'secret', 'magic', 'glowing', 'ancient', 'heavy', 'dad', 'mom'}
@@ -2680,7 +2697,7 @@ def match_lines(shots, production, prop_ready):
         is_ext = in_set and in_set.kind == 'exterior'
         b['crowd'] = max(b['crowd'], 3 if is_ext else 2) if (shot['camera'] in ('wide', 'low', 'overhead') or is_ext) else 0
         b['object'] = 'none'
-        if shot['action'] in ('give', 'pick_up', 'set_down', 'carry', 'press'):
+        if shot['action'] in ('give', 'pick_up', 'set_down', 'carry', 'press', 'draw'):
             shot['action'] = 'look'
     inserts = 0
     other_item_re = re.compile(rf'\b(?:note|letter|photo|picture|card|gift|box|message|handwriting)\s+(?:from|of|by)\s+(?:{other})\b', re.I)
@@ -2783,7 +2800,7 @@ def show_rule(shots, production):
                     target['actor'] = 'left'
 
 
-HANDLING_LIMITS = {'pick_up': 1, 'set_down': 1, 'give': 1, 'carry': 2, 'press': 1}
+HANDLING_LIMITS = {'pick_up': 1, 'set_down': 1, 'give': 1, 'carry': 2, 'press': 1, 'draw': 2}
 
 
 def limit_handling(shots):
@@ -2810,7 +2827,7 @@ def vary_actions(shots):
         shots[i]['action'] = 'look'
         if shots[i]['camera'] == 'follow':
             shots[i]['camera'] = 'wide'
-    physical = MOVING | HANDLING | POSE_ACTIONS | {'press'}
+    physical = MOVING | HANDLING | POSE_ACTIONS | {'press', 'draw'}
     for s in shots[2:]:
         if sum(x['action'] in physical for x in shots) >= 3:
             break
@@ -2841,10 +2858,11 @@ GESTURES = (
     ('kneel', r'\b(?:kneel\w*|knelt|crouch\w*|bend(?:s)? down|bent down|weed\w*|pull\w* (?:up )?(?:the )?weeds|'
               r'dig\w*|planting|plants? (?:a|the|seeds)|scrub\w*)\b'),
     ('ponder', r'\b(?:wonder\w*|think\w*|thought|realiz\w*|figur\w*|why\b|what if|confus\w*|remember\w*)\b'),
+    ('draw', r'\b(?:draws?|drew|drawing|sketch\w*|doodl\w*|writ(?:e|es|ing)|wrote|scribbl\w*|paint\w*|trac(?:e|es|ed))\b'),
     ('reach', r'\b(?:touch\w*|reach\w*|grab\w*|knock\w*|press\w*)\b'),
 )
 EXPRESSIONS = {'shout': 'surprised', 'recoil': 'worried', 'celebrate': 'happy', 'shake': 'worried',
-               'ponder': 'worried', 'point': 'surprised'}
+               'ponder': 'worried', 'point': 'determined', 'draw': 'happy'}
 
 
 POWER_GESTURES = (
@@ -3033,7 +3051,7 @@ def stage_story(model, mode, script, premise, production, seconds, history, budg
         design = None
     design = design or design_any_prop(production.hero_prop.name[:44], production.hero_prop.looks_like)
     if design:
-        design = ArtDirection(props=design.props[:1], sets=design.sets[:4])
+        design = ArtDirection(props=design.props[:4], sets=design.sets[:24])
     beats = split_beats(script, seconds)
     say(f'Breaking {len(beats)} lines into a scene list of {sets_wanted(beats)}+ sets')
     production = break_into_sets(model, beats, production, budget, anime, say)

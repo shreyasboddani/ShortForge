@@ -10,7 +10,7 @@ import bpy
 from mathutils import Vector
 
 
-def material(name, color, metallic=0, roughness=.42, glow=0):
+def material(name, color, metallic=0, roughness=.42, glow=0, subsurf=0):
     m = bpy.data.materials.new(name)
     m.diffuse_color = (*color, 1)
     m.use_nodes = True
@@ -20,6 +20,10 @@ def material(name, color, metallic=0, roughness=.42, glow=0):
     bsdf.inputs['Metallic'].default_value = metallic
     bsdf.inputs['Emission Color'].default_value = (*color, 1)
     bsdf.inputs['Emission Strength'].default_value = glow
+    if subsurf and 'Subsurface Weight' in bsdf.inputs:
+        bsdf.inputs['Subsurface Weight'].default_value = subsurf
+        if 'Subsurface Scale' in bsdf.inputs:
+            bsdf.inputs['Subsurface Scale'].default_value = .025
     return m
 
 
@@ -69,6 +73,62 @@ def disk(name, p, radius, depth, mat, parent=None, front=False, vertices=32):
         obj.rotation_euler.x = math.pi / 2
     obj.data.materials.append(mat)
     return place(obj, p, parent)
+
+
+def cone(name, p, radius, depth, mat, parent=None, vertices=24):
+    bpy.ops.mesh.primitive_cone_add(vertices=vertices, radius1=radius, radius2=.002, depth=depth)
+    obj = bpy.context.object
+    obj.name = name
+    obj.data.materials.append(mat)
+    return place(obj, p, parent)
+
+
+def torus(name, p, major_r, minor_r, mat, parent=None, front=False):
+    bpy.ops.mesh.primitive_torus_add(major_radius=max(.01, major_r), minor_radius=max(.004, minor_r))
+    obj = bpy.context.object
+    obj.name = name
+    if front:
+        obj.rotation_euler.x = math.pi / 2
+    obj.data.materials.append(mat)
+    return place(obj, p, parent)
+
+
+def decal_glyph(kind, p, scale, mat, parent=None):
+    """Build crisp 3D surface strokes for drawn edits (e.g. smiley face on a lunch bag, heart, cross, crack)."""
+    root = pivot(f'Decal {kind}', p, parent)
+    s = max(.045, scale)
+    stroke = max(.009, s * .135)
+    if kind == 'smiley':
+        for sx in (-1, 1):
+            ellipsoid(f'Smiley eye {sx}', (sx * s * .34, -.010, s * .24), (stroke * .9, stroke * .7, stroke * 1.1), mat, root)
+        pts = [(s * .50 * math.cos(a), -.010, -s * .06 - s * .34 * math.sin(a))
+               for a in (math.pi * k / 6 for k in range(1, 6))]
+        for k in range(len(pts) - 1):
+            rod(f'Smiley arc {k}', pts[k], pts[k + 1], stroke, mat, root)
+    elif kind == 'heart':
+        for sx in (-1, 1):
+            ellipsoid('Heart lobe', (sx * s * .24, -.010, s * .18), (s * .26, stroke, s * .26), mat, root)
+        c = cone('Heart tip', (0, -.010, -s * .14), s * .42, s * .56, mat, root, vertices=12)
+        c.rotation_euler.x = math.pi
+        c.scale.y = .15
+    elif kind == 'cross':
+        rod('Cross a', (-s * .42, -.010, -s * .42), (s * .42, -.010, s * .42), stroke * 1.1, mat, root)
+        rod('Cross b', (-s * .42, -.010, s * .42), (s * .42, -.010, -s * .42), stroke * 1.1, mat, root)
+    elif kind == 'check':
+        rod('Check a', (-s * .45, -.010, -.02 * s), (-s * .10, -.010, -s * .38), stroke * 1.2, mat, root)
+        rod('Check b', (-s * .10, -.010, -s * .38), (s * .48, -.010, s * .42), stroke * 1.2, mat, root)
+    elif kind == 'star':
+        for k in range(5):
+            ang = math.tau * k / 5
+            rod(f'Star {k}', (0, -.010, 0), (s * .52 * math.sin(ang), -.010, s * .52 * math.cos(ang)), stroke, mat, root)
+    elif kind == 'arrow':
+        rod('Arrow shaft', (0, -.010, -s * .45), (0, -.010, s * .35), stroke, mat, root)
+        cone('Arrow tip', (0, -.010, s * .42), s * .28, s * .30, mat, root, vertices=12).scale.y = .2
+    elif kind == 'crack':
+        pts = [(0, -.010, s * .5), (-s * .18, -.010, s * .15), (s * .14, -.010, -s * .12), (-s * .10, -.010, -s * .5)]
+        for k in range(len(pts) - 1):
+            rod(f'Crack {k}', pts[k], pts[k + 1], stroke * .85, mat, root)
+    return root
 
 
 def label(body, p, size, mat, parent=None):
