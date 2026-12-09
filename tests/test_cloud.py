@@ -272,6 +272,71 @@ class CloudHybridTest(unittest.TestCase):
         self.assertTrue(woman_shots)
         self.assertIsNone(woman_shots[0].blocking.featured)
 
+    def test_cloud_batch_queue_runs_after_active_batch(self):
+        import desktop
+        from types import SimpleNamespace
+
+        valid_json = cloud_story.CHAT_SETUP_PROMPT[cloud_story.CHAT_SETUP_PROMPT.index('{\n  "stories"'):]
+        win = desktop.StudioWindow.__new__(desktop.StudioWindow)
+        win.closing = False
+        win.worker = None
+        win.outside = None
+        win.active_batch = None
+        win.queue_armed = False
+        win.pending_cloud = []
+        win.cloud_json_box = mock.Mock()
+        win.cloud_json_box.toPlainText.return_value = valid_json
+        win.preset = mock.Mock(currentData=lambda: 'standard')
+        win.cloud_seconds = mock.Mock(value=lambda: 120)
+        win.encoder = mock.Mock(currentData=lambda: 'h264_amf')
+        win.minutes = mock.Mock(value=lambda: 0)
+        win.cloud_status = mock.Mock()
+        win.cloud_stage_btn = mock.Mock()
+        win.cloud_queue_btn = mock.Mock()
+        win.cloud_queue_label = mock.Mock()
+        win.cloud_clear_queue_btn = mock.Mock()
+        win.cloud_start_queue_btn = mock.Mock()
+        win.check_music = lambda: None
+        win.note_activity = mock.Mock()
+        win.update_home = mock.Mock()
+        win.refresh_queue = mock.Mock()
+        win.error = mock.Mock(side_effect=AssertionError('Unexpected error dialog'))
+
+        with tempfile.TemporaryDirectory() as tmp, \
+             mock.patch.object(desktop, 'HOME', Path(tmp)):
+            # 1. Queue while another batch is already running
+            is_busy = True
+            win.producing = lambda: is_busy
+            win.queue_cloud_paste()
+            self.assertEqual(len(win.pending_cloud), 1)
+            self.assertTrue(win.queue_armed)
+            win.cloud_json_box.clear.assert_called_once()
+            win.cloud_queue_btn.setText.assert_called_with('Queue After Current')
+            win.cloud_stage_btn.setEnabled.assert_called_with(False)
+
+            # 2. Persistence round-trip
+            reloaded = win._load_pending_cloud()
+            self.assertEqual(len(reloaded), 1)
+            self.assertEqual(reloaded[0]['count'], 1)
+
+            # 3. Once the active batch completes, start_next_queued_cloud_batch pops & starts it
+            is_busy = False
+            with mock.patch.object(win, '_run_cloud_entry') as runner:
+                started = win.start_next_queued_cloud_batch()
+            self.assertTrue(started)
+            self.assertEqual(len(win.pending_cloud), 0)
+            self.assertEqual(win._load_pending_cloud(), [])
+            runner.assert_called_once()
+
+            # 4. Pausing disarms auto-start
+            is_busy = True
+            win.queue_cloud_paste()
+            self.assertTrue(win.queue_armed)
+            win.running_batch = lambda: None
+            win.cancel_download = mock.Mock()
+            win.pause_active()
+            self.assertFalse(win.queue_armed)
+
 
 if __name__ == '__main__':
     unittest.main()

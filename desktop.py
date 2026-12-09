@@ -368,6 +368,8 @@ class StudioWindow(QMainWindow):
         self.queue_expanded = None
         self.waiting_batch = None
         self.latest_batch = None
+        self.pending_cloud = self._load_pending_cloud()
+        self.queue_armed = False
         self.navigation = []
         self.pages = QStackedWidget()
         body = QWidget()
@@ -564,9 +566,12 @@ class StudioWindow(QMainWindow):
                 self.batches.setCurrentIndex(self.batches.findData(batch))
                 self.select_release(True)
         if not okay:
+            self.queue_armed = False
             self.error(message)
         QTimer.singleShot(150, self.update_home)
-        if okay and self.settings.value('pendingDirection', ''):
+        if okay and self.queue_armed and self.pending_cloud and not self.closing:
+            QTimer.singleShot(250, self.start_next_queued_cloud_batch)
+        elif okay and self.settings.value('pendingDirection', ''):
             QTimer.singleShot(180, self.send_direction)
 
     def closeEvent(self, event):
@@ -584,17 +589,24 @@ class StudioWindow(QMainWindow):
     def tick(self):
         rows = jobs()
         self.titles = {row['id']: row['title'] for row in rows if row['title']}
+        was_outside = self.outside is not None
         self.look_outside(rows)
         self.refresh_queue(rows)
         self.update_progress(rows)
         to_review = sum(row['status'] == 'review' for row in rows)
         active = sum(row['status'] in ('writing', 'rendering') for row in rows) if self.producing() else 0
         waiting = sum(row['status'] in OPEN_STATES for row in rows)
-        badges = {1: f'{active} running' if active else f'{waiting} waiting' if waiting else '',
+        pending = len(self.pending_cloud)
+        q_badge = f'{active} running' if active else f'{waiting} waiting' if waiting else ''
+        if pending:
+            q_badge = f'{q_badge} · +{pending} next' if q_badge else f'{pending} queued'
+        badges = {1: q_badge,
                   2: f'{to_review} new' if to_review else ''}
         for i, control in enumerate(self.navigation):
             extra = badges.get(i)
             control.setText(f'{control.property("base")}  ·  {extra}' if extra else control.property('base'))
+        if was_outside and not self.producing() and self.queue_armed and self.pending_cloud and not self.closing:
+            QTimer.singleShot(250, self.start_next_queued_cloud_batch)
 
     def check_health(self):
         def probe():
@@ -882,19 +894,33 @@ class StudioWindow(QMainWindow):
         left.addStretch(1)
 
         import_card, right = card('2 · Upload or Paste ChatGPT JSON Output')
+        self.cloud_stage_btn = button('Stage & Render Now', self.import_cloud_paste_and_render, True)
+        self.cloud_queue_btn = button('Queue After Current', self.queue_cloud_paste)
+        self.cloud_queue_btn.setToolTip(
+            'Validate this Cloud JSON and queue it to run automatically right after the current batch finishes.')
+        self.cloud_start_queue_btn = button('Start Queued Batch', self.start_next_queued_cloud_batch)
+        self.cloud_start_queue_btn.setVisible(False)
+        self.cloud_clear_queue_btn = button('Clear Queued', self.clear_queued_cloud_batches)
+        self.cloud_clear_queue_btn.setVisible(False)
         right.addLayout(layout_buttons(
             button('Upload .json File from ChatGPT...', self.pick_cloud_json_file),
-            button('Stage & Render Now', self.import_cloud_paste_and_render, True),
+            self.cloud_stage_btn,
+            self.cloud_queue_btn,
         ))
         right.addWidget(label('Or paste the ChatGPT JSON output / code block directly below:', 'muted'))
         self.cloud_json_box = multiline(placeholder='{\n  "stories": [\n    {\n      "title": "...",\n      "rule": "In this town, ...",\n      "script": "..."\n    }\n  ]\n}', height=220)
         right.addWidget(self.cloud_json_box, 1)
         self.cloud_status = label('Ready for ChatGPT Chrome fetch or JSON upload.', 'hint')
         right.addWidget(self.cloud_status)
+        self.cloud_queue_label = label('', 'hint')
+        self.cloud_queue_label.setVisible(False)
+        right.addWidget(self.cloud_queue_label)
+        right.addLayout(layout_buttons(self.cloud_start_queue_btn, self.cloud_clear_queue_btn))
 
         columns.addWidget(chrome_card, 1)
         columns.addWidget(import_card, 1)
         root.addLayout(columns)
+        self._update_cloud_queue_ui()
         return widget
 
     def copy_cloud_setup_prompt(self):
@@ -930,18 +956,61 @@ class StudioWindow(QMainWindow):
             self.cloud_json_box.setPlainText(Path(path).read_text(encoding='utf-8-sig'))
             self.cloud_status.setText(f'Loaded {Path(path).name}. Click Stage & Render Now.')
 
-    def import_cloud_paste_and_render(self):
-        if self.producing():
-            self.error('Finish or pause the active task before starting another batch.')
+    def _pending_queue_file(self):
+        return HOME / 'cloud_batches' / 'pending_queue.json'
+
+    def _load_pending_cloud(self):
+        path = self._pending_queue_file()
+        if not path.is_file():
+            return []
+        try:
+            data = json.loads(path.read_text(encoding='utf-8-sig'))
+            items = data.get('items', []) if isinstance(data, dict) else []
+            return [item for item in items if isinstance(item, dict) and item.get('raw')]
+        except (OSError, json.JSONDecodeError, TypeError, ValueError):
+            return []
+
+    def _save_pending_cloud(self):
+        path = self._pending_queue_file()
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not self.pending_cloud:
+                path.unlink(missing_ok=True)
+                return
+            temp = path.with_suffix('.tmp')
+            temp.write_text(json.dumps({'items': self.pending_cloud}, ensure_ascii=False, indent=2), encoding='utf-8')
+            temp.replace(path)
+        except OSError:
+            pass
+
+    def _update_cloud_queue_ui(self):
+        busy = self.producing()
+        if hasattr(self, 'cloud_stage_btn'):
+            self.cloud_stage_btn.setEnabled(not busy)
+        if hasattr(self, 'cloud_queue_btn'):
+            self.cloud_queue_btn.setText('Queue After Current' if busy else 'Add to Batch Queue')
+        if not hasattr(self, 'cloud_queue_label'):
             return
+        pending = self.pending_cloud
+        has_pending = bool(pending)
+        self.cloud_queue_label.setVisible(has_pending)
+        self.cloud_clear_queue_btn.setVisible(has_pending)
+        self.cloud_start_queue_btn.setVisible(has_pending and not busy)
+        if has_pending:
+            summary = ', '.join(
+                f'{entry["count"]}v ({entry.get("first_title") or "Cloud"})'
+                for entry in pending[:3]
+            )
+            if len(pending) > 3:
+                summary += f', +{len(pending) - 3} more'
+            tail = 'runs automatically when current batch finishes.' if (busy and self.queue_armed) else 'ready — click Start Queued Batch.'
+            self.cloud_queue_label.setText(f'Queued next ({len(pending)}): {summary} · {tail}')
+
+    def _collect_cloud_entry(self):
         raw = self.cloud_json_box.toPlainText().strip()
         if not raw:
             self.error('Paste ChatGPT JSON output or upload a .json file first.')
-            return
-        preset = self.preset.currentData()
-        seconds = self.cloud_seconds.value()
-        encoder = self.encoder.currentData()
-        minutes = self.minutes.value() or None
+            return None
         try:
             self.check_music()
             from cloud_story import parse_cloud_payload
@@ -949,9 +1018,26 @@ class StudioWindow(QMainWindow):
             parsed = parse_cloud_payload(raw)
         except Exception as error:
             self.error(error)
-            return
+            return None
+        return {
+            'raw': raw,
+            'preset': self.preset.currentData(),
+            'seconds': self.cloud_seconds.value(),
+            'encoder': self.encoder.currentData(),
+            'minutes': self.minutes.value() or None,
+            'count': len(parsed),
+            'first_title': getattr(parsed[0], 'title', '') or 'Cloud story',
+            'queued_at': time.strftime('%H:%M:%S'),
+        }
 
-        self.cloud_status.setText(f'Staging {len(parsed)} Cloud stor{"ies" if len(parsed) != 1 else "y"} + Gemma 26B 3D assets in background...')
+    def _run_cloud_entry(self, entry):
+        raw = entry['raw']
+        preset = entry['preset']
+        seconds = entry['seconds']
+        encoder = entry['encoder']
+        minutes = entry['minutes']
+        count = entry['count']
+        self.cloud_status.setText(f'Staging {count} Cloud stor{"ies" if count != 1 else "y"} + Gemma 26B 3D assets in background...')
 
         def task():
             from cloud_story import enqueue_cloud_batch
@@ -960,10 +1046,70 @@ class StudioWindow(QMainWindow):
                 raw, mode='block_story', preset=preset, seconds=seconds, encoder=encoder,
                 notify=lambda msg: self.events.text.emit(msg),
             )
-            run_batch(batch, max_minutes=minutes, notify=lambda msg: self.events.text.emit(msg))
-            return f'Completed Cloud + Local batch {batch} ({n} video{"s" if n != 1 else ""})'
+            result = run_batch(batch, max_minutes=minutes, notify=lambda msg: self.events.text.emit(msg))
+            finished = [row['id'] for row in result if row['status'] in ('review', 'approved')]
+            planned = sum(row['status'] == 'ready' for row in result)
+            failed = sum(row['status'] == 'failed' for row in result)
+            if finished:
+                prepare_batch(batch, finished)
+            return (f'Completed Cloud + Local batch {batch} '
+                    f'({n} video{"s" if n != 1 else ""}: {len(finished)} rendered, {planned} ready, {failed} failed)')
 
-        self.work(f'Cloud + Local · {len(parsed)} video{"s" if len(parsed) != 1 else ""}', task)
+        self.work(f'Cloud + Local · {count} video{"s" if count != 1 else ""}', task)
+
+    def import_cloud_paste_and_render(self):
+        if self.producing():
+            self.error('A batch is already running — click "Queue After Current" to line this batch up next.')
+            return
+        entry = self._collect_cloud_entry()
+        if entry is None:
+            return
+        self._run_cloud_entry(entry)
+
+    def queue_cloud_paste(self):
+        entry = self._collect_cloud_entry()
+        if entry is None:
+            return
+        self.pending_cloud.append(entry)
+        self._save_pending_cloud()
+        self.queue_armed = True
+        self.cloud_json_box.clear()
+        if not self.producing():
+            self.start_next_queued_cloud_batch()
+            return
+        n = len(self.pending_cloud)
+        self.cloud_status.setText(
+            f'Queued batch #{n} ({entry["count"]} stories starting with "{entry["first_title"]}"). '
+            'It will start automatically once the current batch finishes.')
+        self.note_activity(f'Queued Cloud batch #{n} ({entry["count"]} videos) after active batch')
+        self._update_cloud_queue_ui()
+        self.update_home()
+        self.refresh_queue(force=True)
+
+    def start_next_queued_cloud_batch(self):
+        if self.closing or self.producing() or not self.pending_cloud:
+            return False
+        entry = self.pending_cloud.pop(0)
+        self._save_pending_cloud()
+        self.note_activity(f'Starting queued Cloud batch ({entry["count"]} videos: {entry.get("first_title", "")})')
+        self._update_cloud_queue_ui()
+        self.update_home()
+        self.refresh_queue(force=True)
+        self._run_cloud_entry(entry)
+        return True
+
+    def clear_queued_cloud_batches(self):
+        if not self.pending_cloud:
+            return
+        count = len(self.pending_cloud)
+        self.pending_cloud.clear()
+        self.queue_armed = False
+        self._save_pending_cloud()
+        self._update_cloud_queue_ui()
+        self.cloud_status.setText(f'Cleared {count} queued Cloud batch{"es" if count != 1 else ""}.')
+        self.note_activity(f'Cleared {count} pending Cloud batch{"es" if count != 1 else ""}')
+        self.update_home()
+        self.refresh_queue(force=True)
 
     def run_cloud_chrome(self):
         if self.producing():
@@ -1035,7 +1181,10 @@ class StudioWindow(QMainWindow):
         if not self.model.count():
             self.home_status.setText('Download a story writer model in Setup first.')
         elif self.producing():
-            self.home_status.setText('New batches can start when this task finishes.')
+            tail = f' ({len(self.pending_cloud)} Cloud batch{"es" if len(self.pending_cloud) != 1 else ""} queued next)' if self.pending_cloud else ''
+            self.home_status.setText(f'New batches can start when this task finishes.{tail}')
+        elif self.pending_cloud:
+            self.home_status.setText(f'{len(self.pending_cloud)} queued Cloud batch{"es" if len(self.pending_cloud) != 1 else ""} waiting in Cloud + Local.')
         else:
             self.home_status.setText('')
 
@@ -1053,6 +1202,7 @@ class StudioWindow(QMainWindow):
             self.anime_button.setEnabled(bool(self.model.count()) and not busy)
         if hasattr(self, 'cloud_fetch_btn'):
             self.cloud_fetch_btn.setEnabled(not busy)
+        self._update_cloud_queue_ui()
         elapsed = ''
         started = (time.monotonic() - self.work_started if self.work_started else
                    time.time() - self.outside['started'] if self.outside and self.outside.get('started') else None)
@@ -1089,6 +1239,7 @@ class StudioWindow(QMainWindow):
             self.worker_badge.setText('Idle')
 
     def pause_active(self):
+        self.queue_armed = False
         if self.running_batch():
             pause(self.running_batch())
             self.note_activity('Pause requested. The current step finishes and saves first.')
@@ -1343,9 +1494,11 @@ class StudioWindow(QMainWindow):
         open_jobs = sum(row['status'] in OPEN_STATES and row['batch'] != running for row in rows)
         live = sum(row['status'] in ('writing', 'rendering') and row['batch'] == running for row in rows)
         failed = sum(row['status'] == 'failed' for row in rows)
+        pending = len(self.pending_cloud)
         self.queue_summary.setText(f'{shown} batch{"es" if shown != 1 else ""} shown · '
                                    + (f'{live} running · ' if live else '') + f'{open_jobs} waiting · '
-                                   f'{failed} failed overall')
+                                   + (f'{pending} cloud next · ' if pending else '')
+                                   + f'{failed} failed overall')
         if current:
             self.queue.setCurrentItem(current)
 
@@ -1413,6 +1566,7 @@ class StudioWindow(QMainWindow):
             self.refresh_library(id_)
 
     def pause_batch(self):
+        self.queue_armed = False
         batch = self.running_batch() or self.queue_batch()
         if batch:
             pause(batch)
