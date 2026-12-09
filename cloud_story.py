@@ -246,7 +246,12 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
    - Our Blender rigs now animate full facial expressions (`happy`, `sad`, `angry`, `scared`, `surprised`, `worried`, `determined`, `smirk`, `neutral`), articulated eyelids, pupils, split eyebrows, 3-part mouths, wrist/hand gestures, hip-shoulder twist, and motivated step-ins/actions (`draw`, `give`, `point`, `kneel`, `recoil`, `shout`, `walk`, `run`, `sit`, `reach`, `wave`).
    - Optionally include `"beats": [{"line": "snippet", "place": "Place Name", "action": "...", "expression": "...", "prop_state": "rest|changed", "extra_prop": "..."}]` for crucial emotional/prop-edit/action beats so camera, actor, expression, and object state stay 100% locked!
 
-4. KEEP ALL CORE STORY RULES LOCKED:
+4. FAST-PACED SCROLL-STOP RETENTION ENGINE (1.20x SPEED · 60+ CAMERA CUTS):
+   - Engine stages **30–38 unique 3D set angles** plus **mid-beat camera cuts every ~1.6–1.9 seconds** at **1.20x narrator speed (`~3.82` words/sec)** with 1–2 word bottom captions — write EVERY line to match that kinetic velocity!
+   - **2-Second Scroll-Stop Hook:** Sentence 1 (`"In this town, ..."`) MUST create instant visual curiosity with zero slow mood-setting or filler intro.
+   - **Micro-Momentum Rule:** Zero slow exposition, zero internal rambling, zero 2-sentence lingering in one spot without an action or visual reveal. Every sentence (6–13 words) MUST either move a character, reveal a clue, escalate conflict, or trigger a visual reaction — cut straight to the next beat or scene!
+
+5. KEEP ALL CORE STORY RULES LOCKED:
    - "In this town, ..." visual rule hook + 3 public reactions in separate places + personal exception/wound/ritual + early named `other_person` + keepsake + causal place-to-place moves (NO teleporting) + physical proof + quoted literal twist reveal + concrete ending action (ZERO ending morals).
    - Strict 2-speaking-rig cast (`Me` + `other_person`) + generic background townsperson nouns (`bank teller`, `baker`, `businessman`, `bus driver`, `kid`).
    - Keep `hero_prop` / `extra_props` FREE of place names (`"lunch bag"` safe, `"bus pass"` unsafe if School Bus is a set).
@@ -271,8 +276,9 @@ Treat every rule below as mandatory in full (do NOT rely on shortened memory fro
    - Spoken American teen/YA English: contractions (`I'm`, `don't`, `won't`), punchy 6–13 word sentences (max 18 words/sentence). Consistent math on all numbers/times.
    - BANNED WORDS & SLOP: beneath, whilst, upon, amidst, murmur, crimson, azure, obsidian, visage, linger, solace, reckoning, redemption, tapestry, unspoken truth, fragile lie, shameful secret, labyrinth, scriptorium, conduit, larynx, cumulative, deletion, calibration, valve, canister, microchip, battery pack, radio tower, resonance chamber, "the twist", "in this story".
 
-2. STORY ARCHITECTURE & ZERO TELEPORTING:
-   - Start Sentence 1 literally with `"In this town, ..."` stating ONE visual rule (`label` / `aura` / `trail`).
+2. STORY ARCHITECTURE, FAST-PACED RETENTION & ZERO TELEPORTING:
+   - **Scroll-Stop Pacing (~1.6s Camera Cuts):** Written for 1.20x narration (~3.82 words/sec), 30–38 unique set cuts, mid-beat camera switches, and 1–2 word captions. ZERO slow throat-clearing or padding — every 6–13 word sentence must visually escalate tension, show physical action, or move places!
+   - Start Sentence 1 literally with `"In this town, ..."` stating ONE visual rule (`label` / `aura` / `trail`) for an instant 2-second hook.
    - Show 2–3 distinct public town reactions across separate locations -> MY painful exception (`left_mark`, `wound`, `ritual`).
    - Introduce `other_person` by name & relationship within first 25%, plus palm-sized `hero_prop`.
    - Move causally across 6–10 unique places (each move triggered by what happened right before — zero random scene jumps!).
