@@ -299,7 +299,7 @@ def dress(rig, m, job, actors, paths, camera):
     if kind:
         for side, actor in actors.items():
             mark = mark_for(rule, side, shot)
-            if side == 'left' and shot['blocking'].get('featured') is not None:
+            if side == 'left' and shot['blocking'].get('featured') is not None and rule.get('kind') == 'label':
                 mark = dict(rule.get('crowd') or {}, text=shot['blocking']['featured'] or (rule.get('crowd') or {}).get('text', ''))
             if kind == 'label':
                 head_mark(actor, mark, camera)

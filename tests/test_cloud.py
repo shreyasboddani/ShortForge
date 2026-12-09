@@ -226,6 +226,51 @@ class CloudHybridTest(unittest.TestCase):
             if 'becomes thirteen' in sh.text:
                 self.assertEqual(sh.blocking.rule, 'changed')
 
+    def test_no_false_one_woman_featured_or_color_text_mismatch(self):
+        script = (
+            'In this town, your glowing tag counts every person you made laugh. '
+            'At the crosswalk, a kid rushes by with glowing tag thirty overhead. '
+            'On the sidewalk, Dad Ben stands beside me with a calm green zero badge. '
+            'My glowing tag stays stuck at red zero while everyone stares. '
+            'One woman points at my joke card and starts laughing too. '
+            'My zero becomes one right as Dad laughs with tears in his eyes.'
+        )
+        payload = json.dumps({
+            'stories': [{
+                'title': 'One Laugh Guard',
+                'rule': 'In this town, your glowing tag counts every person you made laugh.',
+                'mark_kind': 'label',
+                'left_mark': '0',
+                'left_color': 'red',
+                'right_mark': 'WHITE',
+                'right_color': 'red',  # deliberately mismatched against text 'WHITE'
+                'crowd_mark': '3',
+                'crowd_color': 'gold',
+                'changed_mark': '1',
+                'changed_color': 'green',
+                'other_person': 'Ben, my dad',
+                'hero_prop': 'joke card',
+                'places': ['Crosswalk', 'Sidewalk', 'Kitchen'],
+                'script': script,
+            }]
+        })
+        story_obj = cloud_story.parse_cloud_payload(payload)[0]
+        # Pad lightly to clear 80-word minimum while keeping all test clauses intact
+        story_obj = story_obj.model_copy(update={
+            'script': story_obj.script + ' We walk home past the bakery and sit together in our warm kitchen beside our glowing tags.'
+        })
+        with mock.patch.object(cloud_story, 'os_has_local_model', return_value=False):
+            ep, _ = cloud_story.compile_cloud_story(story_obj, seconds=40)
+        # 'WHITE' label color must never render in mismatched red
+        self.assertEqual(ep.rule.right.color, 'white')
+        # Opening townsperson with 'thirty' extracts 30 cleanly
+        crosswalk_feat = [sh.blocking.featured for sh in ep.shots if 'thirty' in sh.text.lower()]
+        self.assertEqual(crosswalk_feat, ['30'])
+        # Post-exception 'One woman points at my joke card' must NEVER assign featured='1'
+        woman_shots = [sh for sh in ep.shots if 'one woman' in sh.text.lower()]
+        self.assertTrue(woman_shots)
+        self.assertIsNone(woman_shots[0].blocking.featured)
+
 
 if __name__ == '__main__':
     unittest.main()

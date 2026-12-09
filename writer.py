@@ -1696,14 +1696,17 @@ JACKETS = ('red', 'slate', 'green', 'cream', 'brass', 'paint', 'wood', 'navy', '
 
 
 def rule_kind(text):
-    """Pick the on-screen device that matches the rule, so static noise never becomes footprints."""
+    """Pick the on-screen device that matches the rule, so floating glowing numbers always stay 'label' (never dropped as aura)."""
     text = str(text or '').casefold()
     if re.search(r'foot ?print|footstep|\bsteps?\b|track|trail|path you walk|where (?:you|they|people) walk', text):
         return 'trail'
-    if re.search(r'glow|aura|halo|shine|bright|colou?r around|light around|shadow', text):
+    if re.search(r'\b(?:number|count|counter|score|timer|clock|label|tag)s?\b|percent|%|'
+                 r'(?:over|above) (?:their|your|everyone|everybody|heads?)\b|floats?\s+(?:over|above)', text):
+        return 'label'
+    if re.search(r'glow|aura|halo|shine|bright|colou?r around|light around|shadow|outline', text):
         return 'aura'
-    if re.search(r'number|count|score|timer|clock|\bdays?\b|years?|word|name|sound|noise|static|volume|percent|'
-                 r'price|level|\bage\b|minutes|hours|lie|lying|truth|over (?:their|your|everyone)', text):
+    if re.search(r'\bdays?\b|years?|word|name|sound|noise|static|volume|'
+                 r'price|level|\bage\b|minutes|hours|lie|lying|truth', text):
         return 'label'
     return None
 
@@ -1945,6 +1948,12 @@ def sync_rule_colors(rule, script='', premise=None, lead='', other=''):
                               if idx >= late_cut and flipped and c != rule['left']['color']), None)
     if changed_color and isinstance(rule.get('changed'), dict):
         rule['changed']['color'] = changed_color
+    for key in ('left', 'right', 'crowd', 'changed'):
+        if isinstance(rule.get(key), dict):
+            word = str(rule[key].get('text') or '').strip().casefold()
+            norm_word = _norm_rule_color(word, '')
+            if norm_word:
+                rule[key]['color'] = norm_word
 
 
 GENERIC_ROLE_WORDS = {'broker', 'boss', 'partner', 'stranger', 'neighbor', 'neighbour', 'coworker', 'clerk',
@@ -2448,8 +2457,14 @@ def director_pass(beats, board, production, prop_ready, anime=None):
     return shots
 
 
-NUMBER_WORDS = {'zero': '0', 'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6',
-                'seven': '7', 'eight': '8', 'nine': '9', 'ten': '10', 'eleven': '11', 'twelve': '12'}
+NUMBER_WORDS = {
+    'zero': '0', 'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6',
+    'seven': '7', 'eight': '8', 'nine': '9', 'ten': '10', 'eleven': '11', 'twelve': '12',
+    'thirteen': '13', 'fourteen': '14', 'fifteen': '15', 'sixteen': '16', 'seventeen': '17',
+    'eighteen': '18', 'nineteen': '19', 'twenty': '20', 'thirty': '30', 'forty': '40',
+    'fifty': '50', 'sixty': '60', 'seventy': '70', 'eighty': '80', 'ninety': '90',
+    'ninety-nine': '99', 'hundred': '100',
+}
 TOWNSPERSON = re.compile(r"\b(?:Mr|Mrs|Ms|Miss)\.? [A-Z][a-z]+|\b(?:neighbou?r|baker|teacher|bus driver|driver|"
                          r"firefighter|cop|officer|mayor|doctor|nurse|mailman|postman|postwoman|mail carrier|grocer|"
                          r"coach|cashier|blacksmith|smith|shopkeeper|farmer|fisherman|guard|soldier|librarian|janitor|"
@@ -2671,21 +2686,31 @@ def match_lines(shots, production, prop_ready):
     rule = production.rule
     exception = next((i for i, s in enumerate(shots) if NARRATOR.search(plain(s['text']))), len(shots))
     is_word_rule = rule.kind == 'label' and not re.search(r'\d', rule.crowd.text or '')
+    rule_cue_re = re.compile(r'\b(?:number|mark|tag|word|label|count|counter|score|badge|glow|aura|footprints?|trail|jumps?|ticks?|rises?|drops?|flashes?|reads?|says?)\b', re.I)
+    num_pat = '|'.join(sorted(NUMBER_WORDS, key=len, reverse=True))
+    bound_num_re = re.compile(
+        rf'\b(?:number|mark|tag|count|counter|score|badge|reads?|says?|shows?|stamped|marked|hits?|jumps?(?:\s+to)?|drops?(?:\s+to)?|turns?(?:\s+into)?|at|of|is|was)\s+(?:a\s+|red\s+|gold\s+|green\s+|blue\s+|yellow\s+|black\s+|white\s+)?(\d{{1,3}}|{num_pat})\b',
+        re.I,
+    )
+    noun_after_re = r'(?!\s+(?:of|person|people|kid|kids|boy|boys|girl|girls|man|men|woman|women|lady|guy|student|students|friend|friends|copy|copies|photo|photos|picture|pictures|paper|papers|minute|minutes|hour|hours|day|days|week|weeks|month|months|year|years|step|steps|row|rows|seat|seats|ticket|tickets|tray|trays|table|tables|bag|bags|request|requests|try|tries|time|times|other|more)\b)'
     for i, shot in enumerate(shots[1:], 1):
         text, b = plain(shot['text']), shot['blocking']
         if i >= exception and (NARRATOR.search(text) or WE.search(text) or OTHER_PRONOUN.search(text)):
             continue
         if other_re.search(text) or not TOWNSPERSON.search(text):
             continue
+        if i >= exception and not rule_cue_re.search(text):
+            continue
         quoted = re.search(r'["\']([A-Za-z0-9!?%+.-]{1,10})["\']', text)
         explicit_word = re.search(
-            r'\b(?:word|label|mark|reads?|says?|shows?|stamped|marked)\s+(?:as\s+|with\s+)?["\']?([A-Za-z0-9!?%+.-]{1,10})["\']?',
+            r'\b(?:word|label|mark|tag|badge|reads?|says?|shows?|stamped|marked)\s+(?:as\s+|with\s+)?["\']?([A-Za-z0-9!?%+.-]{1,10})["\']?',
             text, re.I)
-        number = re.search(r'(?<!-)\b\d{1,3}\b(?!-)', text)
+        bound = bound_num_re.search(text)
+        bound_val = (NUMBER_WORDS.get(bound[1].casefold(), bound[1]) if bound else '')
+        number = re.search(rf'(?<!-)\b\d{{1,3}}\b(?!-){noun_after_re}', text)
         word_num = (None if is_word_rule and re.fullmatch(r'[A-Z]{2,}[A-Z0-9]*', rule.crowd.text or '') else
-                    re.search(r'(?<!-)\b(' + '|'.join(NUMBER_WORDS) +
-                              r')\b(?!-(?:hour|minute|second|day|week|month|year)\b)', text, re.I))
-        num_mark = number[0] if number else (NUMBER_WORDS.get(word_num[1].casefold(), '') if word_num else '')
+                    re.search(rf'(?<!-)\b({num_pat})\b(?!-(?:hour|minute|second|day|week|month|year)\b){noun_after_re}', text, re.I))
+        num_mark = bound_val or (number[0] if number else (NUMBER_WORDS.get(word_num[1].casefold(), '') if word_num else ''))
         text_mark = quoted[1] if quoted else (explicit_word[1] if explicit_word else '')
         mark = ((text_mark or num_mark) if is_word_rule else (num_mark or text_mark)) if rule.kind == 'label' else ''
         color_hit = COLOR_WORD_RE.search(text) if rule.kind in ('aura', 'trail') and GLOW_WORD_RE.search(text) else None
@@ -2828,13 +2853,15 @@ def show_rule(shots, production):
                           or '"' in plain(shots[idx]['text'])), None)
     if t_idx is None:
         return
-    # Determine whether changed mark belongs to Me (left) or other (right)
+    # Determine whether changed mark belongs to Me (left) or other (right) using verb-subject proximity first
     low_t = (shots[t_idx].get('text') or '').casefold()
-    left_cue = bool(re.search(r'\b(?:my|i|mine)\b', low_t))
-    right_cue = bool(re.search(r'\b(?:his|her|dad|mom|brother|sister|leo|sam)\b', low_t))
+    left_subj = bool(re.search(r'\bmy\b[^.!?]{0,30}\b(?:becomes?|turns?|drops?|jumps?|ticks?|rises?|falls?|flashes?|fades?|resets?|hits?)\b', low_t))
+    right_subj = bool(re.search(r'\b(?:his|her|dad\'?s?|mom\'?s?|brother\'?s?|sister\'?s?)\b[^.!?]{0,30}\b(?:becomes?|turns?|drops?|jumps?|ticks?|rises?|falls?|flashes?|fades?|resets?|hits?)\b', low_t))
+    left_cue = left_subj or bool(re.search(r'\b(?:my|i|mine)\b', low_t))
+    right_cue = right_subj or bool(re.search(r'\b(?:his|her|dad|mom|brother|sister|leo|sam)\b', low_t))
     side_target = (
-        'left' if (differs_left and not differs_right) or (left_cue and not right_cue)
-        else 'right' if (differs_right and not differs_left) or (right_cue and not left_cue)
+        'left' if (left_subj and not right_subj) or (differs_left and not differs_right) or (left_cue and not right_cue)
+        else 'right' if (right_subj and not left_subj) or (differs_right and not differs_left) or (right_cue and not left_cue)
         else 'left'
     )
     if hasattr(rule, 'changed_side'):
