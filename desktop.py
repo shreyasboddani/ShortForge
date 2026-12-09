@@ -372,7 +372,7 @@ class StudioWindow(QMainWindow):
         self.waiting_batch = None
         self.latest_batch = None
         self.pending_cloud = self._load_pending_cloud()
-        self.queue_armed = False
+        self.queue_armed = getattr(self, '_loaded_armed', False)
         self.navigation = []
         self.pages = QStackedWidget()
         body = QWidget()
@@ -570,6 +570,8 @@ class StudioWindow(QMainWindow):
                 self.select_release(True)
         if not okay:
             self.queue_armed = False
+            self._save_pending_cloud()
+            self._update_cloud_queue_ui()
             self.error(message)
         QTimer.singleShot(150, self.update_home)
         if okay and self.queue_armed and self.pending_cloud and not self.closing:
@@ -964,12 +966,15 @@ class StudioWindow(QMainWindow):
 
     def _load_pending_cloud(self):
         path = self._pending_queue_file()
+        self._loaded_armed = False
         if not path.is_file():
             return []
         try:
             data = json.loads(path.read_text(encoding='utf-8-sig'))
             items = data.get('items', []) if isinstance(data, dict) else []
-            return [item for item in items if isinstance(item, dict) and item.get('raw')]
+            cleaned = [item for item in items if isinstance(item, dict) and item.get('raw')]
+            self._loaded_armed = bool(data.get('armed', True)) if cleaned else False
+            return cleaned
         except (OSError, json.JSONDecodeError, TypeError, ValueError):
             return []
 
@@ -981,7 +986,10 @@ class StudioWindow(QMainWindow):
                 path.unlink(missing_ok=True)
                 return
             temp = path.with_suffix('.tmp')
-            temp.write_text(json.dumps({'items': self.pending_cloud}, ensure_ascii=False, indent=2), encoding='utf-8')
+            temp.write_text(json.dumps({
+                'armed': bool(self.queue_armed),
+                'items': self.pending_cloud,
+            }, ensure_ascii=False, indent=2), encoding='utf-8')
             temp.replace(path)
         except OSError:
             pass
@@ -1074,8 +1082,8 @@ class StudioWindow(QMainWindow):
         if entry is None:
             return
         self.pending_cloud.append(entry)
-        self._save_pending_cloud()
         self.queue_armed = True
+        self._save_pending_cloud()
         self.cloud_json_box.clear()
         if not self.producing():
             self.start_next_queued_cloud_batch()
@@ -1243,6 +1251,8 @@ class StudioWindow(QMainWindow):
 
     def pause_active(self):
         self.queue_armed = False
+        self._save_pending_cloud()
+        self._update_cloud_queue_ui()
         if self.running_batch():
             pause(self.running_batch())
             self.note_activity('Pause requested. The current step finishes and saves first.')
@@ -1570,6 +1580,8 @@ class StudioWindow(QMainWindow):
 
     def pause_batch(self):
         self.queue_armed = False
+        self._save_pending_cloud()
+        self._update_cloud_queue_ui()
         batch = self.running_batch() or self.queue_batch()
         if batch:
             pause(batch)

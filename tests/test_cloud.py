@@ -314,10 +314,11 @@ class CloudHybridTest(unittest.TestCase):
             win.cloud_queue_btn.setText.assert_called_with('Queue After Current')
             win.cloud_stage_btn.setEnabled.assert_called_with(False)
 
-            # 2. Persistence round-trip
+            # 2. Persistence round-trip (including armed=True across Studio restarts)
             reloaded = win._load_pending_cloud()
             self.assertEqual(len(reloaded), 1)
             self.assertEqual(reloaded[0]['count'], 1)
+            self.assertTrue(win._loaded_armed)
 
             # 3. Once the active batch completes, start_next_queued_cloud_batch pops & starts it
             is_busy = False
@@ -328,7 +329,7 @@ class CloudHybridTest(unittest.TestCase):
             self.assertEqual(win._load_pending_cloud(), [])
             runner.assert_called_once()
 
-            # 4. Pausing disarms auto-start
+            # 4. Pausing disarms auto-start & persists armed=False to disk
             is_busy = True
             win.queue_cloud_paste()
             self.assertTrue(win.queue_armed)
@@ -336,6 +337,29 @@ class CloudHybridTest(unittest.TestCase):
             win.cancel_download = mock.Mock()
             win.pause_active()
             self.assertFalse(win.queue_armed)
+            win._load_pending_cloud()
+            self.assertFalse(win._loaded_armed)
+
+            # 5. CLI drain_cloud_queue waits for active worker and pops/runs armed batches
+            import cloud_story as cs_mod
+            import publishing as pub_mod
+            import shortforge
+            import studio as st_mod
+
+            win.clear_queued_cloud_batches()
+            win.queue_cloud_paste()  # re-arm with 1 entry in pending_queue.json
+            with mock.patch.object(shortforge, 'HOME', Path(tmp)), \
+                 mock.patch.object(shortforge, 'running_worker', side_effect=[{'batch': 'prev1'}, None]), \
+                 mock.patch.object(shortforge, 'jobs', return_value=[{'status': 'approved'}]), \
+                 mock.patch.object(cs_mod, 'enqueue_cloud_batch', return_value=('nextb1', 1)) as enq, \
+                 mock.patch.object(shortforge, 'run_batch', return_value=[{'id': 'j1', 'status': 'review'}]) as rb, \
+                 mock.patch.object(pub_mod, 'prepare_batch') as prep, \
+                 mock.patch('time.sleep'):
+                shortforge.drain_cloud_queue(wait_active=True, notify=lambda *_: None)
+            enq.assert_called_once()
+            rb.assert_called_once()
+            prep.assert_called_once()
+            self.assertEqual(win._load_pending_cloud(), [])
 
 
 if __name__ == '__main__':

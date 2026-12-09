@@ -10,7 +10,10 @@ import sys
 
 from media import HOME, PRESETS, configure_soundtrack, read_json, tool
 from story import BATCH_SIZES, DEFAULT_MODEL, DEFAULT_SECONDS, MODES, WORLDS, Episode, ollama
-from studio import adopt_pilots, brand_drafts, enqueue, export, get_job, jobs, pause, review, revise, run_batch, worker_lock
+from studio import (
+    adopt_pilots, brand_drafts, enqueue, export, get_job, jobs, pause, review, revise, run_batch, running_worker,
+    worker_lock,
+)
 
 
 def doctor():
@@ -43,6 +46,68 @@ def doctor():
             print(machine.stdout.strip())
         except (OSError, subprocess.SubprocessError):
             print('Windows hardware counters unavailable.')
+
+
+def drain_cloud_queue(wait_active=False, notify=print):
+    """Wait for any currently running production worker, then sequentially run queued Cloud JSON batches."""
+    import time
+
+    from cloud_story import enqueue_cloud_batch
+    from publishing import prepare_batch
+
+    queue_file = HOME / 'cloud_batches' / 'pending_queue.json'
+    active_batch = None
+    execution_state = None
+    if os.name == 'nt':
+        from ctypes import windll
+
+        execution_state = windll.kernel32.SetThreadExecutionState
+        execution_state(0x80000001)
+    try:
+        if wait_active:
+            seen = running_worker()
+            if seen:
+                active_batch = seen.get('batch')
+                notify(f'Waiting for active batch {active_batch or ""} to finish before starting queued Cloud batches...'.strip())
+                while running_worker() is not None:
+                    time.sleep(5)
+                time.sleep(3)
+                if active_batch and any(row['status'] == 'paused' for row in jobs(active_batch)):
+                    notify(f'Active batch {active_batch} was paused; leaving pending Cloud queue untouched.')
+                    return 0
+        while queue_file.is_file():
+            try:
+                data = json.loads(queue_file.read_text(encoding='utf-8-sig'))
+            except (OSError, json.JSONDecodeError, TypeError, ValueError):
+                break
+            items = [item for item in (data.get('items') or []) if isinstance(item, dict) and item.get('raw')] if isinstance(data, dict) else []
+            if not items or not bool(data.get('armed', True)):
+                break
+            entry = items.pop(0)
+            if items:
+                temp = queue_file.with_suffix('.tmp')
+                temp.write_text(json.dumps({'armed': True, 'items': items}, ensure_ascii=False, indent=2), encoding='utf-8')
+                temp.replace(queue_file)
+            else:
+                queue_file.unlink(missing_ok=True)
+            notify(f'Auto-starting queued Cloud batch ({entry.get("count", "?")} videos: {entry.get("first_title", "")})')
+            batch, count = enqueue_cloud_batch(
+                entry['raw'],
+                mode='block_story',
+                preset=entry.get('preset') or 'balanced',
+                seconds=int(entry.get('seconds') or DEFAULT_SECONDS),
+                encoder=entry.get('encoder') or 'amf',
+                notify=notify,
+            )
+            result = run_batch(batch, max_minutes=entry.get('minutes') or None, notify=notify)
+            finished = [row['id'] for row in result if row['status'] in ('review', 'approved')]
+            if finished:
+                prepare_batch(batch, finished)
+            notify(f'Finished queued Cloud batch {batch} ({len(finished)}/{count} ready for review)')
+    finally:
+        if execution_state:
+            execution_state(0x80000000)
+    return 0
 
 
 def main():
@@ -113,6 +178,8 @@ def main():
     cloud.add_argument('--preset', choices=tuple(PRESETS), default='balanced')
     cloud.add_argument('--encoder', choices=('cpu', 'amf'), default='amf')
     cloud.add_argument('--render', action='store_true', help='Start RX 9070 XT rendering right after import')
+    cqueue = sub.add_parser('run-cloud-queue', help='Run queued Cloud JSON batches sequentially after any active batch')
+    cqueue.add_argument('--wait-active', action='store_true', help='Wait for the active worker to finish first')
 
     look = sub.add_parser('preview', help='Render one still per shot of a saved plan, with its narration, fast')
     look.add_argument('job')
@@ -201,6 +268,8 @@ def main():
             if args.render:
                 result = run_batch(batch, notify=print)
                 return int(any(row['status'] == 'failed' for row in result))
+        elif args.action == 'run-cloud-queue':
+            return drain_cloud_queue(wait_active=args.wait_active, notify=print)
         elif args.action == 'pause':
             pause(args.batch)
         elif args.action == 'review':
