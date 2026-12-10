@@ -42,7 +42,7 @@ def make_cube(path):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--godot',required=True)
+    parser.add_argument('--preset',default='preview',choices=('preview','fast','balanced','premium'))
     args=parser.parse_args()
     from asset_library import register
     with TemporaryDirectory(prefix='shortforge-asset-smoke-') as temp:
@@ -64,7 +64,7 @@ def main():
         env['SHORTFORGE_ASSET_LIBRARY']=str(library)
         subprocess.run([sys.executable,str(ROOT/'render_spike.py'),str(sample),
                         '--timing',str(ROOT/'tests/fixtures/manifest-v2-porch-timing.json'),
-                        '--godot',args.godot],env=env,cwd=ROOT,check=True,timeout=1800)
+                        '--preset',args.preset],env=env,cwd=ROOT,check=True,timeout=1800)
 
 
 if __name__=='__main__':

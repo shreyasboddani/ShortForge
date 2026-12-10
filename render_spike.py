@@ -1,89 +1,64 @@
-"""Isolated, local-only Godot manifest render spike (no publishing or queue writes)."""
+"""Local isolated strict Blender visual and voice smoke. Never enqueue or publish."""
 import argparse
 import json
-import subprocess
+import shutil
 from pathlib import Path
+from tempfile import mkdtemp
 
 from shot_manifest import CloudManifestV2, Word, compile_timeline
 
 
 def main():
-    from media import HOME, ROOT, tool
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('manifest', type=Path)
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument('--timing', type=Path, help='JSON object with measured words and audio_seconds (fixture is synthetic)')
-    mode.add_argument('--voice', action='store_true', help='Use real TTS, strict Whisper alignment, captions and technical QA')
-    parser.add_argument('--audio', type=Path, help='Optional matching WAV')
-    parser.add_argument('--vision', action='store_true', help='With --voice, also run local per-shot vision review')
-    parser.add_argument('--godot', required=True, help='Godot 4 executable path')
-    args = parser.parse_args()
-    manifest = CloudManifestV2.model_validate_json(args.manifest.read_text(encoding='utf-8'))
+    from media import HOME,ROOT,Limits,command,gpu_args,tool,render_episode,save_json
+    from render_backend import compile_cloud_manifest,prepared_beat
+    from asset_library import ids_for_shot,resolve
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('manifest',type=Path)
+    mode=p.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--timing',type=Path)
+    mode.add_argument('--voice',action='store_true')
+    p.add_argument('--vision',action='store_true')
+    p.add_argument('--stills',action='store_true',help='One representative frame per beat, geometry only')
+    p.add_argument('--preset',choices=('preview','fast','balanced','premium'),default='preview')
+    args=p.parse_args()
+    if args.stills and args.voice:p.error('--stills requires --timing')
+    if args.vision and not args.voice:p.error('--vision requires --voice')
+    manifest=CloudManifestV2.model_validate_json(args.manifest.read_text(encoding='utf-8'))
+    base=HOME/'render-spikes';base.mkdir(parents=True,exist_ok=True)
+    out=Path(mkdtemp(prefix='strict-blender-',dir=base));limits=Limits(1800)
     if args.voice:
-        import os
-        from tempfile import mkdtemp
-        from godot_backend import compile_cloud_manifest
-        from media import Limits, render_episode
-        os.environ['SHORTFORGE_GODOT'] = str(Path(args.godot).resolve())
-        parent = HOME / 'render-spikes'
-        parent.mkdir(parents=True, exist_ok=True)
-        out = Path(mkdtemp(prefix='godot-voice-', dir=parent))
-        episode, _ = compile_cloud_manifest(manifest, 'block_story', 120, (), 'coast')
-        render_episode(episode, out, 'balanced', 'cpu', Limits(1800), print)
+        episode,_=compile_cloud_manifest(manifest,'block_story',120,(),'coast')
+        render_episode(episode,out,args.preset,'cpu',limits,print)
         if args.vision:
-            from checks import check_manifest_stills, _unload_vision_model
-            from studio import local_writer
-            limits = Limits(900)
-            with local_writer(limits):
-                try:
-                    checked, _ = check_manifest_stills(manifest, out, limits, print)
-                    print(f"Still-match estimate: {checked['visual_accuracy']}%")
-                finally:
-                    _unload_vision_model()
-        print(out / 'episode.mp4')
-        return
-    if args.vision:
-        parser.error('--vision requires --voice')
-    alignment = json.loads(args.timing.read_text(encoding='utf-8'))
-    words = [Word.model_validate(w) for w in alignment['words']]
-    timed = compile_timeline(manifest, words, audio_seconds=alignment['audio_seconds'])
-    if args.audio and not args.audio.is_file():
-        raise FileNotFoundError(args.audio)
-    from tempfile import mkdtemp
-    parent = HOME / 'render-spikes'
-    parent.mkdir(parents=True, exist_ok=True)
-    out = Path(mkdtemp(prefix='godot-', dir=parent))
-    payload = out / 'timeline.json'
-    from godot_backend import prepared_beat
-    from asset_library import ids_for_shot, resolve
-    assets = resolve({asset for b in timed for asset in ids_for_shot(manifest,b.beat)})
-    payload.write_text(json.dumps({'manifest': manifest.model_dump(mode='json'),
-                                   'timeline': [prepared_beat(manifest, b) for b in timed], 'assets': assets},
-                                  indent=2), encoding='utf-8')
-    frame_count = timed[-1].end_frame
-    with (out / 'godot.log').open('w', encoding='utf-8') as log:
-        subprocess.run([str(Path(args.godot).resolve()), '--path', str(ROOT / 'godot'),
-                        '--resolution', '1080x1920', '--write-movie', str(out / 'frame.png'), '--fixed-fps', '30',
-                        '--disable-vsync', '--quit-after', str(frame_count), '--', str(payload)],
-                       stdout=log, stderr=subprocess.STDOUT, check=True, timeout=1800)
-    if any(marker in (out / 'godot.log').read_text(encoding='utf-8', errors='replace') for marker in ('SCRIPT ERROR', 'Parse Error', 'ERROR: Failed to load script')):
-        raise RuntimeError(f'Godot script error: {out / "godot.log"}')
-    diagnostics = out / 'godot-diagnostics.json'
-    if not diagnostics.is_file() or json.loads(diagnostics.read_text(encoding='utf-8')).get('frames') != frame_count:
-        raise RuntimeError(f'Godot diagnostics missing or frame count mismatch: {out}')
-    frames = sorted(out.glob('frame[0-9]*.png'))
-    if len(frames) != frame_count:
-        raise RuntimeError(f'Expected {frame_count} frames, found {len(frames)} in {out}')
-    cmd = [tool('ffmpeg'), '-hide_banner', '-v', 'error', '-framerate', '30',
-           '-start_number', str(int(frames[0].stem[5:])), '-i', str(out / 'frame%08d.png')]
-    if args.audio:
-        cmd += ['-i', str(args.audio.resolve()), '-map', '0:v:0', '-map', '1:a:0',
-                '-c:a', 'aac', '-af', 'apad', '-shortest']
-    cmd += ['-frames:v', str(frame_count), '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
-            str(out / 'preview.mp4')]
-    subprocess.run(cmd, check=True, timeout=1800)
-    print(out / 'preview.mp4')
+            from checks import check_manifest_stills
+            check_manifest_stills(manifest,out,limits,print)
+        print(out/'episode.mp4');return
+    alignment=json.loads(args.timing.read_text(encoding='utf-8'))
+    timed=compile_timeline(manifest,[Word.model_validate(w) for w in alignment['words']],audio_seconds=alignment['audio_seconds'])
+    from media import PRESETS
+    width,height,samples=PRESETS[args.preset]
+    all_frames=out/'frames';all_frames.mkdir()
+    current=1
+    for i,b in enumerate(timed):
+        folder=out/f'shot-{i+1:02}';folder.mkdir()
+        count=b.end_frame-b.start_frame
+        pick=max(1,count//2)
+        payload={'manifest':manifest.model_dump(mode='json'),'timed':prepared_beat(manifest,b),
+                 'assets':resolve(ids_for_shot(manifest,b.beat)),'width':width,'height':height,
+                 'samples':samples,'start':pick if args.stills else 1,'end':pick if args.stills else count,'output':str(folder)}
+        job=folder/'job.json';save_json(job,payload)
+        command([tool('blender'),*gpu_args(),'-b','-t','8','--python-exit-code','1','-P',ROOT/'blender/strict.py','--',job],limits,logfile=folder/'render.log')
+        frames=sorted(folder.glob('frame-*.jpg'))
+        if len(frames)!=(1 if args.stills else count):raise RuntimeError(f'Wrong frame count: {folder}')
+        for image in frames:
+            shutil.copyfile(image,all_frames/f'frame-{current:04}.jpg');current+=1
+        print(folder,flush=True)
+    if args.stills:
+        print(all_frames);return
+    command([tool('ffmpeg'),'-hide_banner','-v','error','-framerate','30','-i',all_frames/'frame-%04d.jpg',
+             '-c:v','libx264','-pix_fmt','yuv420p',out/'preview.mp4'],limits)
+    print(out/'preview.mp4')
 
 
-if __name__ == '__main__':
+if __name__=='__main__':
     main()

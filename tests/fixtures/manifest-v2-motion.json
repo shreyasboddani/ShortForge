@@ -10,66 +10,30 @@
       "name": "Mira",
       "body": "block avatar",
       "skin": "#d8a078",
-      "hair": [
-        {
-          "shape": "box",
-          "position": [
-            0,
-            0.38,
-            0
-          ],
-          "size": [
-            0.68,
-            0.22,
-            0.66
-          ],
-          "rotation_degrees": [
-            0,
-            0,
-            0
-          ],
-          "color": "#382b25"
-        }
-      ],
+      "hair": [],
       "face": "friendly eyes",
       "shirt": "#267ac4",
       "pants": "#26384b",
       "shoes": "#fafafa",
-      "accessories": []
+      "accessories": [],
+      "hair_style": "ponytail",
+      "hair_color": "#382b25"
     },
     {
       "id": "leo",
       "name": "Leo",
       "body": "block avatar",
       "skin": "#a87354",
-      "hair": [
-        {
-          "shape": "box",
-          "position": [
-            0,
-            0.34,
-            0
-          ],
-          "size": [
-            0.62,
-            0.2,
-            0.6
-          ],
-          "rotation_degrees": [
-            0,
-            0,
-            0
-          ],
-          "color": "#222033"
-        }
-      ],
+      "hair": [],
       "face": "friendly eyes",
       "shirt": "#e58b37",
       "pants": "#293048",
       "shoes": "#fafafa",
       "accessories": [],
       "eye_color": "#384a3d",
-      "head_scale": 1.04
+      "head_scale": 1.04,
+      "hair_style": "swept",
+      "hair_color": "#222033"
     }
   ],
   "sets": [

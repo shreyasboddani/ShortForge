@@ -10,32 +10,14 @@
       "name": "Mira",
       "body": "block avatar",
       "skin": "#d8a078",
-      "hair": [
-        {
-          "shape": "box",
-          "position": [
-            0,
-            0.38,
-            0
-          ],
-          "size": [
-            0.68,
-            0.22,
-            0.66
-          ],
-          "rotation_degrees": [
-            0,
-            0,
-            0
-          ],
-          "color": "#382b25"
-        }
-      ],
+      "hair": [],
       "face": "friendly eyes",
       "shirt": "#267ac4",
       "pants": "#26384b",
       "shoes": "#fafafa",
-      "accessories": []
+      "accessories": [],
+      "hair_style": "ponytail",
+      "hair_color": "#382b25"
     }
   ],
   "sets": [

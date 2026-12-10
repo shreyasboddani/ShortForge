@@ -15,7 +15,7 @@ class Strict(BaseModel):
 
 
 class Piece(Strict):
-    shape: Literal['box', 'sphere', 'cylinder', 'cone', 'capsule', 'torus', 'asset', 'kit']
+    shape: Literal['box', 'sphere', 'cylinder', 'cone', 'capsule', 'torus', 'asset', 'kit', 'roblox_asset']
     position: Vec
     size: Vec
     rotation_degrees: Vec
@@ -25,6 +25,7 @@ class Piece(Strict):
     emission: Annotated[float, Field(ge=0, le=4)] = 0.0
     asset_id: ID | None = None
     kit_id: ID | None = None
+    roblox_asset_id: ID | None = None
     kit_color: Literal['white','cream','gray','black','red','orange','yellow','green','teal','blue','navy','purple','pink','brown','wood','gold'] = 'wood'
     kit_text: str = ''
     solid: bool = False
@@ -39,7 +40,9 @@ class Piece(Strict):
             from native_kit import NATIVE_KIT
             if self.kit_id not in NATIVE_KIT:
                 raise ValueError(f'unknown native kit ID: {self.kit_id}')
-        if self.shape in ('kit','asset') and self.solid:
+        if (self.shape == 'roblox_asset') != (self.roblox_asset_id is not None):
+            raise ValueError('roblox_asset shape requires an exact approved Studio template ID')
+        if self.shape in ('kit','asset','roblox_asset') and self.solid:
             raise ValueError('kit/asset solids require explicit collision_boxes')
         if min(self.size) <= 0:
             raise ValueError('piece size must be positive')
@@ -67,6 +70,7 @@ class Avatar(Strict):
     roblox_pants_id: Annotated[int, Field(gt=0)] | None = None
     roblox_face_id: Annotated[int, Field(gt=0)] | None = None
     roblox_hair_id: Annotated[int, Field(gt=0)] | None = None
+    roblox_animation_ids: dict[Literal['idle','walk','run'], Annotated[int, Field(gt=0)]] = Field(default_factory=dict)
 
 
 class Object(Strict):
