@@ -1,4 +1,4 @@
-param([string]$GodotPath, [switch]$SkipVoice, [switch]$Vision, [switch]$SkipMotion, [string]$RhubarbPath)
+param([string]$GodotPath, [switch]$SkipVoice, [switch]$Vision, [switch]$SkipMotion, [string]$RhubarbPath, [switch]$SkipAsset)
 
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
@@ -69,6 +69,9 @@ try {
     Gate 'porch-geometry' $Py @('render_spike.py','tests/fixtures/manifest-v2-porch.json','--timing','tests/fixtures/manifest-v2-porch-timing.json','--godot',$GodotPath)
     if (-not $SkipMotion) {
         Gate 'motion-geometry' $Py @('render_spike.py','tests/fixtures/manifest-v2-motion.json','--timing','tests/fixtures/manifest-v2-motion-timing.json','--godot',$GodotPath)
+    }
+    if (-not $SkipAsset) {
+        Gate 'asset-geometry' $Py @('scripts/smoke_asset.py','--godot',$GodotPath)
     }
     if (-not $SkipVoice) {
         $VoiceArgs = @('render_spike.py','tests/fixtures/manifest-v2-porch.json','--voice','--godot',$GodotPath)

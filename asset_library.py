@@ -21,12 +21,14 @@ SOURCES = {
     'kenney': ('kenney.nl', 'https://kenney.nl/assets'),
     'polyhaven': ('polyhaven.com', 'https://polyhaven.com/models'),
     'quaternius': ('quaternius.com', 'https://quaternius.com/'),
+    'original': ('', 'Self-authored CC0 model'),
 }
 
 
 def home():
     from media import HOME
-    return HOME / 'asset-library'
+    override=os.getenv('SHORTFORGE_ASSET_LIBRARY')
+    return Path(override).expanduser().resolve() if override else HOME / 'asset-library'
 
 
 def _id(value):
@@ -86,6 +88,10 @@ def read_registry(root=None):
 def _source(provider,url):
     if provider not in SOURCES:
         raise ValueError('unsupported asset provider')
+    if provider=='original':
+        if not re.fullmatch(r'urn:shortforge:original:[a-z0-9_-]+',url):
+            raise ValueError('self-authored models need an explicit urn:shortforge:original:<id> source')
+        return url
     parsed=urlparse(url)
     domain=SOURCES[provider][0]
     if parsed.scheme!='https' or parsed.hostname not in (domain,'www.'+domain) or parsed.username or parsed.password:
@@ -218,7 +224,7 @@ def main():
     args=p.parse_args()
     if args.cmd=='search':
         result={'local':search_local(args.query),
-                'official_sources':{key:url for key,(_,url) in SOURCES.items()}}
+                'official_sources':{key:url for key,(_,url) in SOURCES.items() if key!='original'}}
         if args.online:
             result['online']=discover_polyhaven(args.query)
     else:

@@ -74,6 +74,16 @@ def glb(path, data):
 
 
 class AssetRegistryTests(unittest.TestCase):
+    def test_original_glb_smoke_fixture(self):
+        from scripts.smoke_asset import make_cube
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/'cube.glb'
+            make_cube(path)
+            self.assertGreater(validate_glb(path),100)
+            register('cube',path,'original','urn:shortforge:original:cube',root=root/'registry',confirm_cc0=True)
+            self.assertIn('cube',resolve(['cube'],root/'registry'))
+
     def test_approval_and_digest(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
