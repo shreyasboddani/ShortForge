@@ -13,6 +13,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scene import area, box, cone, decal_glyph, disk, ellipsoid, key, label, material, pivot, rod, torus
 from worlds import BUILDERS
+import rules
 from rules import MOVING, dress
 
 
@@ -1509,7 +1510,8 @@ def main(job):
             anchor = pivot(detail['name'], (side * (2.45 if back else 2.15), 1.54 if back else -1.35, 0))
             shape_design(anchor, detail, m, 1.14 if back else .68)
     cast_look = dict(job.get('cast_look') or {})
-    if b.get('featured') is not None:  # a townsperson the line is about, in the lead's spot
+    stranger = rules.featured_side(b) if b.get('featured') is not None else None
+    if stranger:  # a townsperson the line is about: in the lead's spot, or beside the lead in a two-shot
         looks = [{'silhouette': s, 'jacket': j}
                  for s in ('curls', 'cap', 'swept', 'long', 'beanie', 'ponytail', 'hood', 'bun', 'bob',
                            'mohawk', 'fedora', 'spiky')
@@ -1519,9 +1521,9 @@ def main(job):
         other = cast_look.get('right') or {}
         looks = [look for look in looks if look['jacket'] not in (lead.get('jacket'), other.get('jacket'))
                  and look['silhouette'] not in (lead.get('silhouette'), other.get('silhouette'))] or looks
-        cast_look['left'] = looks[(job['seed'] + 7 * job.get('index', 0)) % len(looks)]
-    actors = {side: rig(side, m, job['seed'] + (97 * job.get('index', 0) if side == 'left' and
-                                                 b.get('featured') is not None else 0), setting, cast_look.get(side))
+        cast_look[stranger] = looks[(job['seed'] + 7 * job.get('index', 0)) % len(looks)]
+    actors = {side: rig(side, m, job['seed'] + (97 * job.get('index', 0) if side == stranger else 0),
+                        setting, cast_look.get(side))
               for side in ('left', 'right') if b['cast'] in (side, 'both')}
     passenger = boat is not None and 'right' in actors and shot['action'] == 'wave'
     if passenger:

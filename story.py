@@ -212,7 +212,7 @@ class ArtDirection(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
     props: Annotated[list[StoryProp], Field(max_length=4)]
-    sets: Annotated[list[SetDetail], Field(max_length=24)]
+    sets: Annotated[list[SetDetail], Field(max_length=40)]  # one per set slot (MAX_SETS)
 
     @model_validator(mode='after')
     def unique_design(self):
@@ -1232,7 +1232,7 @@ def design_unseen_props_and_sets(model, hero_name, hero_looks, edit_looks, locat
                     sets_out.append(detail)
         except (AttributeError, KeyError, TypeError, ValueError, RuntimeError, OSError):
             break
-    return ArtDirection(props=props_out[:4], sets=sets_out[:24])
+    return ArtDirection(props=props_out[:4], sets=sets_out[:40])
 
 
 def design_flat_clue(name, appearance):

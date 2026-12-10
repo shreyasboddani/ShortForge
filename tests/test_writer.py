@@ -1,3 +1,4 @@
+import json
 import re
 import sys
 import tempfile
@@ -90,6 +91,17 @@ class WriterTest(unittest.TestCase):
         self.assertGreaterEqual(len(data['sets'][0]['pieces']), 3)
         self.assertNotEqual(data['cast_look']['left'], data['cast_look']['right'])
         writer.Production.model_validate(data)
+
+    def test_someone_elses_zero_keeps_my_number(self):
+        data = production()
+        data['rule'] = {'kind': 'label', 'left': {'text': '7', 'color': 'red'}, 'right': {'text': '0', 'color': 'green'},
+                        'crowd': {'text': '1', 'color': 'green'}, 'changed': None}
+        rule = 'A number counts heart shapes people split in two for you.'
+        kept = writer.sanitize_production(json.loads(json.dumps(data)), rule,
+                                          script='My big sister Jade has zero, so people trust her. My seven scares them.')
+        self.assertEqual(kept['rule']['left']['text'], '7')
+        zero = writer.sanitize_production(json.loads(json.dumps(data)), rule, script='My number is zero again today.')
+        self.assertEqual(zero['rule']['left']['text'], '0')
 
     def test_any_storyboard_becomes_a_valid_long_episode(self):
         beats = writer.split_beats(SCRIPT, 120)

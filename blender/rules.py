@@ -21,13 +21,18 @@ def glow(color, strength=6.0):
     return material(f'Rule glow {color}', GLOW[color], 0, .35, 0 if color == 'black' else strength)
 
 
+def featured_side(blocking):
+    """Where a featured townsperson stands: beside the lead in a two-shot, otherwise in the lead's spot."""
+    return 'right' if blocking.get('cast') == 'both' else 'left'
+
+
 def mark_for(rule, side, shot):
     """The mark one figure shows in this shot. A changed shot reveals the actor's hidden mark."""
     state = shot['blocking'].get('rule', 'shown')
     if state == 'hidden':
         return None
     featured = shot['blocking'].get('featured')
-    if featured and side == 'left':
+    if featured and side == featured_side(shot['blocking']):
         if rule.get('kind') in ('aura', 'trail') and featured.casefold() in GLOW:
             return {'text': '', 'color': featured.casefold()}
         if rule.get('kind') == 'label':
@@ -294,7 +299,7 @@ def dress(rig, m, job, actors, paths, camera):
     if kind:
         for side, actor in actors.items():
             mark = mark_for(rule, side, shot)
-            if side == 'left' and shot['blocking'].get('featured') is not None and rule.get('kind') == 'label':
+            if side == featured_side(shot['blocking']) and shot['blocking'].get('featured') is not None and rule.get('kind') == 'label':
                 mark = dict(rule.get('crowd') or {}, text=shot['blocking']['featured'] or (rule.get('crowd') or {}).get('text', ''))
             if kind == 'label':
                 head_mark(actor, mark, camera)

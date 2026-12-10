@@ -662,6 +662,8 @@ def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, 
                     shot['action'] = 'give'
                 elif PICK_RE.search(shot['text']) and shot['action'] in ('idle', 'look', 'ponder', 'nod'):
                     shot['action'] = 'pick_up'
+        if b.get('featured') is not None and b['cast'] == 'both' and shot['camera'] not in ('two', 'wide', 'low'):
+            shot['camera'] = 'two'  # a stranger beside me must be visible, not hidden behind my shoulder
         W.repair_shot(shot)
     return edit_index
 
@@ -1007,7 +1009,7 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
             base_key = slot_to_base.get(detail.location)
             targets = unique_slots.get(base_key, [detail.location]) if base_key else [detail.location]
             for target_slot in targets:
-                if len(expanded_sets) < 24 and all(s.location != target_slot for s in expanded_sets):
+                if len(expanded_sets) < 40 and all(s.location != target_slot for s in expanded_sets):
                     expanded_sets.append(detail.model_copy(update={'location': target_slot}))
         design = ArtDirection(props=raw_design.props[:4], sets=expanded_sets)
     else:

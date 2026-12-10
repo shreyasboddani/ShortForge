@@ -295,3 +295,10 @@ of quarter, global-illumination fast GI, 2 shadow rays, light clamping), `rain_s
 ground becomes wet asphalt with world-space puddle patches: near-mirror puddles, fine aggregate bump, darker tone;
 more and glossier puddles at night), `polished_floor` (interior tile/wood/stone/concrete floors get a sealed coat that
 reflects the room) and a compositor `vignette`. Measured on 7 Batch 06 stills: 28 s before, 30 s after.
+
+### Batch 06 review fixes (December 10, 2026)
+
+- **Head numbers:** `sanitize_production` reset the narrator's number to 0 whenever "my … zero" appeared within 40 characters ("My big sister Jade has zero"). Five of 20 Batch 06 videos showed 0 instead of 40, 4, 7, 9 or 12. It now only fires on the narrator's own zero ("my number is zero", "I have zero", "my zero").
+- **Bystanders:** a line like "a student notices my seven" used to show only the narrator. `STRANGER` (a determiner plus a townsperson noun, never "I was a kid") now puts the stranger beside the lead (`cast='both'` plus `featured`, wearing the town's crowd mark) in a forced two-shot. `blender/rules.featured_side` places a featured stranger on the right in two-shots and in the lead's spot otherwise. Lines with "we" or he/she still skip strangers, because only two people can stand in the shot.
+- **Set art coverage:** sculpted focal pieces were capped at 24 set slots, while cloud stories use about 36, so the endings lost them. The cap is now 40 (`MAX_SETS`). The local art model still skips some places, so a video can still have scenes without a focal piece.
+- **Known limits:** the action vocabulary cannot show story-specific verbs ("breaks a cookie"), and exterior backdrops look alike (a `plaza` exterior shows city towers).

@@ -327,10 +327,12 @@ class CloudHybridTest(unittest.TestCase):
         # Opening townsperson with 'thirty' extracts 30 cleanly
         crosswalk_feat = [sh.blocking.featured for sh in ep.shots if 'thirty' in sh.text.lower()]
         self.assertEqual(crosswalk_feat, ['30'])
-        # Post-exception 'One woman points at my joke card' must NEVER assign featured='1'
+        # Post-exception 'One woman points at my joke card' must NEVER assign featured='1': she stands beside me
+        # wearing the town's mark, not a number read from the line
         woman_shots = [sh for sh in ep.shots if 'one woman' in sh.text.lower()]
         self.assertTrue(woman_shots)
-        self.assertIsNone(woman_shots[0].blocking.featured)
+        self.assertEqual(woman_shots[0].blocking.featured, '3')
+        self.assertEqual(woman_shots[0].blocking.cast, 'both')
 
     def test_cloud_batch_queue_runs_after_active_batch(self):
         import desktop

@@ -2038,7 +2038,7 @@ def sanitize_production(data, rule_text='', script='', premise=None):
         ct = rule['crowd'].get('text', '')
         lt = rule['left'].get('text', '')
         low_script = str(script or '').casefold()
-        if script and re.search(r'\bmy\b[^.!?]{0,40}\b(?:zero|bare|blank|empty)\b|\bstarted at zero\b', low_script):
+        if script and re.search(r"\bmy (?:own )?(?:number|count|mark|score|label)(?: (?:is|was|stays|stayed|reads|read|shows|showed|says|said))? (?:still |a |at )?(?:zero|bare|blank|empty)\b|\bi(?: have|'ve| had| got) (?:a )?(?:zero|blank)\b|\bmy zero\b|\bi started at zero\b", low_script):
             rule['left']['text'] = '0'
         elif lt and not re.search(r'\d|[%?+-]', lt) and lt.casefold() not in low_script:
             rule['left']['text'] = '0'
@@ -2514,6 +2514,12 @@ LINE_PIECES = (
 )
 
 
+# a bystander introduced with a determiner ("a kid", "the cashier", "another customer"), never "I was a kid"
+STRANGER = re.compile(r"(?<!\bwas )(?<!\bam )(?<!\bwere )(?<!\bbe )(?<!\bbeing )(?<!\blike )(?<!\bas )(?<!\bstill )\b(?:a|an|the|another|one|some|this|that|every|each)\s+(?:[a-z]+\s+)?(?:neighbou?r|baker|teacher|"
+                      r"driver|firefighter|officer|mayor|doctor|nurse|mail carrier|grocer|coach|cashier|shopkeeper|farmer|"
+                      r"guard|librarian|janitor|chef|cook|waiter|waitress|clerk|vendor|merchant|principal|elder|stranger|"
+                      r"passenger|customer|client|child|student|worker|artist|musician|barista|commuter|passerby|"
+                      r"pedestrian|jogger|rider|cyclist|skater|teen|teenager|kid|girl|boy|man|woman|lady|guy)\b", re.I)
 OTHER_PRONOUN = re.compile(r"\b(?:he|him|his|she|her|hers)\b", re.I)
 WE = re.compile(r"\b(?:we|us|our)\b", re.I)
 HANDS_WITHOUT_PROP = {'give': 'reach', 'pick_up': 'reach', 'set_down': 'reach', 'carry': 'look', 'press': 'reach', 'draw': 'reach'}
@@ -2704,11 +2710,14 @@ def match_lines(shots, production, prop_ready):
     noun_after_re = r'(?!\s+(?:of|person|people|kid|kids|boy|boys|girl|girls|man|men|woman|women|lady|guy|student|students|friend|friends|copy|copies|photo|photos|picture|pictures|paper|papers|minute|minutes|hour|hours|day|days|week|weeks|month|months|year|years|step|steps|row|rows|seat|seats|ticket|tickets|tray|trays|table|tables|bag|bags|request|requests|try|tries|time|times|other|more)\b)'
     for i, shot in enumerate(shots[1:], 1):
         text, b = plain(shot['text']), shot['blocking']
-        if i >= exception and (NARRATOR.search(text) or WE.search(text) or OTHER_PRONOUN.search(text)):
-            continue
         if other_re.search(text) or not TOWNSPERSON.search(text):
             continue
-        if i >= exception and not rule_cue_re.search(text):
+        # "a student notices my seven": the stranger stands beside me instead of the line showing only me
+        beside_me = bool(i >= exception and NARRATOR.search(text) and STRANGER.search(text)
+                         and not (WE.search(text) or OTHER_PRONOUN.search(text)))
+        if i >= exception and not beside_me and (NARRATOR.search(text) or WE.search(text) or OTHER_PRONOUN.search(text)):
+            continue
+        if i >= exception and not beside_me and not (rule_cue_re.search(text) or STRANGER.search(text)):
             continue
         quoted = re.search(r'["\']([A-Za-z0-9!?%+.-]{1,10})["\']', text)
         explicit_word = re.search(
@@ -2725,6 +2734,17 @@ def match_lines(shots, production, prop_ready):
         color_hit = COLOR_WORD_RE.search(text) if rule.kind in ('aura', 'trail') and GLOW_WORD_RE.search(text) else None
         color_mark = COLOR_ALIASES.get(color_hit[1].casefold(), '').upper() if color_hit else ''
         b['featured'] = (mark or color_mark or (rule.crowd.text if rule.kind == 'label' else ''))[:7].upper()
+        if beside_me:  # the stranger takes the second spot (see blender/rules.featured_side)
+            # a number in this line is usually mine ("notices my seven"), so the stranger wears the town's mark
+            b['featured'] = (color_mark or (rule.crowd.text if rule.kind == 'label' else ''))[:7].upper()
+            b['cast'] = 'both'
+            shot['actor'] = 'right' if STRANGER.match(text) or re.match(r'^\W*(?:at|in|on|by)\b[^,]{0,40},\s*(?:a|an|the|another|one)\b', text, re.I) else 'left'
+            shot['camera'] = 'two' if shot['camera'] in ('shoulder', 'insert', 'follow', 'left', 'right', 'overhead') else shot['camera']
+            b['crowd'] = 0
+            b['object'] = 'none'
+            if shot['action'] in ('give', 'pick_up', 'set_down', 'carry', 'press', 'draw'):
+                shot['action'] = 'look'
+            continue
         b['cast'], shot['actor'] = 'left', 'left'
         shot['camera'] = 'left' if shot['camera'] in ('shoulder', 'two', 'insert', 'follow') else shot['camera']
         in_set = next((s for s in production.sets if s.slot == b['location']), None)
@@ -3138,7 +3158,7 @@ def stage_story(model, mode, script, premise, production, seconds, history, budg
         design = None
     design = design or design_any_prop(production.hero_prop.name[:44], production.hero_prop.looks_like)
     if design:
-        design = ArtDirection(props=design.props[:4], sets=design.sets[:24])
+        design = ArtDirection(props=design.props[:4], sets=design.sets[:40])
     beats = split_beats(script, seconds)
     say(f'Breaking {len(beats)} lines into a scene list of {sets_wanted(beats)}+ sets')
     production = break_into_sets(model, beats, production, budget, anime, say)
