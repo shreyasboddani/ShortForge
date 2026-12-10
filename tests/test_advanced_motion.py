@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from asset_library import register, resolve, search_local, validate_glb
-from lip_sync import compile_mouth
+from lip_sync import compile_mouth, parse_rhubarb
 from motion_plan import route, segment_clear, gait, prepare_motion
 from shot_manifest import CloudManifestV2, Word, compile_timeline
 
@@ -46,6 +46,12 @@ class AdvancedMotionTests(unittest.TestCase):
         self.assertEqual(plan['0']['frames'][-1]['position'],m.beats[0].actions[0].end_position)
         for shot in timed:
             prepare_motion(m,shot)
+
+    def test_rhubarb_cue_validation_and_offset(self):
+        cues=parse_rhubarb({'mouthCues':[{'start':0,'end':.1,'value':'X'}, {'start':.1,'end':.4,'value':'D'}]},.4,.03)
+        self.assertEqual(cues,[[.03,.13,'X'],[.13,.43,'D']])
+        with self.assertRaises(ValueError):
+            parse_rhubarb({'mouthCues':[{'start':0,'end':.4,'value':'bad'}]},.4,.03)
 
     def test_visible_speaker_only_and_silence(self):
         m,timed=self.load('porch')

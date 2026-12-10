@@ -196,6 +196,9 @@ def shot_signature(episode, shot, index, preset, encoder):
             value.append(hashlib.sha256(source.read_bytes()).hexdigest())
         from asset_library import ids_for_shot, resolve
         value.append({key: item['sha256'] for key,item in resolve(ids_for_shot(manifest,beat)).items()})
+        if beat.speech:
+            from lip_sync import lip_signature
+            value.append(lip_signature())
         value.append(os.getenv('SHORTFORGE_GODOT', ''))
     if episode.cast_look:
         value.append(episode.cast_look.model_dump())
@@ -284,7 +287,7 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
         ready_audio.append((part, signature, metadata, old, subtitle_text, timeline))
     if episode.staging is not None:
         from godot_backend import write_sync_report
-        write_sync_report(episode.staging, [item[-1] for item in ready_audio], folder)
+        write_sync_report(episode.staging, [item[-1] for item in ready_audio], folder, limits)
     measured = sum(timeline['frames'] for *_, timeline in ready_audio) / FPS
     minimum_ratio = .90 if target_seconds and target_seconds >= 120 else .82
     if target_seconds and measured < max(MIN_SECONDS, minimum_ratio * target_seconds):

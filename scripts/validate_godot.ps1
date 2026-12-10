@@ -1,4 +1,4 @@
-param([string]$GodotPath, [switch]$SkipVoice, [switch]$Vision, [switch]$SkipMotion)
+param([string]$GodotPath, [switch]$SkipVoice, [switch]$Vision, [switch]$SkipMotion, [string]$RhubarbPath)
 
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
@@ -26,6 +26,10 @@ if (-not $GodotPath -or -not (Test-Path -LiteralPath $GodotPath -PathType Leaf))
 }
 $GodotPath = (Resolve-Path -LiteralPath $GodotPath).Path
 $env:SHORTFORGE_GODOT = $GodotPath
+if ($RhubarbPath) {
+    $env:SHORTFORGE_RHUBARB = (Resolve-Path -LiteralPath $RhubarbPath).Path
+    $env:SHORTFORGE_LIP_SYNC = 'rhubarb'
+}
 $Logs = Join-Path $Data ('validation/godot-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Force $Logs | Out-Null
 $Summary = Join-Path $Logs 'SUMMARY.txt'
@@ -54,6 +58,7 @@ try {
     Note "Godot: $GodotPath"
     Gate 'godot-version' $GodotPath @('--version')
     if (-not (Select-String -Path (Join-Path $Logs 'godot-version.log') -Pattern '^4\.' -Quiet)) { throw 'Expected Godot 4.x' }
+    if ($RhubarbPath) { Gate 'rhubarb-version' $env:SHORTFORGE_RHUBARB @('--version') }
     Gate 'python-source-audit' $Py @('scripts/audit_sources.py')
     $env:SHORTFORGE_HOME = Join-Path $Logs 'isolated-test-home'
     New-Item -ItemType Directory -Force $env:SHORTFORGE_HOME | Out-Null

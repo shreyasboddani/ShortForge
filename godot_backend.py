@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from shot_manifest import CloudManifestV2, TimedBeat, Word
 from motion_plan import prepare_motion
-from lip_sync import compile_mouth
+from lip_sync import compile_mouth, acoustic_mouth
 from asset_library import ids_for_shot, resolve
 
 
@@ -44,17 +44,19 @@ def timed_shot(beat, timeline):
     return TimedBeat(beat=beat, start_frame=0, end_frame=frames, words=words)
 
 
-def write_sync_report(manifest, timelines, folder):
+def write_sync_report(manifest, timelines, folder, limits=None):
     from media import save_json
     if len(manifest.beats) != len(timelines):
         raise ValueError('Missing audio for manifest beats')
     offset = 0
     rows = []
-    for beat, timeline in zip(manifest.beats, timelines):
+    for index, (beat, timeline) in enumerate(zip(manifest.beats, timelines)):
         timed = timed_shot(beat, timeline)
         # Preflight all routes and registered assets before any GPU shots start.
         plan = prepare_motion(manifest, timed)
-        mouth = compile_mouth(timed, timeline.get('energy'))
+        if limits is not None and beat.speech:
+            timeline['acoustic_mouth'] = acoustic_mouth(timed, folder / f'shot-{index+1:02}', index == 0, limits)
+        mouth = compile_mouth(timed, timeline.get('energy'), timeline.get('acoustic_mouth'))
         registered_assets = resolve(ids_for_shot(manifest,beat))
         rows.append(dict(id=beat.id, line=beat.text, start_frame=offset,
                          end_frame=offset + timed.end_frame, set=beat.set_id,
@@ -66,7 +68,7 @@ def write_sync_report(manifest, timelines, folder):
                                   for a in beat.actions],
                          expected=beat.model_dump(mode='json'),
                          motion_plan={k: {'start_frame': offset+v['start'], 'frames': len(v['frames'])} for k,v in plan.items()},
-                         lip_sync={'mode': 'word-aligned approximate visemes + measured voice energy',
+                         lip_sync={'mode': ('rhubarb acoustic visemes + measured word timing' if timeline.get('acoustic_mouth') is not None else 'word-aligned approximate visemes + voice energy') if beat.speech else 'voiceover; no visible speaker',
                                    'speakers': list(mouth), 'active_frames': {k: sum(bool(c[2]) for c in cues) for k,cues in mouth.items()}},
                          assets={k: {'sha256': v['sha256'], 'license': v['license'], 'source': v['source']} for k,v in registered_assets.items()}))
         offset += timed.end_frame
@@ -75,10 +77,10 @@ def write_sync_report(manifest, timelines, folder):
                                            'status': 'not yet visually verified'})
 
 
-def prepared_beat(manifest, timed, energy=None):
+def prepared_beat(manifest, timed, energy=None, acoustic_cues=None):
     payload = timed.model_dump(mode='json')
     payload['motion_frames'] = prepare_motion(manifest, timed)
-    payload['mouth_frames'] = compile_mouth(timed, energy)
+    payload['mouth_frames'] = compile_mouth(timed, energy, acoustic_cues)
     return payload
 
 
@@ -92,7 +94,7 @@ def render_shot_frames(manifest, index, timeline, part, width, height, limits):
         tmp = Path(temp)
         job = part / 'godot.json'
         save_json(job, {'manifest': manifest.model_dump(mode='json'),
-                        'timeline': [prepared_beat(manifest, timed, timeline.get('energy'))],
+                        'timeline': [prepared_beat(manifest, timed, timeline.get('energy'), timeline.get('acoustic_mouth'))],
                         'assets': resolve(ids_for_shot(manifest,timed.beat))})
         diagnostics = part / 'godot-diagnostics.json'
         diagnostics.unlink(missing_ok=True)
