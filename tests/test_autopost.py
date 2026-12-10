@@ -1,16 +1,9 @@
 import tempfile
 import unittest
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
 import autopost
-
-LOCAL = timezone(timedelta(hours=-5))
-
-
-def at(day, hour, minute=0):
-    return datetime(2026, 12, day, hour, minute, tzinfo=LOCAL)
 
 
 class AutopostTest(unittest.TestCase):
@@ -23,17 +16,6 @@ class AutopostTest(unittest.TestCase):
         self.state.stop()
         self.folder.cleanup()
 
-    def test_slots_are_spaced_and_stay_in_the_daytime_window(self):
-        self.assertEqual(autopost.next_slot(at(10, 10), [], 3), at(10, 10, 10))  # free now: right away
-        self.assertEqual(autopost.next_slot(at(10, 10), [at(10, 9)], 3), at(10, 12))
-        self.assertEqual(autopost.next_slot(at(10, 2), [], 3), at(10, 9))  # overnight finish waits for 9 AM
-        self.assertEqual(autopost.next_slot(at(10, 20), [at(10, 19)], 3), at(11, 9))  # past 9 PM: next morning
-        slots, now = [], at(9, 23, 30)
-        for _ in range(8):
-            slots.append(autopost.next_slot(now, slots, 3))
-        self.assertEqual([s.hour for s in slots], [9, 12, 15, 18, 21, 9, 12, 15])
-        self.assertTrue(all(b - a >= timedelta(hours=3) for a, b in zip(slots, slots[1:])))
-
     def test_disabled_batches_and_flagged_videos_are_never_posted(self):
         with mock.patch('publishing.upload_batch') as upload:
             self.assertIsNone(autopost.after_render('b1', 'j1', True, notify=lambda _: None))
@@ -42,23 +24,21 @@ class AutopostTest(unittest.TestCase):
         upload.assert_not_called()
         self.assertEqual(record['status'], 'held')
 
-    def test_ready_video_is_approved_and_scheduled_public_on_youtube_only(self):
-        autopost.enable('b1', made_for_kids=False, soundtrack_cleared=True, spacing_hours=3)
+    def test_ready_video_is_approved_and_posted_public_on_youtube_only(self):
+        autopost.enable('b1', made_for_kids=False, soundtrack_cleared=True)
         with mock.patch('publishing.upload_batch') as upload, mock.patch('studio.review') as review:
             first = autopost.after_render('b1', 'j1', True, notify=lambda _: None)
-            second = autopost.after_render('b1', 'j2', True, notify=lambda _: None)
+            autopost.after_render('b1', 'j2', True, notify=lambda _: None)
             again = autopost.after_render('b1', 'j1', True, notify=lambda _: None)
         self.assertEqual(upload.call_count, 2)  # j1 is not uploaded twice
         self.assertEqual(again, first)
         review.assert_any_call('j1', 'approved')
         for call in upload.call_args_list:
-            self.assertEqual(call.args[2], ('youtube',))
+            self.assertEqual(call.args[1:3], (call.args[1], ('youtube',)))
             self.assertIs(call.kwargs['lock'], False)
-        options = upload.call_args_list[1].args[3]
-        self.assertEqual(options.youtube_visibility, 'private')  # YouTube flips it public at publishAt
-        self.assertIsNotNone(options.youtube_start)
-        gap = datetime.fromisoformat(second['release']) - datetime.fromisoformat(first['release'])
-        self.assertGreaterEqual(gap, timedelta(hours=3))
+            options = call.args[3]
+            self.assertEqual(options.youtube_visibility, 'public')
+            self.assertIsNone(options.youtube_start)  # posted right away, not scheduled
 
     def test_upload_failure_is_recorded_and_does_not_raise(self):
         autopost.enable('b1', made_for_kids=False, soundtrack_cleared=True)
@@ -67,11 +47,25 @@ class AutopostTest(unittest.TestCase):
             record = autopost.after_render('b1', 'j1', True, notify=lambda _: None)
         self.assertEqual(record['status'], 'failed')
         self.assertIn('quota', record['note'])
-        self.assertEqual(autopost.load()['slots'], [])
 
-    def test_audience_must_be_known(self):
+    def test_only_real_defects_in_frame_notes_hold_a_video(self):
+        from studio import serious_frame_notes
+        noise = ['Shot 1: The character is visible, but the camera is at eye level rather than overhead as requested.',
+                 'Shot 1: The character is visible, but the framing is a medium shot. No issues found.',
+                 'Shot 20: The action of waving is not captured in the single frame.']
+        real = ['Shot 1: Missing visible cast. The character is cropped out of the frame.',
+                'Shot 2: The timer above his head is not visible.',
+                'Rendered-frame review unavailable. timed out']
+        self.assertEqual(serious_frame_notes(noise), [])
+        self.assertEqual(serious_frame_notes(real), real)
+
+    def test_posts_are_general_audience(self):
+        autopost.enable('b1', soundtrack_cleared=True)
+        with mock.patch('publishing.upload_batch') as upload, mock.patch('studio.review'):
+            autopost.after_render('b1', 'j1', True, notify=lambda _: None)
+        self.assertIs(upload.call_args.args[3].made_for_kids, False)
         with self.assertRaises(ValueError):
-            autopost.enable('b1', made_for_kids=None, soundtrack_cleared=True)
+            autopost.enable('b2', made_for_kids=True, soundtrack_cleared=True)
 
 
 if __name__ == '__main__':

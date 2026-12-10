@@ -6,6 +6,7 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -262,6 +263,17 @@ def history(skip=None):
             if path.exists():
                 past.append(Episode.model_validate(read_json(path)))
     return list(reversed(past))
+
+
+SERIOUS_FRAME_NOTE = re.compile(
+    r'crop|cut off|missing|not visible|not present|unreadable|illegible|wrong (?:prop|object|character|person|place)|'
+    r'blank|black frame|artifact|floating|hidden|blocked|obscured|unavailable', re.I)
+
+
+def serious_frame_notes(notes):
+    """Rendered-frame notes that name a real defect. The vision model also comments on camera height or framing
+    taste ("eye level rather than overhead", "No issues found"); those stay on the Review page but hold nothing."""
+    return [note for note in notes or [] if SERIOUS_FRAME_NOTE.search(note) and not re.search(r'\bno issues\b', note, re.I)]
 
 
 def review_video(episode, folder, limits):
@@ -568,7 +580,8 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                         editorial = production.get('ending_review') or {}
                         context = production.get('viewer_context')
                         still_notes = [note for note in production.get('stills_check', []) if 'still visible' in note]
-                        cautions = (frame_notes or still_notes or production.get('staging_audit') or
+                        audit = [note for note in production.get('staging_audit') or [] if 'is never mentioned' not in note]  # unused props are harmless
+                        cautions = (serious_frame_notes(frame_notes) or still_notes or audit or
                                     context is not None and not context.get('checked') or
                                     editorial.get('staging_issues') or editorial.get('clarity_issues') or
                                     not editorial.get('plot_resolves', True) or not editorial.get('result_is_staged', True))

@@ -901,21 +901,13 @@ class StudioWindow(QMainWindow):
         left.addStretch(1)
 
         import_card, right = card('2 · Upload or Paste ChatGPT JSON Output')
-        self.auto_youtube = QCheckBox('Auto-upload to YouTube as videos finish (public, spaced out)')
+        self.auto_youtube = QCheckBox('Auto-upload to YouTube as each video finishes (public, general audience)')
         self.auto_youtube.setToolTip(
-            'Each video that renders and passes every check is uploaded to YouTube only, then goes public at its own '
-            'time slot: spaced apart and only between 9 AM and 9 PM, so videos do not compete with each other. '
-            'YouTube releases them on schedule even if this PC sleeps. Videos with staging notes are held for you.')
+            'Each video that renders and passes every check is posted to YouTube only, public, as soon as it '
+            'finishes. Videos with staging notes are held for you to review.')
         self.auto_youtube.setChecked(self.settings.value('autoYouTube', False, type=bool))
         self.auto_youtube.toggled.connect(lambda on: self.settings.setValue('autoYouTube', on))
-        self.auto_youtube_spacing = QComboBox()
-        for hours in (2, 3, 4, 6):
-            self.auto_youtube_spacing.addItem(f'one every {hours} h', hours)
-        self.auto_youtube_spacing.setCurrentIndex(max(0, self.auto_youtube_spacing.findData(
-            self.settings.value('autoYouTubeSpacing', 3, type=int))))
-        self.auto_youtube_spacing.currentIndexChanged.connect(
-            lambda _: self.settings.setValue('autoYouTubeSpacing', self.auto_youtube_spacing.currentData()))
-        right.addLayout(layout_buttons(self.auto_youtube, self.auto_youtube_spacing))
+        right.addWidget(self.auto_youtube)
         self.cloud_stage_btn = button('Stage & Render Now', self.import_cloud_paste_and_render, True)
         self.cloud_queue_btn = button('Queue After Current', self.queue_cloud_paste)
         self.cloud_queue_btn.setToolTip(
@@ -1039,15 +1031,11 @@ class StudioWindow(QMainWindow):
         box = getattr(self, 'auto_youtube', None)
         if box is None or not box.isChecked():
             return None
-        audience = self.settings.value('youtubeAudience', '')
-        if audience not in ('kids', 'general'):
-            raise ValueError('Publish one video to YouTube from Review first so auto-upload knows the audience setting.')
         music = HOME / 'music/background.json'
         cleared = not music.is_file() or self.settings.value('clearedSoundtrack', '') == read_json(music)['sha256']
         if not cleared:
             raise ValueError('Confirm the soundtrack rights once in the Publish dialog before using auto-upload.')
-        return {'made_for_kids': audience == 'kids', 'soundtrack_cleared': True,
-                'spacing_hours': int(self.auto_youtube_spacing.currentData())}
+        return {'made_for_kids': False, 'soundtrack_cleared': True}  # general audience, never made for kids
 
     def _collect_cloud_entry(self):
         raw = self.cloud_json_box.toPlainText().strip()

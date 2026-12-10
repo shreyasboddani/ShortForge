@@ -1877,7 +1877,7 @@ COLOR_ALIASES = {
 }
 COLOR_WORD_RE = re.compile(r'\b(' + '|'.join(sorted(COLOR_ALIASES, key=len, reverse=True)) + r')\b', re.I)
 GLOW_WORD_RE = re.compile(r'\b(?:glow\w*|aura|halo|light\w*|flicker\w*|shine\w*|footprints?|footsteps?|'
-                          r'trails?|steps?|mark|color)\b', re.I)
+                          r'trails?|steps?|prints?|mark|color)\b', re.I)
 
 
 def _norm_rule_color(value, default='white'):
@@ -2477,7 +2477,7 @@ TOWNSPERSON = re.compile(r"\b(?:Mr|Mrs|Ms|Miss)\.? [A-Z][a-z]+|\b(?:neighbou?r|b
                          r"chef|cook|waiter|waitress|clerk|pilot|plumber|mechanic|vendor|merchant|principal|"
                          r"elder|stranger|beggar|passenger|customer|patient|client|child|student|worker|scientist|"
                          r"artist|musician|patron|barista|businessman|businesswoman|commuter|passerby|pedestrian|"
-                         r"jogger|teen|teenager|"
+                         r"jogger|rider|cyclist|biker|skater|teen|teenager|"
                          r"kid|girl|boy|man|woman|lady|guy|old \w+)\b|"
                          # a capitalised name's possessive ("Mia's"), never a contraction ("There's") or family word
                          r"\b(?!(?:there|that|here|what|where|who|everyone|everything|nobody|somebody|someone|"
@@ -2695,7 +2695,7 @@ def match_lines(shots, production, prop_ready):
     rule = production.rule
     exception = next((i for i, s in enumerate(shots) if NARRATOR.search(plain(s['text']))), len(shots))
     is_word_rule = rule.kind == 'label' and not re.search(r'\d', rule.crowd.text or '')
-    rule_cue_re = re.compile(r'\b(?:number|mark|tag|word|label|count|counter|score|badge|glow|aura|footprints?|trail|jumps?|ticks?|rises?|drops?|flashes?|reads?|says?)\b', re.I)
+    rule_cue_re = re.compile(r'\b(?:number|mark|tag|word|label|count|counter|score|badge|glow|aura|footprints?|prints?|trail|jumps?|ticks?|rises?|drops?|flashes?|reads?|says?)\b', re.I)
     num_pat = '|'.join(sorted(NUMBER_WORDS, key=len, reverse=True))
     bound_num_re = re.compile(
         rf'\b(?:number|mark|tag|count|counter|score|badge|reads?|says?|shows?|stamped|marked|hits?|jumps?(?:\s+to)?|drops?(?:\s+to)?|turns?(?:\s+into)?|at|of|is|was)\s+(?:a\s+|red\s+|gold\s+|green\s+|blue\s+|yellow\s+|black\s+|white\s+)?(\d{{1,3}}|{num_pat})\b',

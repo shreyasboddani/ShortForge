@@ -273,13 +273,17 @@ Second pass after watching batch 18b7acba8cd8 at 3 fps (2026-12-09):
 
 ### YouTube auto-upload (2026-12-09)
 
-`autopost.py` + the "Auto-upload to YouTube as videos finish" checkbox on the Cloud import card (persisted in
-QSettings, with a 2/3/4/6 h spacing picker). A batch opts in at import (`enqueue_cloud_batch(auto_youtube=...)`,
-stored in `%LOCALAPPDATA%\ShortForge\autopost.json`). After each video reaches review, `run_batch` calls
+`autopost.py` + the "Auto-upload to YouTube as each video finishes (public, general audience)" checkbox on the Cloud
+import card (persisted in QSettings). A batch opts in at import (`enqueue_cloud_batch(auto_youtube=...)`, stored in
+`%LOCALAPPDATA%\ShortForge\autopost.json`). After each video reaches review, `run_batch` calls
 `autopost.after_render`: videos with QA cautions, still-check "still visible" notes or a staging audit are held for
-manual review; clean ones are approved and uploaded to YouTube only (`upload_batch(..., lock=False)` because the
-queue holds the worker lock). Each gets the next slot on one shared timeline: at least `spacing_hours` after the
-last, only 09:00-21:00 local. A slot within 20 min goes public immediately; later slots upload private with
-`publishAt`, which YouTube flips to public on its own (works if the PC sleeps). Audience and soundtrack rights come
-from the last Publish dialog choices; auto-upload refuses to enable until those exist. Failures are recorded on the
-job and never stop rendering. Instagram and TikTok are never touched.
+manual review; clean ones are approved and posted to YouTube only, public immediately, not made for kids
+(`upload_batch(..., lock=False)` because the queue holds the worker lock). Render time spaces the posts out (the user
+rejected a 3-hour scheduled spacing). Soundtrack rights must have been confirmed once in the Publish dialog. Failures
+are recorded on the job and never stop rendering. Instagram and TikTok are never touched.
+What holds a video: QA failure, a "still visible" stills-check note, a staging-audit note other than an unused extra
+prop, or a rendered-frame note that names a real defect (`studio.serious_frame_notes`: cropped/missing/not
+visible/unreadable/artifact/floating/hidden/unavailable). The vision model's taste notes ("eye level rather than
+overhead", "No issues found") stay on the Review page but hold nothing; in batch 18b7 they would have held half the
+videos. The YouTube API's default 10k-unit daily quota may stop uploads part-way through a big batch; those jobs are
+marked failed in autopost.json and can be published from Review the next day.
