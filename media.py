@@ -609,8 +609,6 @@ def verify(path, probe, ff, limits, width, height, expected, words, durations):
 
 
 def preview_episode(episode, folder, limits, at=.45, size=(540, 960), samples=16, shots=None, progress=print):
-    if episode.staging is not None:
-        raise ValueError('Strict Blender drafts use their rendered frames and sync report; use render_spike.py for a local engine preview')
     """One still per shot, rendered in a single Blender session, on a sheet with each shot's narration.
 
     For judging the look and whether each frame shows its line, in minutes instead of a full render. No voice:
@@ -621,6 +619,8 @@ def preview_episode(episode, folder, limits, at=.45, size=(540, 960), samples=16
     folder.mkdir(parents=True, exist_ok=True)
     picks = [i for i in range(len(episode.shots)) if shots is None or i + 1 in shots]
     jobs, stills = [], []
+    if not picks:
+        raise ValueError('No shots selected for preview')
     for i in picks:
         shot = episode.shots[i]
         frames = max(45, round(len(shot.text.split()) / 3.72 * FPS) + round(shot.blocking.hold * FPS if shot.blocking
@@ -630,6 +630,24 @@ def preview_episode(episode, folder, limits, at=.45, size=(540, 960), samples=16
         part.mkdir(exist_ok=True)
         for stale in part.glob('frame-*.jpg'):
             stale.unlink()
+        if episode.staging is not None:
+            from shot_manifest import TimedBeat, Word
+            from render_backend import prepared_beat, validate_blender_manifest
+            from asset_library import ids_for_shot, resolve
+            validate_blender_manifest(episode.staging)
+            beat = episode.staging.beats[i]
+            tokens = beat.text.split()
+            # Synthetic timing is deliberately isolated from production audio/QA.
+            duration = frames / FPS
+            words = [Word(text=w, start=k*duration/len(tokens), end=(k+.90)*duration/len(tokens))
+                     for k,w in enumerate(tokens)]
+            timed = TimedBeat(beat=beat,start_frame=0,end_frame=frames,words=words)
+            jobs.append({'strict':True,'manifest':episode.staging.model_dump(mode='json'),
+                         'timed':prepared_beat(episode.staging,timed),
+                         'assets':resolve(ids_for_shot(episode.staging,beat)),
+                         'width':size[0],'height':size[1],'samples':samples,'start':frame,'end':frame,'output':str(part)})
+            stills.append((i,part/f'frame-{frame:04}.jpg'))
+            continue
         jobs.append({'width': size[0], 'height': size[1], 'samples': samples, 'start': frame, 'end': frame,
                      'frames': frames, 'energy': [0.0] * frames, 'setting': episode.setting, 'output': str(part),
                      'seed': episode.seed, 'first': i == 0, 'shot': shot.model_dump(),
@@ -664,7 +682,11 @@ def preview_episode(episode, folder, limits, at=.45, size=(540, 960), samples=16
         with Image.open(still) as image:
             sheet.paste(image.resize((w, h)), (x, y))
         shot = episode.shots[i]
-        head = f'{i + 1:02} {shot.camera} {shot.action} {shot.blocking.location if shot.blocking else ""}'
+        if episode.staging is not None:
+            beat=episode.staging.beats[i]
+            head=f'{i+1:02} {beat.camera.shot_type} {beat.set_id}'
+        else:
+            head = f'{i + 1:02} {shot.camera} {shot.action} {shot.blocking.location if shot.blocking else ""}'
         lines, line = [head], ''
         for word in shot.text.split():
             if len(line) + len(word) > 40:

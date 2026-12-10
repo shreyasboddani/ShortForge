@@ -25,3 +25,7 @@ Set the soundtrack in **Models & accounts** or with `./shortforge.ps1 soundtrack
 - An Apple Silicon setup can use Python 3.13, FFmpeg on PATH, Blender.app, and Ollama. The PowerShell installers and AMD AMF apply to Windows. Mac production has not been measured.
 
 See [current status](docs/BUILD_STATUS.md), [architecture](docs/ARCHITECTURE.md), [style guide](docs/CONTENT_STYLE_GUIDE.md), and [handoff](docs/HANDOFF.md).
+
+## Renderers
+
+The original Blender pipeline remains available. Strict cloud manifests now use the detailed native Blender rig and explicit staging. Godot is retired. A separate Roblox Studio R15 preview is available for comparison. Start with [local validation](docs/LOCAL_RENDER_AGENT.md) and [Studio preview](docs/ROBLOX_STUDIO_PREVIEW.md).

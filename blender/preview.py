@@ -16,4 +16,8 @@ if __name__ == '__main__':
     for number, job in enumerate(jobs, 1):
         print(f'PREVIEW {number}/{len(jobs)}', flush=True)
         kit._cache.clear()  # materials die with each factory reset
-        journey.main(job)
+        if job.get('strict'):
+            import strict
+            strict.main(job)
+        else:
+            journey.main(job)

@@ -1,81 +1,35 @@
-# Local agent: finish ShortForge Godot validation with minimal tokens
+# Local agent: validate native Blender and Roblox Studio, conserve tokens
 
-**State:** changes are committed to main; no Windows Godot render or complete unit suite has been run remotely. Do not claim a pass until the commands actually succeed. No published jobs, credentials, platform uploads, local database or existing renders should be modified. Keep Blender available. No new dependency downloads except official sources.
+Owner rejected Godot visuals. Godot is removed from main; do not spend time on it. New strict Blender renderer reuses the original detailed rig and environment kit. Studio is a separate R15 visual feasibility test, not an overnight renderer yet. Source changes committed remotely; no full tests or renders run there.
 
-## One command before reading source
+## First: Blender quality gate
 
-Open PowerShell at the ShortForge repository root. If the tree is clean, pull fast-forward only:
-
-```powershell
-git status --short
-git pull --ff-only origin main
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate_godot.ps1
-```
-
-If local edits exist, preserve them; do not reset, stash, or overwrite them without the owner. If Godot is not detected, pass the full path to the extracted Godot 4 console executable using `-GodotPath`. The script checks Downloads/Desktop and a few known tool directories; it does not scan the whole PC. It uses the existing ShortForge runtime Python. For a geometry-only smoke add `-SkipVoice`; for vision add `-Vision`. Do not run a 120-second batch before smoke tests.
-
-The script creates `%LOCALAPPDATA%\ShortForge\validation\godot-<timestamp>\SUMMARY.txt` and per-gate logs (or under SHORTFORGE_HOME), stops at the first failure, and prints the location. Read only SUMMARY and the tail of the failed gate. The unit suite gets an isolated data home; geometry and voice smoke write independent local render-spike folders. They never enqueue or publish. Do not dump environment variables, Windows Credential Manager or old job files.
-
-## Fix only concrete failures
-
-| Gate | First files to inspect |
-|---|---|
-| python-source-audit | Exact source path and line in log |
-| unit-tests | Named failing test and its implementation; preserve old behavior |
-| godot-parse | godot/director.gd, then godot/project.godot |
-| porch-geometry / motion-geometry | render_spike.py, Godot log/diagnostics; check output frame naming and resolution |
-| real-voice | sound.py align_strict / Voice.synthesize, godot_backend.py, media.py |
-| vision | checks.py check_manifest_stills, installed local Gemma vision capability |
-
-1. Start with the exact traceback or Godot parse error. Do not read all docs/files again unless necessary. Use small patches.
-2. Run the affected test alone, then full suite. Fix root causes; do not skip tests or weaken strict validation, measured alignment, frame checks or technical QA.
-3. Geometry preview outputs are printed by the scripts under render-spikes. Verify 1080x1920, 30 fps, contiguous frame sequence, correct scene, no clipping or unwanted labels. The second fixture exercises explicit walking, reaching, holding, multiple actors, labels, door rotation and keyhole POV. Its timing file is synthetic and does not test speech synchronization.
-4. Real-voice smoke must produce an MP4 with actual narration, captions, AAC audio, technical QA and sync report. If Whisper rejects a line, inspect the real token mismatch; do not replace with estimates. Try the installed local Kokoro preset (`$env:SHORTFORGE_VOICE='local_kokoro'`) to separate network voice issues. Keep offline fallback.
-5. Run one actual strict episode through the Cloud + Local workflow after the smoke tests and manual review pass. Start with one story, not a batch. Verify local review, no automatic publication, and all per-shot failures/unverified statuses in sync-report.json. Reopen ShortForge Studio and check Setup selection and saved Godot path.
-6. Benchmark wall time and peak working disk for the one episode. Only then consider larger unattended batches. GPU speed and locked-screen behavior are not yet measured.
-7. Save a short local summary with commit, tests, actual render paths, observed defects and benchmark. Commit only source/docs/test fixes, with clear messages. Do not push unless explicitly instructed by the owner.
-
-## Architecture map (avoid re-reading large legacy prompts)
-
-- shot_manifest.py: strict cloud schema v2; explicit IDs, geometry, cast, cameras, pose/action/prop/label timings. No free-text geometry guessing.
-- manifest_prompt.py: generates current schema prompt. Existing legacy prompts must stay for old Blender inputs.
-- cloud_story.py: parse/compile strict JSON; strict path makes internal Episode version 3. story.py validates it. Legacy Shot objects in v3 carry narration only.
-- godot_backend.py: measured timeline, per-shot Godot invocation, PNG count and diagnostics, JPEG conversion for existing compositor.
-- godot/director.gd: original block avatar joints, appearance, explicit action interpolation, gait, reach solver, labels/effects/prop transitions, POV camera, geometric diagnostics.
-- sound.py: TTS and strict measured alignment; media.py: independent audio cache, frame cache, captions, FFmpeg, QA.
-- checks.py: sampled local vision review, pass/fail/uncertain, authored alternate camera retry via studio.py.
-- desktop.py: Setup renderer preference and executable, actual manifest-based review table.
-- publishing.py: intentionally untouched. Approval remains mandatory.
-
-## Ready criteria
-
-All tests green; both geometry smoke videos manually inspected; one real voice smoke with no QA errors; one 120-second episode reviewed for exact visuals and audio; measured GPU/CPU wall time; no silent fallbacks, no unintended labels, no missed word events, no unexplained actor swaps. 95% sampled still-match is a target, not proof of motion accuracy. Premium avatar likeness, full collision/foot locking, lip sync and asset synthesis are not complete. Fix demonstrated issues first, not speculative rewrites. If an automated step fails, report the exact failing gate and log rather than spending tokens on unrelated files.
-
-## Latest advanced-render validation (read before editing)
-
-New modules: `motion_plan.py` routes around declared solid geometry and conservative actor footprints; it compiles world-space foot targets. `lip_sync.py` provides approximate mouth shapes, plus optional cached Rhubarb audio-derived cues. `asset_library.py` handles approved static GLB models and metadata discovery. `tests/test_advanced_motion.py` is the focused regression suite. Do not rebuild them from scratch.
-
-1. Run the validation script as written above. The new `asset-geometry` gate is fully offline and uses an isolated generated original GLB; no need to download a model. On failure, inspect `scripts/smoke_asset.py`, `asset_library.py` and `godot/director.gd`'s asset_piece.
-2. For the highest-quality lip sync, download the Windows release from the **official** Rhubarb project (https://github.com/DanielSWolf/rhubarb-lip-sync/releases), extract the complete folder beside Godot, and run:
+At repo root, check `git status --short`. Preserve user edits; if clean pull `git pull --ff-only origin main`. Read AGENTS.md. Reuse installed Blender, Python, FFmpeg, Ollama, Whisper, Kokoro. Run:
 
 ```powershell
-$Rhubarb = 'C:\Tools\Rhubarb\rhubarb.exe' # replace with actual path
-& $Rhubarb --version
-$env:SHORTFORGE_RHUBARB = $Rhubarb
-$env:SHORTFORGE_LIP_SYNC = 'rhubarb'
-[Environment]::SetEnvironmentVariable('SHORTFORGE_RHUBARB', $Rhubarb, 'User')
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate_godot.ps1 -RhubarbPath $Rhubarb -Vision
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate_renderers.ps1 -SkipMotion -SkipVoice -SkipAsset -FullHD
 ```
 
-Do not redownload other dependencies unnecessarily. If Rhubarb is unavailable, clearly report that the voice test used approximate visemes; do not claim phoneme-quality timing. Rhubarb needs its bundled resources. Use official downloads only. The smoke tests use synthetic timing for geometry, and real measured audio for the voice gate.
+This first runs source audit and isolated unit suite, then two full-HD native Blender stills. It prints a log folder under ShortForge data. Read SUMMARY.txt and only the failing log tail. Inspect the real JPGs **before rendering anything longer**. Confirm the detailed legacy Blender models are back, proportions/lighting/face are good, porch is visually coherent, no unrequested geometry. If the visual quality is worse than original, stop and record screenshots/description, exact failure and paths; do not rewrite the engine.
 
-3. The motion fixture must show a walk with planted stance feet and smooth swings, a reach making contact, held note and correct speaker mouth animation, door motion, and keyhole POV. Inspect `godot-diagnostics.json` for foot/hand contact errors and unreachable targets. Repair verified defects and repeat the smallest failed test. For collision behavior run `python -m unittest discover -s tests -p test_advanced_motion.py`; no whole-repo reread needed. Level terrain and explicit obstacles only. Add a detour fixture if further route improvements are required.
-4. For actual assets, use the existing Python runtime:
+If the stills are good, run:
+
 ```powershell
-& $Py asset_library.py search "school chair"
-& $Py asset_library.py search "chair" --online
-& $Py asset_library.py register school_chair "C:\path\chair.glb" --provider kenney --source "https://kenney.nl/assets" --tags chair classroom --confirm-cc0
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate_renderers.ps1 -Vision
 ```
-The last command is illustrative: replace the GLB and source URL with the actual verified CC0 file and its specific official asset page. Never auto-approve unknown downloads; use primitives where an asset is not yet approved. Copy the updated Godot Setup/Batch prompt so the story generator sees the approved IDs and motion/speech schema.
 
-Ready means all automated gates actually pass, manual checks show no unexplained foot sliding, unreachable reaches, visible clipping, asset substitution, or mouth movement on the wrong character, and one full episode meets technical QA. Collision routing handles declared geometry and conservative character footprints, not arbitrary mesh collisions or moving-object physics; phonetic mouth cues are estimates of audio articulation, not guaranteed perfect synchronization. No production uploads. Do not promise that tests pass before running them.
+This adds motion, registered GLB import, actual TTS/Whisper/captions/QA and vision checks, at preview resolution for speed. Optional Rhubarb remains supported: if already installed, set SHORTFORGE_RHUBARB and SHORTFORGE_LIP_SYNC=rhubarb. Inspect rendered motion and strict-diagnostics.json; use balanced or premium only for a successful single comparison. Old strict manifests remain schema-compatible; re-copy current setup prompt before generating new stories. Test one actual strict episode only after quality gates pass.
+
+## Second: native Roblox Studio
+
+Read [ROBLOX_STUDIO_PREVIEW.md](ROBLOX_STUDIO_PREVIEW.md). Install official Studio if needed. Configure official Studio MCP if available; do not consume agent usage directing individual frames. Use the local preview bridge and its exact shared fixture, then run the optional native AnimationTrack playtest probe on an approved R15 rig. Do not implement an entire capture engine locally. Verify whether the real Studio look is genuinely better and whether a clean portrait capture is viable. Roblox preview is isolated, no production queue or publishing.
+
+## Fix exact blockers only
+
+- Syntax / test errors: exact file and traceback; run focused test then suite.
+- Strict Blender rig/render errors: blender/strict.py, original journey.py/scene.py/look.py/kit.py. Keep legacy behavior.
+- Timing: render_backend.py, shot_manifest.py, motion_plan.py, lip_sync.py, sound.py.
+- Studio bridge: roblox_preview.py, roblox/ShortForgePreview.plugin.lua; native playback probe in roblox/NativeAnimationProbe.server.lua.
+- Do not weaken validation or silently substitute assets/actions. Do not change publishing.py, credentials, production database, posted jobs or existing videos. Do not download unofficial tools, publish, or run a large batch.
+
+Write docs/LOCAL_VALIDATION_REPORT.md with commit, unit results, log tails, exact observed defects, original versus strict Blender versus Studio visual comparison, render paths, speed, native animation probe, capture viability, remaining blockers. Distinguish verified facts from assumptions. Commit source fixes and a sanitized report only; never commit media, tokens, local paths containing personal data, credentials or runtime data. Push to main only if owner expressly approves. Keep report concise enough for remote agent to implement next steps.
