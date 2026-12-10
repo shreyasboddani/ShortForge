@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "title": "The Porch Note",
+  "logline": "Mira notices a note on the porch and picks it up.",
+  "script": "I see a note on my porch. I reach for the note.",
+  "narrator_id": "mira",
+  "cast": [
+    {
+      "id": "mira",
+      "name": "Mira",
+      "body": "block avatar",
+      "skin": "#d8a078",
+      "hair": [
+        {
+          "shape": "box",
+          "position": [
+            0,
+            0.38,
+            0
+          ],
+          "size": [
+            0.68,
+            0.22,
+            0.66
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#382b25"
+        }
+      ],
+      "face": "friendly eyes",
+      "shirt": "#267ac4",
+      "pants": "#26384b",
+      "shoes": "#fafafa",
+      "accessories": []
+    }
+  ],
+  "sets": [
+    {
+      "id": "porch",
+      "place": "Front porch steps",
+      "layout": "Wooden landing with two steps and a blue door",
+      "background": "#b8d8ee",
+      "lighting": "#fff2dc",
+      "pieces": [
+        {
+          "shape": "box",
+          "position": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            9,
+            0.2,
+            9
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#8ba67c"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            0.15,
+            0
+          ],
+          "size": [
+            4,
+            0.3,
+            3
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#b48762"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            0.35,
+            -0.75
+          ],
+          "size": [
+            4,
+            0.2,
+            1.5
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#a27c58"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            1.8,
+            1.55
+          ],
+          "size": [
+            5,
+            3,
+            0.25
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#eadbcc"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            1.7,
+            1.39
+          ],
+          "size": [
+            1.2,
+            2.5,
+            0.12
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#386da8"
+        }
+      ],
+      "objects": []
+    }
+  ],
+  "props": [
+    {
+      "id": "note",
+      "description": "flat yellow paper note",
+      "states": {
+        "rest": [
+          {
+            "shape": "box",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.35,
+              0.035,
+              0.25
+            ],
+            "rotation_degrees": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffe481"
+          }
+        ]
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "notice",
+      "text": "I see a note on my porch.",
+      "set_id": "porch",
+      "actors": [
+        {
+          "cast_id": "mira",
+          "position": [
+            -0.7,
+            0.45,
+            -0.2
+          ],
+          "facing_degrees": 0,
+          "expression": "curious",
+          "left_hand": null,
+          "right_hand": null
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "note",
+          "state": "rest",
+          "position": [
+            0.3,
+            0.47,
+            -0.5
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [],
+      "camera": {
+        "shot_type": "wide",
+        "subject_id": "mira",
+        "angle": "front three quarter",
+        "position": [
+          3,
+          2.8,
+          -5
+        ],
+        "look_at": [
+          0,
+          1.1,
+          0
+        ],
+        "fov_degrees": 45,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [],
+      "effects": [],
+      "state_changes": []
+    },
+    {
+      "id": "reach",
+      "text": "I reach for the note.",
+      "set_id": "porch",
+      "actors": [
+        {
+          "cast_id": "mira",
+          "position": [
+            -0.7,
+            0.45,
+            -0.2
+          ],
+          "facing_degrees": 0,
+          "expression": "curious",
+          "left_hand": null,
+          "right_hand": null
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "note",
+          "state": "rest",
+          "position": [
+            0.3,
+            0.47,
+            -0.5
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "actor_id": "mira",
+          "description": "Mira reaches toward the yellow note",
+          "target_id": "note",
+          "word_start": 1,
+          "word_end": 4,
+          "end_position": null,
+          "end_facing_degrees": null,
+          "joints": {
+            "right_arm": [
+              -45,
+              0,
+              -20
+            ]
+          }
+        }
+      ],
+      "camera": {
+        "shot_type": "medium",
+        "subject_id": "note",
+        "angle": "front three quarter",
+        "position": [
+          2.2,
+          2.3,
+          -3.1
+        ],
+        "look_at": [
+          0,
+          1,
+          0
+        ],
+        "fov_degrees": 45,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [],
+      "effects": [],
+      "state_changes": []
+    }
+  ]
+}
