@@ -157,37 +157,67 @@ def spell_number(n):
 
 
 def align_strict(text, transcript, length):
-    """Map measured word spans without inventing any interior boundaries."""
+    """Map the known script onto measured Whisper word spans.
+
+    Whisper is only the clock: the script is already known, so ordinary mishearings ("at"/"it",
+    "pass"/"passed") and merged tokens ("Nora's zero"/"norazero") take the heard word's measured span.
+    A line is rejected when under 60% of its words are heard exactly or Whisper adds many extra words.
+    """
     def clean(word):
         word = re.sub(r'\W', '', word.casefold())
         return spell_number(int(word)) if word.isdigit() and len(word) <= 3 else word
     source = text.split()
+    target = [clean(token) for token in source]
     observed = [(clean(w), float(a), float(b)) for w, a, b in transcript if clean(w)]
-    result = []
-    j = 0
-    for token in source:
-        target = clean(token)
-        if not target or j == len(observed):
-            raise ValueError(f'Unaligned spoken token {token!r} in {text!r}')
-        start = observed[j][1]
-        joined = ''
-        while j < len(observed) and len(joined) < len(target):
-            word, _, end = observed[j]
-            joined += word
+    if not source or not observed:
+        raise ValueError(f'No measured speech for {text!r}')
+    spans, exact, extra = [None] * len(source), 0, []
+    matcher = SequenceMatcher(None, target, [word for word, _, _ in observed], autojunk=False)
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == 'equal':
+            for k in range(i2 - i1):
+                spans[i1 + k] = observed[j1 + k][1:]
+            exact += i2 - i1
+        elif tag == 'insert':
+            extra += [word for word, _, _ in observed[j1:j2]]
+        elif tag == 'replace':
+            if ''.join(target[i1:i2]) == ''.join(word for word, _, _ in observed[j1:j2]):
+                exact += i2 - i1
+            if i2 - i1 == j2 - j1:
+                for k in range(i2 - i1):
+                    spans[i1 + k] = observed[j1 + k][1:]
+                continue
+            start, end = observed[j1][1], observed[j2 - 1][2]
+            weights = np.cumsum([0] + [max(1, len(target[i])) for i in range(i1, i2)])
+            for k, i in enumerate(range(i1, i2)):
+                spans[i] = (start + (end - start) * weights[k] / weights[-1],
+                            start + (end - start) * weights[k + 1] / weights[-1])
+    if exact < max(1, math.ceil(.6 * len(source))):
+        heard = ' '.join(word for word, _, _ in observed)
+        raise ValueError(f'Only {exact}/{len(source)} words heard exactly (heard {heard!r}) in {text!r}')
+    if len(extra) > max(2, len(source) // 4):
+        raise ValueError(f'Unexpected extra aligned speech {" ".join(extra)!r} in {text!r}')
+    i = 0
+    while i < len(source):  # words Whisper skipped share the gap between measured neighbours
+        if spans[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(source) and spans[j] is None:
             j += 1
-            if not target.startswith(joined):
-                break
-        if joined != target:
-            raise ValueError(f'Unaligned spoken token {token!r} (heard {joined!r}) in {text!r}')
-        start = max(0., start, result[-1][2] if result else 0.)
-        end = min(float(length), end)
-        start, end = round(start,4), round(end,4)
+        left = spans[i - 1][1] if i else 0.
+        right = spans[j][0] if j < len(source) else float(length)
+        step = max(0., right - left) / (j - i)
+        for k in range(i, j):
+            spans[k] = (left + step * (k - i), left + step * (k - i + 1))
+        i = j
+    result = []
+    for token, (start, end) in zip(source, spans):
+        start = round(float(max(0., start, result[-1][2] if result else 0.)), 4)
+        end = round(float(min(float(length), max(end, start + .01))), 4)
         if end <= start:
             raise ValueError(f'Empty measured interval for {token!r}')
-        result.append([token,start,end])
-    if j != len(observed):
-        extra = ' '.join(word for word, _, _ in observed[j:])
-        raise ValueError(f'Unexpected extra aligned speech {extra!r} in {text!r}')
+        result.append([token, start, end])
     return result, 'whisper'
 
 

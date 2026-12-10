@@ -100,13 +100,27 @@ class ManifestTests(unittest.TestCase):
             camera.update(position=[-1,1,0],look_at=[0,1,0],end_position=[1,1,0])
         self.reject(edit)
 
-    def test_measured_alignment_can_join_but_not_split(self):
+    def test_measured_alignment_joins_and_splits_within_measured_spans(self):
         from sound import align_strict
         words, timing = align_strict("lunchbox now", [('lunch',0,.2),('box',.2,.4),('now',.4,.7)], .8)
         self.assertEqual(words[0],['lunchbox',0,.4])
         self.assertEqual(timing,'whisper')
+        words, _ = align_strict('lunch box',[('lunchbox',0,.4)],.5)
+        self.assertEqual([words[0][1], words[-1][2]], [0, .4])
+        self.assertLess(words[0][2], words[1][2])
+
+    def test_measured_alignment_tolerates_mishearing_but_rejects_wrong_lines(self):
+        from sound import align_strict
+        heard = [('I',0,.1),('turn',.1,.3),('around',.3,.6),('and',.6,.7),('point',.7,.9),('it',.9,1.),('norazero',1.,1.6)]
+        words, _ = align_strict('I turn around and point at Nora\u2019s zero.', heard, 1.8)
+        self.assertEqual([w[0] for w in words][5:], ['at', 'Nora\u2019s', 'zero.'])
+        self.assertEqual([words[5][1], words[7][2]], [.9, 1.6])
+        self.assertTrue(all(type(v) is float for w in words for v in w[1:]))
         with self.assertRaises(ValueError):
-            align_strict('lunch box',[('lunchbox',0,.4)],.5)
+            align_strict('I pass the stand.', [('we',0,.2),('left',.2,.4),('the',.4,.5),('house',.5,.8)], 1.)
+        with self.assertRaises(ValueError):
+            align_strict('I pass the stand.', heard[:0] + [('I',0,.1),('pass',.1,.3),('the',.3,.4),('stand',.4,.6),
+                         ('you',.6,.7),('know',.7,.8),('what',.8,.9),('im',.9,1.)], 1.2)
 
     def test_measured_alignment_accepts_spoken_digits(self):
         from sound import align_strict
