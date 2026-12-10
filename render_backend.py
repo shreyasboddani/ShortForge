@@ -23,8 +23,87 @@ def validate_blender_manifest(manifest):
         raise ValueError('Roblox Studio templates cannot render in Blender. Use approved GLB or native Blender kit geometry.')
 
 
+_ESTIMATED_WORD_SECONDS = .28  # import-time estimate only; renders still use measured Whisper times
+_TIMING_DEPENDENT = ('not enough word-timed frames', 'unresolved character collision', 'at least two frames')
+
+
+def _estimated_timed(beat):
+    words = [Word(text=w, start=round(i * _ESTIMATED_WORD_SECONDS, 3), end=round((i + 1) * _ESTIMATED_WORD_SECONDS, 3))
+             for i, w in enumerate(beat.text.split())]
+    return TimedBeat(beat=beat, start_frame=0, end_frame=int(len(words) * _ESTIMATED_WORD_SECONDS * 30) + 9, words=words)
+
+
+def _repair_walk(manifest, beat):
+    """Move a blocked walk destination the smallest distance that clears every route; None if impossible."""
+    data = beat.model_dump(mode='json')
+    origins = {a['cast_id']: a['position'] for a in data['actors']}
+    for index, action in enumerate(data['actions']):
+        if action.get('motion') not in ('walk', 'run'):
+            continue
+        sx, sy, sz = origins[action['actor_id']]
+        ex, _, ez = action['end_position']
+        length = ((ex - sx) ** 2 + (ez - sz) ** 2) ** .5
+        candidates = []
+        for step in range(1, 25):  # first pull back toward the start, then try small sideways shifts
+            back = .05 * step
+            if length and back < length * .85:
+                candidates.append((ex + (sx - ex) * back / length, ez + (sz - ez) * back / length))
+        for step in range(1, 13):
+            for dx, dz in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                candidates.append((ex + dx * .05 * step, ez + dz * .05 * step))
+        for x, z in candidates:
+            trial = json.loads(json.dumps(data))
+            trial['actions'][index]['end_position'] = [round(x, 3), sy, round(z, 3)]
+            try:
+                fixed = type(beat).model_validate(trial)
+                prepare_motion(manifest, _estimated_timed(fixed))
+            except ValueError as error:
+                if 'endpoint intersects' in str(error) or 'no clear route' in str(error):
+                    continue
+                if any(key in str(error) for key in _TIMING_DEPENDENT):
+                    return fixed, trial['actions'][index]['end_position']
+                continue
+            return fixed, trial['actions'][index]['end_position']
+    return None
+
+
+def preflight_manifest(manifest):
+    """Run every timing-independent staging check at import, so a bad file fails in seconds, not mid-render.
+
+    Walk destinations that overlap another actor or solid furniture are moved the smallest safe distance
+    (recorded as repairs). Unknown registered assets, impossible routes and other staging errors raise.
+    """
+    beats, repairs, warnings, errors = [], [], [], []
+    for beat in manifest.beats:
+        try:
+            resolve(ids_for_shot(manifest, beat))
+            prepare_motion(manifest, _estimated_timed(beat))
+        except ValueError as error:
+            message = str(error)
+            if any(key in message for key in _TIMING_DEPENDENT):
+                warnings.append(f'{beat.id}: {message} (checked again with real voice timing)')
+            elif 'endpoint intersects' in message or 'no clear route' in message:
+                fixed = _repair_walk(manifest, beat)
+                if fixed is None:
+                    errors.append(f'{beat.id}: {message}')
+                else:
+                    beat, end = fixed
+                    repairs.append(f'{beat.id}: walk destination moved to {end} to clear {message.split(": ", 1)[-1]}')
+            else:
+                errors.append(f'{beat.id}: {message}')
+        beats.append(beat)
+    if errors:
+        raise ValueError(f'"{manifest.title}" has staging errors ChatGPT must fix: ' + ' | '.join(errors[:6]))
+    if repairs:
+        data = manifest.model_dump(mode='json')
+        data['beats'] = [b.model_dump(mode='json') for b in beats]
+        manifest = CloudManifestV2.model_validate(data)
+    return manifest, repairs, warnings
+
+
 def compile_cloud_manifest(manifest, mode, seconds, history, world):
     validate_blender_manifest(manifest)
+    manifest, repairs, warnings = preflight_manifest(manifest)
     from story import Episode, Shot, originality
     # Legacy UI, voice and publishing read Shot.text. Strict renderers never read these
     # compatibility fields to pick a scene, character, action or camera.
@@ -39,7 +118,8 @@ def compile_cloud_manifest(manifest, mode, seconds, history, world):
                  left=lead.name, right=other.name, shots=shots, staging=manifest)
     report = originality(ep, history)
     report.update(writer='chatgpt-cloud', writer_path='strict-blender-v2',
-                  script=manifest.script, target_seconds=seconds, render_backend='blender_strict')
+                  script=manifest.script, target_seconds=seconds, render_backend='blender_strict',
+                  staging_repairs=repairs, staging_warnings=warnings)
     return ep, report
 
 

@@ -394,7 +394,9 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
             key: clocks[key] for key in ('voice_seconds', 'blender_seconds', 'strict_blender_seconds', 'encode_seconds') if key in clocks
         } | {'frames': frames, 'cache_hit': bool(cached)}
 
-    workers = 1 if episode.staging is not None or len(episode.shots) <= 1 else render_workers()
+    # Strict Blender shots are isolated processes with per-shot folders; overlapping two keeps the GPU busy
+    # while the other process builds its scene on the CPU (the old single-instance limit was for Godot).
+    workers = 1 if len(episode.shots) <= 1 else render_workers()
     if workers <= 1:
         results = [render_one(i, shot, audio) for i, (shot, audio) in enumerate(zip(episode.shots, ready_audio))]
     else:

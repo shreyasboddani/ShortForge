@@ -227,6 +227,8 @@ The Windows comparison passed 140 tests, rendered both strict Blender Full HD st
 
 Follow-up at `c54312f`: the full `-Vision` gate passes (145 tests, Full HD stills, motion, GLB, narrated with real TTS and Whisper) after strict alignment primes Whisper with the known line. The face crop is fixed. Open items are a small off-center label, a lantern behind the head, an occluded reach and an unverified Studio dock. See the report for priorities.
 
+Batch 05 (first real schema v2 import) hardening: imported Cloud files accept 1–20 stories; strict alignment maps the known script onto measured Whisper spans (mishearings and digits no longer fail, under 60% exact words still rejects); `render_backend.preflight_manifest` runs routes, collisions and registered assets at import with estimated timing, moves a blocked walk destination the smallest safe distance (logged as `staging_repairs` in originality.json) and fails the import with a clear list otherwise; strict renders now overlap two Blender shot processes like legacy renders (`SHORTFORGE_RENDER_WORKERS` overrides). The strict prompt now states the 1.2 m actor spacing.
+
 
 ## Follow-up to the December 9 local validation
 

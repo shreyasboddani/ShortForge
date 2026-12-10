@@ -129,6 +129,20 @@ class ManifestTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             align_strict('My five', [('My',0,.2),('6',.2,.4)], .5)
 
+    def test_import_preflight_repairs_blocked_walk_and_rejects_impossible_one(self):
+        import json
+        from render_backend import preflight_manifest
+        data = json.loads((Path(__file__).parent / 'fixtures' / 'manifest-v2-motion.json').read_text(encoding='utf-8'))
+        leo = dict(data['beats'][3]['actors'][-1], position=[0.5, 0.45, -1.3])
+        data['beats'][0]['actors'].append(leo)
+        manifest, repairs, _ = preflight_manifest(CloudManifestV2.model_validate(data))
+        self.assertEqual(len(repairs), 1)
+        end = manifest.beats[0].actions[0].end_position
+        self.assertGreater(end[2], -0.55)
+        data['beats'][0]['actors'][-1] = dict(leo, position=[-0.4, 0.45, 0.6])
+        with self.assertRaises(ValueError):
+            preflight_manifest(CloudManifestV2.model_validate(data))
+
     def test_reach_requires_explicit_point(self):
         self.reject(lambda d: d['beats'][1]['actions'][0].update(reach_point=None))
 
