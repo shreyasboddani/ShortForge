@@ -82,6 +82,10 @@ QLabel#muted { color: #b0b6cd; }
 QLabel#hint { color: #8d93ab; font-size: 12px; }
 QFrame#card { background: #191d29; border: 1px solid #2f3549; border-radius: 14px; }
 QFrame#card QLabel, QFrame#card QCheckBox { background: transparent; }
+QCheckBox { spacing: 9px; }
+QCheckBox::indicator { width: 16px; height: 16px; border: 2px solid #8d93ab; border-radius: 4px; background: #11131b; }
+QCheckBox::indicator:hover { border-color: #f5be78; }
+QCheckBox::indicator:checked { background: #f5be78; border-color: #f5be78; }
 QLabel#cardTitle { font-size: 17px; font-weight: 700; color: #f5d9b4; }
 QLabel#chipOk, QLabel#chipWarn, QLabel#chipBad { border-radius: 11px; padding: 4px 11px; font-size: 13px; }
 QLabel#chipOk { background: #17301f; color: #8be0aa; border: 1px solid #2c5b3b; }
