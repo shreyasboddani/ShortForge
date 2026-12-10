@@ -96,7 +96,13 @@ func build_actor(a: Dictionary, appearance: Dictionary) -> void:
 	if mood in ["surprised","scared"]:
 		mouth_width = .09
 		mouth_height = .11
-	block(head, Vector3(0,-.13,-.285), Vector3(mouth_width,mouth_height,.018), "#583832")
+	var mouth := node_at(head,Vector3(0,-.13,-.287))
+	block(mouth,Vector3.ZERO,Vector3.ONE,"#583832")
+	mouth.scale = Vector3(mouth_width,mouth_height,.018)
+	var teeth := node_at(head,Vector3(0,-.115,-.299))
+	block(teeth,Vector3.ZERO,Vector3.ONE,"#fff8e8")
+	teeth.scale = Vector3(.11,.015,.012)
+	teeth.visible = false
 	if mood in ["happy","smirk"]:
 		block(head, Vector3(-.105,-.10,-.286),Vector3(.04,.08,.018),"#583832")
 		block(head, Vector3(.105,-.10,-.286),Vector3(.04,.08,.018),"#583832")
@@ -134,7 +140,8 @@ func build_actor(a: Dictionary, appearance: Dictionary) -> void:
 		var ankle := node_at(knee,Vector3(0,-.24,0))
 		joints[side+"_ankle"] = ankle
 		block(ankle,Vector3(0,-.05,-.065),Vector3(.34,.10,.45),appearance.shoes)
-	actors[a.cast_id] = {"root":root,"joints":joints,"hands":hands,"spec":a}
+	actors[a.cast_id] = {"root":root,"joints":joints,"hands":hands,"spec":a,
+		"mouth":mouth,"teeth":teeth,"rest_mouth":mouth.scale}
 
 func lookup(items: Array, id: String) -> Dictionary:
 	for item in items:
@@ -267,39 +274,89 @@ func event_progress(first: int, last: int) -> float:
 	var end := end_word(last)
 	return smoothstep(0.0,1.0,clampf(float(frame-start)/float(maxi(1,end-start-1)),0.0,1.0)) if end-start > 1 else 1.0
 
-func reach_arm(actor: Dictionary, event: Dictionary, weight: float) -> void:
-	var side: String = event.reach_hand
-	var shoulder: Node3D = actor.joints[side+"_arm"]
-	var elbow: Node3D = actor.joints[side+"_elbow"]
-	# Work in torso-local coordinates (body scale is handled by to_local).
-	var parent: Node3D = shoulder.get_parent()
-	var target := parent.to_local(v(event.reach_point))-shoulder.position
+# Solve a two-link limb in its parent coordinates. Keep the bend direction stable.
+func solve_limb(first: Node3D, second: Node3D, world_target: Vector3, pole: Vector3,
+		upper_length: float, lower_length: float, weight: float) -> float:
+	var parent: Node3D = first.get_parent()
+	var target := parent.to_local(world_target)-first.position
 	var distance := target.length()
-	if distance < .001:
-		note_issue("reach_singularity",str(event.actor_id)+":"+side)
-		return
+	if distance < .0001:
+		return distance
 	var direction := target/distance
-	var d := clampf(distance,.025,.639)
-	var pole := v(event.get("reach_pole",[0,-1,0]))
+	var d := clampf(distance,absf(upper_length-lower_length)+.002,upper_length+lower_length-.001)
 	var bend := pole-direction*pole.dot(direction)
 	if bend.length_squared() < .0001:
 		bend = Vector3.RIGHT-direction*direction.x
 	if bend.length_squared() < .0001:
 		bend = Vector3.FORWARD-direction*direction.z
 	bend = bend.normalized()
-	var upper_length := .32
-	var lower_length := .32
 	var along := (upper_length*upper_length-lower_length*lower_length+d*d)/(2.0*d)
 	var height := sqrt(maxf(0.0,upper_length*upper_length-along*along))
 	var elbow_point := direction*along+bend*height
-	var upper_direction := elbow_point.normalized()
-	var lower_direction := (direction*d-elbow_point).normalized()
-	var q1 := Quaternion(Vector3.DOWN,upper_direction)
-	var q2 := Quaternion(Vector3.DOWN,q1.inverse()*lower_direction)
-	shoulder.quaternion = shoulder.quaternion.slerp(q1,weight)
-	elbow.quaternion = elbow.quaternion.slerp(q2,weight)
-	if weight > .98 and absf(distance-d) > .06:
+	var q1 := Quaternion(Vector3.DOWN,elbow_point.normalized())
+	var q2 := Quaternion(Vector3.DOWN,q1.inverse()*(direction*d-elbow_point).normalized())
+	first.quaternion = first.quaternion.slerp(q1,weight)
+	second.quaternion = second.quaternion.slerp(q2,weight)
+	return absf(distance-d)
+
+func ground_feet(actor: Dictionary, pose: Dictionary, actor_id: String) -> void:
+	var root: Node3D = actor.root
+	# A small pelvis drop allows planted feet to reach forward/back without stretching.
+	var drop := 0.0
+	for side in ["left","right"]:
+		var target := root.to_local(v(pose[side+"_foot"]))
+		var hip: Node3D = actor.joints[side+"_leg"]
+		var dx := target.x-hip.position.x
+		var dz := target.z-hip.position.z
+		var vertical := hip.position.y-target.y
+		var max_vertical := sqrt(maxf(.05,.529*.529-dx*dx-dz*dz))
+		drop = maxf(drop,vertical-max_vertical)
+	root.position.y -= clampf(drop,0.0,.13)*root.scale.y
+	for side in ["left","right"]:
+		var hip: Node3D = actor.joints[side+"_leg"]
+		var knee: Node3D = actor.joints[side+"_knee"]
+		var ankle: Node3D = actor.joints[side+"_ankle"]
+		var point := v(pose[side+"_foot"])
+		var error := solve_limb(hip,knee,point,Vector3.FORWARD,.29,.24,1.0)
+		# Keep the sole level; rotation is relative to the actor facing.
+		ankle.quaternion = (hip.quaternion*knee.quaternion).inverse()
+		if error > .035:
+			note_issue("foot_ik_unreachable",actor_id+":"+side)
+		if ankle.global_position.distance_to(point) > .05:
+			note_issue("foot_contact_error",actor_id+":"+side)
+
+func animate_mouth() -> void:
+	var local_frame := frame-int(timed.start_frame)
+	var cues: Dictionary = timed.get("mouth_frames",{})
+	for id in actors:
+		var actor: Dictionary = actors[id]
+		var mouth: Node3D = actor.mouth
+		var teeth: Node3D = actor.teeth
+		mouth.scale = actor.rest_mouth
+		teeth.visible = false
+		if not cues.has(id):
+			continue
+		var values: Array = cues[id]
+		if local_frame < 0 or local_frame >= values.size():
+			continue
+		var cue: Array = values[local_frame]
+		if float(cue[2]) > 0.0:
+			mouth.scale = Vector3(float(cue[0]),float(cue[1]),.018)
+			teeth.visible = float(cue[1]) > .065 and float(cue[0]) > .13
+			teeth.position.y = -.13+float(cue[1])*.24
+			teeth.scale.x = float(cue[0])*.62
+
+func reach_arm(actor: Dictionary, event: Dictionary, weight: float) -> void:
+	var side: String = event.reach_hand
+	var shoulder: Node3D = actor.joints[side+"_arm"]
+	var elbow: Node3D = actor.joints[side+"_elbow"]
+	var error := solve_limb(shoulder,elbow,v(event.reach_point),
+		v(event.get("reach_pole",[0,-1,0])),.32,.32,weight)
+	if weight > .98 and error > .035:
 		note_issue("unreachable_hand_target",str(event.actor_id)+":"+side)
+	var hand: Node3D = actor.hands[side]
+	if weight > .98 and hand.global_position.distance_to(v(event.reach_point)) > .05:
+		note_issue("hand_contact_error",str(event.actor_id)+":"+side)
 
 func check_composition() -> void:
 	# Cheap geometric diagnostics, not mesh collision or visibility proof.
@@ -334,7 +391,9 @@ func draw_frame() -> void:
 		actor.root.rotation_degrees.y = float(actor.spec.facing_degrees)
 		for key in actor.joints:
 			actor.joints[key].rotation_degrees = v(actor.spec.get("initial_joints",{}).get(key,[0,0,0]))
-	for event in beat.actions:
+	var motion_frames: Dictionary = timed.get("motion_frames",{})
+	for event_index in range(beat.actions.size()):
+		var event: Dictionary = beat.actions[event_index]
 		var start := start_word(int(event.word_start))
 		var end := maxi(start+1,end_word(int(event.word_end)))
 		var t := event_progress(int(event.word_start),int(event.word_end))
@@ -343,23 +402,25 @@ func draw_frame() -> void:
 		var actor: Dictionary = actors[event.actor_id]
 		var root: Node3D = actor.root
 		var motion: String = event.get("motion","pose")
-		if event.end_position != null:
-			var origin: Vector3 = root.position
-			var destination := v(event.end_position)
-			root.position = origin.lerp(destination,t)
-			if motion != "pose" and frame < end:
-				var travel := origin.distance_to(destination)*t
-				var phase := travel / float(event.get("stride",.55))*PI
-				var envelope := sin(PI*t)
-				var swing := (40.0 if motion == "run" else 26.0)*envelope
+		var plan_key := str(event_index)
+		if motion_frames.has(plan_key):
+			var plan: Dictionary = motion_frames[plan_key]
+			var poses: Array = plan.frames
+			var pose: Dictionary = poses[clampi(frame-int(plan.start),0,poses.size()-1)]
+			root.position = v(pose.position)
+			root.rotation_degrees.y = float(pose.yaw)
+			if frame < end:
+				ground_feet(actor,pose,str(event.actor_id))
+				# Optional free arm counter-swing. Authored arm rotations and held props take precedence.
+				var swing := sin(float(frame-start)*.24)*14.0*sin(PI*t)
 				for side in ["left","right"]:
-					var step_phase := phase + (PI if side == "right" else 0.0)
-					actor.joints[side+"_leg"].rotation_degrees.x = sin(step_phase)*swing
-					actor.joints[side+"_knee"].rotation_degrees.x = maxf(0.0,-sin(step_phase))*swing*.8
-					actor.joints[side+"_ankle"].rotation_degrees.x = -actor.joints[side+"_leg"].rotation_degrees.x-actor.joints[side+"_knee"].rotation_degrees.x
-				root.position.y += absf(sin(phase))*.025*envelope
-		if event.end_facing_degrees != null:
-			root.rotation_degrees.y = lerp_angle(root.rotation.y,deg_to_rad(float(event.end_facing_degrees)),t)*180.0/PI
+					if actor.spec[side+"_hand"] == null and event.get("reach_hand") != side and not event.joints.has(side+"_arm"):
+						actor.joints[side+"_arm"].rotation_degrees.x = swing*(1.0 if side=="left" else -1.0)
+		else:
+			if event.end_position != null:
+				root.position = root.position.lerp(v(event.end_position),t)
+			if event.end_facing_degrees != null:
+				root.rotation_degrees.y = lerp_angle(root.rotation.y,deg_to_rad(float(event.end_facing_degrees)),t)*180.0/PI
 		for joint in event.joints:
 			actor.joints[joint].rotation_degrees = actor.joints[joint].rotation_degrees.lerp(v(event.joints[joint]),t)
 		if event.get("reach_hand") != null:
@@ -407,6 +468,7 @@ func draw_frame() -> void:
 	var direction := (target-camera.position).normalized()
 	var up := Vector3.FORWARD if absf(direction.dot(Vector3.UP)) > .999 else Vector3.UP
 	camera.look_at(target,up)
+	animate_mouth()
 	check_composition()
 
 func _ready() -> void:
