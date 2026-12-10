@@ -361,8 +361,7 @@ class StudioWindow(QMainWindow):
         self.settings = QSettings('ShortForge', 'Studio')
         apply_writer_engine(self.settings.value('writerEngine', 'story'))
         os.environ['SHORTFORGE_CLOUD_SCHEMA'] = self.settings.value('cloudRenderSchema', os.getenv('SHORTFORGE_CLOUD_SCHEMA', 'legacy'))
-        if self.settings.value('godotPath', ''):
-            os.environ['SHORTFORGE_GODOT'] = self.settings.value('godotPath')
+
         self.director_notes = json.loads(self.settings.value('directorNotes', '{}'))
         self.chat_turns = json.loads(self.settings.value('directorChat', '[]'))
         self.inflight_direction = ''
@@ -1033,7 +1032,7 @@ class StudioWindow(QMainWindow):
             from manifest_prompt import strict_cloud_enabled
             from shot_manifest import CloudManifestV2
             if strict_cloud_enabled() and not all(isinstance(item, CloudManifestV2) for item in parsed):
-                raise ValueError('Godot selected: use the strict setup prompt and regenerate the JSON, or explicitly select Blender for legacy JSON.')
+                raise ValueError('Strict Blender selected: use the strict setup prompt and regenerate the JSON, or explicitly select Blender for legacy JSON.')
         except Exception as error:
             self.error(error)
             return None
@@ -2221,16 +2220,12 @@ class StudioWindow(QMainWindow):
         root.addWidget(system_card)
 
         render_card, render_box = card('Cloud render backend')
-        render_box.addWidget(label('Godot v2 is experimental. This changes new cloud prompts only; imported manifests '
-                                   'choose their backend by schema. Local writer and legacy drafts remain Blender.', 'muted'))
-        self.render_choice = combo([('Blender · legacy cloud', 'legacy'), ('Godot · strict manifest v2', '2')])
+        render_box.addWidget(label('Strict Blender reuses the original detailed models, with explicit staging. '
+                                   'Legacy drafts and local writer remain unchanged. Roblox Studio is a separate preview experiment.', 'muted'))
+        self.render_choice = combo([('Blender · legacy cloud', 'legacy'), ('Blender · strict manifest v2', '2')])
         self.render_choice.setCurrentIndex(max(0, self.render_choice.findData(os.getenv('SHORTFORGE_CLOUD_SCHEMA', 'legacy'))))
         self.render_choice.currentIndexChanged.connect(self.save_render_choice)
         render_box.addWidget(self.render_choice)
-        self.godot_path = QLineEdit(os.getenv('SHORTFORGE_GODOT', ''))
-        self.godot_path.setPlaceholderText('Path to Godot 4 console executable')
-        self.godot_path.editingFinished.connect(self.save_render_choice)
-        render_box.addLayout(layout_buttons(self.godot_path, button('Browse Godot', self.pick_godot_executable)))
         root.addWidget(render_card)
 
         models_card, models = card('Local AI models')
@@ -2364,19 +2359,6 @@ class StudioWindow(QMainWindow):
         selected = self.render_choice.currentData()
         self.settings.setValue('cloudRenderSchema', selected)
         os.environ['SHORTFORGE_CLOUD_SCHEMA'] = selected
-        path = self.godot_path.text().strip()
-        self.settings.setValue('godotPath', path)
-        if path:
-            os.environ['SHORTFORGE_GODOT'] = path
-        else:
-            os.environ.pop('SHORTFORGE_GODOT', None)
-
-    def pick_godot_executable(self):
-        path, _ = QFileDialog.getOpenFileName(self, 'Select Godot 4 executable', '',
-                                              'Executables (*.exe);;All files (*)')
-        if path:
-            self.godot_path.setText(path)
-            self.save_render_choice()
 
     def fill_model_table(self):
         if not hasattr(self, 'model_table'):

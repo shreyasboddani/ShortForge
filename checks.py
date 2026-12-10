@@ -456,7 +456,7 @@ def check_manifest_stills(manifest, folder, limits, say=print):
     """
     from PIL import Image
     from media import read_json, save_json
-    from godot_backend import timed_shot
+    from render_backend import timed_shot
 
     path = folder / 'sync-report.json'
     report = read_json(path)
@@ -492,7 +492,7 @@ def check_manifest_stills(manifest, folder, limits, say=print):
             samples.add(min(timed.end_frame - 1, start))
         results = []
         for frame in sorted(samples):
-            say(f'Godot visual review · shot {i + 1}/{len(manifest.beats)} · frame {frame + 1}')
+            say(f'Strict Blender visual review · shot {i + 1}/{len(manifest.beats)} · frame {frame + 1}')
             expected_labels = [l.model_dump(mode='json') for l in beat.labels
                                if timed.event_frames(l.word_start, l.word_end)[0] <= frame
                                < timed.event_frames(l.word_start, l.word_end)[1]]

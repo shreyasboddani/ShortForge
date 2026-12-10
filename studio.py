@@ -537,7 +537,7 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                                                f"{checked['uncertain_shots']} unverified). See sync-report.json; inspect motion manually."]
                             except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
                                 limits.check()
-                                frame_notes = [f'Godot visual review unavailable: {str(error)[:180]}']
+                                frame_notes = [f'Strict Blender visual review unavailable: {str(error)[:180]}']
                             production['render_review'] = frame_notes
                             save_json(original, production)
                         if episode.version == 2 and production.get('writer'):
@@ -731,7 +731,7 @@ def revise(job_id, shot_index, shot_file=None, caption=None):
             raise ValueError('Pause or finish the episode before revising')
         episode = Episode.model_validate(read_json(folder / 'episode.json'))
         if episode.staging is not None and shot_file is not None:
-            raise ValueError('Godot episodes use the full staging manifest; import a corrected manifest as a new draft')
+            raise ValueError('Strict Blender episodes use the full staging manifest; import a corrected manifest as a new draft')
         if not 1 <= shot_index <= len(episode.shots):
             raise ValueError('Shot number is out of range')
         if row['status'] == 'ready' and shot_file is None:

@@ -62,7 +62,7 @@ class ManifestTests(unittest.TestCase):
         episode, report = compile_cloud_story(parsed[0], seconds=120)
         self.assertEqual(episode.version, 3)
         self.assertEqual(episode.staging, self.load())
-        self.assertEqual(report['render_backend'], 'godot')
+        self.assertEqual(report['render_backend'], 'blender_strict')
         self.assertEqual(episode, Episode.model_validate_json(episode.model_dump_json()))
         self.assertEqual(episode, Episode.model_validate(json.loads(episode.model_dump_json())))
 
@@ -74,7 +74,7 @@ class ManifestTests(unittest.TestCase):
             parse_cloud_payload(json.dumps(data))
 
     def test_timing_rejects_estimates(self):
-        from godot_backend import timed_shot
+        from render_backend import timed_shot
         with self.assertRaisesRegex(ValueError, 'measured'):
             timed_shot(self.load().beats[0], {'timing': 'estimated'})
 

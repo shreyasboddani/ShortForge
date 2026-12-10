@@ -344,18 +344,18 @@ class Episode(BaseModel):
     def check_coverage(self):
         if self.version == 3:
             if self.staging is None:
-                raise ValueError('Godot episodes require a strict staging manifest')
+                raise ValueError('strict Blender episodes require a strict staging manifest')
             if self.title != self.staging.title or self.logline != self.staging.logline:
                 raise ValueError('Episode identity differs from staging manifest')
             if [shot.text for shot in self.shots] != [beat.text for beat in self.staging.beats]:
                 raise ValueError('Audio carriers must match manifest beats exactly')
             if any(shot.speaker != 'narrator' or shot.blocking is not None for shot in self.shots):
-                raise ValueError('Godot audio carriers cannot contain legacy blocking')
+                raise ValueError('strict Blender audio carriers cannot contain legacy blocking')
             if any((self.design, self.cast_look, self.rule, self.sets, self.creature)):
-                raise ValueError('Godot staging cannot mix legacy art direction')
+                raise ValueError('strict Blender staging cannot mix legacy art direction')
             return self
         if self.staging is not None:
-            raise ValueError('Legacy episodes cannot contain Godot staging')
+            raise ValueError('Legacy episodes cannot contain strict Blender staging')
         if not 5 <= len(self.shots) <= 40:
             raise ValueError('Legacy episodes require 5–40 shots')
         if len({shot.camera for shot in self.shots}) < 3:
@@ -922,7 +922,7 @@ def story_payload(model, mode, idea, script, seconds, history, correction='', wo
     schema['properties']['mode'] = {'type': 'string', 'const': mode}
     schema['properties'].pop('design')
     schema['properties'].pop('staging', None)
-    # Drop unused definitions (the strict Godot contract must never reach the legacy writer).
+    # Drop unused definitions (the strict strict Blender contract must never reach the legacy writer).
     definitions = schema.pop('$defs')
     used = set()
     def visit(node):

@@ -192,14 +192,14 @@ def shot_signature(episode, shot, index, preset, encoder):
         value.append([beat.model_dump(mode='json'), scene.model_dump(mode='json'),
                       [a.model_dump(mode='json') for a in manifest.cast if a.id in visible_cast],
                       [p.model_dump(mode='json') for p in manifest.props if p.id in visible_props]])
-        for source in (ROOT / 'godot_backend.py', ROOT / 'shot_manifest.py', ROOT / 'motion_plan.py', ROOT / 'lip_sync.py', ROOT / 'asset_library.py', ROOT / 'godot/director.gd', ROOT / 'godot/project.godot', ROOT / 'godot/main.tscn'):
+        for source in (ROOT / 'render_backend.py', ROOT / 'shot_manifest.py', ROOT / 'motion_plan.py', ROOT / 'lip_sync.py', ROOT / 'asset_library.py', ROOT / 'native_kit.py', ROOT / 'blender/strict.py', JOURNEY, SCENE, KIT, DETAILED_LOOK):
             value.append(hashlib.sha256(source.read_bytes()).hexdigest())
         from asset_library import ids_for_shot, resolve
         value.append({key: item['sha256'] for key,item in resolve(ids_for_shot(manifest,beat)).items()})
         if beat.speech:
             from lip_sync import lip_signature
             value.append(lip_signature())
-        value.append(os.getenv('SHORTFORGE_GODOT', ''))
+        value.append(os.getenv('SHORTFORGE_BLENDER', ''))
     if episode.cast_look:
         value.append(episode.cast_look.model_dump())
     if episode.rule:
@@ -286,7 +286,7 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
             save_json(metadata, old)
         ready_audio.append((part, signature, metadata, old, subtitle_text, timeline))
     if episode.staging is not None:
-        from godot_backend import write_sync_report
+        from render_backend import write_sync_report
         write_sync_report(episode.staging, [item[-1] for item in ready_audio], folder, limits)
     measured = sum(timeline['frames'] for *_, timeline in ready_audio) / FPS
     minimum_ratio = .90 if target_seconds and target_seconds >= 120 else .82
@@ -337,12 +337,12 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
                             first_missing = frames
             frame_key.write_text(signature, encoding='ascii')
             if first_missing <= frames and episode.staging is not None:
-                from godot_backend import render_shot_frames
+                from render_backend import render_shot_frames
                 with progress_lock:
-                    progress(f'Godot · shot {i + 1}/{total_shots}')
+                    progress(f'Blender strict · shot {i + 1}/{total_shots}')
                 clock = time.perf_counter()
-                render_shot_frames(episode.staging, i, timeline, part, width, height, limits)
-                clocks['godot_seconds'] = elapsed(clock)
+                render_shot_frames(episode.staging, i, timeline, part, width, height, limits, samples, first_missing)
+                clocks['strict_blender_seconds'] = elapsed(clock)
             elif first_missing <= frames:
                 with progress_lock:
                     progress(f'Blender · shot {i + 1}/{total_shots} · frame {first_missing}/{frames}')
@@ -391,7 +391,7 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
             clocks.update(encode_seconds=elapsed(clock), picture_ready=ENCODE_VERSION, subtitle_text=subtitle_text)
             save_json(metadata, clocks)
         return timeline['timing'], caption_words, frames / FPS, {
-            key: clocks[key] for key in ('voice_seconds', 'blender_seconds', 'godot_seconds', 'encode_seconds') if key in clocks
+            key: clocks[key] for key in ('voice_seconds', 'blender_seconds', 'strict_blender_seconds', 'encode_seconds') if key in clocks
         } | {'frames': frames, 'cache_hit': bool(cached)}
 
     workers = 1 if episode.staging is not None or len(episode.shots) <= 1 else render_workers()
@@ -440,18 +440,18 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
     report = verify(validated, probe, ff, limits, width, height, sum(durations), words, durations)
     report['caption_alignment'] = dict(alignments)
     if episode.staging is not None:
-        report['render_backend'] = 'godot'
+        report['render_backend'] = 'blender_strict'
         geometric_issues = []
         for part in parts:
-            path = part / 'godot-diagnostics.json'
+            path = part / 'strict-diagnostics.json'
             if path.is_file():
                 geometric_issues.extend(read_json(path).get('issues', []))
             else:
                 geometric_issues.append({'code': 'missing_diagnostics', 'shot': part.name})
-        report['godot_geometry_warnings'] = geometric_issues
+        report['strict_geometry_warnings'] = geometric_issues
         if geometric_issues:
             report['warnings'].append(f'{len(geometric_issues)} geometric warnings: check QA and rendered motion.')
-        report['warnings'].append('Godot manifest render: review sync-report.json and verify the actual motion before approval.')
+        report['warnings'].append('Strict Blender manifest render: review sync-report.json and verify the actual motion before approval.')
     report['soundtrack'] = soundtrack_info
     if brand:
         report['watermark'] = {'channel': brand['name'], 'sha256': brand['sha256']}
@@ -610,7 +610,7 @@ def verify(path, probe, ff, limits, width, height, expected, words, durations):
 
 def preview_episode(episode, folder, limits, at=.45, size=(540, 960), samples=16, shots=None, progress=print):
     if episode.staging is not None:
-        raise ValueError('Strict Godot drafts use their rendered frames and sync report; use render_spike.py for a local engine preview')
+        raise ValueError('Strict Blender drafts use their rendered frames and sync report; use render_spike.py for a local engine preview')
     """One still per shot, rendered in a single Blender session, on a sheet with each shot's narration.
 
     For judging the look and whether each frame shows its line, in minutes instead of a full render. No voice:

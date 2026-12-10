@@ -652,7 +652,7 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
     """Compile a CloudStory (written by ChatGPT) into a verified Episode using Gemma 26B unseen sculptor + Blender."""
     say = notify or (lambda msg: None)
     if isinstance(cloud_story, CloudManifestV2):
-        from godot_backend import compile_cloud_manifest
+        from render_backend import compile_cloud_manifest
         return compile_cloud_manifest(cloud_story, mode, seconds, history, world)
     script = W.clean_script(cloud_story.script)
     if len(script.split()) < 80:

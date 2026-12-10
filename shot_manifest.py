@@ -15,7 +15,7 @@ class Strict(BaseModel):
 
 
 class Piece(Strict):
-    shape: Literal['box', 'sphere', 'cylinder', 'cone', 'capsule', 'torus', 'asset']
+    shape: Literal['box', 'sphere', 'cylinder', 'cone', 'capsule', 'torus', 'asset', 'kit']
     position: Vec
     size: Vec
     rotation_degrees: Vec
@@ -24,12 +24,23 @@ class Piece(Strict):
     metallic: Annotated[float, Field(ge=0, le=1)] = 0.0
     emission: Annotated[float, Field(ge=0, le=4)] = 0.0
     asset_id: ID | None = None
+    kit_id: ID | None = None
+    kit_color: Literal['white','cream','gray','black','red','orange','yellow','green','teal','blue','navy','purple','pink','brown','wood','gold'] = 'wood'
+    kit_text: str = ''
     solid: bool = False
 
     @model_validator(mode='after')
     def positive(self):
         if (self.shape == 'asset') != (self.asset_id is not None):
             raise ValueError('asset shape requires a registered asset_id, primitives cannot specify an asset_id')
+        if (self.shape == 'kit') != (self.kit_id is not None):
+            raise ValueError('kit shape requires an exact Blender kit_id')
+        if self.kit_id is not None:
+            from native_kit import NATIVE_KIT
+            if self.kit_id not in NATIVE_KIT:
+                raise ValueError(f'unknown native kit ID: {self.kit_id}')
+        if self.shape in ('kit','asset') and self.solid:
+            raise ValueError('kit/asset solids require explicit collision_boxes')
         if min(self.size) <= 0:
             raise ValueError('piece size must be positive')
         return self
@@ -50,6 +61,12 @@ class Avatar(Strict):
     head_scale: Annotated[float, Field(ge=.75, le=1.25)] = 1.0
     eye_color: Color = '#29232b'
     face_details: list[Piece] = Field(default_factory=list)
+    hair_style: Literal['custom','curls','cap','swept','long','beanie','ponytail','hood','bun','bob','mohawk','fedora','spiky'] = 'custom'
+    hair_color: Color = '#392b26'
+    roblox_shirt_id: Annotated[int, Field(gt=0)] | None = None
+    roblox_pants_id: Annotated[int, Field(gt=0)] | None = None
+    roblox_face_id: Annotated[int, Field(gt=0)] | None = None
+    roblox_hair_id: Annotated[int, Field(gt=0)] | None = None
 
 
 class Object(Strict):

@@ -1,4 +1,4 @@
-param([switch]$PullModels, [switch]$ReferenceTools, [string]$GodotPath, [string]$RhubarbPath)
+param([switch]$PullModels, [switch]$ReferenceTools, [string]$RhubarbPath)
 
 $ErrorActionPreference = 'Stop'
 $StudioData = if ($env:SHORTFORGE_HOME) { $env:SHORTFORGE_HOME } else { Join-Path $env:LOCALAPPDATA 'ShortForge' }
@@ -11,14 +11,6 @@ if ($RhubarbPath) {
     if ($LASTEXITCODE -ne 0) { throw 'Select the official Rhubarb Lip Sync executable.' }
     [Environment]::SetEnvironmentVariable('SHORTFORGE_RHUBARB', $RhubarbPath, 'User')
     $env:SHORTFORGE_RHUBARB = $RhubarbPath
-}
-
-if ($GodotPath) {
-    $GodotPath = (Resolve-Path -LiteralPath $GodotPath).Path
-    $GodotVersion = & $GodotPath --version
-    if ($LASTEXITCODE -ne 0 -or "$GodotVersion" -notmatch '^4\.') { throw 'Select the Godot 4 console executable.' }
-    [Environment]::SetEnvironmentVariable('SHORTFORGE_GODOT', $GodotPath, 'User')
-    $env:SHORTFORGE_GODOT = $GodotPath
 }
 
 function Download-StudioFile($Url, $Path, $Sha256) {

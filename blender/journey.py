@@ -383,11 +383,16 @@ def rig(side, m, seed, setting, look=None):
     if not left and (profile == lead or (lead, profile) == (3, 0)):
         profile = (profile + 1) % 4 if profile != 3 else 1
     size = (.93, .99, .87, 1.04)[profile] + (.0 if left else .08)
+    if look and 'body_scale' in look:
+        size = float(look['body_scale'])
     root.scale = (size,) * 3
     skin = material('Face clay', ((.54, .29, .20), (.29, .118, .068), (.62, .34, .22),
                                   (.40, .20, .13))[profile], roughness=.38, subsurf=.14)
     hair = material('Hair clay', ((.096, .039, .025), (.035, .030, .061), (.20, .065, .028),
                                   (.09, .072, .068))[profile], roughness=.52)
+    if look and 'skin_rgb' in look:
+        skin = material('Authored skin', look['skin_rgb'], roughness=.38, subsurf=.14)
+        hair = material('Authored hair', look['hair_rgb'], roughness=.52)
     wardrobe = {
         'alpine': ('red', 'cream'), 'metro': ('slate', 'brick'),
         'garden': ('green', 'sand'), 'orbital': ('cream', 'paint'),
@@ -402,7 +407,9 @@ def rig(side, m, seed, setting, look=None):
         disk('Brass snap', (.047, -.211, z), .022, .015, m['brass'], torso, front=True)
     for s in (-1, 1):
         box('Utility pocket', (s * .177, -.205, .17), (.16, .036, .14), coat, .016, torso)
-    if setting in ('coast', 'alpine'):
+    if look and look.get('strict_wardrobe'):
+        pass
+    elif setting in ('coast', 'alpine'):
         scarf = m['cream'] if left else m['sand']
         box('Knit scarf', (0, -.054, .624), (.53, .38, .12), scarf, .052, torso)
         tail = box('Scarf end', (-.17, -.211, .47), (.14, .035, .29), scarf, .016, torso)
@@ -420,7 +427,9 @@ def rig(side, m, seed, setting, look=None):
     box('Block-shaped face', (0, -.013, .225), (.61, .47, .50), skin, .036, head)
     silhouette = (look['silhouette'] if look else
                   ('curls' if left else 'cap', 'swept', 'long', 'cap')[profile])
-    if silhouette == 'curls':
+    if silhouette == 'custom':
+        pass
+    elif silhouette == 'curls':
         box('Squared curl cap', (0, .029, .467), (.628, .485, .17), hair, .055, head)
         for i, x in enumerate((-.23, -.137, -.04, .054, .157, .237)):
             box('Curl', (x, -.216, .433 + .013 * i), (.115, .11, .115), hair, .037, head)
@@ -492,8 +501,8 @@ def rig(side, m, seed, setting, look=None):
         ellipsoid('Center part', (0, .025, .439), (.285, .234, .135), hair, head)
     eyes, pupils, brows, brow_outers, lids_top, lids_bot = [], [], [], [], [], []
     iris_palette = ((.12, .32, .52), (.26, .16, .08), (.14, .42, .26), (.40, .24, .09))
-    iris_mat = material(f'Iris {side}', iris_palette[(profile + (1 if not left else 0)) % 4], 0, .08)
-    lid_mat = material(f'Eyelid {side}', ((.48, .25, .17), (.25, .10, .058), (.56, .30, .19), (.36, .17, .11))[profile], 0, .42)
+    iris_mat = material(f'Iris {side}', look['eye_rgb'] if look and 'eye_rgb' in look else iris_palette[(profile + (1 if not left else 0)) % 4], 0, .08)
+    lid_mat = material(f'Eyelid {side}', look['skin_rgb'] if look and 'skin_rgb' in look else ((.48, .25, .17), (.25, .10, .058), (.56, .30, .19), (.36, .17, .11))[profile], 0, .42)
     for s in (-1, 1):
         x = s * .118
         eyes.append(ellipsoid('Eye white', (x, -.242, .253), (.062, .018, .054), m['cream'], head))
@@ -524,6 +533,8 @@ def rig(side, m, seed, setting, look=None):
     for tr in tears:
         tr.scale = (.001, .001, .001)
     sweat.scale = (.001, .001, .001)
+    if look and 'head_scale' in look:
+        head.scale = (float(look['head_scale']),)*3
     head['tears'] = tears
     head['sweat'] = sweat
     arms, elbows, hands, legs, feet, knees = [], [], [], [], [], []
