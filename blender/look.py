@@ -340,7 +340,31 @@ def glare(scene, threshold, strength, memory=False):
             return
         except (RuntimeError, KeyError):
             pass
-    graph.links.new(glow.outputs['Image'], result.inputs['Image'])
+    graph.links.new(vignette(graph, glow.outputs['Image']), result.inputs['Image'])
+
+
+def vignette(graph, image, strength=.40):
+    """A soft lens falloff that pulls the eye to the centre; returns the plain image if this Blender lacks a node."""
+    try:
+        mask = graph.nodes.new('CompositorNodeEllipseMask')
+        sizes = {sock.name: sock for sock in mask.inputs}
+        if 'Size' in sizes:
+            sizes['Size'].default_value = (1.05, .98)
+        else:
+            mask.width, mask.height = 1.05, .98
+        soft = graph.nodes.new('CompositorNodeBlur')
+        named = {sock.name: sock for sock in soft.inputs}
+        if 'Size' in named:
+            named['Size'].default_value = (260, 260)
+        graph.links.new(mask.outputs[0], soft.inputs[0])
+        mix = graph.nodes.new('ShaderNodeMix')
+        mix.data_type, mix.blend_type = 'RGBA', 'MULTIPLY'
+        mix.inputs['Factor'].default_value = strength
+        graph.links.new(image, mix.inputs[6])
+        graph.links.new(soft.outputs[0], mix.inputs[7])
+        return mix.outputs[2]
+    except (RuntimeError, KeyError, AttributeError, TypeError, ValueError):
+        return image
 
 
 def lamp_row(night):
@@ -360,6 +384,130 @@ def wet_ground():
         shade = mat.node_tree.nodes.get('Principled BSDF') if mat.use_nodes else None
         if shade and any(word in mat.name for word in ('Kit navy', 'Kit gray', 'Kit black', 'Kit stone')):
             shade.inputs['Roughness'].default_value = min(shade.inputs['Roughness'].default_value, .16)
+
+
+def cinematic_quality(scene):
+    """Full-quality ray-traced reflections, bounced light and soft shadows (EEVEE). Each setting is optional so an
+    older Blender still renders."""
+    eevee = scene.eevee
+    for attr, value in (('use_raytracing', True), ('ray_tracing_method', 'SCREEN'), ('use_fast_gi', True),
+                        ('fast_gi_method', 'GLOBAL_ILLUMINATION'), ('fast_gi_resolution', '2'),
+                        ('fast_gi_step_count', 8), ('fast_gi_distance', 3.0), ('fast_gi_ray_count', 2),
+                        ('shadow_ray_count', 2), ('shadow_step_count', 6), ('clamp_surface_direct', 8.0),
+                        ('clamp_surface_indirect', 6.0)):
+        try:
+            setattr(eevee, attr, value)
+        except (AttributeError, TypeError, ValueError):
+            pass
+    options = getattr(eevee, 'ray_tracing_options', None)
+    for attr, value in (('resolution_scale', '2'), ('screen_trace_quality', .5), ('trace_max_roughness', .55),
+                        ('use_denoise', True)):
+        try:
+            setattr(options, attr, value)
+        except (AttributeError, TypeError, ValueError):
+            pass
+
+
+WET_FLOORS = ('street', 'concrete', 'stone')
+
+
+def rain_slick(spec, night):
+    """Rain-slicked exterior ground: a darker wet surface with fine aggregate grain and scattered mirror puddles
+    that pick up the sky, lamps and characters. Night streets get more and glossier puddles."""
+    if spec.get('kind') == 'interior' or spec.get('floor') not in WET_FLOORS:
+        return
+    made = {}
+    for obj in [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(('Asphalt', 'Sidewalk', 'Ground'))]:
+        source = obj.active_material
+        if source is None or not source.use_nodes:
+            continue
+        if source.name not in made:
+            shade = source.node_tree.nodes.get('Principled BSDF')
+            if shade is None or shade.inputs['Base Color'].is_linked:
+                continue
+            base = tuple(shade.inputs['Base Color'].default_value)[:3]
+            made[source.name] = wet_material(source.name, base, night, sidewalk=obj.name.startswith('Sidewalk'))
+        obj.data.materials.clear()
+        obj.data.materials.append(made[source.name])
+
+
+def polished_floor(spec):
+    """Interior tile and wood floors get a sealed, lightly reflective finish so the room and actors mirror in them."""
+    if spec.get('kind') != 'interior' or spec.get('floor') not in ('tile', 'wood', 'stone', 'concrete'):
+        return
+    finish = {'tile': .14, 'wood': .30, 'stone': .26, 'concrete': .32}[spec['floor']]
+    made = {}
+    for obj in [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(('Floor tile', 'Floor plank', 'Ground'))]:
+        source = obj.active_material
+        if source is None or not source.use_nodes:
+            continue
+        if source.name not in made:
+            copy = source.copy()
+            copy.name = f'Polished {source.name}'
+            shade = copy.node_tree.nodes.get('Principled BSDF')
+            if shade is not None:
+                shade.inputs['Roughness'].default_value = min(shade.inputs['Roughness'].default_value, finish)
+                if 'Coat Weight' in shade.inputs:
+                    shade.inputs['Coat Weight'].default_value = .35
+                    shade.inputs['Coat Roughness'].default_value = .08
+            made[source.name] = copy
+        if obj.material_slots:
+            obj.material_slots[0].material = made[source.name]
+
+
+def wet_material(name, base, night, sidewalk=False):
+    m = bpy.data.materials.new(f'Wet {name}')
+    m.use_nodes = True
+    nodes, links = m.node_tree.nodes, m.node_tree.links
+    shade = nodes.get('Principled BSDF')
+    where = nodes.new('ShaderNodeNewGeometry')
+    # big soft patches decide where puddles sit (world space, so every floor piece agrees)
+    patches = nodes.new('ShaderNodeTexNoise')
+    patches.inputs['Scale'].default_value = .42
+    patches.inputs['Detail'].default_value = 5
+    patches.inputs['Roughness'].default_value = .62
+    links.new(where.outputs['Position'], patches.inputs['Vector'])
+    edge = .50 if night else .56
+    if sidewalk:
+        edge += .05
+    puddle = ramp(nodes, 'Puddle mask', (edge, (0, 0, 0)), (edge + .035, (1, 1, 1)))
+    links.new(patches.outputs['Fac'], puddle.inputs['Fac'])
+    # fine aggregate grain and tonal variation outside the puddles
+    grain = nodes.new('ShaderNodeTexNoise')
+    grain.inputs['Scale'].default_value = 95
+    grain.inputs['Detail'].default_value = 8
+    grain.inputs['Roughness'].default_value = .7
+    links.new(where.outputs['Position'], grain.inputs['Vector'])
+    wet = tuple(c * (.52 if night else .62) for c in base)
+    pool = tuple(c * (.30 if night else .40) for c in base)
+    tone = ramp(nodes, 'Wet asphalt tone', (.25, tuple(c * .8 for c in wet)), (.8, tuple(min(1, c * 1.2) for c in wet)))
+    links.new(grain.outputs['Fac'], tone.inputs['Fac'])
+    color = nodes.new('ShaderNodeMix')
+    color.data_type = 'RGBA'
+    links.new(puddle.outputs['Color'], color.inputs['Factor'])
+    links.new(tone.outputs['Color'], color.inputs[6])
+    color.inputs[7].default_value = (*pool, 1)
+    links.new(color.outputs[2], shade.inputs['Base Color'])
+    rough = nodes.new('ShaderNodeMapRange')
+    rough.inputs['To Min'].default_value = .2 if night else .34
+    rough.inputs['To Max'].default_value = .06  # mirror-like, but lamps smear instead of burning a white dot
+    links.new(puddle.outputs['Color'], rough.inputs['Value'])
+    links.new(rough.outputs['Result'], shade.inputs['Roughness'])
+    flat = nodes.new('ShaderNodeMath')  # puddles are mirror-flat: no grain bump inside them
+    flat.operation = 'MULTIPLY'
+    invert = nodes.new('ShaderNodeMath')
+    invert.operation = 'SUBTRACT'
+    invert.inputs[0].default_value = 1
+    links.new(puddle.outputs['Color'], invert.inputs[1])
+    links.new(grain.outputs['Fac'], flat.inputs[0])
+    links.new(invert.outputs['Value'], flat.inputs[1])
+    bump = nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = .32
+    bump.inputs['Distance'].default_value = .006
+    links.new(flat.outputs['Value'], bump.inputs['Height'])
+    links.new(bump.outputs['Normal'], shade.inputs['Normal'])
+    shade.inputs['Metallic'].default_value = 0
+    return m
 
 
 def motes(seed, interior, night):
@@ -454,6 +602,9 @@ def story_lighting(scene, world, spec, phase, actors, shot):
             haze(len(spec.get('name', '')), False)
         if night:
             wet_ground()
+        rain_slick(spec, night)
+    polished_floor(spec)
+    cinematic_quality(scene)
     if night or memory or not interior:
         motes(len(spec.get('name', '')), interior, night)
     scene.view_settings.exposure = -.12 if night else .12 if memory else 0

@@ -287,3 +287,11 @@ visible/unreadable/artifact/floating/hidden/unavailable). The vision model's tas
 overhead", "No issues found") stay on the Review page but hold nothing; in batch 18b7 they would have held half the
 videos. The YouTube API's default 10k-unit daily quota may stop uploads part-way through a big batch; those jobs are
 marked failed in autopost.json and can be published from Review the next day.
+
+### Cinematic look pass (2026-12-09)
+
+`blender/look.py` story lighting now adds: `cinematic_quality` (EEVEE screen ray tracing at half resolution instead
+of quarter, global-illumination fast GI, 2 shadow rays, light clamping), `rain_slick` (exterior street/concrete/stone
+ground becomes wet asphalt with world-space puddle patches: near-mirror puddles, fine aggregate bump, darker tone;
+more and glossier puddles at night), `polished_floor` (interior tile/wood/stone/concrete floors get a sealed coat that
+reflects the room) and a compositor `vignette`. Measured on 7 Batch 06 stills: 28 s before, 30 s after.
