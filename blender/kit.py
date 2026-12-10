@@ -1034,7 +1034,44 @@ STORY_BUILDERS = {
 }
 
 
+def porch_sconce(x,y,c,text,rng):
+    box('Sconce mounting plate',(x,y,.19),(.18,.055,.32),paint('black',.4,.6),.015)
+    box('Sconce bracket',(x,y-.14,.17),(.10,.27,.07),paint('black',.4,.6),.012)
+    box('Lantern warm glass',(x,y-.26,.37),(.21,.19,.30),paint('cream',.25,0,1.1),.015)
+    for dx in (-.115,.115):
+        for dy in (-.10,.10):
+            box('Lantern frame',(x+dx,y-.26+dy,.37),(.025,.025,.35),paint(c,.4,.5),.006)
+    box('Lantern cap',(x,y-.26,.55),(.28,.26,.06),paint(c,.35,.5),.012)
+    box('Lantern base',(x,y-.26,.18),(.27,.25,.06),paint(c,.35,.5),.012)
+
+
+def woven_doormat(x,y,c,text,rng):
+    box('Woven mat base',(x,y,.025),(.88,.49,.05),paint(c,.88),.018)
+    for j in range(15):
+        box('Woven mat rib',(x-.39+j*.055,y,.053),(.021,.43,.008),paint('wood',.9),.003)
+    for dy in (-.21,.21):
+        box('Mat binding',(x,y+dy,.055),(.84,.024,.012),paint('brown',.85),.003)
+
+
+def flower_planter(x,y,c,text,rng):
+    box('Planter body',(x,y,.17),(.70,.30,.32),paint(c,.8),.025)
+    box('Planter rim',(x,y,.34),(.74,.34,.055),paint(c,.65),.015)
+    box('Potting soil',(x,y,.37),(.62,.23,.035),paint('brown',.95),.01)
+    for j in range(5):
+        dx=-.24+j*.12
+        rod('Plant stem',(x+dx,y,.37),(x+dx,y,.58),.014,paint('green'))
+        ellipsoid('Leaf',(x+dx-.045,y,.48),(.065,.035,.024),paint('green'))
+        ellipsoid('Bloom',(x+dx,y,.60),(.055,.055,.045),paint(('pink','cream','yellow')[j%3]))
+
+
+def siding_panel(x,y,c,text,rng):
+    for i in range(8):
+        box('Siding plank',(x,y,.15+i*.30),(1.5,.10,.285),paint(c,.78),.009)
+        box('Siding edge',(x,y-.055,.025+i*.30),(1.5,.035,.035),paint(c,.72),.006)
+
+
 BUILDERS = {
+    'porch_sconce': porch_sconce, 'woven_doormat': woven_doormat, 'flower_planter': flower_planter, 'siding_panel': siding_panel,
     'bed': bed, 'hospital_bed': hospital_bed, 'heart_monitor': monitor, 'table': table, 'chair': chair,
     'sofa': sofa, 'desk': desk, 'bookshelf': bookshelf, 'fridge': fridge, 'kitchen_counter': counter,
     'stove': stove, 'tv': tv, 'door': door, 'window': window, 'stairs': stairs, 'ladder_hatch': ladder,

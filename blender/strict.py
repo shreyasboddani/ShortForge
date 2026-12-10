@@ -13,7 +13,9 @@ from bpy_extras.object_utils import world_to_camera_view
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from scene import area, box, cone, disk, ellipsoid, label, material, pivot, torus
 from journey import rig, colors
-from look import character
+from look import character, finish_surfaces
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from framing import inside, required_fov
 import kit
 
 AXIS=Matrix(((1.,0.,0.),(0.,0.,1.),(0.,1.,0.)))
@@ -143,7 +145,8 @@ def avatar(spec,appearance,assets):
     for i,side in enumerate(('left','right')):
         joints.update({side+'_arm':arms[i],side+'_elbow':elbows[i],side+'_wrist':hands[i],
                        side+'_leg':legs[i],side+'_knee':knees[i],side+'_ankle':feet[i]})
-    return dict(root=root,rig=actor,joints=joints,spec=spec,hands=dict(zip(('left','right'),hands)))
+    head_meshes=[o for o in head.children_recursive if o.type=='MESH' and o.name.startswith(('Block-shaped face','Ear'))]
+    return dict(root=root,rig=actor,joints=joints,spec=spec,hands=dict(zip(('left','right'),hands)),head_meshes=head_meshes)
 
 
 def ik(first,second,target,pole,upper,lower,weight=1.):
@@ -218,6 +221,80 @@ def camera_mask(cam,fov,aspect):
     m.node_tree.links.new(shader.outputs[0],out.inputs['Surface']);mesh.materials.append(m)
 
 
+def mesh_points(obj):
+    return [obj.matrix_world@Vector(p) for p in obj.bound_box]
+
+
+def visible_meshes(root):
+    return [obj for obj in [root,*root.children_recursive] if obj.type=='MESH' and not obj.hide_render]
+
+
+def framing_points(beat,actors,props,labels,frame,active):
+    """Face/eye bounds and relevant object geometry, including moving hands/props."""
+    camera=beat['camera'];kind=camera['shot_type'];subject=camera['subject_id']
+    ids=set(camera.get('required_ids',[]))|{subject}
+    if kind in ('wide','medium','close'):
+        ids.update(actors)
+        # Include all authored action participants, and all objects they interact with.
+        for event in beat['actions']:
+            ids.add(event['actor_id'])
+            if event['target_id'] is not None:ids.add(event['target_id'])
+        for actor in beat['actors']:
+            ids.update(p for p in (actor['left_hand'],actor['right_hand']) if p)
+        ids.update(event['object_id'] for event in beat['hand_changes'])
+        ids.update(event['object_id'] for event in beat['prop_moves'])
+    result={}
+    for id in sorted(ids):
+        if id in actors:
+            a=actors[id]
+            eyes=a['rig'][3]
+            result['eyes:'+id]=[p for eye in eyes for p in mesh_points(eye)]
+            result['face:'+id]=[p for obj in a['head_meshes'] for p in mesh_points(obj)]
+            if kind=='wide':
+                result['body:'+id]=[p for obj in visible_meshes(a['root']) for p in mesh_points(obj)]
+        elif id in props:
+            result['prop:'+id]=[p for obj in visible_meshes(props[id]['root']) for p in mesh_points(obj)]
+    for text,item in labels:
+        if active(item,frame) and item['cast_id'] in ids:
+            result['label:'+item['cast_id']]=mesh_points(text)
+    return result
+
+
+def light_scene(scene,world,spec,center):
+    # Explicit set lighting. No scenery, objects or actors are invented.
+    style=spec.get('light_style','daylight')
+    heading=math.radians(spec.get('light_direction_degrees',-40.))
+    side=Vector((math.sin(heading),-math.cos(heading),0))
+    tint=color(spec['lighting'])
+    energy,ambient,fill,rim={
+        'daylight':(470,.23,85,330),'golden_hour':(520,.19,75,390),
+        'interior':(320,.12,65,250),'night':(190,.09,35,260),
+        'overcast':(360,.36,110,170)}[style]
+    world.node_tree.nodes['Background'].inputs[1].default_value=ambient
+    key=(1,.77,.48) if style=='golden_hour' else (1,.66,.42) if style=='night' else tint
+    rim_color=(.43,.62,1.) if style in ('night','interior') else (1.,.83,.65)
+    area('Directional soft key',center+side*2.6+Vector((0,0,2.2)),center,energy,key,1.65)
+    area('Separation rim',center-side*2.8+Vector((0,0,2.1)),center,rim,rim_color,1.1)
+    area('Subtle reflected fill',center+Vector((2.4,-2.0,1.0)),center,fill,(.76,.86,1.),2.3)
+    if style in ('daylight','golden_hour'):
+        sun=bpy.data.lights.new('Directional sunlight','SUN')
+        sun.energy=1.35 if style=='daylight' else 1.7
+        sun.color=(1.,.92,.78) if style=='daylight' else (1.,.70,.43)
+        sun.angle=math.radians(5)
+        obj=bpy.data.objects.new('Directional sunlight',sun)
+        bpy.context.collection.objects.link(obj)
+        obj.rotation_euler=(-side-Vector((0,0,.9))).to_track_quat('-Z','Y').to_euler()
+    try:
+        scene.eevee.shadow_pool_size='1024'
+        scene.eevee.shadow_step_count=4
+        scene.eevee.use_raytracing=True
+        scene.eevee.ray_tracing_options.resolution_scale='4'
+        scene.eevee.fast_gi_step_count=4
+        scene.view_settings.look='AgX - Punchy'
+    except (AttributeError,TypeError,ValueError):
+        pass
+
+
 def main(job):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     kit._cache.clear()
@@ -262,10 +339,9 @@ def main(job):
     if beat['camera']['mask']=='keyhole':
         camera_mask(cam,beat['camera']['fov_degrees'],job['width']/job['height'])
     center=v(beat['camera']['look_at'])
-    light=color(spec['lighting'])
-    area('Soft key',center+Vector((-4,-5,5)),center,1000,light,5)
-    area('Warm rim',center+Vector((3,4,4)),center,700,(1,.83,.68),4)
-    area('Soft fill',center+Vector((4,-3,2)),center,300,(.72,.84,1),4)
+    light_scene(scene,world,spec,center)
+    if spec.get('surface_detail',True):
+        finish_surfaces(only_authored=True)
     begin=timed['start_frame'];count=timed['end_frame']-begin
     words=timed['words'];issues={}
     def issue(code,who,frame):
@@ -279,7 +355,7 @@ def main(job):
         return ease((frame-a)/max(1,b-a-1)) if b-a>1 else 1.
     def active(e,frame):return start(e['word_start'])<=frame<end(e['word_end'])
     output=Path(job['output'])
-    for i in range(count):
+    def apply_frame(i,record=True):
         frame=begin+i
         scene.frame_set(i+1)
         poses={k:{'position':a['spec']['position'][:],'yaw':a['spec']['facing_degrees'],
@@ -309,7 +385,7 @@ def main(job):
                     hip=actor['joints'][side+'_leg'];knee=actor['joints'][side+'_knee'];foot=actor['joints'][side+'_ankle']
                     err=ik(hip,knee,v(target[side+'_foot']),Vector((0,-1,0)),.219,.226)
                     foot.rotation_euler=(hip.rotation_euler.to_quaternion()@knee.rotation_euler.to_quaternion()).inverted().to_euler()
-                    if err>.04:issue('foot_ik_unreachable',event['actor_id']+':'+side,frame)
+                    if record and err>.04:issue('foot_ik_unreachable',event['actor_id']+':'+side,frame)
                     if frame<end(event['word_end']) and actor['spec'][side+'_hand'] is None and side+'_arm' not in event['joints']:
                         actor['joints'][side+'_arm'].rotation_euler.x=.28*math.sin((frame-start(event['word_start']))*.25)*math.sin(math.pi*t)*(1 if side=='left' else -1)
             else:
@@ -324,7 +400,9 @@ def main(job):
             if event['reach_hand'] is not None:
                 s=event['reach_hand'];target=v(event['reach_point'])
                 err=ik(actor['joints'][s+'_arm'],actor['joints'][s+'_elbow'],target,v(event['reach_pole']),.267,.257,t)
-                if t>.98 and err>.04:issue('unreachable_hand_target',event['actor_id']+':'+s,frame)
+                if record and t>.98:
+                    if err>.04:issue('unreachable_hand_target',event['actor_id']+':'+s,frame)
+                    if (actor['hands'][s].matrix_world.translation-target).length>.075:issue('hand_contact_error',event['actor_id']+':'+s,frame)
         owners={p:(a['cast_id'],side) for a in beat['actors'] for side in ('left','right') if (p:=a[side+'_hand']) is not None}
         for id,p in props.items():
             placement=p['spec'];state=placement['state'];pos=placement['position'];rot=placement['rotation_degrees']
@@ -354,14 +432,36 @@ def main(job):
             text.location=actors[item['cast_id']]['root'].matrix_world@Vector((0,0,2.04))
             text.rotation_euler=cam.rotation_euler;text.hide_render=not active(item,frame)
         for node,item in effects:hide_tree(node,not active(item,frame))
-        subject=c['subject_id']
-        point=(actors[subject]['root'].matrix_world@Vector((0,0,.9))) if subject in actors else props[subject]['root'].matrix_world.translation
-        projected=world_to_camera_view(scene,cam,point)
-        if projected.z<=0 or not (0<=projected.x<=1 and 0<=projected.y<=1):issue('subject_outside_frame',subject,frame)
+        bpy.context.view_layer.update()
+        points=framing_points(beat,actors,props,labels,frame,active)
+        projected={key:[tuple(world_to_camera_view(scene,cam,p)) for p in values] for key,values in points.items()}
+        if record:
+            for key,values in projected.items():
+                # Intentional keyhole/POV cropping uses the authored aperture; don't require full body.
+                margin=.0 if c['mask']!='none' else .035
+                if not values or any(not inside(p,margin,margin) for p in values):
+                    issue('framing_'+key.split(':')[0],key.split(':',1)[1],frame)
+        return [p for values in projected.values() for p in values]
+
+    authored_fov=beat['camera']['fov_degrees']
+    used_fov=authored_fov
+    if beat['camera'].get('framing')=='fit':
+        max_needed=authored_fov
+        # One fixed lens for the entire shot, even with authored camera travel.
+        for i in range(count):
+            needed=required_fov(apply_frame(i,record=False),authored_fov)
+            if needed is None:
+                issue('framing_behind_camera',beat['camera']['subject_id'],begin+i)
+            else:
+                max_needed=max(max_needed,needed)
+        used_fov=min(beat['camera']['max_fit_fov'],max_needed)
+        cam.data.lens=18/math.tan(math.radians(used_fov)/2)
+    for i in range(count):
+        apply_frame(i)
         if job.get('start',1)<=i+1<=job.get('end',count):
             scene.render.filepath=str(output/f'frame-{i+1:04}.jpg')
             bpy.ops.render.render(write_still=True)
-    (output/'strict-diagnostics.json').write_text(json.dumps({'frames':count,'issues':list(issues.values())},indent=2),encoding='utf-8')
+    (output/'strict-diagnostics.json').write_text(json.dumps({'frames':count,'issues':list(issues.values()),'camera':{'authored_fov':authored_fov,'used_fov':used_fov,'policy':beat['camera'].get('framing','authored')}},indent=2),encoding='utf-8')
 
 
 if __name__=='__main__':

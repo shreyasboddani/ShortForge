@@ -9,4 +9,4 @@ NATIVE_KIT = ('bed','hospital_bed','heart_monitor','table','chair','sofa','desk'
 'printing_press','bus_seat_row','bus_driver_cab','cafeteria_table','serving_counter','pastry_case',
 'spiral_stairs','crosswalk_stripe','traffic_light','bank_counter','vault_door','cash_register','whiteboard',
 'mars_rover','rocket','cat','dog','pencil','lunchbox','lunch_bag','bicycle','dumpster','filing_cabinet',
-'chalkboard','locker','vending_machine')
+'chalkboard','locker','vending_machine','porch_sconce','woven_doormat','flower_planter','siding_panel')

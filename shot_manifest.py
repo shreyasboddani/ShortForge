@@ -113,6 +113,9 @@ class Set(Strict):
     pieces: Annotated[list[Piece], Field(min_length=1)]
     objects: list[Placement]
     collision_boxes: list[CollisionBox] = Field(default_factory=list)
+    light_style: Literal['daylight','interior','golden_hour','night','overcast'] = 'daylight'
+    light_direction_degrees: Annotated[float, Field(ge=-180, le=180)] = -40.
+    surface_detail: bool = True
 
 
 class Actor(Strict):
@@ -159,6 +162,9 @@ class Camera(Strict):
     end_position: Vec | None
     end_look_at: Vec | None
     mask: Literal['none', 'keyhole']
+    framing: Literal['authored','fit'] = 'authored'
+    required_ids: list[ID] = Field(default_factory=list)
+    max_fit_fov: Annotated[float, Field(gt=1, lt=150)] = 65.
 
     @model_validator(mode='after')
     def valid_view(self):
@@ -170,6 +176,10 @@ class Camera(Strict):
         t = max(0., min(1., -sum(a*b for a, b in zip(start, delta)) / norm)) if norm else 0.
         if sum((a+t*b)**2 for a, b in zip(start, delta)) < 1e-8:
             raise ValueError('camera cannot look at its own position during the move')
+        if len(set(self.required_ids)) != len(self.required_ids):
+            raise ValueError('duplicate required framing ID')
+        if self.framing == 'fit' and (self.mask != 'none' or self.max_fit_fov < self.fov_degrees):
+            raise ValueError('fit needs no mask and max_fit_fov >= fov_degrees')
         if self.mask == 'keyhole' and self.shot_type != 'pov':
             raise ValueError('keyhole mask requires POV')
         return self
@@ -298,8 +308,11 @@ class CloudManifestV2(Strict):
             require(set(hands) <= set(object_ids), 'held prop requires explicit placement/state')
             visible = set(actor_ids + object_ids)
             require(beat.camera.subject_id in visible, 'camera subject not on screen')
+            require(set(beat.camera.required_ids) <= visible, 'required camera ID not on screen')
             if beat.retry_camera is not None:
                 require(beat.retry_camera.subject_id == beat.camera.subject_id, 'retry camera must frame the same subject')
+                require(set(beat.retry_camera.required_ids) <= visible, 'required retry camera ID not on screen')
+                require(set(beat.camera.required_ids) <= set(beat.retry_camera.required_ids), 'retry camera cannot drop required framing IDs')
                 require(beat.retry_camera != beat.camera, 'retry camera must differ from primary')
             n = len(beat.text.split())
             require(1 <= n <= 29 and not any(c in beat.text for c in '\r\n\x00'), 'beat needs 1–29 spoken words on one line')

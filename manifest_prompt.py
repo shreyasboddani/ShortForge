@@ -38,7 +38,7 @@ word_start/word_end/word_index are zero-based indices within that beat (inclusiv
 TTS supplies the measured timestamps; do NOT invent seconds. Avoid overlapping conflicting events.
 For state changes provide actual before/after primitive geometry and explicitly carry the new state into
 later beats. For labels specify exactly the text, color, person and word range; use [] when no label is visible.
-Use camera position, look_at and FOV to clearly show the subject with room below for captions.
+Use camera position, look_at and VERTICAL FOV to clearly show both eyes, faces, the acting hand and relevant object, with space for captions. Medium/close shots still need enough width for the 9:16 crop; do not aim only at the note and cut off the acting face. List additional required_ids (exact actor/prop IDs); use framing=fit with max_fit_fov at least fov_degrees for a bounded, constant whole-shot wider lens when needed, not a zoom. For intentional inserts/POV, use framing=authored and require only what should be visible. Use explicit set light_style (daylight, interior, golden_hour, night, overcast), light_direction_degrees and surface_detail. Build foreground/midground/background using actual named kit objects and authored primitives, not an empty floor or unrelated decorations. Never use a random park to substitute for a porch. Use only stated labels, no character name tags or speculative overhead text.
 No camera motion unless end_position or end_look_at is authored. Use null otherwise.
 For a keyhole POV use shot_type=pov and mask=keyhole with an explicit scene and camera behind the aperture.
 Optionally supply a retry_camera with the same subject to allow one verified reframe; otherwise no automatic

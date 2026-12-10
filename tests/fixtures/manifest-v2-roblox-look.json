@@ -862,7 +862,9 @@
           "color": "#926344"
         }
       ],
-      "objects": []
+      "objects": [],
+      "light_style": "golden_hour",
+      "light_direction_degrees": -35
     }
   ],
   "props": [
@@ -1009,7 +1011,12 @@
         "fov_degrees": 42,
         "end_position": null,
         "end_look_at": null,
-        "mask": "none"
+        "mask": "none",
+        "framing": "fit",
+        "max_fit_fov": 70,
+        "required_ids": [
+          "note"
+        ]
       },
       "labels": [],
       "effects": [],
@@ -1105,7 +1112,12 @@
         "fov_degrees": 42,
         "end_position": null,
         "end_look_at": null,
-        "mask": "none"
+        "mask": "none",
+        "framing": "fit",
+        "max_fit_fov": 70,
+        "required_ids": [
+          "note"
+        ]
       },
       "labels": [],
       "effects": [],
@@ -1191,7 +1203,12 @@
         "fov_degrees": 42,
         "end_position": null,
         "end_look_at": null,
-        "mask": "none"
+        "mask": "none",
+        "framing": "fit",
+        "max_fit_fov": 70,
+        "required_ids": [
+          "mira"
+        ]
       },
       "labels": [
         {
@@ -1248,7 +1265,10 @@
         "fov_degrees": 42,
         "end_position": null,
         "end_look_at": null,
-        "mask": "none"
+        "mask": "none",
+        "framing": "fit",
+        "max_fit_fov": 70,
+        "required_ids": []
       },
       "labels": [],
       "effects": [],

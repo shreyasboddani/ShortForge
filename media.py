@@ -192,7 +192,7 @@ def shot_signature(episode, shot, index, preset, encoder):
         value.append([beat.model_dump(mode='json'), scene.model_dump(mode='json'),
                       [a.model_dump(mode='json') for a in manifest.cast if a.id in visible_cast],
                       [p.model_dump(mode='json') for p in manifest.props if p.id in visible_props]])
-        for source in (ROOT / 'render_backend.py', ROOT / 'shot_manifest.py', ROOT / 'motion_plan.py', ROOT / 'lip_sync.py', ROOT / 'asset_library.py', ROOT / 'native_kit.py', ROOT / 'blender/strict.py', JOURNEY, SCENE, KIT, DETAILED_LOOK):
+        for source in (ROOT / 'render_backend.py', ROOT / 'shot_manifest.py', ROOT / 'motion_plan.py', ROOT / 'lip_sync.py', ROOT / 'asset_library.py', ROOT / 'native_kit.py', ROOT / 'framing.py', ROOT / 'blender/strict.py', JOURNEY, SCENE, KIT, DETAILED_LOOK):
             value.append(hashlib.sha256(source.read_bytes()).hexdigest())
         from asset_library import ids_for_shot, resolve
         value.append({key: item['sha256'] for key,item in resolve(ids_for_shot(manifest,beat)).items()})

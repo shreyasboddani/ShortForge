@@ -77,15 +77,17 @@ def sky(scene, world, setting, phase):
     scene.view_settings.exposure = -.18 if phase == 'night' else .07
 
 
-def finish_surfaces():
+def finish_surfaces(only_authored=False):
     for mat in bpy.data.materials:
         name = mat.name.casefold()
+        if only_authored and not name.startswith(('authored surface','authored fabric','authored trousers','authored shoes','kit wood','kit brown','kit cream','kit gray')):
+            continue
         if not mat.use_nodes or any(word in name for word in ('animated prop', 'glass', 'mist', 'sky', 'gold', 'spark', 'teal',
                                                              'glow', 'star', 'eye', 'face clay', 'hair clay')):
             continue
         nodes, links = mat.node_tree.nodes, mat.node_tree.links
         shade = nodes.get('Principled BSDF')
-        if not shade or shade.inputs['Normal'].is_linked:
+        if not shade or shade.inputs['Normal'].is_linked or (only_authored and (shade.inputs['Base Color'].is_linked or shade.inputs['Emission Strength'].default_value>0)):
             continue
         color = tuple(shade.inputs['Base Color'].default_value)[:3]
         coords = nodes.new('ShaderNodeTexCoord')
