@@ -225,6 +225,8 @@ Owner rejected the Godot visual preview. Godot engine sources, setup controls an
 
 The Windows comparison passed 140 tests, rendered both strict Blender Full HD still fixtures, and played a native R15 walk in the official Studio playtest. Blender remains the stronger visual result. Strict close framing and Studio portrait capture need further work. See [LOCAL_VALIDATION_REPORT.md](LOCAL_VALIDATION_REPORT.md) for exact results and local evidence paths.
 
+Follow-up at `c54312f`: the full `-Vision` gate passes (145 tests, Full HD stills, motion, GLB, narrated with real TTS and Whisper) after strict alignment primes Whisper with the known line. The face crop is fixed. Open items are a small off-center label, a lantern behind the head, an occluded reach and an unverified Studio dock. See the report for priorities.
+
 
 ## Follow-up to the December 9 local validation
 

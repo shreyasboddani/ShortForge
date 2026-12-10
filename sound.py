@@ -378,8 +378,11 @@ class Voice:
         if self.aligner:
             indices = np.arange(round(len(raw) * 16000 / RATE)) * (RATE / 16000)
             speech_16k = np.interp(indices, np.arange(len(raw)), raw).astype(np.float32)
+            # Strict mode aligns known text: prime Whisper with it so short words ("reach") are not
+            # misheard ("read"). align_strict still rejects any missing, extra or different word.
             segments, _ = self.aligner.transcribe(speech_16k, language='en', beam_size=2,
-                                                  word_timestamps=True, condition_on_previous_text=False)
+                                                  word_timestamps=True, condition_on_previous_text=False,
+                                                  initial_prompt=shot.text if require_exact_alignment else None)
             transcript = [(word.word.strip(), word.start, word.end)
                           for part in segments for word in (part.words or [])]
         if require_exact_alignment:

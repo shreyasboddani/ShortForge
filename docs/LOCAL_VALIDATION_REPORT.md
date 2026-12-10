@@ -1,52 +1,86 @@
-# Local renderer validation · December 9, 2026
+# Local renderer validation · December 9, 2026 (follow-up gate)
 
-**Base tested:** `66a5cbdabd8cec67c86a8098cedd2bbb463ca605` on Windows. A clean archived snapshot ran 140 tests with 137 passed, 3 failed and 0 skipped. The local tree with the four fixes below passed all 140 tests. The base was pulled with `git pull --ff-only origin main`. The previous local changes were backed up before pulling. The edit to the retired validation script remains in the local stash and patch because upstream removed that file.
+**Base tested:** `c54312f` ("Gate strict framing in visual review and add reversible Studio frame inspection"), pulled with `git pull --ff-only origin main` on Windows. The pull fast-forwarded cleanly from `c6ab6cc`. The only local change is the one-line fix in `sound.py` described below. With that fix, the unit suite passes: 145 tests, 0 failures, 0 skipped.
 
 ## Gates
 
 | Check | Result |
 | --- | --- |
-| Python source audit | 43 tracked Python files parsed. Zero errors. |
-| Unit suite | 140 passed, 0 failed, 0 skipped after fixes. |
-| Requested Full HD validation | `scripts/validate_renderers.ps1 -SkipMotion -SkipVoice -SkipAsset -FullHD` passed. Both porch JPGs are 1080 × 1920. |
-| Same-scene Blender comparison | Four Full HD representative stills from the shared R15 porch fixture. All six strict shot diagnostic files reported empty issue lists. Those lists did not detect the visible face crop. |
-| Strict cloud import | `shortforge.py cloud --file tests/fixtures/manifest-v2-roblox-look.json --count 1` staged one Ready job, *R15 Porch Comparison*, in an isolated data home. |
-| Original Blender output | `shortforge.py show 1d23eb8e076f` reported technical QA passed, 111.8 seconds, 1080 × 1920 at 30 fps for *The Blue Signal*. |
-| Studio MCP and bridge | Official local Studio MCP enumerated the disposable unsaved place. The bridge returned HTTP 403 without its session token and HTTP 200 with it, serving four beats at a declared 30 fps. |
-| Native avatar and approved template | Native R15 creation worked. The existing scene and frame functions cloned a purpose-built local planter from `ServerStorage.ShortForgeApprovedAssets`. No marketplace asset was needed or licensed by this test. |
-| Native AnimationTrack | `NativeAnimationProbe.server.lua` played Roblox's documented default R15 walk, asset ID `507777826`, in a local playtest. Length 0.666672 s. Two samples 0.19 s apart measured about 38.4° of left hip rotation. The clip looped and the playtest was stopped. [Roblox default walk reference](https://create.roblox.com/docs/animation/graph-editor) |
-| Capture | MCP returned viewport JPEGs at 1213 × 1080. Passing the fixture camera position and look target captured the subject. Omitting them returned sky and floor in the editor samples. The installed `screen_capture` schema exposed camera coordinates and a capture ID. No video, portrait resolution, or frame-rate controls were exposed by this version. [Official Studio MCP documentation](https://create.roblox.com/docs/studio/mcp) |
+| `validate_renderers.ps1 -SkipMotion -SkipVoice -SkipAsset -FullHD` | Passed. Source audit (45 tracked Python files, 0 errors), unit suite (145 OK), and the Full HD porch stills under the new `--require-framing` gate. Both `strict-diagnostics.json` files report `issues: []`. Shot 1 uses authored and used FOV 45.0. Shot 2 uses authored 48.0 and used 48.0. Policy is `fit` for both, so the fit stage did not widen either lens. |
+| `validate_renderers.ps1 -Vision`, first run | **Failed** at `narrated-blender` after 105 s. Error: `sound.py:165 align_strict: ValueError: Unaligned spoken token 'reach' (heard 'read') in 'I reach for the note.'`. Local Whisper misheard one word of the TTS. Stills, motion and GLB import had already passed. |
+| `validate_renderers.ps1 -Vision`, after fix | **Passed, all six gates, in 119 s**: source-audit, unit-tests, native-blender-stills, native-blender-motion, asset-import, narrated-blender. Narrated QA: `passed: true`, `errors: []`, `strict_geometry_warnings: []`, caption alignment `whisper: 2`, no black or freeze intervals. The only warnings are the expected short-duration warning and the reminder to review the strict sync. |
+| Roblox Studio dock | **Not completed.** See the Studio section. The bridge and plugin install worked. Studio's window could not be driven. |
 
-Blender 5.2 from `%ProgramFiles%\Blender Foundation\Blender 5.2\blender.exe`, ShortForge Python 3.13.5 from `%LOCALAPPDATA%\ShortForge\runtime\Scripts\python.exe`, and Roblox Studio file version `0.750.0.7502041` were used. Studio and its bundled MCP were in `%LOCALAPPDATA%\Roblox\Versions\version-1c723b482cbb4ba4\`. No new dependencies were needed. The second Full HD gate's summary file spanned about 14 seconds including the audit and unit suite. The two Blender still outputs occupied about 1.34 MiB and the four shared-fixture outputs about 2.61 MiB including diagnostics. GPU utilization and sustained render throughput were not measured.
+## Blocking error fixed
 
-## Visual comparison
+`sound.py:381`, `Voice.synthesize`: in strict mode, the text being aligned is already known, so Whisper is now primed with it via `initial_prompt=shot.text`, only when `require_exact_alignment` is set. `align_strict` is unchanged. It still rejects any missing, extra or different word and still uses measured spans only. Trade-off: priming biases recognition toward the script, so this is now a timing aligner rather than an independent check that the TTS pronounced every word. A proper forced aligner (CTC or phoneme-level) would be the cleaner long-term fix. Legacy non-strict rendering is unaffected.
 
-| Renderer | Observed result |
+## Visual review: Full HD stills (`strict-blender-72unk_tq`)
+
+| Aspect | Observation |
 | --- | --- |
-| Original Blender | The existing detailed metro and two-shot samples show richer directional lighting, textured clothing and surfaces, stronger silhouettes, and more deliberate framing. The hands and prop read clearly in the two-shot. Different sets and lighting make this a visual benchmark, not a controlled geometry comparison. |
-| Strict Blender | The porch and shared-fixture stills show the detailed Blender face, eyelids, hair, jacket fasteners, segmented limbs and shoes. Board seams, railing and door geometry read clearly. The plain backdrop and even light look flatter than the original samples. The second porch shot clips the actor's face at left without a diagnostic. Sampled poses are sufficient to judge silhouette and composition. Smooth motion, planted feet, lip synchronization and narration-to-action accuracy were not judged from stills. |
-| Roblox Studio | Native R15 has a familiar silhouette and visibly bends the elbow and knee. The same porch has flatter material and a simpler face and outfit, with a visible spawn decal and floor grid. The authored reach sample shows an offset between the raised hand and note. The native walk test proved actual joint motion, not grounded travel through the scene. The fixture uses the default avatar description. Custom clothing, face and hair loading remain unverified. |
+| Face crop | **Fixed.** The previous run's shot 2 (`strict-blender-ne99yjar/frames/frame-0002.jpg`) cut Mira's face at the left edge. In both new shots the whole head, both eyes, eyelids, brows, nose and mouth are in frame with margin. |
+| Actor size | The fit policy did not shrink the actor. Shot 1 (wide) keeps Mira at about one third of frame height. Shot 2 (medium) is the strongest frame so far: face, jacket detail, table and note all read clearly. |
+| Hands and props | The note and table are clear. In shot 2's mid-reach frame, the right forearm angles down behind the tabletop, so the hand is hidden at that instant and the arm reads as a stiff wedge. In the narrated video the hand does arrive on the note by "note." Not blocking. The reach is shallow and partly occluded from this camera angle. |
+| Lighting and background | Improved over the previous strict run. There is now a stucco wall with a soft gradient, a wall lantern, a door mat, a planter, a window and a raised deck with a fascia and lawn. Directional shadows are visible under the table and railing. The lighting is still softer and less dramatic than the original Blender lookdev, and the backdrop above the wall is a flat slate color. |
+| Artifacts | In shot 1, the wall lantern sits directly behind Mira's head and reads like a hair bun. That is a staging collision, not a mesh error. No z-fighting, missing textures or floating geometry was seen. |
 
-Studio's official MCP ran the shipped Luau scene and pose functions in a disposable place. The test passed the validated bundle directly to those functions. The bridge was verified independently. Installing the dock plugin, granting its localhost permission and playing the whole sequence through the dock were not verified. The current viewport screenshots show an interactive preview is viable. They do not establish clean 1080 × 1920 video at constant 30 fps. Editor overlays and default template objects would need to be removed, and real-time playback needs a dropped-frame and clock-drift check.
+Comparison sheet (original lookdev, previous strict, current strict): the current strict render matches the original's character detail and now has comparable set detail. The original remains ahead on lighting mood.
 
-## Blocking errors and fixes
+## Motion and narrated previews
 
-1. `tests/test_cloud.py:364` reported 17 undefined variables inside `blender/strict.py`, including `strict.py:34 (color): c`, `strict.py:201 (camera_mask): x1`, and `strict.py:272 (main): code`. Blender's actual runs parsed and rendered. The audit now uses Python's `symtable` for lexical scopes and checks unresolved global references in nested scopes, including comprehensions. The audit still catches the original missing-global failure class.
-2. `motion_plan.py:98`, `gait()` produced foot height `0.10000000000000002` instead of `0.1` on the landing frame. Preserved the local change that assigns the exact landing target. This also avoids a tiny discontinuity at stance onset.
-3. `writer.py:27`, `FALLBACK_EXAMPLES` failed `test_voice_is_casual_and_spoken` when private reference transcripts were absent. Preserved the local copy edit that splits long sentences in the built-in recap. The quality threshold is unchanged.
-4. `roblox/ShortForgePreview.plugin.lua:121`, `makeActor()` recognized zero joints on this Studio build because the avatar uses `AnimationConstraint`. In Edit mode, setting `Transform` left the visible part stationary. Updating the parent attachment's `CFrame` changed the visible pose. The editor preview now supports that path alongside `Motor6D.C0`. The repeated probe recognized all 14 configured joints.
+Motion fixture (`strict-blender-a6kirli_/preview.mp4`): 8.7 s, 261 frames, 432 × 768 at 30 fps, preview preset.
+
+| Beat | Narration | Observed |
+| --- | --- | --- |
+| walk | "I walk toward the note." | Steps toward the table with alternating legs. Feet stay on the deck and no sliding was visible at 4 fps sampling. |
+| reach | "I reach for it." | The right arm extends and the hand meets the note on the table. Matches the narration. |
+| hold | "I hold up the note." | The note leaves the table, rides in the right hand and is raised to chest and face height. Ownership is correct. The hand mesh passes partly through the note, a minor clip. The mouth opens on the speech range. |
+| label | "Leo sees the word." | Leo enters as a distinct second actor (orange jacket, darker skin, different hair), so identity is clear. **The "HI" label appears only from "sees", and it is small, low-contrast yellow on the cream wall, and offset to the right of Leo's head** rather than centered above it. |
+| door | "The little door swings open." | A smooth hinged rotation of the small door. It is a free-standing panel next to the planter rather than set into a wall or frame, which reads oddly. |
+| pov | "I peek through the keyhole." | The keyhole mask works and holds steady. The view through it is mostly a close jacket and wood texture, so the subject is hard to read. The mask edge is aliased at preview resolution. |
+
+Narrated porch (`strict-blender-tmjei8s1/episode.mp4`): 2.63 s, 79 frames, real local TTS and Whisper. Captions land on the measured word spans ("I see / a note / on my / porch." then "I reach / for the / note."). The reach starts on "reach" and the hand reaches the note by "note." The cut falls on the beat boundary. The mouth moves only in the reach beat, matching `speech`. Watermark and ducked music are present. The camera holds without random zooms.
+
+GLB import smoke (`strict-blender-4_hvmzjk/preview.mp4`): 3.2 s, 96 frames. It passed and rendered.
+
+## Roblox Studio dock
+
+- `roblox_preview.py` started on `127.0.0.1:8765`, printed the preview URL and a one-session token, and stopped cleanly.
+- The updated `roblox/ShortForgePreview.plugin.lua` (18,573 bytes) was copied into the user's local Studio Plugins folder as `ShortForgePreview.lua`. This is equivalent to Save as Local Plugin.
+- Studio launched, but the computer-use grant resolved to the old executable folder `Versions\version-1c723b482cbb4ba4`. Studio had auto-updated, and the running process was in `Versions\version-9861e0afdbf343b9`, so no window was reachable. To keep usage low, the test stopped there and Studio and the bridge were closed.
+- **Not verified:** dock playback, Inspect exact shot/frame, the expected, elapsed and build timing readouts, late callbacks, and baseplate and spawn suppression. A human can do these in about five minutes using `docs/ROBLOX_STUDIO_PREVIEW.md` with the plugin already installed.
+
+## Performance
+
+| Stage | Measurement |
+| --- | --- |
+| Full `-Vision` gate | 119 s end to end, including the audit, 145 tests, 2 Full HD stills, 261-frame motion, 96-frame GLB and the narrated run |
+| Unit suite | 2.7 s |
+| Narrated porch, preview preset | 22.0 s total: voice and alignment 2.07 s and 0.75 s, Blender 9.39 s and 9.10 s for 39 and 40 frames (about 0.24 s per frame), encode about 0.12 s per shot, QA 0.10 s |
+| Full HD still | About 3.2 s per frame in Blender (`render.log`) |
+
+GPU utilization was not sampled.
 
 ## Local evidence paths
 
-Paths below are relative to `%LOCALAPPDATA%\ShortForge`. The repository contains the validation report and source only.
+All paths are relative to `%LOCALAPPDATA%\ShortForge`. The repository holds only this report and source.
 
-- Original frame examples under `lookdev/detailed-dec3/1-left-detailed/frame-0013.jpg` and `lookdev/detailed-dec3/4-two-detailed/frame-0013.jpg`. Original full cut at `jobs/1d23eb8e076f/episode.mp4`.
-- Strict porch at `render-spikes/strict-blender-ne99yjar/frames/frame-0001.jpg` and `frame-0002.jpg`. Shared fixture at `render-spikes/strict-blender-7uvie3t9/frames/`.
-- Studio captures at `validation/roblox-native/studio-shot1-start.jpg`, `studio-shot1-middle.jpg`, `studio-shot2-middle.jpg`, and `studio-native-walk.jpg`.
-- Gate summary at `validation/renderers-20261209-203402/SUMMARY.txt`. Initial failure at `validation/renderers-20261209-203340/unit-tests.log`. The clean base suite was independently reproduced at `validation/strict-blender-pristine/tests.txt`.
+- Full HD stills: `render-spikes/strict-blender-72unk_tq/frames/frame-0001.jpg`, `frame-0002.jpg`, and per-shot `strict-diagnostics.json`
+- Motion: `render-spikes/strict-blender-a6kirli_/preview.mp4`
+- GLB smoke: `render-spikes/strict-blender-4_hvmzjk/preview.mp4`
+- Narrated: `render-spikes/strict-blender-tmjei8s1/` (`episode.mp4`, `qa.json`, `sync-report.json`, `captions.srt`, `contact.jpg`)
+- Gate logs: `validation/renderers-20261209-212408/` (Full HD), `validation/renderers-20261209-212521/narrated-blender.log` (alignment failure), `validation/renderers-20261209-212734/SUMMARY.txt` (passing `-Vision`)
+- Baselines: `render-spikes/strict-blender-ne99yjar/frames/` (previous strict) and `lookdev/detailed-dec3/4-two-detailed/frame-0013.jpg` (original)
 
 ## Priorities for the remote agent
 
-1. Keep Blender as the production renderer. Fix strict close-camera composition in `blender/strict.py:257` and the projection check near line 359. Test against both eye positions and the intended prop, including at camera travel endpoints. Add richer authored set dressing through `native_kit.py` and `blender/kit.py` while retaining strict asset IDs.
-2. After a corrected still passes visual review, run a short Blender motion, asset and voiced fixture before a full episode. Assess walk stance, ground contact, handoffs and narration. The requested motion, voice, separate GLB and vision gates were deliberately skipped. No strict MP4 or production batch was rendered for this comparison.
-3. Keep Studio experimental. Verify dock playback, suppress template artifacts, test authorized appearance assets, then prototype a local playtest viewport with a verified 9:16 timeline before any capture integration. The specific work is in `roblox/ShortForgePreview.plugin.lua:195` (`renderFrame` and editor gait), `roblox_preview.py` (unsupported speech, reach IK and keyhole), and `roblox/NativeAnimationProbe.server.lua` (local native clip). Reuse the same shared fixture and compare frame timestamps to the authored timeline.
+1. **Labels** (`blender/strict.py:445`): center the label text over the head and size it to the shot, about 0.23 m at a wide shot. Add an outline or backing plate so it reads against light walls. Consider a framing-gate check that the label projects fully on screen with minimum pixel height.
+2. **Staging collisions:** add a check that wall fixtures such as lanterns and the window are not directly behind an actor's head from the active camera, or let the manifest move the fixture. The lantern bun is a visible error a viewer would notice.
+3. **Reach readability:** when the hand is the shot's subject, include the hand in `required_ids` or in the projection check, so a reach occluded by the table fails the framing gate. Reduce hand-through-prop clipping when holding (a small palm offset per prop thickness).
+4. **Alignment:** replace prompt-primed Whisper with a forced aligner for strict mode, so independent pronunciation QA is restored.
+5. **Door and keyhole fixtures:** mount the little door in a frame or wall, and aim the keyhole camera at a readable subject. These are fixture issues more than renderer issues.
+6. **Lighting:** keep improving key and rim contrast and add a sky gradient behind the set to approach the original lookdev mood.
+7. **Studio:** stays experimental. Do the dock and timing checks interactively, then decide whether capture is worth building.
+
+No production batch was rendered. Nothing was published. No media, runtime data or credentials are in the repository.
