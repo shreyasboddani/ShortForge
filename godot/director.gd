@@ -229,6 +229,11 @@ func draw_frame() -> void:
 		load_shot(current)
 	if current < 0:
 		return
+	for actor in actors.values():
+		actor.root.position = v(actor.spec.position)
+		actor.root.rotation_degrees.y = float(actor.spec.facing_degrees)
+		for joint in actor.joints.values():
+			joint.rotation_degrees = Vector3.ZERO
 	for event in beat.actions:
 		var start := start_word(int(event.word_start))
 		var end := maxi(start+1,end_word(int(event.word_end)))
@@ -238,14 +243,24 @@ func draw_frame() -> void:
 		var actor: Dictionary = actors[event.actor_id]
 		var root: Node3D = actor.root
 		if event.end_position != null:
-			root.position = v(actor.spec.position).lerp(v(event.end_position),t)
+			root.position = root.position.lerp(v(event.end_position),t)
 		if event.end_facing_degrees != null:
-			root.rotation_degrees.y = lerpf(float(actor.spec.facing_degrees),float(event.end_facing_degrees),t)
+			root.rotation_degrees.y = lerp_angle(root.rotation.y,deg_to_rad(float(event.end_facing_degrees)),t)*180.0/PI
 		for joint in event.joints:
-			actor.joints[joint].rotation_degrees = v(event.joints[joint])*t
+			actor.joints[joint].rotation_degrees = actor.joints[joint].rotation_degrees.lerp(v(event.joints[joint]),t)
 	for change in beat.state_changes:
-		if frame >= start_word(int(change.word_index)):
+		if frame == start_word(int(change.word_index)):
 			set_prop_state(change.object_id,change.state)
+	for change in beat.hand_changes:
+		if frame == start_word(int(change.word_index)):
+			var root: Node3D = props[change.object_id].root
+			var parent: Node3D = stage
+			if change.cast_id != null:
+				parent = actors[change.cast_id].hands[change.hand]
+			if root.get_parent() != parent:
+				root.reparent(parent,false)
+			root.position = v(change.position)
+			root.rotation_degrees = v(change.rotation_degrees)
 	for item in labels:
 		item.node.visible = active(item.spec)
 	for item in effects:
@@ -271,7 +286,6 @@ func _ready() -> void:
 		return
 	data = parsed.manifest
 	timeline = parsed.timeline
-	draw_frame()
 
 func _process(_delta: float) -> void:
 	if frame >= int(timeline[-1].end_frame):

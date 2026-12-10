@@ -133,6 +133,15 @@ class StateChange(Strict):
     word_index: Annotated[int, Field(ge=0)]
 
 
+class HandChange(Strict):
+    object_id: ID
+    cast_id: ID | None
+    hand: Literal['left', 'right'] | None
+    position: Vec
+    rotation_degrees: Vec
+    word_index: Annotated[int, Field(ge=0)]
+
+
 class Beat(Strict):
     id: ID
     text: Annotated[str, Field(min_length=1, max_length=188)]
@@ -144,6 +153,8 @@ class Beat(Strict):
     labels: list[Label]
     effects: list[Effect]
     state_changes: list[StateChange]
+    hand_changes: list[HandChange] = Field(default_factory=list)
+    retry_camera: Camera | None = None
 
 
 def index(items, label):
@@ -206,6 +217,9 @@ class CloudManifestV2(Strict):
             require(set(hands) <= set(object_ids), 'held prop requires explicit placement/state')
             visible = set(actor_ids + object_ids)
             require(beat.camera.subject_id in visible, 'camera subject not on screen')
+            if beat.retry_camera is not None:
+                require(beat.retry_camera.subject_id == beat.camera.subject_id, 'retry camera must frame the same subject')
+                require(beat.retry_camera != beat.camera, 'retry camera must differ from primary')
             n = len(beat.text.split())
             require(1 <= n <= 29 and not any(c in beat.text for c in '\r\n\x00'), 'beat needs 1–29 spoken words on one line')
             require(any(c.isalnum() for c in beat.text), 'beat needs speakable text')
@@ -216,6 +230,18 @@ class CloudManifestV2(Strict):
                 require(action.target_id is None or action.target_id in visible, 'action target not on screen')
             for label in beat.labels:
                 require(label.cast_id in actor_ids, 'label actor not on screen')
+            occupied = {(a.cast_id, side): prop for a in beat.actors
+                        for side, prop in [('left', a.left_hand), ('right', a.right_hand)] if prop is not None}
+            for change in sorted(beat.hand_changes, key=lambda item: item.word_index):
+                require(change.object_id in object_ids, 'handoff object not on screen')
+                require(change.word_index < n, 'handoff word outside beat')
+                require((change.cast_id is None) == (change.hand is None), 'handoff needs both actor and hand or neither')
+                occupied = {hand: prop for hand, prop in occupied.items() if prop != change.object_id}
+                if change.cast_id is not None:
+                    require(change.cast_id in actor_ids, 'handoff actor not on screen')
+                    hand = (change.cast_id, change.hand)
+                    require(hand not in occupied, 'handoff destination hand already occupied')
+                    occupied[hand] = change.object_id
             for change in beat.state_changes:
                 require(change.object_id in object_ids, 'state change object not on screen')
                 require(change.state in props[change.object_id].states, 'unknown target state')

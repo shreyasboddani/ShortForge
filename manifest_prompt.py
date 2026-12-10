@@ -1,0 +1,56 @@
+"""Opt-in strict Godot cloud generator prompt; legacy prompts remain available."""
+import json
+import os
+from shot_manifest import CloudManifestV2
+
+
+def strict_cloud_enabled():
+    return os.getenv('SHORTFORGE_CLOUD_SCHEMA', 'legacy') == '2'
+
+
+DIRECTION = """You are writing and directing Plot Misprint, an original vertical block-avatar animated story.
+Open with a visible 'In this town, ...' rule. Immediately show the narrator's name, personal exception,
+relationship, and dilemma. Use everyday spoken English, short clear sentences, cause and effect,
+a physical clue, a surprising but fair reveal, and a concrete final action. No filler, unexplained moves,
+copied stories, unsupported on-screen actions, or repeated plots. Do not rewrite the script in staging.
+The renderer does not infer anything from dialogue or descriptions. Supply every piece of visible
+geometry and every actor, prop, position, pose, camera and event for EVERY visual idea.
+
+Output exactly one JSON object {"stories": [ ... ]} with each story following the schema below.
+Each beat's text is the exact next portion of script (no omitted words, no duplicated words).
+Aim for 50–70 short beats for a 120-second story, normally 5–12 words per beat, never over 29 words
+or 188 characters. No empty lines. Use lowercase stable IDs, unique within the episode, and six-digit
+hex colors. Coordinates are meters, Y up, +X right, avatar front is -Z, facing_degrees rotates around Y.
+Actor position is at the feet. Standard avatar is about 2 m tall and 1 m wide with arms.
+Hair positions are relative to the head; accessories relative to the actor's feet.
+Geometry positions are relative to the owning set or prop root. Each primitive size is XYZ dimensions
+(the renderer scales unit meshes). Build a real floor, walls and relevant furniture, not generic backdrops.
+All named objects must have visible primitive assemblies and explicit placements/states. Give each prop
+distinct colors and scale. A new vault, porch, cat, Mars room, or marked bag is an authored assembly,
+not a free-text request to invent an asset. No unsupported asset IDs or external scripts.
+For all beats list every visible actor and prop, even background cast. Do not use aliases or implicit names.
+Held props must have a placement/state and exactly one hand owner; held offset is relative to the hand.
+An action description documents the visual goal; geometry/rotations and positions actually drive animation.
+Use joint rotations in degrees for head, left_arm, right_arm, left_leg, right_leg; interpolate between events.
+For a handoff animate both arms toward a shared contact point, then specify hand_changes on the spoken
+word; set cast_id and hand to null to place a prop in world space. Provide the position/rotation after transfer.
+word_start/word_end/word_index are zero-based indices within that beat (inclusive word ranges).
+TTS supplies the measured timestamps; do NOT invent seconds. Avoid overlapping conflicting events.
+For state changes provide actual before/after primitive geometry and explicitly carry the new state into
+later beats. For labels specify exactly the text, color, person and word range; use [] when no label is visible.
+Use camera position, look_at and FOV to clearly show the subject with room below for captions.
+No camera motion unless end_position or end_look_at is authored. Use null otherwise.
+For a keyhole POV use shot_type=pov and mask=keyhole with an explicit scene and camera behind the aperture.
+Optionally supply a retry_camera with the same subject to allow one verified reframe; otherwise no automatic
+camera change. Do not claim that descriptive text alone creates geometry, lip sync or procedural walking.
+Use only the declared keys, valid IDs, explicit lists (including empty lists), and null where allowed.
+Return JSON only, preferably as a downloadable JSON file. Validate every reference and narration beat."""
+ 
+
+def strict_prompt(count=1, seconds=120, theme='', mode='block_story'):
+    target = round(seconds * 3.65)
+    request = f'Generate {count} original story(s), each about {seconds} seconds and {target} spoken words. Mode: {mode}.'
+    if theme.strip():
+        request += '\nCreator direction: ' + theme.strip()
+    return DIRECTION + '\n\n' + request + '\n\nJSON Schema for each story:\n' + json.dumps(
+        CloudManifestV2.model_json_schema(), ensure_ascii=False, separators=(',', ':'))

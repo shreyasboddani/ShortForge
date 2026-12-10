@@ -360,6 +360,9 @@ class StudioWindow(QMainWindow):
         self.cancel_download = threading.Event()
         self.settings = QSettings('ShortForge', 'Studio')
         apply_writer_engine(self.settings.value('writerEngine', 'story'))
+        os.environ['SHORTFORGE_CLOUD_SCHEMA'] = self.settings.value('cloudRenderSchema', os.getenv('SHORTFORGE_CLOUD_SCHEMA', 'legacy'))
+        if self.settings.value('godotPath', ''):
+            os.environ['SHORTFORGE_GODOT'] = self.settings.value('godotPath')
         self.director_notes = json.loads(self.settings.value('directorNotes', '{}'))
         self.chat_turns = json.loads(self.settings.value('directorChat', '[]'))
         self.inflight_direction = ''
@@ -929,16 +932,16 @@ class StudioWindow(QMainWindow):
         return widget
 
     def copy_cloud_setup_prompt(self):
-        from cloud_story import CHAT_SETUP_PROMPT
+        from cloud_story import selected_setup_prompt
 
-        QApplication.clipboard().setText(CHAT_SETUP_PROMPT)
+        QApplication.clipboard().setText(selected_setup_prompt())
         self.cloud_status.setText('Copied master setup prompt to clipboard.')
         self.note_activity('Copied Cloud + Local master setup prompt to clipboard')
 
     def copy_cloud_update_prompt(self):
-        from cloud_story import CHAT_UPDATE_PROMPT
+        from cloud_story import selected_update_prompt
 
-        QApplication.clipboard().setText(CHAT_UPDATE_PROMPT)
+        QApplication.clipboard().setText(selected_update_prompt())
         self.cloud_status.setText('Copied existing-chat update prompt to clipboard.')
         self.note_activity('Copied Cloud + Local update prompt to clipboard')
 
@@ -1872,6 +1875,8 @@ class StudioWindow(QMainWindow):
         story.append(f'<p style="line-height:140%;">{escape(narration)}</p>')
         self.story_view.setHtml(''.join(story))
         shots = episode['shots']
+        staging = episode.get('staging')
+        explicit_sets = {s['id']: s['place'] for s in staging['sets']} if staging else {}
         self.shot_table.setRowCount(len(shots))
         for i, shot in enumerate(shots):
             stage = shot.get('blocking') or {}
@@ -1879,7 +1884,13 @@ class StudioWindow(QMainWindow):
             place = set_names.get(location, location.replace('_', ' '))
             prop = prop_names.get(stage.get('object'), stage.get('object', 'none').replace('_', ' '))
             action = shot['action'].replace('_', ' ') + (f' · {prop}' if prop != 'none' else '')
-            for column, value in enumerate((str(i + 1), place, shot['camera'], action, shot['text'] or 'Silent beat')):
+            camera = shot['camera']
+            if staging:
+                beat = staging['beats'][i]
+                place = explicit_sets[beat['set_id']]
+                camera = beat['camera']['shot_type']
+                action = '; '.join(a['description'] for a in beat['actions']) or 'Authored still'
+            for column, value in enumerate((str(i + 1), place, camera, action, shot['text'] or 'Silent beat')):
                 self.shot_table.setItem(i, column, QTableWidgetItem(value))
         self.shot_table.resizeRowsToContents()
         clip = folder / 'episode.mp4'
@@ -2205,6 +2216,19 @@ class StudioWindow(QMainWindow):
                                             QUrl.fromLocalFile(str(HOME))))))
         root.addWidget(system_card)
 
+        render_card, render_box = card('Cloud render backend')
+        render_box.addWidget(label('Godot v2 is experimental. This changes new cloud prompts only; imported manifests '
+                                   'choose their backend by schema. Local writer and legacy drafts remain Blender.', 'muted'))
+        self.render_choice = combo([('Blender · legacy cloud', 'legacy'), ('Godot · strict manifest v2', '2')])
+        self.render_choice.setCurrentIndex(max(0, self.render_choice.findData(os.getenv('SHORTFORGE_CLOUD_SCHEMA', 'legacy'))))
+        self.render_choice.currentIndexChanged.connect(self.save_render_choice)
+        render_box.addWidget(self.render_choice)
+        self.godot_path = QLineEdit(os.getenv('SHORTFORGE_GODOT', ''))
+        self.godot_path.setPlaceholderText('Path to Godot 4 console executable')
+        self.godot_path.editingFinished.connect(self.save_render_choice)
+        render_box.addLayout(layout_buttons(self.godot_path, button('Browse Godot', self.pick_godot_executable)))
+        root.addWidget(render_card)
+
         models_card, models = card('Local AI models')
         models.addWidget(label('The story writer turns an idea into a full narrated story and shot plan. Bigger models '
                                'write better stories but take longer. Gemma 26B also designs props and checks frames.',
@@ -2331,6 +2355,24 @@ class StudioWindow(QMainWindow):
         scroll.setWidgetResizable(True)
         scroll.setWidget(widget)
         return scroll
+
+    def save_render_choice(self):
+        selected = self.render_choice.currentData()
+        self.settings.setValue('cloudRenderSchema', selected)
+        os.environ['SHORTFORGE_CLOUD_SCHEMA'] = selected
+        path = self.godot_path.text().strip()
+        self.settings.setValue('godotPath', path)
+        if path:
+            os.environ['SHORTFORGE_GODOT'] = path
+        else:
+            os.environ.pop('SHORTFORGE_GODOT', None)
+
+    def pick_godot_executable(self):
+        path, _ = QFileDialog.getOpenFileName(self, 'Select Godot 4 executable', '',
+                                              'Executables (*.exe);;All files (*)')
+        if path:
+            self.godot_path.setText(path)
+            self.save_render_choice()
 
     def fill_model_table(self):
         if not hasattr(self, 'model_table'):

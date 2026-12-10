@@ -26,7 +26,7 @@ import time
 import urllib.request
 
 from cloud_story import (
-    CHAT_SETUP_PROMPT, build_batch_prompt, enqueue_cloud_batch, extract_json_text, save_cloud_package,
+    selected_setup_prompt, build_batch_prompt, enqueue_cloud_batch, extract_json_text, save_cloud_package,
 )
 from media import HOME
 from story import DEFAULT_SECONDS
@@ -322,7 +322,7 @@ def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT
         batch_prompt = build_batch_prompt(count=count, seconds=seconds, theme=theme, mode=mode)
         # If this ChatGPT thread is blank/new (0 replies yet) or caller requested setup, include the Master Prompt automatically
         if baseline_count == 0 or include_setup:
-            prompt = f'{CHAT_SETUP_PROMPT}\n\n---\nFIRST BATCH REQUEST:\n{batch_prompt}'
+            prompt = f'{selected_setup_prompt()}\n\n---\nFIRST BATCH REQUEST:\n{batch_prompt}'
             say(f'Thread has no prior context — sending Master Setup Prompt + batch request ({count} stories)...')
         else:
             prompt = batch_prompt

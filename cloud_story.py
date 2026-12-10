@@ -321,7 +321,20 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
 }"""
 
 
+def selected_setup_prompt():
+    from manifest_prompt import strict_cloud_enabled, strict_prompt
+    return strict_prompt() if strict_cloud_enabled() else CHAT_SETUP_PROMPT
+
+
+def selected_update_prompt():
+    from manifest_prompt import strict_cloud_enabled, strict_prompt
+    return strict_prompt() if strict_cloud_enabled() else CHAT_UPDATE_PROMPT
+
+
 def build_batch_prompt(count=5, seconds=120, theme='', mode='block_story'):
+    from manifest_prompt import strict_cloud_enabled, strict_prompt
+    if strict_cloud_enabled():
+        return strict_prompt(count, seconds, theme, mode)
     words = W.word_target(seconds)
     lo, hi = max(240, round(words * 0.90)), round(words * 1.03)
     mode_rule = (

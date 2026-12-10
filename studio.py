@@ -505,6 +505,36 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                                 save_json(original, production)
                         render_with_retries(episode, folder, settings, limits, progress, captions, target)
                         frame_notes = []
+                        if episode.staging is not None:
+                            try:
+                                from checks import check_manifest_stills, _unload_vision_model
+                                with local_writer(limits):
+                                    try:
+                                        checked, retry = check_manifest_stills(episode.staging, folder, limits, progress)
+                                    finally:
+                                        _unload_vision_model()
+                                if retry:
+                                    plan = episode.model_dump(mode='json')
+                                    for index in retry:
+                                        beat = plan['staging']['beats'][index]
+                                        beat['camera'], beat['retry_camera'] = beat['retry_camera'], None
+                                    episode = Episode.model_validate(plan)
+                                    save_json(manifest, episode.model_dump())
+                                    progress(f'Rendering {len(retry)} explicitly authored alternate cameras')
+                                    render_with_retries(episode, folder, settings, limits, progress, captions, target)
+                                    with local_writer(limits):
+                                        try:
+                                            checked, _ = check_manifest_stills(episode.staging, folder, limits, progress)
+                                        finally:
+                                            _unload_vision_model()
+                                frame_notes = [f"Local still-match estimate: {checked['visual_accuracy']:.1f}% "
+                                               f"({checked['passed_shots']} passed, {checked['failed_shots']} failed, "
+                                               f"{checked['uncertain_shots']} unverified). See sync-report.json; inspect motion manually."]
+                            except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
+                                limits.check()
+                                frame_notes = [f'Godot visual review unavailable: {str(error)[:180]}']
+                            production['render_review'] = frame_notes
+                            save_json(original, production)
                         if episode.version == 2 and production.get('writer'):
                             try:
                                 progress('Checking rendered clue, cast, and payoff with local vision')

@@ -434,3 +434,106 @@ def check_stills(episode, folder, limits, say=print, rounds=2, local_ctx=None):
         episode = Episode.model_validate(plan)
         todo = fixed
     return episode, notes
+
+
+# Strict-manifest verification is separate from legacy regex-based corrections.
+class ManifestVision(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    set_match: Literal['pass', 'fail', 'uncertain']
+    cast_match: Literal['pass', 'fail', 'uncertain']
+    props_match: Literal['pass', 'fail', 'uncertain']
+    labels_match: Literal['pass', 'fail', 'uncertain']
+    action_match: Literal['pass', 'fail', 'uncertain']
+    view_blocked: bool
+    observed: str
+
+
+def check_manifest_stills(manifest, folder, limits, say=print):
+    """Inspect each shot, sampling action/label/state events as well as the midpoint.
+
+    A pass is a local model opinion, not proof of physical motion. Missing model
+    or uncertain frames count as unverified, never a pass.
+    """
+    from PIL import Image
+    from media import read_json, save_json
+    from godot_backend import timed_shot
+
+    path = folder / 'sync-report.json'
+    report = read_json(path)
+    retry = []
+    rows = []
+    cast = {a.id: a for a in manifest.cast}
+    scenes = {s.id: s for s in manifest.sets}
+    props = {p.id: p for p in manifest.props}
+    for i, beat in enumerate(manifest.beats):
+        limits.check()
+        part = folder / f'shot-{i + 1:02}'
+        timed = timed_shot(beat, read_json(part / 'stage.json')['sound'])
+        samples = {max(0, timed.end_frame // 2)}
+        for event in [*beat.actions, *beat.labels, *beat.effects]:
+            start, end = timed.event_frames(event.word_start, event.word_end)
+            samples.add(min(timed.end_frame - 1, (start + max(start, end - 1)) // 2))
+        for event in [*beat.state_changes, *beat.hand_changes]:
+            start, _ = timed.event_frames(event.word_index, event.word_index)
+            samples.add(min(timed.end_frame - 1, start))
+        results = []
+        for frame in sorted(samples):
+            say(f'Godot visual review · shot {i + 1}/{len(manifest.beats)} · frame {frame + 1}')
+            expected_labels = [l.model_dump(mode='json') for l in beat.labels
+                               if timed.event_frames(l.word_start, l.word_end)[0] <= frame
+                               < timed.event_frames(l.word_start, l.word_end)[1]]
+            expected_actors = [dict(name=cast[a.cast_id].name, id=a.cast_id, shirt=cast[a.cast_id].shirt,
+                                    pants=cast[a.cast_id].pants, skin=cast[a.cast_id].skin,
+                                    expression=a.expression) for a in beat.actors]
+            expected_props = []
+            for placement in scenes[beat.set_id].objects + beat.objects:
+                state = placement.state
+                for change in beat.state_changes:
+                    if change.object_id == placement.object_id and timed.event_frames(change.word_index, change.word_index)[0] <= frame:
+                        state = change.state
+                expected_props.append(dict(id=placement.object_id, description=props[placement.object_id].description,
+                                           state=state, colors=[p.color for p in props[placement.object_id].states[state]]))
+            expected = dict(line=beat.text, place=scenes[beat.set_id].place, layout=scenes[beat.set_id].layout,
+                            actors=expected_actors, props=expected_props, labels=expected_labels,
+                            camera=beat.camera.model_dump(mode='json'),
+                            active_actions=[a.description for a in beat.actions
+                                            if timed.event_frames(a.word_start, a.word_end)[0] <= frame
+                                            < timed.event_frames(a.word_start, a.word_end)[1]])
+            try:
+                with Image.open(part / f'frame-{frame + 1:04}.jpg') as img, BytesIO() as encoded:
+                    img.thumbnail((432, 768))
+                    img.convert('RGB').save(encoded, format='JPEG', quality=90)
+                    picture = b64encode(encoded.getvalue()).decode('ascii')
+                response = ollama('/api/chat', {
+                    'model': ART_MODEL, 'format': ManifestVision.model_json_schema(), 'stream': False, 'think': False,
+                    'keep_alive': '2m', 'options': {'num_ctx': 4096, 'num_predict': 300, 'temperature': 0},
+                    'messages': [{'role': 'system', 'content': 'Compare one rendered still with its authored shot. '
+                        'Check the place, cast identities by colors and count, visible props, exact active labels '
+                        '(including no unexpected label), and visible phase of action. Do not assume hidden objects '
+                        'or infer motion from a still. Use uncertain when not assessable; report what is actually '
+                        'visible. A blocked or badly cropped subject is a failure. For an insert, do not require '
+                        'off-camera actors, but do require the named subject.'},
+                        {'role': 'user', 'content': json.dumps(expected), 'images': [picture]}]},
+                    min(60, limits.check()))
+                result = ManifestVision.model_validate_json(response['message']['content']).model_dump()
+                fields = [result[k] for k in ('set_match', 'cast_match', 'props_match', 'labels_match', 'action_match')]
+                status = 'fail' if 'fail' in fields or result['view_blocked'] else 'uncertain' if 'uncertain' in fields else 'pass'
+            except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
+                limits.check()
+                result = {'observed': str(error)[:250], 'view_blocked': False}
+                status = 'uncertain'
+            results.append({'frame': frame + 1, 'status': status, **result})
+        status = ('fail' if any(s['status'] == 'fail' for s in results)
+                  else 'uncertain' if any(s['status'] == 'uncertain' for s in results) else 'pass')
+        if status == 'fail' and beat.retry_camera and any(s['view_blocked'] for s in results):
+            retry.append(i)
+        rows.append({'id': beat.id, 'status': status, 'samples': results})
+        report['shots'][i]['visual_review'] = rows[-1]
+        save_json(path, report)
+    passed = sum(r['status'] == 'pass' for r in rows)
+    failed = sum(r['status'] == 'fail' for r in rows)
+    report.update(visual_accuracy=round(passed / len(rows) * 100, 2),
+                  passed_shots=passed, failed_shots=failed, uncertain_shots=len(rows) - passed - failed,
+                  status='sampled local vision review; manual motion review required')
+    save_json(path, report)
+    return report, retry
