@@ -383,7 +383,7 @@ def rig(side, m, seed, setting, look=None):
     if not left and (profile == lead or (lead, profile) == (3, 0)):
         profile = (profile + 1) % 4 if profile != 3 else 1
     size = (.93, .99, .87, 1.04)[profile] + (.0 if left else .08)
-    if look and 'body_scale' in look:
+    if look and look.get('body_scale'):
         size = float(look['body_scale'])
     root.scale = (size,) * 3
     skin = material('Face clay', ((.54, .29, .20), (.29, .118, .068), (.62, .34, .22),
@@ -906,11 +906,11 @@ def act(actor, side, shot, job, t, frame, passenger=False):
     facing_partner = other_present and (exchanging or shot['speaker'] in ('left', 'right') or shot['camera'] in ('two', 'shoulder'))
     # Alone, a character stands three-quarters on and shifts naturally, never dead straight-on.
     away = {'left': .44, 'right': -.44}.get(shot['camera'], (.42 if shot_idx % 2 == 0 else -.34) if side == 'left' else (-.42 if shot_idx % 2 == 0 else .34))
-    listener_turn = (.58 if side == 'left' else -.58) if (other_present and shot['actor'] != side) else 0
+    listener_turn = (.30 if side == 'left' else -.30) if (other_present and shot['actor'] != side) else 0
     root.rotation_euler.z = (
         (.92 if side == 'left' else -.92) if exchanging else
         (walk_facing if locomotion else
-         (.05 if seated else (.54 if side == 'left' else -.54) if facing_partner else listener_turn or away))
+         (.05 if seated else (.30 if side == 'left' else -.30) if facing_partner else listener_turn or away))
     )
     bob = .045 * abs(math.sin(step)) if locomotion else .014 * math.sin(t * math.tau + phase)
     torso.location.z = .55 + bob
@@ -923,7 +923,7 @@ def act(actor, side, shot, job, t, frame, passenger=False):
     torso.rotation_euler.z = -.09 * math.sin(step) if locomotion else (.11 if other_present else .07) * math.sin(t * math.tau * .5 + phase)
     head.rotation_euler.x = (.25 if move in ('open', 'close', 'ponder', 'reach', 'draw') else .11 * math.sin(t * math.pi * 1.5) ** 2 if (other_present and shot['actor'] != side) else .035) * beat
     head.rotation_euler.y = (.075 * math.sin(t * math.pi * 1.3 + phase)) if not locomotion else 0.0
-    gaze = (.48 if side == 'left' else -.48) if (facing_partner or listener_turn) else (-.42 if move == 'look' else .20 * sway)
+    gaze = (.26 if side == 'left' else -.26) if (facing_partner or listener_turn) else (-.30 if move == 'look' else .16 * sway)
     head.rotation_euler.z = gaze * (.30 + .70 * ease_between(t, .03, .38)) - torso.rotation_euler.z * .35
     listener_expr = 'sad' if shot['expression'] in ('sad', 'worried') else 'surprised' if shot['expression'] in ('surprised', 'scared') else 'angry' if shot['expression'] in ('angry',) else 'happy' if shot['expression'] == 'happy' else 'neutral'
     expr = shot['expression'] if shot['actor'] == side else (listener_expr if other_present else 'neutral')
@@ -1203,14 +1203,13 @@ def second_angle(shot, actors, shot_idx=0):
         return dict(shot, camera=actor, actor=actor)
     if kind in ('wide', 'overhead', 'low', 'two'):
         if both:
-            return dict(shot, camera=('shoulder', 'two', other, actor)[shot_idx % 4], actor=other if shot_idx % 4 in (0, 2) else actor)
+            return dict(shot, camera=('two', other, actor)[shot_idx % 3], actor=other if shot_idx % 3 == 1 else actor)
         return dict(shot, camera=actor, actor=actor)
     if kind in ('left', 'right'):
-        return dict(shot, camera=('shoulder', other, 'two')[shot_idx % 3] if both else 'wide',
+        return dict(shot, camera=(other, 'two')[shot_idx % 2] if both else 'wide',
                     actor=other if both and shot_idx % 3 == 1 else actor)
     if kind == 'shoulder':
-        return dict(shot, camera=other if both else actor, actor=other if both else actor,
-                    action='look' if both else shot['action'])
+        return dict(shot, camera='two' if both else actor, actor=other if both else actor)
     if kind == 'insert':
         return dict(shot, camera=actor, actor=actor, blocking=dict(b, object='none'))
     return None
@@ -1222,6 +1221,10 @@ CREATURE_HEAD = None  # set when the shot shows the story's monster
 def camera_view(cam, shot, actors, parts, t):
     b = shot['blocking']
     loc, kind = b['location'], shot['camera']
+    if kind == 'shoulder':  # a front three-quarter close on the focus instead of the back of the other head
+        kind = shot['actor'] if shot['actor'] in ('left', 'right') else 'two'
+    if kind == 'insert' and shot['action'] == 'give' and len(actors) == 2:
+        kind = 'two'  # a handoff needs both people in frame; 'two' has a dedicated give framing
     idx = cam.get('shot_index', 0)
     side_dir = -1 if idx % 2 == 0 else 1
     arc_mode = idx % 4
@@ -1231,10 +1234,12 @@ def camera_view(cam, shot, actors, parts, t):
     sitting = b.get('seated') in (shot['actor'], 'both') or shot['action'] == 'sit' and t > .6
     face = 1.22 if sitting else 1.43
     if kind == 'insert':
-        target = parts[0].location + Vector((0, 0, .07 if shot['action'] != 'open' else .12))
+        # a medium close on the hands: the object, who holds it and their face read in one frame (the old 74-80 mm
+        # lens at one metre filled the frame with a blurred jacket and a tiny object)
+        target = parts[0].location + Vector((0, 0, .24 if shot['action'] != 'open' else .28))
         side = -1 if shot['actor'] == 'left' else 1
-        orbit = (.38 - .28 * ease_t) if arc_mode % 2 == 0 else (-.26 + .32 * ease_t)
-        origin, lens = target + Vector((side * orbit, -1.04 + .18 * ease_t, .46 - .08 * ease_t)), 74 + 6 * ease_t
+        orbit = (.34 - .20 * ease_t) if arc_mode % 2 == 0 else (-.22 + .26 * ease_t)
+        origin, lens = target + Vector((side * orbit, -1.62 + .14 * ease_t, .30 - .05 * ease_t)), 46 + 4 * ease_t
     elif kind == 'overhead':
         target = (Vector((.28, .55, .55)) if not actor else anchor + Vector((0, .13, .75)))
         if bpy.data.objects.get('Ceiling'):  # dynamic crane sweep inside room under ceiling
@@ -1530,7 +1535,7 @@ def main(job):
     cam['shot_index'] = job.get('index', 0)
     cam['rule_kind'] = (job.get('rule') or {}).get('kind', '')
     cam.data.dof.use_dof = True
-    cam.data.dof.aperture_fstop = (1.8 if shot['camera'] in ('left', 'right', 'insert', 'shoulder') else
+    cam.data.dof.aperture_fstop = (4.0 if shot['camera'] == 'insert' else 1.8 if shot['camera'] in ('left', 'right', 'shoulder') else
                                    2.8 if shot['camera'] in ('low', 'two', 'follow') else 5.6)
     night = phase == 'night'
     daylight = phase == 'day'

@@ -541,7 +541,39 @@ def _deterministic_places_from_story(story):
     return out
 
 
-def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, aligned=None):
+# Everyday objects the renderer already models, so a narrated "letter", "photo" or "key" is actually on screen.
+BUILTIN_OBJECTS = (
+    (r'\b(?:letters?|envelopes?|notes?|receipts?|cards?|papers?|folders?|documents?|pages?|maps?|tickets?|'
+     r'drawings?|lists?|forms?|flyers?|posters?|notebooks?|books?|diar(?:y|ies)|journals?)\b', 'letter'),
+    (r'\b(?:photos?|photographs?|pictures?|polaroids?|portraits?)\b', 'photograph'),
+    (r'\bkeys?\b', 'key'),
+    (r'\b(?:bags?|backpacks?|purses?|sacks?|wallets?|suitcases?)\b', 'bag'),
+    (r'\b(?:watch|stopwatch|pocket watch)\b', 'pocket_watch'),
+    (r'\bcompass\b', 'compass'),
+    (r'\b(?:bus pass|pass|badge|id card)\b', 'transit_pass'),
+    (r'\b(?:tins?|jars?|boxe?s?|cans?|containers?|cups?|mugs?|bottles?|apples?|gifts?|presents?|parcels?)\b', 'tin'),
+)
+HANDLED_RE = re.compile(
+    r'\b(?:find|finds|found|hold|holds|held|holding|hand|hands|handed|give|gives|gave|pick|picks|picked|grab|grabs|'
+    r'grabbed|take|takes|took|read|reads|open|opens|opened|show|shows|showed|pull|pulls|pulled|clutch|clutches|'
+    r'clutched|carry|carries|carried|drop|drops|dropped|place|places|placed|put|puts|slide|slides|slid|unfold|'
+    r'unfolds|unfolded|wave|waves|waved|tear|tears|tore|sign|signs|signed|hug|hugs|hugged|see|sees|saw|notice|'
+    r'notices|noticed|spot|spots|spotted|stare at|look at|looks at|inside was|there was|there is)\b', re.I)
+GIVE_RE = re.compile(r'\b(?:hand|hands|handed|give|gives|gave|pass(?:es|ed)? (?:me|him|her)|slides?|slid)\b', re.I)
+PICK_RE = re.compile(r'\b(?:pick|picks|picked|grab|grabs|grabbed|take|takes|took|find|finds|found)\b', re.I)
+
+
+def _builtin_object(text, allowed=('tin', 'compass', 'letter', 'key', 'bag')):
+    """The built-in object a line shows someone handling or looking at, or None."""
+    if not HANDLED_RE.search(text):
+        return None
+    hits = [(m.start(), kind if kind in allowed else 'letter' if kind == 'photograph' and 'letter' in allowed else None)
+            for pattern, kind in BUILTIN_OBJECTS for m in re.finditer(pattern, text, re.I)]
+    hits = [hit for hit in hits if hit[1]]
+    return min(hits)[1] if hits else None
+
+
+def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, aligned=None, world=None):
     """Apply explicit ChatGPT beat cues, prop-edit transitions (e.g. smiley on lunch bag), and extra props."""
     edit_pat = None
     if cloud_story.hero_prop_edit_trigger.strip():
@@ -621,6 +653,15 @@ def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, 
                 if ep_slot != 'custom_a' and len(ep_name) >= 3 and re.search(rf'\b{re.escape(ep_name.split()[-1])}\b', text_low):
                     b['object'] = ep_slot
                     break
+        if b['object'] == 'none' and not (hint and hint.action and first):
+            from story import objects_for_world
+            builtin = _builtin_object(shot['text'], set(objects_for_world(world)) if world else ('tin', 'compass', 'letter', 'key', 'bag'))
+            if builtin:
+                b['object'] = builtin
+                if GIVE_RE.search(shot['text']) and b['cast'] == 'both':
+                    shot['action'] = 'give'
+                elif PICK_RE.search(shot['text']) and shot['action'] in ('idle', 'look', 'ponder', 'nod'):
+                    shot['action'] = 'pick_up'
         W.repair_shot(shot)
     return edit_index
 
@@ -754,7 +795,97 @@ def _cloud_cast_look(cloud_story, history=()):
             for h, j in [(other_hair[(seed // 11 + k) % len(other_hair)], W.JACKETS[(seed // 13 + k * 3) % len(W.JACKETS)])]
             if h != left[0] and j != left[1]]
     right = next((pair for pair in rest if pair not in used), rest[0] if rest else ('cap', 'slate'))
-    return {'left': {'silhouette': left[0], 'jacket': left[1]}, 'right': {'silhouette': right[0], 'jacket': right[1]}}
+    adult = re.search(r'\b(?:grandpa|grandfather|grandma|grandmother|dad|father|mom|mother|uncle|aunt|coach|teacher|'
+                      r'mr|mrs|ms|neighbor|neighbour)\b', role)
+    older = re.search(r'\b(?:older|big|elder|teen(?:age)?)\s+(?:brother|sister|cousin)\b', role)
+    younger = re.search(r'\b(?:little|younger|baby|kid)\s+(?:brother|sister|cousin)\b', role)
+    sizes = ({'body_scale': .9}, {'body_scale': 1.14}) if adult else ({}, {'body_scale': 1.07}) if older else \
+        ({}, {'body_scale': .86}) if younger else ({}, {})
+    return {'left': {'silhouette': left[0], 'jacket': left[1], **sizes[0]},
+            'right': {'silhouette': right[0], 'jacket': right[1], **sizes[1]}}
+
+
+CLOUD_ALLOWED = {
+    'mark_kind': {'label', 'trail', 'aura'},
+    'mark_color': {'red', 'blue', 'green', 'gold', 'yellow', 'orange', 'pink', 'cyan', 'white', 'violet', 'black'},
+    'kind': {'interior', 'exterior'},
+    'floor': {'wood', 'tile', 'carpet', 'stone', 'concrete', 'street', 'grass', 'dirt', 'sand', 'snow'},
+    'walls': {'white', 'cream', 'gray', 'black', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'navy', 'purple',
+              'pink', 'brown', 'wood', 'gold'},
+    'backdrop': {'houses', 'city', 'trees', 'hills', 'sea', 'walls', 'yard', 'ruins', 'mountains', 'desert', 'canyon',
+                 'neon', 'harbor', 'forest_mist', 'mars', 'space', 'moon', 'suburban', 'schoolyard', 'plaza', 'alley',
+                 'bank_street', 'orbit', 'none'},
+    'mood': {'warm', 'cool', 'neon', 'pastel', 'gloomy'},
+    'cast': {'left', 'right', 'both'},
+    'camera': {'wide', 'two', 'left', 'right', 'insert', 'overhead', 'low', 'shoulder', 'follow'},
+    'action': {'idle', 'press', 'draw', 'nod', 'shake', 'ponder', 'celebrate', 'walk', 'run', 'board', 'climb', 'reach',
+               'wave', 'look', 'give', 'set_down', 'pick_up', 'sit', 'rise', 'kneel', 'point', 'shout', 'recoil'},
+    'expression': {'neutral', 'worried', 'happy', 'surprised', 'sad', 'angry', 'scared', 'determined', 'smirk'},
+    'prop_state': {'rest', 'changed'},
+}
+
+
+def audit_cloud_story(cloud_story, episode):
+    """Deterministic import checks: everything in the ChatGPT JSON that will be ignored, replaced or not shown.
+
+    Each note names the field and what happens, so a bad file is fixed in ChatGPT instead of discovered in the video.
+    """
+    notes = []
+    script = W.clean_script(cloud_story.script)
+    words = re.findall(r"[a-z0-9]+", script.casefold())
+    flat = ' '.join(words)
+    count = len(script.split())
+    if not 300 <= count <= 480:
+        notes.append(f'script is {count} words; 340-420 fits the 2-minute pacing')
+    pick = lambda value, key: bool(value) and value not in CLOUD_ALLOWED[key]
+    if pick(cloud_story.mark_kind, 'mark_kind'):
+        notes.append(f'mark_kind "{cloud_story.mark_kind}" is not label/trail/aura; label is used')
+    for side in ('left', 'right', 'crowd', 'changed'):
+        text, color = getattr(cloud_story, f'{side}_mark'), getattr(cloud_story, f'{side}_color')
+        if pick(color, 'mark_color'):
+            notes.append(f'{side}_color "{color}" is not an allowed mark color')
+        if (cloud_story.mark_kind or 'label') == 'label' and len(text.strip()) > 4:
+            notes.append(f'{side}_mark "{text}" is long for an overhead label; 1-4 characters read best')
+    names = []
+    for place in cloud_story.places:
+        if not isinstance(place, CloudPlace):
+            names.append(str(place))
+            continue
+        names.append(place.name)
+        for key in ('kind', 'floor', 'walls', 'backdrop', 'mood'):
+            if pick(getattr(place, key), key):
+                notes.append(f'place "{place.name}" {key} "{getattr(place, key)}" is not allowed and was replaced')
+    for k, beat in enumerate(cloud_story.beats, 1):
+        head = ' '.join(re.findall(r"[a-z0-9]+", beat.line.casefold())[:4])
+        if not head or f' {head} ' not in f' {flat} ':
+            notes.append(f'beat {k} line "{beat.line[:50]}" is not word-for-word in the script, so it is ignored')
+        if beat.place and _place_index(beat.place, names) is None:
+            notes.append(f'beat {k} place "{beat.place}" is not one of the places')
+        for key in ('cast', 'camera', 'action', 'expression', 'prop_state'):
+            if pick(getattr(beat, key), key):
+                notes.append(f'beat {k} {key} "{getattr(beat, key)}" is not allowed and was ignored')
+        if beat.extra_prop and beat.extra_prop.strip().casefold() not in {
+                (item.name if isinstance(item, CloudExtraProp) else str(item)).strip().casefold() for item in cloud_story.extra_props}:
+            notes.append(f'beat {k} extra_prop "{beat.extra_prop}" is not in extra_props')
+    if len(cloud_story.extra_props) > 3:
+        notes.append(f'{len(cloud_story.extra_props)} extra_props given; only the first 3 can be built')
+    for item in list(cloud_story.extra_props)[:3]:
+        name = (item.name if isinstance(item, CloudExtraProp) else str(item)).strip()
+        tail = (re.findall(r"[a-z0-9]+", name.casefold()) or [''])[-1]
+        if tail and tail not in words and tail.rstrip('s') not in words:
+            notes.append(f'extra prop "{name}" is never mentioned in the script, so it never appears')
+    trigger = ' '.join(re.findall(r"[a-z0-9]+", cloud_story.hero_prop_edit_trigger.casefold()))
+    if trigger and f' {trigger} ' not in f' {flat} ':
+        notes.append(f'hero_prop_edit_trigger "{cloud_story.hero_prop_edit_trigger}" is not word-for-word in the script')
+    used = {s.name.split('#')[0].strip().casefold() for s in episode.sets
+            if any(shot.blocking.location == s.slot for shot in episode.shots)}
+    for name in names:
+        if name.strip().casefold() not in used:
+            notes.append(f'place "{name}" is never reached; write a sentence where someone goes there')
+    if not re.search(r'\b(?:my|our)\s+(?:[a-z-]+\s+)?(?:grand\w+|dad|father|mom|mother|brother|sister|aunt|uncle|cousin|best friend|'
+                     r'friend|teacher|coach|neighbou?r)\b', cloud_story.other_person.casefold()):
+        notes.append(f'other_person "{cloud_story.other_person}" has no role like "my grandpa"; their look and size are guessed')
+    return notes
 
 
 def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS, history=(), world='coast',
@@ -893,7 +1024,7 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
         design = ArtDirection(props=props_out[:4], sets=[])
 
     shots = W.director_pass(beats, board, production, bool(design), None)
-    _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, aligned)
+    _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, aligned, world)
     creature = W.show_threat(shots, production)
     W.enforce_coverage(shots)
     ep_dict = {
@@ -908,7 +1039,8 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
     episode = episode.model_copy(update={'seed': int.from_bytes(digest, 'big') & 0x7fffffff})
     report = originality(episode, history)
     report.update(writer='chatgpt-cloud', writer_path='cloud-hybrid', premise=premise.model_dump(),
-                  script=script, target_seconds=seconds, production=production.model_dump(mode='json'))
+                  script=script, target_seconds=seconds, production=production.model_dump(mode='json'),
+                  staging_audit=audit_cloud_story(cloud_story, episode))
     return episode, report
 
 
@@ -931,7 +1063,7 @@ def save_cloud_package(raw_text, label='batch'):
 
 
 def enqueue_cloud_batch(raw_or_path, mode='block_story', preset='balanced', seconds=DEFAULT_SECONDS,
-                        encoder='amf', notify=None, use_local_writer=True):
+                        encoder='amf', notify=None, use_local_writer=True, auto_youtube=None):
     """Compile every CloudStory and save ready `episode.json` manifests into a Queue batch for local GPU rendering."""
     say = notify or (lambda msg: None)
     stories = parse_cloud_payload(raw_or_path)
@@ -945,10 +1077,16 @@ def enqueue_cloud_batch(raw_or_path, mode='block_story', preset='balanced', seco
             past.insert(0, episode)
         batch = enqueue(len(prepared), mode, preset, 'chatgpt-cloud', '', '', seconds, encoder,
                         manifests=tuple(ep for ep, _ in prepared))
+        if auto_youtube:
+            from autopost import enable
+            enable(batch, **auto_youtube)
         for row, (episode, report) in zip(jobs(batch), prepared):
             save_json(job_folder(row['id']) / 'originality.json', report)
         return batch, len(prepared)
     batch = enqueue(len(stories), mode, preset, 'chatgpt-cloud', '', '', seconds, encoder)
+    if auto_youtube:
+        from autopost import enable
+        enable(batch, **auto_youtube)
     from contextlib import nullcontext
     from media import Limits
     from story import ollama

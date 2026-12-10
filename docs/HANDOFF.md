@@ -249,3 +249,37 @@ staging fixes for the pain points seen in batch 18b7acba8cd8:
   reactions keep the whole head, and mid-line cutaways no longer invent worm's-eye angles.
 - Each cloud story gets its own character pair (`_cloud_cast_look`, stable per title, suited to the other person's
   role, skipping recent looks) instead of the same default pair in every video.
+
+Second pass after watching batch 18b7acba8cd8 at 3 fps (2026-12-09):
+- Faces: partners turn ~17° toward each other instead of ~31° plus a 27° head turn, so faces read on mobile.
+- Over-the-shoulder shots (back of a blocky head filling the frame) render as a front three-quarter close-up or
+  two-shot; mid-line cutaways never pick them.
+- Narrated everyday objects (letter, folder, photo, key, bag, box, jar...) that someone handles or finds are staged
+  with the renderer's built-in models (`BUILTIN_OBJECTS`, limited to the world's allowed objects).
+- Overhead label words are a small badge (0.2 for 3-4 characters, was 0.36) just above the head.
+- Cloud cast: adults (parents, grandparents, teachers) get `body_scale` 1.14 and the narrator 0.9.
+- Checks: `audit_cloud_story` lists everything in the ChatGPT JSON that is ignored, replaced or never shown
+  (unmatched beats, unknown places/values, unused props, unreached places, long marks) in originality
+  `staging_audit`; the local vision stills check also asks about hidden faces, cut-off heads/labels, glow bubbles and
+  floating objects, reframes when it can and otherwise notes "still visible". Both notes appear on the Review page
+  and send the job to "Review story and staging notes".
+- ChatGPT patch + validated example live in Downloads (not in Git): ShortForge_ChatGPT_Update_Patch.txt and
+  ShortForge_Classic_Format_Example.json.
+- Full test render (Batch 04 story 1, 2 workers, 25 min, QA passed) watched at 1 fps. Fixed: object inserts were a
+  blurred 74-80 mm jacket crop (now a 46-50 mm medium close at f/4 showing hands, object and face); handoffs
+  (`give`) render as two-shots; "There's ..." no longer reads as a townsperson's possessive name and invents a
+  stranger with a "2" badge. The vision check flags all four bad sample frames; a held prop is no longer reported as
+  "floating".
+
+### YouTube auto-upload (2026-12-09)
+
+`autopost.py` + the "Auto-upload to YouTube as videos finish" checkbox on the Cloud import card (persisted in
+QSettings, with a 2/3/4/6 h spacing picker). A batch opts in at import (`enqueue_cloud_batch(auto_youtube=...)`,
+stored in `%LOCALAPPDATA%\ShortForge\autopost.json`). After each video reaches review, `run_batch` calls
+`autopost.after_render`: videos with QA cautions, still-check "still visible" notes or a staging audit are held for
+manual review; clean ones are approved and uploaded to YouTube only (`upload_batch(..., lock=False)` because the
+queue holds the worker lock). Each gets the next slot on one shared timeline: at least `spacing_hours` after the
+last, only 09:00-21:00 local. A slot within 20 min goes public immediately; later slots upload private with
+`publishAt`, which YouTube flips to public on its own (works if the PC sleeps). Audience and soundtrack rights come
+from the last Publish dialog choices; auto-upload refuses to enable until those exist. Failures are recorded on the
+job and never stop rendering. Instagram and TikTok are never touched.

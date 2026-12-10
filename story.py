@@ -297,6 +297,7 @@ class CharacterLook(BaseModel):
                         'mohawk', 'fedora', 'spiky']
     jacket: Literal['cream', 'slate', 'red', 'brass', 'green', 'paint', 'wood', 'navy', 'purple',
                     'orange', 'teal', 'coral', 'charcoal', 'gold']
+    body_scale: Annotated[float, Field(ge=.8, le=1.25)] | None = None  # kids read smaller than parents
 
 
 class CreatureLook(BaseModel):

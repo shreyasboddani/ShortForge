@@ -1022,7 +1022,7 @@ def publish_tiktok(session, token, item, options, record, persist, limits):
     raise RuntimeError('TikTok is still processing the video. Resume this batch to check again.')
 
 
-def upload_batch(batch, selection, platforms, options, overrides=None, *, notify=None):
+def upload_batch(batch, selection, platforms, options, overrides=None, *, notify=None, lock=True):
     if not platforms or not set(platforms) <= set(PLATFORMS):
         raise ValueError('Choose YouTube, Instagram, or TikTok')
     if 'youtube' in platforms and (options.made_for_kids not in (True, False)
@@ -1034,7 +1034,8 @@ def upload_batch(batch, selection, platforms, options, overrides=None, *, notify
             options.youtube_visibility != 'private' or not 1 <= options.youtube_spacing_hours <= 720):
         raise ValueError('Scheduled YouTube videos must start as private and be spaced 1 to 720 hours apart')
     stop = HOME / f'pause-{batch}'
-    with worker_lock():
+    from contextlib import nullcontext
+    with worker_lock() if lock else nullcontext():  # the render queue holds it already during auto-upload
         items = selected_items(batch, selection, options)
         for index, item in enumerate(items):
             if overrides and item['id'] in overrides:

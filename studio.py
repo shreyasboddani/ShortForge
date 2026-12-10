@@ -567,11 +567,18 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                             save_json(original, production)
                         editorial = production.get('ending_review') or {}
                         context = production.get('viewer_context')
-                        cautions = (frame_notes or context is not None and not context.get('checked') or
+                        still_notes = [note for note in production.get('stills_check', []) if 'still visible' in note]
+                        cautions = (frame_notes or still_notes or production.get('staging_audit') or
+                                    context is not None and not context.get('checked') or
                                     editorial.get('staging_issues') or editorial.get('clarity_issues') or
                                     not editorial.get('plot_resolves', True) or not editorial.get('result_is_staged', True))
                         stage = 'Review story and staging notes' if cautions else 'Ready for editorial review'
                         update('review', stage, title=episode.title)
+                        try:  # opt-in per batch; holds videos with notes, never stops the queue
+                            from autopost import after_render
+                            after_render(batch, current, not cautions, notify)
+                        except Exception as error:  # noqa: BLE001
+                            notify(f'{current}  Auto-upload skipped: {str(error)[:160]}')
                         break
                     except (StoryDurationError, StoryValidationError) as error:
                         if settings.get('model') == 'chatgpt-cloud' or (episode.staging is not None):

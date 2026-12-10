@@ -36,6 +36,47 @@ SAMPLE_STORY = (
 
 
 class CloudHybridTest(unittest.TestCase):
+    def test_import_audit_names_everything_that_will_be_ignored(self):
+        story = cloud_story.CloudStory(
+            title='The Yellow Bus Pass', rule='In this town, your shadow detaches when you skip doing something you hate.',
+            hero_prop='yellow bus pass', script=SAMPLE_STORY, other_person='Leo', left_mark='SILENT',
+            hero_prop_edit_trigger='punches a gold star',
+            places=[{'name': 'Crosswalk', 'backdrop': 'suburb'}, 'School Bus', 'Corner Bakery', 'School Cafeteria',
+                    'Harbor Dock', 'Lighthouse Stairwell', 'Moon Base'],
+            extra_props=[{'name': 'rubber duck', 'looks_like': 'a yellow duck'}],
+            beats=[{'line': 'Leo smiles at me on the bus.', 'place': 'Bus Depot', 'camera': 'dolly', 'extra_prop': 'kite'}])
+        _, report = cloud_story.compile_cloud_story(story, use_local_art=False)
+        audit = ' | '.join(report['staging_audit'])
+        for expected in ('left_mark "SILENT"', 'backdrop "suburb"', 'not word-for-word in the script, so it is ignored',
+                         'place "Bus Depot"', 'camera "dolly"', 'extra_prop "kite"', '"rubber duck" is never mentioned',
+                         'hero_prop_edit_trigger', 'place "Moon Base" is never reached', 'no role'):
+            self.assertIn(expected, audit)
+
+    def test_still_check_flags_artifacts_hidden_faces_and_crops(self):
+        import checks
+        shot = next(iter(cloud_story.compile_cloud_story(cloud_story.CloudStory(
+            title='The Yellow Bus Pass', rule='In this town, your shadow detaches when you skip doing something you hate.',
+            hero_prop='yellow bus pass', script=SAMPLE_STORY), use_local_art=False)[0].shots))
+        shot = shot.model_copy(update={'camera': 'two', 'action': 'look',
+                                       'blocking': shot.blocking.model_copy(update={'object': 'none'})})
+        look = checks.StillLook(people=2, monster_visible=False, small_object_in_hand=False, too_dark=False,
+                                view_blocked=False, face_visible=False, head_cut_off=True, text_cut_off=False,
+                                glow_bubble=True, floating_object=True)
+        found = checks.still_problems(look, shot, None)
+        for problem in ('face_hidden', 'cut_off', 'glow_artifact', 'floating_object'):
+            self.assertIn(problem, found)
+        clean = look.model_copy(update={'face_visible': True, 'head_cut_off': False, 'glow_bubble': False,
+                                        'floating_object': False})
+        self.assertFalse({'face_hidden', 'cut_off', 'glow_artifact', 'floating_object'} & set(checks.still_problems(clean, shot, None)))
+        holding = shot.model_copy(update={'blocking': shot.blocking.model_copy(update={'object': 'letter'})})
+        self.assertNotIn('floating_object', checks.still_problems(look, holding, None))  # a held prop is not floating
+
+    def test_narrated_everyday_objects_are_staged(self):
+        self.assertEqual(cloud_story._builtin_object('Inside was an old job acceptance letter.'), 'letter')
+        self.assertEqual(cloud_story._builtin_object('Grandpa hands me a key.'), 'key')
+        self.assertIsNone(cloud_story._builtin_object('My name is printed in big letters on the wall.'))
+        self.assertEqual(cloud_story._builtin_object('I find a photo of us.', {'letter', 'key'}), 'letter')
+
     def test_cloud_places_follow_the_story_not_passing_mentions(self):
         story = cloud_story.CloudStory(
             title='The Yellow Bus Pass', rule='In this town, your shadow detaches when you skip doing something you hate.',

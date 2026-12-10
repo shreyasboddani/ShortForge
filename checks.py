@@ -270,6 +270,11 @@ class StillLook(BaseModel):
     small_object_in_hand: bool
     too_dark: bool
     view_blocked: bool
+    face_visible: bool = True
+    head_cut_off: bool = False
+    text_cut_off: bool = False
+    glow_bubble: bool = False
+    floating_object: bool = False
 
 
 STILL_CHECK = """You look at one preview still from a short animated film made of blocky toy figures (square heads,
@@ -278,7 +283,13 @@ jackets, simple faces) in a 3D set. Report only what you can see:
 - monster_visible: true if a large creature, beast, giant or blob (much bigger than the people) is visible
 - small_object_in_hand: true if someone visibly holds or shows a small object
 - too_dark: true only if the frame is so dark that the people or the place cannot be made out
-- view_blocked: true only if a large object right in front of the lens covers most of the frame"""
+- view_blocked: true only if a large object right in front of the lens covers most of the frame
+- face_visible: true if at least one person's face (eyes and mouth) is clearly visible, false if every visible person
+  shows only the back or side of the head
+- head_cut_off: true if the top or side edge of the frame cuts through a person's head
+- text_cut_off: true if floating text or a number above a head is cut by the frame edge or covers a face
+- glow_bubble: true if a see-through bubble, egg or shell shape surrounds a person
+- floating_object: true if a lamp shade, disc, ball or other object hangs in mid-air with nothing holding it"""
 
 
 def still_problems(look, shot, creature):
@@ -298,6 +309,16 @@ def still_problems(look, shot, creature):
         found.append('missing_monster')
     if shot.camera == 'insert' and b.object != 'none' and not look.small_object_in_hand:
         found.append('missing_prop')
+    elif b.object != 'none' and shot.camera in ('left', 'right') and wanted and not look.small_object_in_hand:
+        found.append('missing_prop')
+    if look.people and not look.face_visible and shot.camera not in ("insert", "overhead") and shot.action not in W.MOVING:
+        found.append('face_hidden')
+    if look.people and (look.head_cut_off or look.text_cut_off):
+        found.append('cut_off')
+    if look.glow_bubble:
+        found.append('glow_artifact')
+    if look.floating_object and b.object == 'none':  # a held prop reads as "floating" to the model
+        found.append('floating_object')
     return found
 
 
@@ -329,7 +350,9 @@ def new_camera(shot, check, used, shots=None, index=None):
                'wrong_person': (face, 'two' if both else 'wide'),
                'missing_prop': ('insert', face) if b['object'] != 'none' else (face,),
                'cut_off': ('wide', face), 'too_dark': ('wide', face, 'low'),
-               'blocked_view': ('wide', 'overhead', face), 'empty_frame': (face, 'two' if both else 'wide')}
+               'blocked_view': ('wide', 'overhead', face), 'empty_frame': (face, 'two' if both else 'wide'),
+               'face_hidden': (face, 'two' if both else 'wide'), 'floating_object': (face, 'two' if both else 'wide'),
+               'glow_artifact': (face, 'wide')}
     for camera in ((wanted,) if wanted else ()) + options.get(check.problem, ('wide', face)):
         if camera == shot['camera'] or camera in used:
             continue
@@ -365,7 +388,7 @@ def look_at(path, limits):
         picture = b64encode(encoded.getvalue()).decode('ascii')
     response = ollama('/api/chat', {
         'model': ART_MODEL, 'format': StillLook.model_json_schema(), 'think': False, 'stream': False,
-        'keep_alive': '2m', 'options': {'num_ctx': 4096, 'num_predict': 120, 'temperature': 0},
+        'keep_alive': '2m', 'options': {'num_ctx': 4096, 'num_predict': 220, 'temperature': 0},
         'messages': [{'role': 'system', 'content': STILL_CHECK},
                      {'role': 'user', 'content': 'Describe this still.', 'images': [picture]}]},
         min(45, limits.check()))
@@ -428,6 +451,8 @@ def check_stills(episode, folder, limits, say=print, rounds=2, local_ctx=None):
                 tried[i].add(camera)
                 notes.append(f'Shot {check.shot}: {check.problem.replace("_", " ")}, {old_camera} to {camera}')
                 fixed.append(i)
+            else:  # nothing left to try: say so on the review page instead of passing it silently
+                notes.append(f'Shot {check.shot}: {check.problem.replace("_", " ")} still visible, check it in Review')
         say(f'Stills check {round_number + 1}/{rounds}: {len(flagged)} flagged, {len(fixed)} reframed')
         if not fixed:
             break

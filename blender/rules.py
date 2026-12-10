@@ -46,8 +46,8 @@ def head_mark(actor, mark, camera):
         return None
     head = actor[2]
     chars = len(mark['text'])
-    size = .44 if chars <= 2 else .36 if chars <= 4 else min(.32, 1.25 / chars)  # fits cleanly inside 9:16 close-ups
-    sign = label(mark['text'], (0, 0, .82), size, glow(mark['color'], 2.2), head)
+    size = .30 if chars <= 2 else .2 if chars <= 4 else min(.18, .8 / chars)  # a badge over the head, never a banner
+    sign = label(mark['text'], (0, 0, .74), size, glow(mark['color'], 2.2), head)
     sign.data.extrude = .04
     sign.data.bevel_depth = .02
     sign.rotation_euler = (0, 0, 0)

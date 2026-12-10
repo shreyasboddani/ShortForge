@@ -2478,7 +2478,10 @@ TOWNSPERSON = re.compile(r"\b(?:Mr|Mrs|Ms|Miss)\.? [A-Z][a-z]+|\b(?:neighbou?r|b
                          r"elder|stranger|beggar|passenger|customer|patient|client|child|student|worker|scientist|"
                          r"artist|musician|patron|barista|businessman|businesswoman|commuter|passerby|pedestrian|"
                          r"jogger|teen|teenager|"
-                         r"kid|girl|boy|man|woman|lady|guy|old \w+)\b|\b[A-Z][a-z]{2,}(?='s\b)", re.I)
+                         r"kid|girl|boy|man|woman|lady|guy|old \w+)\b|"
+                         # a capitalised name's possessive ("Mia's"), never a contraction ("There's") or family word
+                         r"\b(?!(?:there|that|here|what|where|who|everyone|everything|nobody|somebody|someone|"
+                         r"grandpa|grandma|dad|mom|mum|today|tonight)'s)(?-i:[A-Z][a-z]{2,})(?='s\b)", re.I)
 NEIGHBOURS = r"(?:neighbou?r|friend|teacher|coach|boss|partner|landlord|bus driver|barber|baker|dad|mom|mother|father|sister|brother|grandma|grandpa)"
 NARRATOR = re.compile(rf"\b(?:I|[Mm]e|[Mm]ine)\b|\b[Mm]y\b(?! {NEIGHBOURS}'?s?\b)")
 
