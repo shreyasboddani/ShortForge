@@ -1204,9 +1204,9 @@ def second_angle(shot, actors, shot_idx=0):
     if kind in ('wide', 'overhead', 'low', 'two'):
         if both:
             return dict(shot, camera=('shoulder', 'two', other, actor)[shot_idx % 4], actor=other if shot_idx % 4 in (0, 2) else actor)
-        return dict(shot, camera=actor if shot_idx % 3 != 2 else 'low', actor=actor)
+        return dict(shot, camera=actor, actor=actor)
     if kind in ('left', 'right'):
-        return dict(shot, camera=('shoulder', other, 'two')[shot_idx % 3] if both else ('low', 'wide')[shot_idx % 2],
+        return dict(shot, camera=('shoulder', other, 'two')[shot_idx % 3] if both else 'wide',
                     actor=other if both and shot_idx % 3 == 1 else actor)
     if kind == 'shoulder':
         return dict(shot, camera=other if both else actor, actor=other if both else actor,
@@ -1270,16 +1270,16 @@ def camera_view(cam, shot, actors, parts, t):
             target = anchor + Vector((.06 * side_dir, 1.35, .62))
             origin, lens = anchor + Vector((.28 * side_dir, -1.65 + .45 * ease_t, .20)), 26 + 4 * ease_t
         else:
-            target = anchor + Vector((.10 * side_dir, .55, 1.26))
-            lat = side_dir * (1.05 - .65 * ease_t) if arc_mode % 2 == 0 else side_dir * (.45 + .55 * ease_t)
-            origin, lens = anchor + Vector((lat, -2.40 + .55 * ease_t, .14 + .32 * ease_t)), 25 + 5 * ease_t
+            target = anchor + Vector((.10 * side_dir, .35, 1.18))
+            lat = side_dir * (1.05 - .45 * ease_t) if arc_mode % 2 == 0 else side_dir * (.55 + .40 * ease_t)
+            origin, lens = anchor + Vector((lat, -2.85 + .25 * ease_t, .62 + .08 * ease_t)), 32
     elif kind == 'follow':  # dynamic 3/4 track: leading ahead, low stride, or sweeping alongside
         if arc_mode == 0:  # leading front-3/4 dolly
             target = anchor + Vector((.18 * side_dir, .08, 1.16))
             origin, lens = anchor + Vector((.95 * side_dir - .45 * ease_t, -2.65 + .35 * ease_t, 1.32 - .12 * ease_t)), 44
         elif arc_mode == 1:  # low heroic walking angle
             target = anchor + Vector((0, .1, 1.05))
-            origin, lens = anchor + Vector((1.15 * side_dir, -2.55 + .30 * ease_t, .46 + .22 * ease_t)), 34
+            origin, lens = anchor + Vector((1.15 * side_dir, -2.75 + .20 * ease_t, .78 + .10 * ease_t)), 36
         else:  # sweeping lateral track
             target = anchor + Vector((.28 * side_dir, .1, 1.12))
             origin, lens = anchor + Vector((1.25 * side_dir - .65 * side_dir * ease_t, -3.15 + .40 * ease_t, 1.28)), 42
@@ -1340,9 +1340,9 @@ def camera_view(cam, shot, actors, parts, t):
         if not holding and (shot['action'] in ('recoil', 'shout', 'shake') or
                             shot['expression'] in ('worried', 'surprised', 'sad', 'angry', 'scared', 'smirk', 'determined') and shot['action'] in ('look', 'idle')):
             if cam.get('rule_kind') != 'label' and shot['action'] in ('recoil', 'shout'):
-                target.z -= .10  # extreme tight expression crop on dramatic reactions when no floating head word
-                arc_x = side * (.36 - .18 * ease_t)
-                origin, lens = target + Vector((arc_x, -1.42 + .22 * ease_t, .02)), 50 + 4 * ease_t
+                target.z -= .12  # tight dramatic reaction that still keeps the whole head in frame
+                arc_x = side * (.40 - .16 * ease_t)
+                origin, lens = target + Vector((arc_x, -1.95 + .12 * ease_t, .04)), 46
             else:
                 target.z -= .12  # keep reaction expressive while labels fit inside top frame
                 arc_x = side * (.60 - .34 * ease_t) if arc_mode % 2 == 0 else side * (.34 + .28 * ease_t)
@@ -1368,9 +1368,6 @@ def camera_view(cam, shot, actors, parts, t):
     if kind != 'insert':
         origin = origin + Vector((.018 * math.sin(t * math.tau * .7), .01 * math.sin(t * math.tau * .45),
                                   .013 * math.cos(t * math.tau * .55)))
-    if kind in ('left', 'right', 'insert', 'shoulder'):  # a quick punch-in as each close angle starts
-        zoom = min(1.0, t / .08)
-        lens *= .84 + .16 * (1 - (1 - zoom) ** 3)
     cam.location = origin
     cam.rotation_euler = (target - origin).to_track_quat('-Z', 'Y').to_euler()
     cam.data.lens = lens

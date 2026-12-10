@@ -157,6 +157,7 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
 3. EXPRESSIVE FACIAL RIGS & FILM-GRADE CHOREOGRAPHY:
    - Our Blender rigs now animate full facial expressions (`happy`, `sad`, `angry`, `scared`, `surprised`, `worried`, `determined`, `smirk`, `neutral`), articulated eyelids, pupils, split eyebrows, 3-part mouths, wrist/hand gestures, hip-shoulder twist, and motivated actions (`draw`, `give`, `point`, `kneel`, `recoil`, `shout`, `walk`, `run`, `sit`, `reach`, `wave`).
    - Populate `"beats"` for key dramatic, expression, closeup (`"camera": "insert"`), or prop-edit moments so camera, cast, expression, and object state stay 100% locked!
+   - Copy each beat's `line` word-for-word from the script (it is matched by its words), add a beat on the first sentence at every new place, and give `extra_prop`/`action` on every line where someone picks up, hands over or uses an object.
 
 4. FAST-PACED SCROLL-STOP RETENTION ENGINE (1.20x SPEED · 60+ CAMERA CUTS):
    - Engine stages **30–38 unique 3D set angles** plus **mid-beat camera cuts every ~1.6–1.9 seconds** at **1.20x narrator speed (`~3.82` words/sec)** with 1–2 word bottom captions — write EVERY line to match that kinetic velocity!

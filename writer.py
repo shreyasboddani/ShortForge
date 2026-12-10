@@ -1830,6 +1830,12 @@ def sanitize_sets(sets):
                          and before.get('floor') == story_set.get('floor')
                          and before.get('backdrop') == story_set.get('backdrop'))
         same = before_kinds == here_kinds or (same_backdrop and len(before_kinds & here_kinds) >= 2)
+        base = lambda item: str(item.get('name', '')).split('#')[0].strip().casefold()
+        if base(before) and base(before) == base(story_set):
+            # the story is still in the same place: keep its layout so viewers recognise where they are
+            story_set['pieces'] = [dict(piece) for piece in before['pieces']]
+            repeat = 0
+            continue
         repeat = repeat + 1 if same else 0
         if repeat:
             spots = [piece['spot'] for piece in story_set['pieces']]

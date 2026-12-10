@@ -249,6 +249,7 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
 3. EXPRESSIVE FACIAL RIGS & FILM-GRADE CHOREOGRAPHY:
    - Our Blender rigs now animate full facial expressions (`happy`, `sad`, `angry`, `scared`, `surprised`, `worried`, `determined`, `smirk`, `neutral`), articulated eyelids, pupils, split eyebrows, 3-part mouths, wrist/hand gestures, hip-shoulder twist, and motivated actions (`draw`, `give`, `point`, `kneel`, `recoil`, `shout`, `walk`, `run`, `sit`, `reach`, `wave`).
    - Populate `"beats"` for key dramatic, expression, closeup (`"camera": "insert"`), or prop-edit moments so camera, cast, expression, and object state stay 100% locked!
+   - Copy each beat's `line` word-for-word from the script (it is matched by its words), add a beat on the first sentence at every new place, and give `extra_prop`/`action` on every line where someone picks up, hands over or uses an object.
 
 4. FAST-PACED SCROLL-STOP RETENTION ENGINE (1.20x SPEED · 60+ CAMERA CUTS):
    - Engine stages **30–38 unique 3D set angles** plus **mid-beat camera cuts every ~1.6–1.9 seconds** at **1.20x narrator speed (`~3.82` words/sec)** with 1–2 word bottom captions — write EVERY line to match that kinetic velocity!
@@ -373,7 +374,7 @@ Match the emotional depth & plot fairness of *Zero Mark*, *Footsteps*, and *Upsi
 - UNLIMITED UNSEEN PLACES: You may use ANY environment (Crosswalk, Bakery, First National Bank, Vault, Mars Colony, Space Station, Subway, Treehouse, Hospital ER, Rooftop, etc.). EVERY `"places"` item MUST be a full object with `visual_brief`, `architecture`, `lighting`, `materials`, and `key_objects` (3–6 specific 3D structures/items/animals) so local Gemma 26B sculpts it cleanly.
 - LIVE PROP EDITS: If a character draws on, writes on, tears, or alters the keepsake (`"Dad Ben draws a smiley face onto the brown lunch bag"`), set BOTH `hero_prop_looks_like` (before), `hero_prop_edit_looks_like` (after + colors/markings), AND `hero_prop_edit_trigger` (exact phrase where edit happens).
 - ANIMALS & EXTRA PROPS: Declare companions (`tabby cat`, `golden retriever dog`) or key secondary props (`wooden pencil`, `metal lunchbox`) inside `"extra_props"`.
-- ACTING & EXPRESSIONS: Include `"beats"` on key emotional, close-up (`"camera": "insert"`), and prop-edit lines (`"action": "draw"`!).
+- ACTING & EXPRESSIONS: Include `"beats"` on key emotional, close-up (`"camera": "insert"`), and prop-edit lines (`"action": "draw"`!). Copy each beat's `line` word-for-word from the script (it is matched by its words), add a beat on the first sentence at every new place, and give `extra_prop`/`action` on every line where someone picks up, hands over or uses an object.
 
 ======================================================================
 4. {mode_rule}{theme_line}
@@ -488,6 +489,12 @@ def parse_cloud_payload(raw_or_path):
     if isinstance(data, dict) and isinstance(data.get('stories'), list) and any(
             isinstance(item, dict) and any(key in item for key in ('schema_version', 'cast', 'narrator_id', 'sets', 'props'))
             for item in data['stories']):
+        from manifest_prompt import strict_cloud_enabled
+        if not strict_cloud_enabled():
+            # Respect Settings → Cloud render backend: the legacy Blender renderer is the production default.
+            raise ValueError('This file uses the strict manifest v2 format, but ShortForge is set to the legacy '
+                             'Blender renderer. Generate the batch with the app\'s Copy Setup / Batch Prompt '
+                             '(classic format), or switch Settings → Cloud render backend to strict.')
         if set(data) != {'stories'}:
             raise ValueError('Strict manifest batch must contain only stories')
         return [CloudManifestV2.model_validate_json(json.dumps(item)) for item in data['stories']]
@@ -505,7 +512,7 @@ def _deterministic_places_from_story(story):
         if nm and nm.casefold() not in {x.casefold() for x in names}:
             names.append(nm[:44])
     defaults = ['Town Crosswalk', 'School Bus', 'Corner Bakery', 'Our Kitchen', 'Front Porch']
-    for d in defaults:
+    for d in defaults if not names else ():  # generic padding only when ChatGPT named no places at all
         if len(names) >= 6:
             break
         if d.casefold() not in {x.casefold() for x in names}:
@@ -534,7 +541,7 @@ def _deterministic_places_from_story(story):
     return out
 
 
-def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design):
+def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, aligned=None):
     """Apply explicit ChatGPT beat cues, prop-edit transitions (e.g. smiley on lunch bag), and extra props."""
     edit_pat = None
     if cloud_story.hero_prop_edit_trigger.strip():
@@ -563,17 +570,16 @@ def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design):
                 shot['actor'] = 'right'
             elif W.re.match(rf'^\s*(?:my\s+)?(?:{"|".join(role_words)})\b', text_low):
                 shot['actor'] = 'right'
-        hint = None
-        for cb in cloud_story.beats:
-            if cb.line and cb.line.strip().casefold() in text_low:
-                hint = cb
-                break
+        hint, first = aligned[i] if aligned and i < len(aligned) else (None, False)
+        if hint is None and not aligned:
+            hint = next((cb for cb in cloud_story.beats if cb.line and cb.line.strip().casefold() in text_low), None)
+            first = hint is not None
         if hint:
             if hint.expression in valid_exprs:
                 shot['expression'] = hint.expression
-            if hint.camera in {'wide', 'two', 'left', 'right', 'insert', 'overhead', 'low', 'shoulder', 'follow'}:
+            if first and hint.camera in {'wide', 'two', 'left', 'right', 'insert', 'overhead', 'low', 'shoulder', 'follow'}:
                 shot['camera'] = hint.camera
-            if hint.action in valid_acts:
+            if first and hint.action in valid_acts:
                 shot['action'] = hint.action
                 if hint.action == 'give':
                     b['cast'] = 'both'
@@ -590,7 +596,7 @@ def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design):
                 slot = prop_slots.get(hint.extra_prop.strip().casefold())
                 if slot and b['object'] == 'none':
                     b['object'] = slot
-            if hint.place:
+            if hint.place and not aligned:
                 pslot = place_slots.get(hint.place.strip().casefold())
                 if pslot:
                     b['location'] = pslot
@@ -619,21 +625,93 @@ def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design):
     return edit_index
 
 
-def _deterministic_place_map(beats, mains, prop_name=''):
+def _align_cloud_beats(lines, cloud_beats):
+    """Map every split script line to the ChatGPT beat whose text contains it.
+
+    ChatGPT beats are key sentences of the script (12-18 of them), not continuous sections. A beat is located by
+    its words and applies only to the lines its sentence overlaps; lines between beats get None.
+    Returns [(beat or None, first_line_of_beat)] per line.
+    """
+    norm = lambda text: re.findall(r"[a-z0-9]+", text.casefold())
+    words, starts = [], []
+    for line in lines:
+        starts.append(len(words))
+        words += norm(line)
+    spans, pos = [], 0
+    for beat in cloud_beats:
+        head = norm(beat.line)[:4]
+        if not head:
+            continue
+        found = next((i for i in range(pos, len(words) - len(head) + 1) if words[i:i + len(head)] == head), None)
+        if found is not None:
+            spans.append((found, found + max(1, len(norm(beat.line))), beat))
+            pos = found + 1
+    out, seen = [], set()
+    for k, start in enumerate(starts):
+        end = starts[k + 1] if k + 1 < len(starts) else len(words)
+        owner = next((item for item in spans if item[0] < end and start < item[1]), None)
+        if owner is None:
+            out.append((None, False))
+            continue
+        out.append((owner[2], id(owner) not in seen))
+        seen.add(id(owner))
+    return out
+
+
+def _place_index(name, names):
+    want = name.strip().casefold()
+    if not want:
+        return None
+    for j, n in enumerate(names):
+        if n.strip().casefold() == want:
+            return j
+    for j, n in enumerate(names):
+        have = n.strip().casefold()
+        if want in have or have in want:
+            return j
+    return None
+
+
+def _deterministic_place_map(beats, mains, prop_name='', hinted=None):
     names = [s.name for s in mains]
     words = [W.place_words(n) for n in names]
     ext_idx = [j for j, s in enumerate(mains) if s.kind == 'exterior']
     ext_re = re.compile(r'\b(?:crosswalk|sidewalk|street|park|porch|dock|pier|outside|bridge)\b', re.I)
-    prop_clean = re.compile(rf'\b{re.escape(prop_name)}\b', re.I) if prop_name and len(prop_name.strip()) >= 4 else None
+    # the hero prop's name (or its last two words, "bus pass") must not move the scene to a place ("School Bus")
+    prop_words = prop_name.split()
+    prop_clean = re.compile(rf'\b(?:{re.escape(prop_name)}|{re.escape(" ".join(prop_words[-2:]))})\b', re.I) \
+        if prop_name and len(prop_name.strip()) >= 4 else None
     mapped = []
     for i, text in enumerate(beats):
         clean_line = prop_clean.sub('prop', W.plain(text)) if prop_clean else W.plain(text)
         said = {w.rstrip('s') if len(w) > 3 else w for w in re.findall(r'[a-z]{3,}', clean_line.casefold())} - W.GENERIC_PLACE
         hits = [j for j, keys in enumerate(words) if keys & said]
-        if hits:
-            place = max(hits, key=lambda j: len(words[j] & said))
-        elif ext_idx and ext_re.search(clean_line):
-            place = ext_idx[0]
+        # one-word moves need the place's main noun ("bus" in School Bus), not a describing word ("toy", "gift")
+        heads = [j for j, n in enumerate(names)
+                 if (lambda h: h.rstrip('s') if len(h) > 3 else h)(
+                     (re.findall(r'[a-z]{3,}', n.casefold().split('#')[0]) or [''])[-1]) in said]
+        chosen = _place_index(hinted[i], names) if hinted and i < len(hinted) and hinted[i] else None
+        flat = re.sub(r"[^a-z0-9 ]", "", text.casefold())
+        # A place switches only when the line puts someone there ("walk to the", "inside the", "reach"), not when it
+        # is merely mentioned ("we used it for our pretend shop").
+        named = [j for j, n in enumerate(names) if re.search(
+            r"\b(?:at|in|inside|into|to|toward|towards|outside|reach|reaches|enter|enters|down|through|of|back to|"
+            r"climb|climbs|cross|crosses|board|boards|up)"
+            r"\s+(?:the\s+|our\s+|my\s+|his\s+|her\s+|their\s+)?" +
+            re.escape(re.sub(r"[^a-z0-9 ]", "", n.casefold().split('#')[0]).strip()) + r"\b", flat)]
+        if chosen is not None:
+            place = chosen
+        elif named:
+            place = max(named, key=lambda j: len(names[j]))
+        elif (hits if not mapped else heads) and (not mapped or re.search(
+                r'\b(?:ride|rides|rode|walk|walks|walked|step|steps|go|goes|went|head|heads|run|runs|ran|arrive|arrives|'
+                r'enter|enters|reach|reaches|sit|sits|stand|stands|wait|waits|climb|climbs|cross|crosses|board|boards|'
+                r'inside|into|at the|in the|on the|onto)\b',
+                clean_line, re.I)):
+            pool = hits if not mapped else heads
+            # a line naming two places ends up in the later one ("At the bakery... then rides the bus")
+            last_at = lambda j: max((m.start() for w in words[j] for m in re.finditer(rf'\b{re.escape(w)}', clean_line.casefold())), default=-1)
+            place = max(pool, key=lambda j: (last_at(j), len(words[j] & said)))
         elif mapped:
             place = mapped[-1][0]
         else:
@@ -645,6 +723,38 @@ def _deterministic_place_map(beats, mains, prop_name=''):
 class _OfflineStagingModel:
     """Allows deterministic 30+ set staging when cloud stories are compiled without calling a slow local LLM."""
     pass
+
+
+def _cloud_cast_look(cloud_story, history=()):
+    """Give each cloud story its own pair of characters instead of the same default pair in every video.
+
+    The pick is stable per story (hash of the title and other person), suits the other person's role
+    (grandpa, mom, sister...) and skips looks used by recent episodes when their cast is known.
+    """
+    import hashlib
+    seed = int(hashlib.sha1(f'{cloud_story.title}|{cloud_story.other_person}'.encode('utf-8')).hexdigest(), 16)
+    role = cloud_story.other_person.casefold()
+    older_man = re.search(r'\b(?:grandpa|grandfather|dad|father|uncle|coach|mr)\b', role)
+    woman = re.search(r'\b(?:grandma|grandmother|mom|mother|aunt|sister|mrs|ms|miss)\b', role)
+    used = set()
+    for item in list(history)[-6:]:
+        look = (item.get('cast_look') if isinstance(item, dict) else getattr(item, 'cast_look', None)) or {}
+        look = look.model_dump() if hasattr(look, 'model_dump') else look
+        for side in ('left', 'right'):
+            if isinstance(look.get(side), dict):
+                used.add((look[side].get('silhouette'), look[side].get('jacket')))
+    pool = lambda names: [n for n in names if n in W.SILHOUETTES] or list(W.SILHOUETTES)
+    lead_hair = pool(('curls', 'swept', 'beanie', 'hood', 'spiky', 'cap', 'mohawk', 'ponytail', 'bob'))
+    other_hair = pool(('fedora', 'cap', 'swept', 'beanie') if older_man else ('bun', 'ponytail', 'long', 'bob')
+                      if woman else ('curls', 'cap', 'swept', 'hood', 'beanie', 'spiky', 'bob', 'ponytail'))
+    pairs = [(h, j) for k in range(len(lead_hair) * len(W.JACKETS))
+             for h, j in [(lead_hair[(seed + k) % len(lead_hair)], W.JACKETS[(seed // 7 + k * 5) % len(W.JACKETS)])]]
+    left = next((pair for pair in pairs if pair not in used), pairs[0])
+    rest = [(h, j) for k in range(len(other_hair) * len(W.JACKETS))
+            for h, j in [(other_hair[(seed // 11 + k) % len(other_hair)], W.JACKETS[(seed // 13 + k * 3) % len(W.JACKETS)])]
+            if h != left[0] and j != left[1]]
+    right = next((pair for pair in rest if pair not in used), rest[0] if rest else ('cap', 'slate'))
+    return {'left': {'silhouette': left[0], 'jacket': left[1]}, 'right': {'silhouette': right[0], 'jacket': right[1]}}
 
 
 def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS, history=(), world='coast',
@@ -680,6 +790,7 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
         'logline': (cloud_story.logline or cloud_story.rule)[:200],
         'lead': 'Me',
         'other': cloud_story.other_person,
+        'cast_look': _cloud_cast_look(cloud_story, history),
         'rule': {
             'kind': cloud_story.mark_kind if cloud_story.mark_kind in ('label', 'trail', 'aura') else 'label',
             'left': {'text': cloud_story.left_mark or '0', 'color': cloud_story.left_color or 'black'},
@@ -700,7 +811,9 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
     say(f'Staging cloud story "{production.title}" ({len(beats)} beats across {len(production.sets)} main places)')
     want_local_art = os_has_local_model() if use_local_art is None else bool(use_local_art)
 
-    mapped = _deterministic_place_map(beats, production.sets, production.hero_prop.name)
+    aligned = _align_cloud_beats(beats, cloud_story.beats)
+    mapped = _deterministic_place_map(beats, production.sets, production.hero_prop.name,
+                                      [beat.place if beat else '' for beat, _ in aligned])
     groups = W.scene_groups(mapped, W.sets_wanted(beats))
     mains = production.sets
     sets_list = []
@@ -712,16 +825,12 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
         base_key = main['name'].strip().casefold()
         line_text = ' '.join(beats[line - 1] for line in lines)
         base_pieces = [dict(p) for p in main.get('pieces', ())]
-        shift = k % max(1, len(base_pieces))
-        rotated = base_pieces[shift:] + base_pieces[:shift]
+        rotated = list(base_pieces)  # a place keeps one consistent layout every time the story returns to it
         have_k = {p['kind'] for p in rotated}
         for pat, kind_p, where in W.LINE_PIECES:
             if kind_p not in have_k and re.search(pat, line_text, re.I) and where in (None, main['kind']) and \
                     W.belongs(kind_p, main['kind'], main['name'].casefold(), (kind_p,)):
-                if rotated:
-                    rotated[-1] = {'kind': kind_p, 'spot': '', 'color': 'wood', 'text': ''}
-                else:
-                    rotated.append({'kind': kind_p, 'spot': '', 'color': 'wood', 'text': ''})
+                rotated.append({'kind': kind_p, 'spot': '', 'color': 'wood', 'text': ''})  # add, never replace
                 break
         idea = dict(main, name=f"{main['name'][:26]} #{k + 1}", pieces=rotated, slot=slot_id, first_line=lines[0])
         sets_list.append(idea)
@@ -784,7 +893,7 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
         design = ArtDirection(props=props_out[:4], sets=[])
 
     shots = W.director_pass(beats, board, production, bool(design), None)
-    _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design)
+    _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, aligned)
     creature = W.show_threat(shots, production)
     W.enforce_coverage(shots)
     ep_dict = {

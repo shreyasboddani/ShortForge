@@ -6,7 +6,7 @@ import random
 import bpy
 from mathutils import Vector
 
-from scene import box, disk, key, label, material
+from scene import box, disk, key, label, material, torus
 
 GLOW = {
     'red': (1, .05, .04), 'blue': (.08, .35, 1), 'green': (.10, 1, .30), 'gold': (1, .58, .08),
@@ -105,30 +105,25 @@ def veil(color, alpha, strength):
 
 
 def aura(actor, mark):
-    """A glow that wraps the whole body, plus a bold halo on the ground, so the rule reads in every framing.
+    """The rule's colour as light on the character: a coloured rim light and a thin glowing ring at the feet.
 
-    Black is the exception look: a dark smoky shell and a void on the floor instead of light.
+    The old egg-shaped shell and solid floor disk read as render artifacts and hid faces, so neither is built.
+    Black is the exception look: a thin dark ring and no light.
     """
     if not mark:
         return
     dark = mark['color'] == 'black'
     root = actor[0]
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1)
-    shell = bpy.context.object
-    shell.name = 'Aura shell'
-    shell.scale = (.52, .42, .98)
-    shell.data.materials.append(veil(mark['color'], .6 if dark else .36, 0 if dark else 2.8))
-    bpy.ops.object.shade_smooth()
-    shell.parent, shell.location = root, (0, 0, .86)
-    disk('Aura halo', (0, 0, .022), .78, .016, material('Aura void', (.01, .01, .012), 0, .9) if dark
-         else glow(mark['color'], 2.4), root, vertices=48)
+    torus('Aura ring', (0, 0, .03), .5, .022, material('Aura void', (.01, .01, .012), 0, .9) if dark
+          else glow(mark['color'], 1.6), root)
     if dark:
         return
-    light = bpy.data.lights.new('Aura', 'POINT')
-    light.energy, light.color, light.shadow_soft_size = 90, mark_rgb(mark), .6
-    lamp = bpy.data.objects.new('Aura', light)
-    bpy.context.collection.objects.link(lamp)
-    lamp.parent, lamp.location = root, (0, -.3, .95)
+    for name, where, energy in (('Aura rim', (0, .55, 1.25), 70), ('Aura fill', (0, -.45, .9), 18)):
+        light = bpy.data.lights.new(name, 'POINT')
+        light.energy, light.color, light.shadow_soft_size = energy, mark_rgb(mark), .5
+        lamp = bpy.data.objects.new(name, light)
+        bpy.context.collection.objects.link(lamp)
+        lamp.parent, lamp.location = root, where
 
 
 def trail(actor, mark, path):

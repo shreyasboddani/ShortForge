@@ -36,6 +36,25 @@ SAMPLE_STORY = (
 
 
 class CloudHybridTest(unittest.TestCase):
+    def test_cloud_places_follow_the_story_not_passing_mentions(self):
+        story = cloud_story.CloudStory(
+            title='The Yellow Bus Pass', rule='In this town, your shadow detaches when you skip doing something you hate.',
+            hero_prop='yellow bus pass', script=SAMPLE_STORY,
+            places=['Crosswalk', 'School Bus', 'Corner Bakery', 'School Cafeteria', 'Harbor Dock', 'Lighthouse Stairwell'],
+            beats=[{'line': 'Later in the school cafeteria, a kid laughs at my glued dark outline.', 'place': 'School Cafeteria',
+                    'cast': 'left', 'camera': 'wide', 'expression': 'sad'}])
+        episode, _ = cloud_story.compile_cloud_story(story, use_local_art=False)
+        names = {s.slot: s.name.split('#')[0].strip() for s in episode.sets}
+        seq = [names[shot.blocking.location] for shot in episode.shots]
+        runs = [seq[0]] + [b for a, b in zip(seq, seq[1:]) if a != b]
+        self.assertEqual(runs, ['Crosswalk', 'Corner Bakery', 'School Bus', 'School Cafeteria', 'Harbor Dock', 'Lighthouse Stairwell'])
+        cafeteria = next(shot for shot in episode.shots if shot.text.startswith('Later in the school cafeteria'))
+        self.assertEqual(cafeteria.expression, 'sad')
+        layouts = {}
+        for s in episode.sets:  # a place keeps its core layout every time it returns
+            layouts.setdefault(s.name.split('#')[0].strip(), []).append([p.kind for p in s.pieces][:4])
+        self.assertTrue(all(all(v == group[0] for v in group) for group in layouts.values()), layouts)
+
     def test_extract_and_parse_cloud_payload(self):
         payload = json.dumps({
             'stories': [{

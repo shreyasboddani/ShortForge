@@ -233,3 +233,19 @@ Batch 05 (first real schema v2 import) hardening: imported Cloud files accept 1â
 ## Follow-up to the December 9 local validation
 
 Base `c6ab6cca3d74b763afb483bee02118a1d1fcbe50` incorporates the four local fixes and the reported 140 passing tests. The new changes address the observed clipped face: actual head/eye, acting-hand, prop and label projections are checked over the full frame grid. An explicitly opted-in `framing=fit` computes one constant FOV bounded by `max_fit_fov`; it never changes camera position or invents camera motion. `required_ids` adds exact subject IDs. Geometry failures cannot be overridden by a vision pass. Camera fit and diagnostics are recorded in the sync report. New strict set lighting fields and subtle surface finishes preserve original detailed assets; the porch fixture adds exact native sconce, mat and flower-planter geometry. The Studio preview adds reversible suppression of default template objects, an exact-frame inspection mode and callback timing counters. Editor capture resolution and actual delivered video FPS are still not established. The original local fixes are preserved. The new changes have not run on Windows yet; do not claim a fresh pass.
+
+### Back to the legacy renderer, with its staging fixed (2026-12-09)
+
+The strict v2 render of Batch 05 (Five First Places) was rejected as far worse than the legacy renderer, so legacy is
+production again: `parse_cloud_payload` refuses a v2 file unless Settings â†’ Cloud render backend is strict. Legacy
+staging fixes for the pain points seen in batch 18b7acba8cd8:
+- ChatGPT's per-beat `place`/camera/action/expression now land on the right lines (`_align_cloud_beats` locates each
+  beat by its words; previously only exact-substring beats applied, about 13 of 39 lines). Places follow the story
+  in order and only change on a move cue ("I step inside the Toy Store Aisle"), not on passing mentions or the
+  hero prop's name; no generic default places are padded in when ChatGPT names its own.
+- A place keeps one layout every time the story is there (no rotated or swapped pieces between its shots).
+- Aura rule: the egg-shaped shell and solid glowing floor disk are gone; a thin ring and coloured rim light remain.
+- Camera: no snap zoom at the start of close angles, low/follow angles at hip height with a normal lens, tight
+  reactions keep the whole head, and mid-line cutaways no longer invent worm's-eye angles.
+- Each cloud story gets its own character pair (`_cloud_cast_look`, stable per title, suited to the other person's
+  role, skipping recent looks) instead of the same default pair in every video.

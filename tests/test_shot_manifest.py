@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from pydantic import ValidationError
 from shot_manifest import CloudManifestV2, Word, compile_timeline
 
@@ -57,7 +58,11 @@ class ManifestTests(unittest.TestCase):
         from cloud_story import compile_cloud_story, parse_cloud_payload
         from story import Episode
         raw = FIXTURE.read_text(encoding='utf-8')
-        parsed = parse_cloud_payload(raw)
+        with patch.dict('os.environ', {'SHORTFORGE_CLOUD_SCHEMA': 'legacy'}):
+            with self.assertRaisesRegex(ValueError, 'legacy'):
+                parse_cloud_payload(raw)
+        with patch.dict('os.environ', {'SHORTFORGE_CLOUD_SCHEMA': '2'}):
+            parsed = parse_cloud_payload(raw)
         self.assertEqual(len(parsed), 1)
         episode, report = compile_cloud_story(parsed[0], seconds=120)
         self.assertEqual(episode.version, 3)
@@ -70,7 +75,7 @@ class ManifestTests(unittest.TestCase):
         from cloud_story import parse_cloud_payload
         data = json.loads(FIXTURE.read_text(encoding='utf-8'))
         data.pop('schema_version')
-        with self.assertRaises(ValidationError):
+        with patch.dict('os.environ', {'SHORTFORGE_CLOUD_SCHEMA': '2'}), self.assertRaises(ValidationError):
             parse_cloud_payload(json.dumps(data))
 
     def test_timing_rejects_estimates(self):
