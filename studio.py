@@ -587,9 +587,9 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                                     not editorial.get('plot_resolves', True) or not editorial.get('result_is_staged', True))
                         stage = 'Review story and staging notes' if cautions else 'Ready for editorial review'
                         update('review', stage, title=episode.title)
-                        try:  # opt-in per batch; holds videos with notes, never stops the queue
+                        try:  # opt-in per batch; owner chose to post every finished video, never stops the queue
                             from autopost import after_render
-                            after_render(batch, current, not cautions, notify)
+                            after_render(batch, current, True, notify)
                         except Exception as error:  # noqa: BLE001
                             notify(f'{current}  Auto-upload skipped: {str(error)[:160]}')
                         break

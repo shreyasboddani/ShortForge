@@ -276,8 +276,8 @@ Second pass after watching batch 18b7acba8cd8 at 3 fps (2026-12-09):
 `autopost.py` + the "Auto-upload to YouTube as each video finishes (public, general audience)" checkbox on the Cloud
 import card (persisted in QSettings). A batch opts in at import (`enqueue_cloud_batch(auto_youtube=...)`, stored in
 `%LOCALAPPDATA%\ShortForge\autopost.json`). After each video reaches review, `run_batch` calls
-`autopost.after_render`: videos with QA cautions, still-check "still visible" notes or a staging audit are held for
-manual review; clean ones are approved and posted to YouTube only, public immediately, not made for kids
+`autopost.after_render`: since Dec 10, 2026 the owner chose to post every finished video regardless of review notes (the vision check gave false "cropped at the chest" flags);
+videos are approved and posted to YouTube only, public immediately, not made for kids
 (`upload_batch(..., lock=False)` because the queue holds the worker lock). Render time spaces the posts out (the user
 rejected a 3-hour scheduled spacing). Soundtrack rights must have been confirmed once in the Publish dialog. Failures
 are recorded on the job and never stop rendering. Instagram and TikTok are never touched.
