@@ -253,6 +253,8 @@ def main():
             folder = job_folder(row['id'])
             report = read_json(folder / 'originality.json')
             old = Episode.model_validate(read_json(folder / 'episode.json'))
+            if old.staging is not None:
+                raise ValueError('Re-import the corrected strict manifest; legacy restaging cannot edit a Godot draft')
             limits = Limits(40 * 60)
             with worker_lock(), local_writer(limits):
                 episode = restage(row['config']['model'], report, old.mode, row['config']['seconds'],

@@ -1,9 +1,17 @@
-param([switch]$PullModels, [switch]$ReferenceTools)
+param([switch]$PullModels, [switch]$ReferenceTools, [string]$GodotPath)
 
 $ErrorActionPreference = 'Stop'
 $StudioData = if ($env:SHORTFORGE_HOME) { $env:SHORTFORGE_HOME } else { Join-Path $env:LOCALAPPDATA 'ShortForge' }
 $StudioTools = Join-Path $StudioData 'tools'
 $StudioPython = Join-Path $StudioData 'runtime/Scripts/python.exe'
+
+if ($GodotPath) {
+    $GodotPath = (Resolve-Path -LiteralPath $GodotPath).Path
+    $GodotVersion = & $GodotPath --version
+    if ($LASTEXITCODE -ne 0 -or "$GodotVersion" -notmatch '^4\.') { throw 'Select the Godot 4 console executable.' }
+    [Environment]::SetEnvironmentVariable('SHORTFORGE_GODOT', $GodotPath, 'User')
+    $env:SHORTFORGE_GODOT = $GodotPath
+}
 
 function Download-StudioFile($Url, $Path, $Sha256) {
     if ((Test-Path -LiteralPath $Path -PathType Leaf) -and (Get-FileHash -LiteralPath $Path).Hash -eq $Sha256) { return }

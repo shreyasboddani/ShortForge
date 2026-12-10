@@ -486,7 +486,7 @@ def parse_cloud_payload(raw_or_path):
     elif isinstance(data, dict) and 'stories' not in data and 'script' in data:
         data = {'stories': [data]}
     if isinstance(data, dict) and isinstance(data.get('stories'), list) and any(
-            isinstance(item, dict) and ('schema_version' in item or 'cast' in item or 'narrator_id' in item)
+            isinstance(item, dict) and any(key in item for key in ('schema_version', 'cast', 'narrator_id', 'sets', 'props'))
             for item in data['stories']):
         if set(data) != {'stories'}:
             raise ValueError('Strict manifest batch must contain only stories')

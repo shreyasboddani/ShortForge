@@ -76,7 +76,7 @@ def render_shot_frames(manifest, index, timeline, part, width, height, limits):
         save_json(job, {'manifest': manifest.model_dump(mode='json'),
                         'timeline': [timed.model_dump(mode='json')]})
         log = part / 'render.log'
-        command([tool('godot'), '--path', ROOT / 'godot', '--resolution', f'{width}x{height}',
+        command([tool('godot'), '--path', ROOT / 'godot', '--resolution', '1080x1920',
                  '--write-movie', tmp / 'frame.png', '--fixed-fps', '30', '--disable-vsync',
                  '--quit-after', str(timed.end_frame), '--', job.resolve()], limits, logfile=log)
         log_text = log.read_text(encoding='utf-8', errors='replace')
@@ -90,8 +90,10 @@ def render_shot_frames(manifest, index, timeline, part, width, height, limits):
             if frame.name != f'frame{i:08}.png':
                 raise RuntimeError(f'Unexpected frame order: {frame.name}')
             with Image.open(frame) as image:
+                if image.size != (1080, 1920):
+                    raise RuntimeError(f'Godot rendered {image.size}, expected (1080, 1920)')
                 if image.size != (width, height):
-                    raise RuntimeError(f'Godot rendered {image.size}, expected {(width, height)}')
+                    image = image.resize((width, height), Image.Resampling.LANCZOS)
                 target = part / f'frame-{i + 1:04}.jpg'
                 pending = target.with_suffix('.tmp')
                 image.convert('RGB').save(pending, format='JPEG', quality=95, subsampling=0)

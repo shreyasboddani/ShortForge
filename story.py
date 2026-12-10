@@ -921,6 +921,26 @@ def story_payload(model, mode, idea, script, seconds, history, correction='', wo
     schema['properties']['setting'] = {'type': 'string', 'const': world}
     schema['properties']['mode'] = {'type': 'string', 'const': mode}
     schema['properties'].pop('design')
+    schema['properties'].pop('staging', None)
+    # Drop unused definitions (the strict Godot contract must never reach the legacy writer).
+    definitions = schema.pop('$defs')
+    used = set()
+    def visit(node):
+        if isinstance(node, dict):
+            ref = node.get('$ref', '')
+            if ref.startswith('#/$defs/'):
+                name = ref.rsplit('/', 1)[-1]
+                if name not in used:
+                    used.add(name)
+                    visit(definitions[name])
+            for value in node.values():
+                visit(value)
+        elif isinstance(node, list):
+            for value in node:
+                visit(value)
+    visit(schema)
+    schema['$defs'] = {name: value for name, value in definitions.items() if name in used}
+    # ArtDirection is intentionally supplied separately to this writer.
     schema['properties']['shots'].update(minItems=max(5, shots - 3), maxItems=min(32, shots + 2))
     fields = schema['$defs']['Shot']['properties']
     fields['speaker']['enum'] = ['narrator', 'left', 'right']

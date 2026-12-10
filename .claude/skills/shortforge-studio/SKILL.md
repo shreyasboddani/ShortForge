@@ -326,3 +326,7 @@ changing anything in `blender/` instead of waiting on a full render.
   without a stated reason. Check `viewer_quiz.places` in new reports to confirm it holds.
 - `act_out` only knows the verbs listed in `GESTURES`; extend it rather than adding LLM retries.
 - Consider a stronger local writer if quality plateaus; compare on the same premise with the test above.
+
+## Strict Godot cloud route (experimental)
+
+Read `docs/RENDER_ENGINE_DECISION.md` and `docs/RENDERER_CAPABILITIES.md`. Strict `schema_version: 2` cloud manifests have explicit cast, sets, geometry, beats, word-index events and cameras. They are compiled into internal Episode version 3; never use legacy staging heuristics or Blender restage for them. `manifest_prompt.py` generates the exact schema. Do not claim visual accuracy before inspecting the rendered result; sampled vision scores and uncertain shots are recorded in `sync-report.json`. Keep Blender and existing drafts operational. Run the unit suite and both geometry and voice smoke tests from the engine decision doc before enabling the backend for large batches. No publish action is part of rendering or verification.

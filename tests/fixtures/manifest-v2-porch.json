@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "title": "The Porch Note",
-  "logline": "Mira notices a note on the porch and picks it up.",
+  "logline": "Mira notices a yellow note on her porch and reaches for it.",
   "script": "I see a note on my porch. I reach for the note.",
   "narrator_id": "mira",
   "cast": [
@@ -42,7 +42,7 @@
     {
       "id": "porch",
       "place": "Front porch steps",
-      "layout": "Wooden landing with two steps and a blue door",
+      "layout": "Wooden porch steps, blue front door, and a small note stand",
       "background": "#b8d8ee",
       "lighting": "#fff2dc",
       "pieces": [
@@ -140,6 +140,44 @@
             0
           ],
           "color": "#386da8"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.1,
+            0.83,
+            -0.85
+          ],
+          "size": [
+            0.07,
+            0.78,
+            0.07
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#75543b"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.1,
+            1.22,
+            -0.85
+          ],
+          "size": [
+            0.64,
+            0.08,
+            0.55
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#966c4c"
         }
       ],
       "objects": []
@@ -183,7 +221,7 @@
         {
           "cast_id": "mira",
           "position": [
-            -0.7,
+            -0.45,
             0.45,
             -0.2
           ],
@@ -198,9 +236,9 @@
           "object_id": "note",
           "state": "rest",
           "position": [
-            0.3,
-            0.47,
-            -0.5
+            0.1,
+            1.28,
+            -0.85
           ],
           "rotation_degrees": [
             0,
@@ -241,7 +279,7 @@
         {
           "cast_id": "mira",
           "position": [
-            -0.7,
+            -0.45,
             0.45,
             -0.2
           ],
@@ -256,9 +294,9 @@
           "object_id": "note",
           "state": "rest",
           "position": [
-            0.3,
-            0.47,
-            -0.5
+            0.1,
+            1.28,
+            -0.85
           ],
           "rotation_degrees": [
             0,
@@ -278,9 +316,9 @@
           "end_facing_degrees": null,
           "joints": {
             "right_arm": [
-              -45,
+              70,
               0,
-              -20
+              -5
             ]
           }
         }
@@ -296,8 +334,8 @@
         ],
         "look_at": [
           0,
-          1,
-          0
+          1.4,
+          -0.4
         ],
         "fov_degrees": 45,
         "end_position": null,

@@ -53,6 +53,44 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(timed[-1].end_frame, 96)
         self.assertEqual(timed[1].event_frames(1, 4), (60, 89))
 
+    def test_round_trip_through_queue_episode(self):
+        from cloud_story import compile_cloud_story, parse_cloud_payload
+        from story import Episode
+        raw = FIXTURE.read_text(encoding='utf-8')
+        parsed = parse_cloud_payload(raw)
+        self.assertEqual(len(parsed), 1)
+        episode, report = compile_cloud_story(parsed[0], seconds=120)
+        self.assertEqual(episode.version, 3)
+        self.assertEqual(episode.staging, self.load())
+        self.assertEqual(report['render_backend'], 'godot')
+        self.assertEqual(episode, Episode.model_validate_json(episode.model_dump_json()))
+        self.assertEqual(episode, Episode.model_validate(json.loads(episode.model_dump_json())))
+
+    def test_malformed_manifest_not_legacy(self):
+        from cloud_story import parse_cloud_payload
+        data = json.loads(FIXTURE.read_text(encoding='utf-8'))
+        data.pop('schema_version')
+        with self.assertRaises(ValidationError):
+            parse_cloud_payload(json.dumps(data))
+
+    def test_timing_rejects_estimates(self):
+        from godot_backend import timed_shot
+        with self.assertRaisesRegex(ValueError, 'measured'):
+            timed_shot(self.load().beats[0], {'timing': 'estimated'})
+
+    def test_strict_prompt_is_opt_in(self):
+        from unittest.mock import patch
+        from cloud_story import build_batch_prompt
+        from manifest_prompt import strict_cloud_enabled
+        with patch.dict('os.environ', {'SHORTFORGE_CLOUD_SCHEMA': '2'}):
+            self.assertTrue(strict_cloud_enabled())
+            prompt = build_batch_prompt(3, 120)
+            self.assertIn('schema_version', prompt)
+            self.assertIn('retry_camera', prompt)
+            self.assertIn('50–70', prompt)
+        with patch.dict('os.environ', {'SHORTFORGE_CLOUD_SCHEMA': 'legacy'}):
+            self.assertIn('hero_prop_edit_looks_like', build_batch_prompt(3, 120))
+
     def test_timing_requires_exact_tokens(self):
         m = self.load()
         with self.assertRaisesRegex(ValueError, 'exactly match'):

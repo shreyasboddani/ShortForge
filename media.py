@@ -576,6 +576,8 @@ def verify(path, probe, ff, limits, width, height, expected, words, durations):
 
 
 def preview_episode(episode, folder, limits, at=.45, size=(540, 960), samples=16, shots=None, progress=print):
+    if episode.staging is not None:
+        raise ValueError('Strict Godot drafts use their rendered frames and sync report; use render_spike.py for a local engine preview')
     """One still per shot, rendered in a single Blender session, on a sheet with each shot's narration.
 
     For judging the look and whether each frame shows its line, in minutes instead of a full render. No voice:

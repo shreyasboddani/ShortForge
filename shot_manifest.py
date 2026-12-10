@@ -225,6 +225,9 @@ class CloudManifestV2(Strict):
             require(any(c.isalnum() for c in beat.text), 'beat needs speakable text')
             for event in [*beat.actions, *beat.labels, *beat.effects]:
                 require(0 <= event.word_start <= event.word_end < n, 'event word range outside beat')
+            require(beat.actions == sorted(beat.actions, key=lambda a: a.word_start), 'actions must be in word order')
+            require(beat.state_changes == sorted(beat.state_changes, key=lambda a: a.word_index), 'state changes must be in word order')
+            require(beat.hand_changes == sorted(beat.hand_changes, key=lambda a: a.word_index), 'hand changes must be in word order')
             for action in beat.actions:
                 require(action.actor_id in actor_ids, 'action actor not on screen')
                 require(action.target_id is None or action.target_id in visible, 'action target not on screen')

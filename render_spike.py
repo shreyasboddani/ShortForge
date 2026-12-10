@@ -11,12 +11,26 @@ def main():
     from media import HOME, ROOT, tool
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('manifest', type=Path)
-    parser.add_argument('--timing', type=Path, required=True,
-                        help='JSON object with measured words and audio_seconds')
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--timing', type=Path, help='JSON object with measured words and audio_seconds (fixture is synthetic)')
+    mode.add_argument('--voice', action='store_true', help='Use real TTS, strict Whisper alignment, captions and technical QA')
     parser.add_argument('--audio', type=Path, help='Optional matching WAV')
     parser.add_argument('--godot', required=True, help='Godot 4 executable path')
     args = parser.parse_args()
     manifest = CloudManifestV2.model_validate_json(args.manifest.read_text(encoding='utf-8'))
+    if args.voice:
+        import os
+        from tempfile import mkdtemp
+        from godot_backend import compile_cloud_manifest
+        from media import Limits, render_episode
+        os.environ['SHORTFORGE_GODOT'] = str(Path(args.godot).resolve())
+        parent = HOME / 'render-spikes'
+        parent.mkdir(parents=True, exist_ok=True)
+        out = Path(mkdtemp(prefix='godot-voice-', dir=parent))
+        episode, _ = compile_cloud_manifest(manifest, 'block_story', 120, (), 'coast')
+        render_episode(episode, out, 'balanced', 'cpu', Limits(1800), print)
+        print(out / 'episode.mp4')
+        return
     alignment = json.loads(args.timing.read_text(encoding='utf-8'))
     words = [Word.model_validate(w) for w in alignment['words']]
     timed = compile_timeline(manifest, words, audio_seconds=alignment['audio_seconds'])
@@ -33,10 +47,10 @@ def main():
     frame_count = timed[-1].end_frame
     with (out / 'godot.log').open('w', encoding='utf-8') as log:
         subprocess.run([str(Path(args.godot).resolve()), '--path', str(ROOT / 'godot'),
-                        '--write-movie', str(out / 'frame.png'), '--fixed-fps', '30',
+                        '--resolution', '1080x1920', '--write-movie', str(out / 'frame.png'), '--fixed-fps', '30',
                         '--disable-vsync', '--quit-after', str(frame_count), '--', str(payload)],
                        stdout=log, stderr=subprocess.STDOUT, check=True, timeout=1800)
-    if 'SCRIPT ERROR' in (out / 'godot.log').read_text(encoding='utf-8', errors='replace'):
+    if any(marker in (out / 'godot.log').read_text(encoding='utf-8', errors='replace') for marker in ('SCRIPT ERROR', 'Parse Error', 'ERROR: Failed to load script')):
         raise RuntimeError(f'Godot script error: {out / "godot.log"}')
     frames = sorted(out.glob('frame[0-9]*.png'))
     if len(frames) != frame_count:
