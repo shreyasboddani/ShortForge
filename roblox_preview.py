@@ -30,7 +30,22 @@ def pieces_for_shot(manifest,beat):
         yield from effect.pieces
 
 
-def build_bundle(manifest,words,audio_seconds):
+def build_bundle(manifest,words,audio_seconds,approved_ids=()):
+    approved_ids=set(approved_ids)
+    for avatar in manifest.cast:
+        for field in ('roblox_shirt_id','roblox_pants_id','roblox_face_id','roblox_hair_id'):
+            value=getattr(avatar,field)
+            if value is not None and value not in approved_ids:
+                raise ValueError(f'{avatar.id}: {field}={value} not approved in local catalog')
+        if avatar.roblox_animation_ids:
+            raise ValueError('Native animation tracks require a separate Studio playtest; editor preview does not yet support them')
+    for beat in manifest.beats:
+        if beat.camera.mask != 'none':
+            raise ValueError(f'{beat.id}: Studio editor preview cannot yet render keyhole masks')
+        if beat.speech:
+            raise ValueError(f'{beat.id}: Studio editor preview cannot yet animate native faces from speech')
+        if any(a.reach_hand is not None for a in beat.actions):
+            raise ValueError(f'{beat.id}: Studio editor preview requires explicit joint poses, not reach IK')
     timeline=compile_timeline(manifest,words,audio_seconds=audio_seconds)
     allowed={'box','sphere','cylinder','roblox_asset'}
     for b in timeline:
@@ -47,10 +62,14 @@ def main():
     p.add_argument('manifest',type=Path)
     p.add_argument('--timing',type=Path,required=True)
     p.add_argument('--port',type=int,default=8765)
+    p.add_argument('--approved-catalog',type=Path,help='Local JSON list of positive, explicitly approved native avatar asset IDs')
     args=p.parse_args()
     manifest=CloudManifestV2.model_validate_json(args.manifest.read_text(encoding='utf-8'))
     alignment=json.loads(args.timing.read_text(encoding='utf-8'))
-    bundle=build_bundle(manifest,[Word.model_validate(w) for w in alignment['words']],alignment['audio_seconds'])
+    approved=json.loads(args.approved_catalog.read_text(encoding='utf-8')) if args.approved_catalog else []
+    if not isinstance(approved,list) or any(type(i) is not int or i<=0 for i in approved):
+        p.error('approved catalog must be a JSON list of positive integer IDs')
+    bundle=build_bundle(manifest,[Word.model_validate(w) for w in alignment['words']],alignment['audio_seconds'],approved)
     payload=json.dumps(bundle,ensure_ascii=False,separators=(',',':')).encode()
     token=secrets.token_urlsafe(24)
 

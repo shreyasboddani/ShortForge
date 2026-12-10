@@ -11,7 +11,20 @@ from lip_sync import compile_mouth, acoustic_mouth
 from asset_library import ids_for_shot, resolve
 
 
+def validate_blender_manifest(manifest):
+    groups = [s.pieces for s in manifest.sets]
+    for avatar in manifest.cast:
+        groups.extend([avatar.hair, avatar.face_details, avatar.accessories])
+    for prop in manifest.props:
+        groups.extend(prop.states.values())
+    for beat in manifest.beats:
+        groups.extend(e.pieces for e in beat.effects)
+    if any(p.shape == 'roblox_asset' for group in groups for p in group):
+        raise ValueError('Roblox Studio templates cannot render in Blender. Use approved GLB or native Blender kit geometry.')
+
+
 def compile_cloud_manifest(manifest, mode, seconds, history, world):
+    validate_blender_manifest(manifest)
     from story import Episode, Shot, originality
     # Legacy UI, voice and publishing read Shot.text. Strict renderers never read these
     # compatibility fields to pick a scene, character, action or camera.
@@ -46,6 +59,7 @@ def timed_shot(beat, timeline):
 
 def write_sync_report(manifest, timelines, folder, limits=None):
     from media import save_json
+    validate_blender_manifest(manifest)
     if len(manifest.beats) != len(timelines):
         raise ValueError('Missing audio for manifest beats')
     offset = 0

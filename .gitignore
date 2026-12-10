@@ -7,6 +7,5 @@ renders/
 references/
 logs/
 *.blend1
-godot/.godot/
 *.tmp
 

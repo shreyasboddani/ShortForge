@@ -75,6 +75,7 @@ def shape(parent,p,assets):
             builder(0,0,p['kit_color'],p['kit_text'],random.Random(seed))
         else:
             bpy.ops.import_scene.gltf(filepath=assets[p['asset_id']]['path'])
+        bpy.context.view_layer.update()
         created=set(bpy.data.objects)-before
         if not created:
             raise RuntimeError(f'Empty {kind} geometry: {p}')

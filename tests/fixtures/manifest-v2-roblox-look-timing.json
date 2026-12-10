@@ -1,0 +1,100 @@
+{
+  "audio_seconds": 6.76,
+  "words": [
+    {
+      "text": "I",
+      "start": 0,
+      "end": 0.29
+    },
+    {
+      "text": "walk",
+      "start": 0.34,
+      "end": 0.63
+    },
+    {
+      "text": "toward",
+      "start": 0.68,
+      "end": 0.97
+    },
+    {
+      "text": "the",
+      "start": 1.02,
+      "end": 1.31
+    },
+    {
+      "text": "note.",
+      "start": 1.36,
+      "end": 1.65
+    },
+    {
+      "text": "I",
+      "start": 1.7,
+      "end": 1.99
+    },
+    {
+      "text": "hold",
+      "start": 2.04,
+      "end": 2.33
+    },
+    {
+      "text": "up",
+      "start": 2.38,
+      "end": 2.67
+    },
+    {
+      "text": "the",
+      "start": 2.72,
+      "end": 3.01
+    },
+    {
+      "text": "note.",
+      "start": 3.06,
+      "end": 3.35
+    },
+    {
+      "text": "Leo",
+      "start": 3.4,
+      "end": 3.69
+    },
+    {
+      "text": "sees",
+      "start": 3.74,
+      "end": 4.03
+    },
+    {
+      "text": "the",
+      "start": 4.08,
+      "end": 4.37
+    },
+    {
+      "text": "word.",
+      "start": 4.42,
+      "end": 4.71
+    },
+    {
+      "text": "The",
+      "start": 4.76,
+      "end": 5.05
+    },
+    {
+      "text": "little",
+      "start": 5.1,
+      "end": 5.39
+    },
+    {
+      "text": "door",
+      "start": 5.44,
+      "end": 5.73
+    },
+    {
+      "text": "swings",
+      "start": 5.78,
+      "end": 6.07
+    },
+    {
+      "text": "open.",
+      "start": 6.12,
+      "end": 6.41
+    }
+  ]
+}

@@ -1,0 +1,1278 @@
+{
+  "schema_version": 2,
+  "title": "R15 Porch Comparison",
+  "logline": "Mira walks to a note and shows Leo.",
+  "script": "I walk toward the note. I hold up the note. Leo sees the word. The little door swings open.",
+  "narrator_id": "mira",
+  "cast": [
+    {
+      "id": "mira",
+      "name": "Mira",
+      "body": "block avatar",
+      "skin": "#d8a078",
+      "hair": [],
+      "face": "friendly eyes",
+      "shirt": "#267ac4",
+      "pants": "#26384b",
+      "shoes": "#fafafa",
+      "accessories": [],
+      "hair_style": "ponytail",
+      "hair_color": "#382b25"
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "body": "block avatar",
+      "skin": "#a87354",
+      "hair": [],
+      "face": "friendly eyes",
+      "shirt": "#e58b37",
+      "pants": "#293048",
+      "shoes": "#fafafa",
+      "accessories": [],
+      "eye_color": "#384a3d",
+      "head_scale": 1.04,
+      "hair_style": "swept",
+      "hair_color": "#222033"
+    }
+  ],
+  "sets": [
+    {
+      "id": "porch",
+      "place": "Front porch steps",
+      "layout": "Detailed wooden front porch, blue framed door, two divided windows, cream railing and a yellow note on a small table.",
+      "background": "#b8d8ee",
+      "lighting": "#fff2dc",
+      "pieces": [
+        {
+          "shape": "box",
+          "position": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            9,
+            0.2,
+            9
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#8ba67c"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            0.15,
+            0
+          ],
+          "size": [
+            4,
+            0.3,
+            3
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#b48762"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            0.35,
+            -0.75
+          ],
+          "size": [
+            4,
+            0.2,
+            1.5
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#a27c58"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            1.8,
+            1.55
+          ],
+          "size": [
+            5,
+            3,
+            0.25
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#eadbcc"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            1.7,
+            1.39
+          ],
+          "size": [
+            1.2,
+            2.5,
+            0.12
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#386da8"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.1,
+            0.83,
+            -0.85
+          ],
+          "size": [
+            0.07,
+            0.78,
+            0.07
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#75543b"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.1,
+            1.22,
+            -0.85
+          ],
+          "size": [
+            0.64,
+            0.08,
+            0.55
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#966c4c"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.85,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#ad7951"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.55,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#bd8b60"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.25,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#bd8b60"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -0.9500000000000002,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#ad7951"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -0.6500000000000001,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#bd8b60"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -0.3500000000000001,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#bd8b60"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -0.050000000000000266,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#ad7951"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.25,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#bd8b60"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.5499999999999998,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#bd8b60"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.8499999999999996,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#ad7951"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.15,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#bd8b60"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.4499999999999997,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#bd8b60"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.7499999999999996,
+            0.456,
+            -0.75
+          ],
+          "size": [
+            0.285,
+            0.012,
+            1.49
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#ad7951"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -0.64,
+            1.57,
+            1.3
+          ],
+          "size": [
+            0.12,
+            2.65,
+            0.14
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.64,
+            1.57,
+            1.3
+          ],
+          "size": [
+            0.12,
+            2.65,
+            0.14
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            2.96,
+            1.3
+          ],
+          "size": [
+            1.4,
+            0.14,
+            0.14
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            1.74,
+            1.31
+          ],
+          "size": [
+            0.92,
+            0.05,
+            0.055
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#284f75"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.43,
+            1.42,
+            1.25
+          ],
+          "size": [
+            0.06,
+            0.08,
+            0.08
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#d8b46d"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.64,
+            1.92,
+            1.36
+          ],
+          "size": [
+            1.1,
+            1,
+            0.11
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.64,
+            1.92,
+            1.28
+          ],
+          "size": [
+            0.91,
+            0.8,
+            0.07
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#78a9ca"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.64,
+            1.92,
+            1.22
+          ],
+          "size": [
+            0.07,
+            0.8,
+            0.06
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.64,
+            1.92,
+            1.22
+          ],
+          "size": [
+            0.91,
+            0.07,
+            0.06
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.64,
+            1.39,
+            1.22
+          ],
+          "size": [
+            1.18,
+            0.09,
+            0.2
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.64,
+            0.9,
+            -1.34
+          ],
+          "size": [
+            0.09,
+            0.92,
+            0.09
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.64,
+            0.9,
+            -0.54
+          ],
+          "size": [
+            0.09,
+            0.92,
+            0.09
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.64,
+            0.9,
+            0.24
+          ],
+          "size": [
+            0.09,
+            0.92,
+            0.09
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            -1.64,
+            1.36,
+            -0.55
+          ],
+          "size": [
+            0.14,
+            0.1,
+            1.75
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#926344"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.64,
+            1.92,
+            1.36
+          ],
+          "size": [
+            1.1,
+            1,
+            0.11
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.64,
+            1.92,
+            1.28
+          ],
+          "size": [
+            0.91,
+            0.8,
+            0.07
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#78a9ca"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.64,
+            1.92,
+            1.22
+          ],
+          "size": [
+            0.07,
+            0.8,
+            0.06
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.64,
+            1.92,
+            1.22
+          ],
+          "size": [
+            0.91,
+            0.07,
+            0.06
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.64,
+            1.39,
+            1.22
+          ],
+          "size": [
+            1.18,
+            0.09,
+            0.2
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.64,
+            0.9,
+            -1.34
+          ],
+          "size": [
+            0.09,
+            0.92,
+            0.09
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.64,
+            0.9,
+            -0.54
+          ],
+          "size": [
+            0.09,
+            0.92,
+            0.09
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.64,
+            0.9,
+            0.24
+          ],
+          "size": [
+            0.09,
+            0.92,
+            0.09
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#f5eadb"
+        },
+        {
+          "shape": "box",
+          "position": [
+            1.64,
+            1.36,
+            -0.55
+          ],
+          "size": [
+            0.14,
+            0.1,
+            1.75
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#926344"
+        }
+      ],
+      "objects": []
+    }
+  ],
+  "props": [
+    {
+      "id": "note",
+      "description": "flat yellow paper note",
+      "states": {
+        "rest": [
+          {
+            "shape": "box",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.35,
+              0.035,
+              0.25
+            ],
+            "rotation_degrees": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffe481"
+          }
+        ]
+      }
+    },
+    {
+      "id": "little_door",
+      "description": "a small blue panel hinged on its left edge",
+      "states": {
+        "closed": [
+          {
+            "shape": "box",
+            "position": [
+              0.5,
+              0.55,
+              0
+            ],
+            "size": [
+              1,
+              1.1,
+              0.09
+            ],
+            "rotation_degrees": [
+              0,
+              0,
+              0
+            ],
+            "color": "#487cc2"
+          },
+          {
+            "shape": "box",
+            "position": [
+              0.89,
+              0.55,
+              -0.07
+            ],
+            "size": [
+              0.07,
+              0.08,
+              0.08
+            ],
+            "rotation_degrees": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffe5a6"
+          }
+        ]
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "walk",
+      "text": "I walk toward the note.",
+      "set_id": "porch",
+      "actors": [
+        {
+          "cast_id": "mira",
+          "position": [
+            -0.4,
+            0.45,
+            0.05
+          ],
+          "facing_degrees": 0,
+          "expression": "neutral",
+          "left_hand": null,
+          "right_hand": null
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "note",
+          "state": "rest",
+          "position": [
+            0.1,
+            1.28,
+            -0.85
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "actor_id": "mira",
+          "description": "Mira takes a step toward the note",
+          "target_id": "note",
+          "word_start": 1,
+          "word_end": 4,
+          "end_position": [
+            -0.4,
+            0.45,
+            -0.55
+          ],
+          "end_facing_degrees": null,
+          "joints": {},
+          "motion": "walk"
+        }
+      ],
+      "camera": {
+        "shot_type": "wide",
+        "subject_id": "mira",
+        "angle": "authored three quarter",
+        "position": [
+          3,
+          2.8,
+          -5
+        ],
+        "look_at": [
+          0,
+          1.2,
+          0
+        ],
+        "fov_degrees": 42,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [],
+      "effects": [],
+      "state_changes": [],
+      "hand_changes": [],
+      "prop_moves": [],
+      "retry_camera": null,
+      "speech": []
+    },
+    {
+      "id": "hold",
+      "text": "I hold up the note.",
+      "set_id": "porch",
+      "actors": [
+        {
+          "cast_id": "mira",
+          "position": [
+            -0.4,
+            0.45,
+            -0.55
+          ],
+          "facing_degrees": 0,
+          "expression": "neutral",
+          "left_hand": null,
+          "right_hand": "note",
+          "initial_joints": {
+            "right_arm": [
+              70,
+              0,
+              0
+            ],
+            "right_elbow": [
+              20,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "note",
+          "state": "rest",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            90,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "actor_id": "mira",
+          "description": "Mira raises the note",
+          "target_id": "note",
+          "word_start": 1,
+          "word_end": 4,
+          "end_position": null,
+          "end_facing_degrees": null,
+          "joints": {
+            "right_arm": [
+              95,
+              0,
+              0
+            ],
+            "right_elbow": [
+              35,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "camera": {
+        "shot_type": "medium",
+        "subject_id": "mira",
+        "angle": "authored three quarter",
+        "position": [
+          1.1,
+          2.4,
+          -3.5
+        ],
+        "look_at": [
+          -0.3,
+          1.55,
+          -0.55
+        ],
+        "fov_degrees": 42,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [],
+      "effects": [],
+      "state_changes": [],
+      "hand_changes": [],
+      "prop_moves": [],
+      "retry_camera": null,
+      "speech": []
+    },
+    {
+      "id": "label",
+      "text": "Leo sees the word.",
+      "set_id": "porch",
+      "actors": [
+        {
+          "cast_id": "mira",
+          "position": [
+            -0.4,
+            0.45,
+            -0.55
+          ],
+          "facing_degrees": 0,
+          "expression": "neutral",
+          "left_hand": null,
+          "right_hand": "note",
+          "initial_joints": {
+            "right_arm": [
+              95,
+              0,
+              0
+            ],
+            "right_elbow": [
+              35,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "cast_id": "leo",
+          "position": [
+            0.9,
+            0.45,
+            -0.55
+          ],
+          "facing_degrees": 0,
+          "expression": "surprised",
+          "left_hand": null,
+          "right_hand": null
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "note",
+          "state": "rest",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            90,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [],
+      "camera": {
+        "shot_type": "wide",
+        "subject_id": "leo",
+        "angle": "authored three quarter",
+        "position": [
+          1.2,
+          2.7,
+          -4.5
+        ],
+        "look_at": [
+          0.2,
+          1.65,
+          -0.55
+        ],
+        "fov_degrees": 42,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [
+        {
+          "cast_id": "leo",
+          "text": "HI",
+          "color": "#ffe376",
+          "word_start": 1,
+          "word_end": 3
+        }
+      ],
+      "effects": [],
+      "state_changes": [],
+      "hand_changes": [],
+      "prop_moves": [],
+      "retry_camera": null,
+      "speech": []
+    },
+    {
+      "id": "door",
+      "text": "The little door swings open.",
+      "set_id": "porch",
+      "actors": [],
+      "objects": [
+        {
+          "object_id": "little_door",
+          "state": "closed",
+          "position": [
+            0.85,
+            0.45,
+            0.8
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [],
+      "camera": {
+        "shot_type": "insert",
+        "subject_id": "little_door",
+        "angle": "authored three quarter",
+        "position": [
+          2.5,
+          1.8,
+          -2.5
+        ],
+        "look_at": [
+          1.1,
+          1,
+          0.8
+        ],
+        "fov_degrees": 42,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [],
+      "effects": [],
+      "state_changes": [],
+      "hand_changes": [],
+      "prop_moves": [
+        {
+          "object_id": "little_door",
+          "word_start": 3,
+          "word_end": 4,
+          "end_position": [
+            0.85,
+            0.45,
+            0.8
+          ],
+          "end_rotation_degrees": [
+            0,
+            75,
+            0
+          ]
+        }
+      ],
+      "retry_camera": null,
+      "speech": []
+    }
+  ]
+}
