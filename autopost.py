@@ -64,7 +64,7 @@ def after_render(batch, job_id, ready, notify=print):
             realistic_ai=config['realistic_ai'], soundtrack_cleared=config['soundtrack_cleared'],
             youtube_start=None, youtube_cover=config['youtube_cover'],
         )
-        review(job_id, 'approved')
+        review(job_id, 'approved', lock=False)
         notify(f'{job_id}  Auto-uploading to YouTube · public now')
         upload_batch(batch, [job_id], ('youtube',), options, notify=notify, lock=False)
     except Exception as error:  # noqa: BLE001 - reported on the job and in the log, rendering continues

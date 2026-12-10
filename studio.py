@@ -1,7 +1,7 @@
 """Persistent local production queue shared by the CLI and Review Studio."""
 
 from base64 import b64encode
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from io import BytesIO
 import json
 import os
@@ -648,10 +648,10 @@ def pause(batch):
     (HOME / f'pause-{batch}').touch()
 
 
-def review(job_id, decision):
+def review(job_id, decision, *, lock=True):
     if decision not in ('approved', 'rejected'):
         raise ValueError('Unknown review decision')
-    with worker_lock():
+    with worker_lock() if lock else nullcontext():  # auto-upload runs inside the render queue, which holds it
         row = get_job(job_id)
         folder = job_folder(job_id)
         if row['status'] not in ('review', 'approved', 'rejected') or not (folder / 'episode.mp4').is_file():

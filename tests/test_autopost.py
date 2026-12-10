@@ -32,7 +32,7 @@ class AutopostTest(unittest.TestCase):
             again = autopost.after_render('b1', 'j1', True, notify=lambda _: None)
         self.assertEqual(upload.call_count, 2)  # j1 is not uploaded twice
         self.assertEqual(again, first)
-        review.assert_any_call('j1', 'approved')
+        review.assert_any_call('j1', 'approved', lock=False)
         for call in upload.call_args_list:
             self.assertEqual(call.args[1:3], (call.args[1], ('youtube',)))
             self.assertIs(call.kwargs['lock'], False)
