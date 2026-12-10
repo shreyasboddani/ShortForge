@@ -1,0 +1,272 @@
+"""Strict, opt-in staging contract. No legacy shot or world inference."""
+from typing import Annotated, Literal
+from math import ceil, isfinite
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+FPS = 30
+ID = Annotated[str, Field(min_length=1, pattern=r'^[a-z][a-z0-9_-]*$')]
+Text = Annotated[str, Field(min_length=1)]
+Color = Annotated[str, Field(pattern=r'^#[0-9a-fA-F]{6}$')]
+Vec = tuple[float, float, float]
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra='forbid', allow_inf_nan=False, strict=True)
+
+
+class Piece(Strict):
+    shape: Literal['box', 'sphere', 'cylinder', 'cone', 'capsule', 'torus']
+    position: Vec
+    size: Vec
+    rotation_degrees: Vec
+    color: Color
+
+    @model_validator(mode='after')
+    def positive(self):
+        if min(self.size) <= 0:
+            raise ValueError('piece size must be positive')
+        return self
+
+
+class Avatar(Strict):
+    id: ID
+    name: Text
+    body: Text
+    skin: Color
+    hair: list[Piece]
+    face: Text
+    shirt: Color
+    pants: Color
+    shoes: Color
+    accessories: list[Piece]
+
+
+class Object(Strict):
+    id: ID
+    description: Text
+    states: dict[ID, Annotated[list[Piece], Field(min_length=1)]]
+
+    @model_validator(mode='after')
+    def has_states(self):
+        if not self.states:
+            raise ValueError('object needs at least one geometry state')
+        return self
+
+
+class Placement(Strict):
+    object_id: ID
+    state: ID
+    position: Vec
+    rotation_degrees: Vec
+
+
+class Set(Strict):
+    id: ID
+    place: Text
+    layout: Text
+    background: Color
+    lighting: Color
+    pieces: Annotated[list[Piece], Field(min_length=1)]
+    objects: list[Placement]
+
+
+class Actor(Strict):
+    cast_id: ID
+    position: Vec
+    facing_degrees: float
+    expression: Text
+    left_hand: ID | None
+    right_hand: ID | None
+
+
+class Action(Strict):
+    actor_id: ID
+    description: Text
+    target_id: ID | None
+    word_start: Annotated[int, Field(ge=0)]
+    word_end: Annotated[int, Field(ge=0)]
+    end_position: Vec | None
+    end_facing_degrees: float | None
+    # Explicit joint rotations, relative to initial pose. No prose-to-motion guessing.
+    joints: dict[Literal['head', 'left_arm', 'right_arm', 'left_leg', 'right_leg'], Vec]
+
+
+class Camera(Strict):
+    shot_type: Literal['wide', 'medium', 'close', 'insert', 'pov']
+    subject_id: ID
+    angle: Text
+    position: Vec
+    look_at: Vec
+    fov_degrees: Annotated[float, Field(gt=1, lt=150)]
+    end_position: Vec | None
+    end_look_at: Vec | None
+    mask: Literal['none', 'keyhole']
+
+    @model_validator(mode='after')
+    def valid_view(self):
+        if self.position == self.look_at or (self.end_position is not None and
+                self.end_position == (self.end_look_at or self.look_at)):
+            raise ValueError('camera cannot look at its own position')
+        if self.mask == 'keyhole' and self.shot_type != 'pov':
+            raise ValueError('keyhole mask requires POV')
+        return self
+
+
+class Label(Strict):
+    cast_id: ID
+    text: Text
+    color: Color
+    word_start: Annotated[int, Field(ge=0)]
+    word_end: Annotated[int, Field(ge=0)]
+
+
+class Effect(Strict):
+    description: Text
+    pieces: Annotated[list[Piece], Field(min_length=1)]
+    word_start: Annotated[int, Field(ge=0)]
+    word_end: Annotated[int, Field(ge=0)]
+
+
+class StateChange(Strict):
+    object_id: ID
+    state: ID
+    word_index: Annotated[int, Field(ge=0)]
+
+
+class Beat(Strict):
+    id: ID
+    text: Text
+    set_id: ID
+    actors: list[Actor]
+    objects: list[Placement]
+    actions: list[Action]
+    camera: Camera
+    labels: list[Label]
+    effects: list[Effect]
+    state_changes: list[StateChange]
+
+
+def index(items, label):
+    result = {item.id: item for item in items}
+    if len(result) != len(items):
+        raise ValueError(f'duplicate {label} ID')
+    return result
+
+
+class CloudManifestV2(Strict):
+    schema_version: Literal[2]
+    title: Text
+    logline: Text
+    script: Text
+    narrator_id: ID
+    cast: Annotated[list[Avatar], Field(min_length=1)]
+    sets: Annotated[list[Set], Field(min_length=1)]
+    props: list[Object]
+    beats: Annotated[list[Beat], Field(min_length=1)]
+
+    @model_validator(mode='after')
+    def references(self):
+        cast = index(self.cast, 'cast')
+        sets = index(self.sets, 'set')
+        props = index(self.props, 'prop')
+        index(self.beats, 'beat')
+        if set(cast) & set(props):
+            raise ValueError('cast and prop IDs must be disjoint')
+        if self.narrator_id not in cast:
+            raise ValueError('unknown narrator ID')
+        if ' '.join(self.script.split()) != ' '.join(
+                word for beat in self.beats for word in beat.text.split()):
+            raise ValueError('beat text must cover script exactly in order')
+
+        def placement(p, context):
+            if p.object_id not in props or p.state not in props[p.object_id].states:
+                raise ValueError(f'{context}: unknown prop or state {p.object_id}/{p.state}')
+
+        for scene in self.sets:
+            ids = [p.object_id for p in scene.objects]
+            if len(ids) != len(set(ids)):
+                raise ValueError(f'{scene.id}: duplicate set object')
+            for p in scene.objects:
+                placement(p, scene.id)
+        for beat in self.beats:
+            def require(ok, message):
+                if not ok:
+                    raise ValueError(f'{beat.id}: {message}')
+            require(beat.set_id in sets, 'unknown set')
+            actor_ids = [a.cast_id for a in beat.actors]
+            require(len(set(actor_ids)) == len(actor_ids), 'duplicate actor')
+            require(set(actor_ids) <= cast.keys(), 'unknown actor')
+            objects = sets[beat.set_id].objects + beat.objects
+            for p in objects:
+                placement(p, beat.id)
+            object_ids = [p.object_id for p in objects]
+            require(len(set(object_ids)) == len(object_ids), 'duplicate object placement')
+            hands = [p for a in beat.actors for p in (a.left_hand, a.right_hand) if p is not None]
+            require(len(set(hands)) == len(hands), 'prop held by multiple hands')
+            require(set(hands) <= set(object_ids), 'held prop requires explicit placement/state')
+            visible = set(actor_ids + object_ids)
+            require(beat.camera.subject_id in visible, 'camera subject not on screen')
+            n = len(beat.text.split())
+            for event in [*beat.actions, *beat.labels, *beat.effects]:
+                require(0 <= event.word_start <= event.word_end < n, 'event word range outside beat')
+            for action in beat.actions:
+                require(action.actor_id in actor_ids, 'action actor not on screen')
+                require(action.target_id is None or action.target_id in visible, 'action target not on screen')
+            for label in beat.labels:
+                require(label.cast_id in actor_ids, 'label actor not on screen')
+            for change in beat.state_changes:
+                require(change.object_id in object_ids, 'state change object not on screen')
+                require(change.state in props[change.object_id].states, 'unknown target state')
+                require(change.word_index < n, 'state change word outside beat')
+        return self
+
+
+class Word(Strict):
+    text: Text
+    start: Annotated[float, Field(ge=0)]
+    end: Annotated[float, Field(gt=0)]
+
+    @model_validator(mode='after')
+    def interval(self):
+        if self.end <= self.start:
+            raise ValueError('word end must follow start')
+        return self
+
+
+class TimedBeat(Strict):
+    beat: Beat
+    start_frame: int
+    end_frame: int
+    words: list[Word]
+
+    def event_frames(self, first, last):
+        return (max(self.start_frame, ceil(self.words[first].start * FPS)),
+                min(self.end_frame, ceil(self.words[last].end * FPS)))
+
+
+def compile_timeline(manifest: CloudManifestV2, words: list[Word], *, audio_seconds: float):
+    """Compile contiguous frame intervals from measured, episode-global word times.
+
+    The caller must supply real alignment, not estimated word durations.
+    Cuts take place on the first word of the next beat, with at most one frame rounding.
+    """
+    expected = manifest.script.split()
+    if [w.text for w in words] != expected:
+        raise ValueError('alignment words must exactly match script tokens')
+    if not isfinite(audio_seconds) or audio_seconds <= 0 or words[-1].end > audio_seconds:
+        raise ValueError('audio duration does not cover alignment')
+    if any(a.end > b.start for a, b in zip(words, words[1:])):
+        raise ValueError('overlapping or unordered word timings')
+    result = []
+    offset = 0
+    start = 0
+    for beat in manifest.beats:
+        count = len(beat.text.split())
+        end_index = offset + count
+        end = ceil(words[end_index].start * FPS) if end_index < len(words) else ceil(audio_seconds * FPS)
+        if end <= start:
+            raise ValueError(f'{beat.id}: shot shorter than one frame')
+        result.append(TimedBeat(beat=beat, start_frame=start, end_frame=end,
+                                words=words[offset:end_index]))
+        start, offset = end, end_index
+    return result
