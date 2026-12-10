@@ -57,7 +57,7 @@ def render_workers():
     """Parallel shot pipelines tuned for 16 GB GPUs + multi-core CPUs."""
     raw = os.getenv('SHORTFORGE_RENDER_WORKERS', '').strip()
     if raw.isdigit() and int(raw) >= 1:
-        return min(4, int(raw))
+        return min(6, int(raw))  # each strict Blender uses ~2 GB VRAM; 16 GB cards fit about 5
     return 2 if (os.cpu_count() or 4) >= 8 else 1
 
 
