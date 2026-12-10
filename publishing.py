@@ -202,7 +202,8 @@ class YouTubeError(RuntimeError):
         self.status = reply.status_code
         self.reasons = {reason for reason in reasons if isinstance(reason, str) and
                         re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,63}', reason)}
-        super().__init__(f'YouTube returned HTTP {self.status}. Check the platform permissions or upload limits.')
+        code = f' ({", ".join(sorted(self.reasons))})' if self.reasons else ''
+        super().__init__(f'YouTube returned HTTP {self.status}{code}. Check the platform permissions or upload limits.')
 
 
 def request(session, method, url, token, *, statuses=(200,), platform, **kwargs):
