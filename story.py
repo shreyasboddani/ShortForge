@@ -9,6 +9,7 @@ from typing import Annotated, Literal
 from urllib.request import Request, build_opener, ProxyHandler
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from shot_manifest import CloudManifestV2
 
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=44)]
@@ -323,7 +324,7 @@ class CastLook(BaseModel):
 class Episode(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
-    version: Literal[1, 2]
+    version: Literal[1, 2, 3]
     title: Name
     logline: Annotated[str, StringConstraints(strip_whitespace=True, min_length=12, max_length=220)]
     mode: Literal['block_story', 'comedy', 'anime_drama']
@@ -331,15 +332,32 @@ class Episode(BaseModel):
     seed: Annotated[int, Field(ge=0, le=2147483647)]
     left: Name
     right: Name
-    shots: Annotated[list[Shot], Field(min_length=5, max_length=40)]
+    shots: Annotated[list[Shot], Field(min_length=1, max_length=100)]
     design: ArtDirection | None = None
     cast_look: CastLook | None = None
     rule: RuleLook | None = None
     sets: Annotated[list[StorySet], Field(max_length=MAX_SETS)] | None = None
     creature: CreatureLook | None = None
+    staging: CloudManifestV2 | None = None
 
     @model_validator(mode='after')
     def check_coverage(self):
+        if self.version == 3:
+            if self.staging is None:
+                raise ValueError('Godot episodes require a strict staging manifest')
+            if self.title != self.staging.title or self.logline != self.staging.logline:
+                raise ValueError('Episode identity differs from staging manifest')
+            if [shot.text for shot in self.shots] != [beat.text for beat in self.staging.beats]:
+                raise ValueError('Audio carriers must match manifest beats exactly')
+            if any(shot.speaker != 'narrator' or shot.blocking is not None for shot in self.shots):
+                raise ValueError('Godot audio carriers cannot contain legacy blocking')
+            if any((self.design, self.cast_look, self.rule, self.sets, self.creature)):
+                raise ValueError('Godot staging cannot mix legacy art direction')
+            return self
+        if self.staging is not None:
+            raise ValueError('Legacy episodes cannot contain Godot staging')
+        if not 5 <= len(self.shots) <= 40:
+            raise ValueError('Legacy episodes require 5–40 shots')
         if len({shot.camera for shot in self.shots}) < 3:
             raise ValueError('Use at least three camera framings')
         lines = [shot.text.casefold() for shot in self.shots if shot.text]

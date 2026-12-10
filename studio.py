@@ -692,6 +692,8 @@ def revise(job_id, shot_index, shot_file=None, caption=None):
         if row['status'] not in ('review', 'approved', 'rejected', 'failed', 'paused', 'ready'):
             raise ValueError('Pause or finish the episode before revising')
         episode = Episode.model_validate(read_json(folder / 'episode.json'))
+        if episode.staging is not None and shot_file is not None:
+            raise ValueError('Godot episodes use the full staging manifest; import a corrected manifest as a new draft')
         if not 1 <= shot_index <= len(episode.shots):
             raise ValueError('Shot number is out of range')
         if row['status'] == 'ready' and shot_file is None:

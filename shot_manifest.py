@@ -7,7 +7,7 @@ FPS = 30
 ID = Annotated[str, Field(min_length=1, pattern=r'^[a-z][a-z0-9_-]*$')]
 Text = Annotated[str, Field(min_length=1)]
 Color = Annotated[str, Field(pattern=r'^#[0-9a-fA-F]{6}$')]
-Vec = tuple[float, float, float]
+Vec = Annotated[list[float], Field(min_length=3, max_length=3)]
 
 
 class Strict(BaseModel):
@@ -74,7 +74,7 @@ class Actor(Strict):
     cast_id: ID
     position: Vec
     facing_degrees: float
-    expression: Text
+    expression: Literal['neutral', 'happy', 'sad', 'angry', 'scared', 'surprised', 'worried', 'determined', 'smirk', 'curious']
     left_hand: ID | None
     right_hand: ID | None
 
@@ -135,7 +135,7 @@ class StateChange(Strict):
 
 class Beat(Strict):
     id: ID
-    text: Text
+    text: Annotated[str, Field(min_length=1, max_length=188)]
     set_id: ID
     actors: list[Actor]
     objects: list[Placement]
@@ -207,6 +207,8 @@ class CloudManifestV2(Strict):
             visible = set(actor_ids + object_ids)
             require(beat.camera.subject_id in visible, 'camera subject not on screen')
             n = len(beat.text.split())
+            require(1 <= n <= 29 and not any(c in beat.text for c in '\r\n\x00'), 'beat needs 1–29 spoken words on one line')
+            require(any(c.isalnum() for c in beat.text), 'beat needs speakable text')
             for event in [*beat.actions, *beat.labels, *beat.effects]:
                 require(0 <= event.word_start <= event.word_end < n, 'event word range outside beat')
             for action in beat.actions:

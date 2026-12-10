@@ -183,6 +183,11 @@ def shot_signature(episode, shot, index, preset, encoder):
                   [s.model_dump() for s in design.sets if s.location == shot.blocking.location])
     value = [episode.version, episode.title, episode.seed, episode.setting, index,
              len(episode.shots), preset, PRESETS[preset], encoder, shot.model_dump(), pieces]
+    if episode.staging is not None:
+        value.append(episode.staging.model_dump(mode='json'))
+        for source in (ROOT / 'godot_backend.py', ROOT / 'shot_manifest.py', ROOT / 'godot/director.gd', ROOT / 'godot/project.godot', ROOT / 'godot/main.tscn'):
+            value.append(hashlib.sha256(source.read_bytes()).hexdigest())
+        value.append(os.getenv('SHORTFORGE_GODOT', ''))
     if episode.cast_look:
         value.append(episode.cast_look.model_dump())
     if episode.rule:
@@ -242,10 +247,17 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
             clock = time.perf_counter()
             if voice is None:
                 voice = Voice(HOME)
-            timeline = voice.synthesize(shot, part, episode.seed + i, i == 0, i == len(episode.shots) - 1)
+            if episode.staging is not None:
+                timeline = voice.synthesize(shot, part, episode.seed + i, i == 0, i == len(episode.shots) - 1,
+                                            require_exact_alignment=True)
+            else:
+                timeline = voice.synthesize(shot, part, episode.seed + i, i == 0, i == len(episode.shots) - 1)
             old.update(sound=timeline, voice_seconds=elapsed(clock))
             save_json(metadata, old)
         ready_audio.append((part, signature, metadata, old, subtitle_text, timeline))
+    if episode.staging is not None:
+        from godot_backend import write_sync_report
+        write_sync_report(episode.staging, [item[-1] for item in ready_audio], folder)
     measured = sum(timeline['frames'] for *_, timeline in ready_audio) / FPS
     minimum_ratio = .90 if target_seconds and target_seconds >= 120 else .82
     if target_seconds and measured < max(MIN_SECONDS, minimum_ratio * target_seconds):
@@ -294,7 +306,14 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
                         if image.read() != b'\xff\xd9':
                             first_missing = frames
             frame_key.write_text(signature, encoding='ascii')
-            if first_missing <= frames:
+            if first_missing <= frames and episode.staging is not None:
+                from godot_backend import render_shot_frames
+                with progress_lock:
+                    progress(f'Godot · shot {i + 1}/{total_shots}')
+                clock = time.perf_counter()
+                render_shot_frames(episode.staging, i, timeline, part, width, height, limits)
+                clocks['godot_seconds'] = elapsed(clock)
+            elif first_missing <= frames:
                 with progress_lock:
                     progress(f'Blender · shot {i + 1}/{total_shots} · frame {first_missing}/{frames}')
                 payload = {
@@ -342,10 +361,10 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
             clocks.update(encode_seconds=elapsed(clock), picture_ready=ENCODE_VERSION, subtitle_text=subtitle_text)
             save_json(metadata, clocks)
         return timeline['timing'], caption_words, frames / FPS, {
-            key: clocks[key] for key in ('voice_seconds', 'blender_seconds', 'encode_seconds') if key in clocks
+            key: clocks[key] for key in ('voice_seconds', 'blender_seconds', 'godot_seconds', 'encode_seconds') if key in clocks
         } | {'frames': frames, 'cache_hit': bool(cached)}
 
-    workers = 1 if len(episode.shots) <= 1 else render_workers()
+    workers = 1 if episode.staging is not None or len(episode.shots) <= 1 else render_workers()
     if workers <= 1:
         results = [render_one(i, shot, audio) for i, (shot, audio) in enumerate(zip(episode.shots, ready_audio))]
     else:
@@ -390,6 +409,9 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
     clock = time.perf_counter()
     report = verify(validated, probe, ff, limits, width, height, sum(durations), words, durations)
     report['caption_alignment'] = dict(alignments)
+    if episode.staging is not None:
+        report['render_backend'] = 'godot'
+        report['warnings'].append('Godot manifest render: review sync-report.json and verify the actual motion before approval.')
     report['soundtrack'] = soundtrack_info
     if brand:
         report['watermark'] = {'channel': brand['name'], 'sha256': brand['sha256']}

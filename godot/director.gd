@@ -3,6 +3,7 @@ extends Node3D
 var data: Dictionary
 var timeline: Array
 var current := -1
+var overlay: ColorRect
 var frame := 0
 var stage: Node3D
 var camera: Camera3D
@@ -24,7 +25,7 @@ func node_at(parent: Node3D, where: Vector3) -> Node3D:
 
 func piece(parent: Node3D, spec: Dictionary) -> void:
 	var m := MeshInstance3D.new()
-	var shape: PrimitiveMesh
+	var shape
 	match spec.shape:
 		"box":
 			shape = BoxMesh.new()
@@ -74,7 +75,21 @@ func build_actor(a: Dictionary, appearance: Dictionary) -> void:
 	# Local forward is -Z.
 	for x in [-.15,.15]:
 		block(head, Vector3(x,.07,-.285), Vector3(.065,.09,.018), "#262222")
-	block(head, Vector3(0,-.13,-.285), Vector3(.19,.035,.018), "#583832")
+	var mouth_width := .19
+	var mouth_height := .035
+	var mood: String = a.expression
+	if mood in ["surprised","scared"]:
+		mouth_width = .09
+		mouth_height = .11
+	block(head, Vector3(0,-.13,-.285), Vector3(mouth_width,mouth_height,.018), "#583832")
+	if mood in ["happy","smirk"]:
+		block(head, Vector3(-.105,-.10,-.286),Vector3(.04,.08,.018),"#583832")
+		block(head, Vector3(.105,-.10,-.286),Vector3(.04,.08,.018),"#583832")
+	if mood in ["sad","worried","angry","determined"]:
+		for side in [-1.0,1.0]:
+			var brow := node_at(head,Vector3(side*.15,.18,-.29))
+			brow.rotation_degrees.z = side * (18.0 if mood in ["angry","determined"] else -18.0)
+			block(brow,Vector3.ZERO,Vector3(.12,.03,.02),"#382b25")
 	for p in appearance.hair:
 		piece(head, p)
 	for p in appearance.accessories:
@@ -178,6 +193,26 @@ func load_shot(i: int) -> void:
 	stage.add_child(camera)
 	camera.fov = float(beat.camera.fov_degrees)
 	camera.current = true
+	var canvas := CanvasLayer.new()
+	stage.add_child(canvas)
+	overlay = ColorRect.new()
+	canvas.add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var shader := Shader.new()
+	shader.code = """shader_type canvas_item;
+void fragment() {
+	vec2 p = UV - vec2(0.5,0.40);
+	p.x *= 0.5625;
+	float circle = length(p) - 0.145;
+	float stem = max(abs(p.x)-0.048, max(-p.y, p.y-0.35));
+	float hole = min(circle, stem);
+	COLOR = vec4(0.015,0.012,0.01,smoothstep(-0.005,0.004,hole));
+}"""
+	var shader_material := ShaderMaterial.new()
+	shader_material.shader = shader
+	overlay.material = shader_material
+	overlay.visible = beat.camera.mask == "keyhole"
 
 func start_word(index: int) -> int:
 	return ceili(float(timed.words[index].start)*30.0)
@@ -240,7 +275,6 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if frame >= int(timeline[-1].end_frame):
-		get_tree().quit()
 		return
 	draw_frame()
 	frame += 1

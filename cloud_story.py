@@ -14,6 +14,7 @@ import time
 from pydantic import BaseModel, ConfigDict, Field
 
 from media import HOME, save_json
+from shot_manifest import CloudManifestV2
 from story import (
     ART_MODEL, DEFAULT_SECONDS, LOCAL_DIRECT, MAX_SECONDS, MIN_SECONDS,
     ArtDirection, Episode, apply_prop_edit_overlay, coverage_preflight,
@@ -471,6 +472,12 @@ def parse_cloud_payload(raw_or_path):
         data = {'stories': data}
     elif isinstance(data, dict) and 'stories' not in data and 'script' in data:
         data = {'stories': [data]}
+    if isinstance(data, dict) and isinstance(data.get('stories'), list) and any(
+            isinstance(item, dict) and ('schema_version' in item or 'cast' in item or 'narrator_id' in item)
+            for item in data['stories']):
+        if set(data) != {'stories'}:
+            raise ValueError('Strict manifest batch must contain only stories')
+        return [CloudManifestV2.model_validate_json(json.dumps(item)) for item in data['stories']]
     pkg = CloudPackage.model_validate(data)
     if not pkg.stories:
         raise ValueError('The cloud JSON contained 0 stories')
@@ -631,6 +638,9 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
                         notify=None, use_local_art=None):
     """Compile a CloudStory (written by ChatGPT) into a verified Episode using Gemma 26B unseen sculptor + Blender."""
     say = notify or (lambda msg: None)
+    if isinstance(cloud_story, CloudManifestV2):
+        from godot_backend import compile_cloud_manifest
+        return compile_cloud_manifest(cloud_story, mode, seconds, history, world)
     script = W.clean_script(cloud_story.script)
     if len(script.split()) < 80:
         raise ValueError(f'Story "{cloud_story.title}" is too short ({len(script.split())} words)')
@@ -827,7 +837,7 @@ def enqueue_cloud_batch(raw_or_path, mode='block_story', preset='balanced', seco
             except Exception as error:
                 set_job(jid, 'failed', f'Cloud story import error · {str(error)[:120]}', error=str(error)[:900])
 
-    if use_local_writer:
+    if use_local_writer and not all(isinstance(item, CloudManifestV2) for item in stories):
         try:
             with local_writer(Limits(420)):
                 _compile_all()

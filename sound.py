@@ -326,7 +326,7 @@ class Voice:
                 pass
         return self._synth_kokoro(text, speaker)
 
-    def synthesize(self, shot, folder, seed, first, last):
+    def synthesize(self, shot, folder, seed, first, last, *, require_exact_alignment=False):
         if shot.speaker == 'none':
             frames = max(15, math.ceil(shot.blocking.hold * FPS))
             energy = np.zeros(frames)
@@ -350,7 +350,17 @@ class Voice:
                                                   word_timestamps=True, condition_on_previous_text=False)
             transcript = [(word.word.strip(), word.start, word.end)
                           for part in segments for word in (part.words or [])]
+        if require_exact_alignment:
+            normalize = lambda s: re.sub(r'\W', '', s.casefold())
+            expected = [normalize(word) for word in shot.text.split()]
+            observed = [normalize(word[0]) for word in transcript]
+            if not all(expected) or expected != observed:
+                raise ValueError('Strict word alignment failed: install the local Whisper model and check this line: ' + shot.text)
+            if any(end <= start for _, start, end in transcript):
+                raise ValueError('Strict word alignment returned an empty interval')
         words, timing = align_words(shot.text, transcript, len(raw) / RATE)
+        if require_exact_alignment and (timing != 'whisper' or any(end <= start for _, start, end in words)):
+            raise ValueError('Strict word alignment cannot use estimated or empty intervals')
         lead = .05 if first else .03
         tail = .50 if last else .05
         if shot.blocking:

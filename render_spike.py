@@ -20,10 +20,6 @@ def main():
     alignment = json.loads(args.timing.read_text(encoding='utf-8'))
     words = [Word.model_validate(w) for w in alignment['words']]
     timed = compile_timeline(manifest, words, audio_seconds=alignment['audio_seconds'])
-    # Explicitly reject unimplemented features; never pretend to have rendered a keyhole.
-    for beat in manifest.beats:
-        if beat.camera.mask != 'none':
-            raise ValueError(f'{beat.id}: POV mask not implemented in spike')
     if args.audio and not args.audio.is_file():
         raise FileNotFoundError(args.audio)
     from tempfile import mkdtemp
