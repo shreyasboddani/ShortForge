@@ -35,10 +35,10 @@ FALLBACK_EXAMPLES = (
     'it, thinking their mom left because she saw it. Dad locks himself in the attic every birthday. At sixteen '
     'the narrator picks the lock and finds a hospital bracelet and her death certificate dated their birthday. '
     'The one already happened: she died giving birth. Dad was carrying it for them. They end on the porch together.',
-    'Upside-down town: a copy of the town hangs in the sky and everything up there happens here 24 hours later, '
-    'so everyone owns a telescope. The narrator sees their future self driving a gold sports car to a mansion '
-    'and tries everything to get rich by tomorrow. Next day a millionaire hires them to clean that mansion, '
-    'park the car and wear the watch so it stays dry. They were never going to be rich. Then they see '
+    'Upside-down town: a copy of the town hangs in the sky. Everything up there happens here a day later. '
+    'Everyone owns a telescope. The narrator sees their future self drive a gold sports car to a mansion. '
+    'They try everything to get rich by tomorrow. Next day a millionaire hires them to clean that mansion. '
+    'They have to park the car and wear the watch so it stays dry. They were never going to be rich. Then they see '
     'tomorrow\'s self on a yacht. Please do not tell me I have to clean that too.',
 )
 STORY_RULES = '''Write like Zero Mark, Footsteps, and Upside-Down Town — viral first-person animated stories grounded in

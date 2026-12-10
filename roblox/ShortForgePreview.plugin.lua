@@ -139,7 +139,13 @@ local function makeActor(s,a)
 	local motors={}
 	for key,name in pairs(JOINTS) do
 		local joint=model:FindFirstChild(name,true)
-		if joint and joint:IsA("Motor6D") then motors[key]={node=joint,base=joint.C0} end
+		if joint and joint:IsA("Motor6D") then
+			motors[key]={node=joint,property="C0",base=joint.C0}
+		elseif joint and joint:IsA("AnimationConstraint") and joint.Attachment0 then
+			-- Transform does not move the parts in a stopped Studio editor.
+			local attachment=joint.Attachment0
+			motors[key]={node=attachment,property="CFrame",base=attachment.CFrame}
+		end
 	end
 	local head=model:FindFirstChild("Head")
 	local accessories={}
@@ -225,7 +231,7 @@ local function renderFrame(shot,frame)
 	for id,a in pairs(shot.actors) do
 		local pose=poses[id]
 		a.model:PivotTo(CFrame.new(vec(pose.p)+Vector3.new(0,a.height,0))*CFrame.Angles(0,math.rad(pose.y),0))
-		for k,j in pairs(a.motors) do j.node.C0=j.base*angle(pose.j[k] or {0,0,0}) end
+		for k,j in pairs(a.motors) do j.node[j.property]=j.base*angle(pose.j[k] or {0,0,0}) end
 		for _,entry in ipairs(a.accessories) do
 			local c=entry.parent.CFrame*cf(entry.spec.position,entry.spec.rotation_degrees)
 			if entry.node:IsA("Model") then entry.node:PivotTo(c) else

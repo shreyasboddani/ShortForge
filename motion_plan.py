@@ -133,7 +133,10 @@ def gait(path, origin, destination, start_yaw, end_yaw, follow_heading, count, s
                 t=(i-first)/max(1,last-first)
                 q=_smooth(t)
                 foot=[a+(b-a)*q for a,b in zip(old,target)]
-                foot[1]+=sin(pi*t)*(.16 if running else .095)*scale
+                if i == last:
+                    foot = target[:]
+                else:
+                    foot[1]+=sin(pi*t)*(.16 if running else .095)*scale
                 feet[side][i]=foot
             current[side]=target
             for i in range(last+1,count):
