@@ -50,3 +50,32 @@ The script creates `%LOCALAPPDATA%\ShortForge\validation\godot-<timestamp>\SUMMA
 ## Ready criteria
 
 All tests green; both geometry smoke videos manually inspected; one real voice smoke with no QA errors; one 120-second episode reviewed for exact visuals and audio; measured GPU/CPU wall time; no silent fallbacks, no unintended labels, no missed word events, no unexplained actor swaps. 95% sampled still-match is a target, not proof of motion accuracy. Premium avatar likeness, full collision/foot locking, lip sync and asset synthesis are not complete. Fix demonstrated issues first, not speculative rewrites. If an automated step fails, report the exact failing gate and log rather than spending tokens on unrelated files.
+
+## Latest advanced-render validation (read before editing)
+
+New modules: `motion_plan.py` routes around declared solid geometry and conservative actor footprints; it compiles world-space foot targets. `lip_sync.py` provides approximate mouth shapes, plus optional cached Rhubarb audio-derived cues. `asset_library.py` handles approved static GLB models and metadata discovery. `tests/test_advanced_motion.py` is the focused regression suite. Do not rebuild them from scratch.
+
+1. Run the validation script as written above. The new `asset-geometry` gate is fully offline and uses an isolated generated original GLB; no need to download a model. On failure, inspect `scripts/smoke_asset.py`, `asset_library.py` and `godot/director.gd`'s asset_piece.
+2. For the highest-quality lip sync, download the Windows release from the **official** Rhubarb project (https://github.com/DanielSWolf/rhubarb-lip-sync/releases), extract the complete folder beside Godot, and run:
+
+```powershell
+$Rhubarb = 'C:\Tools\Rhubarb\rhubarb.exe' # replace with actual path
+& $Rhubarb --version
+$env:SHORTFORGE_RHUBARB = $Rhubarb
+$env:SHORTFORGE_LIP_SYNC = 'rhubarb'
+[Environment]::SetEnvironmentVariable('SHORTFORGE_RHUBARB', $Rhubarb, 'User')
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate_godot.ps1 -RhubarbPath $Rhubarb -Vision
+```
+
+Do not redownload other dependencies unnecessarily. If Rhubarb is unavailable, clearly report that the voice test used approximate visemes; do not claim phoneme-quality timing. Rhubarb needs its bundled resources. Use official downloads only. The smoke tests use synthetic timing for geometry, and real measured audio for the voice gate.
+
+3. The motion fixture must show a walk with planted stance feet and smooth swings, a reach making contact, held note and correct speaker mouth animation, door motion, and keyhole POV. Inspect `godot-diagnostics.json` for foot/hand contact errors and unreachable targets. Repair verified defects and repeat the smallest failed test. For collision behavior run `python -m unittest discover -s tests -p test_advanced_motion.py`; no whole-repo reread needed. Level terrain and explicit obstacles only. Add a detour fixture if further route improvements are required.
+4. For actual assets, use the existing Python runtime:
+```powershell
+& $Py asset_library.py search "school chair"
+& $Py asset_library.py search "chair" --online
+& $Py asset_library.py register school_chair "C:\path\chair.glb" --provider kenney --source "https://kenney.nl/assets" --tags chair classroom --confirm-cc0
+```
+The last command is illustrative: replace the GLB and source URL with the actual verified CC0 file and its specific official asset page. Never auto-approve unknown downloads; use primitives where an asset is not yet approved. Copy the updated Godot Setup/Batch prompt so the story generator sees the approved IDs and motion/speech schema.
+
+Ready means all automated gates actually pass, manual checks show no unexplained foot sliding, unreachable reaches, visible clipping, asset substitution, or mouth movement on the wrong character, and one full episode meets technical QA. Collision routing handles declared geometry and conservative character footprints, not arbitrary mesh collisions or moving-object physics; phonetic mouth cues are estimates of audio articulation, not guaranteed perfect synchronization. No production uploads. Do not promise that tests pass before running them.

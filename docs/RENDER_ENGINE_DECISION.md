@@ -51,3 +51,7 @@ No real renderer, unit suite or GPU benchmark was executed by the connector. The
 ## Updated local validation
 
 Run `powershell -ExecutionPolicy Bypass -File .\scripts\validate_godot.ps1` from the repo root, optionally with `-GodotPath`, `-SkipVoice`, `-SkipMotion`, or `-Vision`. The script finds the downloaded console executable where possible and stops at the first failing gate. The new rig implements explicit joint poses, gait, two-bone hand reach, timed prop transforms and approximate collision/framing diagnostics. These are not certified IK/contact, foot locking or mesh-level collision solving; inspect actual rendered motion. See [local agent handoff](LOCAL_RENDER_AGENT.md).
+
+## New validation coverage
+
+The Windows smoke script includes an additional original GLB import test. Add `-RhubarbPath "C:\path\rhubarb.exe"` to require and verify acoustic lip sync during the voice gate. No extra dependency is needed for the normal approximate lip mode. The motion planner and foot IK use explicit level terrain and conservative obstacle bounds. These improvements do not establish mesh-level collision-free animation, accurate GPU speed, or perfect mouth timing until locally rendered.
