@@ -54,8 +54,9 @@ def main():
     parent.mkdir(parents=True, exist_ok=True)
     out = Path(mkdtemp(prefix='godot-', dir=parent))
     payload = out / 'timeline.json'
+    from godot_backend import prepared_beat
     payload.write_text(json.dumps({'manifest': manifest.model_dump(mode='json'),
-                                   'timeline': [b.model_dump(mode='json') for b in timed]},
+                                   'timeline': [prepared_beat(manifest, b) for b in timed]},
                                   indent=2), encoding='utf-8')
     frame_count = timed[-1].end_frame
     with (out / 'godot.log').open('w', encoding='utf-8') as log:

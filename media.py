@@ -192,7 +192,7 @@ def shot_signature(episode, shot, index, preset, encoder):
         value.append([beat.model_dump(mode='json'), scene.model_dump(mode='json'),
                       [a.model_dump(mode='json') for a in manifest.cast if a.id in visible_cast],
                       [p.model_dump(mode='json') for p in manifest.props if p.id in visible_props]])
-        for source in (ROOT / 'godot_backend.py', ROOT / 'shot_manifest.py', ROOT / 'godot/director.gd', ROOT / 'godot/project.godot', ROOT / 'godot/main.tscn'):
+        for source in (ROOT / 'godot_backend.py', ROOT / 'shot_manifest.py', ROOT / 'motion_plan.py', ROOT / 'lip_sync.py', ROOT / 'godot/director.gd', ROOT / 'godot/project.godot', ROOT / 'godot/main.tscn'):
             value.append(hashlib.sha256(source.read_bytes()).hexdigest())
         value.append(os.getenv('SHORTFORGE_GODOT', ''))
     if episode.cast_look:

@@ -6,6 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from shot_manifest import CloudManifestV2, TimedBeat, Word
+from motion_plan import prepare_motion
+from lip_sync import compile_mouth
 
 
 def compile_cloud_manifest(manifest, mode, seconds, history, world):
@@ -64,6 +66,13 @@ def write_sync_report(manifest, timelines, folder):
                                            'status': 'not yet visually verified'})
 
 
+def prepared_beat(manifest, timed, energy=None):
+    payload = timed.model_dump(mode='json')
+    payload['motion_frames'] = prepare_motion(manifest, timed)
+    payload['mouth_frames'] = compile_mouth(timed, energy)
+    return payload
+
+
 def render_shot_frames(manifest, index, timeline, part, width, height, limits):
     from PIL import Image
     from media import ROOT, command, save_json, tool
@@ -74,7 +83,7 @@ def render_shot_frames(manifest, index, timeline, part, width, height, limits):
         tmp = Path(temp)
         job = part / 'godot.json'
         save_json(job, {'manifest': manifest.model_dump(mode='json'),
-                        'timeline': [timed.model_dump(mode='json')]})
+                        'timeline': [prepared_beat(manifest, timed, timeline.get('energy'))]})
         diagnostics = part / 'godot-diagnostics.json'
         diagnostics.unlink(missing_ok=True)
         log = part / 'render.log'

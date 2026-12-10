@@ -67,6 +67,18 @@ class Placement(Strict):
     rotation_degrees: Vec
 
 
+class CollisionBox(Strict):
+    # World-space axis-aligned bounds of solid obstacles; floors are not obstacles.
+    minimum: Vec
+    maximum: Vec
+
+    @model_validator(mode='after')
+    def nonempty(self):
+        if any(a >= b for a, b in zip(self.minimum, self.maximum)):
+            raise ValueError('collision box minimum must be below maximum on each axis')
+        return self
+
+
 class Set(Strict):
     id: ID
     place: Text
@@ -75,6 +87,7 @@ class Set(Strict):
     lighting: Color
     pieces: Annotated[list[Piece], Field(min_length=1)]
     objects: list[Placement]
+    collision_boxes: list[CollisionBox] = Field(default_factory=list)
 
 
 class Actor(Strict):
@@ -103,6 +116,9 @@ class Action(Strict):
                          'right_knee', 'left_ankle', 'right_ankle'], Vec]
     motion: Literal['pose', 'walk', 'run'] = 'pose'
     stride: Annotated[float, Field(gt=0, le=1.5)] = .55
+    avoid_collisions: bool = True
+    waypoints: list[Vec] = Field(default_factory=list)
+    follow_heading: bool = True
     reach_hand: Literal['left', 'right'] | None = None
     reach_point: Vec | None = None
     reach_pole: Vec = Field(default_factory=lambda: [0., -1., 0.])
@@ -172,6 +188,12 @@ class PropMove(Strict):
     end_rotation_degrees: Vec
 
 
+class Speech(Strict):
+    cast_id: ID
+    word_start: Annotated[int, Field(ge=0)]
+    word_end: Annotated[int, Field(ge=0)]
+
+
 class Beat(Strict):
     id: ID
     text: Annotated[str, Field(min_length=1, max_length=188)]
@@ -186,6 +208,7 @@ class Beat(Strict):
     hand_changes: list[HandChange] = Field(default_factory=list)
     prop_moves: list[PropMove] = Field(default_factory=list)
     retry_camera: Camera | None = None
+    speech: list[Speech] = Field(default_factory=list)
 
 
 def index(items, label):
@@ -258,16 +281,24 @@ class CloudManifestV2(Strict):
             require(beat.text == beat.text.strip(), 'beat text cannot have surrounding whitespace')
             require(all(any(c.isalnum() for c in word) for word in beat.text.split()), 'punctuation-only tokens cannot be word-aligned')
             require(any(c.isalnum() for c in beat.text), 'beat needs speakable text')
-            for event in [*beat.actions, *beat.labels, *beat.effects, *beat.prop_moves]:
+            for event in [*beat.actions, *beat.labels, *beat.effects, *beat.prop_moves, *beat.speech]:
                 require(0 <= event.word_start <= event.word_end < n, 'event word range outside beat')
             require(beat.actions == sorted(beat.actions, key=lambda a: a.word_start), 'actions must be in word order')
             require(beat.state_changes == sorted(beat.state_changes, key=lambda a: a.word_index), 'state changes must be in word order')
             require(beat.hand_changes == sorted(beat.hand_changes, key=lambda a: a.word_index), 'hand changes must be in word order')
+            speech_end = -1
+            for speech in sorted(beat.speech, key=lambda s: s.word_start):
+                require(speech.cast_id in actor_ids, 'speech actor must be on screen')
+                require(speech.word_start > speech_end, 'overlapping speech ranges are not supported by single narrator audio')
+                speech_end = speech.word_end
             action_channels = {}
             for action in beat.actions:
                 require(action.actor_id in actor_ids, 'action actor not on screen')
                 if action.motion != 'pose':
                     require(action.end_position is not None, 'walk/run requires an explicit destination')
+                    require(not set(action.joints) & {'left_leg','right_leg','left_knee','right_knee','left_ankle','right_ankle'}, 'gait cannot also author leg rotations')
+                else:
+                    require(not action.waypoints, 'waypoints require walk/run')
                 require((action.reach_hand is None) == (action.reach_point is None), 'reach requires both hand and world point')
                 require(sum(x*x for x in action.reach_pole) > 1e-8, 'reach pole cannot be zero')
                 channels = set(action.joints)
@@ -277,7 +308,7 @@ class CloudManifestV2(Strict):
                     channels.update(arm_channels)
                 if action.end_position is not None:
                     channels.add('position')
-                if action.end_facing_degrees is not None:
+                if action.end_facing_degrees is not None or (action.motion != 'pose' and action.follow_heading):
                     channels.add('facing')
                 if action.motion != 'pose':
                     channels.update(('left_leg', 'right_leg', 'left_knee', 'right_knee', 'left_ankle', 'right_ankle'))
