@@ -16,7 +16,7 @@ import threading
 import time
 import wave
 
-from sound import FPS, Voice, caption_groups, captions
+from sound import FPS, Voice, caption_groups, captions, load_voice_settings
 from story import MAX_SECONDS, MIN_SECONDS
 
 
@@ -246,7 +246,22 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
                 save_json(metadata, old)
             else:
                 old = {'signature': signature}
-        cached_audio = old.get('sound') and (part / 'mix.wav').is_file()
+        # Geometry/camera changes must not regenerate the measured audio, but voice settings must.
+        audio_key = hashlib.sha256(json.dumps([shot.text, shot.speaker, shot.action, shot.prop,
+                    shot.blocking.model_dump() if shot.blocking else None, episode.seed+i,
+                    i == 0, i == len(episode.shots)-1, load_voice_settings(HOME),
+                    episode.staging is not None, hashlib.sha256((ROOT / 'sound.py').read_bytes()).hexdigest()],
+                    sort_keys=True).encode()).hexdigest()
+        audio_cache_path = part / 'audio-stage.json'
+        audio_cache = read_json(audio_cache_path) if audio_cache_path.is_file() else {}
+        if audio_cache.get('key') == audio_key and (part / 'mix.wav').is_file():
+            if old.get('audio_key') != audio_key:
+                old.pop('picture_ready', None)
+                if old.get('sound') and old.get('sound') != audio_cache['timeline']:
+                    (part / 'frames.key').unlink(missing_ok=True)
+            old.update(sound=audio_cache['timeline'], audio_key=audio_key)
+            save_json(metadata, old)
+        cached_audio = old.get('audio_key') == audio_key and old.get('sound') and (part / 'mix.wav').is_file()
         if cached_audio:
             timeline = old['sound']
         else:
@@ -259,7 +274,10 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
                                             require_exact_alignment=True)
             else:
                 timeline = voice.synthesize(shot, part, episode.seed + i, i == 0, i == len(episode.shots) - 1)
-            old.update(sound=timeline, voice_seconds=elapsed(clock))
+            old.pop('picture_ready', None)
+            (part / 'frames.key').unlink(missing_ok=True)
+            old.update(sound=timeline, audio_key=audio_key, voice_seconds=elapsed(clock))
+            save_json(audio_cache_path, {'key': audio_key, 'timeline': timeline})
             save_json(metadata, old)
         ready_audio.append((part, signature, metadata, old, subtitle_text, timeline))
     if episode.staging is not None:

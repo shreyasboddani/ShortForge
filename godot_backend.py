@@ -80,7 +80,7 @@ def render_shot_frames(manifest, index, timeline, part, width, height, limits):
                  '--write-movie', tmp / 'frame.png', '--fixed-fps', '30', '--disable-vsync',
                  '--quit-after', str(timed.end_frame), '--', job.resolve()], limits, logfile=log)
         log_text = log.read_text(encoding='utf-8', errors='replace')
-        if any(marker in log_text for marker in ('SCRIPT ERROR', 'Parse Error', 'ERROR: Failed to load script')):
+        if any(marker in log_text for marker in ('SCRIPT ERROR', 'Parse Error', 'ERROR: Failed to load script', 'Shader compilation failed')):
             raise RuntimeError(f'Godot script failure: {log}')
         frames = sorted(tmp.glob('frame[0-9]*.png'))
         if len(frames) != timed.end_frame:

@@ -142,6 +142,38 @@ def align_words(text, transcript, length):
     return timings, 'whisper'
 
 
+def align_strict(text, transcript, length):
+    """Map measured word spans without inventing any interior boundaries."""
+    clean = lambda s: re.sub(r'\W', '', s.casefold())
+    source = text.split()
+    observed = [(clean(w), float(a), float(b)) for w, a, b in transcript if clean(w)]
+    result = []
+    j = 0
+    for token in source:
+        target = clean(token)
+        if not target or j == len(observed):
+            raise ValueError(f'Unaligned spoken token {token!r} in {text!r}')
+        start = observed[j][1]
+        joined = ''
+        while j < len(observed) and len(joined) < len(target):
+            word, _, end = observed[j]
+            joined += word
+            j += 1
+            if not target.startswith(joined):
+                break
+        if joined != target:
+            raise ValueError(f'Unaligned spoken token {token!r} (heard {joined!r}) in {text!r}')
+        start = max(0., start, result[-1][2] if result else 0.)
+        end = min(float(length), end)
+        start, end = round(start,4), round(end,4)
+        if end <= start:
+            raise ValueError(f'Empty measured interval for {token!r}')
+        result.append([token,start,end])
+    if j != len(observed):
+        raise ValueError(f'Unexpected extra aligned speech in {text!r}')
+    return result, 'whisper'
+
+
 def _find_ffmpeg(home):
     """Locate ffmpeg for decoding neural audio streams to 24 kHz mono PCM."""
     override = os.getenv('SHORTFORGE_FFMPEG')
@@ -351,16 +383,11 @@ class Voice:
             transcript = [(word.word.strip(), word.start, word.end)
                           for part in segments for word in (part.words or [])]
         if require_exact_alignment:
-            normalize = lambda s: re.sub(r'\W', '', s.casefold())
-            expected = [normalize(word) for word in shot.text.split()]
-            observed = [normalize(word[0]) for word in transcript]
-            if not all(expected) or expected != observed:
-                raise ValueError('Strict word alignment failed: install the local Whisper model and check this line: ' + shot.text)
-            if any(end <= start for _, start, end in transcript):
-                raise ValueError('Strict word alignment returned an empty interval')
-        words, timing = align_words(shot.text, transcript, len(raw) / RATE)
-        if require_exact_alignment and (timing != 'whisper' or any(end <= start for _, start, end in words)):
-            raise ValueError('Strict word alignment cannot use estimated or empty intervals')
+            if not self.aligner:
+                raise ValueError('Strict rendering needs the installed local Whisper alignment model.')
+            words, timing = align_strict(shot.text, transcript, len(raw) / RATE)
+        else:
+            words, timing = align_words(shot.text, transcript, len(raw) / RATE)
         lead = .05 if first else .03
         tail = .50 if last else .05
         if shot.blocking:

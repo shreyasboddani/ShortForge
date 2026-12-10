@@ -31,7 +31,7 @@ not a free-text request to invent an asset. No unsupported asset IDs or external
 For all beats list every visible actor and prop, even background cast. Do not use aliases or implicit names.
 Held props must have a placement/state and exactly one hand owner; held offset is relative to the hand.
 An action description documents the visual goal; geometry/rotations and positions actually drive animation.
-Use joint rotations in degrees for head, left_arm, right_arm, left_leg, right_leg; interpolate between events.
+Use initial_joints and joint rotations in degrees for head, torso, shoulders (left_arm/right_arm), elbows, wrists, legs, knees, ankles. Actor anatomical left is +X when facing -Z. Use explicit motion=walk or run, stride and destination for gait; otherwise motion=pose. Keep feet at floor height and don't overlap actors. Body/head scale, eye color, face_details and roughness/metallic/emission are optional explicit appearance controls. No inferred props or locomotion.
 For a handoff animate both arms toward a shared contact point, then specify hand_changes on the spoken
 word; set cast_id and hand to null to place a prop in world space. Provide the position/rotation after transfer.
 word_start/word_end/word_index are zero-based indices within that beat (inclusive word ranges).
@@ -42,7 +42,7 @@ Use camera position, look_at and FOV to clearly show the subject with room below
 No camera motion unless end_position or end_look_at is authored. Use null otherwise.
 For a keyhole POV use shot_type=pov and mask=keyhole with an explicit scene and camera behind the aperture.
 Optionally supply a retry_camera with the same subject to allow one verified reframe; otherwise no automatic
-camera change. Do not claim that descriptive text alone creates geometry, lip sync or procedural walking.
+camera change. Do not claim that descriptive text alone creates geometry or lip sync. Explicit walk/run events add gait, not collision-free pathfinding.
 Use only the declared keys, valid IDs, explicit lists (including empty lists), and null where allowed.
 Return JSON only, preferably as a downloadable JSON file. Validate every reference and narration beat."""
  

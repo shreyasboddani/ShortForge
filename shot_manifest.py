@@ -20,6 +20,9 @@ class Piece(Strict):
     size: Vec
     rotation_degrees: Vec
     color: Color
+    roughness: Annotated[float, Field(ge=0, le=1)] = .65
+    metallic: Annotated[float, Field(ge=0, le=1)] = 0.0
+    emission: Annotated[float, Field(ge=0, le=4)] = 0.0
 
     @model_validator(mode='after')
     def positive(self):
@@ -30,7 +33,7 @@ class Piece(Strict):
 
 class Avatar(Strict):
     id: ID
-    name: Text
+    name: Annotated[str, Field(min_length=1, max_length=44)]
     body: Text
     skin: Color
     hair: list[Piece]
@@ -39,6 +42,10 @@ class Avatar(Strict):
     pants: Color
     shoes: Color
     accessories: list[Piece]
+    body_scale: Annotated[float, Field(ge=.65, le=1.35)] = 1.0
+    head_scale: Annotated[float, Field(ge=.75, le=1.25)] = 1.0
+    eye_color: Color = '#29232b'
+    face_details: list[Piece] = Field(default_factory=list)
 
 
 class Object(Strict):
@@ -77,6 +84,9 @@ class Actor(Strict):
     expression: Literal['neutral', 'happy', 'sad', 'angry', 'scared', 'surprised', 'worried', 'determined', 'smirk', 'curious']
     left_hand: ID | None
     right_hand: ID | None
+    initial_joints: dict[Literal['head', 'torso', 'left_arm', 'right_arm', 'left_elbow', 'right_elbow',
+                                 'left_wrist', 'right_wrist', 'left_leg', 'right_leg', 'left_knee',
+                                 'right_knee', 'left_ankle', 'right_ankle'], Vec] = Field(default_factory=dict)
 
 
 class Action(Strict):
@@ -88,7 +98,11 @@ class Action(Strict):
     end_position: Vec | None
     end_facing_degrees: float | None
     # Explicit joint rotations, relative to initial pose. No prose-to-motion guessing.
-    joints: dict[Literal['head', 'left_arm', 'right_arm', 'left_leg', 'right_leg'], Vec]
+    joints: dict[Literal['head', 'torso', 'left_arm', 'right_arm', 'left_elbow', 'right_elbow',
+                         'left_wrist', 'right_wrist', 'left_leg', 'right_leg', 'left_knee',
+                         'right_knee', 'left_ankle', 'right_ankle'], Vec]
+    motion: Literal['pose', 'walk', 'run'] = 'pose'
+    stride: Annotated[float, Field(gt=0, le=1.5)] = .55
 
 
 class Camera(Strict):
@@ -104,9 +118,14 @@ class Camera(Strict):
 
     @model_validator(mode='after')
     def valid_view(self):
-        if self.position == self.look_at or (self.end_position is not None and
-                self.end_position == (self.end_look_at or self.look_at)):
-            raise ValueError('camera cannot look at its own position')
+        # The view vector is linear throughout a move; check its closest point to zero.
+        start = [b - a for a, b in zip(self.position, self.look_at)]
+        end = [b - a for a, b in zip(self.end_position or self.position, self.end_look_at or self.look_at)]
+        delta = [b - a for a, b in zip(start, end)]
+        norm = sum(v*v for v in delta)
+        t = max(0., min(1., -sum(a*b for a, b in zip(start, delta)) / norm)) if norm else 0.
+        if sum((a+t*b)**2 for a, b in zip(start, delta)) < 1e-8:
+            raise ValueError('camera cannot look at its own position during the move')
         if self.mask == 'keyhole' and self.shot_type != 'pov':
             raise ValueError('keyhole mask requires POV')
         return self
@@ -166,14 +185,14 @@ def index(items, label):
 
 class CloudManifestV2(Strict):
     schema_version: Literal[2]
-    title: Text
-    logline: Text
+    title: Annotated[str, Field(min_length=1, max_length=44)]
+    logline: Annotated[str, Field(min_length=12, max_length=220)]
     script: Text
     narrator_id: ID
     cast: Annotated[list[Avatar], Field(min_length=1)]
     sets: Annotated[list[Set], Field(min_length=1)]
     props: list[Object]
-    beats: Annotated[list[Beat], Field(min_length=1)]
+    beats: Annotated[list[Beat], Field(min_length=1, max_length=100)]
 
     @model_validator(mode='after')
     def references(self):
@@ -228,11 +247,28 @@ class CloudManifestV2(Strict):
             require(beat.actions == sorted(beat.actions, key=lambda a: a.word_start), 'actions must be in word order')
             require(beat.state_changes == sorted(beat.state_changes, key=lambda a: a.word_index), 'state changes must be in word order')
             require(beat.hand_changes == sorted(beat.hand_changes, key=lambda a: a.word_index), 'hand changes must be in word order')
+            action_channels = {}
             for action in beat.actions:
                 require(action.actor_id in actor_ids, 'action actor not on screen')
+                if action.motion != 'pose':
+                    require(action.end_position is not None, 'walk/run requires an explicit destination')
+                channels = set(action.joints)
+                if action.end_position is not None:
+                    channels.add('position')
+                if action.end_facing_degrees is not None:
+                    channels.add('facing')
+                if action.motion != 'pose':
+                    channels.update(('left_leg', 'right_leg', 'left_knee', 'right_knee', 'left_ankle', 'right_ankle'))
+                for channel in channels:
+                    key = (action.actor_id, channel)
+                    require(action_channels.get(key, -1) < action.word_start, f'overlapping action channel {key}')
+                    action_channels[key] = action.word_end
                 require(action.target_id is None or action.target_id in visible, 'action target not on screen')
-            for label in beat.labels:
+            label_end = {}
+            for label in sorted(beat.labels, key=lambda item: item.word_start):
                 require(label.cast_id in actor_ids, 'label actor not on screen')
+                require(label_end.get(label.cast_id, -1) < label.word_start, 'overlapping overhead labels on one actor')
+                label_end[label.cast_id] = label.word_end
             occupied = {(a.cast_id, side): prop for a in beat.actors
                         for side, prop in [('left', a.left_hand), ('right', a.right_hand)] if prop is not None}
             for change in sorted(beat.hand_changes, key=lambda item: item.word_index):
@@ -271,8 +307,8 @@ class TimedBeat(Strict):
     words: list[Word]
 
     def event_frames(self, first, last):
-        return (max(self.start_frame, ceil(self.words[first].start * FPS)),
-                min(self.end_frame, ceil(self.words[last].end * FPS)))
+        start = min(self.end_frame - 1, max(self.start_frame, ceil(self.words[first].start * FPS)))
+        return (start, min(self.end_frame, max(start + 1, ceil(self.words[last].end * FPS))))
 
 
 def compile_timeline(manifest: CloudManifestV2, words: list[Word], *, audio_seconds: float):

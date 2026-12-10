@@ -91,6 +91,23 @@ class ManifestTests(unittest.TestCase):
         with patch.dict('os.environ', {'SHORTFORGE_CLOUD_SCHEMA': 'legacy'}):
             self.assertIn('hero_prop_edit_looks_like', build_batch_prompt(3, 120))
 
+    def test_conflicting_actions_rejected(self):
+        self.reject(lambda d: d['beats'][1]['actions'].append(dict(d['beats'][1]['actions'][0])))
+
+    def test_camera_crosses_target(self):
+        def edit(d):
+            camera = d['beats'][0]['camera']
+            camera.update(position=[-1,1,0],look_at=[0,1,0],end_position=[1,1,0])
+        self.reject(edit)
+
+    def test_measured_alignment_can_join_but_not_split(self):
+        from sound import align_strict
+        words, timing = align_strict("lunchbox now", [('lunch',0,.2),('box',.2,.4),('now',.4,.7)], .8)
+        self.assertEqual(words[0],['lunchbox',0,.4])
+        self.assertEqual(timing,'whisper')
+        with self.assertRaises(ValueError):
+            align_strict('lunch box',[('lunchbox',0,.4)],.5)
+
     def test_timing_requires_exact_tokens(self):
         m = self.load()
         with self.assertRaisesRegex(ValueError, 'exactly match'):

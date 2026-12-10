@@ -40,7 +40,7 @@ func piece(parent: Node3D, spec: Dictionary) -> void:
 			shape.height = 1.0
 		"capsule":
 			shape = CapsuleMesh.new()
-			shape.radius = 0.25
+			shape.radius = 0.5
 			shape.height = 1.0
 		"torus":
 			shape = TorusMesh.new()
@@ -52,7 +52,12 @@ func piece(parent: Node3D, spec: Dictionary) -> void:
 			return
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(spec.color)
-	material.roughness = 0.8
+	material.roughness = float(spec.get("roughness",0.65))
+	material.metallic = float(spec.get("metallic",0.0))
+	if float(spec.get("emission",0.0)) > 0.0:
+		material.emission_enabled = true
+		material.emission = Color(spec.color)
+		material.emission_energy_multiplier = float(spec.emission)
 	m.mesh = shape
 	m.material_override = material
 	parent.add_child(m)
@@ -68,13 +73,21 @@ func build_actor(a: Dictionary, appearance: Dictionary) -> void:
 	var root := node_at(stage, v(a.position))
 	root.rotation_degrees.y = float(a.facing_degrees)
 	var joints := {}
-	block(root, Vector3(0,1.03,0), Vector3(.74,.68,.42), appearance.shirt)
-	var head := node_at(root, Vector3(0,1.70,0))
+	root.scale = Vector3.ONE * float(appearance.get("body_scale",1.0))
+	var torso := node_at(root,Vector3(0,0.78,0))
+	joints["torso"] = torso
+	block(root,Vector3(0,.67,0),Vector3(.63,.24,.40),appearance.pants)
+	block(torso, Vector3(0,.29,0), Vector3(.74,.58,.42), appearance.shirt)
+	block(torso,Vector3(0,.60,0),Vector3(.22,.12,.22),appearance.skin)
+	var head := node_at(torso, Vector3(0,.92,0))
+	head.scale = Vector3.ONE * float(appearance.get("head_scale",1.0))
 	joints["head"] = head
 	block(head, Vector3.ZERO, Vector3(.62,.58,.56), appearance.skin)
 	# Local forward is -Z.
 	for x in [-.15,.15]:
-		block(head, Vector3(x,.07,-.285), Vector3(.065,.09,.018), "#262222")
+		block(head, Vector3(x,.07,-.285), Vector3(.10,.115,.018), "#f9f6ef")
+		block(head, Vector3(x,.07,-.300), Vector3(.060,.085,.018),appearance.get("eye_color","#29232b"))
+		block(head, Vector3(x+.014,.094,-.312), Vector3(.020,.022,.012),"#ffffff")
 	var mouth_width := .19
 	var mouth_height := .035
 	var mood: String = a.expression
@@ -90,22 +103,35 @@ func build_actor(a: Dictionary, appearance: Dictionary) -> void:
 			var brow := node_at(head,Vector3(side*.15,.18,-.29))
 			brow.rotation_degrees.z = side * (18.0 if mood in ["angry","determined"] else -18.0)
 			block(brow,Vector3.ZERO,Vector3(.12,.03,.02),"#382b25")
+	for p in appearance.get("face_details",[]):
+		piece(head,p)
 	for p in appearance.hair:
 		piece(head, p)
 	for p in appearance.accessories:
 		piece(root, p)
 	var hands := {}
 	for side in ["left","right"]:
-		var sign_value := -1.0 if side == "left" else 1.0
-		var arm := node_at(root, Vector3(sign_value*.50,1.34,0))
+		# Actor's anatomical left is +X when facing -Z.
+		var sign_value := 1.0 if side == "left" else -1.0
+		var arm := node_at(torso, Vector3(sign_value*.50,.53,0))
 		joints[side+"_arm"] = arm
-		block(arm, Vector3(0,-.20,0), Vector3(.25,.40,.28), appearance.shirt)
-		block(arm, Vector3(0,-.48,0), Vector3(.24,.19,.26), appearance.skin)
-		hands[side] = node_at(arm, Vector3(0,-.55,-.16))
-		var leg := node_at(root, Vector3(sign_value*.19,.69,0))
+		block(arm, Vector3(0,-.16,0), Vector3(.25,.32,.28), appearance.shirt)
+		var elbow := node_at(arm, Vector3(0,-.32,0))
+		joints[side+"_elbow"] = elbow
+		block(elbow,Vector3(0,-.11,0),Vector3(.23,.22,.24),appearance.skin)
+		var wrist := node_at(elbow,Vector3(0,-.23,0))
+		joints[side+"_wrist"] = wrist
+		block(wrist,Vector3(0,-.065,0),Vector3(.24,.13,.26),appearance.skin)
+		hands[side] = node_at(wrist, Vector3(0,-.09,-.14))
+		var leg := node_at(root, Vector3(sign_value*.18,.63,0))
 		joints[side+"_leg"] = leg
-		block(leg, Vector3(0,-.26,0), Vector3(.33,.53,.34), appearance.pants)
-		block(leg, Vector3(0,-.61,-.055), Vector3(.34,.16,.45), appearance.shoes)
+		block(leg,Vector3(0,-.145,0),Vector3(.32,.29,.34),appearance.pants)
+		var knee := node_at(leg,Vector3(0,-.29,0))
+		joints[side+"_knee"] = knee
+		block(knee,Vector3(0,-.12,0),Vector3(.31,.24,.32),appearance.pants)
+		var ankle := node_at(knee,Vector3(0,-.24,0))
+		joints[side+"_ankle"] = ankle
+		block(ankle,Vector3(0,-.05,-.065),Vector3(.34,.10,.45),appearance.shoes)
 	actors[a.cast_id] = {"root":root,"joints":joints,"hands":hands,"spec":a}
 
 func lookup(items: Array, id: String) -> Dictionary:
@@ -148,15 +174,20 @@ func load_shot(i: int) -> void:
 	env.background_color = Color(set_spec.background)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(set_spec.lighting)
-	env.ambient_light_energy = 0.75
+	env.ambient_light_energy = 0.55
 	environment.environment = env
 	stage.add_child(environment)
 	var sun := DirectionalLight3D.new()
 	stage.add_child(sun)
 	sun.rotation_degrees = Vector3(-52,-35,0)
 	sun.light_color = Color(set_spec.lighting)
-	sun.light_energy = 1.1
+	sun.light_energy = 1.3
 	sun.shadow_enabled = true
+	var fill := DirectionalLight3D.new()
+	stage.add_child(fill)
+	fill.rotation_degrees = Vector3(-25,135,0)
+	fill.light_color = Color("#dce9ff")
+	fill.light_energy = .35
 	for p in set_spec.pieces:
 		piece(stage,p)
 	for a in beat.actors:
@@ -171,12 +202,12 @@ func load_shot(i: int) -> void:
 			var id = a[side+"_hand"]
 			if id != null:
 				var prop_root: Node3D = props[id].root
+				# Placement coordinates are hand-local when initially held.
 				prop_root.reparent(actors[a.cast_id].hands[side],false)
-				prop_root.position = Vector3.ZERO
 	for spec in beat.labels:
 		var label := Label3D.new()
 		actors[spec.cast_id].root.add_child(label)
-		label.position = Vector3(0,2.22,0)
+		label.position = Vector3(0,2.08+0.32*float(lookup(data.cast,spec.cast_id).get("head_scale",1.0)),0)
 		label.text = spec.text
 		label.modulate = Color(spec.color)
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -215,10 +246,10 @@ void fragment() {
 	overlay.visible = beat.camera.mask == "keyhole"
 
 func start_word(index: int) -> int:
-	return ceili(float(timed.words[index].start)*30.0)
+	return clampi(ceili(float(timed.words[index].start)*30.0),int(timed.start_frame),int(timed.end_frame)-1)
 
 func end_word(index: int) -> int:
-	return ceili(float(timed.words[index].end)*30.0)
+	return clampi(ceili(float(timed.words[index].end)*30.0),start_word(index)+1,int(timed.end_frame))
 
 func active(spec: Dictionary) -> bool:
 	return frame >= start_word(int(spec.word_start)) and frame < end_word(int(spec.word_end))
@@ -232,8 +263,8 @@ func draw_frame() -> void:
 	for actor in actors.values():
 		actor.root.position = v(actor.spec.position)
 		actor.root.rotation_degrees.y = float(actor.spec.facing_degrees)
-		for joint in actor.joints.values():
-			joint.rotation_degrees = Vector3.ZERO
+		for key in actor.joints:
+			actor.joints[key].rotation_degrees = v(actor.spec.get("initial_joints",{}).get(key,[0,0,0]))
 	for event in beat.actions:
 		var start := start_word(int(event.word_start))
 		var end := maxi(start+1,end_word(int(event.word_end)))
@@ -242,8 +273,22 @@ func draw_frame() -> void:
 			continue
 		var actor: Dictionary = actors[event.actor_id]
 		var root: Node3D = actor.root
+		var motion: String = event.get("motion","pose")
 		if event.end_position != null:
-			root.position = root.position.lerp(v(event.end_position),t)
+			var origin: Vector3 = root.position
+			var destination := v(event.end_position)
+			root.position = origin.lerp(destination,t)
+			if motion != "pose" and frame < end:
+				var travel := origin.distance_to(destination)*t
+				var phase := travel / float(event.get("stride",.55))*PI
+				var envelope := sin(PI*t)
+				var swing := (40.0 if motion == "run" else 26.0)*envelope
+				for side in ["left","right"]:
+					var step_phase := phase + (PI if side == "right" else 0.0)
+					actor.joints[side+"_leg"].rotation_degrees.x = sin(step_phase)*swing
+					actor.joints[side+"_knee"].rotation_degrees.x = maxf(0.0,-sin(step_phase))*swing*.8
+					actor.joints[side+"_ankle"].rotation_degrees.x = -actor.joints[side+"_leg"].rotation_degrees.x-actor.joints[side+"_knee"].rotation_degrees.x
+				root.position.y += absf(sin(phase))*.025*envelope
 		if event.end_facing_degrees != null:
 			root.rotation_degrees.y = lerp_angle(root.rotation.y,deg_to_rad(float(event.end_facing_degrees)),t)*180.0/PI
 		for joint in event.joints:
@@ -269,7 +314,9 @@ func draw_frame() -> void:
 	var spec: Dictionary = beat.camera
 	camera.position = v(spec.position) if spec.end_position == null else v(spec.position).lerp(v(spec.end_position),t)
 	var target := v(spec.look_at) if spec.end_look_at == null else v(spec.look_at).lerp(v(spec.end_look_at),t)
-	camera.look_at(target,Vector3.UP)
+	var direction := (target-camera.position).normalized()
+	var up := Vector3.FORWARD if absf(direction.dot(Vector3.UP)) > .999 else Vector3.UP
+	camera.look_at(target,up)
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()

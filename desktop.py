@@ -1030,6 +1030,10 @@ class StudioWindow(QMainWindow):
             from cloud_story import parse_cloud_payload
 
             parsed = parse_cloud_payload(raw)
+            from manifest_prompt import strict_cloud_enabled
+            from shot_manifest import CloudManifestV2
+            if strict_cloud_enabled() and not all(isinstance(item, CloudManifestV2) for item in parsed):
+                raise ValueError('Godot selected: use the strict setup prompt and regenerate the JSON, or explicitly select Blender for legacy JSON.')
         except Exception as error:
             self.error(error)
             return None

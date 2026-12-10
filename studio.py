@@ -436,6 +436,9 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                 needs_story = not manifest.is_file() or repair.is_file()
                 if repair.is_file():
                     problem = read_json(repair)['problem']
+                if settings.get('model') == 'chatgpt-cloud' and needs_story:
+                    update('failed', 'Cloud manifest needs correction and re-import', error=(problem or 'Missing cloud manifest')[:900])
+                    continue
                 attempts = 1 if requeues.get(current, 0) else STORY_ATTEMPTS
                 for attempt in range(1, attempts + 1):
                     limits.check()
@@ -567,6 +570,9 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                         update('review', stage, title=episode.title)
                         break
                     except (StoryDurationError, StoryValidationError) as error:
+                        if settings.get('model') == 'chatgpt-cloud' or (episode.staging is not None):
+                            update('failed', 'Cloud manifest needs correction and re-import', error=str(error)[:900])
+                            break
                         problem = (f'Keep the premise of {episode.title}: {episode.logline} '
                                    f'{error}')
                         save_json(repair, {'problem': problem})

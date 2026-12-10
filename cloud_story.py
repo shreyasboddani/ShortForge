@@ -826,6 +826,19 @@ def enqueue_cloud_batch(raw_or_path, mode='block_story', preset='balanced', seco
     """Compile every CloudStory and save ready `episode.json` manifests into a Queue batch for local GPU rendering."""
     say = notify or (lambda msg: None)
     stories = parse_cloud_payload(raw_or_path)
+    if all(isinstance(item, CloudManifestV2) for item in stories):
+        from studio import history as studio_history, jobs
+        past = studio_history()
+        prepared = []
+        for item in stories:
+            episode, report = compile_cloud_story(item, mode=mode, seconds=seconds, history=past, notify=notify)
+            prepared.append((episode, report))
+            past.insert(0, episode)
+        batch = enqueue(len(prepared), mode, preset, 'chatgpt-cloud', '', '', seconds, encoder,
+                        manifests=tuple(ep for ep, _ in prepared))
+        for row, (episode, report) in zip(jobs(batch), prepared):
+            save_json(job_folder(row['id']) / 'originality.json', report)
+        return batch, len(prepared)
     batch = enqueue(len(stories), mode, preset, 'chatgpt-cloud', '', '', seconds, encoder)
     from contextlib import nullcontext
     from media import Limits
