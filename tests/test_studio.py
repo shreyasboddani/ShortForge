@@ -354,6 +354,12 @@ class QueueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             studio.job_folder('../secrets')
 
+    def test_imported_manifest_batches_accept_any_story_count(self):
+        batch = studio.enqueue(manifests=(self.episode, self.episode))
+        self.assertEqual(len(studio.jobs(batch)), 2)
+        with self.assertRaises(ValueError):
+            studio.enqueue(count=2)
+
     def test_approval_gate_and_dry_run(self):
         batch = studio.enqueue(manifests=(self.episode,))
         job_id = studio.jobs(batch)[0]['id']

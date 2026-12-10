@@ -175,9 +175,11 @@ def job_folder(job_id):
 
 def enqueue(count=1, mode='block_story', preset='balanced', model=DEFAULT_MODEL, idea='',
             script='', seconds=DEFAULT_SECONDS, encoder='cpu', manifests=(), lead_world=None):
+    # Imported Cloud files may hold any number of stories; menu-driven batches keep the fixed sizes.
+    size_ok = 1 <= len(manifests) <= max(BATCH_SIZES) if manifests else count in BATCH_SIZES
     if manifests:
         count = len(manifests)
-    if count not in BATCH_SIZES or mode not in MODES or preset not in PRESETS:
+    if not size_ok or mode not in MODES or preset not in PRESETS:
         raise ValueError('Unsupported batch size, mode, or render preset')
     if not MIN_SECONDS <= seconds <= MAX_SECONDS or encoder not in ('cpu', 'amf'):
         raise ValueError('Target duration or encoder is outside the supported range')
