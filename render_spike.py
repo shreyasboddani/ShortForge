@@ -15,6 +15,7 @@ def main():
     mode.add_argument('--timing', type=Path, help='JSON object with measured words and audio_seconds (fixture is synthetic)')
     mode.add_argument('--voice', action='store_true', help='Use real TTS, strict Whisper alignment, captions and technical QA')
     parser.add_argument('--audio', type=Path, help='Optional matching WAV')
+    parser.add_argument('--vision', action='store_true', help='With --voice, also run local per-shot vision review')
     parser.add_argument('--godot', required=True, help='Godot 4 executable path')
     args = parser.parse_args()
     manifest = CloudManifestV2.model_validate_json(args.manifest.read_text(encoding='utf-8'))
@@ -29,8 +30,20 @@ def main():
         out = Path(mkdtemp(prefix='godot-voice-', dir=parent))
         episode, _ = compile_cloud_manifest(manifest, 'block_story', 120, (), 'coast')
         render_episode(episode, out, 'balanced', 'cpu', Limits(1800), print)
+        if args.vision:
+            from checks import check_manifest_stills, _unload_vision_model
+            from studio import local_writer
+            limits = Limits(900)
+            with local_writer(limits):
+                try:
+                    checked, _ = check_manifest_stills(manifest, out, limits, print)
+                    print(f"Still-match estimate: {checked['visual_accuracy']}%")
+                finally:
+                    _unload_vision_model()
         print(out / 'episode.mp4')
         return
+    if args.vision:
+        parser.error('--vision requires --voice')
     alignment = json.loads(args.timing.read_text(encoding='utf-8'))
     words = [Word.model_validate(w) for w in alignment['words']]
     timed = compile_timeline(manifest, words, audio_seconds=alignment['audio_seconds'])
@@ -52,6 +65,9 @@ def main():
                        stdout=log, stderr=subprocess.STDOUT, check=True, timeout=1800)
     if any(marker in (out / 'godot.log').read_text(encoding='utf-8', errors='replace') for marker in ('SCRIPT ERROR', 'Parse Error', 'ERROR: Failed to load script')):
         raise RuntimeError(f'Godot script error: {out / "godot.log"}')
+    diagnostics = out / 'godot-diagnostics.json'
+    if not diagnostics.is_file() or json.loads(diagnostics.read_text(encoding='utf-8')).get('frames') != frame_count:
+        raise RuntimeError(f'Godot diagnostics missing or frame count mismatch: {out}')
     frames = sorted(out.glob('frame[0-9]*.png'))
     if len(frames) != frame_count:
         raise RuntimeError(f'Expected {frame_count} frames, found {len(frames)} in {out}')

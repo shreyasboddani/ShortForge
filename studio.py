@@ -407,6 +407,8 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                     raise ValueError(f'Install {model_override} locally before changing the batch writer')
                 with database() as conn:
                     for row in to_write:
+                        if row['config'].get('model') == 'chatgpt-cloud':
+                            continue
                         row['config']['model'] = model_override
                         conn.execute('UPDATE jobs SET config=? WHERE id=?', (json.dumps(row['config']), row['id']))
             pending = [*prepared, *to_write]

@@ -208,6 +208,8 @@ class CloudManifestV2(Strict):
 
     @model_validator(mode='after')
     def references(self):
+        if self.title != self.title.strip() or self.logline != self.logline.strip():
+            raise ValueError('title and logline cannot have surrounding whitespace')
         cast = index(self.cast, 'cast')
         sets = index(self.sets, 'set')
         props = index(self.props, 'prop')
@@ -253,6 +255,8 @@ class CloudManifestV2(Strict):
                 require(beat.retry_camera != beat.camera, 'retry camera must differ from primary')
             n = len(beat.text.split())
             require(1 <= n <= 29 and not any(c in beat.text for c in '\r\n\x00'), 'beat needs 1–29 spoken words on one line')
+            require(beat.text == beat.text.strip(), 'beat text cannot have surrounding whitespace')
+            require(all(any(c.isalnum() for c in word) for word in beat.text.split()), 'punctuation-only tokens cannot be word-aligned')
             require(any(c.isalnum() for c in beat.text), 'beat needs speakable text')
             for event in [*beat.actions, *beat.labels, *beat.effects, *beat.prop_moves]:
                 require(0 <= event.word_start <= event.word_end < n, 'event word range outside beat')

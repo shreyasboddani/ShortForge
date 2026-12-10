@@ -1,0 +1,750 @@
+{
+  "schema_version": 2,
+  "title": "The Porch Check",
+  "logline": "Mira finds a porch note, shows Leo, and opens a little door.",
+  "script": "I walk toward the note. I reach for it. I hold up the note. Leo sees the word. The little door swings open. I peek through the keyhole.",
+  "narrator_id": "mira",
+  "cast": [
+    {
+      "id": "mira",
+      "name": "Mira",
+      "body": "block avatar",
+      "skin": "#d8a078",
+      "hair": [
+        {
+          "shape": "box",
+          "position": [
+            0,
+            0.38,
+            0
+          ],
+          "size": [
+            0.68,
+            0.22,
+            0.66
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#382b25"
+        }
+      ],
+      "face": "friendly eyes",
+      "shirt": "#267ac4",
+      "pants": "#26384b",
+      "shoes": "#fafafa",
+      "accessories": []
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "body": "block avatar",
+      "skin": "#a87354",
+      "hair": [
+        {
+          "shape": "box",
+          "position": [
+            0,
+            0.34,
+            0
+          ],
+          "size": [
+            0.62,
+            0.2,
+            0.6
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#222033"
+        }
+      ],
+      "face": "friendly eyes",
+      "shirt": "#e58b37",
+      "pants": "#293048",
+      "shoes": "#fafafa",
+      "accessories": [],
+      "eye_color": "#384a3d",
+      "head_scale": 1.04
+    }
+  ],
+  "sets": [
+    {
+      "id": "porch",
+      "place": "Front porch steps",
+      "layout": "Wooden porch steps, blue front door, and a small note stand",
+      "background": "#b8d8ee",
+      "lighting": "#fff2dc",
+      "pieces": [
+        {
+          "shape": "box",
+          "position": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            9,
+            0.2,
+            9
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#8ba67c"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            0.15,
+            0
+          ],
+          "size": [
+            4,
+            0.3,
+            3
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#b48762"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            0.35,
+            -0.75
+          ],
+          "size": [
+            4,
+            0.2,
+            1.5
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#a27c58"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            1.8,
+            1.55
+          ],
+          "size": [
+            5,
+            3,
+            0.25
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#eadbcc"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0,
+            1.7,
+            1.39
+          ],
+          "size": [
+            1.2,
+            2.5,
+            0.12
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#386da8"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.1,
+            0.83,
+            -0.85
+          ],
+          "size": [
+            0.07,
+            0.78,
+            0.07
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#75543b"
+        },
+        {
+          "shape": "box",
+          "position": [
+            0.1,
+            1.22,
+            -0.85
+          ],
+          "size": [
+            0.64,
+            0.08,
+            0.55
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "color": "#966c4c"
+        }
+      ],
+      "objects": []
+    }
+  ],
+  "props": [
+    {
+      "id": "note",
+      "description": "flat yellow paper note",
+      "states": {
+        "rest": [
+          {
+            "shape": "box",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.35,
+              0.035,
+              0.25
+            ],
+            "rotation_degrees": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffe481"
+          }
+        ]
+      }
+    },
+    {
+      "id": "little_door",
+      "description": "a small blue panel hinged on its left edge",
+      "states": {
+        "closed": [
+          {
+            "shape": "box",
+            "position": [
+              0.5,
+              0.55,
+              0
+            ],
+            "size": [
+              1,
+              1.1,
+              0.09
+            ],
+            "rotation_degrees": [
+              0,
+              0,
+              0
+            ],
+            "color": "#487cc2"
+          },
+          {
+            "shape": "box",
+            "position": [
+              0.89,
+              0.55,
+              -0.07
+            ],
+            "size": [
+              0.07,
+              0.08,
+              0.08
+            ],
+            "rotation_degrees": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffe5a6"
+          }
+        ]
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "walk",
+      "text": "I walk toward the note.",
+      "set_id": "porch",
+      "actors": [
+        {
+          "cast_id": "mira",
+          "position": [
+            -0.4,
+            0.45,
+            0.1
+          ],
+          "facing_degrees": 0,
+          "expression": "neutral",
+          "left_hand": null,
+          "right_hand": null
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "note",
+          "state": "rest",
+          "position": [
+            0.1,
+            1.28,
+            -0.85
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "actor_id": "mira",
+          "description": "Mira takes a step toward the note",
+          "target_id": "note",
+          "word_start": 1,
+          "word_end": 4,
+          "end_position": [
+            -0.4,
+            0.45,
+            -0.55
+          ],
+          "end_facing_degrees": null,
+          "joints": {},
+          "motion": "walk"
+        }
+      ],
+      "camera": {
+        "shot_type": "wide",
+        "subject_id": "mira",
+        "angle": "authored three quarter",
+        "position": [
+          3,
+          2.8,
+          -5
+        ],
+        "look_at": [
+          0,
+          1.2,
+          0
+        ],
+        "fov_degrees": 42,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [],
+      "effects": [],
+      "state_changes": [],
+      "hand_changes": [],
+      "prop_moves": [],
+      "retry_camera": null
+    },
+    {
+      "id": "reach",
+      "text": "I reach for it.",
+      "set_id": "porch",
+      "actors": [
+        {
+          "cast_id": "mira",
+          "position": [
+            -0.4,
+            0.45,
+            -0.55
+          ],
+          "facing_degrees": 0,
+          "expression": "neutral",
+          "left_hand": null,
+          "right_hand": null
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "note",
+          "state": "rest",
+          "position": [
+            0.1,
+            1.28,
+            -0.85
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "actor_id": "mira",
+          "description": "Mira reaches for the note",
+          "target_id": "note",
+          "word_start": 1,
+          "word_end": 3,
+          "end_position": null,
+          "end_facing_degrees": null,
+          "joints": {},
+          "reach_hand": "right",
+          "reach_point": [
+            0.1,
+            1.28,
+            -0.85
+          ]
+        }
+      ],
+      "camera": {
+        "shot_type": "medium",
+        "subject_id": "note",
+        "angle": "authored three quarter",
+        "position": [
+          2.2,
+          2.3,
+          -3.1
+        ],
+        "look_at": [
+          0.1,
+          1.35,
+          -0.45
+        ],
+        "fov_degrees": 42,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [],
+      "effects": [],
+      "state_changes": [],
+      "hand_changes": [],
+      "prop_moves": [],
+      "retry_camera": null
+    },
+    {
+      "id": "hold",
+      "text": "I hold up the note.",
+      "set_id": "porch",
+      "actors": [
+        {
+          "cast_id": "mira",
+          "position": [
+            -0.4,
+            0.45,
+            -0.55
+          ],
+          "facing_degrees": 0,
+          "expression": "neutral",
+          "left_hand": null,
+          "right_hand": "note",
+          "initial_joints": {
+            "right_arm": [
+              70,
+              0,
+              0
+            ],
+            "right_elbow": [
+              20,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "note",
+          "state": "rest",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            90,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "actor_id": "mira",
+          "description": "Mira raises the note",
+          "target_id": "note",
+          "word_start": 1,
+          "word_end": 4,
+          "end_position": null,
+          "end_facing_degrees": null,
+          "joints": {
+            "right_arm": [
+              95,
+              0,
+              0
+            ],
+            "right_elbow": [
+              35,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "camera": {
+        "shot_type": "medium",
+        "subject_id": "mira",
+        "angle": "authored three quarter",
+        "position": [
+          1.1,
+          2.4,
+          -3.5
+        ],
+        "look_at": [
+          -0.3,
+          1.55,
+          -0.55
+        ],
+        "fov_degrees": 42,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [],
+      "effects": [],
+      "state_changes": [],
+      "hand_changes": [],
+      "prop_moves": [],
+      "retry_camera": null
+    },
+    {
+      "id": "label",
+      "text": "Leo sees the word.",
+      "set_id": "porch",
+      "actors": [
+        {
+          "cast_id": "mira",
+          "position": [
+            -0.4,
+            0.45,
+            -0.55
+          ],
+          "facing_degrees": 0,
+          "expression": "neutral",
+          "left_hand": null,
+          "right_hand": "note",
+          "initial_joints": {
+            "right_arm": [
+              95,
+              0,
+              0
+            ],
+            "right_elbow": [
+              35,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "cast_id": "leo",
+          "position": [
+            0.9,
+            0.45,
+            -0.55
+          ],
+          "facing_degrees": 0,
+          "expression": "surprised",
+          "left_hand": null,
+          "right_hand": null
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "note",
+          "state": "rest",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            90,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [],
+      "camera": {
+        "shot_type": "wide",
+        "subject_id": "leo",
+        "angle": "authored three quarter",
+        "position": [
+          1.2,
+          2.7,
+          -4.5
+        ],
+        "look_at": [
+          0.2,
+          1.65,
+          -0.55
+        ],
+        "fov_degrees": 42,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [
+        {
+          "cast_id": "leo",
+          "text": "HI",
+          "color": "#ffe376",
+          "word_start": 1,
+          "word_end": 3
+        }
+      ],
+      "effects": [],
+      "state_changes": [],
+      "hand_changes": [],
+      "prop_moves": [],
+      "retry_camera": null
+    },
+    {
+      "id": "door",
+      "text": "The little door swings open.",
+      "set_id": "porch",
+      "actors": [],
+      "objects": [
+        {
+          "object_id": "little_door",
+          "state": "closed",
+          "position": [
+            0.85,
+            0.45,
+            0.8
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": [],
+      "camera": {
+        "shot_type": "insert",
+        "subject_id": "little_door",
+        "angle": "authored three quarter",
+        "position": [
+          2.5,
+          1.8,
+          -2.5
+        ],
+        "look_at": [
+          1.1,
+          1,
+          0.8
+        ],
+        "fov_degrees": 42,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "none"
+      },
+      "labels": [],
+      "effects": [],
+      "state_changes": [],
+      "hand_changes": [],
+      "prop_moves": [
+        {
+          "object_id": "little_door",
+          "word_start": 3,
+          "word_end": 4,
+          "end_position": [
+            0.85,
+            0.45,
+            0.8
+          ],
+          "end_rotation_degrees": [
+            0,
+            75,
+            0
+          ]
+        }
+      ],
+      "retry_camera": null
+    },
+    {
+      "id": "pov",
+      "text": "I peek through the keyhole.",
+      "set_id": "porch",
+      "actors": [
+        {
+          "cast_id": "leo",
+          "position": [
+            0,
+            0.45,
+            -0.15
+          ],
+          "facing_degrees": 0,
+          "expression": "neutral",
+          "left_hand": null,
+          "right_hand": null
+        }
+      ],
+      "objects": [],
+      "actions": [],
+      "camera": {
+        "shot_type": "pov",
+        "subject_id": "leo",
+        "angle": "authored three quarter",
+        "position": [
+          0,
+          1.65,
+          -3.2
+        ],
+        "look_at": [
+          0,
+          1.65,
+          -0.15
+        ],
+        "fov_degrees": 42,
+        "end_position": null,
+        "end_look_at": null,
+        "mask": "keyhole"
+      },
+      "labels": [],
+      "effects": [],
+      "state_changes": [],
+      "hand_changes": [],
+      "prop_moves": [],
+      "retry_camera": null
+    }
+  ]
+}

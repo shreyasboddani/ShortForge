@@ -462,6 +462,20 @@ def check_manifest_stills(manifest, folder, limits, say=print):
     report = read_json(path)
     retry = []
     rows = []
+    try:
+        inventory = ollama('/api/tags', timeout=min(10, limits.check())).get('models', [])
+        if ART_MODEL not in {item.get('name') for item in inventory}:
+            raise ValueError(f'Install the local vision model {ART_MODEL}')
+        if 'vision' not in ollama('/api/show', {'model': ART_MODEL}, min(10, limits.check())).get('capabilities', []):
+            raise ValueError(f'{ART_MODEL} does not report vision capability')
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
+        limits.check()
+        for row in report['shots']:
+            row['visual_review'] = {'id': row['id'], 'status': 'uncertain', 'samples': [], 'reason': str(error)[:250]}
+        report.update(visual_accuracy=0.0, passed_shots=0, failed_shots=0,
+                      uncertain_shots=len(report['shots']), status='vision unavailable; zero verified shots')
+        save_json(path, report)
+        return report, retry
     cast = {a.id: a for a in manifest.cast}
     scenes = {s.id: s for s in manifest.sets}
     props = {p.id: p for p in manifest.props}
@@ -470,7 +484,7 @@ def check_manifest_stills(manifest, folder, limits, say=print):
         part = folder / f'shot-{i + 1:02}'
         timed = timed_shot(beat, read_json(part / 'stage.json')['sound'])
         samples = {max(0, timed.end_frame // 2)}
-        for event in [*beat.actions, *beat.labels, *beat.effects]:
+        for event in [*beat.actions, *beat.labels, *beat.effects, *beat.prop_moves]:
             start, end = timed.event_frames(event.word_start, event.word_end)
             samples.add(min(timed.end_frame - 1, (start + max(start, end - 1)) // 2))
         for event in [*beat.state_changes, *beat.hand_changes]:
@@ -525,7 +539,7 @@ def check_manifest_stills(manifest, folder, limits, say=print):
             results.append({'frame': frame + 1, 'status': status, **result})
         status = ('fail' if any(s['status'] == 'fail' for s in results)
                   else 'uncertain' if any(s['status'] == 'uncertain' for s in results) else 'pass')
-        if status == 'fail' and beat.retry_camera and any(s['view_blocked'] for s in results):
+        if status == 'fail' and beat.retry_camera and any(s['view_blocked'] or s.get('cast_match') == 'fail' or s.get('props_match') == 'fail' for s in results):
             retry.append(i)
         rows.append({'id': beat.id, 'status': status, 'samples': results})
         report['shots'][i]['visual_review'] = rows[-1]
