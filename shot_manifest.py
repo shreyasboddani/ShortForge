@@ -15,7 +15,7 @@ class Strict(BaseModel):
 
 
 class Piece(Strict):
-    shape: Literal['box', 'sphere', 'cylinder', 'cone', 'capsule', 'torus']
+    shape: Literal['box', 'sphere', 'cylinder', 'cone', 'capsule', 'torus', 'asset']
     position: Vec
     size: Vec
     rotation_degrees: Vec
@@ -23,9 +23,12 @@ class Piece(Strict):
     roughness: Annotated[float, Field(ge=0, le=1)] = .65
     metallic: Annotated[float, Field(ge=0, le=1)] = 0.0
     emission: Annotated[float, Field(ge=0, le=4)] = 0.0
+    asset_id: ID | None = None
 
     @model_validator(mode='after')
     def positive(self):
+        if (self.shape == 'asset') != (self.asset_id is not None):
+            raise ValueError('asset shape requires a registered asset_id, primitives cannot specify an asset_id')
         if min(self.size) <= 0:
             raise ValueError('piece size must be positive')
         return self

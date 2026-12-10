@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from shot_manifest import CloudManifestV2, TimedBeat, Word
 from motion_plan import prepare_motion
 from lip_sync import compile_mouth
+from asset_library import ids_for_shot, resolve
 
 
 def compile_cloud_manifest(manifest, mode, seconds, history, world):
@@ -83,7 +84,8 @@ def render_shot_frames(manifest, index, timeline, part, width, height, limits):
         tmp = Path(temp)
         job = part / 'godot.json'
         save_json(job, {'manifest': manifest.model_dump(mode='json'),
-                        'timeline': [prepared_beat(manifest, timed, timeline.get('energy'))]})
+                        'timeline': [prepared_beat(manifest, timed, timeline.get('energy'))],
+                        'assets': resolve(ids_for_shot(manifest,timed.beat))})
         diagnostics = part / 'godot-diagnostics.json'
         diagnostics.unlink(missing_ok=True)
         log = part / 'render.log'

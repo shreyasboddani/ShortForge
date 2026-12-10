@@ -15,6 +15,8 @@ var beat: Dictionary
 var timed: Dictionary
 var issues := {}
 var payload_path: String
+var asset_paths: Dictionary = {}
+var asset_scenes: Dictionary = {}
 
 func v(a: Array) -> Vector3:
 	return Vector3(float(a[0]), float(a[1]), float(a[2]))
@@ -25,7 +27,36 @@ func node_at(parent: Node3D, where: Vector3) -> Node3D:
 	n.position = where
 	return n
 
+func asset_piece(parent: Node3D, spec: Dictionary) -> void:
+	var id: String = spec.asset_id
+	if not asset_paths.has(id):
+		push_error("Unresolved registered asset: "+id)
+		get_tree().quit(1)
+		return
+	if not asset_scenes.has(id):
+		var document := GLTFDocument.new()
+		var state := GLTFState.new()
+		var error := document.append_from_file(str(asset_paths[id].path),state)
+		if error != OK:
+			push_error("GLB import failed: "+id+" / "+str(error))
+			get_tree().quit(1)
+			return
+		var scene := document.generate_scene(state)
+		if not is_instance_valid(scene):
+			push_error("Empty GLB scene: "+id)
+			get_tree().quit(1)
+			return
+		asset_scenes[id] = scene
+	var pivot := node_at(parent,v(spec.position))
+	pivot.rotation_degrees = v(spec.rotation_degrees)
+	pivot.scale = v(spec.size)
+	var instance: Node = asset_scenes[id].duplicate()
+	pivot.add_child(instance)
+
 func piece(parent: Node3D, spec: Dictionary) -> void:
+	if spec.shape == "asset":
+		asset_piece(parent,spec)
+		return
 	var m := MeshInstance3D.new()
 	var shape
 	match spec.shape:
@@ -487,6 +518,7 @@ func _ready() -> void:
 		return
 	data = parsed.manifest
 	timeline = parsed.timeline
+	asset_paths = parsed.get("assets",{})
 
 func _process(_delta: float) -> void:
 	if frame >= int(timeline[-1].end_frame):
