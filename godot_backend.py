@@ -75,6 +75,8 @@ def render_shot_frames(manifest, index, timeline, part, width, height, limits):
         job = part / 'godot.json'
         save_json(job, {'manifest': manifest.model_dump(mode='json'),
                         'timeline': [timed.model_dump(mode='json')]})
+        diagnostics = part / 'godot-diagnostics.json'
+        diagnostics.unlink(missing_ok=True)
         log = part / 'render.log'
         command([tool('godot'), '--path', ROOT / 'godot', '--resolution', '1080x1920',
                  '--write-movie', tmp / 'frame.png', '--fixed-fps', '30', '--disable-vsync',
@@ -82,6 +84,11 @@ def render_shot_frames(manifest, index, timeline, part, width, height, limits):
         log_text = log.read_text(encoding='utf-8', errors='replace')
         if any(marker in log_text for marker in ('SCRIPT ERROR', 'Parse Error', 'ERROR: Failed to load script', 'Shader compilation failed')):
             raise RuntimeError(f'Godot script failure: {log}')
+        if not diagnostics.is_file():
+            raise RuntimeError(f'Missing Godot frame diagnostics. See {log}')
+        info = json.loads(diagnostics.read_text(encoding='utf-8'))
+        if info.get('frames') != timed.end_frame:
+            raise RuntimeError(f'Godot diagnostic frame count mismatch. See {log}')
         frames = sorted(tmp.glob('frame[0-9]*.png'))
         if len(frames) != timed.end_frame:
             raise RuntimeError(f'Godot wrote {len(frames)} frames, expected {timed.end_frame}. See {log}')

@@ -436,6 +436,16 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
     report['caption_alignment'] = dict(alignments)
     if episode.staging is not None:
         report['render_backend'] = 'godot'
+        geometric_issues = []
+        for part in parts:
+            path = part / 'godot-diagnostics.json'
+            if path.is_file():
+                geometric_issues.extend(read_json(path).get('issues', []))
+            else:
+                geometric_issues.append({'code': 'missing_diagnostics', 'shot': part.name})
+        report['godot_geometry_warnings'] = geometric_issues
+        if geometric_issues:
+            report['warnings'].append(f'{len(geometric_issues)} geometric warnings: check QA and rendered motion.')
         report['warnings'].append('Godot manifest render: review sync-report.json and verify the actual motion before approval.')
     report['soundtrack'] = soundtrack_info
     if brand:

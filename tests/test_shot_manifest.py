@@ -108,6 +108,14 @@ class ManifestTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             align_strict('lunch box',[('lunchbox',0,.4)],.5)
 
+    def test_reach_requires_explicit_point(self):
+        self.reject(lambda d: d['beats'][1]['actions'][0].update(reach_point=None))
+
+    def test_prop_motion_unknown_object(self):
+        self.reject(lambda d: d['beats'][1].update(prop_moves=[{
+            'object_id':'missing','word_start':0,'word_end':1,
+            'end_position':[1,1,1],'end_rotation_degrees':[0,90,0]}]))
+
     def test_timing_requires_exact_tokens(self):
         m = self.load()
         with self.assertRaisesRegex(ValueError, 'exactly match'):

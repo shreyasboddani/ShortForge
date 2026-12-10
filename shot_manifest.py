@@ -103,6 +103,9 @@ class Action(Strict):
                          'right_knee', 'left_ankle', 'right_ankle'], Vec]
     motion: Literal['pose', 'walk', 'run'] = 'pose'
     stride: Annotated[float, Field(gt=0, le=1.5)] = .55
+    reach_hand: Literal['left', 'right'] | None = None
+    reach_point: Vec | None = None
+    reach_pole: Vec = Field(default_factory=lambda: [0., -1., 0.])
 
 
 class Camera(Strict):
@@ -161,6 +164,14 @@ class HandChange(Strict):
     word_index: Annotated[int, Field(ge=0)]
 
 
+class PropMove(Strict):
+    object_id: ID
+    word_start: Annotated[int, Field(ge=0)]
+    word_end: Annotated[int, Field(ge=0)]
+    end_position: Vec
+    end_rotation_degrees: Vec
+
+
 class Beat(Strict):
     id: ID
     text: Annotated[str, Field(min_length=1, max_length=188)]
@@ -173,6 +184,7 @@ class Beat(Strict):
     effects: list[Effect]
     state_changes: list[StateChange]
     hand_changes: list[HandChange] = Field(default_factory=list)
+    prop_moves: list[PropMove] = Field(default_factory=list)
     retry_camera: Camera | None = None
 
 
@@ -242,7 +254,7 @@ class CloudManifestV2(Strict):
             n = len(beat.text.split())
             require(1 <= n <= 29 and not any(c in beat.text for c in '\r\n\x00'), 'beat needs 1–29 spoken words on one line')
             require(any(c.isalnum() for c in beat.text), 'beat needs speakable text')
-            for event in [*beat.actions, *beat.labels, *beat.effects]:
+            for event in [*beat.actions, *beat.labels, *beat.effects, *beat.prop_moves]:
                 require(0 <= event.word_start <= event.word_end < n, 'event word range outside beat')
             require(beat.actions == sorted(beat.actions, key=lambda a: a.word_start), 'actions must be in word order')
             require(beat.state_changes == sorted(beat.state_changes, key=lambda a: a.word_index), 'state changes must be in word order')
@@ -252,7 +264,13 @@ class CloudManifestV2(Strict):
                 require(action.actor_id in actor_ids, 'action actor not on screen')
                 if action.motion != 'pose':
                     require(action.end_position is not None, 'walk/run requires an explicit destination')
+                require((action.reach_hand is None) == (action.reach_point is None), 'reach requires both hand and world point')
+                require(sum(x*x for x in action.reach_pole) > 1e-8, 'reach pole cannot be zero')
                 channels = set(action.joints)
+                if action.reach_hand is not None:
+                    arm_channels = {action.reach_hand + '_arm', action.reach_hand + '_elbow'}
+                    require(not channels & arm_channels, 'reach IK cannot also author shoulder/elbow rotations in the same event')
+                    channels.update(arm_channels)
                 if action.end_position is not None:
                     channels.add('position')
                 if action.end_facing_degrees is not None:
@@ -281,6 +299,13 @@ class CloudManifestV2(Strict):
                     hand = (change.cast_id, change.hand)
                     require(hand not in occupied, 'handoff destination hand already occupied')
                     occupied[hand] = change.object_id
+            move_end = {}
+            for move in beat.prop_moves:
+                require(move.object_id in object_ids, 'moving prop not on screen')
+                require(move_end.get(move.object_id, -1) < move.word_start, 'overlapping prop moves')
+                require(not any(change.object_id == move.object_id for change in beat.hand_changes),
+                        'prop moves and hand changes must be in separate beats')
+                move_end[move.object_id] = move.word_end
             for change in beat.state_changes:
                 require(change.object_id in object_ids, 'state change object not on screen')
                 require(change.state in props[change.object_id].states, 'unknown target state')

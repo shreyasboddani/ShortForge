@@ -379,6 +379,12 @@ def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT
             raise TimeoutError('Timed out waiting for ChatGPT story generation to complete')
 
         clean_json = extract_json_text(raw_reply)
+        from cloud_story import parse_cloud_payload
+        from manifest_prompt import strict_cloud_enabled
+        from shot_manifest import CloudManifestV2
+        parsed = parse_cloud_payload(clean_json)
+        if strict_cloud_enabled() and not all(isinstance(item, CloudManifestV2) for item in parsed):
+            raise ValueError('Strict Godot mode requires schema_version 2 JSON; use the strict setup prompt.')
         out_path = save_cloud_package(clean_json, label=chat_title)
         say(f'Saved verified ChatGPT batch to {out_path}')
         return out_path

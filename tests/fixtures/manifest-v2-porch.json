@@ -221,7 +221,7 @@
         {
           "cast_id": "mira",
           "position": [
-            -0.45,
+            0.4,
             0.45,
             -0.2
           ],
@@ -279,7 +279,7 @@
         {
           "cast_id": "mira",
           "position": [
-            -0.45,
+            0.4,
             0.45,
             -0.2
           ],
@@ -314,13 +314,18 @@
           "word_end": 4,
           "end_position": null,
           "end_facing_degrees": null,
-          "joints": {
-            "right_arm": [
-              70,
-              0,
-              -5
-            ]
-          }
+          "joints": {},
+          "reach_hand": "right",
+          "reach_point": [
+            0.1,
+            1.28,
+            -0.85
+          ],
+          "reach_pole": [
+            0,
+            -1,
+            0
+          ]
         }
       ],
       "camera": {
@@ -333,9 +338,9 @@
           -3.1
         ],
         "look_at": [
-          0,
-          1.4,
-          -0.4
+          0.15,
+          1.35,
+          -0.45
         ],
         "fov_degrees": 45,
         "end_position": null,

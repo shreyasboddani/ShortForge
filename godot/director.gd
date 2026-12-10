@@ -13,6 +13,8 @@ var labels: Array = []
 var effects: Array = []
 var beat: Dictionary
 var timed: Dictionary
+var issues := {}
+var payload_path: String
 
 func v(a: Array) -> Vector3:
 	return Vector3(float(a[0]), float(a[1]), float(a[2]))
@@ -111,8 +113,8 @@ func build_actor(a: Dictionary, appearance: Dictionary) -> void:
 		piece(root, p)
 	var hands := {}
 	for side in ["left","right"]:
-		# Actor's anatomical left is +X when facing -Z.
-		var sign_value := 1.0 if side == "left" else -1.0
+		# Actor's local right is +X when facing -Z.
+		var sign_value := -1.0 if side == "left" else 1.0
 		var arm := node_at(torso, Vector3(sign_value*.50,.53,0))
 		joints[side+"_arm"] = arm
 		block(arm, Vector3(0,-.16,0), Vector3(.25,.32,.28), appearance.shirt)
@@ -122,7 +124,7 @@ func build_actor(a: Dictionary, appearance: Dictionary) -> void:
 		var wrist := node_at(elbow,Vector3(0,-.23,0))
 		joints[side+"_wrist"] = wrist
 		block(wrist,Vector3(0,-.065,0),Vector3(.24,.13,.26),appearance.skin)
-		hands[side] = node_at(wrist, Vector3(0,-.09,-.14))
+		hands[side] = node_at(wrist, Vector3(0,-.09,0))
 		var leg := node_at(root, Vector3(sign_value*.18,.63,0))
 		joints[side+"_leg"] = leg
 		block(leg,Vector3(0,-.145,0),Vector3(.32,.29,.34),appearance.pants)
@@ -195,7 +197,7 @@ func load_shot(i: int) -> void:
 	for p in set_spec.objects + beat.objects:
 		var root := node_at(stage,v(p.position))
 		root.rotation_degrees = v(p.rotation_degrees)
-		props[p.object_id] = {"root":root}
+		props[p.object_id] = {"root":root,"spec":p}
 		set_prop_state(p.object_id,p.state)
 	for a in beat.actors:
 		for side in ["left","right"]:
@@ -254,6 +256,73 @@ func end_word(index: int) -> int:
 func active(spec: Dictionary) -> bool:
 	return frame >= start_word(int(spec.word_start)) and frame < end_word(int(spec.word_end))
 
+func note_issue(code: String, detail: String) -> void:
+	var key := str(beat.id)+":"+code+":"+detail
+	if not issues.has(key):
+		issues[key] = {"beat":beat.id,"code":code,"detail":detail,"first_frame":frame,"frames":0}
+	issues[key].frames += 1
+
+func event_progress(first: int, last: int) -> float:
+	var start := start_word(first)
+	var end := end_word(last)
+	return smoothstep(0.0,1.0,clampf(float(frame-start)/float(maxi(1,end-start-1)),0.0,1.0)) if end-start > 1 else 1.0
+
+func reach_arm(actor: Dictionary, event: Dictionary, weight: float) -> void:
+	var side: String = event.reach_hand
+	var shoulder: Node3D = actor.joints[side+"_arm"]
+	var elbow: Node3D = actor.joints[side+"_elbow"]
+	# Work in torso-local coordinates (body scale is handled by to_local).
+	var parent: Node3D = shoulder.get_parent()
+	var target := parent.to_local(v(event.reach_point))-shoulder.position
+	var distance := target.length()
+	if distance < .001:
+		note_issue("reach_singularity",str(event.actor_id)+":"+side)
+		return
+	var direction := target/distance
+	var d := clampf(distance,.025,.639)
+	var pole := v(event.get("reach_pole",[0,-1,0]))
+	var bend := pole-direction*pole.dot(direction)
+	if bend.length_squared() < .0001:
+		bend = Vector3.RIGHT-direction*direction.x
+	if bend.length_squared() < .0001:
+		bend = Vector3.FORWARD-direction*direction.z
+	bend = bend.normalized()
+	var upper_length := .32
+	var lower_length := .32
+	var along := (upper_length*upper_length-lower_length*lower_length+d*d)/(2.0*d)
+	var height := sqrt(maxf(0.0,upper_length*upper_length-along*along))
+	var elbow_point := direction*along+bend*height
+	var upper_direction := elbow_point.normalized()
+	var lower_direction := (direction*d-elbow_point).normalized()
+	var q1 := Quaternion(Vector3.DOWN,upper_direction)
+	var q2 := Quaternion(Vector3.DOWN,q1.inverse()*lower_direction)
+	shoulder.quaternion = shoulder.quaternion.slerp(q1,weight)
+	elbow.quaternion = elbow.quaternion.slerp(q2,weight)
+	if weight > .98 and absf(distance-d) > .06:
+		note_issue("unreachable_hand_target",str(event.actor_id)+":"+side)
+
+func check_composition() -> void:
+	# Cheap geometric diagnostics, not mesh collision or visibility proof.
+	var subject: String = beat.camera.subject_id
+	var target: Vector3
+	if actors.has(subject):
+		var root: Node3D = actors[subject].root
+		target = root.to_global(Vector3(0,1.15,0))
+	else:
+		target = props[subject].root.global_position
+	var viewport_size := get_viewport().get_visible_rect().size
+	var screen := camera.unproject_position(target)
+	if camera.is_position_behind(target) or screen.x < 0 or screen.y < 0 or screen.x > viewport_size.x or screen.y > viewport_size.y:
+		note_issue("subject_outside_frame",subject)
+	var ids := actors.keys()
+	for i in range(ids.size()):
+		for j in range(i+1,ids.size()):
+			var a: Node3D = actors[ids[i]].root
+			var b: Node3D = actors[ids[j]].root
+			var separation := a.global_position-b.global_position
+			if absf(separation.y) < 1.0 and Vector2(separation.x,separation.z).length() < .35*(a.scale.x+b.scale.x):
+				note_issue("possible_actor_overlap",str(ids[i])+":"+str(ids[j]))
+
 func draw_frame() -> void:
 	while current+1 < timeline.size() and frame >= int(timeline[current+1].start_frame):
 		current += 1
@@ -268,7 +337,7 @@ func draw_frame() -> void:
 	for event in beat.actions:
 		var start := start_word(int(event.word_start))
 		var end := maxi(start+1,end_word(int(event.word_end)))
-		var t := smoothstep(0.0,1.0,clampf(float(frame-start)/float(end-start),0.0,1.0))
+		var t := event_progress(int(event.word_start),int(event.word_end))
 		if frame < start:
 			continue
 		var actor: Dictionary = actors[event.actor_id]
@@ -293,12 +362,31 @@ func draw_frame() -> void:
 			root.rotation_degrees.y = lerp_angle(root.rotation.y,deg_to_rad(float(event.end_facing_degrees)),t)*180.0/PI
 		for joint in event.joints:
 			actor.joints[joint].rotation_degrees = actor.joints[joint].rotation_degrees.lerp(v(event.joints[joint]),t)
+		if event.get("reach_hand") != null:
+			reach_arm(actor,event,t)
+	# Moves use parent-local coordinates and explicit endpoints, with no guessed geometry.
+	for entry in props.values():
+		var prop: Node3D = entry.root
+		var has_transfer := false
+		for change in beat.hand_changes:
+			if change.object_id == entry.spec.object_id and frame >= start_word(int(change.word_index)):
+				has_transfer = true
+		if not has_transfer:
+			prop.position = v(entry.spec.position)
+			prop.rotation_degrees = v(entry.spec.rotation_degrees)
+	for move in beat.get("prop_moves",[]):
+		if frame >= start_word(int(move.word_start)):
+			var prop: Node3D = props[move.object_id].root
+			var weight := event_progress(int(move.word_start),int(move.word_end))
+			prop.position = prop.position.lerp(v(move.end_position),weight)
+			prop.rotation_degrees = prop.rotation_degrees.lerp(v(move.end_rotation_degrees),weight)
 	for change in beat.state_changes:
 		if frame == start_word(int(change.word_index)):
 			set_prop_state(change.object_id,change.state)
 	for change in beat.hand_changes:
 		if frame == start_word(int(change.word_index)):
 			var root: Node3D = props[change.object_id].root
+			var previous := root.global_position
 			var parent: Node3D = stage
 			if change.cast_id != null:
 				parent = actors[change.cast_id].hands[change.hand]
@@ -306,6 +394,8 @@ func draw_frame() -> void:
 				root.reparent(parent,false)
 			root.position = v(change.position)
 			root.rotation_degrees = v(change.rotation_degrees)
+			if previous.distance_to(root.global_position) > .18:
+				note_issue("handoff_jump",str(change.object_id))
 	for item in labels:
 		item.node.visible = active(item.spec)
 	for item in effects:
@@ -317,6 +407,7 @@ func draw_frame() -> void:
 	var direction := (target-camera.position).normalized()
 	var up := Vector3.FORWARD if absf(direction.dot(Vector3.UP)) > .999 else Vector3.UP
 	camera.look_at(target,up)
+	check_composition()
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -325,7 +416,8 @@ func _ready() -> void:
 		get_tree().quit(1)
 		set_process(false)
 		return
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+	payload_path = args[0]
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(payload_path))
 	if not parsed is Dictionary:
 		push_error("Invalid timeline JSON")
 		get_tree().quit(1)
@@ -339,3 +431,7 @@ func _process(_delta: float) -> void:
 		return
 	draw_frame()
 	frame += 1
+	if frame == int(timeline[-1].end_frame):
+		var report := FileAccess.open(payload_path.get_base_dir().path_join("godot-diagnostics.json"),FileAccess.WRITE)
+		if report:
+			report.store_string(JSON.stringify({"frames":frame,"issues":issues.values()},"  "))
