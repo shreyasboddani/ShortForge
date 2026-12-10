@@ -142,9 +142,25 @@ def align_words(text, transcript, length):
     return timings, 'whisper'
 
 
+_ONES = ('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen '
+         'sixteen seventeen eighteen nineteen').split()
+_TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()
+
+
+def spell_number(n):
+    """Spell 0-999 the way the scripts write numbers, so Whisper's "5" matches "five"."""
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10 - 2] + ('' if n % 10 == 0 else _ONES[n % 10])
+    return _ONES[n // 100] + 'hundred' + ('' if n % 100 == 0 else spell_number(n % 100))
+
+
 def align_strict(text, transcript, length):
     """Map measured word spans without inventing any interior boundaries."""
-    clean = lambda s: re.sub(r'\W', '', s.casefold())
+    def clean(word):
+        word = re.sub(r'\W', '', word.casefold())
+        return spell_number(int(word)) if word.isdigit() and len(word) <= 3 else word
     source = text.split()
     observed = [(clean(w), float(a), float(b)) for w, a, b in transcript if clean(w)]
     result = []
@@ -170,7 +186,8 @@ def align_strict(text, transcript, length):
             raise ValueError(f'Empty measured interval for {token!r}')
         result.append([token,start,end])
     if j != len(observed):
-        raise ValueError(f'Unexpected extra aligned speech in {text!r}')
+        extra = ' '.join(word for word, _, _ in observed[j:])
+        raise ValueError(f'Unexpected extra aligned speech {extra!r} in {text!r}')
     return result, 'whisper'
 
 
@@ -378,17 +395,25 @@ class Voice:
         if self.aligner:
             indices = np.arange(round(len(raw) * 16000 / RATE)) * (RATE / 16000)
             speech_16k = np.interp(indices, np.arange(len(raw)), raw).astype(np.float32)
-            # Strict mode aligns known text: prime Whisper with it so short words ("reach") are not
-            # misheard ("read"). align_strict still rejects any missing, extra or different word.
-            segments, _ = self.aligner.transcribe(speech_16k, language='en', beam_size=2,
-                                                  word_timestamps=True, condition_on_previous_text=False,
-                                                  initial_prompt=shot.text if require_exact_alignment else None)
-            transcript = [(word.word.strip(), word.start, word.end)
-                          for part in segments for word in (part.words or [])]
+            def listen(prompt=None):
+                segments, _ = self.aligner.transcribe(speech_16k, language='en', beam_size=2,
+                                                      word_timestamps=True, condition_on_previous_text=False,
+                                                      initial_prompt=prompt)
+                return [(word.word.strip(), word.start, word.end)
+                        for part in segments for word in (part.words or [])]
+            transcript = listen()
         if require_exact_alignment:
             if not self.aligner:
                 raise ValueError('Strict rendering needs the installed local Whisper alignment model.')
-            words, timing = align_strict(shot.text, transcript, len(raw) / RATE)
+            try:
+                words, timing = align_strict(shot.text, transcript, len(raw) / RATE)
+            except ValueError as plain_error:
+                # Plain listening can mishear short words ("reach" as "read"); retry once primed with the
+                # known line. align_strict still rejects any missing, extra or different word.
+                try:
+                    words, timing = align_strict(shot.text, listen(shot.text), len(raw) / RATE)
+                except ValueError as primed_error:
+                    raise ValueError(f'{plain_error} | primed retry: {primed_error}') from None
         else:
             words, timing = align_words(shot.text, transcript, len(raw) / RATE)
         lead = .05 if first else .03

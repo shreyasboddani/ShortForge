@@ -108,6 +108,13 @@ class ManifestTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             align_strict('lunch box',[('lunchbox',0,.4)],.5)
 
+    def test_measured_alignment_accepts_spoken_digits(self):
+        from sound import align_strict
+        words, _ = align_strict('My five, his twenty-one.', [('My',0,.2),('5,',.2,.4),('his',.4,.6),('21.',.6,.9)], 1.)
+        self.assertEqual([w[0] for w in words], ['My','five,','his','twenty-one.'])
+        with self.assertRaises(ValueError):
+            align_strict('My five', [('My',0,.2),('6',.2,.4)], .5)
+
     def test_reach_requires_explicit_point(self):
         self.reject(lambda d: d['beats'][1]['actions'][0].update(reach_point=None))
 
