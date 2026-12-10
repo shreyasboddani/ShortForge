@@ -1,0 +1,65 @@
+{
+  "audio_seconds": 3.2,
+  "words": [
+    {
+      "text": "I",
+      "start": 0,
+      "end": 0.2
+    },
+    {
+      "text": "see",
+      "start": 0.25,
+      "end": 0.45
+    },
+    {
+      "text": "a",
+      "start": 0.5,
+      "end": 0.7
+    },
+    {
+      "text": "note",
+      "start": 0.75,
+      "end": 0.95
+    },
+    {
+      "text": "on",
+      "start": 1,
+      "end": 1.2
+    },
+    {
+      "text": "my",
+      "start": 1.25,
+      "end": 1.45
+    },
+    {
+      "text": "porch.",
+      "start": 1.5,
+      "end": 1.7
+    },
+    {
+      "text": "I",
+      "start": 1.75,
+      "end": 1.95
+    },
+    {
+      "text": "reach",
+      "start": 2,
+      "end": 2.2
+    },
+    {
+      "text": "for",
+      "start": 2.25,
+      "end": 2.45
+    },
+    {
+      "text": "the",
+      "start": 2.5,
+      "end": 2.7
+    },
+    {
+      "text": "note.",
+      "start": 2.75,
+      "end": 2.95
+    }
+  ]
+}

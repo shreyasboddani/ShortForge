@@ -1,0 +1,16 @@
+; Isolated renderer spike. Production Blender remains unchanged.
+config_version=5
+
+[application]
+config/name="ShortForge Manifest Preview"
+run/main_scene="res://main.tscn"
+
+[display]
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=432
+window/size/window_height_override=768
+window/stretch/mode="viewport"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
