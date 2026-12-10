@@ -24,6 +24,7 @@ class Piece(Strict):
     metallic: Annotated[float, Field(ge=0, le=1)] = 0.0
     emission: Annotated[float, Field(ge=0, le=4)] = 0.0
     asset_id: ID | None = None
+    solid: bool = False
 
     @model_validator(mode='after')
     def positive(self):

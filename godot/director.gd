@@ -502,6 +502,12 @@ func draw_frame() -> void:
 	animate_mouth()
 	check_composition()
 
+func _exit_tree() -> void:
+	for scene in asset_scenes.values():
+		if is_instance_valid(scene):
+			scene.free()
+	asset_scenes.clear()
+
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() != 1 or not FileAccess.file_exists(args[0]):

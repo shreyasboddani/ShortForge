@@ -161,6 +161,12 @@ def ids_for_shot(manifest,beat):
     return {p.asset_id for group in groups for p in group if p.asset_id is not None}
 
 
+def prompt_inventory(root=None, limit=100):
+    entries=read_registry(root)
+    return [{'id':key,'tags':entry.get('tags',[]),'license':entry.get('license')}
+            for key,entry in sorted(entries.items())[:limit] if entry.get('license')=='CC0-1.0']
+
+
 def search_local(query,root=None):
     terms=set(re.findall(r'[a-z0-9]+',query.lower()))
     scored=[]

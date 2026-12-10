@@ -52,6 +52,10 @@ def write_sync_report(manifest, timelines, folder):
     rows = []
     for beat, timeline in zip(manifest.beats, timelines):
         timed = timed_shot(beat, timeline)
+        # Preflight all routes and registered assets before any GPU shots start.
+        plan = prepare_motion(manifest, timed)
+        mouth = compile_mouth(timed, timeline.get('energy'))
+        registered_assets = resolve(ids_for_shot(manifest,beat))
         rows.append(dict(id=beat.id, line=beat.text, start_frame=offset,
                          end_frame=offset + timed.end_frame, set=beat.set_id,
                          words=[{'text': w.text, 'start': round(w.start + offset / 30, 4),
@@ -60,7 +64,11 @@ def write_sync_report(manifest, timelines, folder):
                                    'target': a.target_id,
                                    'frames': [offset + f for f in timed.event_frames(a.word_start, a.word_end)]}
                                   for a in beat.actions],
-                         expected=beat.model_dump(mode='json')))
+                         expected=beat.model_dump(mode='json'),
+                         motion_plan={k: {'start_frame': offset+v['start'], 'frames': len(v['frames'])} for k,v in plan.items()},
+                         lip_sync={'mode': 'word-aligned approximate visemes + measured voice energy',
+                                   'speakers': list(mouth), 'active_frames': {k: sum(bool(c[2]) for c in cues) for k,cues in mouth.items()}},
+                         assets={k: {'sha256': v['sha256'], 'license': v['license'], 'source': v['source']} for k,v in registered_assets.items()}))
         offset += timed.end_frame
     save_json(folder / 'sync-report.json', {'fps': 30, 'total_frames': offset,
                                            'shots': rows, 'visual_accuracy': None,

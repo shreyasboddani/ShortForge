@@ -349,7 +349,14 @@
       },
       "labels": [],
       "effects": [],
-      "state_changes": []
+      "state_changes": [],
+      "speech": [
+        {
+          "cast_id": "mira",
+          "word_start": 0,
+          "word_end": 4
+        }
+      ]
     }
   ]
 }

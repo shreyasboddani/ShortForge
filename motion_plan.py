@@ -4,7 +4,7 @@ Route on the horizontal plane around declared solid boxes and conservative
 character footprints. A fixed, explicit destination never changes. Unsatisfiable
 routes fail rather than walking through walls. This is not a physics simulator.
 """
-from math import atan2, degrees, hypot, pi, sin, cos, ceil, sqrt
+from math import atan2, degrees, radians, hypot, pi, sin, cos, ceil, sqrt
 from heapq import heappop, heappush
 
 
@@ -142,6 +142,27 @@ def gait(path, origin, destination, start_yaw, end_yaw, follow_heading, count, s
             for i,(p,yaw) in enumerate(roots)]
 
 
+def _solid_rect(piece, radius, floor_y, actor_height):
+    """Conservative rotation-independent horizontal footprint for solid geometry.
+
+    Use explicit collision_boxes for tighter bounds. A marked piece is enclosed
+    in its bounding sphere so arbitrary Euler rotations cannot understate it.
+    Unmarked decorative/floor geometry is intentionally nonblocking.
+    """
+    if not piece.solid:
+        return None
+    if piece.shape=='asset':
+        raise ValueError('solid external asset requires explicit collision_boxes; native bounds are not known')
+    half=[v/2 for v in piece.size]
+    x,y,z=piece.position
+    if any(abs(v)>1e-7 for v in piece.rotation_degrees):
+        extent=sqrt(sum(v*v for v in half))
+        half=[extent,extent,extent]
+    if y+half[1]<=floor_y+.08 or y-half[1]>=floor_y+actor_height:
+        return None
+    return (x-half[0]-radius,z-half[2]-radius,x+half[0]+radius,z+half[2]+radius)
+
+
 def prepare_motion(manifest,timed):
     """Compile per-action frame tables. Other actors are conservatively obstacles.
 
@@ -170,6 +191,10 @@ def prepare_motion(manifest,timed):
             radius=.54*scale+.045
             rects=[]
             if action.avoid_collisions:
+                for piece in scene.pieces:
+                    rect=_solid_rect(piece,radius,origin[1],1.95*scale)
+                    if rect is not None:
+                        rects.append(rect)
                 for box in scene.collision_boxes:
                     if box.maximum[1] > origin[1]+.08 and box.minimum[1] < origin[1]+1.95*scale:
                         rects.append((box.minimum[0]-radius,box.minimum[2]-radius,box.maximum[0]+radius,box.maximum[2]+radius))
@@ -195,6 +220,7 @@ def prepare_motion(manifest,timed):
         if action.end_position is not None:
             origins[actor]=list(action.end_position)
     # Test actual root trajectories on the frame grid, including authored pose moves.
+    previous = None
     for frame in range(timed.start_frame,timed.end_frame):
         positions={a.cast_id:list(a.position) for a in beat.actors}
         for i,action in enumerate(beat.actions):
@@ -210,6 +236,19 @@ def prepare_motion(manifest,timed):
         for i,a in enumerate(beat.actors):
             for b in beat.actors[i+1:]:
                 p,q=positions[a.cast_id],positions[b.cast_id]
-                if abs(p[1]-q[1])<.8 and hypot(p[0]-q[0],p[2]-q[2])<.43*(scales[a.cast_id]+scales[b.cast_id]):
+                if abs(p[1]-q[1])>=.8:
+                    continue
+                separation=(p[0]-q[0],p[2]-q[2])
+                distance=hypot(*separation)
+                if previous is not None:
+                    ap,bp=previous[a.cast_id],previous[b.cast_id]
+                    start=(ap[0]-bp[0],ap[2]-bp[2])
+                    delta=(separation[0]-start[0],separation[1]-start[1])
+                    norm=delta[0]**2+delta[1]**2
+                    t=max(0.,min(1.,-(start[0]*delta[0]+start[1]*delta[1])/norm)) if norm else 0.
+                    if abs(ap[1]-bp[1])<.8:
+                        distance=min(distance,hypot(start[0]+t*delta[0],start[1]+t*delta[1]))
+                if distance<.43*(scales[a.cast_id]+scales[b.cast_id]):
                     raise ValueError(f'{beat.id}: unresolved character collision {a.cast_id}/{b.cast_id} at frame {frame}; author a clear route or separate the actions')
+        previous=positions
     return plans

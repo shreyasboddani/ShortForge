@@ -541,7 +541,14 @@
       "state_changes": [],
       "hand_changes": [],
       "prop_moves": [],
-      "retry_camera": null
+      "retry_camera": null,
+      "speech": [
+        {
+          "cast_id": "mira",
+          "word_start": 0,
+          "word_end": 4
+        }
+      ]
     },
     {
       "id": "label",
