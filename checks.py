@@ -448,6 +448,16 @@ class ManifestVision(BaseModel):
     observed: str
 
 
+def manifest_geometry_status(diagnostics):
+    """Deterministic findings cannot be overruled by a sampled vision model."""
+    if diagnostics is None:
+        return 'uncertain', False
+    codes={str(item.get('code','')) for item in diagnostics.get('issues',[])}
+    framing=any(code.startswith('framing_') or code=='subject_outside_frame' for code in codes)
+    contact=bool(codes & {'hand_contact_error','unreachable_hand_target','foot_ik_unreachable','foot_contact_error'})
+    return ('fail' if framing or contact else 'pass'), framing
+
+
 def check_manifest_stills(manifest, folder, limits, say=print):
     """Inspect each shot, sampling action/label/state events as well as the midpoint.
 
@@ -462,6 +472,12 @@ def check_manifest_stills(manifest, folder, limits, say=print):
     report = read_json(path)
     retry = []
     rows = []
+    diagnostics=[]
+    for i,beat in enumerate(manifest.beats):
+        file=folder/f'shot-{i+1:02}'/'strict-diagnostics.json'
+        diag=read_json(file) if file.is_file() else None
+        diagnostics.append(diag)
+        report['shots'][i]['geometry_review']=dict(status=manifest_geometry_status(diag)[0],diagnostics=diag)
     try:
         inventory = ollama('/api/tags', timeout=min(10, limits.check())).get('models', [])
         if ART_MODEL not in {item.get('name') for item in inventory}:
@@ -470,10 +486,13 @@ def check_manifest_stills(manifest, folder, limits, say=print):
             raise ValueError(f'{ART_MODEL} does not report vision capability')
     except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
         limits.check()
-        for row in report['shots']:
-            row['visual_review'] = {'id': row['id'], 'status': 'uncertain', 'samples': [], 'reason': str(error)[:250]}
-        report.update(visual_accuracy=0.0, passed_shots=0, failed_shots=0,
-                      uncertain_shots=len(report['shots']), status='vision unavailable; zero verified shots')
+        for i,row in enumerate(report['shots']):
+            status,reframe=manifest_geometry_status(diagnostics[i])
+            row['visual_review'] = {'id': row['id'], 'status': 'fail' if status=='fail' else 'uncertain', 'samples': [], 'reason': str(error)[:250]}
+            if reframe and manifest.beats[i].retry_camera:retry.append(i)
+        failed=sum(row['visual_review']['status']=='fail' for row in report['shots'])
+        report.update(visual_accuracy=0.0, passed_shots=0, failed_shots=failed,
+                      uncertain_shots=len(report['shots'])-failed, status='vision unavailable; zero verified shots')
         save_json(path, report)
         return report, retry
     cast = {a.id: a for a in manifest.cast}
@@ -484,9 +503,14 @@ def check_manifest_stills(manifest, folder, limits, say=print):
         part = folder / f'shot-{i + 1:02}'
         timed = timed_shot(beat, read_json(part / 'stage.json')['sound'])
         samples = {max(0, timed.end_frame // 2)}
+        # Camera travel and a moving action need endpoints, not just one still.
+        if beat.camera.end_position is not None or beat.camera.end_look_at is not None:
+            samples.update((0,timed.end_frame-1))
         for event in [*beat.actions, *beat.labels, *beat.effects, *beat.prop_moves]:
             start, end = timed.event_frames(event.word_start, event.word_end)
             samples.add(min(timed.end_frame - 1, (start + max(start, end - 1)) // 2))
+            if event in beat.actions or event in beat.prop_moves:
+                samples.add(end-1)
         for event in [*beat.state_changes, *beat.hand_changes]:
             start, _ = timed.event_frames(event.word_index, event.word_index)
             samples.add(min(timed.end_frame - 1, start))
@@ -499,6 +523,11 @@ def check_manifest_stills(manifest, folder, limits, say=print):
             expected_actors = [dict(name=cast[a.cast_id].name, id=a.cast_id, shirt=cast[a.cast_id].shirt,
                                     pants=cast[a.cast_id].pants, skin=cast[a.cast_id].skin,
                                     expression=a.expression) for a in beat.actors]
+            owners={prop:{'cast_id':a.cast_id,'hand':side} for a in beat.actors for side,prop in (('left',a.left_hand),('right',a.right_hand)) if prop is not None}
+            for change in beat.hand_changes:
+                if timed.event_frames(change.word_index,change.word_index)[0]<=frame:
+                    owners.pop(change.object_id,None)
+                    if change.cast_id is not None:owners[change.object_id]={'cast_id':change.cast_id,'hand':change.hand}
             expected_props = []
             for placement in scenes[beat.set_id].objects + beat.objects:
                 state = placement.state
@@ -506,11 +535,11 @@ def check_manifest_stills(manifest, folder, limits, say=print):
                     if change.object_id == placement.object_id and timed.event_frames(change.word_index, change.word_index)[0] <= frame:
                         state = change.state
                 expected_props.append(dict(id=placement.object_id, description=props[placement.object_id].description,
-                                           state=state, colors=[p.color for p in props[placement.object_id].states[state]]))
+                                           state=state, held_by=owners.get(placement.object_id), colors=[p.color for p in props[placement.object_id].states[state]]))
             expected = dict(line=beat.text, place=scenes[beat.set_id].place, layout=scenes[beat.set_id].layout,
                             actors=expected_actors, props=expected_props, labels=expected_labels,
                             camera=beat.camera.model_dump(mode='json'),
-                            active_actions=[a.description for a in beat.actions
+                            active_actions=[{'actor_id':a.actor_id,'target_id':a.target_id,'description':a.description} for a in beat.actions
                                             if timed.event_frames(a.word_start, a.word_end)[0] <= frame
                                             < timed.event_frames(a.word_start, a.word_end)[1]])
             try:
@@ -523,7 +552,7 @@ def check_manifest_stills(manifest, folder, limits, say=print):
                     'keep_alive': '2m', 'options': {'num_ctx': 4096, 'num_predict': 300, 'temperature': 0},
                     'messages': [{'role': 'system', 'content': 'Compare one rendered still with its authored shot. '
                         'Check the place, cast identities by colors and count, visible props, exact active labels '
-                        '(including no unexpected label), and visible phase of action. Do not assume hidden objects '
+                        '(including no unexpected label), which specific actor/hand holds each required prop, and visible phase of action. Do not assume hidden objects '
                         'or infer motion from a still. Use uncertain when not assessable; report what is actually '
                         'visible. A blocked or badly cropped subject is a failure. For an insert, do not require '
                         'off-camera actors, but do require the named subject.'},
@@ -539,7 +568,10 @@ def check_manifest_stills(manifest, folder, limits, say=print):
             results.append({'frame': frame + 1, 'status': status, **result})
         status = ('fail' if any(s['status'] == 'fail' for s in results)
                   else 'uncertain' if any(s['status'] == 'uncertain' for s in results) else 'pass')
-        if status == 'fail' and beat.retry_camera and any(s['view_blocked'] or s.get('cast_match') == 'fail' or s.get('props_match') == 'fail' for s in results):
+        geometry_status,reframe=manifest_geometry_status(diagnostics[i])
+        if geometry_status=='fail':status='fail'
+        elif geometry_status=='uncertain' and status=='pass':status='uncertain'
+        if status == 'fail' and beat.retry_camera and (reframe or any(s['view_blocked'] or s.get('cast_match') == 'fail' or s.get('props_match') == 'fail' for s in results)):
             retry.append(i)
         rows.append({'id': beat.id, 'status': status, 'samples': results})
         report['shots'][i]['visual_review'] = rows[-1]
@@ -548,6 +580,6 @@ def check_manifest_stills(manifest, folder, limits, say=print):
     failed = sum(r['status'] == 'fail' for r in rows)
     report.update(visual_accuracy=round(passed / len(rows) * 100, 2),
                   passed_shots=passed, failed_shots=failed, uncertain_shots=len(rows) - passed - failed,
-                  status='sampled local vision review; manual motion review required')
+                  status='sampled local vision and deterministic geometry review; manual motion review required')
     save_json(path, report)
     return report, retry

@@ -250,6 +250,20 @@ def framing_points(beat,actors,props,labels,frame,active):
             eyes=a['rig'][3]
             result['eyes:'+id]=[p for eye in eyes for p in mesh_points(eye)]
             result['face:'+id]=[p for obj in a['head_meshes'] for p in mesh_points(obj)]
+            hands=set()
+            actor=a['spec']
+            for side in ('left','right'):
+                if actor[side+'_hand'] is not None:hands.add(side)
+            for event in beat['actions']:
+                if event['actor_id']!=id:continue
+                if event['reach_hand'] is not None:hands.add(event['reach_hand'])
+                for side in ('left','right'):
+                    if any(key.startswith(side+'_') and key.split('_',1)[1] in ('arm','elbow','wrist') for key in event['joints']):hands.add(side)
+            for change in beat['hand_changes']:
+                if change['cast_id']==id:hands.add(change['hand'])
+            if kind not in ('insert','pov'):
+                for side in sorted(hands):
+                    result['hand:'+id+':'+side]=[p for obj in visible_meshes(a['hands'][side]) for p in mesh_points(obj)]
             if kind=='wide':
                 result['body:'+id]=[p for obj in visible_meshes(a['root']) for p in mesh_points(obj)]
         elif id in props:
@@ -429,7 +443,10 @@ def main(job):
         cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
         bpy.context.view_layer.update()
         for text,item in labels:
-            text.location=actors[item['cast_id']]['root'].matrix_world@Vector((0,0,2.04))
+            actor=actors[item['cast_id']]
+            head=actor['joints']['head']
+            top=max((p.z for obj in visible_meshes(head) for p in mesh_points(obj)),default=head.matrix_world.translation.z)
+            text.location=Vector((head.matrix_world.translation.x,head.matrix_world.translation.y,top+.19))
             text.rotation_euler=cam.rotation_euler;text.hide_render=not active(item,frame)
         for node,item in effects:hide_tree(node,not active(item,frame))
         bpy.context.view_layer.update()

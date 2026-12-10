@@ -34,3 +34,7 @@ After stopping the editor preview, generate a native R15 rig in the disposable l
 ## Capture and next step
 
 Use the official Studio MCP screenshot/capture tools where available, or a user-controlled local recording of only the disposable viewport. Verify clean portrait 1080x1920, constant 30fps, no UI or personal data, correct frame timing. No automated capture adapter has been built or verified yet. Do not queue Studio jobs or publish. Report native avatar/animation appearance, asset permissions, any API/plugin error, output duration, frame rate, drops and whether clean portrait capture works. If viable, integrate an explicit native animation director and validated capture/export adapter in a follow-up; if not, focus on strict Blender.
+
+## Follow-up controls
+
+The dock now offers Inspect exact shot/frame (one-based shot, zero-based local frame) for a frozen pose and MCP visual review. The Play path reports expected timeline time, elapsed playback time excluding scene construction, scene construction time and late callbacks. These are not measured capture FPS. Default root Baseplate and SpawnLocation visibility is temporarily suppressed and restored on Stop; Studio editor grid and gizmos must still be disabled through Studio UI. The shared fixture's authored camera FOV is used in Studio; Blender's optional whole-shot fit is not implemented in Studio. Do not infer a 1080x1920 export capability from a viewport JPEG.

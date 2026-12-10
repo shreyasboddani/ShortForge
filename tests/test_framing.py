@@ -17,5 +17,12 @@ class FramingTests(unittest.TestCase):
     def test_behind_camera_cannot_be_fixed_by_fov(self):
         self.assertIsNone(required_fov([(.5,.5,-1)],45))
 
+    def test_geometry_failure_cannot_be_overruled(self):
+        from checks import manifest_geometry_status
+        self.assertEqual(manifest_geometry_status({'issues':[{'code':'framing_eyes'}]}),('fail',True))
+        self.assertEqual(manifest_geometry_status({'issues':[{'code':'hand_contact_error'}]}),('fail',False))
+        self.assertEqual(manifest_geometry_status(None),('uncertain',False))
+        self.assertEqual(manifest_geometry_status({'issues':[]}),('pass',False))
+
     def test_no_unnecessary_widening(self):
         self.assertEqual(required_fov([(.4,.6,2)],45),45)

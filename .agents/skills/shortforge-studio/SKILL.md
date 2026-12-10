@@ -330,3 +330,5 @@ changing anything in `blender/` instead of waiting on a full render.
 ## Native Blender strict route and Studio preview
 
 Godot was rejected for visual quality and removed. Strict cloud schema v2 compiles to Episode v3; `render_backend.py` and `blender/strict.py` reuse the established detailed Blender rig and explicit native kit. Preserve legacy jobs. Use `scripts/validate_renderers.ps1` and `docs/LOCAL_RENDER_AGENT.md`; fix demonstrated failures only. Studio preview is isolated in `roblox_preview.py` and `roblox/`; see `docs/ROBLOX_STUDIO_PREVIEW.md`. No publishing, no unattended Studio assumption, no Godot installation.
+
+Latest validation: c6ab6cc had 140 tests pass locally; subsequent strict Blender framing/lighting/dressing changes still require local full-HD stills and short motion/voice/vision gates. Inspect face, hand, prop and label projections; do not disable framing gate. Studio has exact-frame inspection and callback timing, not verified video export. See docs/LOCAL_RENDER_AGENT.md.

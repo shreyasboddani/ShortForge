@@ -19,6 +19,7 @@ def main():
     mode.add_argument('--voice',action='store_true')
     p.add_argument('--vision',action='store_true')
     p.add_argument('--stills',action='store_true',help='One representative frame per beat, geometry only')
+    p.add_argument('--require-framing',action='store_true',help='Fail when any required face, hand, prop or label leaves frame')
     p.add_argument('--preset',choices=('preview','fast','balanced','premium'),default='preview')
     args=p.parse_args()
     if args.stills and args.voice:p.error('--stills requires --timing')
@@ -39,6 +40,7 @@ def main():
     width,height,samples=PRESETS[args.preset]
     all_frames=out/'frames';all_frames.mkdir()
     current=1
+    failures=[]
     for i,b in enumerate(timed):
         folder=out/f'shot-{i+1:02}';folder.mkdir()
         count=b.end_frame-b.start_frame
@@ -48,11 +50,17 @@ def main():
                  'samples':samples,'start':pick if args.stills else 1,'end':pick if args.stills else count,'output':str(folder)}
         job=folder/'job.json';save_json(job,payload)
         command([tool('blender'),*gpu_args(),'-b','-t','8','--python-exit-code','1','-P',ROOT/'blender/strict.py','--',job],limits,logfile=folder/'render.log')
+        diagnostics=json.loads((folder/'strict-diagnostics.json').read_text(encoding='utf-8'))
+        if args.require_framing:
+            failures.extend(f"{b.beat.id}: {issue['code']} {issue['detail']}" for issue in diagnostics['issues'] if issue['code'].startswith('framing_'))
         frames=sorted(folder.glob('frame-*.jpg'))
         if len(frames)!=(1 if args.stills else count):raise RuntimeError(f'Wrong frame count: {folder}')
         for image in frames:
             shutil.copyfile(image,all_frames/f'frame-{current:04}.jpg');current+=1
         print(folder,flush=True)
+    if failures:
+        print(all_frames)
+        raise RuntimeError('Framing gate failed: '+'; '.join(failures))
     if args.stills:
         print(all_frames);return
     command([tool('ffmpeg'),'-hide_banner','-v','error','-framerate','30','-i',all_frames/'frame-%04d.jpg',

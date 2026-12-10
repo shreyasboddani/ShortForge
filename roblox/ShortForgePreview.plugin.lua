@@ -6,7 +6,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local toolbar = plugin:CreateToolbar("ShortForge")
 local open = toolbar:CreateButton("Preview", "Open disposable ShortForge cinematic preview", "")
 local widget = plugin:CreateDockWidgetPluginGui("ShortForgePreview", DockWidgetPluginGuiInfo.new(
-	Enum.InitialDockState.Right, false, false, 340, 270, 280, 240))
+	Enum.InitialDockState.Right, false, false, 340, 395, 280, 350))
 widget.Title = "ShortForge R15 Preview"
 local layout = Instance.new("UIListLayout", widget)
 layout.Padding = UDim.new(0, 7)
@@ -24,6 +24,13 @@ token.PlaceholderText = "Paste one-session token"
 token.ClearTextOnFocus = false
 local play = field("TextButton", "Load and play preview", 36)
 local stop = field("TextButton", "Stop / clean preview", 32)
+local shotIndex=field("TextBox", "1", 26)
+shotIndex.PlaceholderText="Shot number (one-based)"
+shotIndex.ClearTextOnFocus=false
+local frameIndex=field("TextBox", "0", 26)
+frameIndex.PlaceholderText="Frame in shot (zero-based)"
+frameIndex.ClearTextOnFocus=false
+local inspect=field("TextButton", "Inspect exact shot/frame", 32)
 local status = field("TextLabel", "Use a new, empty, unsaved local place.", 90)
 status.TextWrapped = true
 open.Click:Connect(function() widget.Enabled = not widget.Enabled end)
@@ -34,6 +41,7 @@ local cameraBefore = nil
 local cameraTypeBefore = nil
 local fovBefore = nil
 local avatarTemplates = {}
+local hiddenTemplate={}
 local lightBefore = nil
 local generation = 0
 local STUDS = 3
@@ -45,6 +53,19 @@ local function rgb(s) return Color3.fromRGB(tonumber(s:sub(2,3),16),tonumber(s:s
 local function mix(a,b,t) return {a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t} end
 local function ease(t) t=math.clamp(t,0,1);return t*t*(3-2*t) end
 
+local function hideTemplate()
+	-- Only default root template objects in the disposable local place, never arbitrary scenery.
+	for _,obj in ipairs(workspace:GetChildren()) do
+		if (obj.Name=="Baseplate" and obj:IsA("BasePart")) or (obj.Name=="SpawnLocation" and obj:IsA("SpawnLocation")) then
+			for _,part in ipairs({obj,table.unpack(obj:GetDescendants())}) do
+				if part:IsA("BasePart") or part:IsA("Decal") or part:IsA("Texture") then
+					hiddenTemplate[part]=part.Transparency;part.Transparency=1
+				end
+			end
+		end
+	end
+end
+
 local function clean()
 	generation += 1
 	running = false
@@ -52,6 +73,8 @@ local function clean()
 	local cam=workspace.CurrentCamera
 	if cam and cameraBefore then cam.CFrame=cameraBefore;cam.CameraType=cameraTypeBefore;cam.FieldOfView=fovBefore end
 	cameraBefore=nil
+	for obj,value in pairs(hiddenTemplate) do if obj.Parent then obj.Transparency=value end end
+	hiddenTemplate={}
 	for _,model in pairs(avatarTemplates) do model:Destroy() end
 	avatarTemplates={}
 	if lightBefore then
@@ -290,7 +313,7 @@ local function renderFrame(shot,frame)
 	cam.CameraType=Enum.CameraType.Scriptable;cam.FieldOfView=c.fov_degrees;cam.CFrame=CFrame.lookAt(vec(pos),vec(look))
 end
 
-play.MouseButton1Click:Connect(function()
+local function runPreview(singleFrame)
 	if running then return end
 	local ok,err=pcall(function()
 		assert(game.PlaceId==0,"Open a new unsaved local place; do not run in a published place.")
@@ -305,6 +328,7 @@ play.MouseButton1Click:Connect(function()
 		local cam=workspace.CurrentCamera;assert(cam,"No Studio camera")
 		cameraBefore=cam.CFrame;cameraTypeBefore=cam.CameraType;fovBefore=cam.FieldOfView
 		lightBefore={Lighting.Ambient,Lighting.OutdoorAmbient,Lighting.Brightness,Lighting.ClockTime}
+		hideTemplate()
 		running=true;generation+=1;local mine=generation
 		for _,a in ipairs(bundle.manifest.cast) do
 			status.Text="Preloading R15 avatar: "..a.name
@@ -312,20 +336,41 @@ play.MouseButton1Click:Connect(function()
 			if not running or mine~=generation then model:Destroy();return end
 			avatarTemplates[a.id]=model
 		end
+		if singleFrame then
+			local number=tonumber(shotIndex.Text);local index=tonumber(frameIndex.Text)
+			assert(number and number%1==0 and bundle.timeline[number],"Invalid one-based shot number")
+			local timed=bundle.timeline[number]
+			assert(index and index%1==0 and index>=0 and index<timed.end_frame-timed.start_frame,"Invalid zero-based local frame")
+			local shot=buildShot(bundle,timed)
+			renderFrame(shot,timed.start_frame+index)
+			running=false
+			status.Text=string.format("Frozen shot %d / frame %d. Actual viewport size is not controlled.",number,index)
+			return
+		end
+		local expectedTotal=0;local actualTotal=0;local lateFrames=0;local buildTotal=0
 		for _,timed in ipairs(bundle.timeline) do
 			if not running or mine~=generation then break end
 			status.Text="Loading real R15 avatars: "..timed.beat.id
-			local shot=buildShot(bundle,timed)
+			local buildStart=os.clock();local shot=buildShot(bundle,timed);buildTotal+=os.clock()-buildStart
 			local begin=os.clock()
 			for frame=timed.start_frame,timed.end_frame-1 do
 				if not running or mine~=generation then break end
 				renderFrame(shot,frame)
 				status.Text=timed.beat.text.."\nPreview only; timing not capture-verified."
 				local waitFor=begin+(frame-timed.start_frame+1)/30-os.clock()
+				if waitFor<0 then lateFrames+=1 end
 				task.wait(math.max(0,waitFor))
 			end
+			expectedTotal+=(timed.end_frame-timed.start_frame)/30
+			actualTotal+=os.clock()-begin
 		end
-		if mine==generation then running=false;status.Text="Preview finished. Stop to remove objects. Native R15 look test only." end
+		if mine==generation then
+			running=false
+			status.Text=string.format("Preview: %.2fs expected / %.2fs playback, %.2fs build, %d late callbacks. Not capture FPS.",expectedTotal,actualTotal,buildTotal,lateFrames)
+			print("ShortForge timing: "..status.Text)
+		end
 	end)
 	if not ok then clean();status.Text=tostring(err);warn(err) end
-end)
+end
+play.MouseButton1Click:Connect(function() runPreview(false) end)
+inspect.MouseButton1Click:Connect(function() runPreview(true) end)

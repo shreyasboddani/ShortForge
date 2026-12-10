@@ -442,12 +442,16 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
     if episode.staging is not None:
         report['render_backend'] = 'blender_strict'
         geometric_issues = []
-        for part in parts:
+        sync=read_json(folder/'sync-report.json')
+        for i,part in enumerate(parts):
             path = part / 'strict-diagnostics.json'
-            if path.is_file():
-                geometric_issues.extend(read_json(path).get('issues', []))
+            diagnostics=read_json(path) if path.is_file() else None
+            sync['shots'][i]['geometry_diagnostics']=diagnostics
+            if diagnostics is not None:
+                geometric_issues.extend(dict(issue,shot=part.name,beat=episode.staging.beats[i].id) for issue in diagnostics.get('issues', []))
             else:
                 geometric_issues.append({'code': 'missing_diagnostics', 'shot': part.name})
+        save_json(folder/'sync-report.json',sync)
         report['strict_geometry_warnings'] = geometric_issues
         if geometric_issues:
             report['warnings'].append(f'{len(geometric_issues)} geometric warnings: check QA and rendered motion.')

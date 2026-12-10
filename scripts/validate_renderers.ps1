@@ -27,7 +27,7 @@ try {
     $env:SHORTFORGE_CLOUD_SCHEMA = 'legacy'
     Gate 'unit-tests' @('-m','unittest','discover','-s','tests')
     $env:SHORTFORGE_HOME = $Data
-    Gate 'native-blender-stills' @('render_spike.py','tests/fixtures/manifest-v2-porch.json','--timing','tests/fixtures/manifest-v2-porch-timing.json','--stills','--preset',$Preset)
+    Gate 'native-blender-stills' @('render_spike.py','tests/fixtures/manifest-v2-porch.json','--timing','tests/fixtures/manifest-v2-porch-timing.json','--stills','--require-framing','--preset',$Preset)
     if (-not $SkipMotion) { Gate 'native-blender-motion' @('render_spike.py','tests/fixtures/manifest-v2-motion.json','--timing','tests/fixtures/manifest-v2-motion-timing.json','--preset',$Preset) }
     if (-not $SkipAsset) { Gate 'asset-import' @('scripts/smoke_asset.py','--preset',$Preset) }
     if (-not $SkipVoice) {

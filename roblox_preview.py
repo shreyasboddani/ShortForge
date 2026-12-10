@@ -54,7 +54,7 @@ def build_bundle(manifest,words,audio_seconds,approved_ids=()):
                 raise ValueError(f'{b.beat.id}: Studio preview does not support {p.shape}; author a native approved template or supported primitive')
     return {'version':1,'fps':30,'studs_per_meter':3.,'manifest':manifest.model_dump(mode='json'),
             'timeline':[prepared_beat(manifest,b) for b in timeline],
-            'capture_status':'preview only; not frame-verified production output'}
+            'capture_status':'preview only; not frame-verified production output; Studio uses authored FOV, not Blender fit'}
 
 
 def main():
