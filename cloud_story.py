@@ -573,6 +573,10 @@ def _builtin_object(text, allowed=('tin', 'compass', 'letter', 'key', 'bag')):
     return min(hits)[1] if hits else None
 
 
+SEAT_RE = re.compile(r'\b(sit|sits|sat|sitting|seated|settled)\b[^.!?]{0,48}\b(bench|seat|chair|stool)\b'
+                     r'|\b(bench|seat|chair|stool)\b[^.!?]{0,36}\b(sit|sits|sat|sitting|seated)\b', re.I)  # story.visual_shot_issues
+
+
 def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, aligned=None, world=None):
     """Apply explicit ChatGPT beat cues, prop-edit transitions (e.g. smiley on lunch bag), and extra props."""
     edit_pat = None
@@ -662,6 +666,8 @@ def _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, 
                     shot['action'] = 'give'
                 elif PICK_RE.search(shot['text']) and shot['action'] in ('idle', 'look', 'ponder', 'nod'):
                     shot['action'] = 'pick_up'
+        if SEAT_RE.search(shot['text']) and not b.get('seated') and shot['action'] not in ('sit', 'rise'):
+            shot['action'] = 'sit'  # the line puts someone on a bench/chair; the render check rejects a standing pose
         if b.get('featured') is not None and b['cast'] == 'both' and shot['camera'] not in ('two', 'wide', 'low'):
             shot['camera'] = 'two'  # a stranger beside me must be visible, not hidden behind my shoulder
         W.repair_shot(shot)
