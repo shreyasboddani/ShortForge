@@ -362,6 +362,7 @@ class StudioWindow(QMainWindow):
         self.work_started = None
         self.closing = False
         self.cancel_download = threading.Event()
+        self.pause_requested = False
         self.settings = QSettings('ShortForge', 'Studio')
         apply_writer_engine(self.settings.value('writerEngine', 'story'))
         os.environ['SHORTFORGE_CLOUD_SCHEMA'] = self.settings.value('cloudRenderSchema', os.getenv('SHORTFORGE_CLOUD_SCHEMA', 'legacy'))
@@ -1239,7 +1240,10 @@ class StudioWindow(QMainWindow):
 
     def update_progress(self, rows):
         busy = self.producing()
-        self.pause_button.setEnabled(busy)
+        if not busy:
+            self.pause_requested = False
+        self.pause_button.setEnabled(busy and not self.pause_requested)
+        self.pause_button.setText('Pausing… finishing this step' if self.pause_requested else 'Pause')
         waiting = [row for row in rows if row['status'] in OPEN_STATES]
         self.waiting_batch = waiting[0]['batch'] if waiting else None
         self.start_waiting.setVisible(not busy and bool(self.waiting_batch))
@@ -1292,8 +1296,14 @@ class StudioWindow(QMainWindow):
         self._save_pending_cloud()
         self._update_cloud_queue_ui()
         if self.running_batch():
-            pause(self.running_batch())
-            self.note_activity('Pause requested. The current step finishes and saves first.')
+            try:
+                pause(self.running_batch())
+            except (ValueError, OSError) as error:
+                return self.error(str(error))
+            self.pause_requested = True
+            self.pause_button.setEnabled(False)
+            self.pause_button.setText('Pausing… finishing this step')
+            self.note_activity('Pause requested. The current step finishes and saves first; a model call can take up to 3 minutes.')
         else:
             self.cancel_download.set()
             self.note_activity('Stopping the current task')
@@ -1494,6 +1504,11 @@ class StudioWindow(QMainWindow):
         now = time.time()
         bold = QFont()
         bold.setBold(True)
+        # The list is rebuilt on every change (every few seconds while rendering); keep the scroll position and
+        # selection signals quiet so it does not jump to the selected row or reset the details pane.
+        bar, details_bar = self.queue.verticalScrollBar(), self.queue_details.verticalScrollBar()
+        scroll, details_scroll = bar.value(), details_bar.value()
+        self.queue.blockSignals(True)
         self.queue.clear()
         shown = 0
         current = None
@@ -1552,6 +1567,11 @@ class StudioWindow(QMainWindow):
                                    + f'{failed} failed overall')
         if current:
             self.queue.setCurrentItem(current)
+        self.queue.blockSignals(False)
+        self.show_queue_details()
+        self.queue.doItemsLayout()  # the scroll range is stale until the rebuilt tree is laid out
+        bar.setValue(scroll)
+        details_bar.setValue(details_scroll)
 
     def queue_selection(self):
         item = self.queue.currentItem()
@@ -1622,8 +1642,12 @@ class StudioWindow(QMainWindow):
         self._update_cloud_queue_ui()
         batch = self.running_batch() or self.queue_batch()
         if batch:
-            pause(batch)
-            self.note_activity(f'Pause requested for batch {batch}')
+            try:
+                pause(batch)
+            except (ValueError, OSError) as error:
+                return self.error(str(error))
+            self.pause_requested = True
+            self.note_activity(f'Pause requested for batch {batch}. The current step finishes and saves first.')
 
     def resume_batch(self):
         if self.producing():
