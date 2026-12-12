@@ -18,6 +18,17 @@ video output with `shortforge.py`; never publish without the owner's explicit ap
 Use the runtime interpreter, not the system Python:
 `"%LOCALAPPDATA%\ShortForge\runtime\Scripts\python.exe"`.
 
+## Shared memory: the ShortForge Intelligence vault
+
+The owner keeps a local Obsidian vault at `%USERPROFILE%\Documents\ShortForge Intelligence` with every doc
+(split by section), module, script, commit, schema field, batch and decision. It is not in Git; never upload or
+commit it. Start with `00 - Command Center/CURRENT STATE.md`, then build one topic packet instead of reading many
+files: `python "%USERPROFILE%\Documents\ShortForge Intelligence\24 - Automation and Scripts\sfctx.py" packet <topic> --level 1 --compact`
+(topics include rendering, story, prompts, audio, qa, publishing, production, schema, setup). Module notes list every
+definition with its line range, so read only those lines. After meaningful work, write a handoff in
+`19 - Agent Handoffs`, update CURRENT STATE, and rerun `sf_generate.py` then `sf_deep.py` (runtime Python) and
+`sfctx.py check`. If the vault is missing, the repo docs are the source of truth.
+
 ## The quality bar
 
 The owner's references are "In this town…" first-person stories (footsteps, birthday, upside-down town;
