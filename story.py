@@ -8,6 +8,7 @@ import re
 from typing import Annotated, Literal
 from urllib.request import Request, build_opener, ProxyHandler
 
+from abort import TrackedHandler
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from shot_manifest import CloudManifestV2
 
@@ -665,7 +666,7 @@ def originality(episode, history):
 
 
 OLLAMA = 'http://127.0.0.1:11434'
-LOCAL_DIRECT = build_opener(ProxyHandler({}))
+LOCAL_DIRECT = build_opener(ProxyHandler({}), TrackedHandler)
 
 
 def ollama(path, payload=None, timeout=5):

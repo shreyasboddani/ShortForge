@@ -1243,7 +1243,7 @@ class StudioWindow(QMainWindow):
         if not busy:
             self.pause_requested = False
         self.pause_button.setEnabled(busy and not self.pause_requested)
-        self.pause_button.setText('Pausing… finishing this step' if self.pause_requested else 'Pause')
+        self.pause_button.setText('Pausing…' if self.pause_requested else 'Pause')
         waiting = [row for row in rows if row['status'] in OPEN_STATES]
         self.waiting_batch = waiting[0]['batch'] if waiting else None
         self.start_waiting.setVisible(not busy and bool(self.waiting_batch))
@@ -1302,8 +1302,8 @@ class StudioWindow(QMainWindow):
                 return self.error(str(error))
             self.pause_requested = True
             self.pause_button.setEnabled(False)
-            self.pause_button.setText('Pausing… finishing this step')
-            self.note_activity('Pause requested. The current step finishes and saves first; a model call can take up to 3 minutes.')
+            self.pause_button.setText('Pausing…')
+            self.note_activity('Pause requested. Stopping now; finished stages are kept.')
         else:
             self.cancel_download.set()
             self.note_activity('Stopping the current task')
@@ -1647,7 +1647,7 @@ class StudioWindow(QMainWindow):
             except (ValueError, OSError) as error:
                 return self.error(str(error))
             self.pause_requested = True
-            self.note_activity(f'Pause requested for batch {batch}. The current step finishes and saves first.')
+            self.note_activity(f'Pause requested for batch {batch}. Stopping now; finished stages are kept.')
 
     def resume_batch(self):
         if self.producing():

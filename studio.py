@@ -10,9 +10,11 @@ import re
 import shutil
 import sqlite3
 import subprocess
+import threading
 import time
 from uuid import uuid4
 
+import abort
 from media import (
     HOME, PRESETS, Limits, Paused, StoryDurationError, channel_brand, command, master_audio, read_json, render_episode, save_json,
     tool, verify, watermark_video,
@@ -483,8 +485,10 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
         set_job(current, status, stage, **kwargs)
         notify(f'{current}  {stage}')
 
+    finished = threading.Event()
     with worker_lock(batch):
         stop.unlink(missing_ok=True)
+        abort.watch(stop, finished)
         rows = jobs(batch)
         pending = [row for row in rows if row['status'] not in ('review', 'approved', 'rejected')]
         if any(row['config'].get('model') == 'chatgpt-cloud' and row['status'] == 'failed' for row in pending):
@@ -731,6 +735,7 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
             notify(f'Batch {batch} paused. Resume to use completed stages.')
             return jobs(batch)
         finally:
+            finished.set()
             stop.unlink(missing_ok=True)
 
 

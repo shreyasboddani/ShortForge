@@ -17,6 +17,7 @@ import time
 import wave
 
 from sound import FPS, Voice, caption_groups, captions, load_voice_settings
+import abort
 from story import MAX_SECONDS, MIN_SECONDS
 
 
@@ -135,6 +136,7 @@ def command(args, limits, cwd=None, logfile=None, on_line=None):
                                    stdout=subprocess.PIPE if use_pipe else log, stderr=subprocess.STDOUT,
                                    text=True, encoding='utf-8', errors='replace',
                                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
+        abort.track(process)
         try:
             lines = []
             if use_pipe and on_line is not None:
@@ -166,10 +168,12 @@ def command(args, limits, cwd=None, logfile=None, on_line=None):
                     except subprocess.TimeoutExpired:
                         continue
             if process.returncode:
+                limits.check()  # a pause kills the process; report that, not a crash
                 detail = f' See {logfile}.' if logfile else f' {(stdout or "")[-700:]}'
                 raise RuntimeError(f'{Path(args[0]).name} exited with {process.returncode}.{detail}')
             return stdout or ''
         finally:
+            abort.untrack(process)
             if process.poll() is None:
                 process.kill()
                 process.wait()
