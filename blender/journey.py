@@ -605,6 +605,41 @@ def _animate_edit_scale(obj, scale_target, press_frames, is_show):
         obj.keyframe_insert(data_path='scale', frame=1)
 
 
+def focal_landmark(design, loc, blocking):
+    """The sculpted landmark for this place, unless a performance builds its own equipment in that spot."""
+    if blocking.get('gesture') in ('count_doors', 'play_drums', 'readout'):
+        return None
+    return next((detail for detail in (design or {}).get('sets', []) if detail['location'] == loc), None)
+
+
+def design_bounds(pieces):
+    """Axis-aligned bounds of rotated primitive pieces, in their own units."""
+    points = []
+    for piece in pieces:
+        rotation = piece.get('rotation') or ((90, 0, 0) if piece['shape'] == 'torus' else (0, 0, 0))
+        matrix = Euler(tuple(math.radians(a) for a in rotation)).to_matrix()
+        extent = Vector(tuple(sum(abs(row[j]) * piece['size'][j] for j in range(3)) * .5 for row in matrix))
+        center = Vector(piece['position'])
+        points.extend((center - extent, center + extent))
+    return ([min(p[axis] for p in points) for axis in range(3)],
+            [max(p[axis] for p in points) for axis in range(3)])
+
+
+def landmark_fit(detail, back=2.85, front=1.3):
+    """Where and how large to build a landmark so it reads as the room's focal structure.
+
+    Authored landmarks arrive at any scale (a record rack 0.5 tall). Grow each to about 2 units tall or 2.3 wide,
+    keep it between the actors' lane (y=front) and the back wall, center it at the kit's back-center spot and
+    stand it on the floor. Centered on x=0 so a two-shot frames it between the actors.
+    """
+    lows, highs = design_bounds(detail['pieces'])
+    width, depth, height = (max(.05, h - l) for l, h in zip(lows, highs))
+    scale = max(1.0, min(2.0 / height, 2.1 / width, (back - front) / depth, 2.6))
+    x = -(lows[0] + highs[0]) * .5 * scale  # centered on the gap between a pair, not behind either actor
+    y = back - highs[1] * scale
+    return (x, y, -lows[2] * scale), scale
+
+
 def shape_design(root, details, m, scale, state='rest', press_frames=None):
     for piece in details['pieces']:
         vis_rule = piece.get('show_when', 'always')
@@ -1725,6 +1760,9 @@ def main(job):
         import kit
 
         place_key = shot['_set_name'].split('#')[0].strip().encode()
+        if focal_landmark(design, loc, b):
+            # The authored landmark takes the back-center spot the camera sees. Drop the kit piece standing there.
+            story_set = {**story_set, 'pieces': [p for p in story_set['pieces'] if p.get('spot') != 'back_center']}
         if b.get('gesture') in ('play_drums', 'readout', 'swing_door', 'count_doors'):
             replaced = {'play_drums': ('drum','cymbal','stool'), 'readout': ('monitor','mixing','screen'),
                         'swing_door': ('door',), 'count_doors': ('door','panel')}[b['gesture']]
@@ -1759,12 +1797,12 @@ def main(job):
                                  else 'stone', where)
         creature.clear_spot(monster)
         CREATURE_HEAD = creature.head(monster, inside)
-    for detail in design.get('sets', []):
-        if detail['location'] == loc and b.get('gesture') not in ('count_doors','play_drums','readout'):
-            side = -1 if detail['placement'].endswith('left') else 1
-            back = detail['placement'].startswith('background')
-            anchor = pivot(detail['name'], (side * (2.45 if back else 2.15), 1.54 if back else -1.35, 0))
-            shape_design(anchor, detail, m, 1.14 if back else .68)
+    detail = focal_landmark(design, loc, b)
+    if detail:
+        # A vertical frame sees roughly +-1.2 units at this depth. The old +-2.45 side spots put every landmark
+        # out of shot. Stand it at the kit's back-center spot, behind and between the actors.
+        anchor, scale = landmark_fit(detail)
+        shape_design(pivot(detail['name'], anchor), detail, m, scale)
     cast_look = dict(job.get('cast_look') or {})
     stranger = rules.featured_side(b) if b.get('featured') is not None else None
     extra_id = b.get('extra_id') if b.get('extra_id') is not None else job.get('index', 0)
