@@ -175,9 +175,10 @@ def job_folder(job_id):
 
 
 def enqueue(count=1, mode='block_story', preset='balanced', model=DEFAULT_MODEL, idea='',
-            script='', seconds=DEFAULT_SECONDS, encoder='cpu', manifests=(), lead_world=None):
+            script='', seconds=DEFAULT_SECONDS, encoder='cpu', manifests=(), lead_world=None,
+            cloud_sources=(), cloud_batch_id=None):
     # Imported Cloud files may hold any number of stories; menu-driven batches keep the fixed sizes.
-    size_ok = 1 <= len(manifests) <= max(BATCH_SIZES) if manifests else count in BATCH_SIZES
+    size_ok = 1 <= len(manifests or cloud_sources) <= max(BATCH_SIZES) if manifests or cloud_sources else count in BATCH_SIZES
     if manifests:
         count = len(manifests)
     if not size_ok or mode not in MODES or preset not in PRESETS:
@@ -188,7 +189,11 @@ def enqueue(count=1, mode='block_story', preset='balanced', model=DEFAULT_MODEL,
         raise ValueError('Model, idea or script exceeds the supported input size')
     if lead_world is not None and lead_world not in WORLDS:
         raise ValueError('Choose an available story world')
-    batch = uuid4().hex[:12]
+    if cloud_sources and (model != 'chatgpt-cloud' or manifests or len(cloud_sources) != count):
+        raise ValueError('Each cloud job needs exactly one original story')
+    if cloud_batch_id is not None and (not cloud_sources or not re.fullmatch('[0-9a-f]{12}', cloud_batch_id)):
+        raise ValueError('Invalid cloud batch ID')
+    batch = cloud_batch_id or uuid4().hex[:12]
     worlds = tuple(WORLDS)
     start = worlds.index(lead_world) if lead_world else (int(batch, 16) % len(worlds) if count > 1 else 0)
     opening_arc = (int(batch, 16) // len(worlds)) % len(STORY_ARCS)
@@ -203,6 +208,13 @@ def enqueue(count=1, mode='block_story', preset='balanced', model=DEFAULT_MODEL,
                 folder.mkdir(parents=True)
                 save_json(folder / 'episode.json', episode.model_dump())
                 title, stage, status = episode.title, 'Manifest supplied', 'ready'
+            elif cloud_sources:
+                folder = job_folder(job_id)
+                folder.mkdir(parents=True)
+                source = cloud_sources[i]
+                # Commit the source before the job is visible, even if Studio closes during art generation.
+                save_json(folder / 'cloud-source.json', source.model_dump(exclude_unset=True, mode='json'))
+                title, stage, status = source.title, 'Cloud story saved for staging', 'queued'
             else:
                 title, stage, status = None, 'Waiting for local writer', 'queued'
             options = config | ({'mode': episode.mode, 'world': episode.setting} if manifests else
@@ -296,6 +308,15 @@ def review_video(episode, folder, limits):
         samples = list(dict.fromkeys(((0, .40), (1, .57), (clue, .59), (len(episode.shots) - 1, .59))))
         if action is not None:
             samples.extend(((action, .22), (action, .84)))
+        # Arrivals at new places and performances are where bad staging shows. Spread a few more checks across them.
+        arrivals = [i for i, shot in enumerate(episode.shots[1:-1], 1)
+                    if shot.blocking and (shot.blocking.location != episode.shots[i - 1].blocking.location
+                                          or shot.blocking.gesture in ('play_drums', 'piano', 'chess', 'pull_chair',
+                                                                       'swing_door', 'readout', 'bow', 'deposit', 'pin'))]
+        taken = {index for index, _ in samples}
+        extra = [i for i in arrivals if i not in taken]
+        samples.extend((i, .55) for i in extra[::max(1, len(extra) // 5)][:5])
+        samples = list(dict.fromkeys(samples))
         samples.sort()
         props = {p.slot: p.name for p in episode.design.props} if episode.design else {}
         shots, images = [], []
@@ -315,20 +336,77 @@ def review_video(episode, folder, limits):
         return review_rendered_frames(model, shots, images, limits.check), {index + 1 for index, _ in samples}
 
 
-def reframe_reviewed_shot(episode, check, sampled, seconds):
-    if check.reframe_shot not in sampled or not check.camera or not check.notes:
-        return episode
+def reframe_shot(episode, number, camera, seconds):
+    """The same plan with one shot's camera changed, or None when that plan would break a rule."""
     plan = episode.model_dump()
-    shot = plan['shots'][check.reframe_shot - 1]
-    if check.camera == shot['camera'] or (check.camera == 'insert' and shot['blocking']['object'] == 'none'):
-        return episode
-    shot['camera'] = check.camera
+    if not 1 <= number <= len(plan['shots']):
+        return None
+    shot = plan['shots'][number - 1]
+    if camera == shot['camera'] or (camera == 'insert' and shot['blocking']['object'] == 'none'):
+        return None
+    shot['camera'] = camera
     try:
         revised = Episode.model_validate(plan)
         coverage_preflight(revised, seconds)
-        return revised if not visual_preflight(revised) else episode
+        return None if visual_preflight(revised) else revised
     except ValueError:
+        return None
+
+
+def reframe_reviewed_shot(episode, check, sampled, seconds):
+    if check.reframe_shot not in sampled or not check.camera or not check.notes:
         return episode
+    return reframe_shot(episode, check.reframe_shot, check.camera, seconds) or episode
+
+
+def defect_fixes(note, shot):
+    """Cameras worth trying for a named defect, best first. Framing is the only fix applied automatically."""
+    low = note.lower()
+    both = shot.blocking.cast == 'both'
+    if re.search(r'prop|clue|object|unreadable|illegible|hand', low) and shot.blocking.object != 'none':
+        order = ('insert', 'two' if both else shot.actor, 'wide')
+    elif re.search(r'missing|not visible|not present|hidden|blocked|obscured', low):
+        order = ('two', 'wide', 'overhead') if both else ('wide', shot.actor, 'two')
+    else:  # cropped, cut off, floating or an artifact near the frame edge: pull back
+        order = ('wide', 'two' if both else shot.actor, 'overhead')
+    return [camera for camera in order if camera in ('insert', 'left', 'right', 'two', 'wide', 'overhead')]
+
+
+def improve_render(episode, folder, limits, render, save, seconds, progress, rounds=3):
+    """Review rendered frames and re-render the worst defective shot with a new camera, up to `rounds` times.
+
+    Only the changed shot is rendered again; every other shot reuses its cached frames. Returns the final plan,
+    the latest notes and whether any serious defect is still visible.
+    """
+    tried = {}
+    for attempt in range(rounds + 1):
+        checked, sampled = review_video(episode, folder, limits)
+        serious = serious_frame_notes(checked.notes)
+        if not serious or attempt == rounds:
+            return episode, checked.notes, bool(serious)
+        named = [int(m[1]) for note in serious for m in [re.search(r'\bshot (\d+)', note, re.I)] if m]
+        targets = list(dict.fromkeys(([checked.reframe_shot] if checked.reframe_shot else []) + named))
+        revised = None
+        for number in (n for n in targets if n in sampled):
+            note = next((n for n in serious if re.search(rf'\bshot {number}\b', n, re.I)), serious[0])
+            options = ([checked.camera] if checked.camera and number == checked.reframe_shot else []) + \
+                defect_fixes(note, episode.shots[number - 1])
+            for camera in dict.fromkeys(options):
+                if camera in tried.setdefault(number, {episode.shots[number - 1].camera}):
+                    continue
+                tried[number].add(camera)
+                revised = reframe_shot(episode, number, camera, seconds)
+                if revised:
+                    progress(f'Re-rendering shot {number} with a {camera} camera ({attempt + 1}/{rounds}): {note[:90]}')
+                    break
+            if revised:
+                break
+        if revised is None:
+            return episode, checked.notes, True
+        episode = revised
+        save(episode)
+        render(episode)
+    return episode, checked.notes, True
 
 
 def write_draft(job, brief, past, limits, update, attempt, problem):
@@ -409,12 +487,20 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
         stop.unlink(missing_ok=True)
         rows = jobs(batch)
         pending = [row for row in rows if row['status'] not in ('review', 'approved', 'rejected')]
+        if any(row['config'].get('model') == 'chatgpt-cloud' and row['status'] == 'failed' for row in pending):
+            from cloud_story import restore_pending
+            try:
+                restore_pending(batch, pending, notify, limits)
+            except (Paused,KeyboardInterrupt):
+                stop.unlink(missing_ok=True)
+                notify(f'Batch {batch} paused during recovery. Resume to continue.')
+                return jobs(batch)
         prepared = [row for row in pending if (job_folder(row['id']) / 'episode.json').is_file()
                     and not (job_folder(row['id']) / 'story-repair.json').is_file()]
         to_write = [row for row in pending if row not in prepared]
         to_write.sort(key=lambda row: row['stage'] == 'Story repair queued after the other slots')
         try:
-            if model_override and to_write:
+            if model_override and any(row['config'].get('model') != 'chatgpt-cloud' for row in to_write):
                 with local_writer(limits):
                     installed = {model['name'] for model in ollama('/api/tags', timeout=limits.check()).get('models', [])}
                 if not local_model_tag(model_override) or model_override not in installed:
@@ -453,8 +539,30 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                 if repair.is_file():
                     problem = read_json(repair)['problem']
                 if settings.get('model') == 'chatgpt-cloud' and needs_story:
-                    update('failed', 'Cloud manifest needs correction and re-import', error=(problem or 'Missing cloud manifest')[:900])
-                    continue
+                    source = folder / 'cloud-source.json'
+                    if not source.is_file():
+                        update('failed', 'Restore the original Cloud JSON', error=(problem or 'Missing cloud manifest and source')[:900])
+                        continue
+                    from cloud_story import CloudStory, stage_cloud_job
+                    try:
+                        update('writing', 'Recovering this story from its saved cloud source')
+                        item = CloudStory.model_validate(read_json(source))
+                        with local_writer(limits):
+                            stage_cloud_job(row, item, history(current), notify, use_local_art=True)
+                        repair.unlink(missing_ok=True)
+                        needs_story = False
+                        problem = ''
+                    except (Paused, KeyboardInterrupt):
+                        raise
+                    except Exception as error:
+                        limits.check()
+                        if requeues.get(current, 0) < REQUEUE_ROUNDS:
+                            requeues[current] = requeues.get(current, 0) + 1
+                            update('queued', 'Retrying saved cloud story after other jobs', error=str(error)[:900])
+                            pending.append(get_job(current))
+                        else:
+                            update('failed', 'Cloud recovery needs attention', error=str(error)[:900])
+                        continue
                 attempts = 1 if requeues.get(current, 0) else STORY_ATTEMPTS
                 for attempt in range(1, attempts + 1):
                     limits.check()
@@ -554,27 +662,18 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                                 frame_notes = [f'Strict Blender visual review unavailable: {str(error)[:180]}']
                             production['render_review'] = frame_notes
                             save_json(original, production)
+                        still_bad = False
                         if episode.version == 2 and production.get('writer'):
                             try:
                                 progress('Checking rendered clue, cast, and payoff with local vision')
-                                checked, sampled = review_video(episode, folder, limits)
-                                frame_notes = checked.notes
+                                episode, frame_notes, still_bad = improve_render(
+                                    episode, folder, limits,
+                                    lambda plan: render_with_retries(plan, folder, settings, limits, progress, captions, target),
+                                    lambda plan: save_json(manifest, plan.model_dump()),
+                                    target or settings['seconds'], progress)
                             except (ValueError, KeyError, OSError, RuntimeError) as error:
                                 limits.check()
                                 frame_notes = [f'Rendered-frame review unavailable. {str(error)[:140]}']
-                            else:
-                                revised = reframe_reviewed_shot(episode, checked, sampled, target or settings['seconds'])
-                                if revised != episode:
-                                    progress(f'Rendering corrected framing for shot {checked.reframe_shot}')
-                                    save_json(manifest, revised.model_dump())
-                                    render_with_retries(revised, folder, settings, limits, progress, captions, target)
-                                    try:
-                                        progress('Checking the revised frames with local vision')
-                                        verified, _ = review_video(revised, folder, limits)
-                                        frame_notes = verified.notes
-                                    except (ValueError, KeyError, OSError, RuntimeError):
-                                        limits.check()
-                                        frame_notes = ['A new camera was rendered. Check the revised shot in Review.']
                             production['render_review'] = frame_notes
                             save_json(original, production)
                         editorial = production.get('ending_review') or {}
@@ -587,9 +686,10 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                                     not editorial.get('plot_resolves', True) or not editorial.get('result_is_staged', True))
                         stage = 'Review story and staging notes' if cautions else 'Ready for editorial review'
                         update('review', stage, title=episode.title)
-                        try:  # opt-in per batch; owner chose to post every finished video, never stops the queue
+                        try:  # opt-in per batch; never stops the queue
                             from autopost import after_render
-                            after_render(batch, current, True, notify)
+                            # A defect that survived every re-render is held for the owner instead of posted.
+                            after_render(batch, current, not still_bad, notify)
                         except Exception as error:  # noqa: BLE001
                             notify(f'{current}  Auto-upload skipped: {str(error)[:160]}')
                         break

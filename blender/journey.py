@@ -8,12 +8,13 @@ import re
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scene import area, box, cone, decal_glyph, disk, ellipsoid, key, label, material, pivot, rod, torus
 from worlds import BUILDERS
 import rules
+from stride import walk_pose
 from rules import MOVING, dress
 
 
@@ -45,6 +46,11 @@ def colors(phase):
         'teal': ((.04, .34, .38), .05, .48, 0),
         'coral': ((.72, .22, .20), 0, .55, 0),
         'charcoal': ((.07, .08, .10), 0, .66, 0),
+        'white': ((.91, .92, .96), 0, .51, 0),
+        'blue': ((.035, .21, .83), 0, .50, 0),
+        'yellow': ((.98, .64, .036), 0, .51, 0),
+        'silver': ((.60, .67, .79), .75, .30, 0),
+        'pink': ((.96, .23, .45), 0, .52, 0),
     }
     return {name: material(name, *spec) for name, spec in specs.items()}
 
@@ -643,8 +649,15 @@ def shape_design(root, details, m, scale, state='rest', press_frames=None):
         if rot and len(rot) == 3:
             obj.rotation_euler = tuple(math.radians(a) for a in rot)
         if piece.get('text'):
-            lbl = label(str(piece['text'])[:12], (p[0], p[1] - size[1] * .52 - .005, p[2]), max(.022, min(.065, size[2] * .35)),
-                        m['ink'] if color not in ('ink', 'black') else m['cream'], root)
+            text = str(piece['text'])[:12]
+            ink = m['cream'] if color in ('ink', 'black', 'navy') else m['ink']
+            if root.get('flat_clue') and not rot:
+                font_size = min(size[1]*.77, size[0]*1.37/len(text))
+                lbl = label(text, (p[0], p[1], p[2]+size[2]*.5+.002), font_size, ink, root)
+                lbl.rotation_euler = (0,0,0)
+            else:
+                lbl = label(text, (p[0], p[1] - size[1] * .52 - .005, p[2]),
+                            max(.022, min(.065, size[2] * .35)), ink, root)
             if vis_rule == 'changed' and press_frames:
                 _animate_edit_scale(lbl, tuple(lbl.scale), press_frames, True)
         if vis_rule == 'changed' and press_frames:
@@ -662,23 +675,26 @@ def prop(kind, m, state, design, press_frames=None):
     custom = next((item for item in design.get('props', []) if item['slot'] == kind), None)
     if custom:
         pieces = custom['pieces']
-        mins = [min(piece['position'][axis] - piece['size'][axis] * .5 for piece in pieces) for axis in range(3)]
-        maxes = [max(piece['position'][axis] + piece['size'][axis] * .5 for piece in pieces) for axis in range(3)]
+        # A cylinder turned sideways is a horizontal stick. Using its unrotated height
+        # placed it above the hand and turned flat decals into thick standing blocks.
+        bounds = []
+        for piece in pieces:
+            rotation = piece.get('rotation') or ((90,0,0) if piece['shape']=='torus' else (0,0,0))
+            matrix = Euler(tuple(math.radians(a) for a in rotation)).to_matrix()
+            extent = Vector(tuple(sum(abs(row[j])*piece['size'][j] for j in range(3))*.5 for row in matrix))
+            center = Vector(piece['position'])
+            bounds.extend((center-extent,center+extent))
+        mins = [min(point[axis] for point in bounds) for axis in range(3)]
+        maxes = [max(point[axis] for point in bounds) for axis in range(3)]
         span = [high - low for low, high in zip(mins, maxes)]
         grip_origin = [(mins[0] + maxes[0]) * .5, (mins[1] + maxes[1]) * .5, mins[2]]
         centered = [piece | {'position': [coordinate - grip for coordinate, grip in
                                          zip(piece['position'], grip_origin)]} for piece in pieces]
-        scale = min(.64, .26 / max(span))
+        flat = span[2] < .25 * max(span[:2])
+        root['flat_clue'] = flat
+        scale = min(.76, (.39 if flat else .32) / max(span))
         shape_design(root, custom | {'pieces': centered}, m, scale, state, press_frames)  # hand-sized
         root['custom_grip'] = True
-        root['flat_clue'] = span[2] < .22 * max(span[:2])
-        prop_words = custom['name'].upper()
-        if root['flat_clue'] and re.search(
-                r'CERTIFIC|LETTER|NOTE|PHOTO|RECEIPT|BADGE|CARD|TICKET|BRACELET|BOOK|DIARY|LEDGER|RECORD|FILE|PHONE',
-                prop_words):
-            top_z = span[2] * scale + .007
-            plaque = label(prop_words[:13], (0, -.006, top_z), .030, m['ink'], root)
-            plaque.rotation_euler = (0, 0, 0)
         if state == 'lit' and any(piece['color'] == 'glass' for piece in custom['pieces']):
             glow = point('Blue light from the story prop', (0, -.04, .18), (.14, .53, 1), 38, .26, root)
     elif kind == 'tin':
@@ -879,6 +895,8 @@ def act(actor, side, shot, job, t, frame, passenger=False):
     locomotion = move in ('walk', 'run', 'board', 'climb')
     shot_idx = job.get('index', 0)
     base = stage_mark(side, b['location'], b['cast'], shot_idx, shot['action'])
+    if '_equipment' in shot and side == shot['actor']:
+        base = shot['_equipment'].copy()
     if b['location'] == 'kitchen' and shot['camera'] == 'insert':
         base = Vector((.19 if side == 'left' else 1.05, .33, 0))
     if passenger:
@@ -896,8 +914,7 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         base.z = seated * (.425 - .56 * root.scale.z) + (.012 * math.sin(t * math.tau * 2.3) if in_bus else 0)
     kneel = transition if move == 'kneel' else 0
     base.z -= .25 * kneel
-    if 'shot_idx' not in locals():
-        shot_idx = job.get('index', 0)
+    planted = None
     phase = (shot_idx * 1.7 + (1.1 if side == 'right' else 0.0)) % math.tau
     sway = math.sin(t * math.pi + phase)
     # Match strides to distance rather than cycling the legs six times over a short step.
@@ -909,36 +926,30 @@ def act(actor, side, shot, job, t, frame, passenger=False):
             base = Vector((x, .03, .082 + .113 * min(9, int(t * 10))))
             walk_facing = .98
         else:
-            path_kind = shot_idx % 4
+            path_kind = (shot_idx + job['seed']) % 4
             if b['cast'] == 'both':
                 # Each performer owns a lane. Never walk straight through a partner.
-                base.y += .46 - 1.28 * t
-                base.x += (.14 if side == 'left' else -.14) * (t - .5)
-                walk_facing = .12 if side == 'left' else -.12
+                dx, dy = (.14 if side=='left' else -.14), -1.28
+                x0, y0 = -.5*dx, .46
                 step = t * math.tau * 1.75
-            elif path_kind == 0:  # diagonal left-to-right sweep
-                base.x += -1.35 + 2.70 * t
-                base.y += .32 - .50 * t
-                walk_facing = .78
-            elif path_kind == 1:  # diagonal right-to-left sweep
-                base.x += 1.35 - 2.70 * t
-                base.y += .28 - .50 * t
-                walk_facing = -.78
-            elif path_kind == 2:  # deep-to-foreground walk toward camera
-                base.y += .76 - 1.55 * t
-                step = t * math.tau * 2.1
-                base.x += -.24 + .44 * t
-                walk_facing = .22
-            else:  # cross-set diagonal step-in keeping 3/4 face profile visible
-                base.y += .56 - 1.20 * t
-                base.x += -.95 + 2.10 * t
-                walk_facing = 1.12
+            else:
+                x0, y0, dx, dy = ((-1.35,.32,2.70,-.50), (1.35,.28,-2.70,-.50),
+                                  (-.24,.76,.44,-1.55), (-.95,.56,2.10,-1.20))[path_kind]
+            base.x += x0 + dx*t
+            base.y += y0 + dy*t
+            walk_facing = math.atan2(dx, -dy)
             if move == 'board':
                 base.y -= .72 * (1 - t)
+            if move in ('walk','run') and not passenger and not seated:
+                height, step, planted = walk_pose(math.hypot(dx,dy)/root.scale.z, t,
+                                                  move=='run', int(side=='right'))
+                base.z += height * root.scale.z
     elif not seated and not passenger:
         # Motivated step-in / lean shift instead of floating in one spot
         step_dir = 1.0 if side == 'left' else -1.0
-        if move in ('shout', 'point', 'reach', 'draw'):
+        if '_equipment' in shot:
+            pass
+        elif move in ('shout', 'point', 'reach', 'draw'):
             stride = ease_between(t, .08, .42)
             base.x += step_dir * .20 * stride
             base.y -= .16 * stride
@@ -956,7 +967,9 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         (walk_facing if locomotion else
          (.05 if seated else (.30 if side == 'left' else -.30) if facing_partner else listener_turn or away))
     )
-    bob = .045 * abs(math.sin(step)) if locomotion else .014 * math.sin(t * math.tau + phase)
+    if '_equipment' in shot and side == shot['actor']:
+        root.rotation_euler.z = 0
+    bob = 0 if planted else .045 * abs(math.sin(step)) if locomotion else .014 * math.sin(t * math.tau + phase)
     torso.location.z = .55 + bob
     beat = math.sin(math.pi * t) ** 1.35
     accent = beat * (.82 + .18 * math.cos(t * math.tau * 1.5))
@@ -1103,7 +1116,47 @@ def act(actor, side, shot, job, t, frame, passenger=False):
             arm.rotation_euler.x = -.84 - .20 * math.sin(t * math.tau * 3)
             arm.rotation_euler.y = .22 * math.sin(t * math.tau * 2)
             elbow.rotation_euler.x = -.38 - .18 * math.cos(t * math.tau * 3)
-        if gesture in ('present', 'inspect', 'clutch') and i == hand_index:
+        if gesture == 'high_wave' and i==hand_index:
+            arm.rotation_euler.x = -.36 - 2.46 * ramp
+            arm.rotation_euler.y = s*(-.26 + .69*ramp) + .25*math.sin(t*math.tau*2)
+            elbow.rotation_euler.x = -.37
+        if gesture in ('listen', 'resolve', 'step_back') and not carrying:
+            emphasis = ease_between(t,.08,.35)*(1-ease_between(t,.66,.97))
+            if gesture == 'listen' and i == g_arm:
+                arm.rotation_euler.x = -.48 * emphasis
+                arm.rotation_euler.y = -.19 * s * emphasis
+                elbow.rotation_euler.x = -.19 - 2.24 * emphasis
+                hand.rotation_euler.x = -.51 * emphasis
+            elif gesture == 'resolve' and i == g_arm:
+                arm.rotation_euler.x = -.47 * emphasis
+                arm.rotation_euler.y = .64 * s * emphasis
+                elbow.rotation_euler.x = -.18 - 1.69 * emphasis
+            elif gesture == 'step_back':
+                arm.rotation_euler.x = -.51 * emphasis
+                arm.rotation_euler.y = -.56 * s * emphasis
+                elbow.rotation_euler.x = -.18 - 1.06 * emphasis
+        elif gesture in ('tap','spin','offer','work','compare','scan'):
+            if i == hand_index or gesture in ('work','compare'):
+                phase_t = t * math.tau * (3 if gesture == 'tap' else 1.5)
+                arm.rotation_euler.x = -.45 - .4 * ramp
+                elbow.rotation_euler.x = -.8 - .25 * ramp
+                arm.rotation_euler.y = s * .34
+                if gesture == 'tap':
+                    elbow.rotation_euler.x = -.34 + .44 * math.sin(phase_t)
+                    hand.rotation_euler.x = .35 * math.sin(phase_t + .44)
+                elif gesture in ('offer', 'scan'):
+                    arm.rotation_euler.x = -.39 - .86 * ramp
+                    elbow.rotation_euler.x = -.88 + .69 * ramp
+                elif gesture == 'work':
+                    arm.rotation_euler.y = s * (.64 + .13 * math.sin(phase_t*2))
+                    elbow.rotation_euler.x += .23 * math.cos(phase_t*2+i)
+                elif gesture == 'spin':
+                    arm.rotation_euler.x -= .38 * math.sin(math.pi*t)
+                    hand.rotation_euler.z = .6 * math.sin(phase_t)
+                elif gesture == 'compare':
+                    arm.rotation_euler.y = s * .564
+                    elbow.rotation_euler.x -= .22 * math.sin(math.pi*t)
+        elif gesture in ('present', 'inspect', 'clutch') and i == hand_index:
             arm.rotation_euler.x = -.16 - (.98 if gesture == 'present' else .53) * (.6 + .4 * ramp)
             arm.rotation_euler.y = s * (.58 if gesture == 'clutch' else .25)
             elbow.rotation_euler.x = -.7 - (.85 if gesture == 'clutch' else .50) * ramp
@@ -1126,7 +1179,11 @@ def act(actor, side, shot, job, t, frame, passenger=False):
             arm.rotation_euler.y = -s * (.12 + .82 * ramp)
             arm.rotation_euler.x = -.32 * ramp
             elbow.rotation_euler.x = -.38 * ramp
-        if locomotion:
+        if planted:
+            if not carrying or i != hand_index:
+                arm.rotation_euler.x = -.07 - .35*s*math.cos(step)
+            leg.rotation_euler.x, knee.rotation_euler.x, foot.rotation_euler.x = planted[i]
+        elif locomotion:
             leg.rotation_euler.x = s * math.sin(step) * (.54 if move == 'run' else .36)
             knee.rotation_euler.x = max(0, -.38 * s * math.sin(step))
         elif seated or kneel:
@@ -1139,7 +1196,8 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         else:  # relaxed staggered stance with subtle weight shift instead of concrete legs
             leg.rotation_euler.x = (.06 if i == 0 else -.05) + .025 * sway
             knee.rotation_euler.x = (.08 if i == 0 else .04) + .035 * sway
-        foot.rotation_euler.x = -.75 * (leg.rotation_euler.x + knee.rotation_euler.x)
+        if not planted:
+            foot.rotation_euler.x = -.75 * (leg.rotation_euler.x + knee.rotation_euler.x)
         for obj, chan in ((eye, 'scale'), (pupil, 'location'), (pupil, 'scale'), (brow, 'rotation_euler'),
                           (brow, 'location'), (arm, 'rotation_euler'), (elbow, 'rotation_euler'),
                           (hand, 'rotation_euler'), (leg, 'rotation_euler'), (knee, 'rotation_euler'),
@@ -1178,9 +1236,37 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         head.rotation_euler.y = (.11 if g_arm == 1 else -.11) * ramp
     elif move == 'reach' and not carrying:
         torso.rotation_euler.x = .14 * accent
+    if b.get('gesture') == 'bow':
+        # Down and back up, shallow enough that the face and the label stay readable for most of the shot.
+        dip = ease_between(t, .12, .42) - ease_between(t, .58, .86)
+        torso.rotation_euler.x += .50 * dip
+        head.rotation_euler.x += .16 * dip
+    if gesture == 'sing':
+        head.rotation_euler.x -= .26*ramp
+        head.rotation_euler.y += .145*math.sin(t*math.tau*1.6)
+        mouth.scale.z = .03+.03*abs(math.sin(t*math.tau*3.25))
+        torso.rotation_euler.z += .19*math.sin(t*math.tau)
+    if gesture == 'aside':
+        root.location.x += (-.48 if side=='left' else .48)*ease_between(t,.1,.68)
+        for i,leg in enumerate(legs):
+            leg.rotation_euler.y += (-1 if side=='left' else 1)*.24*math.sin(math.pi*ease_between(t,.03+.22*i,.56+.22*i))
+            key(leg,frame,'rotation_euler')
+    if gesture == 'follow_gaze':
+        head.rotation_euler.z += (.40 if side == 'left' else -.40) * math.sin(math.tau*t)
+        head.rotation_euler.x += .24 * ramp
+        torso.rotation_euler.z += .18 * math.sin(math.tau*t - .45)
+    elif gesture == 'listen':
+        head.rotation_euler.y -= .23 * ramp
+        torso.rotation_euler.x += .13 * ease_between(t,.05,.47)
+    elif gesture == 'resolve':
+        head.rotation_euler.x += .17 * math.sin(math.tau*t)
+        torso.rotation_euler.x -= .11 * ramp
+    elif gesture == 'step_back':
+        head.rotation_euler.x -= .15 * ramp
+        torso.rotation_euler.x -= .16 * ramp
     if score_change or gesture == 'glance_up':
         head.rotation_euler.x -= .17 * ramp
-    elif gesture in ('inspect', 'clutch'):
+    elif gesture in ('inspect', 'clutch', 'work', 'spin', 'tap', 'compare', 'scan'):
         head.rotation_euler.x = .30 * ramp
         head.rotation_euler.z = (-.22 if shot['camera'] == 'insert' else .22) * ramp
     elif gesture == 'laugh':
@@ -1243,6 +1329,26 @@ def stage_object(parts, actors, shot, t, frame):
     if root.get('flat_clue') and actor and move not in ('set_down', 'pick_up'):
         root.rotation_euler.x = (.92 if shot['camera'] == 'insert' else .77 if move == 'give' else
                                  1.12 if b.get('gesture') in ('inspect', 'present', 'glance_up') else .32)
+    if b.get('gesture') == 'pin' and len(actors)==2:
+        target = actors['right'][1].matrix_world @ Vector((-.13,-.238,.39))
+        root.location = root.location.lerp(target,ease_between(t,.2,.65))
+        root.rotation_euler.x = 1.48
+    elif b.get('gesture') == 'deposit' and actor:
+        target = actor[0].matrix_world @ Vector((.27,-.56,.926))
+        root.location = root.location.lerp(target,ease_between(t,.11,.61))
+        root.rotation_euler.x = 0
+        root.scale = (1-ease_between(t,.50,.64),)*3
+        key(root,frame,'scale')
+    elif b.get('gesture') == 'spin':
+        root.rotation_euler.z += math.tau * 2 * ease_between(t,.12,.9)
+    elif b.get('gesture') == 'compare':
+        root.rotation_euler.x = 1.18 if root.get('flat_clue') else .25
+        root.rotation_euler.z = .32 * math.sin(math.tau*t)
+        root.location.y -= .089
+    elif b.get('gesture') == 'scan' and actor:
+        target = actor[0].matrix_world @ Vector((.27,-.56,.87))
+        root.location = root.location.lerp(target,ease_between(t,.1,.44)*(1-ease_between(t,.58,.84)))
+        root.rotation_euler.x = .08
     key(root, frame, 'location', 'rotation_euler')
     if b['object'] == 'pocket_watch':
         motion = 0 if state == 'stopped' else 1 if state == 'reverse' else -1
@@ -1275,7 +1381,7 @@ def second_angle(shot, actors, shot_idx=0):
     """The angle a line cuts to halfway through, rotating reaction, OTS, low hero, and reveal angles like an edited film."""
     kind, b = shot['camera'], shot['blocking']
     actor = shot['actor'] if shot['actor'] in actors else next(iter(actors), None)
-    if not actor or shot['action'] in ('sit', 'rise', 'board'):
+    if not actor or shot['action'] in ('sit', 'rise', 'board') or b.get('gesture') in ('readout','swing_door','scan','play_drums','count_doors','piano','chess','pull_chair','deposit','window'):
         return None  # body seat/board moves keep one continuous angle
     other = 'right' if actor == 'left' else 'left'
     both = b['cast'] == 'both' and other in actors
@@ -1470,6 +1576,49 @@ def camera_view(cam, shot, actors, parts, t):
     if kind != 'insert':
         origin = origin + Vector((.018 * math.sin(t * math.tau * .7), .01 * math.sin(t * math.tau * .45),
                                   .013 * math.cos(t * math.tau * .55)))
+    if len(actors)==2 and kind in ('wide','two') and CREATURE_HEAD is None and loc.startswith('set_'):
+        # A tall frame cannot follow just the speaker on a two-person crossing.
+        # Keep the dolly path relative to the pair and fit both outer shoulders.
+        center = (actors['left'][0].location + actors['right'][0].location) * .5
+        if kind == 'wide' and cam.get('rule_kind') != 'trail':
+            offset = Vector((center.x-target.x,center.y-target.y,0))
+            target += offset
+            origin += offset
+        view = (target-origin).to_track_quat('-Z','Y').inverted()
+        for rig in actors.values():
+            point = view @ (rig[0].location + Vector((0,0,1.08)) - origin)
+            clearance = abs(point.x) + .56*rig[0].scale.x
+            lens = min(lens, .47*cam.data.sensor_width*max(.5,-point.z-.14)/clearance)
+    if '_equipment' in shot:
+        sign = -1 if shot['actor'] == 'left' else 1
+        target = shot['_equipment'] + Vector((0,-.09,1.02))
+        if b['gesture']=='window':
+            scale = actor[0].scale.z
+            target = shot['_equipment'] + Vector((0,-.05,1.47))*scale
+            origin, lens = target+Vector((-.21+.31*ease_t,-2.31+.22*ease_t,.04))*scale, 51
+        elif b['gesture']=='deposit':
+            target = shot['_equipment'] + Vector((.27,-.47,.93))*actor[0].scale.z
+            # The slot faces the performer, so a front camera only sees the machine's back and hides the body.
+            # A side profile lays the performer and the slot out side by side with the reaching hand between.
+            target.z += .12*actor[0].scale.z
+            origin, lens = target + Vector((2.45-.25*ease_t,-.42,.48-.08*ease_t))*actor[0].scale.z, 36
+        elif b['gesture']=='chess':
+            target = shot['_equipment'] + Vector((0,-.54,.89))
+            origin, lens = target + Vector((sign*(.6-.97*ease_t),-1.68,1.8-.74*ease_t)), 51
+        elif b['gesture']=='count_doors':
+            sweep = max(0, (b.get('quantity', 9) or 1)*.3335 - 1.15)
+            target = shot['_equipment'] + Vector((sweep*(2*ease_t-1),1.97,1.42))
+            origin, lens = target + Vector((0,-1.42,.105)), 17  # POV beyond the lead's head
+        elif b['gesture']=='readout':
+            scale = actor[0].scale.z
+            target = shot['_equipment'] + Vector((sign*(.92+.23*ease_t),0,1.21))*scale
+            origin, lens = target + Vector((.29*sign,-2.86+.62*ease_t,.19))*scale, 48
+        elif b['gesture']=='swing_door':
+            target.x += .25*sign if b['cast']!='both' else -.04*sign
+            origin, lens = target + Vector((-.91*sign,-4.25+.25*ease_t,.58)), 40
+        else:
+            target.y -= .24
+            origin, lens = target + Vector((side_dir*(1.33-1.90*ease_t),-2.85,.97-.46*ease_t)), 46
     cam.location = origin
     cam.rotation_euler = (target - origin).to_track_quat('-Z', 'Y').to_euler()
     cam.data.lens = lens
@@ -1495,6 +1644,7 @@ def clear_view(scene, cam, actors, parts, shot, frames, extra=()):
                   lambda a=actor: a[2].matrix_world.translation + Vector((-.24, 0, .05)),
                   lambda a=actor: a[2].matrix_world.translation + Vector((.24, 0, .05)),
                   lambda a=actor: a[1].matrix_world.translation]
+    mine.update(o for o in scene.objects if o.get('performance'))
     hidden = set()
     ignore_names = ('Ground', 'Floor', 'Asphalt', 'Sidewalk', 'Rug', 'Back wall', 'Ceiling', 'Aura', 'Glowing')
     for frame in sorted({1, max(1, frames // 4), max(1, frames // 2), max(1, 3 * frames // 4), frames, *extra}):
@@ -1575,6 +1725,11 @@ def main(job):
         import kit
 
         place_key = shot['_set_name'].split('#')[0].strip().encode()
+        if b.get('gesture') in ('play_drums', 'readout', 'swing_door', 'count_doors'):
+            replaced = {'play_drums': ('drum','cymbal','stool'), 'readout': ('monitor','mixing','screen'),
+                        'swing_door': ('door',), 'count_doors': ('door','panel')}[b['gesture']]
+            story_set = {**story_set,'pieces':[p for p in story_set['pieces']
+                                              if not any(term in p['kind'] for term in replaced)]}
         kit.build(story_set, phase, job['seed'] ^ kit.zlib.crc32(place_key))
     elif setting in BUILDERS:
         BUILDERS[setting](loc, phase, rng, m)
@@ -1585,7 +1740,11 @@ def main(job):
     else:
         {'kitchen': kitchen, 'village': village, 'tower': tower, 'market': market, 'workshop': workshop}[
             loc](m, rng, phase)
-    if use_bench(shot) or loc == 'concourse':
+    if use_bench(shot) and b.get('gesture') == 'play_drums':
+        seat = seat_mark(shot['actor'],loc,shot.get('_set_name',''))
+        disk('Drum stool seat',seat + Vector((0,0,.375)),.26,.09,m['ink'])
+        disk('Drum stool base',seat + Vector((0,0,.178)),.04,.356,m['slate'])
+    elif use_bench(shot) or loc == 'concourse':
         scene_bench(m)
     if b.get('creature', 'none') != 'none' and job.get('creature'):
         import creature
@@ -1601,7 +1760,7 @@ def main(job):
         creature.clear_spot(monster)
         CREATURE_HEAD = creature.head(monster, inside)
     for detail in design.get('sets', []):
-        if detail['location'] == loc:
+        if detail['location'] == loc and b.get('gesture') not in ('count_doors','play_drums','readout'):
             side = -1 if detail['placement'].endswith('left') else 1
             back = detail['placement'].startswith('background')
             anchor = pivot(detail['name'], (side * (2.45 if back else 2.15), 1.54 if back else -1.35, 0))
@@ -1640,6 +1799,13 @@ def main(job):
                 key(stroke, start, 'scale')
                 stroke.scale = scale
                 key(stroke, start + 2, 'scale')
+    equipment = action_equipment(shot, actors, m, job)
+    if equipment:
+        parent = equipment[0]
+        while parent.parent:
+            parent = parent.parent
+        for ob in parent.children_recursive:
+            ob['performance'] = True
     passenger = boat is not None and 'right' in actors and shot['action'] == 'wave'
     if passenger:
         actors['right'][0].parent = boat
@@ -1693,7 +1859,7 @@ def main(job):
     contact_at = contact_time(job) if shot['action'] == 'give' else .50
     shot['_together'] = (len(actors) == 2 and shot['action'] in ('walk', 'run')
                          and not b.get('seated') and b['location'] != 'tower' and not passenger
-                         and bool(re.search(r"\b(?:we (?:both )?(?:walk|run|head|jog|race|step)|(?:walk|run) together)\b",
+                         and bool(re.search(r"\b(?:we (?:both )?(?:walk|run|head|jog|race|step|enter|arrive|go|cross)|(?:walk|run) together|(?:leads?|walks?) me|i follow (?:him|her|them))\b",
                                             shot.get('text', ''), re.I)))
     paths = {side: [] for side in actors}
     for frame in range(1, frames + 1, 2):
@@ -1715,6 +1881,8 @@ def main(job):
                 reach_with_arm(sketch, arm, target, 1)
                 key(sketch[7][arm], frame, 'rotation_euler')
                 key(sketch[8][arm], frame, 'rotation_euler')
+        if equipment:
+            play_action(equipment, actors[shot['actor']], shot, t, frame, frames)
         prop_t = t
         if shot['action'] == 'give' and len(actors) == 2 and not passenger:
             prop_t = .5 * t / contact_at if t < contact_at else .5 + .5 * (t - contact_at) / (1 - contact_at)
@@ -1767,6 +1935,224 @@ def main(job):
     scene.frame_end = job.get('end', frames)
     scene.render.filepath = str(Path(job['output']) / 'frame-')
     bpy.ops.render.render(animation=True)
+
+
+def action_equipment(shot, actors, m, job):
+    """Build interactive scenery in the performer's lane. Return the objects requiring keyframes."""
+    b, side = shot['blocking'], shot['actor']
+    actor = actors.get(side)
+    action = b.get('gesture')
+    if not actor or action not in ('pull_chair','deposit','piano','chess','count_doors','play_drums', 'readout', 'swing_door', 'scan','window'):
+        return None
+    sign = -1 if side == 'left' else 1
+    loc = stage_mark(side, b['location'], b['cast'], job.get('index', 0), shot['action'])
+    if b.get('seated') in (side, 'both'):
+        loc = seat_mark(side, b['location'], shot.get('_set_name',''))
+    root = pivot('Performance', loc, None)
+    root.scale = tuple(actor[0].scale)
+    shot['_equipment'] = loc
+    if action == 'window':
+        for side in (-1,1):
+            box('Window jamb',(side*.558,-.57,1.52),(.103,.12,1.66),m['cream'],.01,root)
+            box('Wall return',(side*1.13,-.55,1.4),(1.07,.08,3.1),m['teal'],.006,root)
+        box('Window sill',(0,-.57,.784),(1.21,.22,.119),m['cream'],.01,root)
+        box('Window apron',(0,-.54,.32),(1.22,.09,.86),m['teal'],.01,root)
+        box('Window lintel',(0,-.56,2.33),(1.22,.14,.114),m['cream'],.01,root)
+        box('Transom',(0,-.54,2.78),(1.22,.09,.8),m['teal'],.01,root)
+        return root,None
+    if action == 'pull_chair':
+        chair = pivot('Pull chair', (sign*.7,.12,0), root)
+        box('Seat',(0,0,.454),(.51,.51,.074),m['wood'],.028,chair)
+        box('Chair back',(0,.218,.751),(.51,.067,.62),m['teal'],.037,chair)
+        for x in (-.2,.2):
+            for y in (-.2,.2):
+                box('Chair leg',(x,y,.215),(.058,.058,.43),m['wood'],.012,chair)
+        return chair,pivot('Grip',(sign*-.19,.176,.92),chair)
+    if action == 'piano':
+        box('Keyboard base',(0,-.514,.592),(1.42,.397,.17),m['navy'],.022,root)
+        for x in (-.585,.585):
+            box('Keyboard support',(x,-.50,.285),(.1,.24,.57),m['wood'],.016,root)
+        keys = []
+        for i in range(18):
+            x = (i-8.5)*.073
+            keys.append(box('Ivory key',(x,-.484,.69),(.069,.298,.031),m['white'],.004,root))
+            if i%7 in (0,1,3,4,5):
+                box('Ebony key',(x+.036,-.55,.72),(.034,.17,.047),m['ink'],.003,root)
+        return root,keys
+    if action == 'chess':
+        knight = bool(re.search(r'\bknight\b',shot['text'],re.I))
+        placing = knight and bool(re.search(r'\b(?:starting|back|reset)\b', shot['text'],re.I))
+        shot['_placing'] = placing
+        box('Chess table',(0,-.667,.683),(1.21,1.14,.122),m['wood'],.026,root)
+        box('Stem',(0,-.667,.314),(.24,.24,.628),m['navy'],.026,root)
+        piece=None
+        for col in range(8):
+            for row in range(8):
+                x,y=(col-3.5)*.13,-.667+(row-3.5)*.13
+                box('Square',(x,y,.749),(.129,.129,.022),m['teal' if (col+row)%2 else 'cream'],0,root)
+                if row in (0,7) or row in (1,6) and col in (1,4,6):
+                    pawn=pivot('Piece',(x,y,.761),root)
+                    dark = (side=='right') != (row<4)
+                    mat=m['ink' if dark else 'white']
+                    disk('Base',(0,0,.015),.048,.03,mat,pawn)
+                    if row in (0,7) and col in (1,6):
+                        ellipsoid('Knight neck',(0,0,.084),(.029,.035,.063),mat,pawn)
+                        ellipsoid('Muzzle',(0,-.025,.124),(.027,.054,.029),mat,pawn)
+                        cone('Ear',(0,.018,.151),.017,.047,mat,pawn)
+                    else:
+                        cone('Pawn body',(0,0,.069),.041,.097,mat,pawn)
+                        ellipsoid('Crown',(0,0,.112),(.033,.033,.033),mat,pawn)
+                    if (row,col)==((7,6) if knight else (6,4)):
+                        piece=pawn
+        shot['_piece_start'] = piece.location.copy()
+        return root,piece
+    if action == 'deposit':
+        box('Coin tower',(.27,-.67,.58),(.573,.288,1.16),m['navy'],.036,root)
+        box('Metal bezel',(.27,-.514,.926),(.436,.033,.396),m['silver'],.023,root)
+        box('Coin slot',(.27,-.488,.926),(.355,.022,.054),m['ink'],.006,root)
+        return root,pivot('Input',(.27,-.482,.926),root)
+    if action == 'count_doors':
+        count = b.get('quantity', 9) or 1
+        for k in range(count):
+            door_x = (k-(count-1)/2)*.667
+            mat = m[('navy', 'teal', 'blue')[k%3]]
+            box('Booth frame', (door_x,2.12,1.09), (.658,.13,2.18), m['wood'], .012, root)
+            box('Booth door', (door_x,2.04,1.04), (.595,.074,2.048), mat, .012, root)
+            box('Booth glass', (door_x,1.992,1.27), (.43,.027,.48), m['glass'], .01, root)
+            label(str(k+1),(door_x,1.966,1.818),.304,m['white'],root)
+            disk('Latch',(door_x+.211,1.979,.868),.045,.055,m['gold'],root,front=True)
+        return root,None
+    if action == 'play_drums':
+        import kit
+        kit.drum_kit(0, -.57, 'red', '', None, root)
+        for index in range(2):
+            stick = pivot('Drumstick grip', (0, 0, 0), actor[9][index])
+            rod('Maple stick', (0, .075, 0), (0, -.33, 0), .015, m['wood'], stick)
+            ellipsoid('Stick bead', (0, -.346, 0), (.02,.035,.02), m['cream'], stick)
+        return root, None
+    if action == 'swing_door':
+        # Door swings toward the background. Keep the opening clear of the other performer.
+        # Recess it into an actual booth, with enough clearance for the full door arc.
+        for x in (.48, 1.49):
+            box('Booth return', (sign*x,.72,1.1), (.095,1.38,2.2), m['slate'], .013, root)
+        box('Booth rear', (sign*.985,1.42,1.1), (1.1,.08,2.2), m['navy'], .01, root)
+        box('Booth roof', (sign*.985,.71,2.21), (1.17,1.57,.11),m['wood'],.02,root)
+        for x in (.68,.89,1.1,1.31):
+            box('Acoustic tile',(sign*x,1.34,1.23),(.193,.08,1.37),m['teal'],.018,root)
+        box('Threshold', (sign*.985,.71,.019), (1.08,1.49,.038), m['silver'],.006,root)
+        hinge = pivot('Door hinge', (sign*1.41, .06, 0), root)
+        for k in (.52, 1.45):
+            box('Frame', (sign*k, .08, 1.03), (.09,.13,2.06), m['navy'], .014, root)
+        box('Door lintel', (sign*.985,.08,2.07), (1.04,.13,.12), m['navy'], .014, root)
+        box('Padded panel', (-sign*.433,0,1), (.865,.084,2), m['teal'], .02, hinge)
+        box('Sash', (-sign*.433,-.05,1.48), (.665,.038,.66), m['cream'], .012, hinge)
+        box('Studio window', (-sign*.433,-.08,1.48), (.575,.035,.56), m['glass'], .012, hinge)
+        for i in range(4):
+            box('Door slat', (-sign*.433,-.048,.26+.16*i), (.67,.037,.123), m['paint'], .01, hinge)
+        knob = pivot('Handle', (-sign*.76,-.105,.958), hinge)
+        ellipsoid('Doorknob',(0,0,0),(.072,.076,.072),m['brass'],knob)
+        return hinge, knob
+    if action == 'scan':
+        box('Scanner post', (.27,-.56,.39), (.26,.29,.78), m['navy'], .03, root)
+        box('Ticket scanner', (.27,-.56,.77), (.35,.33,.115), m['slate'], .02, root)
+        box('Reader face', (.27,-.56,.836), (.26,.22,.024), m['ink'], .01, root)
+        light = box('Scan confirmed',(.27,-.733,.77),(.208,.03,.054),m['green'],.01,root)
+        return root, light
+    # A visible, countable recording desk instead of a miniature screen in a hand.
+    monitor = pivot('Playback monitor', (sign*1.16,-.34,1.26), root)
+    box('Monitor case',(0,0,0),(1.36,.12,1.048),m['navy'],.026,monitor)
+    box('Monitor screen',(0,-.066,0),(1.29,.019,.98),m['ink'],.009,monitor)
+    box('Console', (0,-.04,-.59), (1.56,.77,.12),m['wood'],.02,monitor)
+    for k in (-.53,.53):
+        box('Console foot', (k,0,-.958),(.13,.39,.656),m['slate'],.02,monitor)
+    # Old jobs did not store the count. New unnumbered readouts use a single waveform.
+    count = b.get('quantity', 9)
+    spacing = min(.16, .9/(count or 1))
+    for i in range(count or 1):
+        z = spacing*((count or 1)/2 - .5 - i)
+        if count:
+            label(str(i+1),(-.56,-.097,z),min(.072,spacing*.8),m['white'],monitor)
+        for j in range(12):
+            box('Audio track',(-.44+j*.075,-.084,z),(.062,.015,spacing*(.25+.52*abs(math.sin((i+2)*(j+.3))))),
+                m['blue'] if i%2 else m['teal'], .002,monitor)
+        if 'door' in shot['text'].lower():
+            box('Closed door',(.52,-.095,z),(.061,.02,spacing*.81),m['orange'],.004,monitor)
+            box('Knob',(.536,-.111,z),(.015,.015,.015),m['white'],.002,monitor)
+    playhead = box('Playback cursor',(0,-.109,0),(.014,.012,.93),m['white'],.002,monitor)
+    return monitor, playhead
+
+
+def play_action(equipment, actor, shot, t, frame, frames):
+    prop, target = equipment
+    gesture = shot['blocking']['gesture']
+    if gesture in ('pull_chair','deposit','chess','piano'):
+        sign = -1 if shot['actor']=='left' else 1
+        u = ease_between(t,.22,.74)
+        if gesture == 'pull_chair':
+            prop.location.y = .12 - .64*u
+            prop.rotation_euler.z = sign*.26*u
+        if gesture == 'chess':
+            target.location = shot['_piece_start'].copy()
+            travel = (1-u) if shot['_placing'] else u
+            target.location.y -= .26*travel
+            if shot['_piece_start'].x > .25:
+                target.location.x -= .13*travel
+            target.location.z = .761 + .074*math.sin(math.pi*u)
+        if gesture == 'piano':
+            for idx, keycap in enumerate(target):
+                phase = int(t*9) + (3 if idx>8 else 0)
+                hit = idx == (phase*3)%7 + (9 if idx>8 else 1)
+                keycap.location.z = .69 - (.018*abs(math.sin(math.pi*t*9)) if hit else 0)
+                key(keycap,frame,'location')
+        bpy.context.view_layer.update()
+        hands = (0,1) if gesture=='piano' else (int(sign>0) if gesture=='pull_chair' else 1,)
+        for hand in hands:
+            if gesture == 'piano':
+                point = prop.matrix_world @ Vector(((-.27 if not hand else .27)+.124*math.sin(t*math.tau*2+hand),
+                                                    -.392, .793+.053*math.cos(math.pi*t*9+math.pi*hand)))
+            else:
+                point = target.matrix_world.translation + Vector((0,0,.137 if gesture=='chess' else 0))
+            reach_with_arm(actor,hand,point,1. if gesture=='piano' else ease_between(t,.02,.22)*(1-ease_between(t,.74,.95)))
+            key(actor[7][hand],frame,'rotation_euler')
+            key(actor[8][hand],frame,'rotation_euler')
+        return
+    if gesture in ('count_doors','window'):
+        return
+    if gesture == 'readout':
+        target.location.x = -.474 + .918*t
+        key(target, frame, 'location')
+        return
+    if gesture == 'scan':
+        target.scale = (1,1,1) if t > .47 else (.001,)*3
+        key(target, frame, 'scale')
+        return
+    if gesture == 'swing_door':
+        sign = -1 if shot['actor']=='left' else 1
+        prop.rotation_euler.z = -sign*.85*(1-ease_between(t,.16,.68))
+        key(prop, frame, 'rotation_euler')
+        bpy.context.view_layer.update()
+        i = int(sign>0)
+        reach_with_arm(actor, i, target.matrix_world.translation, ease_between(t,.05,.22)*(1-ease_between(t,.72,.94)))
+        key(actor[7][i],frame,'rotation_euler')
+        key(actor[8][i],frame,'rotation_euler')
+        return
+    bpy.context.view_layer.update()
+    for i in range(2):
+        # Alternate left and right hits at 120 bpm, with a shorter downward stroke.
+        phase = ((frame-1)/30 + i*.5) % 1
+        lift = math.sin(math.pi*phase) ** .7
+        contact = Vector((.295*(2*i-1),-.31, .832+lift*.295))
+        reach_with_arm(actor,i,prop.matrix_world @ contact,1.)
+        key(actor[7][i],frame,'rotation_euler')
+        key(actor[8][i],frame,'rotation_euler')
+    bpy.context.view_layer.update()
+    for i, hand in enumerate(actor[9]):
+        end = prop.matrix_world @ Vector((.295*(2*i-1),-.61,.728))
+        direction = end-hand.matrix_world.translation
+        # During the upswing the tip arcs up rather than staying pinned on the head.
+        direction.z += .52 * math.sin(math.pi * (((frame-1)/30+i*.5)%1)) ** .7
+        hand.rotation_euler = (hand.parent.matrix_world.to_quaternion().inverted() @ direction.to_track_quat('-Y','Z')).to_euler()
+        key(hand,frame,'rotation_euler')
 
 
 if __name__ == '__main__':

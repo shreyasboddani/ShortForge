@@ -46,7 +46,8 @@ WORLD_OBJECTS = {
     'orbital': ('data_cube', 'sample_vial'),
 }
 CUSTOM_OBJECTS = ('custom_a', 'custom_b', 'custom_c', 'custom_d')
-Color = Literal['cream', 'slate', 'red', 'brass', 'green', 'paint', 'glass', 'wood', 'gold', 'ink', 'purple', 'orange', 'teal', 'coral', 'navy']
+Color = Literal['cream', 'slate', 'red', 'brass', 'green', 'paint', 'glass', 'wood', 'gold', 'ink', 'purple',
+                'orange', 'teal', 'coral', 'navy', 'white', 'blue', 'yellow', 'silver', 'pink']
 BLUE_SIGNAL_DIRECTION = (
     'Use The Blue Signal as a directing example. It opens on a visible action that raises a question. '
     'The next location gives the lead a physical clue. The clue makes the lead change plans. '
@@ -107,9 +108,13 @@ class Blocking(BaseModel):
     seated: Literal['left', 'right', 'both'] | None = None
     transition: Literal['cut', 'memory'] = 'cut'
     crowd: Annotated[int, Field(ge=0, le=6)] = 0
+    quantity: Annotated[int, Field(ge=1, le=12)] | None = None
     rule: Literal['shown', 'hidden', 'changed'] = 'shown'
     marks: Annotated[list[MarkCue], Field(max_length=12)] = Field(default_factory=list)
-    gesture: Literal['present', 'clutch', 'laugh', 'shrug', 'explain', 'inspect', 'glance_up', 'sketch'] | None = None
+    gesture: Literal['present', 'clutch', 'laugh', 'shrug', 'explain', 'inspect', 'glance_up', 'sketch',
+                     'tap', 'play_drums', 'spin', 'work', 'scan', 'swing_door', 'readout', 'offer', 'compare',
+                     'listen', 'resolve', 'step_back', 'follow_gaze', 'count_doors', 'pull_chair', 'piano', 'chess',
+                     'sing', 'bow', 'pin', 'deposit', 'high_wave', 'aside', 'window'] | None = None
     extra_id: Annotated[int, Field(ge=0, le=65535)] | None = None
     # A townsperson the line is about ("Leo's 4 bobs"), shown in the lead's place with their own mark text.
     featured: Annotated[str, StringConstraints(pattern=r'^[A-Z0-9?!+%:.-]{0,7}$')] | None = None
@@ -577,7 +582,7 @@ class RenderReview(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
     notes: Annotated[list[str], Field(max_length=4)]
-    reframe_shot: Annotated[int, Field(ge=1, le=32)] | None
+    reframe_shot: Annotated[int, Field(ge=1, le=64)] | None  # Classic episodes run to 39+ shots
     camera: Literal['insert', 'left', 'right', 'two', 'wide', 'overhead'] | None
 
 
@@ -1150,7 +1155,7 @@ def apply_prop_edit_overlay(story_prop, edit_description):
     """Ensure a visible edited state (e.g. smiley drawn on lunch bag) exists in StoryProp even without LLM help."""
     if not edit_description or not edit_description.strip():
         return story_prop
-    if any(piece.show_when == 'changed' or piece.decal != 'none' or piece.changed_color for piece in story_prop.pieces):
+    if any(piece.show_when == 'changed' or piece.changed_color for piece in story_prop.pieces):
         return story_prop
     decal_kind = _decal_from_text(edit_description)
     high_z = max(p.position[2] + p.size[2] * .5 for p in story_prop.pieces)
@@ -1176,78 +1181,53 @@ def apply_prop_edit_overlay(story_prop, edit_description):
             show_when='changed',
             text=edit_description.strip().upper()[:10],
         )
+    if high_z < .21 * max(max(p.size[0], p.size[1]) for p in story_prop.pieces):
+        overlay.position = [0., 0., high_z + .016]
+        overlay.rotation = [-90., 0., 0.]
     pieces = list(story_prop.pieces[:23]) + [overlay]
     return story_prop.model_copy(update={'pieces': pieces})
 
 
 def design_unseen_props_and_sets(model, hero_name, hero_looks, edit_looks, location_briefs, extra_props=(),
-                                 budget=lambda: 180):
-    """Multi-pass Gemma sculptor for unseen props, prop edits (e.g. smiley drawn on bag), animals, and unseen locations."""
-    props_out = []
-    main_prop = design_any_prop(hero_name[:44], hero_looks).props[0]
-    try:
-        art = design_episode(
-            model, 'coast', f'{hero_name}: {hero_looks}. Edit: {edit_looks}', None, {}, (),
-            budget, hero_prop=hero_name[:44], scene_locations=list(location_briefs.keys()) or ['set_1'],
-            edit_looks_like=edit_looks, location_briefs=location_briefs,
-            extra_props=[e.get('name', '') if isinstance(e, dict) else str(e) for e in extra_props],
-        )
-        if art and art.props:
-            candidate = art.props[0]
-            # Reject concentric placeholder meshes and accidental slot/name changes.
-            if len({tuple(piece.position) for piece in candidate.pieces}) > 1 and not signature_prop(hero_name):
-                main_prop = candidate.model_copy(update={'slot': 'custom_a', 'name': hero_name[:44]})
-        sets_out = list(art.sets) if art else []
-    except (OSError, RuntimeError, ValueError, TypeError):
-        sets_out = []
-    main_prop = apply_prop_edit_overlay(main_prop, edit_looks)
-    props_out.append(main_prop)
-    # Also ensure up to 3 unseen companions / secondary objects (cat, dog, pencil, lunchbox, etc.) have real 3D models
+                                 budget=lambda: 180, *, notify=None, authored=(), notes=None):
+    """Produce named art for the entire cast of objects, never just the hero."""
+    from miniatures import miniature
+    from sculptor import sculpt
+
+    say = notify or (lambda _msg: None)
+    inputs = {'custom_a': (hero_name[:44], hero_looks)}
     for idx, item in enumerate(list(extra_props or ())[:3]):
-        slot = f'custom_{chr(ord("b") + idx)}'
-        ename = (item.get('name', '') if isinstance(item, dict) else str(item)).strip()[:44]
-        elooks = (item.get('looks_like', '') if isinstance(item, dict) else ename).strip()
-        if not ename:
-            continue
-        sub = design_any_prop(ename, elooks or ename).props[0]
-        props_out.append(sub.model_copy(update={'slot': slot}))
-    # Pass 2: if Gemma missed unseen locations because batch exceeded first pass, request sculptures for remaining spots
-    missing_locs = [loc for loc, brief in (location_briefs or {}).items()
-                    if brief and loc not in {s.location for s in sets_out}]
-    for start in range(0, min(16, len(missing_locs)), 6):
-        batch_locs = missing_locs[start:start + 6]
-        schema = ArtDirection.model_json_schema()
-        schema['properties'].pop('props')
-        schema['$defs']['SetDetail']['properties']['location']['enum'] = batch_locs
-        schema['properties']['sets'].update(minItems=1, maxItems=len(batch_locs))
-        schema['required'] = ['sets']
-        payload = {
-            'model': model, 'format': schema, 'think': False, 'keep_alive': '4m',
-            'options': {'num_ctx': 16384, 'num_predict': 3600, 'temperature': .5},
-            'messages': [
-                {'role': 'system', 'content':
-                 'Sculpt 1 recognizable 3D architectural focal piece or unseen scene object for each listed film location '
-                 '(Mars habitat dome/rover, Bank teller window/vault, Bakery oven rack, Alleyway cart, etc.). '
-                 'Use 4-14 pieces per set with shapes box, sphere, cylinder, cone, torus and optional Euler rotation [rx, ry, rz]. '
-                 'Keep heights within 2.0 units above z=0, positioned in background_left or background_right so actors stay clear.'},
-                {'role': 'user', 'content': json.dumps({
-                    'locations': {loc: location_briefs[loc] for loc in batch_locs},
-                    'hero_prop': hero_name,
-                }, ensure_ascii=False)},
-            ],
-        }
-        try:
-            res = stream_story(payload, budget)
-            for raw in res.get('sets', []):
-                try:
-                    detail = SetDetail.model_validate(raw)
-                except ValueError:
-                    continue
-                if detail.location in batch_locs and all(s.location != detail.location for s in sets_out):
-                    sets_out.append(detail)
-        except (AttributeError, KeyError, TypeError, ValueError, RuntimeError, OSError):
-            break
-    return ArtDirection(props=props_out[:4], sets=sets_out[:40])
+        name = (item.get('name', '') if isinstance(item, dict) else str(item)).strip()[:44]
+        if name:
+            description = item.get('looks_like') if isinstance(item, dict) else name
+            inputs[f'custom_{chr(ord("b") + idx)}'] = (name, description or name)
+    briefs = {slot: f'{name} | {looks}' for slot, (name, looks) in inputs.items()
+              if slot not in authored and not (signature_prop(name) or miniature(name, looks))}
+    bespoke = sculpt(model, briefs, budget, say, handheld=True)
+    props = []
+    for slot, (name, looks) in inputs.items():
+        if slot in bespoke:
+            prop = StoryProp(slot=slot, name=name, pieces=bespoke[slot])
+        else:
+            prop = design_any_prop(name, looks).props[0].model_copy(update={'slot': slot})
+            if slot in briefs and notes is not None:
+                notes.append(f'Check {name}. Local sculpting missed this object. A basic model is staged.')
+        props.append(apply_prop_edit_overlay(prop, edit_looks) if slot == 'custom_a' else prop)
+    models = sculpt(model, location_briefs, budget, say)
+    details = []
+    for i, (slot, desc) in enumerate(location_briefs.items()):
+        name = desc.split('|')[0].strip()[:44] or slot
+        if slot not in models and re.search(r'\b(?:bus|tram|metro)\b', desc, re.I) and re.search(
+                r'\b(?:route board|route map|transit map)\b', desc, re.I):
+            from miniatures import transit_map
+            models[slot] = transit_map()
+            say(f'Using the transit route model for {name}')
+        if slot in models:
+            details.append(SetDetail(location=slot, name=name, pieces=models[slot],
+                                     placement='background_right' if i % 2 else 'background_left'))
+        elif notes is not None:
+            notes.append(f'Check {name}. Only kit scenery is available for this location.')
+    return ArtDirection(props=props, sets=details)
 
 
 def design_flat_clue(name, appearance):
@@ -1348,7 +1328,9 @@ PROP_RECIPES = (
 def known_prop(name):
     """True when the prop's name matches a tested recipe or flat clue."""
     words = normalize(name).replace('_', ' ')
-    return any(re.search(pattern, words) for pattern, _ in PROP_RECIPES) or bool(design_flat_clue(name, ''))
+    from miniatures import miniature
+    return bool(signature_prop(words) or miniature(words, '') or
+                any(re.search(pattern, words) for pattern, _ in PROP_RECIPES) or design_flat_clue(name, ''))
 
 
 SIGNATURE_PROPS = (
@@ -1393,6 +1375,10 @@ def design_any_prop(name, appearance):
     The art model sometimes returns nothing; a story without its stopwatch or ledger loses its inserts and its
     payoff. Flat clues keep their own recipe; everything else gets a simple shape matched to the object's name.
     """
+    from miniatures import miniature, PIGMENT
+    model = miniature(name, appearance)
+    if model:
+        return ArtDirection(props=[StoryProp(slot='custom_a', name=name[:44], pieces=model)], sets=[])
     signature = signature_prop(name)
     flat = None if signature else design_flat_clue(name, appearance)
     if flat:
@@ -1401,16 +1387,20 @@ def design_any_prop(name, appearance):
     palette = {'red': 'red', 'green': 'green', 'blue': 'paint', 'white': 'cream', 'brown': 'wood', 'wooden': 'wood',
                'leather': 'wood', 'silver': 'slate', 'metal': 'slate', 'grey': 'slate', 'gray': 'slate',
                'yellow': 'brass', 'brass': 'brass', 'gold': 'gold', 'golden': 'gold', 'black': 'ink', 'glass': 'glass'}
-    palette.update(purple='purple', orange='orange', pink='coral', navy='navy', teal='teal')
+    palette.update(PIGMENT)
     colors = [palette[word] for word in words.split() if word in palette]
-    recipe = signature or next((pieces for pattern, pieces in PROP_RECIPES if re.search(pattern, words)), PROP_RECIPES[4][1])
+    # A "cardboard box made of folded paper" is a box. Its material isn't its subject.
+    recipe = signature or next((pieces for pattern, pieces in PROP_RECIPES
+                                if re.search(pattern, normalize(name))), None)
+    if not recipe:
+        recipe = next((pieces for pattern, pieces in PROP_RECIPES if re.search(pattern, words)), PROP_RECIPES[4][1])
     color = colors[0] if colors else 'slate' if recipe is PROP_RECIPES[0][1] else 'wood'
     pieces = [ArtPiece(shape=shape, position=list(position), size=[max(.025, v) for v in size], color=tint or color)
               for shape, position, size, tint in recipe]
     if signature and pieces[0].shape == 'cone':
         pieces[0].rotation = [180., 0., 0.]
     if signature and pieces[0].shape == 'sphere' and pieces[1].shape == 'torus':
-        pieces[2].rotation = [0., 0., 0.]
+        pieces[2].rotation = [20., -24., 0.]
     return ArtDirection(props=[StoryProp(slot='custom_a', name=re.sub(r'[_\s]+', ' ', name).strip()[:44] or 'clue',
                                          pieces=pieces)], sets=[])
 

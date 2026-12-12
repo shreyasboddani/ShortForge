@@ -983,6 +983,14 @@ def shelter(x, y, c, text, rng):
 def custom_piece(kind, x, y, c, text, rng):
     """Synthesize a crisp, readable 3D silhouette for any story-invented object name."""
     low = kind.casefold()
+    if low in ('drum_kit','drum_set','snare_drum','drums'):
+        return drum_kit(x,y,'red',text,rng)
+    if 'balloon' in low:
+        return party_balloons(x,y,c,text,rng)
+    if low in ('mixing_desk','computer_screen','recording_display','audio_console'):
+        return music_desk(x,y,c,text,rng)
+    if low.endswith('_door'):
+        return door(x, y, c, text, rng)
     for keys, fn in (
         (('basketball_hoop', 'basketball_net', 'backboard'), hoop),
         (('bus_shelter', 'shelter', 'tram_stop'), shelter),
@@ -1049,19 +1057,14 @@ def custom_piece(kind, x, y, c, text, rng):
         (('plant', 'fern', 'succulent', 'flower'), plant),
         (('cubby', 'cabinet', 'cupboard', 'wardrobe'), locker),
     ):
-        if any(k in low for k in keys):
+        if any('_'+k.lower()+'_' in '_'+low+'_' for k in keys):
             return fn(x, y, c, text, rng)
-    h = zlib.crc32(kind.encode('utf-8'))
-    tone = c if c in KIT_COLORS else 'wood'
-    accent = ('gold', 'teal', 'red', 'cream', 'orange', 'purple')[h % 6]
-    shape = h % 2
-    if shape == 0:  # framed waist-height cabinet / display workstation
-        box(f'{kind} base', (x, y, .38), (1.05, .62, .76), paint(tone, .65), .03)
-        box(f'{kind} top', (x, y - .04, .82), (.88, .48, .12), paint(accent, .4, .3), .02)
-    else:  # stepped low workbench / sideboard table
-        box(f'{kind} tier 1', (x, y, .32), (1.25, .72, .64), paint(tone, .7), .03)
-        box(f'{kind} tier 2', (x - .14, y + .05, .76), (.64, .46, .26), paint(accent, .5), .02)
-        disk(f'{kind} tray', (x + .28, y - .08, .70), .14, .12, paint('gold', .3, .7), vertices=12)
+    # Map meaningful compound nouns to real kit geometry. Never invent a cabinet
+    # simply because an unfamiliar object was named.
+    for noun in reversed(low.split('_')):
+        for candidate in (noun, noun.removesuffix('s')):
+            if candidate in BUILDERS:
+                return BUILDERS[candidate](x, y, c, text, rng)
 
 
 STORY_BUILDERS = {
@@ -1171,6 +1174,7 @@ WALL_TONES = {  # lived-in wall colors; pale kit colors read as a gray wash once
 
 
 ROOM_STYLES = (  # what kind of room a set's name describes, so a bus or lighthouse never looks like a living room
+    ('sound', r'recording|control room|practice booth|sound booth|music store|mixing|music room'),
     ('bus', r'school bus|city bus|\bbus\b|transit car|subway car|train car|shuttle'),
     ('lighthouse', r'lighthouse|lantern tower|watchtower|stairwell|beacon'),
     ('raw', r'basement|cellar|garage|workshop|workbench|storage|bunker|boiler|shed|warehouse|crawl'),
@@ -1324,6 +1328,15 @@ def dress_room(spec, night, rng):
                      0, .1, .8 if night else 2.4)
     x = 2.0 if 'back_left' not in spots and 'back_right' in spots else -1.9
     if style == 'bus':
+        return
+    if style == 'sound':
+        for col in range(12):
+            for row in range(4):
+                box('Acoustic treatment', ((col-5.5)*.56,2.864,.52+.67*row),(.53,.104,.637),
+                    paint(('navy','blue','teal')[(col//3+row//2)%3]),.036)
+            box('Wood diffuser',((col-5.5)*.56,2.76,1.56),(.056,.11,2.98),paint('wood'),.008)
+        for x in (-2,0,2):
+            lamp_light((x,2,2.67),power=28)
         return
     if style in ('gallery', 'library', 'theater'):
         if style == 'gallery':
@@ -1551,7 +1564,7 @@ def build(spec, phase, seed):
             disk('Painted center circle', (0, 0, z), radius, .005, paint(tone))
         box('Half court stripe', (0, 0, .022), (.064, 8, .006), paint('white'), 0)
     used = set()
-    for piece in spec['pieces']:
+    for number, piece in enumerate(spec['pieces'], 1):
         if piece['kind'] == 'court_lines':
             continue
         kind = piece['kind']
@@ -1572,7 +1585,7 @@ def build(spec, phase, seed):
         else:
             custom_piece(kind, x, y, piece.get('color', 'wood'), piece.get('text', ''), rng)
         for obj in set(bpy.data.objects) - before:
-            obj['piece'] = len(used)
+            obj['piece'] = number
     if interior:
         dress_room(spec, night, rng)
     mood = spec.get('mood', 'warm')
@@ -1588,3 +1601,40 @@ def build(spec, phase, seed):
         bpy.context.collection.objects.link(obj)
         obj.rotation_euler = (math.radians(50), 0, math.radians(30))
     return interior
+
+
+def drum_kit(x, y, c, text, rng, parent=None):
+    metal, head = paint('gray', .28, .72), paint('cream')
+    disk('Kick drum', (x,y-.24,.308), .31,.39,paint('navy'),parent,front=True)
+    disk('Resonant head', (x,y-.446,.308), .288,.03,head,parent,front=True)
+    disk('Kick emblem', (x,y-.47,.308), .132,.024,paint(c),parent,front=True)
+    for side in (-1, 1):
+        xx=x+side*.295
+        disk('Snare stand',(xx,y,.301),.024,.594,metal,parent)
+        disk('Lacquered tom',(xx,y,.61),.212,.191,paint(c),parent)
+        for z in (.516,.701):
+            disk('Chrome hoop',(xx,y,z),.22,.026,metal,parent)
+        disk('Tom skin',(xx,y,.718),.201,.016,head,parent)
+        disk('Cymbal stand',(x+side*.612,y-.09,.51),.018,1.02,metal,parent)
+        disk('Brass cymbal',(x+side*.612,y-.09,1.024),.227,.022,paint('gold',.26,.58),parent)
+        disk('Cymbal cap',(x+side*.612,y-.09,1.05),.041,.047,metal,parent)
+
+
+def party_balloons(x, y, c, text, rng):
+    for i,tone in enumerate(('yellow','blue','red','teal','pink')):
+        px=x+.29*(i-2)
+        pz=1.62+(.33 if i%2 else 0)+.1*rng.random()
+        rod('Balloon thread',(x,y,.2),(px,y,pz),.008,paint('white'))
+        ellipsoid('Festival balloon',(px,y,pz),(.198,.19,.258),paint(tone,.25))
+    box('Balloon weight',(x,y,.12),(.31,.29,.24),paint('navy'))
+
+
+def music_desk(x, y, c, text, rng):
+    box('Sound desk',(x,y,.52),(1.54,.65,1.04),paint('navy'))
+    for i in range(9):
+        box('Channel',(x-.56+i*.14,y,1.05),(.028,.39,.02),paint('gray'))
+        box('Fader',(x-.56+i*.14,y+.14*math.cos(i),1.081),(.084,.065,.04),paint('cream'))
+    box('Meter panel',(x,y+.28,1.36),(1.45,.11,.62),paint('black'))
+    for i in range(16):
+        h=.095+.34*abs(math.sin(i*3.43))
+        box('EQ bar',(x-.598+.08*i,y+.204,1.116+h/2),(.054,.026,h),paint('green' if i<11 else 'orange'))

@@ -11,13 +11,13 @@ from pathlib import Path
 import re
 import time
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from media import HOME, save_json
 from shot_manifest import CloudManifestV2
 from story import (
     ART_MODEL, DEFAULT_SECONDS, LOCAL_DIRECT, MAX_SECONDS, MIN_SECONDS,
-    ArtDirection, Episode, apply_prop_edit_overlay, coverage_preflight,
+    ArtDirection, ArtPiece, Episode, SetDetail, StoryProp, apply_prop_edit_overlay, coverage_preflight,
     design_any_prop, design_unseen_props_and_sets,
 )
 from studio import database, enqueue, job_folder, originality, set_job
@@ -25,6 +25,31 @@ import writer as W
 
 
 CLOUD_BATCH_DIR = HOME / 'cloud_batches'
+
+
+class Sculpture(BaseModel):
+    """Optional data-only geometry. Never import executable code or paths from a story."""
+    model_config = ConfigDict(extra='forbid')
+
+    pieces: list[ArtPiece] = Field(min_length=5, max_length=24)
+
+    @model_validator(mode='after')
+    def readable(self):
+        # Reject the slop failure modes outright: shapes piled at one spot, duplicates, a floating model.
+        spots = {tuple(round(v, 2) for v in p.position) for p in self.pieces}
+        if len(spots) < max(4, len(self.pieces) * 2 // 3):
+            raise ValueError('geometry stacks too many pieces at the same position')
+        if len({(p.shape, tuple(p.position), tuple(p.size)) for p in self.pieces}) != len(self.pieces):
+            raise ValueError('geometry repeats an identical piece')
+        if min(p.position[2] - p.size[2] / 2 for p in self.pieces) > .05:
+            raise ValueError('geometry must rest on the floor (lowest piece bottom at z=0)')
+        if len({p.color for p in self.pieces}) < 2:
+            raise ValueError('geometry needs at least two colors')
+        return self
+
+
+class Landmark(Sculpture):
+    name: str = Field(min_length=1, max_length=44)
 
 
 class CloudPlace(BaseModel):
@@ -41,6 +66,7 @@ class CloudPlace(BaseModel):
     lighting: str = ''
     materials: str = ''
     key_objects: list[str] = Field(default_factory=list)
+    landmark: Landmark | None = None
 
 
 class CloudExtraProp(BaseModel):
@@ -49,6 +75,7 @@ class CloudExtraProp(BaseModel):
     name: str
     looks_like: str = ''
     where: str = ''
+    geometry: Sculpture | None = None
 
 
 class CloudBeat(BaseModel):
@@ -66,6 +93,7 @@ class CloudBeat(BaseModel):
     left_mark: str = ''
     right_mark: str = ''
     mark_word: str = ''
+    performance: str = ''
     light: str = ''
 
 
@@ -90,6 +118,7 @@ class CloudStory(BaseModel):
     hero_prop_looks_like: str = ''
     hero_prop_edit_looks_like: str = ''
     hero_prop_edit_trigger: str = ''
+    hero_geometry: Sculpture | None = None
     extra_props: list[CloudExtraProp | str] = Field(default_factory=list)
     left_outfit: str = ''
     right_outfit: str = ''
@@ -135,6 +164,22 @@ exact prop. Put one pivotal action per line, with the recipient's response in th
 an extra_props name. Keep at most three extra objects. Use a visible object with one striking silhouette.
 A prop cannot transform into an unrelated object. Name the before and after details of a visible edit.
 Use point only when somebody literally points. Never use walk, point, reach or overhead as filler.
+For a beat with a physical performance, optionally set performance to play_drums, piano, chess, pull_chair,
+swing_door, readout (audio recordings), sing, bow or aside. Only name actions visibly happening now. For
+numbered doors or recordings, put the exact count (1-12) immediately before the noun in the spoken line.
+Model every story object and each place's focal structure yourself; the local art model is not trusted for
+these. Give hero_geometry, a geometry for every extra_props entry, and a landmark for every place:
+{"pieces": [...]} (landmark adds "name"). Each piece is {"shape": box|sphere|cylinder|cone|torus,
+"position": [x,y,z] center, "size": [width,depth,height], "color": cream|slate|red|brass|green|paint|glass|wood|gold|
+ink|purple|orange|teal|coral|navy|white|blue|yellow|silver|pink, optional "rotation": [rx,ry,rz] degrees,
+optional "decal": smiley|heart|star|cross|check|arrow|crack, optional "text" (12 chars max) printed on it}.
+Z is up, the lowest piece's bottom sits exactly at z=0, negative y faces the camera, every number is between -2
+and 2, sizes 0.025-2. Use 6-16 pieces for an object and 8-20 for a landmark, at least two colors, no two pieces
+with the same center, overlapping slightly so the model is one connected silhouette. A landmark fits inside
+1.7 wide, 1.2 deep and 2.0 tall and must be the one structure that identifies that place (drum kit with stool,
+teller window with grille, bus shelter with route board), never a generic box or table. Flat objects such as
+tickets, photos or letters lie flat with a small height and carry their text or decal. Match the colors,
+proportions and markings written in looks_like exactly. Invalid geometry rejects the whole import.
 Use two for an exchange, shoulder for a conversation, insert for evidence, follow for travel. Hold on contact.
 On the precise beat where a head label changes, add left_mark or right_mark with the new value as a string
 plus mark_word (the exact spoken word that reveals it). Keep the initial values at story level. Use NONE
@@ -227,7 +272,7 @@ Respond ONLY with a single valid JSON block (or downloadable `.json` file) with 
 - `CloudPlace.floor`: `"wood" | "tile" | "carpet" | "grass" | "street" | "sand" | "snow" | "stone" | "dirt" | "concrete"`
 - `CloudPlace.walls`: `"white" | "cream" | "gray" | "black" | "red" | "orange" | "yellow" | "green" | "teal" | "blue" | "navy" | "purple" | "pink" | "brown" | "wood" | "gold"`
 - `CloudPlace.mood`: `"warm" | "cool" | "neon" | "pastel" | "gloomy"`
-- Optional `"beats"` array: key beat overrides `[{"line": "exact snippet from sentence", "place": "Place Name", "cast": "left|right|both", "camera": "wide|two|left|right|insert|overhead|low|shoulder|follow", "action": "draw|give|point|shout|recoil|kneel|walk|run|sit", "expression": "happy|sad|angry|scared|surprised|worried|determined|smirk|neutral", "prop_state": "rest|changed", "extra_prop": "name from extra_props"}]`.
+- Optional `"beats"` array: key beat overrides `[{"line": "exact snippet from sentence", "place": "Place Name", "cast": "left|right|both", "camera": "wide|two|left|right|insert|overhead|low|shoulder|follow", "action": "draw|give|point|shout|recoil|kneel|walk|run|sit", "expression": "happy|sad|angry|scared|surprised|worried|determined|smirk|neutral", "prop_state": "rest|changed", "extra_prop": "name from extra_props", "performance": "play_drums|piano|chess|pull_chair|swing_door|readout|sing|bow|aside or empty"}]`.
 - Every `places` object accepts `name`, `kind`, `floor`, `walls`, `backdrop`, `mood`, `visual_brief`, `architecture`, `lighting`, `materials`, `key_objects` so Gemma 26B can sculpt ANY unseen environment down to surface details!
 
 Study this full ~440-word example for rhythm, causal flow, non-colliding places/props, proof, spoken twist, live prop-edit, and clean ending:
@@ -289,7 +334,7 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
    - Use ANY prop the story needs (`brown lunch bag`, `metal lunchbox`, `wooden pencil`, `bank passbook`, `Mars visor`, etc.).
    - Always write `"hero_prop_looks_like"` with silhouette shape + colors + material (so Gemma 26B knows exact 3D parts to sculpt!).
    - Whenever a character draws on, writes on, tears, cracks, or edits that prop mid-story (e.g. `"Dad Ben draws a big smiley face onto my brown lunch bag"`), fill `"hero_prop_edit_looks_like"` (exact visual change + color + stroke placement) AND `"hero_prop_edit_trigger"` (exact sentence snippet where the edit happens). Gemma animates the live drawing stroke on camera AND preserves the edit in every subsequent shot!
-   - Declare any companion animal (`tabby cat`, `golden retriever dog`) or key secondary prop (`yellow pencil`, `cash register`) in `"extra_props": [{"name": "...", "looks_like": "shape + colors + details", "where": "Place Name"}]`.
+   - Declare any companion animal (`tabby cat`, `golden retriever dog`) or key secondary prop (`yellow pencil`, `cash register`) in `"extra_props": [{"name": "...", "looks_like": "shape + colors + details", "where": "Place Name", "geometry": {"pieces": [{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}, "6-16 pieces matching looks_like"]}}]`.
 
 3. EXPRESSIVE FACIAL RIGS & FILM-GRADE CHOREOGRAPHY:
    - Our Blender rigs now animate full facial expressions (`happy`, `sad`, `angry`, `scared`, `surprised`, `worried`, `determined`, `smirk`, `neutral`), articulated eyelids, pupils, split eyebrows, 3-part mouths, wrist/hand gestures, hip-shoulder twist, and motivated actions (`draw`, `give`, `point`, `kneel`, `recoil`, `shout`, `walk`, `run`, `sit`, `reach`, `wave`).
@@ -331,8 +376,9 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
       "hero_prop_looks_like": "exact 3D silhouette, shape, material & color BEFORE edit",
       "hero_prop_edit_looks_like": "exact visual change + drawn marks + color AFTER edit (empty string if never edited)",
       "hero_prop_edit_trigger": "exact short phrase in script where edit happens (or empty string)",
+      "hero_geometry": {"pieces": [{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}, "6-16 pieces matching hero_prop_looks_like"]},
       "extra_props": [
-        {"name": "tabby cat", "looks_like": "shape, colors, markings & pose details", "where": "Place Name"}
+        {"name": "tabby cat", "looks_like": "shape, colors, markings & pose details", "where": "Place Name", "geometry": {"pieces": [{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}, "6-16 pieces matching looks_like"]}}
       ],
       "winding": "specific tense physical habit",
       "ritual": "specific daily habit forced by the wound",
@@ -348,7 +394,8 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
           "architecture": "Specific structures/shapes/walls/dome/vault layout",
           "lighting": "Light color & direction cues (e.g. cool skylight over warm teller lamps)",
           "materials": "Dominant textures/surfaces (e.g. white veined marble, brushed brass, steel)",
-          "key_objects": ["3 to 6 concrete 3D props/landmarks/furniture/animals in this set"]
+          "key_objects": ["3 to 6 concrete 3D props/landmarks/furniture/animals in this set"],
+          "landmark": {"name": "the focal structure", "pieces": [{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}, "8-20 pieces"]}
         }
       ],
       "beats": [
@@ -365,7 +412,8 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
           "action": "draw | give | point | shout | recoil | kneel | walk | run | sit | reach | nod | shake | wave | celebrate",
           "expression": "happy | sad | angry | scared | surprised | worried | determined | smirk | neutral",
           "prop_state": "rest | changed",
-          "extra_prop": "optional extra_props[].name shown in this shot"
+          "extra_prop": "optional extra_props[].name shown in this shot",
+          "performance": "play_drums | piano | chess | pull_chair | swing_door | readout | sing | bow | aside, only when that action is visibly happening, otherwise empty string"
         }
       ],
       "script": "In this town, ... (415-465 spoken words)"
@@ -493,8 +541,9 @@ Match the emotional depth & plot fairness of *Zero Mark*, *Footsteps*, and *Upsi
       "hero_prop_looks_like": "exact 3D silhouette, shape, material & color BEFORE edit",
       "hero_prop_edit_looks_like": "exact visual change + drawn marks + color AFTER edit (or empty string)",
       "hero_prop_edit_trigger": "exact short phrase in script where edit happens (or empty string)",
+      "hero_geometry": {{"pieces": [{{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}}, "6-16 pieces matching hero_prop_looks_like"]}},
       "extra_props": [
-        {{"name": "orange tabby cat", "looks_like": "3D silhouette, coat color, markings & pose", "where": "Place Name"}}
+        {{"name": "orange tabby cat", "looks_like": "3D silhouette, coat color, markings & pose", "where": "Place Name", "geometry": {{"pieces": [{{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}}, "6-16 pieces matching looks_like"]}}}}
       ],
       "winding": "specific physical tense habit",
       "ritual": "specific daily habit caused by the wound",
@@ -510,7 +559,8 @@ Match the emotional depth & plot fairness of *Zero Mark*, *Footsteps*, and *Upsi
           "architecture": "Walls, ceiling/dome, counter/vault, layout & focal structures",
           "lighting": "Direction & tint of lights (e.g. warm brass desk lamps under cool skylight)",
           "materials": "Dominant textures (e.g. veined marble, brushed brass, crinkled kraft paper)",
-          "key_objects": ["3 to 6 concrete 3D props, landmarks, furniture, or animals here"]
+          "key_objects": ["3 to 6 concrete 3D props, landmarks, furniture, or animals here"],
+          "landmark": {{"name": "the focal structure", "pieces": [{{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}}, "8-20 pieces"]}}
         }}
       ],
       "beats": [
@@ -527,7 +577,8 @@ Match the emotional depth & plot fairness of *Zero Mark*, *Footsteps*, and *Upsi
           "action": "draw | give | point | shout | recoil | kneel | walk | run | sit | reach | nod | shake | wave | celebrate | look | pick_up | set_down | press",
           "expression": "happy | sad | angry | scared | surprised | worried | determined | smirk | neutral",
           "prop_state": "rest | changed",
-          "extra_prop": "optional extra_props[].name in this shot"
+          "extra_prop": "optional extra_props[].name in this shot",
+          "performance": "play_drums | piano | chess | pull_chair | swing_door | readout | sing | bow | aside, only when that action is visibly happening, otherwise empty string"
         }}
       ],
       "script": "In this town, ... ({lo}-{hi} spoken words)"
@@ -594,7 +645,19 @@ def parse_cloud_payload(raw_or_path):
         if set(data) != {'stories'}:
             raise ValueError('Strict manifest batch must contain only stories')
         return [CloudManifestV2.model_validate_json(json.dumps(item)) for item in data['stories']]
-    pkg = CloudPackage.model_validate(data)
+    try:
+        pkg = CloudPackage.model_validate(data)
+    except ValidationError as error:
+        # Name the story and field so the writer can fix exactly that model. Nothing is substituted.
+        first = error.errors()[0]
+        where = first['loc']
+        title = ''
+        if len(where) > 1 and where[0] == 'stories' and isinstance(where[1], int) and isinstance(data, dict):
+            item = data['stories'][where[1]]
+            title = f' in "{item.get("title", "")}"' if isinstance(item, dict) else ''
+        field = '.'.join(str(part) for part in where[2:])
+        raise ValueError(f'Story {where[1] + 1 if len(where) > 1 and isinstance(where[1], int) else "?"}{title}: '
+                         f'{field or "story"} is invalid ({first["msg"]}). Ask ChatGPT to fix that field and re-export.') from error
     if not pkg.stories:
         raise ValueError('The cloud JSON contained 0 stories')
     return pkg.stories
@@ -647,7 +710,8 @@ BUILTIN_OBJECTS = (
     (r'\b(?:watch|stopwatch|pocket watch)\b', 'pocket_watch'),
     (r'\bcompass\b', 'compass'),
     (r'\b(?:bus pass|pass|badge|id card)\b', 'transit_pass'),
-    (r'\b(?:tins?|jars?|boxe?s?|cans?|containers?|cups?|mugs?|bottles?|apples?|gifts?|presents?|parcels?)\b', 'tin'),
+    (r'\b(?:tins?|jars?|box(?:es)?|cans|containers?|cups?|mugs?|bottles?|apples?|gifts?|presents?|parcels?)\b'
+     r'|\b(?:a|the|my|his|her|your|this|that|soda|metal|empty|full|aluminum) can\b', 'tin'),
 )
 HANDLED_RE = re.compile(
     r'\b(?:find|finds|found|hold|holds|held|holding|hand|hands|handed|give|gives|gave|pick|picks|picked|grab|grabs|'
@@ -663,6 +727,9 @@ def _builtin_object(text, allowed=('tin', 'compass', 'letter', 'key', 'bag')):
     """The built-in object a line shows someone handling or looking at, or None."""
     if not HANDLED_RE.search(text):
         return None
+    # "I can see", "I watch" and "I pass" are not handled objects.
+    text = re.sub(r"\b(?:i|we|you|they|he|she) (?:can|watch|pass)\b|\b(?:worker|student|he|she) photographs\b",
+                  '', text, flags=re.I)
     hits = [(m.start(), kind if kind in allowed else 'letter' if kind == 'photograph' and 'letter' in allowed else None)
             for pattern, kind in BUILTIN_OBJECTS for m in re.finditer(pattern, text, re.I)]
     hits = [hit for hit in hits if hit[1]]
@@ -1137,10 +1204,10 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
                     W.belongs(kind_p, main['kind'], main['name'].casefold(), (kind_p,)):
                 rotated.append({'kind': kind_p, 'spot': '', 'color': 'wood', 'text': ''})  # add, never replace
                 break
-        idea = dict(main, name=f"{main['name'][:26]} #{k + 1}", pieces=rotated, slot=slot_id, first_line=lines[0])
+        idea = dict(main, name=f"{main['name'][:40]} #{k + 1}", pieces=rotated, slot=slot_id, first_line=lines[0])
         sets_list.append(idea)
         unique_slots.setdefault(base_key, []).append(slot_id)
-        if base_key not in unique_briefs:
+        if len(unique_slots[base_key]) == 1:
             place_spec = next((p for p in cloud_story.places
                                if isinstance(p, CloudPlace) and p.name.strip().casefold() == base_key), None)
             brief_parts = [main['name']]
@@ -1161,21 +1228,49 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
         'sets': [W.StorySet.model_validate(s) for s in W.sanitize_sets(sets_list)]
     })
     # Preserve explicit art direction across visits. Generic location heuristics can turn a plaza into a city.
-    authored = {p.name[:26].strip().casefold(): p for p in cloud_story.places if isinstance(p, CloudPlace)}
+    authored = {p.name[:40].strip().casefold(): p for p in cloud_story.places if isinstance(p, CloudPlace)}
     layouts = {}
     for idx, s in enumerate(production.sets):
         name = s.name.split('#')[0].strip().casefold()
         spec = authored.get(name)
         if spec and s.kind == 'exterior' and 'backdrop' in spec.model_fields_set and spec.backdrop in CLOUD_ALLOWED['backdrop'] - {'none'}:
             s.backdrop = spec.backdrop
+        if spec and len(spec.key_objects) >= 3:
+            # The generic room guess used to claim the best spots before the author's landmarks.
+            requested = list(dict.fromkeys(filter(None, (W.sanitize_piece_kind(k) for k in spec.key_objects[:8]))))
+            key_props = {W.sanitize_piece_kind(p.name) for p in cloud_story.extra_props if isinstance(p, CloudExtraProp)}
+            ordered = [k for k in requested if k not in key_props]
+            extras = [p.kind for p in s.pieces if p.kind not in requested]
+            if re.search(r'\b(stage|music|recording|theater|concert|drama|choir)\b', name):
+                extras = [k for k in extras if k not in ('training_dummy','weapon_rack','banner','pillar','stairs')]
+            wanted = list(dict.fromkeys(ordered + extras[:max(0, 3-len(ordered))]))
+            if len(wanted) >= 3:
+                from story import SetPiece
+                spots = ('back_center','back_left','back_right','mid_left','mid_right','far_left','far_right','front_right')
+                palette = ('teal','navy','gold','wood','blue','red','green','pink','orange','purple','white')
+                s.pieces = [SetPiece(kind=kind, spot=spots[i],
+                                     color=next((tone for tone in palette if tone in kind.split('_')),
+                                                'wood' if kind in ('bench','tree','chair','table','desk') else
+                                                palette[(int.from_bytes(blake2s(name.encode(),digest_size=2).digest(),'big') + i*3) % len(palette)]))
+                            for i, kind in enumerate(wanted[:8])]
         s.pieces = layouts.setdefault(name, s.pieces)
         s.first_line = groups[idx][1][0]
     board = W.default_board(beats, production)
 
+    landmark_slots = {}
+    for slot, (key, _) in unique_briefs.items():
+        place = authored.get(key[:40].strip())
+        if place and place.landmark:
+            landmark_slots[slot] = SetDetail(location=slot, name=place.landmark.name, placement='background_left',
+                                             pieces=place.landmark.pieces)
+    art_notes = []
+    authored_props = {'custom_a': (cloud_story.hero_prop, cloud_story.hero_geometry)}
+    for idx, item in enumerate(cloud_story.extra_props[:3]):
+        if isinstance(item, CloudExtraProp):
+            authored_props[f'custom_{chr(ord("b") + idx)}'] = (item.name, item.geometry)
     if want_local_art:
-        location_briefs = {slot_id: brief for slot_id, (_, brief) in unique_briefs.items()}
-        slot_to_base = {slot_id: base_key for slot_id, (base_key, _) in unique_briefs.items()}
-        say(f'Gemma 26B sculpting unseen props, edits, and {len(location_briefs)} unique places...')
+        location_briefs = {slot: brief for slot, (_, brief) in unique_briefs.items() if slot not in landmark_slots}
+        say(f'Gemma 26B designing props and scenery for {len(unique_briefs)} places...')
         raw_design = design_unseen_props_and_sets(
             ART_MODEL,
             production.hero_prop.name[:44],
@@ -1183,15 +1278,12 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
             cloud_story.hero_prop_edit_looks_like,
             location_briefs,
             [p.model_dump() if isinstance(p, CloudExtraProp) else p for p in cloud_story.extra_props],
+            notify=say, authored={slot for slot, (_, shape) in authored_props.items() if shape}, notes=art_notes,
         )
-        expanded_sets = []
         for detail in raw_design.sets:
-            base_key = slot_to_base.get(detail.location)
-            targets = unique_slots.get(base_key, [detail.location]) if base_key else [detail.location]
-            for target_slot in targets:
-                if len(expanded_sets) < 40 and all(s.location != target_slot for s in expanded_sets):
-                    expanded_sets.append(detail.model_copy(update={'location': target_slot}))
-        design = ArtDirection(props=raw_design.props[:4], sets=expanded_sets)
+            if detail.location in location_briefs:
+                landmark_slots.setdefault(detail.location, detail)
+        props_out = list(raw_design.props)
     else:
         props_out = [apply_prop_edit_overlay(
             design_any_prop(production.hero_prop.name[:44], production.hero_prop.looks_like).props[0],
@@ -1203,15 +1295,25 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
             elooks = (item.looks_like if isinstance(item, CloudExtraProp) else ename).strip()
             if ename:
                 props_out.append(design_any_prop(ename, elooks or ename).props[0].model_copy(update={'slot': slot}))
-        design = ArtDirection(props=props_out[:4], sets=[])
+    for idx, prop in enumerate(props_out):
+        name, shape = authored_props.get(prop.slot, ('', None))
+        if shape:
+            custom = StoryProp(slot=prop.slot, name=name[:44], pieces=shape.pieces)
+            props_out[idx] = apply_prop_edit_overlay(custom, cloud_story.hero_prop_edit_looks_like) if idx == 0 else custom
+    expanded_sets = [detail.model_copy(update={'location': target})
+                     for slot, detail in landmark_slots.items() for target in unique_slots[unique_briefs[slot][0]]]
+    design = ArtDirection(props=props_out, sets=expanded_sets)
 
     shots = W.director_pass(beats, board, production, bool(design), None)
     _apply_cloud_beats_and_edits(shots, beats, cloud_story, production, design, aligned, world)
-    from cloud_direction import direct, sync_marks
+    from cloud_direction import direct, performances, sync_marks, vary_performance, pace_reveals
     direct(shots, aligned, cloud_story, production, design, history)
+    performances(shots, production, design, aligned)
     creature = W.show_threat(shots, production)
     W.enforce_coverage(shots, preserve_actor=True)
     sync_marks(shots, aligned, production)
+    vary_performance(shots)
+    pace_reveals(shots, production.sets, seconds)
     ep_dict = {
         'version': 2, 'title': production.title[:44], 'logline': production.logline[:200],
         'mode': mode, 'setting': world, 'seed': 0, 'left': 'Me', 'right': production.other[:44],
@@ -1226,7 +1328,7 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
     report.update(writer='chatgpt-cloud', writer_path='cloud-hybrid', premise=premise.model_dump(),
                   script=script, target_seconds=seconds, production=production.model_dump(mode='json'),
                   staging_audit=audit_cloud_story(cloud_story, episode),
-                  direction_adjustments=direction_notes(cloud_story, episode, history))
+                  direction_adjustments=art_notes + direction_notes(cloud_story, episode, history))
     return episode, report
 
 
@@ -1269,44 +1371,182 @@ def enqueue_cloud_batch(raw_or_path, mode='block_story', preset='balanced', seco
         for row, (episode, report) in zip(jobs(batch), prepared):
             save_json(job_folder(row['id']) / 'originality.json', report)
         return batch, len(prepared)
-    batch = enqueue(len(stories), mode, preset, 'chatgpt-cloud', '', '', seconds, encoder)
-    if auto_youtube:
-        from autopost import enable
-        enable(batch, **auto_youtube)
-    from contextlib import nullcontext
+    from contextlib import ExitStack
     from media import Limits
-    from story import ollama
-    from studio import history as studio_history, jobs, local_writer
-    rows = jobs(batch)
-    past = studio_history()
+    from studio import history as studio_history, jobs, local_writer, worker_lock
 
-    def _compile_all():
-        for idx, (row, story_obj) in enumerate(zip(rows, stories), 1):
-            jid = row['id']
-            try:
-                say(f'Staging cloud story {idx}/{len(stories)}: {story_obj.title}')
-                set_job(jid, 'writing', f'Staging cloud story ({idx}/{len(stories)}): {story_obj.title}')
-                episode, report = compile_cloud_story(story_obj, mode=mode, seconds=seconds, history=past, notify=notify)
-                folder = job_folder(jid)
-                folder.mkdir(parents=True, exist_ok=True)
-                save_json(folder / 'originality.json', report)
-                save_json(folder / 'episode.json', episode.model_dump())
-                set_job(jid, 'ready', 'Cloud story staged · ready for local RX 9070 XT render', title=episode.title)
-                past.append(episode)
-            except Exception as error:
-                set_job(jid, 'failed', f'Cloud story import error · {str(error)[:120]}', error=str(error)[:900])
-
-    if use_local_writer and not all(isinstance(item, CloudManifestV2) for item in stories):
-        try:
-            with local_writer(Limits(420)):
-                _compile_all()
+    from uuid import uuid4
+    batch = uuid4().hex[:12]
+    # Resume and the background queue must never try to render a partially staged import.
+    with worker_lock(batch):
+        enqueue(len(stories), mode, preset, 'chatgpt-cloud', '', '', seconds, encoder,
+                cloud_sources=stories, cloud_batch_id=batch)
+        if auto_youtube:
+            from autopost import enable
+            enable(batch, **auto_youtube)
+        rows = jobs(batch)
+        past = studio_history()
+        with ExitStack() as stack:
+            if use_local_writer:
                 try:
-                    ollama('/api/chat', {'model': ART_MODEL, 'keep_alive': 0, 'messages': []}, 5)
-                except OSError:
-                    pass
-            return batch, len(stories)
-        except Exception:
-            pass
-    with nullcontext():
-        _compile_all()
+                    stack.enter_context(local_writer(Limits()))
+                except (OSError,RuntimeError) as error:
+                    message = 'Local model unavailable. Retry staging from saved JSON'
+                    for row in rows:
+                        set_job(row['id'], 'queued', message, error=str(error)[:900])
+                    say(f'{message} in batch {batch}. {str(error)[:160]}')
+                    return batch, len(stories)
+            for idx, (row, item) in enumerate(zip(rows, stories), 1):
+                jid = row['id']
+                try:
+                    message = f'Staging cloud story {idx}/{len(stories)}: {item.title}'
+                    say(message)
+                    set_job(jid, 'writing', message)
+                    past.append(stage_cloud_job(row, item, past, say, use_local_art=use_local_writer))
+                except Exception as error:
+                    set_job(jid, 'queued', 'Retry staging from saved JSON', error=str(error)[:900])
+                    say(f'{item.title} queued for recovery ({str(error)[:160]})')
+            if use_local_writer:
+                from story import ollama
+                try:
+                    ollama('/api/generate', {'model': ART_MODEL, 'keep_alive': 0}, 10)
+                except (OSError, RuntimeError) as exc:
+                    say(f'Could not unload local art model: {exc}')
     return batch, len(stories)
+
+
+def stage_cloud_job(row, item, past, notify, *, use_local_art, saved_design=None):
+    """Commit a complete, checked plan last. A failed write leaves its source resumable."""
+    from story import visual_preflight
+    cfg = row['config']
+    episode, report = compile_cloud_story(item, mode=cfg['mode'], seconds=cfg['seconds'],
+                                          history=past, notify=notify, use_local_art=use_local_art)
+    if saved_design is not None:
+        episode.design = saved_design
+        episode = Episode.model_validate(episode.model_dump())
+        coverage_preflight(episode, cfg['seconds'])
+    problems = visual_preflight(episode)
+    if problems:
+        raise ValueError(problems[0])
+    folder = job_folder(row['id'])
+    save_json(folder / 'originality.json', report)
+    save_json(folder / 'episode.json', episode.model_dump())
+    set_job(row['id'], 'ready', 'Cloud story staged for local rendering', title=episode.title)
+    return episode
+
+
+def recovery_file(batch):
+    if not re.fullmatch(r'[0-9a-f]{12}', batch):
+        raise ValueError('Invalid cloud batch')
+    return CLOUD_BATCH_DIR / f'restore-{batch}.json'
+
+
+def plan_recovery(rows, stories, read_episode):
+    """Match a legacy import to its exact source. Exclude every approved, in-review or rendered job."""
+    if not rows or len(rows) != len(stories) or not all(isinstance(s, CloudStory) for s in stories):
+        raise ValueError('Select the complete original Classic batch in its original order')
+    matched = 0
+    pending = {}
+    for row, item in zip(rows, stories):
+        if row['config'].get('model') != 'chatgpt-cloud':
+            raise ValueError('Only Classic cloud batches can be recovered')
+        existing = read_episode(row['id'])
+        if existing:
+            text = ' '.join(s['text'] for s in existing['shots']).strip()
+            if existing['title'] != item.title[:44] or text != W.clean_script(item.script):
+                raise ValueError(f"Source does not match saved story {row['id']}")
+            matched += 1
+        if row['status'] == 'failed' and not (job_folder(row['id']) / 'episode.mp4').exists():
+            pending[row['id']] = item
+    if not matched or not pending:
+        raise ValueError('No matching saved stories or no eligible failed jobs')
+    return pending
+
+
+def prepare_recovery(batch, raw, *, saved_art=None):
+    """Write a separate recovery pack. Nothing runs and no job is changed until the user resumes."""
+    from media import read_json
+    from studio import HOME as studio_home
+    from contextlib import closing
+    import sqlite3
+    target = recovery_file(batch)
+    uri = (studio_home / 'studio.sqlite3').as_uri() + '?mode=ro'
+    with closing(sqlite3.connect(uri, uri=True)) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = [dict(row) | {'config': json.loads(row['config'])}
+                for row in conn.execute('SELECT * FROM jobs WHERE batch=? ORDER BY rowid', (batch,))]
+    if target.exists():
+        raise FileExistsError(f'Recovery pack already exists at {target}')
+    def existing(jid):
+        path = job_folder(jid) / 'episode.json'
+        return read_json(path) if path.is_file() else None
+    pending = plan_recovery(rows, parse_cloud_payload(raw), existing)
+    result = {}
+    for jid, item in pending.items():
+        cfg = next(row['config'] for row in rows if row['id'] == jid)
+        supplied = item.model_dump(mode='json', exclude_unset=True)
+        record = {'source': supplied}
+        if saved_art and jid in saved_art:
+            old = saved_art[jid]
+            if old.title != item.title[:44] or ' '.join(s.text for s in old.shots).strip() != W.clean_script(item.script):
+                raise ValueError(f'Artwork source mismatch for {jid}')
+            ep, report = compile_cloud_story(item, cfg['mode'], cfg['seconds'], use_local_art=False)
+            if [(s.slot, s.name) for s in ep.sets] != [(s.slot, s.name) for s in old.sets]:
+                raise ValueError(f'Set mismatch for {jid}')
+            if [(s.slot, s.name) for s in ep.design.props] != [(s.slot, s.name) for s in old.design.props]:
+                raise ValueError(f'Object mismatch for {jid}')
+            from story import visual_preflight
+            ep.design = old.design
+            ep = Episode.model_validate(ep.model_dump())
+            coverage_preflight(ep, cfg['seconds'])
+            if issues := visual_preflight(ep):
+                raise ValueError(issues[0])
+            record['design'] = ep.design.model_dump(mode='json')
+        result[jid] = record
+    target.parent.mkdir(parents=True, exist_ok=True)
+    save_json(target, {'batch':batch, 'jobs':result})
+    return target, len(result)
+
+
+def restore_pending(batch, pending, notify, limits=None):
+    """Install plans for the exact failed IDs only, while the resume worker owns the queue lock."""
+    from media import read_json
+    from studio import history
+    path = recovery_file(batch)
+    if not path.is_file():
+        return
+    pack = read_json(path)
+    if pack.get('batch') != batch:
+        raise ValueError('Recovery pack belongs to a different batch')
+    past = None
+    for index,row in enumerate(pending,1):
+        if limits is not None:
+            limits.check()
+        jid = row['id']
+        record = pack['jobs'].get(jid)
+        folder = job_folder(jid)
+        if (not record or row['status'] != 'failed' or row['config']['model'] != 'chatgpt-cloud'
+                or (folder/'episode.mp4').exists() or (folder/'cloud-source.json').exists()):
+            continue
+        item = CloudStory.model_validate(record['source'])
+        notify(f'Restoring {index}/{len(pending)} from the original file · {item.title}')
+        prior = folder/'episode.json'
+        if prior.exists():
+            old = read_json(prior)
+            if old['title'] != item.title[:44] or ' '.join(s['text'] for s in old['shots']).strip() != W.clean_script(item.script):
+                raise ValueError(f'Recovery source differs from {jid}')
+            if not (folder/'episode.before-recovery.json').exists():
+                save_json(folder/'episode.before-recovery.json', old)
+        folder.mkdir(exist_ok=True, parents=True)
+        save_json(folder/'story-repair.json', {'problem':'Restoring interrupted cloud import'})
+        save_json(folder/'cloud-source.json', record['source'])
+        if record.get('design'):
+            try:
+                if past is None:
+                    past = history(jid)
+                past.append(stage_cloud_job(row, item, past, notify, use_local_art=False,
+                                            saved_design=ArtDirection.model_validate(record['design'])))
+                (folder/'story-repair.json').unlink()
+                notify(f'{jid} restored using saved local artwork')
+            except (OSError, ValueError, RuntimeError) as exc:
+                notify(f'{jid} rebuilding from original source after {str(exc)[:120]}')

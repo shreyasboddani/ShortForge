@@ -212,7 +212,7 @@ def shot_signature(episode, shot, index, preset, encoder):
         value.append(hashlib.sha256(KIT.read_bytes()).hexdigest())
     sources = (SCENE, ROOT / 'sound.py', JOURNEY) if episode.version == 2 else (SCENE, ROOT / 'sound.py')
     if episode.version == 2:
-        sources += (DETAILED_LOOK,) + ((RULES,) if episode.rule else ())
+        sources += (DETAILED_LOOK, ROOT / 'blender/stride.py') + ((RULES,) if episode.rule else ())
     if episode.version == 2 and episode.setting != 'coast':
         sources += (WORLDS_SCENE,)
     for source in sources:

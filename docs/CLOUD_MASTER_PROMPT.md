@@ -34,6 +34,22 @@ exact prop. Put one pivotal action per line, with the recipient's response in th
 an extra_props name. Keep at most three extra objects. Use a visible object with one striking silhouette.
 A prop cannot transform into an unrelated object. Name the before and after details of a visible edit.
 Use point only when somebody literally points. Never use walk, point, reach or overhead as filler.
+For a beat with a physical performance, optionally set performance to play_drums, piano, chess, pull_chair,
+swing_door, readout (audio recordings), sing, bow or aside. Only name actions visibly happening now. For
+numbered doors or recordings, put the exact count (1-12) immediately before the noun in the spoken line.
+Model every story object and each place's focal structure yourself; the local art model is not trusted for
+these. Give hero_geometry, a geometry for every extra_props entry, and a landmark for every place:
+{"pieces": [...]} (landmark adds "name"). Each piece is {"shape": box|sphere|cylinder|cone|torus,
+"position": [x,y,z] center, "size": [width,depth,height], "color": cream|slate|red|brass|green|paint|glass|wood|gold|
+ink|purple|orange|teal|coral|navy|white|blue|yellow|silver|pink, optional "rotation": [rx,ry,rz] degrees,
+optional "decal": smiley|heart|star|cross|check|arrow|crack, optional "text" (12 chars max) printed on it}.
+Z is up, the lowest piece's bottom sits exactly at z=0, negative y faces the camera, every number is between -2
+and 2, sizes 0.025-2. Use 6-16 pieces for an object and 8-20 for a landmark, at least two colors, no two pieces
+with the same center, overlapping slightly so the model is one connected silhouette. A landmark fits inside
+1.7 wide, 1.2 deep and 2.0 tall and must be the one structure that identifies that place (drum kit with stool,
+teller window with grille, bus shelter with route board), never a generic box or table. Flat objects such as
+tickets, photos or letters lie flat with a small height and carry their text or decal. Match the colors,
+proportions and markings written in looks_like exactly. Invalid geometry rejects the whole import.
 Use two for an exchange, shoulder for a conversation, insert for evidence, follow for travel. Hold on contact.
 On the precise beat where a head label changes, add left_mark or right_mark with the new value as a string
 plus mark_word (the exact spoken word that reveals it). Keep the initial values at story level. Use NONE
@@ -124,7 +140,7 @@ Respond ONLY with a single valid JSON block (or downloadable `.json` file) with 
 - `CloudPlace.floor`: `"wood" | "tile" | "carpet" | "grass" | "street" | "sand" | "snow" | "stone" | "dirt" | "concrete"`
 - `CloudPlace.walls`: `"white" | "cream" | "gray" | "black" | "red" | "orange" | "yellow" | "green" | "teal" | "blue" | "navy" | "purple" | "pink" | "brown" | "wood" | "gold"`
 - `CloudPlace.mood`: `"warm" | "cool" | "neon" | "pastel" | "gloomy"`
-- Optional `"beats"` array: key beat overrides `[{"line": "exact snippet from sentence", "place": "Place Name", "cast": "left|right|both", "camera": "wide|two|left|right|insert|overhead|low|shoulder|follow", "action": "draw|give|point|shout|recoil|kneel|walk|run|sit", "expression": "happy|sad|angry|scared|surprised|worried|determined|smirk|neutral", "prop_state": "rest|changed", "extra_prop": "name from extra_props"}]`.
+- Optional `"beats"` array: key beat overrides `[{"line": "exact snippet from sentence", "place": "Place Name", "cast": "left|right|both", "camera": "wide|two|left|right|insert|overhead|low|shoulder|follow", "action": "draw|give|point|shout|recoil|kneel|walk|run|sit", "expression": "happy|sad|angry|scared|surprised|worried|determined|smirk|neutral", "prop_state": "rest|changed", "extra_prop": "name from extra_props", "performance": "play_drums|piano|chess|pull_chair|swing_door|readout|sing|bow|aside or empty"}]`.
 - Every `places` object accepts `name`, `kind`, `floor`, `walls`, `backdrop`, `mood`, `visual_brief`, `architecture`, `lighting`, `materials`, `key_objects` so Gemma 26B can sculpt ANY unseen environment down to surface details!
 
 Study this full ~440-word example for rhythm, causal flow, non-colliding places/props, proof, spoken twist, live prop-edit, and clean ending:
@@ -206,6 +222,22 @@ exact prop. Put one pivotal action per line, with the recipient's response in th
 an extra_props name. Keep at most three extra objects. Use a visible object with one striking silhouette.
 A prop cannot transform into an unrelated object. Name the before and after details of a visible edit.
 Use point only when somebody literally points. Never use walk, point, reach or overhead as filler.
+For a beat with a physical performance, optionally set performance to play_drums, piano, chess, pull_chair,
+swing_door, readout (audio recordings), sing, bow or aside. Only name actions visibly happening now. For
+numbered doors or recordings, put the exact count (1-12) immediately before the noun in the spoken line.
+Model every story object and each place's focal structure yourself; the local art model is not trusted for
+these. Give hero_geometry, a geometry for every extra_props entry, and a landmark for every place:
+{"pieces": [...]} (landmark adds "name"). Each piece is {"shape": box|sphere|cylinder|cone|torus,
+"position": [x,y,z] center, "size": [width,depth,height], "color": cream|slate|red|brass|green|paint|glass|wood|gold|
+ink|purple|orange|teal|coral|navy|white|blue|yellow|silver|pink, optional "rotation": [rx,ry,rz] degrees,
+optional "decal": smiley|heart|star|cross|check|arrow|crack, optional "text" (12 chars max) printed on it}.
+Z is up, the lowest piece's bottom sits exactly at z=0, negative y faces the camera, every number is between -2
+and 2, sizes 0.025-2. Use 6-16 pieces for an object and 8-20 for a landmark, at least two colors, no two pieces
+with the same center, overlapping slightly so the model is one connected silhouette. A landmark fits inside
+1.7 wide, 1.2 deep and 2.0 tall and must be the one structure that identifies that place (drum kit with stool,
+teller window with grille, bus shelter with route board), never a generic box or table. Flat objects such as
+tickets, photos or letters lie flat with a small height and carry their text or decal. Match the colors,
+proportions and markings written in looks_like exactly. Invalid geometry rejects the whole import.
 Use two for an exchange, shoulder for a conversation, insert for evidence, follow for travel. Hold on contact.
 On the precise beat where a head label changes, add left_mark or right_mark with the new value as a string
 plus mark_word (the exact spoken word that reveals it). Keep the initial values at story level. Use NONE
@@ -226,7 +258,7 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
    - Use ANY prop the story needs (`brown lunch bag`, `metal lunchbox`, `wooden pencil`, `bank passbook`, `Mars visor`, etc.).
    - Always write `"hero_prop_looks_like"` with silhouette shape + colors + material (so Gemma 26B knows exact 3D parts to sculpt!).
    - Whenever a character draws on, writes on, tears, cracks, or edits that prop mid-story (e.g. `"Dad Ben draws a big smiley face onto my brown lunch bag"`), fill `"hero_prop_edit_looks_like"` (exact visual change + color + stroke placement) AND `"hero_prop_edit_trigger"` (exact sentence snippet where the edit happens). Gemma animates the live drawing stroke on camera AND preserves the edit in every subsequent shot!
-   - Declare any companion animal (`tabby cat`, `golden retriever dog`) or key secondary prop (`yellow pencil`, `cash register`) in `"extra_props": [{"name": "...", "looks_like": "shape + colors + details", "where": "Place Name"}]`.
+   - Declare any companion animal (`tabby cat`, `golden retriever dog`) or key secondary prop (`yellow pencil`, `cash register`) in `"extra_props": [{"name": "...", "looks_like": "shape + colors + details", "where": "Place Name", "geometry": {"pieces": [{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}, "6-16 pieces matching looks_like"]}}]`.
 
 3. EXPRESSIVE FACIAL RIGS & FILM-GRADE CHOREOGRAPHY:
    - Our Blender rigs now animate full facial expressions (`happy`, `sad`, `angry`, `scared`, `surprised`, `worried`, `determined`, `smirk`, `neutral`), articulated eyelids, pupils, split eyebrows, 3-part mouths, wrist/hand gestures, hip-shoulder twist, and motivated actions (`draw`, `give`, `point`, `kneel`, `recoil`, `shout`, `walk`, `run`, `sit`, `reach`, `wave`).
@@ -268,8 +300,9 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
       "hero_prop_looks_like": "exact 3D silhouette, shape, material & color BEFORE edit",
       "hero_prop_edit_looks_like": "exact visual change + drawn marks + color AFTER edit (empty string if never edited)",
       "hero_prop_edit_trigger": "exact short phrase in script where edit happens (or empty string)",
+      "hero_geometry": {"pieces": [{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}, "6-16 pieces matching hero_prop_looks_like"]},
       "extra_props": [
-        {"name": "tabby cat", "looks_like": "shape, colors, markings & pose details", "where": "Place Name"}
+        {"name": "tabby cat", "looks_like": "shape, colors, markings & pose details", "where": "Place Name", "geometry": {"pieces": [{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}, "6-16 pieces matching looks_like"]}}
       ],
       "winding": "specific tense physical habit",
       "ritual": "specific daily habit forced by the wound",
@@ -285,7 +318,8 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
           "architecture": "Specific structures/shapes/walls/dome/vault layout",
           "lighting": "Light color & direction cues (e.g. cool skylight over warm teller lamps)",
           "materials": "Dominant textures/surfaces (e.g. white veined marble, brushed brass, steel)",
-          "key_objects": ["3 to 6 concrete 3D props/landmarks/furniture/animals in this set"]
+          "key_objects": ["3 to 6 concrete 3D props/landmarks/furniture/animals in this set"],
+          "landmark": {"name": "the focal structure", "pieces": [{"shape": "box", "position": [0, 0, 0.1], "size": [0.6, 0.4, 0.2], "color": "navy"}, "8-20 pieces"]}
         }
       ],
       "beats": [
@@ -302,7 +336,8 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
           "action": "draw | give | point | shout | recoil | kneel | walk | run | sit | reach | nod | shake | wave | celebrate",
           "expression": "happy | sad | angry | scared | surprised | worried | determined | smirk | neutral",
           "prop_state": "rest | changed",
-          "extra_prop": "optional extra_props[].name shown in this shot"
+          "extra_prop": "optional extra_props[].name shown in this shot",
+          "performance": "play_drums | piano | chess | pull_chair | swing_door | readout | sing | bow | aside, only when that action is visibly happening, otherwise empty string"
         }
       ],
       "script": "In this town, ... (415-465 spoken words)"

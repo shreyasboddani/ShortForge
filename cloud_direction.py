@@ -103,7 +103,7 @@ def sync_marks(shots, aligned, production):
                         shot['camera'] = 'two'
                     elif b['cast'] == side:
                         shot['camera'] = side
-                    if shot['actor'] == side:
+                    if shot['actor'] == side and b.get('gesture') in (None, 'inspect', 'explain', 'shrug', 'listen', 'resolve', 'follow_gaze'):
                         b['gesture'] = 'glance_up'
                         if shot['action'] == 'point' and re.search(r"\b(?:he|she|he's|she's) pointing", shot['text'], re.I):
                             shot['action'] = 'look'
@@ -262,3 +262,202 @@ def direct(shots, aligned, story, production, design, history):
         elif s['camera'] in ('overhead', 'wide', 'low') and not (hint and first and hint.action == s['action']):
             s['camera'] = ('low', 'wide', s['actor'], 'overhead')[stable(text) % 4]
         W.repair_shot(s)
+
+
+def quantity(line, nouns):
+    """Count the named evidence, never an unrelated score or date."""
+    found = re.search(rf'\b({NUMBER}) (?:numbered |closed |open )?(?:{nouns})\b', line)
+    if found:
+        value = int(numeral(found[1]))
+        if 1 <= value <= 12:
+            return value
+
+
+def performances(shots, production, design, aligned):
+    """Let concrete verbs and physical evidence take precedence over stock poses."""
+    names = {p.slot: p.name.lower() for p in design.props} if design else {}
+    venues = {s.slot: s.name.partition('#')[0].strip().lower() for s in production.sets}
+    props = {p.slot: [obj.kind for obj in p.pieces] for p in production.sets}
+    seated = None
+    last_place = None
+    for i, s in enumerate(shots):
+        b = s['blocking']
+        line = W.plain(s['text']).lower()
+        place = venues[b['location']]
+        if place != last_place:
+            seated = None
+        last_place = place
+        if not line:
+            if i and shots[i-1]['blocking'].get('gesture') == 'play_drums':
+                b.update(gesture='play_drums', seated=seated, object='none', state='rest')
+            continue
+        if re.search(r"\bi (?:sit|sat) (?:at|on|beside|next|down|by)\b", line):
+            b.update(cast='both' if b['cast']=='both' else 'left', featured=None, gesture=None, seated=None)
+            s.update(actor='left', action='sit', camera='two' if b['cast']=='both' else 'wide')
+        if re.search(r'\b(?:tickets?|stack|box|tear|toy|button|paper|page|book|poster|sign|ball|cake|photo|bear|puppet|wheel|car) sits\b', line):
+            if s['action'] == 'sit':
+                s['action'] = 'look'
+                b.update(seated=None, gesture='present' if b['object'] != 'none' else None)
+        if s['action']=='sit' and re.search(r'\b(?:to sit with|asked to sit|asks .+ to sit)\b',line) and not re.search(r'\b(?:chair|seat|stool|bench)\b',line):
+            s['action'] = 'look'
+            b['seated'] = None
+            b['gesture'] = 'explain'
+        if s['action'] == 'sit':
+            seated = s['actor']
+        elif s['action'] in W.MOVING or s['action'] in ('rise','give','kneel') or re.search(r'\b(?:stand|stands|stood) up\b', line):
+            seated = None
+        elif seated and b['cast'] in (seated, 'both') and b.get('featured') is None:
+            b['seated'] = seated
+        if s['action'] in ('give','draw','press','pick_up','set_down','sit','rise','kneel') or b.get('gesture')=='sketch':
+            continue
+        hint, first = aligned[i]
+        explicit = hint.performance if hint and first else ''
+        equipment = ' '.join(props[b['location']]).replace('_', ' ')
+        if explicit in ('play_drums','pull_chair','piano','chess','readout','swing_door','sing','bow','aside'):
+            b.update(gesture=explicit,object='none',state='rest')
+            s.update(action='reach' if explicit not in ('sing','bow','aside') else 'look',
+                     camera='two' if b['cast']=='both' else 'wide')
+        elif re.search(r'\bi (?:can )?(?:see|watch) (?:him|her|dad|mom)\b.*\bthrough (?:the |a )?window\b',line):
+            s.update(actor='right',action='look',camera='right')
+            if 'smil' in line:
+                s['expression'] = 'happy'
+            b.update(gesture='window',cast='right',object='none',state='rest',seated=None,featured=None)
+        elif re.search(r'\bpull(?:s)? (?:out|up) (?:a |another |the |one |second |an |extra )*(?:chair|stool)\b',line):
+            b.update(gesture='pull_chair',object='none',state='rest',seated=None)
+            s.update(action='reach',camera='wide')
+        elif 'piano' in equipment and re.search(r'\bstop(?:s|ped)? playing and stand', line):
+            b.update(gesture=None,object='none',state='rest',seated=None)
+            s.update(action='rise',camera='wide')
+        elif ('piano' in equipment and not re.search(r'\b(?:drums?|sticks?|walk|stop|before|instead of|never)\b', line)
+              and re.search(r'\b(?:play(?:s|ing)?|starts? my song|keys|play the piano)\b',line)):
+            s.update(actor='left' if ' i ' in ' '+line+' ' else s['actor'], action='reach',camera='wide')
+            b.update(gesture='piano',object='none',state='rest',seated=s['actor'])
+        elif ('chess' in equipment or 'chess' in place) and re.search(
+                r'\b(?:few moves|(?:set|move|advance|push|take)s? (?:his |my |her |a |the |white |black )*(?:pawn|knight|piece))\b',line):
+            if 'he grins and moves his' in line or 'she grins and moves her' in line:
+                s['actor'] = 'right'
+                b['cast'] = 'both'
+            s.update(action='reach',camera='overhead')
+            b.update(gesture='chess',object='none',state='rest')
+        elif re.search(r'\b(?:pin|pins) .+ (?:onto|on|to) (?:his|her|their) (?:shirt|jacket|coat)\b',line) and b['object']!='none':
+            s.update(action='reach',actor='left',camera='two')
+            b.update(gesture='pin',cast='both')
+        elif re.search(r'\b(?:put|slide|drop|push)s? .+\b(?:into|in) (?:the |a |its )?(?:slot|machine)\b',line) and b['object']!='none':
+            s.update(action='reach',camera='wide')
+            b.update(gesture='deposit')
+        elif 'door' not in line and re.search(r'\b(?:move|step)s? aside\b',line):
+            # Making room is about the other person: keep both in frame, never an over-the-shoulder.
+            s.update(action='look',camera='two' if b['cast']=='both' else 'wide')
+            b.update(gesture='aside',object='none',state='rest')
+        elif re.search(r'\b(?:we|i|all|both) bow\b',line):
+            s.update(action='look',camera='wide')
+            b.update(gesture='bow')
+        elif 'before' not in line and re.search(r'\b(?:we sing|i sing|start singing|sings? the (?:final|first|last) note)\b',line):
+            s.update(action='look',camera='two' if b['cast']=='both' else s['actor'])
+            b.update(gesture='sing',object='none',state='rest')
+        elif re.search(r'\bwave(?:s)? .+ (?:above|over) (?:my|her|his) head\b',line) and b['object']!='none':
+            s.update(action='wave',camera='wide')
+            b.update(gesture='high_wave')
+        elif quantity(line, 'doors?') and re.search(r'\b(?:line|along|row|wall|corridor|hallway)\b',line):
+            b.update(gesture='count_doors', quantity=quantity(line, 'doors?'), object='none', state='rest')
+            s.update(action='look', camera='wide')
+        elif re.search(r'\b(?:shuts?|clos(?:e|es|ed)) (?:the |a |an |that |my |his |her |swing |practice |booth |padded )*door\b', line) and not re.search(r'\b(?:was|had|is) closed',line):
+            b.update(gesture='swing_door', object='none', state='rest')
+            s.update(action='reach', camera='two' if b['cast']=='both' else 'low')
+        elif re.search(r'\b(?:bangs? (?:a|the) drum|playing (?:the )?drums|lift both sticks|tapping a beat on a drum|hits? the drum|play a beat)\b',line):
+            b.update(gesture='play_drums', object='none', state='rest')
+            s.update(action='reach', camera='two' if b['cast']=='both' else 'left' if s['actor']=='left' else 'right')
+        elif s['action'] in W.MOVING:
+            continue
+        elif re.search(r'\b(?:recording display|audio tracks|recordings|mixing board)\b',line) and not re.search(r'\b(?:listen|hear)\b',line):
+            b.update(gesture='readout', object='none', state='rest')
+            s.update(action='look', camera='wide')
+        elif i and shots[i-1]['blocking'].get('gesture')=='readout' and 'beside each' in line:
+            b.update(gesture='readout', quantity=shots[i-1]['blocking'].get('quantity'), object='none', state='rest')
+            s.update(action='look',camera='low')
+        elif re.search(r'\b(?:tap|taps|tapped|drum|drums) (?:on )?(?:my |her |his |the )?(?:knees?|fingers?|feet|desk|table)\b',line) and not re.search(r"\b(?:don't|never|stop)\b",line):
+            b['gesture']='tap'
+            s['action']='reach'
+        elif b['object'] != 'none':
+            if re.search(r'\b(?:spins?|twirls?|turns? (?:it|the \w+) over|rolls?)\b',line):
+                b['gesture']='spin'
+                s['camera']='insert'
+            elif re.search(r'\bscans? (?:it|the|a|tickets?|my|his|her)\b',line) and re.search(r'ticket|pass|card|badge|token',names.get(b['object'],'')):
+                b['gesture']='scan'
+                s['action']='reach'
+                s['camera']='two' if b['cast']=='both' else 'wide'
+            elif re.search(r'\b(?:hold[sd]? .*out|offers?|holds? out|reaches? for|hands? over)\b',line):
+                b['gesture']='offer'
+                s['action']='reach'
+            elif re.search(r'\b(?:check|compare|study|match|notice|recognize|photo|printed|pattern|look at|read|count|same|different|numbers)\b',line):
+                b['gesture']='compare'
+                if not b.get('marks') and (not i or shots[i-1]['camera'] != 'insert'):
+                    s['camera']='insert'
+            elif re.search(r'\b(?:fix|make|fold|press|build|sew|finish|rub|turn|tie|cut|pull|move|adjust|line up|stretch|push)(?:s|ed|ing)?\b',line):
+                b['gesture']='work'
+            elif b.get('gesture')=='inspect' and i and shots[i-1]['blocking'].get('gesture')=='inspect':
+                b['gesture']='clutch' if s['expression'] in ('worried','sad','scared') else 'present'
+        W.repair_shot(s)
+
+
+        if b.get('gesture') == 'readout' and not b.get('quantity'):
+            b['quantity'] = quantity(line, 'recordings?|audio tracks?|tracks?')
+
+
+def pace_reveals(shots, sets, seconds):
+    """Give a viewer time to see the clue or register an answer before the cut."""
+    if seconds < 120 or len(shots) < 30:
+        return
+    places = {s.slot: s.name.partition('#')[0].strip() for s in sets}
+    for shot, following in zip(shots, shots[1:]):
+        b = shot['blocking']
+        if not shot['text'] or shot['action'] in W.MOVING:
+            continue
+        if any(mark['word'] for mark in b.get('marks', ())) or b.get('gesture') in (
+                'readout','count_doors','scan','deposit','pin','chess','compare','play_drums'):
+            pause = .34
+        elif shot['camera']=='insert' or shot['action'] in ('give','press','draw','recoil','pick_up','set_down'):
+            pause = .28
+        elif places[b['location']] != places[following['blocking']['location']]:
+            pause = .20
+        elif '?' in shot['text'] or b.get('gesture') in ('listen','step_back','resolve'):
+            pause = .16
+        else:
+            continue
+        b['hold'] = max(b.get('hold',0), pause)
+
+
+def vary_performance(shots):
+    """Avoid idle repetitions by finding the reaction or physical verb in each sentence."""
+    for i, shot in enumerate(shots):
+        b = shot['blocking']
+        text = W.plain(shot['text']).lower()
+        if shot['action'] not in ('look','ponder','nod','shake','reach') or not text:
+            continue
+        previous = [s['blocking'].get('gesture') for s in shots[max(0,i-2):i]]
+        gesture = b.get('gesture')
+        if gesture and gesture not in ('inspect','present','compare','glance_up','shrug','explain','listen','resolve','follow_gaze','step_back'):
+            continue
+        if b['object'] != 'none':
+            if gesture in previous and gesture in ('inspect','compare','present'):
+                b['gesture'] = next(g for g in ('present','compare','inspect') if g not in previous)
+            continue
+        if gesture and gesture not in previous:
+            continue
+        if gesture == 'glance_up' and b.get('marks'):
+            continue
+        if re.search(r'\b(?:footprints?|prints?|shoes?|floor|feet|trails?)\b',text):
+            b['gesture'] = 'follow_gaze'
+        elif re.search(r"\b(?:hate|scared|never|won't|lose|miss|wrong|freeze|alone|stop|empty)\b",text):
+            b['gesture'] = 'step_back'
+        elif re.search(r'\b(?:hear|sound|music|voice|told|listen|whisper|asks?|says?|calling)\b',text):
+            b['gesture'] = 'listen'
+        elif re.search(r'\b(?:want|need|decide|try|win|chance|ready|help|promise|first|only)\b',text):
+            b['gesture'] = 'resolve'
+        elif re.search(r'\b(?:turns?|sees?|watch|look|notice|behind|across|beside|over)\b',text):
+            b['gesture'] = 'follow_gaze'
+        elif shot['action']=='look' or gesture in previous:
+            b['gesture'] = 'explain' if b['cast']=='both' else 'listen'
+        if b.get('gesture') in previous and b.get('gesture') in ('listen','explain','shrug','resolve','step_back','follow_gaze'):
+            choices = ('follow_gaze','listen','resolve') if b['cast']!='both' else ('explain','listen','shrug')
+            b['gesture'] = next(g for g in choices if g not in previous)

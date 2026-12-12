@@ -1,5 +1,13 @@
 # ShortForge handoff
 
+## December 12 · Performances, authored 3D models, render retries
+
+- Beats accept an optional `performance` (play_drums, piano, chess, pull_chair, swing_door, readout, sing, bow, aside). `cloud_direction.performances` also reads concrete verbs (pins, deposits, counts doors, taps, scans). Blender stages each with its own equipment and camera. `blender/stride.py` matches walk steps to distance.
+- Cloud JSON accepts `hero_geometry`, `extra_props[].geometry` and `places[].landmark`. Each is a list of 5–24 primitive pieces and replaces local sculpting for that object. Geometry is strict. If pieces pile up at one spot, repeat, float above the floor or use one color, the import fails and names the story and field. Nothing is substituted silently. Without authored geometry, `miniatures.py` recipes and `sculptor.py` (bounded Gemma geometry in integer cm) build the art. A missed object is listed in the review notes.
+- After a render, `studio.improve_render` reviews sampled frames, including arrivals at new places and performances. For a serious defect it re-renders only that shot with a camera it has not tried yet, up to three rounds. A defect that survives every round is held for review instead of auto-posted.
+- Staging is resumable. Each cloud job saves `cloud-source.json` before staging. A failed staging returns to the queue and restages from that file. `shortforge.py recover-cloud BATCH FILE` matches an interrupted legacy batch to its original JSON. `verify-cut` re-runs media QA on a folder.
+- Fixed in stills: the bow keeps the face readable, the deposit uses a side profile, and stepping aside keeps both people in a two-shot.
+
 ## December 12 · Classic cloud direction
 
 Read [the batch comparison, local evidence and remaining limits](CLOUD_DIRECTION_REPORT.md). Classic v2 uses `cloud_direction.py` for visual action, camera choices and independent mark timelines. Restart Studio for the new Copy Batch Prompt and stage a fresh JSON file. The manual clipboard prompt includes recent titles and premises. Existing audio, saved job manifests and queue state were left in place. The five-shot diagnostic passed media QA. Review complete episodes for narrative continuity and prop contact before approval.

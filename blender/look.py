@@ -309,7 +309,8 @@ def character(rig, m, setting, side, silhouette=None):
             box('Crossed boot lace', (0, -.185 + j * .031, .014 + j * .011), (.107, .012, .013),
                 m['sand'], .004, foot).rotation_euler.z = (-1) ** j * .23
         ellipsoid('Catchlight', (-.30, -.89, .26), (.19, .142, .16), m['cream'], pupil)
-        ellipsoid('Thumb', (-.052 * s, -.029, -.030), (.031, .052, .047), hand.children[0].data.materials[0], hand)
+        palm = next(child for child in hand.children if child.type == 'MESH' and child.name.startswith('Palm'))
+        ellipsoid('Thumb', (-.052 * s, -.029, -.030), (.031, .052, .047), palm.data.materials[0], hand)
     box('Lapel fold', (-.155, -.219, .50), (.103, .034, .209), tint, .014, torso).rotation_euler.y = -.26
     box('Pocket stitch', (.193, -.232, .215), (.10, .015, .012), tint, .004, torso)
     if silhouette not in ('cap', 'beanie', 'hood', 'bun', 'fedora', 'ponytail', 'mohawk'):

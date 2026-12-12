@@ -118,10 +118,25 @@ def drain_cloud_queue(wait_active=False, notify=print):
     return 0
 
 
+def verify_cut(folder):
+    """Re-check an isolated render without enrolling it in the Studio queue."""
+    from media import FPS, Limits, verify
+    qa = read_json(folder / 'qa.json')
+    count = len(qa['performance']['per_shot'])
+    if not count:
+        raise ValueError('Missing shot timelines')
+    parts = [read_json(folder / f'shot-{i:02}' / 'stage.json')['sound'] for i in range(1, count+1)]
+    durations = [part['frames']/FPS for part in parts]
+    return verify(folder/'episode.mp4', tool('ffprobe'), tool('ffmpeg'), Limits(),
+                  qa['width'], qa['height'], sum(durations), [part['words'] for part in parts], durations)
+
+
 def main():
     parser = argparse.ArgumentParser(prog='shortforge')
     sub = parser.add_subparsers(dest='action', required=True)
     sub.add_parser('doctor', help='Check local dependencies')
+    check = sub.add_parser('verify-cut', help='Repeat technical QA on a rendered folder without touching jobs')
+    check.add_argument('folder', type=Path)
     sub.add_parser('status', help='List production jobs')
     sub.add_parser('studio', help='Open the native desktop studio')
     sub.add_parser('import-pilots', help='Import completed local production benchmarks')
@@ -186,6 +201,9 @@ def main():
     cloud.add_argument('--preset', choices=tuple(PRESETS), default='balanced')
     cloud.add_argument('--encoder', choices=('cpu', 'amf'), default='amf')
     cloud.add_argument('--render', action='store_true', help='Start RX 9070 XT rendering right after import')
+    restore = sub.add_parser('recover-cloud', help='Match an interrupted Classic batch to the original file for next resume')
+    restore.add_argument('batch')
+    restore.add_argument('file', type=Path)
     cqueue = sub.add_parser('run-cloud-queue', help='Run queued Cloud JSON batches sequentially after any active batch')
     cqueue.add_argument('--wait-active', action='store_true', help='Wait for the active worker to finish first')
 
@@ -217,6 +235,14 @@ def main():
     try:
         if args.action == 'doctor':
             doctor()
+        elif args.action == 'verify-cut':
+            result = verify_cut(args.folder)
+            print(json.dumps(result, indent=2))
+            return int(not result['passed'])
+        elif args.action == 'recover-cloud':
+            from cloud_story import prepare_recovery
+            path, count = prepare_recovery(args.batch, args.file)
+            print(f'{count} failed stories matched for the next resume. {path}')
         elif args.action == 'studio':
             from desktop import launch
 
