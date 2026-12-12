@@ -349,6 +349,7 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
                 payload = {
                     'width': width, 'height': height, 'samples': samples, 'start': first_missing,
                     'frames': frames, 'energy': timeline['energy'], 'setting': episode.setting,
+                    'words': timeline.get('words', []),
                     'output': str(part), 'seed': episode.seed, 'first': i == 0, 'shot': shot.model_dump(),
                     'detailed_look': episode.version == 2,
                     'design': episode.design.model_dump() if episode.design else None,

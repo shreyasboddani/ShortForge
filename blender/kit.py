@@ -109,7 +109,7 @@ def bookshelf(x, y, c, text, rng):
     for z in (.35, .8, 1.25, 1.7):
         for i in range(6):
             h = rng.uniform(.22, .36)
-            box('Book', (x - .38 + i * .15, y - .05, z + h / 2 - .14), (.11, .25, h),
+            box('Book', (x - .38 + i * .15, y - .05, z + h / 2 - .14), (.11, .32, h),
                 paint(rng.choice(('red', 'blue', 'green', 'yellow', 'navy', 'cream'))))
 
 
@@ -944,10 +944,49 @@ def printing_press(x, y, c, text, rng):
     box('Paper stack', (x + .45, y - .2, 1.12), (.4, .35, .18), paint('white', .9), 0)
 
 
+def hoop(x, y, c, text, rng):
+    steel = paint('gray', .28, .72)
+    box('Basket support', (x, y + .25, 1.48), (.11, .11, 2.96), steel)
+    box('Backboard', (x, y, 2.58), (1.36, .10, .86), paint('white'), .025)
+    for dx in (-.25, .25):
+        box('Target side', (x + dx, y - .065, 2.54), (.034, .02, .34), paint('orange'), 0)
+    for z in (2.37, 2.71):
+        box('Target edge', (x, y - .065, z), (.53, .02, .034), paint('orange'), 0)
+    torus('Hoop rim', (x, y - .32, 2.34), .25, .027, paint('orange', .3, .3))
+    for i in range(10):
+        a = math.tau * i / 10
+        for twist in (-.68, .68):
+            rod('Woven net', (x + .24 * math.cos(a), y - .32 + .24 * math.sin(a), 2.34),
+                (x + .14 * math.cos(a + twist), y - .32 + .14 * math.sin(a + twist), 2.04),
+                .008, paint('white'))
+
+
+def art_wall(x, y, c, text, rng):
+    box('Gallery panel', (x, y, 1.25), (1.58, .095, 2.5), paint('navy'), .025)
+    for i in range(6):
+        u, v = x + (i % 2 - .5) * .72, .62 + (i // 2) * .71
+        box('Mounted print', (u, y - .06, v), (.62, .04, .61), paint('cream'), .008)
+        color = rng.choice(('blue', 'pink', 'gold', 'green', 'red'))
+        disk('Ink circle', (u - .08, y - .09, v + .06), .155, .018, paint(color), front=True)
+        box('Ink stroke', (u + .08, y - .111, v - .07), (.15, .02, .34),
+            paint('orange' if color != 'gold' else 'teal'), 0).rotation_euler.y = .65
+
+
+def shelter(x, y, c, text, rng):
+    for side in (-1, 1):
+        box('Canopy post', (x + side, y, 1.21), (.09, .09, 2.42), paint('navy'))
+    box('Tinted rain shield', (x, y + .07, 1.37), (1.94, .05, 1.75), paint('teal', .15, .32))
+    box('Canopy', (x, y - .28, 2.42), (2.24, .98, .11), paint('gold'), .035)
+    bench(x, y - .35, 'navy', '', rng)
+
+
 def custom_piece(kind, x, y, c, text, rng):
     """Synthesize a crisp, readable 3D silhouette for any story-invented object name."""
     low = kind.casefold()
     for keys, fn in (
+        (('basketball_hoop', 'basketball_net', 'backboard'), hoop),
+        (('bus_shelter', 'shelter', 'tram_stop'), shelter),
+        (('art_panel', 'display_board', 'gallery_wall', 'poster_wall', 'drawing_board', 'art_wall'), art_wall),
         (('piano', 'organ', 'synth', 'harp'), piano),
         (('aquarium', 'coral', 'fish', 'tank', 'terrarium'), aquarium),
         (('turnstile', 'subway', 'ticket_gate'), turnstile),
@@ -1139,6 +1178,9 @@ ROOM_STYLES = (  # what kind of room a set's name describes, so a bus or lightho
     ('tiled', r'kitchen|bath|bakery|diner|caf|cafeteria|restaurant|laundry|locker|shower|pantry'),
     ('hall', r'armou?ry|arsenal|dojo|temple|shrine|castle|throne|arena|guild|barracks|great hall|training|keep\b|'
              r'chapel|sanctum|fortress|palace|tower hall|war room|vault'),
+    ('gallery', r'gallery|exhibit|art room|print room|drawing room|art supply|museum|display room'),
+    ('library', r'library|reading room|bookshop|bookstore|book corner'),
+    ('theater', r'theatre|theater|stage|auditorium|performance|comedy|cinema|concert'),
     ('plain', r'school|class|office|hospital|clinic|ward|shop|store|station|lobby|library|gym|hall\b|museum|bank|'
               r'police|court|church|lab|studio|corridor|counter|archive|records|headquarters'),
 )
@@ -1282,6 +1324,22 @@ def dress_room(spec, night, rng):
                      0, .1, .8 if night else 2.4)
     x = 2.0 if 'back_left' not in spots and 'back_right' in spots else -1.9
     if style == 'bus':
+        return
+    if style in ('gallery', 'library', 'theater'):
+        if style == 'gallery':
+            for u in (-2.25, 0, 2.25):
+                art_wall(u, 2.82, 'navy', '', rng)
+                lamp_light((u, 2.32, 2.69), power=30)
+        elif style == 'library':
+            for u in (-2.35, -.8, .8, 2.35):
+                bookshelf(u, 2.68, 'wood', '', rng)
+        else:
+            for k in range(-12, 13):
+                box('Velvet pleat', (k * .28, 2.74 + .07 * (k % 2), 1.56),
+                    (.31, .20, 3.12), paint('red' if k % 2 else 'brown'), .07)
+            for u in (-2, 0, 2):
+                disk('Footlight', (u, 2.50, .15), .115, .10, paint('gold', .2, 0, 3), front=True)
+                lamp_light((u, 2.23, .33), power=28)
         return
     if style == 'lighthouse':
         disk('Tower porthole frame', (x, 2.92, 1.85), .36, .08, paint('brass', .3, .8), front=True)
@@ -1449,7 +1507,26 @@ def backdrop(kind, night, rng):
             fence(i * 2.1, 5.2, 'white', '', rng)
         for i in range(-3, 4):
             tree(i * 3.8 + 1.5, 11.2, 'green', '', rng)
-    elif kind in ('plaza', 'bank_street', 'alley'):
+    elif kind == 'plaza':
+        # A pedestrian square with shops at street level and staggered rooflines above.
+        for i in range(-4, 5):
+            x, y = i * 3.08, 7.1 + .12 * i * i
+            h = rng.choice((4.4, 5.9, 7.4))
+            tone = rng.choice(('cream', 'pink', 'teal', 'orange', 'white'))
+            stripe = rng.choice(('red', 'navy', 'green', 'purple'))
+            glass = paint('yellow' if night else 'blue', .18, .28, 1.3 if night else .13)
+            box('Shop house', (x, y, h / 2), (3.04, 1.6, h), paint(tone), .04)
+            box('Cornice', (x, y, h), (3.13, 1.87, .19), paint('cream'))
+            box('Shop glazing', (x, y - .84, 1.15), (2.68, .10, 2.02), glass)
+            for dx in (-.76, .76):
+                for j in range(round((h - 2.9) / 1.5)):
+                    z = 3.36 + 1.5 * j
+                    box('Window recess', (x + dx, y - .85, z), (.85, .1, 1), glass)
+                    box('Sill', (x + dx, y - .93, z - .54), (1, .27, .105), paint('cream'))
+            for j in range(9):
+                box('Canvas awning', (x + (j - 4) * .31, y - 1.22, 2.35), (.314, .97, .12),
+                    paint(stripe if j % 2 else 'white'), .01).rotation_euler.x = .32
+    elif kind in ('bank_street', 'alley'):
         for i in range(-5, 6):
             h = rng.uniform(4.5, 8.5)
             x = i * 2.1
@@ -1468,8 +1545,15 @@ def build(spec, phase, seed):
         shell(spec.get('walls') or 'cream', rng, spec.get('name', ''))
     else:
         backdrop(spec.get('backdrop', 'none'), night, rng)
+    kinds = {p['kind'] for p in spec['pieces']}
+    if 'court_lines' in kinds or 'basketball_hoop' in kinds:
+        for z, radius, tone in ((.012, 1.22, 'white'), (.017, 1.15, 'orange')):
+            disk('Painted center circle', (0, 0, z), radius, .005, paint(tone))
+        box('Half court stripe', (0, 0, .022), (.064, 8, .006), paint('white'), 0)
     used = set()
     for piece in spec['pieces']:
+        if piece['kind'] == 'court_lines':
+            continue
         kind = piece['kind']
         builder = BUILDERS.get(kind)
         spot = piece['spot']

@@ -956,15 +956,19 @@ class StudioWindow(QMainWindow):
         self.note_activity('Copied Cloud + Local update prompt to clipboard')
 
     def copy_cloud_batch_prompt(self):
-        from cloud_story import build_batch_prompt
+        from cloud_story import build_batch_prompt, recent_cloud_ideas
+        from manifest_prompt import strict_cloud_enabled
 
+        recent = {} if strict_cloud_enabled() else recent_cloud_ideas(job_folder(row['id']) for row in jobs()[:100])
         prompt = build_batch_prompt(
+            recent=recent,
             count=self.cloud_count.currentData(),
             seconds=self.cloud_seconds.value(),
             theme=self.cloud_theme.toPlainText().strip(),
         )
         QApplication.clipboard().setText(prompt)
-        self.cloud_status.setText(f'Copied batch prompt for {self.cloud_count.currentData()} videos to clipboard.')
+        self.cloud_status.setText(f'Copied prompt for {self.cloud_count.currentData()} videos. '
+                                  f'Included {len(recent)} recent titles and premises to avoid.')
         self.note_activity('Copied Cloud batch prompt to clipboard')
 
     def pick_cloud_json_file(self):

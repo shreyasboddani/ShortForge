@@ -549,7 +549,11 @@ def captions(shot, words, width, height, title=None, chapter=None):
     text_size = round(width * .090)
     stroke = max(4, round(width * .0095))
     heading_size = round(width * .048)
-    start_x, start_y = round(width * .5), round(height * .68)
+    # Keep the caption off the face, handover and drawing surface. Leave room below for app controls.
+    detail = shot.blocking and (shot.camera in ('insert', 'left', 'right', 'shoulder') or
+                                shot.action in ('give', 'draw', 'press', 'pick_up', 'set_down') or
+                                shot.blocking.gesture == 'sketch')
+    start_x, start_y = round(width * .5), round(height * (.765 if detail else .68))
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}

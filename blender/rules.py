@@ -32,12 +32,19 @@ def mark_for(rule, side, shot):
     if state == 'hidden':
         return None
     featured = shot['blocking'].get('featured')
-    if featured and side == featured_side(shot['blocking']):
+    if featured is not None and side == featured_side(shot['blocking']):
+        if not featured and rule.get('kind') in ('aura', 'trail'):
+            crowd = rule.get('crowd')
+            return crowd if crowd and crowd.get('text') not in ('NONE', 'OFF', 'BLANK') else None
         if rule.get('kind') in ('aura', 'trail') and featured.casefold() in GLOW:
             return {'text': '', 'color': featured.casefold()}
         if rule.get('kind') == 'label':
             base = rule.get('crowd') or rule.get(side) or {'color': 'white', 'text': ''}
             return {**base, 'text': featured}
+    if rule.get('kind') in ('trail', 'aura'):
+        active = rule.get('changed') if state == 'changed' and (rule.get('changed_side') or shot['actor']) == side else rule.get(side)
+        if active and active.get('text') in ('NONE', 'OFF', 'BLANK'):
+            return None
     if state == 'changed' and rule.get('changed'):
         target_side = rule.get('changed_side') or shot['actor']
         if side == target_side:
@@ -49,18 +56,54 @@ def head_mark(actor, mark, camera):
     """A number, word or symbol floating over a character that always faces the lens."""
     if not mark or not mark.get('text'):
         return None
-    head = actor[2]
+    # Keep the sign above the skull even when the chin tips up or the actor turns.
+    head = actor[1]
     chars = len(mark['text'])
     size = .30 if chars <= 2 else .2 if chars <= 4 else min(.18, .8 / chars)  # a badge over the head, never a banner
-    sign = label(mark['text'], (0, 0, .74), size, glow(mark['color'], 2.2), head)
-    sign.data.extrude = .04
-    sign.data.bevel_depth = .02
+    sign = label(mark['text'], (0, -.09, 1.62), size, glow(mark['color'], 1.9), head)
+    sign.data.extrude = .012
+    sign.data.bevel_depth = .006
     sign.rotation_euler = (0, 0, 0)
+    outline = label(mark['text'], (0, 0, -.024), size,
+                    glow('white' if mark['color'] == 'black' else 'black', 1.4), sign)
+    outline.rotation_euler = (0, 0, 0)
+    outline.data.offset = .018
     aim = sign.constraints.new('TRACK_TO')
     aim.target = camera
     aim.track_axis = 'TRACK_Z'
     aim.up_axis = 'UP_Y'
     return sign
+
+
+def timed_labels(actor, side, job, camera, mark):
+    shot, rule = job['shot'], job['rule']
+    b = shot['blocking']
+    cues = [c for c in b.get('marks', ()) if c['side'] == side]
+    if not cues or (b.get('featured') is not None and side == featured_side(b)):
+        head_mark(actor, mark, camera)
+        return
+    words, frames = job.get('words', []), job['frames']
+    count = max(1, len(shot['text'].split()))
+    starts = {}
+    for cue in cues:
+        word = cue['word']
+        if 0 < word <= len(words):
+            frame = 1 + round(words[word - 1][1] * 30)
+        else:
+            frame = 1 + round(max(0, word - 1) * frames / count)
+        starts[min(frames, frame)] = cue['text']
+    times = sorted(starts)
+    for start, stop in zip(times, times[1:] + [frames + 1]):
+        value = starts[start]
+        final = rule.get('changed') or {}
+        color = final.get('color') if final.get('text') == value and rule.get('changed_side') == side else rule[side]['color']
+        sign = head_mark(actor, {'text': value, 'color': color}, camera)
+        for frame in sorted({1, max(1, start - 1), start, stop - 1, stop}):
+            sign.hide_render = not start <= frame < stop
+            key(sign, frame, 'hide_render')
+            for child in sign.children:
+                child.hide_render = sign.hide_render
+                key(child, frame, 'hide_render')
 
 
 def mark_rgb(mark):
@@ -135,35 +178,49 @@ def trail(actor, mark, path):
     """Glowing footprints left wherever a figure walks, like the footsteps reference.
 
     path is a list of (world position, frame) recorded from the animation. A standing figure gets
-    a trail leading in from behind it so the rule still reads in a still shot.
+    a short trail approaching it across the visible floor.
     """
     if not mark:
         return
     m = glow(mark['color'], 3.2)
-    if len(path) > 2:
-        dense = []
-        for (a, fa), (b, fb) in zip(path, path[1:]):
-            pieces = max(1, int((b - a).length / .3))
-            dense += [(a.lerp(b, k / pieces), int(fa + (fb - fa) * k / pieces)) for k in range(pieces)]
-        path = dense + [path[-1]]
-        for i, (where, frame) in enumerate(path):
-            ahead = path[min(i + 1, len(path) - 1)][0] - path[max(i - 1, 0)][0]
-            heading = math.atan2(ahead.y, ahead.x) if ahead.length > 1e-4 else 0
-            side = .12 * (1 if i % 2 else -1)
-            offset = Vector((-math.sin(heading) * side, math.cos(heading) * side, 0))
-            step = box('Glowing footprint', (where.x + offset.x, where.y + offset.y, .028),
-                       (.27, .15, .016), m, 0)
+
+    def print_at(x, y, heading, frame):
+        # Separate heel and forefoot. Anchor each print once, in world space.
+        for distance, length, width in ((-.10, .078, .115), (.055, .17, .145)):
+            step = box('Glowing footprint', (x + distance * math.cos(heading), y + distance * math.sin(heading), .029),
+                       (length, width, .014), m, .006)
             step.rotation_euler.z = heading
             if frame > 2:
                 step.scale = (.001,) * 3
                 key(step, frame - 1, 'scale')
                 step.scale = (1, 1, 1)
                 key(step, frame, 'scale')
-        return
-    base = actor[0].location
-    for i in range(8):
-        side = .12 * (1 if i % 2 else -1)
-        box('Glowing footprint', (base.x + side, base.y + .45 + .32 * i, .028), (.15, .27, .016), m, 0)
+    # Show where the character arrived from even in a front-facing two-shot.
+    # Angle the approach across the visible floor, ending at the first planted foot.
+    base = path[0][0] if path else actor[0].location
+    direction = -1 if base.x > 0 else 1
+    heading_in = math.atan2(.86, direction * .51)
+    for i in range(4 if len(path) <= 2 else 0):
+        offset = .105 * (1 if i % 2 else -1)
+        distance = .44 + .34 * i
+        print_at(base.x - distance * math.cos(heading_in) - offset * math.sin(heading_in),
+                 base.y - distance * math.sin(heading_in) + offset * math.cos(heading_in), heading_in, 1)
+    if len(path) > 2:
+        walked, next_step, foot = 0., 0., 1
+        for (a, fa), (b, fb) in zip(path, path[1:]):
+            delta = b - a
+            length = math.hypot(delta.x, delta.y)
+            if length < .001:
+                continue
+            heading = math.atan2(delta.y, delta.x)
+            while next_step <= walked + length:
+                u = (next_step - walked) / length
+                pos = a.lerp(b, u)
+                print_at(pos.x - .12 * foot * math.sin(heading), pos.y + .12 * foot * math.cos(heading),
+                         heading, round(fa + (fb - fa) * u))
+                next_step += .34
+                foot *= -1
+            walked += length
 
 
 POWER_COLORS = ('red', 'blue', 'green', 'gold', 'yellow', 'orange', 'pink', 'cyan', 'white', 'violet')
@@ -271,7 +328,7 @@ def townsfolk(rig, m, seed, setting, rule, frames, count, camera, varied=False, 
             t = (frame - 1) / max(1, frames - 1)
             phase = t * frames / 30 * math.tau * 1.4
             if walking:
-                root.location = start + Vector((heading * -.9 * t, 0, .015 * abs(math.sin(phase))))
+                root.location = start + Vector((heading * .9 * t, 0, .015 * abs(math.sin(phase))))
                 for s, (leg, knee) in enumerate(zip(legs, knees)):
                     leg.rotation_euler.x = (1 if s else -1) * .33 * math.sin(phase)
                     knee.rotation_euler.x = max(0, .32 * math.sin(phase + s * math.pi))
@@ -285,9 +342,9 @@ def townsfolk(rig, m, seed, setting, rule, frames, count, camera, varied=False, 
             key(root, frame, 'location')
         if kind == 'label':
             head_mark(actor, mark, camera)
-        elif kind == 'aura':
+        elif kind == 'aura' and mark.get('text') not in ('NONE', 'OFF', 'BLANK'):
             aura(actor, {'color': POWER_COLORS[(i + seed) % len(POWER_COLORS)]} if varied else mark)
-        elif kind == 'trail':
+        elif kind == 'trail' and mark.get('text') not in ('NONE', 'OFF', 'BLANK'):
             trail(actor, mark, route[::2])
 
 
@@ -302,11 +359,11 @@ def dress(rig, m, job, actors, paths, camera):
             if side == featured_side(shot['blocking']) and shot['blocking'].get('featured') is not None and rule.get('kind') == 'label':
                 mark = dict(rule.get('crowd') or {}, text=shot['blocking']['featured'] or (rule.get('crowd') or {}).get('text', ''))
             if kind == 'label':
-                head_mark(actor, mark, camera)
+                timed_labels(actor, side, job, camera, mark)
             elif kind == 'aura':
                 aura(actor, mark)
             elif kind == 'trail':
-                moving = shot['actor'] == side and shot['action'] in MOVING
+                moving = shot['action'] in MOVING and (shot['actor'] == side or shot.get('_together'))
                 trail(actor, mark, paths.get(side, [])[::2] if moving else [])
     if shot['action'] in ('cast', 'power') and shot['actor'] in actors:
         power_fx(actors[shot['actor']], mark_for(rule, shot['actor'], shot) if kind else None, shot['action'],

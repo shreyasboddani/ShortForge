@@ -1,5 +1,9 @@
 # ShortForge handoff
 
+## December 12 · Classic cloud direction
+
+Read [the batch comparison, local evidence and remaining limits](CLOUD_DIRECTION_REPORT.md). Classic v2 uses `cloud_direction.py` for visual action, camera choices and independent mark timelines. Restart Studio for the new Copy Batch Prompt and stage a fresh JSON file. The manual clipboard prompt includes recent titles and premises. Existing audio, saved job manifests and queue state were left in place. The five-shot diagnostic passed media QA. Review complete episodes for narrative continuity and prop contact before approval.
+
 Read [build status](BUILD_STATUS.md). The production source is this repository. Runtime data, references, models, draft renders and benchmarks are under %LOCALAPPDATA%\ShortForge. Never add them to Git.
 
 The editorial priority is the footprint reference's visual progression. Establish a visible rule, show an exception, make it personal, let the protagonist act, and pay off an earlier clue. Stage beats across locations. Maintain prop, character and lighting continuity and use composition to reveal evidence.

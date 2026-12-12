@@ -3081,7 +3081,7 @@ def default_board(beats, production):
     return board
 
 
-def enforce_coverage(shots):
+def enforce_coverage(shots, preserve_actor=False):
     """Satisfy the long-form coverage checks: framings, angle changes, evidence and face shots."""
     limit_handling(shots)
     for s in shots:
@@ -3105,6 +3105,8 @@ def enforce_coverage(shots):
                 if s['blocking'].get('creature', 'none') != 'none' and want not in ('wide', 'low', 'overhead'):
                     continue
                 if want in ('two', 'shoulder') and s['blocking']['cast'] != 'both':
+                    continue
+                if preserve_actor and want in ('left', 'right') and want != s['actor']:
                     continue
                 if want in ('left', 'right') and (s['blocking']['cast'] == 'empty' or s['action'] in BENDING
                                                   or s['blocking']['cast'] not in (want, 'both')):
@@ -3130,6 +3132,8 @@ def enforce_coverage(shots):
                 if c == 'insert' and s['blocking']['object'] == 'none':
                     continue
                 if c in ('shoulder', 'two') and s['blocking']['cast'] != 'both':
+                    continue
+                if preserve_actor and c in ('left', 'right') and c != s['actor']:
                     continue
                 if c in ('left', 'right') and (s['blocking']['cast'] == 'empty' or s['action'] in BENDING
                                                or s['blocking']['cast'] not in (c, 'both')):

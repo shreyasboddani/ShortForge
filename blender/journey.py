@@ -408,7 +408,31 @@ def rig(side, m, seed, setting, look=None):
         disk('Brass snap', (.047, -.211, z), .022, .015, m['brass'], torso, front=True)
     for s in (-1, 1):
         box('Utility pocket', (s * .177, -.205, .17), (.16, .036, .14), coat, .016, torso)
-    if look and look.get('strict_wardrobe'):
+    outfit = (look or {}).get('outfit')
+    trim = m['cream'] if (look or {}).get('jacket') not in ('cream', 'gold') else m['navy']
+    if outfit in ('varsity', 'striped'):
+        for z in ((.09, .15) if outfit == 'varsity' else (.16, .30, .44, .58)):
+            box('Ribbed band', (0, -.212, z), (.68, .04, .045), trim, .007, torso)
+        if outfit == 'varsity':
+            disk('Club patch', (.18, -.22, .46), .082, .026, trim, torso, front=True)
+            label('V', (.18, -.24, .46), .13, coat, torso)
+    elif outfit == 'overalls':
+        box('Denim bib', (0, -.224, .21), (.60, .064, .41), m['navy'], .018, torso)
+        for x in (-.20, .20):
+            box('Bib strap', (x, -.215, .49), (.085, .07, .32), m['navy'], .01, torso)
+            disk('Bib button', (x, -.262, .39), .029, .017, m['brass'], torso, front=True)
+        box('Bib pocket', (0, -.263, .21), (.24, .02, .16), m['slate'], .012, torso)
+    elif outfit == 'hoodie':
+        box('Hood roll', (0, .135, .626), (.66, .32, .25), coat, .096, torso)
+        box('Pullover front', (0, -.218, .33), (.645, .057, .60), coat, .024, torso)
+        box('Pouch', (0, -.26, .17), (.44, .043, .16), coat, .018, torso)
+        for x in (-.08, .08):
+            box('Cord', (x, -.26, .50), (.018, .022, .24), trim, .006, torso)
+    elif outfit == 'satchel':
+        box('Bag strap', (0, -.235, .35), (.075, .045, .78), m['wood'], .01, torso).rotation_euler.y = -.74
+        box('Crossbody bag', (.21, -.255, .12), (.31, .13, .25), m['wood'], .033, torso)
+        box('Pocket flap', (.21, -.324, .17), (.30, .03, .11), m['sand'], .012, torso)
+    elif look and look.get('strict_wardrobe'):
         pass
     elif setting in ('coast', 'alpine'):
         scarf = m['cream'] if left else m['sand']
@@ -541,9 +565,9 @@ def rig(side, m, seed, setting, look=None):
     arms, elbows, hands, legs, feet, knees = [], [], [], [], [], []
     for s in (-1, 1):
         arm = pivot('Shoulder', (s * .362, 0, .53), torso)
-        box('Upper sleeve', (0, 0, -.13), (.24, .28, .29), coat, .022, arm)
+        box('Upper sleeve', (0, 0, -.13), (.24, .28, .29), trim if outfit == 'varsity' else coat, .022, arm)
         elbow = pivot('Elbow', (0, 0, -.267), arm)
-        box('Lower sleeve', (0, 0, -.112), (.205, .225, .246), coat, .022, elbow)
+        box('Lower sleeve', (0, 0, -.112), (.205, .225, .246), trim if outfit == 'varsity' else coat, .022, elbow)
         hand = pivot('Hand', (0, -.009, -.257), elbow)
         box('Palm', (0, 0, -.02), (.153, .16, .139), skin, .020, hand)
         arms.append(arm)
@@ -649,7 +673,7 @@ def prop(kind, m, state, design, press_frames=None):
         root['custom_grip'] = True
         root['flat_clue'] = span[2] < .22 * max(span[:2])
         prop_words = custom['name'].upper()
-        if root['flat_clue'] or re.search(
+        if root['flat_clue'] and re.search(
                 r'CERTIFIC|LETTER|NOTE|PHOTO|RECEIPT|BADGE|CARD|TICKET|BRACELET|BOOK|DIARY|LEDGER|RECORD|FILE|PHONE',
                 prop_words):
             top_z = span[2] * scale + .007
@@ -805,6 +829,14 @@ def reach_with_arm(rig, arm_index, target, amount):
     elbow.rotation_euler = forearm.to_track_quat('-Z', 'Y').to_euler()
 
 
+def contact_time(job):
+    # Anchor the moment the hands meet to the verb in the aligned narration.
+    for word, start, end in job.get('words', ()):
+        if re.fullmatch(r'(?:hands?|handed|giv(?:e|es)|gave|passes|pass|passed|slides?)', word.lower().strip('.,!?')):
+            return min(.82, max(.18, (start + end) * 15 / job['frames']))
+    return .50
+
+
 def animate_handoff(actors, shot, t, frame):
     actor = shot['actor']
     # Step into reach, meet at one point, then let the receiving hand withdraw with the prop.
@@ -839,7 +871,11 @@ def scene_bench(m):
 def act(actor, side, shot, job, t, frame, passenger=False):
     root, torso, head, eyes, pupils, brows, mouth, arms, elbows, hands, legs, feet, knees = actor
     b = shot['blocking']
-    move = shot['action'] if shot['actor'] == side else 'idle'
+    move = shot['action'] if shot['actor'] == side or shot.get('_together') else 'idle'
+    gesture = b.get('gesture') if shot['actor'] == side else None
+    score_change = any(c['side'] == side and c['word'] for c in b.get('marks', ()))
+    if score_change and b['object'] != 'none' and shot['actor'] == side and gesture == 'glance_up':
+        gesture = 'present'  # lifting the eyes must not drop the evidence out of frame
     locomotion = move in ('walk', 'run', 'board', 'climb')
     shot_idx = job.get('index', 0)
     base = stage_mark(side, b['location'], b['cast'], shot_idx, shot['action'])
@@ -864,7 +900,8 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         shot_idx = job.get('index', 0)
     phase = (shot_idx * 1.7 + (1.1 if side == 'right' else 0.0)) % math.tau
     sway = math.sin(t * math.pi + phase)
-    step = t * (10 if move == 'run' else 6) * math.tau
+    # Match strides to distance rather than cycling the legs six times over a short step.
+    step = t * (3.0 if move == 'run' else 3.5) * math.tau
     walk_facing = .82
     if locomotion:
         if b['location'] == 'tower':
@@ -873,7 +910,13 @@ def act(actor, side, shot, job, t, frame, passenger=False):
             walk_facing = .98
         else:
             path_kind = shot_idx % 4
-            if path_kind == 0:  # diagonal left-to-right sweep
+            if b['cast'] == 'both':
+                # Each performer owns a lane. Never walk straight through a partner.
+                base.y += .46 - 1.28 * t
+                base.x += (.14 if side == 'left' else -.14) * (t - .5)
+                walk_facing = .12 if side == 'left' else -.12
+                step = t * math.tau * 1.75
+            elif path_kind == 0:  # diagonal left-to-right sweep
                 base.x += -1.35 + 2.70 * t
                 base.y += .32 - .50 * t
                 walk_facing = .78
@@ -882,11 +925,12 @@ def act(actor, side, shot, job, t, frame, passenger=False):
                 base.y += .28 - .50 * t
                 walk_facing = -.78
             elif path_kind == 2:  # deep-to-foreground walk toward camera
-                base.y += 1.15 - 1.55 * t
+                base.y += .76 - 1.55 * t
+                step = t * math.tau * 2.1
                 base.x += -.24 + .44 * t
                 walk_facing = .22
             else:  # cross-set diagonal step-in keeping 3/4 face profile visible
-                base.y += -.35 + 1.20 * t
+                base.y += .56 - 1.20 * t
                 base.x += -.95 + 2.10 * t
                 walk_facing = 1.12
             if move == 'board':
@@ -899,8 +943,7 @@ def act(actor, side, shot, job, t, frame, passenger=False):
             base.x += step_dir * .20 * stride
             base.y -= .16 * stride
         else:
-            base.x += .11 * math.sin(t * math.pi + phase)
-            base.y += .06 * math.cos(t * math.tau * .5 + phase)
+            base.x += .012 * math.sin(t * math.pi + phase)
     root.location = base
     exchanging = shot['action'] == 'give'
     other_present = b['cast'] == 'both'
@@ -928,7 +971,8 @@ def act(actor, side, shot, job, t, frame, passenger=False):
     head.rotation_euler.z = gaze * (.30 + .70 * ease_between(t, .03, .38)) - torso.rotation_euler.z * .35
     listener_expr = 'sad' if shot['expression'] in ('sad', 'worried') else 'surprised' if shot['expression'] in ('surprised', 'scared') else 'angry' if shot['expression'] in ('angry',) else 'happy' if shot['expression'] == 'happy' else 'neutral'
     expr = shot['expression'] if shot['actor'] == side else (listener_expr if other_present else 'neutral')
-    energy = job['energy'][frame - 1] if shot['speaker'] == side else 0
+    quoted = shot['speaker'] == 'narrator' and shot['actor'] == side and re.search(r'["“].+["”]', shot['text'])
+    energy = job['energy'][frame - 1] if shot['speaker'] == side or quoted else 0
     jaw_open = (.014 if expr in ('surprised', 'scared') else .008 if expr == 'happy' else 0) + .038 * energy
     mouth.scale.z = .011 + jaw_open
     mouth.scale.x = {'happy': .068, 'smirk': .058, 'surprised': .038, 'scared': .042, 'angry': .052, 'determined': .050}.get(expr, .054)
@@ -961,7 +1005,7 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         sw.scale = (.022 * pulse, .014 * pulse, .036 * pulse) if show_sweat else (.001, .001, .001)
         key(sw, frame, 'scale')
     blink = .15 if frame % (86 if side == 'left' else 97) in (32, 33) else 1
-    carrying = b['object'] != 'none' and (shot['actor'] == side and shot['camera'] == 'insert' or
+    carrying = b['object'] != 'none' and (shot['actor'] == side and (shot['camera'] == 'insert' or gesture in ('clutch', 'present', 'inspect')) or
         move in ('carry', 'run', 'walk', 'climb', 'board', 'close', 'open', 'reach', 'set_down',
                  'pick_up', 'wind', 'press', 'draw') or exchanging)
     g_arm = 0 if (shot_idx % 4 == 2 and not carrying and shot['camera'] != 'insert') else 1
@@ -1042,7 +1086,7 @@ def act(actor, side, shot, job, t, frame, passenger=False):
             arm.rotation_euler.x = -.95 * ramp
             arm.rotation_euler.y = .32 * s * ramp
             elbow.rotation_euler.x = (-1.85 - .12 * math.sin(t * math.tau * 2)) * ramp
-        elif move == 'ponder' and i != g_arm:
+        elif move == 'ponder' and i != g_arm and not carrying:
             arm.rotation_euler.x = -.22 * ramp
         if move == 'celebrate':
             arm.rotation_euler.y = -s * (.10 + 2.45 * ramp)
@@ -1055,6 +1099,23 @@ def act(actor, side, shot, job, t, frame, passenger=False):
             arm.rotation_euler.x = -1.32 * ramp
             arm.rotation_euler.y = s * .18 * ramp
             elbow.rotation_euler.x = -1.38 * ramp
+        if gesture == 'sketch' and i == g_arm:
+            arm.rotation_euler.x = -.84 - .20 * math.sin(t * math.tau * 3)
+            arm.rotation_euler.y = .22 * math.sin(t * math.tau * 2)
+            elbow.rotation_euler.x = -.38 - .18 * math.cos(t * math.tau * 3)
+        if gesture in ('present', 'inspect', 'clutch') and i == hand_index:
+            arm.rotation_euler.x = -.16 - (.98 if gesture == 'present' else .53) * (.6 + .4 * ramp)
+            arm.rotation_euler.y = s * (.58 if gesture == 'clutch' else .25)
+            elbow.rotation_euler.x = -.7 - (.85 if gesture == 'clutch' else .50) * ramp
+        elif gesture in ('explain', 'shrug') and not carrying:
+            emphasis = ramp * (.8 + .2 * math.sin(math.tau * 2 * t + i))
+            arm.rotation_euler.y = -s * (.14 + (.74 if gesture == 'shrug' else .28) * emphasis)
+            arm.rotation_euler.x = -.45 * emphasis
+            elbow.rotation_euler.x = -.23 - (1.35 if gesture == 'shrug' or i == g_arm else .45) * emphasis
+        elif gesture == 'laugh':
+            arm.rotation_euler.x = -.42 * ramp
+            elbow.rotation_euler.x = -1.15 * ramp
+            arm.rotation_euler.y = .54 * s * ramp
         if move == 'cast':  # wind up, then thrust both hands at the target as the blast leaves
             thrust = ease_between(t, .22, .36) * (1 - ease_between(t, .82, 1))
             back = ease_between(t, .04, .22) * (1 - ease_between(t, .22, .36))
@@ -1088,7 +1149,7 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         torso.rotation_euler.x = .15 + .43 * beat
     ramp = min(1, t / .20) * min(1, (1 - t) / .14)
     ramp = ramp * ramp * (3 - 2 * ramp)
-    if move == 'nod':
+    if move == 'nod' and not gesture:
         head.rotation_euler.x = .24 * abs(math.sin(t * math.tau * 2.2)) * ramp
     elif move == 'shake':
         head.rotation_euler.z = .42 * math.sin(t * math.tau * 2.6) * ramp
@@ -1117,6 +1178,19 @@ def act(actor, side, shot, job, t, frame, passenger=False):
         head.rotation_euler.y = (.11 if g_arm == 1 else -.11) * ramp
     elif move == 'reach' and not carrying:
         torso.rotation_euler.x = .14 * accent
+    if score_change or gesture == 'glance_up':
+        head.rotation_euler.x -= .17 * ramp
+    elif gesture in ('inspect', 'clutch'):
+        head.rotation_euler.x = .30 * ramp
+        head.rotation_euler.z = (-.22 if shot['camera'] == 'insert' else .22) * ramp
+    elif gesture == 'laugh':
+        chuckle = math.sin(t * math.tau * 3.5)
+        head.rotation_euler.x = (-.24 + .1 * chuckle) * ramp
+        torso.rotation_euler.x = .13 * chuckle * ramp
+        mouth.scale.z += .027 * ramp
+    elif other_present and shot['actor'] != side and not exchanging:
+        # Delayed acknowledgement, not mirrored simultaneous gestures.
+        head.rotation_euler.x += .13 * math.sin(math.pi * ease_between(t, .42, .80))
     key(root, frame, 'location', 'rotation_euler')
     key(torso, frame, 'rotation_euler', 'location')
     key(head, frame, 'rotation_euler')
@@ -1149,6 +1223,10 @@ def stage_object(parts, actors, shot, t, frame):
         bpy.context.view_layer.update()
         hand = actor[9][1]
         root.location = hand.matrix_world.translation + (grip if root.get('custom_grip') else Vector((.02, -.14, .047)))
+    elif actor and root.get('flat_clue') and b.get('gesture') in ('inspect', 'present', 'glance_up'):
+        bpy.context.view_layer.update()
+        hand = actor[9][0 if shot['camera'] == 'insert' else 1]
+        root.location = hand.matrix_world.translation + Vector((0, -.105, .075))
     elif loc == 'kitchen':
         root.location = (-.35, .14, 1.059)
     elif loc == 'tower':
@@ -1163,7 +1241,8 @@ def stage_object(parts, actors, shot, t, frame):
     if b['object'] == 'pocket_watch':
         root.rotation_euler.x = .66 if shot['camera'] == 'insert' else .14
     if root.get('flat_clue') and actor and move not in ('set_down', 'pick_up'):
-        root.rotation_euler.x = .92 if shot['camera'] == 'insert' else .77 if move == 'give' else .32
+        root.rotation_euler.x = (.92 if shot['camera'] == 'insert' else .77 if move == 'give' else
+                                 1.12 if b.get('gesture') in ('inspect', 'present', 'glance_up') else .32)
     key(root, frame, 'location', 'rotation_euler')
     if b['object'] == 'pocket_watch':
         motion = 0 if state == 'stopped' else 1 if state == 'reverse' else -1
@@ -1200,15 +1279,22 @@ def second_angle(shot, actors, shot_idx=0):
         return None  # body seat/board moves keep one continuous angle
     other = 'right' if actor == 'left' else 'left'
     both = b['cast'] == 'both' and other in actors
+    if shot['action'] in ('give', 'draw', 'press', 'pick_up', 'set_down') or any(
+            cue['word'] for cue in b.get('marks', ())):
+        return None  # keep the change visible across contact
+    if b.get('gesture') in ('inspect', 'present') and b['object'] != 'none' and kind != 'insert':
+        return dict(shot, camera='insert')
     if kind == 'follow':
         return dict(shot, camera=actor, actor=actor)
     if kind in ('wide', 'overhead', 'low', 'two'):
+        if both and shot['action'] in MOVING:
+            return dict(shot, camera='two')
         if both:
             return dict(shot, camera=('two', other, actor)[shot_idx % 3], actor=other if shot_idx % 3 == 1 else actor)
         return dict(shot, camera=actor, actor=actor)
     if kind in ('left', 'right'):
-        return dict(shot, camera=(other, 'two')[shot_idx % 2] if both else 'wide',
-                    actor=other if both and shot_idx % 3 == 1 else actor)
+        return dict(shot, camera=('shoulder' if shot_idx % 2 else 'two') if both else 'wide',
+                    actor=other if both else actor)
     if kind == 'shoulder':
         return dict(shot, camera='two' if both else actor, actor=other if both else actor)
     if kind == 'insert':
@@ -1222,8 +1308,10 @@ CREATURE_HEAD = None  # set when the shot shows the story's monster
 def camera_view(cam, shot, actors, parts, t):
     b = shot['blocking']
     loc, kind = b['location'], shot['camera']
-    if kind == 'shoulder':  # a front three-quarter close on the focus instead of the back of the other head
-        kind = shot['actor'] if shot['actor'] in ('left', 'right') else 'two'
+    if b['cast'] == 'both' and cam.get('rule_kind') == 'trail' and kind in ('two', 'low', 'overhead'):
+        kind = 'two'
+    if kind == 'shoulder' and (len(actors) != 2 or b.get('seated') or shot['action'] in ('sit', 'rise', 'kneel')):
+        kind = 'two' if len(actors) == 2 else shot['actor']
     if kind == 'insert' and shot['action'] == 'give' and len(actors) == 2:
         kind = 'two'  # a handoff needs both people in frame; 'two' has a dedicated give framing
     idx = cam.get('shot_index', 0)
@@ -1327,7 +1415,10 @@ def camera_view(cam, shot, actors, parts, t):
     elif kind == 'two':
         center = sum((rig[0].location for rig in actors.values()), Vector((0, 0, 0))) / max(1, len(actors))
         target = center + Vector((0, 0, 1.19))
-        if shot['action'] == 'give':
+        if cam.get('rule_kind') == 'trail' and shot['action'] != 'give':
+            target += Vector((0, .56, -.46))
+            origin, lens = target + Vector((side_dir * (.84 - .65 * ease_t), -4.0, 1.94 - .4 * ease_t)), 39
+        elif shot['action'] == 'give':
             origin, lens = target + Vector((.34 - .28 * ease_t, -4.13 + .24 * ease_t, .6)), 53
             target.z -= .08
         elif bpy.data.objects.get('Ceiling'):
@@ -1370,7 +1461,12 @@ def camera_view(cam, shot, actors, parts, t):
                                                                     max(.14, origin.z)))
         origin.z = max(.12, origin.z)
     if kind in ('wide', 'two', 'overhead'):
-        origin = origin.lerp(target, .16 * t)
+        origin = origin.lerp(target, .07 * t)
+    if cam.get('rule_kind') == 'label' and kind in ('left', 'right', 'shoulder', 'low', 'two'):
+        target.z += .13
+        if kind in ('left', 'right') and actor:
+            # The taller the actor the more headroom the label needs.
+            origin = target + (origin - target) * max(1, actor[0].scale.z * 1.10)
     if kind != 'insert':
         origin = origin + Vector((.018 * math.sin(t * math.tau * .7), .01 * math.sin(t * math.tau * .45),
                                   .013 * math.cos(t * math.tau * .55)))
@@ -1392,7 +1488,7 @@ def clear_view(scene, cam, actors, parts, shot, frames, extra=()):
     goals = []
     if CREATURE_HEAD is not None:
         goals.append(lambda: CREATURE_HEAD)
-    if shot['camera'] == 'insert' and parts:
+    if shot['blocking']['object'] != 'none' and parts:
         goals.append(lambda: parts[0].matrix_world.translation)
     for actor in actors.values():
         goals += [lambda a=actor: a[2].matrix_world.translation + Vector((0, 0, .15)),
@@ -1401,7 +1497,7 @@ def clear_view(scene, cam, actors, parts, shot, frames, extra=()):
                   lambda a=actor: a[1].matrix_world.translation]
     hidden = set()
     ignore_names = ('Ground', 'Floor', 'Asphalt', 'Sidewalk', 'Rug', 'Back wall', 'Ceiling', 'Aura', 'Glowing')
-    for frame in sorted({1, max(1, frames // 2), frames, *extra}):
+    for frame in sorted({1, max(1, frames // 4), max(1, frames // 2), max(1, 3 * frames // 4), frames, *extra}):
         scene.frame_set(frame)
         depsgraph = bpy.context.evaluated_depsgraph_get()
         start = cam.matrix_world.translation.copy()
@@ -1478,7 +1574,8 @@ def main(job):
         shot['_set_kind'] = story_set.get('kind', 'interior')
         import kit
 
-        kit.build(story_set, phase, job['seed'] + job.get('index', 0))
+        place_key = shot['_set_name'].split('#')[0].strip().encode()
+        kit.build(story_set, phase, job['seed'] ^ kit.zlib.crc32(place_key))
     elif setting in BUILDERS:
         BUILDERS[setting](loc, phase, rng, m)
     elif loc == 'pier':
@@ -1511,6 +1608,7 @@ def main(job):
             shape_design(anchor, detail, m, 1.14 if back else .68)
     cast_look = dict(job.get('cast_look') or {})
     stranger = rules.featured_side(b) if b.get('featured') is not None else None
+    extra_id = b.get('extra_id') if b.get('extra_id') is not None else job.get('index', 0)
     if stranger:  # a townsperson the line is about: in the lead's spot, or beside the lead in a two-shot
         looks = [{'silhouette': s, 'jacket': j}
                  for s in ('curls', 'cap', 'swept', 'long', 'beanie', 'ponytail', 'hood', 'bun', 'bob',
@@ -1521,10 +1619,27 @@ def main(job):
         other = cast_look.get('right') or {}
         looks = [look for look in looks if look['jacket'] not in (lead.get('jacket'), other.get('jacket'))
                  and look['silhouette'] not in (lead.get('silhouette'), other.get('silhouette'))] or looks
-        cast_look[stranger] = looks[(job['seed'] + 7 * job.get('index', 0)) % len(looks)]
-    actors = {side: rig(side, m, job['seed'] + (97 * job.get('index', 0) if side == stranger else 0),
+        cast_look[stranger] = dict(looks[(job['seed'] + 7 * extra_id) % len(looks)],
+                                   outfit=('satchel', 'striped', 'varsity', 'hoodie')[extra_id % 4])
+    actors = {side: rig(side, m, job['seed'] + (97 * extra_id if side == stranger else 0),
                         setting, cast_look.get(side))
               for side in ('left', 'right') if b['cast'] in (side, 'both')}
+    sketch = actors.get(shot['actor']) if b.get('gesture') == 'sketch' else None
+    if sketch:
+        board = pivot('Sketch slate', (0, -.26, .36), sketch[1])
+        box('Oak rim', (0, 0, 0), (.55, .045, .42), m['wood'], .015, board)
+        box('Slate face', (0, -.024, 0), (.51, .02, .38), m['ink'], .008, board)
+        chalk = pivot('Chalk', (0, 0, 0), board)
+        box('Chalk stick', (0, -.062, 0), (.037, .13, .037), m['cream'], .008, chalk)
+        if 'face' in shot.get('text', '').lower():
+            glyph = decal_glyph('smiley', (0, -.037, 0), .28, m['cream'], board)
+            for i, stroke in enumerate(sorted(glyph.children, key=lambda o: ('eye' not in o.name, o.name))):
+                scale = stroke.scale.copy()
+                start = round(job['frames'] * (.18 + .09 * i))
+                stroke.scale *= .001
+                key(stroke, start, 'scale')
+                stroke.scale = scale
+                key(stroke, start + 2, 'scale')
     passenger = boat is not None and 'right' in actors and shot['action'] == 'wave'
     if passenger:
         actors['right'][0].parent = boat
@@ -1534,7 +1649,7 @@ def main(job):
     bpy.context.collection.objects.link(cam)
     scene.camera = cam
     cam.data.sensor_fit = 'HORIZONTAL'
-    cam['shot_index'] = job.get('index', 0)
+    cam['shot_index'] = job.get('index', 0) + job['seed'] % 4
     cam['rule_kind'] = (job.get('rule') or {}).get('kind', '')
     cam.data.dof.use_dof = True
     cam.data.dof.aperture_fstop = (4.0 if shot['camera'] == 'insert' else 1.8 if shot['camera'] in ('left', 'right', 'shoulder') else
@@ -1569,7 +1684,17 @@ def main(job):
     frames = job['frames']
     shot_idx = job.get('index', 0)
     second = second_angle(shot, actors, shot_idx)
-    cut = (round(frames * .5) | 1) if second and frames >= 28 else None  # crisp mid-beat angle cut from ~0.95s up
+    cut = None
+    if second and frames >= 52:
+        words = job.get('words', [])
+        boundaries = [1 + round(w[1] * 30) for w in words if .33 * frames <= w[1] * 30 <= .70 * frames]
+        target = frames * (.42 if second['camera'] == 'insert' else .58)
+        cut = min(boundaries, key=lambda f: abs(f - target), default=round(target)) | 1
+    contact_at = contact_time(job) if shot['action'] == 'give' else .50
+    shot['_together'] = (len(actors) == 2 and shot['action'] in ('walk', 'run')
+                         and not b.get('seated') and b['location'] != 'tower' and not passenger
+                         and bool(re.search(r"\b(?:we (?:both )?(?:walk|run|head|jog|race|step)|(?:walk|run) together)\b",
+                                            shot.get('text', ''), re.I)))
     paths = {side: [] for side in actors}
     for frame in range(1, frames + 1, 2):
         t = (frame - 1) / max(1, frames - 1)
@@ -1577,9 +1702,24 @@ def main(job):
             act(actor, side, shot, job, t, frame, passenger and side == 'right')
             if frame % 6 == 1:
                 paths[side].append((actor[0].location.copy(), frame))
+        if sketch:
+            # Trace the two eyes and smile, then move the hand aside for the reveal.
+            u = ease_between(t, .34, .69)
+            x = -.085 + .18 * ease_between(t, .17, .27) - .21 * u + .38 * ease_between(t, .69, .89)
+            z = .07 - .12 * ease_between(t, .28, .35) - .07 * math.sin(math.pi * u)
+            chalk.location = (x, -.038 - .08 * ease_between(t, .69, .89), z)
+            key(chalk, frame, 'location')
+            bpy.context.view_layer.update()
+            for arm, target in enumerate((board.matrix_world @ Vector((-.26, -.03, -.05)),
+                                          chalk.matrix_world @ Vector((0, -.07, 0)))):
+                reach_with_arm(sketch, arm, target, 1)
+                key(sketch[7][arm], frame, 'rotation_euler')
+                key(sketch[8][arm], frame, 'rotation_euler')
+        prop_t = t
         if shot['action'] == 'give' and len(actors) == 2 and not passenger:
-            animate_handoff(actors, shot, t, frame)
-        stage_object(parts, actors, shot, t, frame)
+            prop_t = .5 * t / contact_at if t < contact_at else .5 + .5 * (t - contact_at) / (1 - contact_at)
+            animate_handoff(actors, shot, prop_t, frame)
+        stage_object(parts, actors, shot, prop_t, frame)
         if shot['action'] in ('press', 'draw') and parts[0].get('flat_clue') and shot['actor'] in actors:
             operator = actors[shot['actor']]
             index = int(shot['camera'] == 'insert')

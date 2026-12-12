@@ -441,8 +441,12 @@ def check_stills(episode, folder, limits, say=print, rounds=2, local_ctx=None):
             if camera:
                 old_camera, old_actor = shot['camera'], shot['actor']
                 shot['camera'] = camera
-                if camera in ('left', 'right'):
-                    shot['actor'] = camera if shot['blocking']['cast'] in (camera, 'both') else shot['actor']
+                if camera in ('left', 'right') and camera != old_actor:
+                    shot['camera'] = 'two' if shot['blocking']['cast'] == 'both' else old_actor
+                    if shot['camera'] in used:
+                        shot['camera'] = old_camera
+                        continue
+                    camera = shot['camera']
                 try:
                     Episode.model_validate(plan)
                 except ValueError:

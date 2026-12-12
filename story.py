@@ -46,7 +46,7 @@ WORLD_OBJECTS = {
     'orbital': ('data_cube', 'sample_vial'),
 }
 CUSTOM_OBJECTS = ('custom_a', 'custom_b', 'custom_c', 'custom_d')
-Color = Literal['cream', 'slate', 'red', 'brass', 'green', 'paint', 'glass', 'wood', 'gold', 'ink']
+Color = Literal['cream', 'slate', 'red', 'brass', 'green', 'paint', 'glass', 'wood', 'gold', 'ink', 'purple', 'orange', 'teal', 'coral', 'navy']
 BLUE_SIGNAL_DIRECTION = (
     'Use The Blue Signal as a directing example. It opens on a visible action that raises a question. '
     'The next location gives the lead a physical clue. The clue makes the lead change plans. '
@@ -80,6 +80,14 @@ def local_model_tag(name):
     return not (tag.startswith('cloud:') or tag.endswith(('-cloud', ':cloud')))
 
 
+class MarkCue(BaseModel):
+    """A visible mark from the given one-based spoken word. Word zero sets the opening state."""
+    model_config = ConfigDict(extra='forbid', strict=True)
+    side: Literal['left', 'right']
+    text: Annotated[str, StringConstraints(pattern=r'^[A-Z0-9?!+%:.-]{1,7}$')]
+    word: Annotated[int, Field(ge=0, le=29)]
+
+
 class Blocking(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
@@ -100,6 +108,9 @@ class Blocking(BaseModel):
     transition: Literal['cut', 'memory'] = 'cut'
     crowd: Annotated[int, Field(ge=0, le=6)] = 0
     rule: Literal['shown', 'hidden', 'changed'] = 'shown'
+    marks: Annotated[list[MarkCue], Field(max_length=12)] = Field(default_factory=list)
+    gesture: Literal['present', 'clutch', 'laugh', 'shrug', 'explain', 'inspect', 'glance_up', 'sketch'] | None = None
+    extra_id: Annotated[int, Field(ge=0, le=65535)] | None = None
     # A townsperson the line is about ("Leo's 4 bobs"), shown in the lead's place with their own mark text.
     featured: Annotated[str, StringConstraints(pattern=r'^[A-Z0-9?!+%:.-]{0,7}$')] | None = None
     # The story's monster in this shot: looming and moving, or beaten and turned to stone, rust or ice.
@@ -297,6 +308,7 @@ class CharacterLook(BaseModel):
                         'mohawk', 'fedora', 'spiky']
     jacket: Literal['cream', 'slate', 'red', 'brass', 'green', 'paint', 'wood', 'navy', 'purple',
                     'orange', 'teal', 'coral', 'charcoal', 'gold']
+    outfit: Literal['scarf', 'varsity', 'overalls', 'hoodie', 'satchel', 'striped'] | None = None
     body_scale: Annotated[float, Field(ge=.8, le=1.25)] | None = None  # kids read smaller than parents
 
 
@@ -1181,7 +1193,10 @@ def design_unseen_props_and_sets(model, hero_name, hero_looks, edit_looks, locat
             extra_props=[e.get('name', '') if isinstance(e, dict) else str(e) for e in extra_props],
         )
         if art and art.props:
-            main_prop = art.props[0]
+            candidate = art.props[0]
+            # Reject concentric placeholder meshes and accidental slot/name changes.
+            if len({tuple(piece.position) for piece in candidate.pieces}) > 1 and not signature_prop(hero_name):
+                main_prop = candidate.model_copy(update={'slot': 'custom_a', 'name': hero_name[:44]})
         sets_out = list(art.sets) if art else []
     except (OSError, RuntimeError, ValueError, TypeError):
         sets_out = []
@@ -1336,24 +1351,66 @@ def known_prop(name):
     return any(re.search(pattern, words) for pattern, _ in PROP_RECIPES) or bool(design_flat_clue(name, ''))
 
 
+SIGNATURE_PROPS = (
+    (r'\beraser\b', [
+        ('box', (0, 0, .10), (.60, .23, .19), None),
+        ('sphere', (-.20, 0, .17), (.32, .24, .27), None),
+        ('sphere', (0, 0, .21), (.34, .25, .34), None),
+        ('sphere', (.20, 0, .16), (.32, .24, .25), None)]),
+    (r'\b(?:sweatband|wristband|bracelet)\b', [
+        ('torus', (0, 0, .27), (.64, .64, .14), None),
+        ('torus', (0, -.06, .27), (.64, .64, .085), 'cream'),
+        ('torus', (0, .06, .27), (.64, .64, .085), 'navy')]),
+    (r'\b(?:planet|ball|globe|basketball)\b', [
+        ('sphere', (0, 0, .30), (.60, .60, .60), None),
+        ('torus', (0, 0, .30), (.84, .84, .034), 'ink'),
+        ('torus', (0, 0, .30), (.84, .84, .034), 'cream')]),
+    (r'\b(?:bow tie|bow clip)\b', [
+        ('sphere', (-.18, 0, .16), (.36, .18, .32), None),
+        ('sphere', (.18, 0, .16), (.36, .18, .32), None),
+        ('box', (0, -.04, .16), (.17, .20, .20), 'brass')]),
+    (r'\b(?:candle)\b', [
+        ('cylinder', (0, 0, .25), (.20, .20, .50), None),
+        ('cylinder', (0, 0, .54), (.03, .03, .10), 'ink'),
+        ('sphere', (0, 0, .63), (.09, .09, .18), 'gold')]),
+    (r'\b(?:ruler|drumstick|bookmark)\b', [
+        ('box', (0, 0, .05), (.88, .14, .07), None),
+        *[('box', (x / 10, .04, .094), (.03, .068, .026), 'ink') for x in range(-3, 4)]]),
+    (r'\b(?:spinning top)\b', [
+        ('cone', (0, 0, .15), (.52, .52, .3), None),
+        ('cylinder', (0, 0, .30), (.54, .54, .09), 'red'),
+        ('cylinder', (0, 0, .43), (.095, .095, .22), None)]),
+)
+
+
+def signature_prop(name):
+    return next((recipe for pattern, recipe in SIGNATURE_PROPS if re.search(pattern, name, re.I)), None)
+
+
 def design_any_prop(name, appearance):
     """A recognizable hero prop for any story object, so the clue is always on screen.
 
     The art model sometimes returns nothing; a story without its stopwatch or ledger loses its inserts and its
     payoff. Flat clues keep their own recipe; everything else gets a simple shape matched to the object's name.
     """
-    flat = design_flat_clue(name, appearance)
+    signature = signature_prop(name)
+    flat = None if signature else design_flat_clue(name, appearance)
     if flat:
         return flat
     words = normalize(f'{name} {appearance}').replace('_', ' ')
     palette = {'red': 'red', 'green': 'green', 'blue': 'paint', 'white': 'cream', 'brown': 'wood', 'wooden': 'wood',
                'leather': 'wood', 'silver': 'slate', 'metal': 'slate', 'grey': 'slate', 'gray': 'slate',
                'yellow': 'brass', 'brass': 'brass', 'gold': 'gold', 'golden': 'gold', 'black': 'ink', 'glass': 'glass'}
+    palette.update(purple='purple', orange='orange', pink='coral', navy='navy', teal='teal')
     colors = [palette[word] for word in words.split() if word in palette]
-    recipe = next((pieces for pattern, pieces in PROP_RECIPES if re.search(pattern, words)), PROP_RECIPES[4][1])
+    recipe = signature or next((pieces for pattern, pieces in PROP_RECIPES if re.search(pattern, words)), PROP_RECIPES[4][1])
     color = colors[0] if colors else 'slate' if recipe is PROP_RECIPES[0][1] else 'wood'
     pieces = [ArtPiece(shape=shape, position=list(position), size=[max(.025, v) for v in size], color=tint or color)
               for shape, position, size, tint in recipe]
+    if signature and pieces[0].shape == 'cone':
+        pieces[0].rotation = [180., 0., 0.]
+    if signature and pieces[0].shape == 'sphere' and pieces[1].shape == 'torus':
+        pieces[2].rotation = [0., 0., 0.]
     return ArtDirection(props=[StoryProp(slot='custom_a', name=re.sub(r'[_\s]+', ' ', name).strip()[:44] or 'clue',
                                          pieces=pieces)], sets=[])
 
