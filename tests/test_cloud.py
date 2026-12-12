@@ -136,7 +136,7 @@ class CloudHybridTest(unittest.TestCase):
         self.assertGreaterEqual(media.render_workers(), 1)
         self.assertIsInstance(media.gpu_args(), tuple)
         self.assertIn('ShortForge Content Generator', cloud_browser.DEFAULT_CHAT)
-        for phrase in ('@PlotMisprint', 'Zero Mark', 'Footsteps', 'Upside-Down Town', '415 to 465',
+        for phrase in ('@PlotMisprint', 'Zero Mark', 'Footsteps', 'Upside-Down Town', '445 to 475',
                        '"stories"', 'UNLIMITED UNSEEN SETTINGS', '1.20x', 'ANTI-COLLISION',
                        'STRICTLY BANNED WORDS', 'hero_prop_edit_looks_like'):
             self.assertIn(phrase, cloud_story.CHAT_SETUP_PROMPT)

@@ -78,5 +78,28 @@ class StrictGeometryTests(unittest.TestCase):
         self.assertEqual([p.position for p in hero.pieces[:6]], [p['position'] for p in pieces])
 
 
+    def test_one_template_under_many_names_is_rejected(self):
+        import json
+        raw = cloud_story.CHAT_SETUP_PROMPT[cloud_story.CHAT_SETUP_PROMPT.index('{\n  "stories"'):]
+        data = json.loads(cloud_story.extract_json_text(raw))
+        template = [dict(shape='box', size=[1.5, 1.0, .1], position=[0, 0, .05], color='wood'),
+                    dict(shape='box', size=[.14, .18, 1.7], position=[-.6, 0, .95], color='navy'),
+                    dict(shape='box', size=[.14, .18, 1.7], position=[.6, 0, .95], color='navy'),
+                    dict(shape='box', size=[1.3, .2, .12], position=[0, 0, 1.75], color='gold'),
+                    dict(shape='sphere', size=[.3, .3, .3], position=[0, -.2, .3], color='red')]
+        for place, name in zip(data['stories'][0]['places'], ('RECORD RACK', 'BOOK ALCOVE', 'BOX OFFICE')):
+            place['landmark'] = {'name': name, 'pieces': template}
+        with self.assertRaisesRegex(ValueError, 'reuse the same geometry'):
+            cloud_story.parse_cloud_payload(json.dumps(data))
+        drum = [dict(shape='cylinder', size=[.6, .6, .45], position=[0, 0, .23], color='red'),
+                dict(shape='cylinder', size=[.35, .35, .25], position=[.45, .1, .55], color='white'),
+                dict(shape='cylinder', size=[.5, .5, .03], position=[-.5, .2, 1.1], color='gold'),
+                dict(shape='cylinder', size=[.03, .03, 1.1], position=[-.5, .2, .55], color='silver'),
+                dict(shape='box', size=[.4, .4, .5], position=[0, .55, .25], color='ink')]
+        data['stories'][0]['places'][1]['landmark'] = {'name': 'DRUM KIT', 'pieces': drum}
+        data['stories'][0]['places'][2].pop('landmark')
+        self.assertEqual(len(cloud_story.parse_cloud_payload(json.dumps(data))), 1)
+
+
 if __name__ == '__main__':
     unittest.main()

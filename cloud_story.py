@@ -5,6 +5,7 @@ Lets the user generate deeply written, grounded "In this town" stories via cloud
 then stages each story into 30+ unique 3D sets, shots, captions, and props for local GPU rendering.
 """
 
+import collections
 from hashlib import blake2s
 import json
 from pathlib import Path
@@ -142,10 +143,11 @@ Reject any pair with the same misunderstanding, route, clue and resolution. A ch
 Choose different dramatic engines (a bet between friends, a rescue, a lie that snowballs, a deadline, a failed
 experiment, a mystery told through two viewpoints, a comic trade). Do not re-use those as a fixed rotation.
 Vary what the rule does, who has agency, the world, and how the ending lands. Avoid repeating titles like
-"The Missing X", "The Wrong X" or names announced with "My name is ...". Use a specific title that poses
+"The Missing X" or "The Wrong X". Use a specific title that poses
 an honest question or contradiction without spoiling the answer. No requests for likes or subscriptions.
 
-Start on the visible consequence in the first frame. By sentence two show my exception. By sentence three
+Start on the visible consequence in the first frame. Sentence two always begins "My name is <name>," and
+in the same sentence shows my exception through what I do about it. By sentence three
 introduce the person and relationship through an action, and establish what I want and what I could lose.
 Demonstrate the rule through decisions that affect me. No tour of interchangeable townspeople, no roll call.
 Every few lines a choice should change what we expect. Give the other person an independent goal and a chance
@@ -179,7 +181,10 @@ with the same center, overlapping slightly so the model is one connected silhoue
 1.7 wide, 1.2 deep and 2.0 tall and must be the one structure that identifies that place (drum kit with stool,
 teller window with grille, bus shelter with route board), never a generic box or table. Flat objects such as
 tickets, photos or letters lie flat with a small height and carry their text or decal. Match the colors,
-proportions and markings written in looks_like exactly. Invalid geometry rejects the whole import.
+proportions and markings written in looks_like exactly. Design each model by hand from what that thing really
+looks like. Never generate models from a shared template or script: two differently named objects or landmarks
+anywhere in the batch may not share most of their parts, even recolored. Invalid or reused geometry rejects the
+whole import.
 Use two for an exchange, shoulder for a conversation, insert for evidence, follow for travel. Hold on contact.
 On the precise beat where a head label changes, add left_mark or right_mark with the new value as a string
 plus mark_word (the exact spoken word that reveals it). Keep the initial values at story level. Use NONE
@@ -254,7 +259,7 @@ Viewers swipe within 2 seconds unless Beat 1 hooks them immediately and every 2.
 - SPOKEN TEEN VOICE: Write natural modern American 15-year-old spoken English (`I'm`, `don't`, `won't`, `didn't`), mostly 6–13 word punchy sentences (hard max 18 words per sentence).
 - ARITHMETIC CONSISTENCY: Double-check every count, clock time, day count, and dollar/score figure so math adds up cleanly.
 - STRICTLY BANNED WORDS & TROPES: `beneath`, `whilst`, `upon`, `amidst`, `murmur`, `crimson`, `azure`, `obsidian`, `visage`, `linger`, `solace`, `reckoning`, `redemption`, `tapestry`, `unspoken truth`, `fragile lie`, `shameful secret`, `quietly vowed`, `labyrinth`, `scriptorium`, `conduit`, `larynx`, `cumulative`, `deletion`, `calibration`, `valve`, `canister`, `microchip`, `battery pack`, `radio tower`, `resonance chamber`, `"the twist"`, `"in this story"`. Zero sci-fi/fantasy buzzwords.
-- WORD BUDGET: Target **415 to 465 spoken words** per story (~112–132s at 1.20x speed). Hard bounds: NEVER `< 380` words, NEVER `> 480` words.
+- WORD BUDGET: Target **445 to 475 spoken words** per story (~112–122s at 1.20x speed). Hard bounds: NEVER `< 440` words (the render rejects anything under 108 seconds), NEVER `> 490` words.
 
 ======================================================================
 5. ANIME DRAMA MODE (ONLY WHEN EXPLICITLY REQUESTED)
@@ -350,7 +355,7 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
    - "In this town, ..." visual rule hook + personal exception + a consequential public reaction + early named `other_person` + keepsake + causal place-to-place moves (NO teleporting) + physical proof + quoted literal twist reveal + concrete ending action (ZERO ending morals).
    - Strict 2-speaking-rig cast (`Me` + `other_person`) + generic background townsperson nouns (`bank teller`, `baker`, `businessman`, `bus driver`, `kid`).
    - Keep `hero_prop` / `extra_props` FREE of place names (`"lunch bag"` safe, `"bus pass"` unsafe if School Bus is a set).
-   - 415–465 spoken words (teen spoken English, NO banned slop words `beneath/whilst/upon/crimson/azure/labyrinth/calibration/etc.`, accurate math).
+   - 445–475 spoken words, never under 440 (teen spoken English, NO banned slop words `beneath/whilst/upon/crimson/azure/labyrinth/calibration/etc.`, accurate math).
 
 6. EXACT UPDATED JSON OUTPUT SCHEMA (RESPOND ONLY WITH THIS VALID JSON STRUCTURE):
 {
@@ -416,7 +421,7 @@ We just massively upgraded our local Gemma 26B 3D Sculptor + Blender animation e
           "performance": "play_drums | piano | chess | pull_chair | swing_door | readout | sing | bow | aside, only when that action is visibly happening, otherwise empty string"
         }
       ],
-      "script": "In this town, ... (415-465 spoken words)"
+      "script": "In this town, ... (445-475 spoken words, never under 440)"
     }
   ]
 }"""
@@ -660,7 +665,42 @@ def parse_cloud_payload(raw_or_path):
                          f'{field or "story"} is invalid ({first["msg"]}). Ask ChatGPT to fix that field and re-export.') from error
     if not pkg.stories:
         raise ValueError('The cloud JSON contained 0 stories')
+    templated_geometry(pkg.stories)
     return pkg.stories
+
+
+def geometry_parts(pieces, printed=False):
+    # A card's printed words or symbol are what tell two cards apart. A landmark is read by its silhouette.
+    return collections.Counter((p.shape, tuple(round(v, 2) for v in p.size)) +
+                               ((p.decal, (p.text or '').strip().upper()) if printed else ()) for p in pieces)
+
+
+def templated_geometry(stories, limit=.6):
+    """Reject a batch whose authored models are one template under different names.
+
+    Two differently named objects may not share most of their parts (shape and size, ignoring color and position).
+    A recolored or renamed copy reads as the same prop on screen, which is the repetition viewers notice.
+    """
+    models = []
+    for n, story in enumerate(stories, 1):
+        named = [('hero prop', story.hero_prop, story.hero_geometry)]
+        named += [('extra prop', p.name, p.geometry) for p in story.extra_props if isinstance(p, CloudExtraProp)]
+        named += [('landmark', p.landmark.name, p.landmark) for p in story.places
+                  if isinstance(p, CloudPlace) and p.landmark]
+        models += [(n, story.title, kind, name, geometry_parts(shape.pieces, kind != 'landmark'))
+                   for kind, name, shape in named if shape]
+    clashes = []
+    for i, (n, title, kind, name, parts) in enumerate(models):
+        for m, other_title, other_kind, other, other_parts in models[i + 1:]:
+            if name.strip().casefold() == other.strip().casefold():
+                continue
+            shared = sum((parts & other_parts).values()) / max(sum(parts.values()), sum(other_parts.values()))
+            if shared >= limit:
+                clashes.append(f'{kind} "{name}" (story {n}) and {other_kind} "{other}" (story {m})')
+    if clashes:
+        raise ValueError(f'{len(clashes)} pairs of models reuse the same geometry under different names, for example '
+                         + '; '.join(clashes[:4]) + '. Ask ChatGPT to design each object and landmark from scratch '
+                         'so its shape is specific to that thing, then re-export.')
 
 
 def _deterministic_places_from_story(story):
