@@ -1,0 +1,732 @@
+{
+  "id": "fullmetal_alchemist",
+  "title": "Fullmetal Alchemist: Brotherhood",
+  "aliases": [
+    "Fullmetal Alchemist",
+    "FMA",
+    "FMAB",
+    "Hagane no Renkinjutsushi"
+  ],
+  "subgenres": [
+    "shonen",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Fullmetal Alchemist manga, complete run",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, ranks and alchemy rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Alchemy circles, equal trade and forbidden transmutation",
+    "system_kind": "technique",
+    "source": "Alchemists understand, break down and rebuild matter using drawn circles; nothing can be made from nothing, so every creation needs equal material.",
+    "acquisition": "Alchemy is studied from books and teachers; state alchemists pass a hard exam and serve the military.",
+    "awakening_age": null,
+    "visible_signature": "Blue lightning crackling from a chalk circle as walls, spears and statues rise from the ground.",
+    "categories": [
+      {
+        "id": "circle",
+        "name": "Circle alchemy",
+        "description": "Classic alchemy using a drawn circle to reshape stone, metal or wood.",
+        "everyday_use": "A traveling alchemist fixes a broken radio for a shopkeeper with a chalk circle.",
+        "combat_use": "Raising walls, spikes and cannons out of the ground.",
+        "visual": "A glowing circle under the hands and blue sparks.",
+        "color": "blue",
+        "counters": [
+          "flame"
+        ]
+      },
+      {
+        "id": "clap",
+        "name": "Circleless alchemy",
+        "description": "Rare alchemy done by clapping, after seeing a forbidden truth.",
+        "everyday_use": "A boy claps and turns scrap into a toy for a crying kid.",
+        "combat_use": "Instant spears and armor in the middle of a fight.",
+        "visual": "Clap, slam hands down, blue lightning bursts out.",
+        "color": "gold",
+        "counters": [
+          "destruction"
+        ]
+      },
+      {
+        "id": "flame",
+        "name": "Flame alchemy",
+        "description": "Controlling oxygen to create explosions with a snap of special gloves.",
+        "everyday_use": "A colonel lights a candle with a snap at a dinner party.",
+        "combat_use": "Huge, precise explosions that can burn a whole street.",
+        "visual": "Gloved fingers snapping and a jet of fire.",
+        "color": "red",
+        "counters": [
+          "chimera"
+        ]
+      },
+      {
+        "id": "destruction",
+        "name": "Destruction alchemy",
+        "description": "Breaking matter without rebuilding it, a scarred hunter's weapon.",
+        "everyday_use": "A refugee smashes a rock to make a path for his people.",
+        "combat_use": "Shattering walls and destroying alchemists' creations with a touch.",
+        "visual": "A tattooed arm glowing as stone shatters.",
+        "color": "black",
+        "counters": [
+          "circle"
+        ]
+      },
+      {
+        "id": "alkahestry",
+        "name": "Eastern alkahestry",
+        "description": "A healing-focused art from the east using the flow of the earth.",
+        "everyday_use": "A girl heals a scraped knee by throwing kunai into the ground.",
+        "combat_use": "Distant transmutation and healing from far away.",
+        "visual": "Kunai forming a five-point star around a target.",
+        "color": "green",
+        "counters": [
+          "destruction"
+        ]
+      },
+      {
+        "id": "chimera",
+        "name": "Chimera",
+        "description": "Humans or animals fused through cruel alchemy into new forms.",
+        "everyday_use": "A shy chimera hides in a shed and works for food.",
+        "combat_use": "Animal strength, claws, and senses.",
+        "visual": "Half-human, half-beast figures with patched skin.",
+        "color": "violet",
+        "counters": [
+          "clap"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "student",
+        "label": "Student",
+        "meaning": "Studying books.",
+        "order": 0
+      },
+      {
+        "id": "alchemist",
+        "label": "Alchemist",
+        "meaning": "Practicing alchemy.",
+        "order": 1
+      },
+      {
+        "id": "state",
+        "label": "State alchemist",
+        "meaning": "Licensed by the military.",
+        "order": 2
+      },
+      {
+        "id": "truth",
+        "label": "Seen the truth",
+        "meaning": "Can alchemize without circles.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Nothing can be made from nothing; materials must match.",
+      "Trying to bring back the dead costs body parts and fails.",
+      "State alchemists must obey military orders, even cruel ones.",
+      "Flame alchemy fails in rain because sparks won't catch."
+    ],
+    "combat_logic": [
+      "Understand what the enemy is made of before trying to break it.",
+      "Equal trade: you must give something to gain something.",
+      "Circles take time to draw; clapping or tattoos are faster.",
+      "Teamwork beats raw alchemy power."
+    ],
+    "naming_pattern": "State alchemists get titles like '<Element> Alchemist'. OC titles use new elements. Never canon titles.",
+    "rules": [
+      {
+        "id": "equal_trade",
+        "text": "Alchemy follows equal trade: to gain something, something equal must be given.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_humans",
+        "text": "Human transmutation is forbidden and always ends in terrible loss.",
+        "kind": "hard"
+      },
+      {
+        "id": "circles",
+        "text": "Most alchemy needs a drawn circle to direct the flow of energy.",
+        "kind": "hard"
+      },
+      {
+        "id": "state",
+        "text": "State alchemists serve the military and get research funds and a silver watch.",
+        "kind": "hard"
+      },
+      {
+        "id": "truth_rule",
+        "text": "Seeing the truth lets someone alchemize without a circle, at a price.",
+        "kind": "hard"
+      },
+      {
+        "id": "stone",
+        "text": "A red stone can break equal trade, but it is made from human lives.",
+        "kind": "hard"
+      },
+      {
+        "id": "automail",
+        "text": "Automail limbs replace lost arms and legs and need regular repair.",
+        "kind": "hard"
+      },
+      {
+        "id": "military",
+        "text": "The country is ruled by a military government with a hidden agenda.",
+        "kind": "hard"
+      },
+      {
+        "id": "brothers",
+        "text": "Two brothers' bond drives every arc.",
+        "kind": "soft"
+      },
+      {
+        "id": "short",
+        "text": "Jokes about height make the hero explode with rage.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "alchemy_t",
+        "term": "alchemy",
+        "meaning": "Science of breaking down and rebuilding matter",
+        "usage": "alchemy can fix your radio",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "circle_t",
+        "term": "transmutation circle",
+        "meaning": "Drawn shape that directs alchemy",
+        "usage": "draw the transmutation circle carefully",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "equal",
+        "term": "equal trade",
+        "meaning": "Law that gains need equal losses",
+        "usage": "remember equal trade",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "state_t",
+        "term": "state alchemist",
+        "meaning": "Alchemist licensed by the military",
+        "usage": "he passed the state alchemist exam",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "automail_t",
+        "term": "automail",
+        "meaning": "Mechanical prosthetic limb",
+        "usage": "my automail needs oiling",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "homunculus",
+        "term": "homunculus",
+        "meaning": "Artificial human named after a sin",
+        "usage": "a homunculus is following us",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "red_stone",
+        "term": "red stone",
+        "meaning": "Stone that breaks alchemy's laws",
+        "usage": "the red stone is made of lives",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "truth_t",
+        "term": "the truth",
+        "meaning": "Being who takes a toll for forbidden alchemy",
+        "usage": "he saw the truth and lost his leg",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "watch",
+        "term": "silver watch",
+        "meaning": "Badge of a state alchemist",
+        "usage": "show your silver watch at the gate",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "chimera_t",
+        "term": "chimera",
+        "meaning": "Being fused by alchemy",
+        "usage": "a chimera escaped the lab",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "military_t",
+        "term": "military",
+        "meaning": "Government ruling the country",
+        "usage": "the military is hiding something",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "alkahestry_t",
+        "term": "alkahestry",
+        "meaning": "Eastern healing alchemy",
+        "usage": "she uses alkahestry from the east",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "clap_t",
+        "term": "clap",
+        "meaning": "Using alchemy without a circle",
+        "usage": "he clapped and made a spear",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "taboo",
+        "term": "taboo",
+        "meaning": "Forbidden human transmutation",
+        "usage": "they broke the taboo",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "blueprint",
+        "term": "research notes",
+        "meaning": "Coded alchemy notes",
+        "usage": "his research notes are in code",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "amestris_t",
+        "term": "Amestris",
+        "meaning": "Military country where the story happens",
+        "usage": "the capital of Amestris",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, expressive lines with chunky mechanical detail.",
+    "shading": "Warm earthy tones with blue alchemy light.",
+    "lighting": "Dusty desert towns, gas-lit cities and underground tunnels.",
+    "atmosphere": "Early industrial military country full of trains, labs and conspiracies.",
+    "palette": [
+      "alchemy blue",
+      "coat red",
+      "military navy",
+      "brass gold"
+    ],
+    "composition": [
+      "short boy in a red coat clapping",
+      "giant suit of armor beside him",
+      "colonel snapping fingers"
+    ],
+    "vfx_language": [
+      "blue lightning",
+      "flame jets",
+      "circle glow"
+    ],
+    "signature_shapes": [
+      "transmutation circle",
+      "automail arm",
+      "silver watch"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "An aura shows alchemy in progress, blue for normal and red for stone use.",
+    "hero_power_colors": [
+      "blue",
+      "gold",
+      "red",
+      "green",
+      "black"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "warm",
+      "cool",
+      "gloomy"
+    ],
+    "backdrops": [
+      "city",
+      "desert",
+      "houses",
+      "ruins"
+    ],
+    "floors": [
+      "stone",
+      "street",
+      "sand",
+      "wood"
+    ],
+    "walls": [
+      "navy",
+      "brown",
+      "red",
+      "cream"
+    ],
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "two",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "short blond boy in a red coat",
+      "huge empty suit of armor",
+      "colonel in a blue uniform with gloves"
+    ],
+    "wardrobe": [
+      {
+        "id": "coat",
+        "who": "Traveling alchemists",
+        "description": "Long red hooded coat over black clothes",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "military_w",
+        "who": "Soldiers",
+        "description": "Blue military uniform with brass buttons",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "mechanic",
+        "who": "Mechanics",
+        "description": "Overalls tied at the waist and a bandana",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "eastern",
+        "who": "Eastern travelers",
+        "description": "Loose robes, sashes and sandals",
+        "renderer_outfit": "satchel",
+        "target_outfit": "kimono"
+      }
+    ],
+    "hair_face": [
+      "blond braid",
+      "golden eyes",
+      "x-shaped scar"
+    ],
+    "gear": [
+      {
+        "id": "automail_g",
+        "name": "automail arm",
+        "looks_like": "a metal arm",
+        "sculpt_hint": "cylinders, joints"
+      },
+      {
+        "id": "watch_g",
+        "name": "silver watch",
+        "looks_like": "a pocket watch",
+        "sculpt_hint": "disc, chain"
+      },
+      {
+        "id": "gloves",
+        "name": "spark gloves",
+        "looks_like": "white gloves",
+        "sculpt_hint": "hand, circle mark"
+      }
+    ],
+    "species_traits": [
+      "homunculi regenerate"
+    ],
+    "faction_marks": [
+      "military insignia",
+      "ouroboros tattoo"
+    ],
+    "oc_rules": [
+      "No short blond alchemist with an automail arm and armored brother.",
+      "No colonel who snaps fire.",
+      "OC alchemists get new titles.",
+      "OC forbidden acts are different."
+    ]
+  },
+  "world": {
+    "regions": [
+      "eastern desert",
+      "central capital",
+      "northern fortress"
+    ],
+    "institutions": [
+      "military",
+      "state alchemists",
+      "eastern clans"
+    ],
+    "factions": [
+      "military",
+      "rebels",
+      "homunculi"
+    ],
+    "hierarchy": [
+      "Fuhrer",
+      "generals",
+      "colonels",
+      "soldiers"
+    ],
+    "everyday_life": [
+      "A mechanic girl tunes automail arms in a small country shop.",
+      "Soldiers march through central city streets on parade days.",
+      "A farmer harvests wheat while a train passes by.",
+      "Kids play alchemist with chalk circles on the sidewalk.",
+      "A baker sells bread to soldiers at dawn.",
+      "Travelers ride long trains between dusty towns.",
+      "Families gather to celebrate a birthday at home."
+    ],
+    "environments": [
+      {
+        "id": "village",
+        "name": "Country Village",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "cream",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Quiet country village where brothers grew up",
+        "architecture": "Farmhouses, hills, mechanic shop",
+        "lighting": "Golden sunset",
+        "key_objects": [
+          "fence",
+          "house",
+          "tree"
+        ],
+        "landmark_hint": "a mechanic shop"
+      },
+      {
+        "id": "central",
+        "name": "Capital City",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Big military capital with grand buildings",
+        "architecture": "Stone buildings, trams, statues",
+        "lighting": "Cloudy daylight",
+        "key_objects": [
+          "tram",
+          "statue",
+          "flag"
+        ],
+        "landmark_hint": "a statue"
+      },
+      {
+        "id": "lab",
+        "name": "Secret Lab",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Hidden lab where cruel experiments happen",
+        "architecture": "Tables, jars, circles on the floor",
+        "lighting": "Flickering bulbs",
+        "key_objects": [
+          "jar",
+          "table",
+          "circle"
+        ],
+        "landmark_hint": "a giant circle"
+      },
+      {
+        "id": "desert",
+        "name": "Desert Town",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "orange",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Dusty desert town with a fake prophet",
+        "architecture": "Adobe houses, church, square",
+        "lighting": "Harsh sun",
+        "key_objects": [
+          "church",
+          "well",
+          "stall"
+        ],
+        "landmark_hint": "a church"
+      },
+      {
+        "id": "train",
+        "name": "Steam Train",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Train carriage traveling across the country",
+        "architecture": "Seats, windows, luggage racks",
+        "lighting": "Moving sunlight",
+        "key_objects": [
+          "seat",
+          "window",
+          "bag"
+        ],
+        "landmark_hint": "a luggage rack"
+      },
+      {
+        "id": "fortress",
+        "name": "Northern Fortress",
+        "kind": "exterior",
+        "floor": "snow",
+        "walls": "gray",
+        "backdrop": "mountains",
+        "mood": "cool",
+        "visual_brief": "Snowy fortress guarding the northern border",
+        "architecture": "Thick walls, gates, cannons",
+        "lighting": "Cold white light",
+        "key_objects": [
+          "cannon",
+          "gate",
+          "flag"
+        ],
+        "landmark_hint": "a giant gate"
+      },
+      {
+        "id": "tunnel",
+        "name": "Underground Tunnels",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Tunnels under the capital hiding a dark plan",
+        "architecture": "Pipes, arches, circles",
+        "lighting": "Dim red glow",
+        "key_objects": [
+          "pipe",
+          "arch",
+          "pillar"
+        ],
+        "landmark_hint": "a dark arch"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Epic adventure about two brothers trying to fix a terrible mistake.",
+    "stakes": "Restoring their bodies and stopping a hidden plan to sacrifice a country.",
+    "humor": "Height jokes, slapstick and brotherly arguments.",
+    "pacing": "Mystery arcs building to a war-scale finale.",
+    "themes": [
+      "equal trade",
+      "family",
+      "sacrifice"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "forbidden_power",
+      "fit": "Breaking an alchemy taboo.",
+      "world_hook": "In this town, two brothers tried to bring their mom back with alchemy."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "The state alchemist exam.",
+      "world_hook": "In this town, a kid takes the military's hardest alchemy exam."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Hunting a chimera.",
+      "world_hook": "In this town, a lab's chimera escaped into the sewers."
+    }
+  ],
+  "threats": [
+    {
+      "id": "homunculus_t",
+      "kind": "artificial human",
+      "signature": "A smiling being that regenerates from any wound infiltrates the military.",
+      "beats_normal_powers_by": "It heals instantly and knows the country's secrets.",
+      "counter_hint": "Wearing it down until its stone runs out."
+    },
+    {
+      "id": "serial",
+      "kind": "alchemist hunter",
+      "signature": "A scarred man with a destruction arm kills state alchemists.",
+      "beats_normal_powers_by": "One touch destroys any alchemy or body.",
+      "counter_hint": "Understanding his grief and teaming up later."
+    },
+    {
+      "id": "chimera_threat",
+      "kind": "cruel scientist",
+      "signature": "An alchemist fuses people and animals to keep his license.",
+      "beats_normal_powers_by": "He hides behind laws and science.",
+      "counter_hint": "Exposing his crimes publicly."
+    },
+    {
+      "id": "plan",
+      "kind": "national plan",
+      "signature": "A secret plan turns the whole country into one giant circle.",
+      "beats_normal_powers_by": "The military itself is in on it.",
+      "counter_hint": "Allies from every region joining together."
+    },
+    {
+      "id": "stone_t",
+      "kind": "red stone",
+      "signature": "A false prophet uses a red stone to fake miracles.",
+      "beats_normal_powers_by": "It breaks normal alchemy rules.",
+      "counter_hint": "Revealing the trick to his followers."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Equal trade is always respected.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon alchemist titles.",
+      "No real war atrocities shown."
+    ],
+    "canon_characters": [
+      "Edward Elric",
+      "Alphonse Elric",
+      "Roy Mustang",
+      "Riza Hawkeye",
+      "Winry Rockbell",
+      "Scar the Ishvalan",
+      "Maes Hughes",
+      "Alex Louis Armstrong",
+      "Olivier Mira Armstrong",
+      "Izumi Curtis",
+      "Van Hohenheim",
+      "Ling Yao",
+      "Mei Chang",
+      "King Bradley",
+      "Shou Tucker",
+      "Solf J. Kimblee"
+    ],
+    "signature_moves": [
+      "Flame Alchemist",
+      "Gate of Truth",
+      "Ishvalan war",
+      "Promised Day",
+      "Fullmetal arm",
+      "Strong Arm Alchemist"
+    ],
+    "signature_combos": [
+      "A short blond boy with a metal arm and a giant armor brother",
+      "A colonel who snaps fire with gloves"
+    ],
+    "famous_lines": [
+      "A lesson without pain is meaningless"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the Promised Day reveals.",
+    "content_limits": [
+      "No gore.",
+      "No war atrocities shown."
+    ]
+  }
+}

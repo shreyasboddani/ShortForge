@@ -1,0 +1,732 @@
+{
+  "id": "tensura",
+  "title": "That Time I Got Reincarnated as a Slime",
+  "aliases": [
+    "Tensura",
+    "Tensei Shitara Slime Datta Ken",
+    "Reincarnated as a Slime"
+  ],
+  "subgenres": [
+    "isekai",
+    "slice_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "That Time I Got Reincarnated as a Slime light novel and anime, early arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, skills and rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Unique skills, naming and monster evolution",
+    "system_kind": "supernatural",
+    "source": "A man reborn as a slime gains unique skills that let him absorb and copy abilities; giving monsters names pours magic into them and makes them evolve into stronger forms.",
+    "acquisition": "Skills come from rebirth, deep desires or absorbing others; names are granted by stronger beings at a cost of magic.",
+    "awakening_age": null,
+    "visible_signature": "A cute blue slime glowing as goblins and wolves around it transform into tall warriors in a burst of light.",
+    "categories": [
+      {
+        "id": "predator",
+        "name": "Predator skill",
+        "description": "A unique skill that swallows things and copies their abilities and forms.",
+        "everyday_use": "A slime eats herbs and stores them to make healing potions for the village.",
+        "combat_use": "Absorbing enemy attacks and turning them into new skills.",
+        "visual": "A slime stretching wide and swallowing a fireball.",
+        "color": "blue",
+        "counters": [
+          "dragon"
+        ]
+      },
+      {
+        "id": "naming",
+        "name": "Naming",
+        "description": "Giving a monster a name, pouring magic into it so it evolves.",
+        "everyday_use": "A slime names a goblin elder, who wakes up taller and stronger the next day.",
+        "combat_use": "Creating powerful loyal allies overnight.",
+        "visual": "Golden light swirling around a kneeling monster.",
+        "color": "gold",
+        "counters": [
+          "orc"
+        ]
+      },
+      {
+        "id": "ogre",
+        "name": "Kijin warrior",
+        "description": "Evolved ogres with swords, fire and ninja skills.",
+        "everyday_use": "An oni girl sews clothes for everyone in town.",
+        "combat_use": "Black flames, shadow movement and swordsmanship.",
+        "visual": "Horned warriors in samurai clothes with fire.",
+        "color": "red",
+        "counters": [
+          "orc"
+        ]
+      },
+      {
+        "id": "wolf",
+        "name": "Tempest wolf",
+        "description": "Giant wolves who become loyal mounts and shadow travelers.",
+        "everyday_use": "A wolf naps in its master's shadow until called.",
+        "combat_use": "Lightning howls and speedy charges.",
+        "visual": "A huge black wolf with a horn crackling with lightning.",
+        "color": "cyan",
+        "counters": [
+          "ogre"
+        ]
+      },
+      {
+        "id": "orc",
+        "name": "Orc horde",
+        "description": "Huge hungry orc armies led by a lord who eats everything.",
+        "everyday_use": "Merchants warn of an orc horde moving through the forest.",
+        "combat_use": "Endless numbers and a lord who absorbs the fallen.",
+        "visual": "A sea of armored orcs led by a giant.",
+        "color": "black",
+        "counters": [
+          "wolf"
+        ]
+      },
+      {
+        "id": "dragon",
+        "name": "True dragon",
+        "description": "Ancient storm dragons who are almost unbeatable.",
+        "everyday_use": "A sealed dragon chats bored in a cave about manga.",
+        "combat_use": "Storms, thunder and huge destruction.",
+        "visual": "A giant dragon wrapped in storm clouds.",
+        "color": "violet",
+        "counters": [
+          "naming"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "low",
+        "label": "Low monster",
+        "meaning": "Unnamed basic creature.",
+        "order": 0
+      },
+      {
+        "id": "named",
+        "label": "Named monster",
+        "meaning": "Evolved through naming.",
+        "order": 1
+      },
+      {
+        "id": "lord",
+        "label": "Demon lord",
+        "meaning": "One of the world's rulers.",
+        "order": 2
+      },
+      {
+        "id": "dragon_t",
+        "label": "True dragon",
+        "meaning": "Ancient top power.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Naming drains the namer's magic and can knock them out.",
+      "Unique skills have specific limits and conditions.",
+      "Evolution makes monsters hungry and sleepy for days.",
+      "Absorbing too much changes the absorber's nature."
+    ],
+    "combat_logic": [
+      "Build a team of named monsters to win wars.",
+      "Absorb enemy skills, then use them back.",
+      "Diplomacy prevents more wars than fighting.",
+      "Use each race's specialty in a combined plan."
+    ],
+    "naming_pattern": "Named monsters get short Japanese-style names. Towns are named after founders. Never canon names.",
+    "rules": [
+      {
+        "id": "naming_rule",
+        "text": "Naming a monster pours magic into it and makes it evolve into a stronger form.",
+        "kind": "hard"
+      },
+      {
+        "id": "skills",
+        "text": "Unique skills are rare abilities born from strong wishes or reincarnation.",
+        "kind": "hard"
+      },
+      {
+        "id": "predator_rule",
+        "text": "Absorbing a creature or attack can copy its skills and shape.",
+        "kind": "hard"
+      },
+      {
+        "id": "demon_lords",
+        "text": "A council of demon lords rules over much of the monster world.",
+        "kind": "hard"
+      },
+      {
+        "id": "dragons",
+        "text": "True dragons are ancient storm beings who reshape lands.",
+        "kind": "hard"
+      },
+      {
+        "id": "evolution",
+        "text": "Monsters evolve after naming or harvest festivals of power.",
+        "kind": "hard"
+      },
+      {
+        "id": "nations",
+        "text": "Monster towns can become nations and make treaties with humans.",
+        "kind": "hard"
+      },
+      {
+        "id": "otherworlders",
+        "text": "People from other worlds arrive with special skills.",
+        "kind": "hard"
+      },
+      {
+        "id": "town_building",
+        "text": "Building roads, baths and food is as important as war.",
+        "kind": "soft"
+      },
+      {
+        "id": "wholesome",
+        "text": "Most monsters are friendly once understood.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "slime_t",
+        "term": "slime",
+        "meaning": "Gooey blob monster, usually weak",
+        "usage": "he's just a slime, how strong could he be",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "unique",
+        "term": "unique skill",
+        "meaning": "Rare personal ability",
+        "usage": "his unique skill copies everything",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "naming_t",
+        "term": "naming",
+        "meaning": "Giving a name to make a monster evolve",
+        "usage": "naming him wiped out my magic",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "evolve",
+        "term": "evolution",
+        "meaning": "Monster growing into a stronger form",
+        "usage": "the goblins went through evolution overnight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon_lord_t",
+        "term": "demon lord",
+        "meaning": "Ruler among monsters",
+        "usage": "a demon lord is coming to visit",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kijin",
+        "term": "kijin",
+        "meaning": "Evolved ogre warrior",
+        "usage": "the kijin swordsmen guard the gate",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "otherworlder",
+        "term": "otherworlder",
+        "meaning": "Person from another world",
+        "usage": "she's an otherworlder too",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "great_sage_t",
+        "term": "wisdom skill",
+        "meaning": "Skill that answers questions",
+        "usage": "my wisdom skill says run",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "magicules",
+        "term": "magicules",
+        "meaning": "Magic particles in the air",
+        "usage": "the magicules are thick here",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "seal",
+        "term": "seal",
+        "meaning": "Magic prison",
+        "usage": "the dragon is in a seal",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "treaty",
+        "term": "treaty",
+        "meaning": "Agreement between nations",
+        "usage": "we signed a treaty with the dwarves",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "orc_lord",
+        "term": "orc lord",
+        "meaning": "Giant leader of an orc horde",
+        "usage": "the orc lord eats everything",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "harvest",
+        "term": "harvest festival",
+        "meaning": "Event where a demon lord evolves",
+        "usage": "the harvest festival begins",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shadow",
+        "term": "shadow motion",
+        "meaning": "Moving through shadows",
+        "usage": "the wolf used shadow motion",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dwarf",
+        "term": "dwarf",
+        "meaning": "Crafty smith race",
+        "usage": "the dwarves forged our swords",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tempest",
+        "term": "Tempest",
+        "meaning": "Monster nation founded by the slime",
+        "usage": "welcome to Tempest",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, cute lines with bold monster designs.",
+    "shading": "Bright pastels and warm village tones.",
+    "lighting": "Sunny forests, cozy hot springs and storm-lit battles.",
+    "atmosphere": "Cheerful monster nation growing from a forest village.",
+    "palette": [
+      "slime blue",
+      "naming gold",
+      "kijin red",
+      "storm violet"
+    ],
+    "composition": [
+      "slime on a goblin's head",
+      "monster town festival",
+      "army of named monsters"
+    ],
+    "vfx_language": [
+      "naming light",
+      "absorption swirl",
+      "lightning howl"
+    ],
+    "signature_shapes": [
+      "round slime",
+      "oni horns",
+      "wolf horn"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "An aura shows a named monster's new power.",
+    "hero_power_colors": [
+      "blue",
+      "gold",
+      "red",
+      "cyan",
+      "green"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "pastel",
+      "warm",
+      "cool"
+    ],
+    "backdrops": [
+      "forest_mist",
+      "houses",
+      "hills",
+      "mountains"
+    ],
+    "floors": [
+      "grass",
+      "wood",
+      "stone",
+      "dirt"
+    ],
+    "walls": [
+      "wood",
+      "cream",
+      "green",
+      "red"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "wide",
+      "two",
+      "low"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "blue slime or slender blue-haired figure",
+      "tall red-haired oni with a sword",
+      "purple-haired oni with a giant blade"
+    ],
+    "wardrobe": [
+      {
+        "id": "oni",
+        "who": "Kijin",
+        "description": "Samurai-style kimono and hakama with armor",
+        "renderer_outfit": "scarf",
+        "target_outfit": "haori"
+      },
+      {
+        "id": "town",
+        "who": "Townsfolk",
+        "description": "Simple tunics and aprons",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "noble",
+        "who": "Demon lords",
+        "description": "Fancy coats and capes",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "adventurer",
+        "who": "Adventurers",
+        "description": "Leather armor and cloaks",
+        "renderer_outfit": "satchel",
+        "target_outfit": "armor_light"
+      }
+    ],
+    "hair_face": [
+      "blue hair",
+      "oni horns",
+      "golden eyes"
+    ],
+    "gear": [
+      {
+        "id": "sword",
+        "name": "katana",
+        "looks_like": "a katana",
+        "sculpt_hint": "curved blade"
+      },
+      {
+        "id": "mask",
+        "name": "mask",
+        "looks_like": "a white mask",
+        "sculpt_hint": "oval"
+      },
+      {
+        "id": "potion",
+        "name": "potion",
+        "looks_like": "a bottle",
+        "sculpt_hint": "small bottle"
+      }
+    ],
+    "species_traits": [
+      "goblins evolve into hobgoblins",
+      "slimes absorb"
+    ],
+    "faction_marks": [
+      "nation flag",
+      "demon lord crests"
+    ],
+    "oc_rules": [
+      "No reborn office worker as a blue slime.",
+      "No sealed storm dragon who loves manga.",
+      "OC nations get new names.",
+      "OC skills are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "great forest",
+      "dwarf kingdom",
+      "demon lord lands"
+    ],
+    "institutions": [
+      "monster nation",
+      "dwarf guilds",
+      "human kingdoms"
+    ],
+    "factions": [
+      "monster nation",
+      "demon lords",
+      "human church"
+    ],
+    "hierarchy": [
+      "true dragons",
+      "demon lords",
+      "named monsters",
+      "unnamed monsters"
+    ],
+    "everyday_life": [
+      "Goblins build wooden houses in the new monster town.",
+      "Monsters soak together in a big hot spring after work.",
+      "Dwarves forge tools and armor in busy smithies.",
+      "An oni girl cooks experimental meals for the leaders.",
+      "Wolves pull carts of lumber down forest roads.",
+      "Merchants from human towns visit the monster market.",
+      "Kids of many races play together in the square."
+    ],
+    "environments": [
+      {
+        "id": "town",
+        "name": "Monster Town",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "wood",
+        "backdrop": "houses",
+        "mood": "pastel",
+        "visual_brief": "Bustling town built by monsters",
+        "architecture": "Wooden houses, market, roads",
+        "lighting": "Sunny",
+        "key_objects": [
+          "stall",
+          "house",
+          "cart"
+        ],
+        "landmark_hint": "a market"
+      },
+      {
+        "id": "forest",
+        "name": "Great Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Huge forest full of monsters",
+        "architecture": "Tall trees, paths, caves",
+        "lighting": "Misty light",
+        "key_objects": [
+          "tree",
+          "cave",
+          "rock"
+        ],
+        "landmark_hint": "a cave"
+      },
+      {
+        "id": "cave",
+        "name": "Sealed Cave",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Glowing cave where a dragon was sealed",
+        "architecture": "Crystals, pools, tunnels",
+        "lighting": "Crystal glow",
+        "key_objects": [
+          "crystal",
+          "pool",
+          "rock"
+        ],
+        "landmark_hint": "a crystal"
+      },
+      {
+        "id": "spring",
+        "name": "Hot Spring",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "wood",
+        "backdrop": "mountains",
+        "mood": "warm",
+        "visual_brief": "Hot spring for relaxing monsters",
+        "architecture": "Rocks, steam, fences",
+        "lighting": "Evening glow",
+        "key_objects": [
+          "rock",
+          "steam",
+          "bucket"
+        ],
+        "landmark_hint": "a steaming pool"
+      },
+      {
+        "id": "dwarf_city",
+        "name": "Dwarf Kingdom",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Underground city of dwarves",
+        "architecture": "Forges, halls, stairs",
+        "lighting": "Forge glow",
+        "key_objects": [
+          "forge",
+          "anvil",
+          "hammer"
+        ],
+        "landmark_hint": "an anvil"
+      },
+      {
+        "id": "battlefield",
+        "name": "Wetlands",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "gray",
+        "backdrop": "hills",
+        "mood": "gloomy",
+        "visual_brief": "Wetlands where an orc horde attacks",
+        "architecture": "Marsh, reeds, hills",
+        "lighting": "Gloomy",
+        "key_objects": [
+          "reed",
+          "banner",
+          "spear"
+        ],
+        "landmark_hint": "a banner"
+      },
+      {
+        "id": "hall",
+        "name": "Council Hall",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Hall where leaders plan",
+        "architecture": "Round table, map, chairs",
+        "lighting": "Lamp light",
+        "key_objects": [
+          "table",
+          "map",
+          "chair"
+        ],
+        "landmark_hint": "a round table"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Cozy, upbeat isekai about building a peaceful monster nation.",
+    "stakes": "Protecting friends and the town from wars and greedy powers.",
+    "humor": "Monster antics, cooking disasters and the hero's dry inner voice.",
+    "pacing": "Town building between big battles and diplomacy.",
+    "themes": [
+      "coexistence",
+      "leadership",
+      "found family"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A weak slime becomes a ruler.",
+      "world_hook": "In this town, the cutest monster in the forest is secretly the strongest."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Protecting a monster town.",
+      "world_hook": "In this town, monsters and humans trade at the same market."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Former enemies join.",
+      "world_hook": "In this town, the ogres who attacked last month now run the guard."
+    }
+  ],
+  "threats": [
+    {
+      "id": "orc_t",
+      "kind": "orc horde",
+      "signature": "A starving orc horde led by an all-eating lord sweeps toward the town.",
+      "beats_normal_powers_by": "It absorbs fallen allies and keeps growing.",
+      "counter_hint": "Named monsters striking the lord together."
+    },
+    {
+      "id": "crusade",
+      "kind": "holy army",
+      "signature": "A church army attacks the monster nation as evil.",
+      "beats_normal_powers_by": "Barriers weaken monsters.",
+      "counter_hint": "Breaking the barrier and diplomacy."
+    },
+    {
+      "id": "demon_lord",
+      "kind": "scheming demon lord",
+      "signature": "A puppet-master lord plots against the town.",
+      "beats_normal_powers_by": "He manipulates other lords.",
+      "counter_hint": "Exposing him at the council."
+    },
+    {
+      "id": "hero_t",
+      "kind": "hero",
+      "signature": "A powerful human hero challenges the slime.",
+      "beats_normal_powers_by": "Skills made to fight monsters.",
+      "counter_hint": "Talking it out."
+    },
+    {
+      "id": "storm",
+      "kind": "storm dragon",
+      "signature": "A storm dragon breaks out of its seal.",
+      "beats_normal_powers_by": "Unstoppable power.",
+      "counter_hint": "Friendship and a deal."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Naming costs magic.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon nation names.",
+      "No fan service."
+    ],
+    "canon_characters": [
+      "Rimuru Tempest",
+      "Veldora Tempest",
+      "Shion",
+      "Benimaru",
+      "Shuna",
+      "Souei",
+      "Hakurou",
+      "Gobta",
+      "Ranga",
+      "Milim Nava",
+      "Shizue Izawa",
+      "Diablo the primordial",
+      "Geld the orc lord",
+      "Clayman",
+      "Gabiru",
+      "Treyni"
+    ],
+    "signature_moves": [
+      "Great Sage",
+      "Predator skill",
+      "Jura Tempest Federation",
+      "Beelzebuth",
+      "Raphael the wisdom king",
+      "Orc Disaster"
+    ],
+    "signature_combos": [
+      "A blue slime reborn from an office worker",
+      "A storm dragon who loves manga"
+    ],
+    "famous_lines": [
+      "Rimuru's slime body"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
+    "content_limits": [
+      "No gore.",
+      "No fan service."
+    ]
+  }
+}

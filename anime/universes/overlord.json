@@ -1,0 +1,730 @@
+{
+  "id": "overlord",
+  "title": "Overlord",
+  "aliases": [
+    "Obarodo"
+  ],
+  "subgenres": [
+    "isekai",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Overlord light novel and anime, first volumes",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, tiers and rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Tiered magic, game-born levels and loyal guardians",
+    "system_kind": "supernatural",
+    "source": "A game's top player wakes as his undead character in a real fantasy world where his game spells and level carry over; locals use the same tier magic but at far lower levels.",
+    "acquisition": "Natives learn magic tiers by study and talent; the guild's guardians were built by their creators and are fanatically loyal.",
+    "awakening_age": null,
+    "visible_signature": "A skeletal sorcerer in black robes raising a staff as huge stacked magic circles fill the sky.",
+    "categories": [
+      {
+        "id": "overlord_c",
+        "name": "Undead overlord",
+        "description": "A skeleton mage of overwhelming level who hides his nervous human mind behind a regal act.",
+        "everyday_use": "A skeleton king practices dramatic poses in a mirror before meeting his servants.",
+        "combat_use": "Super-tier spells that erase armies and instant death magic.",
+        "visual": "Glowing red eye lights in a skull and a giant floating clock circle.",
+        "color": "violet",
+        "counters": [
+          "knight"
+        ]
+      },
+      {
+        "id": "guardian",
+        "name": "Floor guardian",
+        "description": "Created servants guarding each floor of the great tomb, each with unique powers.",
+        "everyday_use": "A dark elf girl walks magical beasts through her jungle floor every morning.",
+        "combat_use": "Vampire lances, insect armies, ice halberds or demonic commands.",
+        "visual": "Monstrous servants kneeling in a perfect line before a throne.",
+        "color": "red",
+        "counters": [
+          "adventurer"
+        ]
+      },
+      {
+        "id": "adventurer",
+        "name": "Adventurer team",
+        "description": "Local heroes ranked by metal plates who take monster-hunting jobs.",
+        "everyday_use": "A copper-ranked team grabs a cheap job from the guild board.",
+        "combat_use": "Tier one to three spells, swords and teamwork.",
+        "visual": "Metal rank plates hanging from necks and simple armor.",
+        "color": "gold",
+        "counters": [
+          "monster"
+        ]
+      },
+      {
+        "id": "knight",
+        "name": "Kingdom warrior",
+        "description": "Strongest human warriors with martial arts that push them past limits.",
+        "everyday_use": "A captain trains village boys with a wooden sword.",
+        "combat_use": "Martial arts skills like hyper-speed and six-light slash.",
+        "visual": "A rugged man in plate armor with a glowing blade.",
+        "color": "white",
+        "counters": [
+          "monster"
+        ]
+      },
+      {
+        "id": "theocracy",
+        "name": "Theocracy hunter",
+        "description": "Holy soldiers who hunt non-humans to protect humanity.",
+        "everyday_use": "Priests hold long sermons in a white cathedral.",
+        "combat_use": "Divine magic, ancient items and hidden champions.",
+        "visual": "White and gold robes with holy symbols.",
+        "color": "blue",
+        "counters": [
+          "guardian"
+        ]
+      },
+      {
+        "id": "monster",
+        "name": "Non-human races",
+        "description": "Lizardmen, beastmen and demi-humans forming tribes and nations.",
+        "everyday_use": "Lizardmen farm fish in a swamp village.",
+        "combat_use": "Tribal warriors, claws and shamans.",
+        "visual": "Scaled warriors carrying spears.",
+        "color": "green",
+        "counters": [
+          "theocracy"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "copper",
+        "label": "Copper",
+        "meaning": "Lowest adventurer rank.",
+        "order": 0
+      },
+      {
+        "id": "mithril",
+        "label": "Mithril",
+        "meaning": "Elite adventurer.",
+        "order": 1
+      },
+      {
+        "id": "adamantite",
+        "label": "Adamantite",
+        "meaning": "Top human hero.",
+        "order": 2
+      },
+      {
+        "id": "level100",
+        "label": "Level 100",
+        "meaning": "Game-born power beyond the world.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Super-tier spells have long cooldowns and few daily uses.",
+      "Undead can't feel strong emotions; they're suppressed instantly.",
+      "Natives cap out far below game levels.",
+      "Using game items reveals the hero's true power to spies."
+    ],
+    "combat_logic": [
+      "Gather information before revealing strength.",
+      "Levels matter enormously; a gap of thirty is unbeatable.",
+      "Guardians obey orders exactly, even cruel ones.",
+      "Hide behind a cover identity to observe the world."
+    ],
+    "naming_pattern": "Guild servants have grand mythic names; locals use European-style names. Never canon names.",
+    "rules": [
+      {
+        "id": "tiers_rule",
+        "text": "Magic is ranked in tiers from zero to ten, with super-tier above that.",
+        "kind": "hard"
+      },
+      {
+        "id": "levels",
+        "text": "Game-born beings keep their levels, which dwarf almost every native.",
+        "kind": "hard"
+      },
+      {
+        "id": "loyalty",
+        "text": "Created guardians are absolutely loyal to their creators' leader.",
+        "kind": "hard"
+      },
+      {
+        "id": "undead",
+        "text": "Undead don't eat, sleep or tire, and their emotions are suppressed.",
+        "kind": "hard"
+      },
+      {
+        "id": "plates",
+        "text": "Adventurers are ranked by metal plates from copper to adamantite.",
+        "kind": "hard"
+      },
+      {
+        "id": "martial",
+        "text": "Warriors use martial arts skills to briefly exceed their limits.",
+        "kind": "hard"
+      },
+      {
+        "id": "items",
+        "text": "World-class items can break the normal rules of magic.",
+        "kind": "hard"
+      },
+      {
+        "id": "nations",
+        "text": "Kingdoms, empires and a theocracy compete while non-humans live in between.",
+        "kind": "hard"
+      },
+      {
+        "id": "misunderstand",
+        "text": "Servants misread the hero's casual words as genius plans.",
+        "kind": "soft"
+      },
+      {
+        "id": "villain_pov",
+        "text": "The story often follows the dark side as protagonists.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "tier",
+        "term": "tier",
+        "meaning": "Rank of a spell's power level",
+        "usage": "that's a tenth-tier spell, impossible",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guardian_t",
+        "term": "floor guardian",
+        "meaning": "Servant ruling one floor of the tomb",
+        "usage": "the floor guardians are assembling now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tomb",
+        "term": "great tomb",
+        "meaning": "Underground fortress of the guild",
+        "usage": "return to the great tomb at once",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "plate",
+        "term": "rank plate",
+        "meaning": "Metal tag showing adventurer rank",
+        "usage": "he only has a copper rank plate",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "martial_t",
+        "term": "martial art",
+        "meaning": "Warrior skill that breaks limits briefly",
+        "usage": "he activated three martial arts at once",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "super_tier",
+        "term": "super-tier",
+        "meaning": "Spell above all ten tiers",
+        "usage": "he's casting a super-tier spell",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "world_item",
+        "term": "world item",
+        "meaning": "Item that can break the world's rules",
+        "usage": "that's a world item, be careful",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "supreme",
+        "term": "supreme being",
+        "meaning": "Guardians' name for their creators",
+        "usage": "the supreme being has returned",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cover",
+        "term": "cover identity",
+        "meaning": "Disguise as a human adventurer",
+        "usage": "use your cover identity in town",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "suppress",
+        "term": "emotion suppression",
+        "meaning": "Undead trait calming strong feelings",
+        "usage": "emotion suppression kicked in again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "theocracy_t",
+        "term": "theocracy",
+        "meaning": "Holy nation hunting non-humans",
+        "usage": "the theocracy sent a hidden squad",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lizardmen",
+        "term": "lizardmen",
+        "meaning": "Swamp-dwelling reptile people",
+        "usage": "the lizardmen tribes united",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guild",
+        "term": "adventurer guild",
+        "meaning": "Office handing out monster jobs",
+        "usage": "the adventurer guild needs help",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "summon",
+        "term": "summon",
+        "meaning": "Calling a creature to fight",
+        "usage": "he summoned a death knight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "throne",
+        "term": "throne room",
+        "meaning": "Hall where the overlord meets servants",
+        "usage": "report to the throne room",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "nazarick",
+        "term": "Nazarick",
+        "meaning": "Name of the great tomb",
+        "usage": "for the glory of Nazarick",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean lines with ornate costume detail.",
+    "shading": "Dark, rich tones with gold accents.",
+    "lighting": "Candlelit throne rooms, sunny kingdoms and glowing spell circles.",
+    "atmosphere": "Medieval fantasy world being quietly conquered by an undead guild.",
+    "palette": [
+      "robe black",
+      "guardian red",
+      "royal gold",
+      "spell violet"
+    ],
+    "composition": [
+      "skeleton on a throne with kneeling guardians",
+      "adventurers in a guild hall",
+      "sky full of magic circles"
+    ],
+    "vfx_language": [
+      "stacked magic circles",
+      "death auras",
+      "glowing eye lights"
+    ],
+    "signature_shapes": [
+      "skull crown",
+      "guild staff",
+      "rank plate"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A dark aura shows game-born power far above local levels.",
+    "hero_power_colors": [
+      "violet",
+      "red",
+      "gold",
+      "white",
+      "blue"
+    ],
+    "crowd_color": "white",
+    "threat_color": "green",
+    "moods": [
+      "gloomy",
+      "warm",
+      "cool"
+    ],
+    "backdrops": [
+      "ruins",
+      "houses",
+      "hills",
+      "plaza"
+    ],
+    "floors": [
+      "stone",
+      "carpet",
+      "grass",
+      "dirt"
+    ],
+    "walls": [
+      "black",
+      "gold",
+      "purple",
+      "cream"
+    ],
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "tall skeleton in black robes",
+      "white-dressed woman with black wings",
+      "pale girl in a frilly gothic dress"
+    ],
+    "wardrobe": [
+      {
+        "id": "robe",
+        "who": "Overlord",
+        "description": "Black and gold robes with a jeweled collar",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "guardian_w",
+        "who": "Guardians",
+        "description": "Ornate armor, suits or gothic dresses",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "adventurer_w",
+        "who": "Adventurers",
+        "description": "Leather armor, cloaks and rank plates",
+        "renderer_outfit": "satchel",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "maid",
+        "who": "Maids",
+        "description": "Battle maid outfits with armor pieces",
+        "renderer_outfit": "overalls",
+        "target_outfit": "armor_light"
+      }
+    ],
+    "hair_face": [
+      "skull face with red lights",
+      "black wings and horns",
+      "silver hair"
+    ],
+    "gear": [
+      {
+        "id": "staff",
+        "name": "guild staff",
+        "looks_like": "a staff with snakes",
+        "sculpt_hint": "long rod, gems"
+      },
+      {
+        "id": "plate_g",
+        "name": "rank plate",
+        "looks_like": "a metal tag",
+        "sculpt_hint": "thin rectangle"
+      },
+      {
+        "id": "ring",
+        "name": "magic ring",
+        "looks_like": "a ring",
+        "sculpt_hint": "torus"
+      }
+    ],
+    "species_traits": [
+      "undead don't eat",
+      "lizardmen live in swamps"
+    ],
+    "faction_marks": [
+      "guild sigil",
+      "rank plates"
+    ],
+    "oc_rules": [
+      "No skeleton gamer stuck as his character.",
+      "No loyal guardians who misread every order.",
+      "OC tombs and guilds get new names.",
+      "OC spells use new tiers."
+    ]
+  },
+  "world": {
+    "regions": [
+      "great tomb",
+      "human kingdom",
+      "swamp lands"
+    ],
+    "institutions": [
+      "adventurer guild",
+      "royal court",
+      "theocracy"
+    ],
+    "factions": [
+      "guild servants",
+      "human nations",
+      "non-human tribes"
+    ],
+    "hierarchy": [
+      "overlord",
+      "guardians",
+      "servants",
+      "natives"
+    ],
+    "everyday_life": [
+      "Villagers harvest wheat while worrying about border raids.",
+      "Adventurers drink and swap stories in a noisy tavern.",
+      "Maids clean the tomb's endless marble halls each morning.",
+      "Merchants haul goods between cities on muddy roads.",
+      "Lizardmen fish in the swamp and teach kids to swim.",
+      "Nobles scheme over tea in the royal capital.",
+      "Kids sneak peeks at adventurers in the guild hall."
+    ],
+    "environments": [
+      {
+        "id": "throne",
+        "name": "Throne Room",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Grand throne room where guardians kneel to their master",
+        "architecture": "Throne, banners, pillars",
+        "lighting": "Candle and gold glow",
+        "key_objects": [
+          "throne",
+          "banner",
+          "pillar"
+        ],
+        "landmark_hint": "a giant throne"
+      },
+      {
+        "id": "guild_e",
+        "name": "Adventurer Guild",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Guild hall where adventurers take jobs",
+        "architecture": "Board, counter, tables",
+        "lighting": "Warm lamps",
+        "key_objects": [
+          "board",
+          "counter",
+          "table"
+        ],
+        "landmark_hint": "a job board"
+      },
+      {
+        "id": "village",
+        "name": "Border Village",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Small village raided by soldiers",
+        "architecture": "Huts, fences, fields",
+        "lighting": "Sunset",
+        "key_objects": [
+          "hut",
+          "fence",
+          "cart"
+        ],
+        "landmark_hint": "a cart"
+      },
+      {
+        "id": "swamp",
+        "name": "Lizardmen Swamp",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Swamp home of lizardmen tribes",
+        "architecture": "Huts on stilts, water",
+        "lighting": "Misty light",
+        "key_objects": [
+          "hut",
+          "reed",
+          "boat"
+        ],
+        "landmark_hint": "stilt huts"
+      },
+      {
+        "id": "capital",
+        "name": "Royal Capital",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Capital full of nobles and schemes",
+        "architecture": "Palace, plaza, market",
+        "lighting": "Sunny day",
+        "key_objects": [
+          "fountain",
+          "stall",
+          "palace"
+        ],
+        "landmark_hint": "a palace"
+      },
+      {
+        "id": "jungle",
+        "name": "Jungle Floor",
+        "kind": "interior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Indoor jungle floor ruled by dark elves",
+        "architecture": "Giant trees, vines, ruins",
+        "lighting": "Artificial sunlight",
+        "key_objects": [
+          "tree",
+          "vine",
+          "rock"
+        ],
+        "landmark_hint": "a great tree"
+      },
+      {
+        "id": "battlefield",
+        "name": "Open Battlefield",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "gray",
+        "backdrop": "hills",
+        "mood": "gloomy",
+        "visual_brief": "Plain where armies clash under a dark spell",
+        "architecture": "Fields, banners, hills",
+        "lighting": "Gloomy sky",
+        "key_objects": [
+          "banner",
+          "spear",
+          "horse"
+        ],
+        "landmark_hint": "an army banner"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Dark, deadpan fantasy where the 'hero' is a skeleton conquering the world by accident.",
+    "stakes": "Protecting the guild's home and quietly taking over nations.",
+    "humor": "Misunderstandings between a nervous boss and overeager servants.",
+    "pacing": "Slow scheming arcs, then overwhelming shows of power.",
+    "themes": [
+      "power and loneliness",
+      "loyalty",
+      "villain as protagonist"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "forbidden_power",
+      "fit": "Absurd power hidden in a weak world.",
+      "world_hook": "In this town, a skeleton in a robe arrived and nobody can match him."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "A secret identity.",
+      "world_hook": "In this town, the new black-armored adventurer is hiding something."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "Lizardmen fight back.",
+      "world_hook": "In this town, swamp tribes must unite against an army of undead."
+    }
+  ],
+  "threats": [
+    {
+      "id": "mind_control",
+      "kind": "world item",
+      "signature": "A hidden squad uses an ancient item to mind-control a guardian.",
+      "beats_normal_powers_by": "World items bypass every defense.",
+      "counter_hint": "Finding who owns it and outmaneuvering them."
+    },
+    {
+      "id": "strong_player",
+      "kind": "other player",
+      "signature": "Rumors say another game-born player is in the world.",
+      "beats_normal_powers_by": "Could match the hero's level.",
+      "counter_hint": "Intelligence gathering and caution."
+    },
+    {
+      "id": "thieves",
+      "kind": "criminal syndicate",
+      "signature": "A crime ring kidnaps servants from the capital.",
+      "beats_normal_powers_by": "Hidden across the city.",
+      "counter_hint": "Guardians hunt them all at once."
+    },
+    {
+      "id": "war",
+      "kind": "enemy army",
+      "signature": "Two nations' armies march toward the tomb.",
+      "beats_normal_powers_by": "Huge numbers.",
+      "counter_hint": "One super-tier spell."
+    },
+    {
+      "id": "dragon",
+      "kind": "ancient dragon lord",
+      "signature": "A dragon lord with old magic watches the newcomers.",
+      "beats_normal_powers_by": "Ancient magic outside the tiers.",
+      "counter_hint": "Diplomacy and preparation."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Levels and tiers are consistent.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon guild names.",
+      "No torture shown."
+    ],
+    "canon_characters": [
+      "Ainz Ooal Gown",
+      "Albedo the overseer",
+      "Shalltear Bloodfallen",
+      "Demiurge the archdevil",
+      "Cocytus the guardian",
+      "Aura Bella Fiora",
+      "Mare Bello Fiore",
+      "Sebas Tian",
+      "Pandora's Actor",
+      "Narberal Gamma",
+      "Princess Renner",
+      "Gazef Stronoff",
+      "Brain Unglaus",
+      "Clementine the assassin",
+      "Momon the adventurer",
+      "Entoma Vasilissa Zeta"
+    ],
+    "signature_moves": [
+      "Great Tomb of Nazarick",
+      "Momonga",
+      "YGGDRASIL",
+      "Floor Guardians",
+      "Supreme Beings",
+      "Pleiades maids"
+    ],
+    "signature_combos": [
+      "A skeleton king with red eye lights and kneeling guardians",
+      "A winged woman in white beside a throne"
+    ],
+    "famous_lines": [
+      "Ainz Ooal Gown is legend"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later volumes.",
+    "content_limits": [
+      "No gore.",
+      "No torture shown."
+    ]
+  }
+}

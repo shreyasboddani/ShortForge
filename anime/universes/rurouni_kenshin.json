@@ -1,0 +1,728 @@
+{
+  "id": "rurouni_kenshin",
+  "title": "Rurouni Kenshin",
+  "aliases": [
+    "Samurai X",
+    "Wandering Samurai"
+  ],
+  "subgenres": [
+    "shonen",
+    "martial_arts"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Rurouni Kenshin manga, Tokyo and Kyoto arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, styles and history before review."
+    }
+  ],
+  "power_system": {
+    "name": "Sword schools, god-speed technique and a vow never to kill",
+    "system_kind": "technique",
+    "source": "In early Meiji Japan, swords are banned but old warriors still carry the skills of rival schools; there is no magic, only training pushed to superhuman speed and perception.",
+    "acquisition": "Students learn from a master of a school, earning secret techniques one by one through years of practice.",
+    "awakening_age": null,
+    "visible_signature": "A small red-haired swordsman drawing a reverse blade so fast the air flashes, leaving a curved afterimage.",
+    "categories": [
+      {
+        "id": "godspeed",
+        "name": "God-speed school",
+        "description": "An ancient sword school built on reading the opponent's move and striking before they finish it.",
+        "everyday_use": "A wandering swordsman does laundry at a dojo and catches a falling bucket mid-air.",
+        "combat_use": "Nine-point strikes, leaping dragon slashes and a final draw faster than sight.",
+        "visual": "A blur of red hair and a silver arc that hits many places at once.",
+        "color": "red",
+        "counters": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "living_sword",
+        "name": "Living sword dojo",
+        "description": "A small school teaching the sword to protect people, not to kill them.",
+        "everyday_use": "A young instructor teaches village kids wooden-sword drills every morning.",
+        "combat_use": "Defensive blocks, disarming hits and the courage to stand between friends and blades.",
+        "visual": "Wooden practice swords and a dojo sign by the gate.",
+        "color": "white",
+        "counters": [
+          "brawler"
+        ]
+      },
+      {
+        "id": "thrust",
+        "name": "Fang thrust",
+        "description": "A police swordsman's one-handed charging stab with a cold, merciless rule.",
+        "everyday_use": "A tall policeman lights a cigarette as he walks his beat at night.",
+        "combat_use": "A charging thrust that adjusts mid-strike and can't be sidestepped easily.",
+        "visual": "A long blade held flat at shoulder level, ready to spring.",
+        "color": "blue",
+        "counters": [
+          "brawler"
+        ]
+      },
+      {
+        "id": "brawler",
+        "name": "Street brawler",
+        "description": "A fist fighter whose two-impact strike shatters stone.",
+        "everyday_use": "A brawler eats on credit at the beef pot shop and never pays.",
+        "combat_use": "Huge punches, iron endurance and a double-strike that destroys anything.",
+        "visual": "A spiky-haired man with a 'bad' kanji on his back throwing a punch.",
+        "color": "orange",
+        "counters": [
+          "godspeed"
+        ]
+      },
+      {
+        "id": "onmitsu",
+        "name": "Ninja spy",
+        "description": "Kyoto spies and ninjas using kunai, kicks and twin blades.",
+        "everyday_use": "A ninja girl runs an inn while secretly collecting rumors.",
+        "combat_use": "Hidden throws, acrobatics and dual short-sword flurries.",
+        "visual": "A dark-coated figure spinning twin blades.",
+        "color": "green",
+        "counters": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "burned",
+        "name": "Revolution survivor",
+        "description": "A burned former assassin who wants to seize the new country by force.",
+        "everyday_use": "Villagers whisper about a wrapped man taking over a mountain town.",
+        "combat_use": "Flaming sword techniques that ignite from grease in the blade.",
+        "visual": "Bandages, flames and a jagged saw-like sword.",
+        "color": "black",
+        "counters": [
+          "living_sword"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "student",
+        "label": "Student",
+        "meaning": "Learning basic forms.",
+        "order": 0
+      },
+      {
+        "id": "swordsman",
+        "label": "Swordsman",
+        "meaning": "Trained fighter.",
+        "order": 1
+      },
+      {
+        "id": "master",
+        "label": "Master",
+        "meaning": "Knows the school's secret moves.",
+        "order": 2
+      },
+      {
+        "id": "legend",
+        "label": "Legendary",
+        "meaning": "Feared across the country.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "God-speed moves strain a small body and cause damage with age.",
+      "Swords are illegal, so carrying one draws police attention.",
+      "The vow not to kill makes every fight harder to finish.",
+      "Secret techniques demand a lesson the student must learn about themselves first."
+    ],
+    "combat_logic": [
+      "Reading the opponent's next move matters more than strength.",
+      "A final secret technique needs the will to live, not just speed.",
+      "Reverse blades knock out instead of killing.",
+      "Old grudges from the war fuel most enemies."
+    ],
+    "naming_pattern": "Sword schools are named '<Style> <Element> School'. Techniques have poetic nature names. Never canon names.",
+    "rules": [
+      {
+        "id": "sword_ban",
+        "text": "A new law bans carrying swords in public, leaving warriors without a place.",
+        "kind": "hard"
+      },
+      {
+        "id": "vow",
+        "text": "The hero carries a reverse-blade sword and has vowed never to kill again.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic",
+        "text": "There is no magic; every power is training, speed and perception.",
+        "kind": "hard"
+      },
+      {
+        "id": "schools",
+        "text": "Each sword school guards its secret techniques and passes them master to student.",
+        "kind": "hard"
+      },
+      {
+        "id": "war",
+        "text": "A recent revolutionary war left assassins, soldiers and grudges everywhere.",
+        "kind": "hard"
+      },
+      {
+        "id": "police",
+        "text": "The new police hire old warriors to hunt dangerous former assassins.",
+        "kind": "hard"
+      },
+      {
+        "id": "modern",
+        "text": "Trains, guns and Western clothes are spreading fast through Japan.",
+        "kind": "hard"
+      },
+      {
+        "id": "atonement",
+        "text": "A former killer must atone through protecting others, not by dying.",
+        "kind": "hard"
+      },
+      {
+        "id": "oro",
+        "text": "The hero hides his strength behind a goofy, humble personality.",
+        "kind": "soft"
+      },
+      {
+        "id": "found_family",
+        "text": "A dojo full of misfits becomes a family.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "reverse_blade",
+        "term": "reverse blade",
+        "meaning": "Sword with the sharp edge on the inside",
+        "usage": "he only fights with a reverse blade",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dojo",
+        "term": "dojo",
+        "meaning": "School hall where martial arts are taught",
+        "usage": "the dojo needs more students",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wanderer",
+        "term": "wanderer",
+        "meaning": "Swordsman who drifts from town to town",
+        "usage": "I'm just a humble wanderer",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "secret",
+        "term": "secret technique",
+        "meaning": "Final move a school teaches only to heirs",
+        "usage": "he hasn't learned the secret technique yet",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "assassin",
+        "term": "assassin",
+        "meaning": "Killer hired during the revolution",
+        "usage": "he was the war's most feared assassin",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "meiji",
+        "term": "new era",
+        "meaning": "Period of peace and fast modernizing",
+        "usage": "in this new era, swords are banned",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "draw",
+        "term": "quick draw",
+        "meaning": "Striking straight from the sheath",
+        "usage": "his quick draw is faster than sight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ronin",
+        "term": "ronin",
+        "meaning": "Samurai with no master to serve",
+        "usage": "a ronin is causing trouble in town",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kunai",
+        "term": "kunai",
+        "meaning": "Throwing knife used by ninjas",
+        "usage": "she threw three kunai at once",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "beef_pot",
+        "term": "beef pot shop",
+        "meaning": "Popular restaurant where friends meet",
+        "usage": "let's eat at the beef pot shop",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sword_hunt",
+        "term": "sword hunt",
+        "meaning": "Police seizing illegal swords",
+        "usage": "there's a sword hunt in the market",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "master_t",
+        "term": "master",
+        "meaning": "Teacher who heads a school",
+        "usage": "go back and learn from your master",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "vow_t",
+        "term": "vow",
+        "meaning": "Promise never to take a life again",
+        "usage": "I won't break my vow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "two_strike",
+        "term": "double strike",
+        "meaning": "Two impacts in one punch that break stone",
+        "usage": "he finally mastered the double strike",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bandage",
+        "term": "bandaged man",
+        "meaning": "Burned warlord hidden in wrappings",
+        "usage": "the bandaged man took the village",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "battosai",
+        "term": "Battosai",
+        "meaning": "Feared nickname from the war",
+        "usage": "he was once called Battosai",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, expressive lines with dynamic sword arcs.",
+    "shading": "Warm historical tones and sharp action shadows.",
+    "lighting": "Sunny dojo courtyards, lantern-lit streets and fiery mountain forts.",
+    "atmosphere": "Changing Japan where old swordsmen meet trains, police and Western clothes.",
+    "palette": [
+      "kimono red",
+      "dojo wood",
+      "police blue",
+      "fire orange"
+    ],
+    "composition": [
+      "small swordsman with a cross scar",
+      "dojo friends at dinner",
+      "duel on a bridge at sunset"
+    ],
+    "vfx_language": [
+      "speed arcs",
+      "sparks",
+      "dust bursts"
+    ],
+    "signature_shapes": [
+      "cross scar",
+      "reverse blade",
+      "dojo sign"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "trail",
+    "mark_meaning": "Trails show sword speed in each school's color.",
+    "hero_power_colors": [
+      "red",
+      "white",
+      "blue",
+      "orange",
+      "green"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "warm",
+      "pastel",
+      "gloomy"
+    ],
+    "backdrops": [
+      "houses",
+      "mountains",
+      "forest_mist",
+      "plaza"
+    ],
+    "floors": [
+      "wood",
+      "dirt",
+      "stone",
+      "street"
+    ],
+    "walls": [
+      "wood",
+      "cream",
+      "brown",
+      "red"
+    ],
+    "cast_style": "slash",
+    "power_style": "sparks",
+    "camera_bias": [
+      "low",
+      "follow",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "small swordsman with long red hair",
+      "tall policeman with a cigarette",
+      "spiky-haired brawler with a white coat"
+    ],
+    "wardrobe": [
+      {
+        "id": "kimono_w",
+        "who": "Swordsmen",
+        "description": "Faded red kimono with gray hakama and sandals",
+        "renderer_outfit": "scarf",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "dojo_w",
+        "who": "Dojo teachers",
+        "description": "Practice kimono with tied sleeves and a ponytail",
+        "renderer_outfit": "overalls",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "police_w",
+        "who": "Police",
+        "description": "Dark Western police uniform with a sword at the hip",
+        "renderer_outfit": "striped",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "ninja",
+        "who": "Ninjas",
+        "description": "Dark fitted outfit with a long coat and blades",
+        "renderer_outfit": "hoodie",
+        "target_outfit": "combat_suit"
+      }
+    ],
+    "hair_face": [
+      "cross-shaped cheek scar",
+      "long red ponytail",
+      "spiky brown hair"
+    ],
+    "gear": [
+      {
+        "id": "sword_g",
+        "name": "reverse blade",
+        "looks_like": "a katana in a sheath",
+        "sculpt_hint": "curved blade, guard"
+      },
+      {
+        "id": "bokken",
+        "name": "wooden sword",
+        "looks_like": "a wooden sword",
+        "sculpt_hint": "curved stick"
+      },
+      {
+        "id": "kunai_g",
+        "name": "kunai",
+        "looks_like": "a throwing knife",
+        "sculpt_hint": "short blade, ring"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "school crests",
+      "police badges"
+    ],
+    "oc_rules": [
+      "No red-haired wanderer with a cross scar and reverse blade.",
+      "No 'bad' kanji brawler.",
+      "OC schools and techniques get new names.",
+      "OC villains have their own grudges."
+    ]
+  },
+  "world": {
+    "regions": [
+      "Tokyo streets",
+      "Kyoto",
+      "mountain villages"
+    ],
+    "institutions": [
+      "police",
+      "sword schools",
+      "government"
+    ],
+    "factions": [
+      "former revolutionaries",
+      "police",
+      "warlord's army"
+    ],
+    "hierarchy": [
+      "government",
+      "police captains",
+      "swordsmen",
+      "commoners"
+    ],
+    "everyday_life": [
+      "Kids practice wooden-sword drills in a dojo yard every morning.",
+      "Friends share a steaming pot of beef stew at a busy restaurant.",
+      "Police check strangers' belongings for banned swords at the bridge.",
+      "Rickshaws and new trains share the same busy streets.",
+      "Women hang laundry in the dojo yard while the hero sweeps.",
+      "Merchants sell Western goods like boots and pocket watches.",
+      "Villagers fish in a river beside a wooden bridge."
+    ],
+    "environments": [
+      {
+        "id": "dojo",
+        "name": "Small Dojo",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Small family dojo that becomes the heroes' home",
+        "architecture": "Wooden floor, sword rack, sliding doors",
+        "lighting": "Warm morning light",
+        "key_objects": [
+          "sword rack",
+          "sign",
+          "doors"
+        ],
+        "landmark_hint": "a sword rack"
+      },
+      {
+        "id": "street",
+        "name": "City Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "pastel",
+        "visual_brief": "Busy street mixing kimonos and Western coats",
+        "architecture": "Shops, rickshaws, gas lamps",
+        "lighting": "Sunny afternoon",
+        "key_objects": [
+          "rickshaw",
+          "lamp",
+          "sign"
+        ],
+        "landmark_hint": "a gas lamp"
+      },
+      {
+        "id": "restaurant",
+        "name": "Beef Pot Shop",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Crowded restaurant where friends eat hot pots",
+        "architecture": "Low tables, cushions, kitchen pass",
+        "lighting": "Warm lanterns",
+        "key_objects": [
+          "pot",
+          "table",
+          "cushion"
+        ],
+        "landmark_hint": "a steaming pot"
+      },
+      {
+        "id": "bridge",
+        "name": "River Bridge",
+        "kind": "exterior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Wooden bridge where a duel happens at sunset",
+        "architecture": "Wooden bridge, river, willows",
+        "lighting": "Orange sunset",
+        "key_objects": [
+          "rail",
+          "willow",
+          "river"
+        ],
+        "landmark_hint": "a willow tree"
+      },
+      {
+        "id": "fort",
+        "name": "Mountain Fortress",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Warlord's fortress hidden in the mountains",
+        "architecture": "Stone halls, torches, iron doors",
+        "lighting": "Firelight",
+        "key_objects": [
+          "torch",
+          "door",
+          "throne"
+        ],
+        "landmark_hint": "an iron door"
+      },
+      {
+        "id": "inn",
+        "name": "Kyoto Inn",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Inn that secretly hides a ninja network",
+        "architecture": "Tatami rooms, hallway, garden",
+        "lighting": "Paper lantern glow",
+        "key_objects": [
+          "lantern",
+          "tatami",
+          "scroll"
+        ],
+        "landmark_hint": "a garden pond"
+      },
+      {
+        "id": "forest",
+        "name": "Cedar Forest",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Misty forest where a master trains his student",
+        "architecture": "Tall cedars, cliffs, waterfall",
+        "lighting": "Misty morning",
+        "key_objects": [
+          "cedar",
+          "rock",
+          "waterfall"
+        ],
+        "landmark_hint": "a waterfall"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Warm samurai adventure about a former killer protecting people with a blade that can't kill.",
+    "stakes": "Friends' lives, the dojo, and atoning for a violent past.",
+    "humor": "The hero's goofy humility and dojo bickering.",
+    "pacing": "Episodic duels building to big arcs against warlords.",
+    "themes": [
+      "atonement",
+      "protecting others",
+      "a new era"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A gentle drifter hides a deadly past.",
+      "world_hook": "In this town, a smiling wanderer with a sword shows up at the dojo."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Learning the final technique.",
+      "world_hook": "In this town, the old master in the mountains only teaches once."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "A brawler becomes a best friend.",
+      "world_hook": "In this town, a street fighter for hire is sent to beat the new guy."
+    }
+  ],
+  "threats": [
+    {
+      "id": "warlord",
+      "kind": "burned warlord",
+      "signature": "A bandaged swordsman with a burning blade seizes a village to start a war.",
+      "beats_normal_powers_by": "His flame techniques and army overwhelm normal fighters.",
+      "counter_hint": "The final secret technique and friends holding the line."
+    },
+    {
+      "id": "hitman",
+      "kind": "hired swordsman",
+      "signature": "A killer for hire attacks the dojo to lure out the hero.",
+      "beats_normal_powers_by": "He has no rules and targets the hero's friends.",
+      "counter_hint": "Protecting everyone without breaking the vow."
+    },
+    {
+      "id": "police_t",
+      "kind": "ruthless policeman",
+      "signature": "A cold police swordsman tests whether the hero is still a killer.",
+      "beats_normal_powers_by": "His fang thrust and law badge.",
+      "counter_hint": "Fighting him without giving in to old instincts."
+    },
+    {
+      "id": "revenge",
+      "kind": "vengeful relative",
+      "signature": "A brother seeking revenge for a lost sister targets the hero's family.",
+      "beats_normal_powers_by": "Rage and a long-planned trap.",
+      "counter_hint": "Facing the past honestly."
+    },
+    {
+      "id": "smugglers",
+      "kind": "opium dealers",
+      "signature": "A dealer hires private soldiers and guns to rule the city.",
+      "beats_normal_powers_by": "Rifles and money.",
+      "counter_hint": "Speed and a team assault on the mansion."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "The hero never kills.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon technique names.",
+      "No real historical figures as villains."
+    ],
+    "canon_characters": [
+      "Kenshin Himura",
+      "Kaoru Kamiya",
+      "Sanosuke Sagara",
+      "Yahiko Myojin",
+      "Megumi Takani",
+      "Hajime Saito",
+      "Makoto Shishio",
+      "Aoshi Shinomori",
+      "Misao Makimachi",
+      "Enishi Yukishiro",
+      "Seijuro Hiko",
+      "Sojiro Seta",
+      "Tomoe Yukishiro",
+      "Jin-e Udo",
+      "Kanryu Takeda",
+      "Tsubame Sanjo"
+    ],
+    "signature_moves": [
+      "Hiten Mitsurugi",
+      "Kuzu Ryu Sen",
+      "Amakakeru Ryu no Hirameki",
+      "Gatotsu",
+      "Futae no Kiwami",
+      "Sakabato"
+    ],
+    "signature_combos": [
+      "A red-haired wanderer with a cross scar and reverse blade",
+      "A brawler with a 'bad' kanji on his back"
+    ],
+    "famous_lines": [
+      "Oro"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the Jinchu arc twist.",
+    "content_limits": [
+      "No gore.",
+      "No real historical villains."
+    ]
+  }
+}

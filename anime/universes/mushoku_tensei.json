@@ -1,0 +1,730 @@
+{
+  "id": "mushoku_tensei",
+  "title": "Mushoku Tensei: Jobless Reincarnation",
+  "aliases": [
+    "Mushoku Tensei",
+    "Jobless Reincarnation"
+  ],
+  "subgenres": [
+    "isekai"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Mushoku Tensei light novel and anime, childhood and journey arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, schools and rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Incantation-free magic, sword god schools and demon eyes",
+    "system_kind": "supernatural",
+    "source": "Magic comes from mana in the body and is shaped into attack, healing, summoning and barrier spells; most people chant, but a rare few cast silently. Sword fighters train in rival god schools.",
+    "acquisition": "Mana capacity grows by using magic young; sword skill is earned at dojos; demon eyes are born or gifted.",
+    "awakening_age": 3,
+    "visible_signature": "A small child raising a hand as a stone cannonball spins into shape without a word of chanting.",
+    "categories": [
+      {
+        "id": "silent",
+        "name": "Silent caster",
+        "description": "A mage who shapes spells without chanting, faster than any opponent expects.",
+        "everyday_use": "A boy makes a tiny stone figure for his sister without saying a word.",
+        "combat_use": "Rapid stone cannons, mud traps and fog with no warning.",
+        "visual": "A child's hand glowing as rocks spin into a bullet.",
+        "color": "blue",
+        "counters": [
+          "sword_god"
+        ]
+      },
+      {
+        "id": "sword_god",
+        "name": "Sword god school",
+        "description": "An offensive school focused on striking first with blinding speed.",
+        "everyday_use": "A tall swordswoman teaches a noble girl to swing faster each morning.",
+        "combat_use": "One perfect first strike that ends fights instantly.",
+        "visual": "A flash of steel and a cut appearing before the sound.",
+        "color": "red",
+        "counters": [
+          "water_god"
+        ]
+      },
+      {
+        "id": "water_god",
+        "name": "Water god school",
+        "description": "A defensive school countering every attack with a perfect reply.",
+        "everyday_use": "A calm master pours tea without spilling during an earthquake.",
+        "combat_use": "Turning any strike back on the attacker.",
+        "visual": "A flowing blade deflecting in smooth arcs.",
+        "color": "cyan",
+        "counters": [
+          "north_god"
+        ]
+      },
+      {
+        "id": "north_god",
+        "name": "North god school",
+        "description": "An unorthodox school of tricks, odd stances and surprises.",
+        "everyday_use": "A traveling fighter juggles knives to earn coins in markets.",
+        "combat_use": "Feints, thrown sand and acrobatic dirty tricks.",
+        "visual": "A crouching fighter with a strange grip.",
+        "color": "green",
+        "counters": [
+          "sword_god"
+        ]
+      },
+      {
+        "id": "demon_eye",
+        "name": "Demon eye",
+        "description": "A special eye that sees the future, mana or far distances.",
+        "everyday_use": "A girl sees a tray about to fall and catches it before it tips.",
+        "combat_use": "Seeing an attack a second before it happens.",
+        "visual": "One eye glowing with a colored ring.",
+        "color": "gold",
+        "counters": [
+          "silent"
+        ]
+      },
+      {
+        "id": "demon_race",
+        "name": "Demon races",
+        "description": "Long-lived peoples of the demon continent, feared by humans.",
+        "everyday_use": "A green-haired warrior babysits children in a wandering village.",
+        "combat_use": "Racial strength, spears and third-eye senses.",
+        "visual": "Tall warrior with a gem in his forehead holding a trident.",
+        "color": "violet",
+        "counters": [
+          "water_god"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "beginner",
+        "label": "Beginner",
+        "meaning": "Basic spells or stances.",
+        "order": 0
+      },
+      {
+        "id": "intermediate",
+        "label": "Intermediate",
+        "meaning": "Practicing a school.",
+        "order": 1
+      },
+      {
+        "id": "advanced",
+        "label": "Saint",
+        "meaning": "Recognized master level.",
+        "order": 2
+      },
+      {
+        "id": "king",
+        "label": "King or emperor",
+        "meaning": "Among the world's strongest.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Mana capacity stops growing after childhood.",
+      "Big spells drain mana and can leave the caster unconscious.",
+      "Demon eyes overload the brain when used too long.",
+      "Rival schools rarely teach their secrets to outsiders."
+    ],
+    "combat_logic": [
+      "Fast casting beats chanting mages at close range.",
+      "Swords beat mages who let fighters get too close.",
+      "Counter schools punish reckless attackers.",
+      "Knowledge of the future changes everything, but costs focus."
+    ],
+    "naming_pattern": "Spells are named by element and shape, like '<Element> <Shape>'. Families have long surnames. Never canon names.",
+    "rules": [
+      {
+        "id": "mana",
+        "text": "Mana capacity grows only with use during early childhood.",
+        "kind": "hard"
+      },
+      {
+        "id": "chant",
+        "text": "Most mages chant spells, but silent casting is rare and powerful.",
+        "kind": "hard"
+      },
+      {
+        "id": "schools",
+        "text": "Three main sword schools dominate: offense, defense and trickery.",
+        "kind": "hard"
+      },
+      {
+        "id": "disaster",
+        "text": "A mana disaster can teleport whole regions across the world.",
+        "kind": "hard"
+      },
+      {
+        "id": "continents",
+        "text": "The world has separate continents with distinct races and dangers.",
+        "kind": "hard"
+      },
+      {
+        "id": "ranks",
+        "text": "Magic and sword skill are ranked from beginner up to emperor or god.",
+        "kind": "hard"
+      },
+      {
+        "id": "demon_fear",
+        "text": "Some demon races are feared because of old wars and curses.",
+        "kind": "hard"
+      },
+      {
+        "id": "second_life",
+        "text": "The hero remembers his past life and tries to do better this time.",
+        "kind": "hard"
+      },
+      {
+        "id": "family",
+        "text": "Family scenes are central between journeys.",
+        "kind": "soft"
+      },
+      {
+        "id": "growth",
+        "text": "Characters age and change across years.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "mana_t",
+        "term": "mana",
+        "meaning": "Magic energy stored in the body",
+        "usage": "his mana capacity is enormous",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "chant_t",
+        "term": "chant",
+        "meaning": "Spoken words shaping a spell",
+        "usage": "she skipped the chant completely",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "silent_t",
+        "term": "silent casting",
+        "meaning": "Casting a spell with no words",
+        "usage": "silent casting is almost unheard of",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "saint",
+        "term": "saint rank",
+        "meaning": "Master-level title in a school",
+        "usage": "she reached saint rank at fifteen",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "stone_cannon",
+        "term": "stone bullet",
+        "meaning": "Spinning rock shot like a cannon",
+        "usage": "one stone bullet broke the wall",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon_eye_t",
+        "term": "demon eye",
+        "meaning": "Special eye with a magic sense",
+        "usage": "my demon eye sees one second ahead",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "teleport",
+        "term": "teleport disaster",
+        "meaning": "Mana storm scattering people far away",
+        "usage": "the teleport disaster split our family",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tutor",
+        "term": "tutor",
+        "meaning": "Teacher hired for a child",
+        "usage": "my tutor taught me water magic",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "adventurer",
+        "term": "adventurer",
+        "meaning": "Traveler taking paid jobs",
+        "usage": "we registered as adventurers",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guild_t",
+        "term": "guild",
+        "meaning": "Office handing out adventurer jobs",
+        "usage": "the guild has a rescue job",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon_continent",
+        "term": "demon continent",
+        "meaning": "Dangerous land of demon races",
+        "usage": "we're stuck on the demon continent",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "academy",
+        "term": "magic academy",
+        "meaning": "School for advanced mages",
+        "usage": "she enrolled in the magic academy",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "school_t",
+        "term": "school",
+        "meaning": "Sword style with its own rules",
+        "usage": "which school do you follow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "god_t",
+        "term": "god rank",
+        "meaning": "Highest title in a school",
+        "usage": "only one person holds god rank",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "healing",
+        "term": "healing magic",
+        "meaning": "Spells that close wounds",
+        "usage": "use healing magic on his arm",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fittoa",
+        "term": "Fittoa",
+        "meaning": "Region where the hero grew up",
+        "usage": "back home in Fittoa",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Soft, detailed lines with lush backgrounds.",
+    "shading": "Painterly natural light.",
+    "lighting": "Sunny fields, firelit camps and glowing spell light.",
+    "atmosphere": "Wide, lived-in fantasy world where a family grows over years.",
+    "palette": [
+      "spell blue",
+      "field green",
+      "sword red",
+      "demon violet"
+    ],
+    "composition": [
+      "child casting in a sunny meadow",
+      "three travelers by a campfire",
+      "swordswoman training a girl"
+    ],
+    "vfx_language": [
+      "spinning stones",
+      "glowing eyes",
+      "fog spells"
+    ],
+    "signature_shapes": [
+      "mage staff",
+      "demon eye ring",
+      "trident"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "An aura shows mana flow and its element color.",
+    "hero_power_colors": [
+      "blue",
+      "red",
+      "cyan",
+      "green",
+      "gold"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "pastel",
+      "warm",
+      "cool"
+    ],
+    "backdrops": [
+      "hills",
+      "forest_mist",
+      "houses",
+      "mountains"
+    ],
+    "floors": [
+      "grass",
+      "dirt",
+      "stone",
+      "wood"
+    ],
+    "walls": [
+      "cream",
+      "brown",
+      "green",
+      "blue"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "wide",
+      "two",
+      "follow"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "small boy with a staff",
+      "red-haired noble girl with a sword",
+      "tall green-haired warrior with a trident"
+    ],
+    "wardrobe": [
+      {
+        "id": "mage_w",
+        "who": "Mages",
+        "description": "Long robe, hood and a staff with a gem",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "noble_w",
+        "who": "Nobles",
+        "description": "Embroidered coats and tailored dresses",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "traveler",
+        "who": "Adventurers",
+        "description": "Leather armor, travel cloaks and boots",
+        "renderer_outfit": "satchel",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "villager",
+        "who": "Villagers",
+        "description": "Simple tunics and aprons",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "long red hair",
+      "green hair",
+      "pointed elf ears"
+    ],
+    "gear": [
+      {
+        "id": "staff",
+        "name": "staff",
+        "looks_like": "a staff with a gem",
+        "sculpt_hint": "long rod, gem"
+      },
+      {
+        "id": "trident",
+        "name": "trident",
+        "looks_like": "a white trident",
+        "sculpt_hint": "pole, three prongs"
+      },
+      {
+        "id": "sword",
+        "name": "sword",
+        "looks_like": "a sword",
+        "sculpt_hint": "long blade"
+      }
+    ],
+    "species_traits": [
+      "demon races live long",
+      "beast folk have ears"
+    ],
+    "faction_marks": [
+      "school crests",
+      "noble crests"
+    ],
+    "oc_rules": [
+      "No boy reborn who casts silently and adores his tutor.",
+      "No green-haired trident warrior escort.",
+      "OC continents and schools are new.",
+      "OC families get new names."
+    ]
+  },
+  "world": {
+    "regions": [
+      "central continent",
+      "demon continent",
+      "holy country"
+    ],
+    "institutions": [
+      "adventurer guild",
+      "magic academy",
+      "sword schools"
+    ],
+    "factions": [
+      "human kingdoms",
+      "demon races",
+      "beast folk"
+    ],
+    "hierarchy": [
+      "kings",
+      "nobles",
+      "adventurers",
+      "villagers"
+    ],
+    "everyday_life": [
+      "A family eats stew together in a small country house.",
+      "Kids watch a tutor demonstrate water spells by a river.",
+      "Adventurers trade rumors in a border-town tavern.",
+      "Farmers harvest wheat in rolling golden fields.",
+      "Students study spell theory in academy libraries.",
+      "Beast folk villagers fish in a forest river.",
+      "Travelers sell furs at a busy demon continent market."
+    ],
+    "environments": [
+      {
+        "id": "home",
+        "name": "Country House",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy family home where a boy learns magic",
+        "architecture": "Dining table, fireplace, stairs",
+        "lighting": "Warm hearth",
+        "key_objects": [
+          "table",
+          "fireplace",
+          "book"
+        ],
+        "landmark_hint": "a fireplace"
+      },
+      {
+        "id": "field",
+        "name": "Meadow",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Sunny meadow for magic practice",
+        "architecture": "Hills, tree, stream",
+        "lighting": "Bright sun",
+        "key_objects": [
+          "tree",
+          "stream",
+          "rock"
+        ],
+        "landmark_hint": "a lone tree"
+      },
+      {
+        "id": "town",
+        "name": "Border Town",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "brown",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Town where adventurers gather",
+        "architecture": "Inns, guild, market",
+        "lighting": "Golden afternoon",
+        "key_objects": [
+          "stall",
+          "sign",
+          "cart"
+        ],
+        "landmark_hint": "a guild sign"
+      },
+      {
+        "id": "demon_land",
+        "name": "Demon Continent",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "purple",
+        "backdrop": "canyon",
+        "mood": "cool",
+        "visual_brief": "Harsh rocky land full of monsters",
+        "architecture": "Rocky plains, ravines",
+        "lighting": "Pale light",
+        "key_objects": [
+          "rock",
+          "bone",
+          "ravine"
+        ],
+        "landmark_hint": "a ravine"
+      },
+      {
+        "id": "academy",
+        "name": "Magic Academy",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Big academy full of students",
+        "architecture": "Classrooms, library, halls",
+        "lighting": "Window light",
+        "key_objects": [
+          "desk",
+          "book",
+          "board"
+        ],
+        "landmark_hint": "a library"
+      },
+      {
+        "id": "camp",
+        "name": "Campfire",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "warm",
+        "visual_brief": "Night camp on a long journey",
+        "architecture": "Fire, tents, logs",
+        "lighting": "Firelight",
+        "key_objects": [
+          "fire",
+          "tent",
+          "log"
+        ],
+        "landmark_hint": "a campfire"
+      },
+      {
+        "id": "dojo",
+        "name": "Sword Dojo",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Dojo of a famous sword school",
+        "architecture": "Wooden floor, racks",
+        "lighting": "Morning light",
+        "key_objects": [
+          "rack",
+          "bokken",
+          "banner"
+        ],
+        "landmark_hint": "a weapon rack"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Long, grounded fantasy life story about getting a second chance and growing up.",
+    "stakes": "Reuniting family, surviving journeys and becoming a better person.",
+    "humor": "Awkward hero moments and family warmth.",
+    "pacing": "Slow-life chapters broken by big disasters and duels.",
+    "themes": [
+      "second chances",
+      "family",
+      "growing up"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "mentor_debt",
+      "fit": "A tutor changes a child's life.",
+      "world_hook": "In this town, a traveling mage tutors a toddler who already reads books."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "A feared escort protects kids.",
+      "world_hook": "In this town, the scariest-looking warrior is the kindest babysitter."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "Academy test.",
+      "world_hook": "In this town, the magic academy's entry test is a duel."
+    }
+  ],
+  "threats": [
+    {
+      "id": "disaster",
+      "kind": "teleport disaster",
+      "signature": "A mana storm scatters a whole region's people across the world.",
+      "beats_normal_powers_by": "No spell can stop it.",
+      "counter_hint": "A long journey home and finding family."
+    },
+    {
+      "id": "dragon_god",
+      "kind": "unbeatable swordsman",
+      "signature": "A cursed man of terrifying strength blocks the road.",
+      "beats_normal_powers_by": "He masters every school.",
+      "counter_hint": "Avoiding the fight or a clever deal."
+    },
+    {
+      "id": "god_voice",
+      "kind": "mysterious guide",
+      "signature": "A smiling voice in dreams gives advice that may be a trap.",
+      "beats_normal_powers_by": "He sees the future.",
+      "counter_hint": "Questioning his motives."
+    },
+    {
+      "id": "labyrinth",
+      "kind": "deep labyrinth",
+      "signature": "A deadly labyrinth traps a parent deep inside.",
+      "beats_normal_powers_by": "Traps and monsters everywhere.",
+      "counter_hint": "A full party and patience."
+    },
+    {
+      "id": "bandits",
+      "kind": "bandits",
+      "signature": "Bandits kidnap a noble girl for ransom.",
+      "beats_normal_powers_by": "Numbers in the dark.",
+      "counter_hint": "Silent spells and swift rescue."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Mana rules are consistent.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No sexual content.",
+      "No canon school names."
+    ],
+    "canon_characters": [
+      "Rudeus Greyrat",
+      "Roxy Migurdia",
+      "Sylphiette",
+      "Eris Boreas Greyrat",
+      "Ruijerd Superdia",
+      "Paul Greyrat",
+      "Zenith Greyrat",
+      "Ghislaine Dedoldia",
+      "Orsted",
+      "Hitogami",
+      "Badigadi",
+      "Kishirika Kishirisu",
+      "Norn Greyrat",
+      "Aisha Greyrat",
+      "Zanoba Shirone",
+      "Cliff Grimoire"
+    ],
+    "signature_moves": [
+      "Displacement Incident",
+      "Superd tribe",
+      "Sword God Style",
+      "Water God Style",
+      "North God Style",
+      "Ranoa Magic Academy"
+    ],
+    "signature_combos": [
+      "A boy who casts silently and a blue-haired tutor",
+      "A red-haired noble girl training with a swordswoman"
+    ],
+    "famous_lines": [
+      "Rudeus Greyrat starts over"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
+    "content_limits": [
+      "No gore.",
+      "No sexual content."
+    ]
+  }
+}

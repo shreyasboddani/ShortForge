@@ -1,0 +1,730 @@
+{
+  "id": "konosuba",
+  "title": "KonoSuba: God's Blessing on This Wonderful World!",
+  "aliases": [
+    "Konosuba",
+    "Kono Subarashii Sekai ni Shukufuku wo"
+  ],
+  "subgenres": [
+    "isekai",
+    "slice_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "KonoSuba light novel and anime, first seasons",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and class details before review."
+    }
+  ],
+  "power_system": {
+    "name": "Adventurer cards, class skills and point-bought magic",
+    "system_kind": "supernatural",
+    "source": "Adventurers register at the guild and get a card showing stats; they earn skill points by leveling up and spend them on class skills, from steal to giant explosions.",
+    "acquisition": "Anyone can register; classes depend on stats, and skills can be learned from other people by watching them.",
+    "awakening_age": null,
+    "visible_signature": "Glowing adventurer cards, a magic circle swelling into a mushroom-cloud explosion, and a goddess crying in the background.",
+    "categories": [
+      {
+        "id": "adventurer",
+        "name": "Basic adventurer",
+        "description": "The weakest class, but able to learn any skill from anyone who shows it.",
+        "everyday_use": "A lazy shut-in collects cabbages flying through town for cash.",
+        "combat_use": "Steal, ambush, snipe and creative low-level tricks that beat stronger foes.",
+        "visual": "A boy in a green cape stealing an enemy's weapon mid-swing.",
+        "color": "green",
+        "counters": [
+          "mage"
+        ]
+      },
+      {
+        "id": "mage",
+        "name": "Explosion mage",
+        "description": "A mage who learned only one giant spell and collapses after casting it once.",
+        "everyday_use": "A girl blows up an empty field every day for practice and must be carried home.",
+        "combat_use": "A single massive blast that wipes out a castle or boss.",
+        "visual": "Layered red circles then a huge fireball explosion.",
+        "color": "red",
+        "counters": [
+          "undead"
+        ]
+      },
+      {
+        "id": "priest",
+        "name": "Arch priest",
+        "description": "A powerful healer with holy magic who is also terribly unlucky and silly.",
+        "everyday_use": "A goddess turns water into cheap drinks and spends all her money.",
+        "combat_use": "Full heals, resurrection and purifying undead.",
+        "visual": "A blue-haired girl with a staff and holy light.",
+        "color": "cyan",
+        "counters": [
+          "undead"
+        ]
+      },
+      {
+        "id": "crusader",
+        "name": "Crusader",
+        "description": "A sturdy tank who can't hit anything but loves taking damage.",
+        "everyday_use": "A noble girl volunteers to be dragged around by monsters.",
+        "combat_use": "Absorbing blows to protect the party.",
+        "visual": "Shining armor and a sword that always misses.",
+        "color": "gold",
+        "counters": [
+          "general"
+        ]
+      },
+      {
+        "id": "undead",
+        "name": "Undead and liches",
+        "description": "Lich shopkeepers, ghosts and dullahans with odd personalities.",
+        "everyday_use": "A lich runs a magic item shop and sells useless goods.",
+        "combat_use": "Cold spells, energy drain and curses.",
+        "visual": "Pale figures with glowing eyes and cold mist.",
+        "color": "violet",
+        "counters": [
+          "crusader"
+        ]
+      },
+      {
+        "id": "general",
+        "name": "Demon general",
+        "description": "High-ranking demons who attack the beginner town for odd reasons.",
+        "everyday_use": "A demon general complains about noise near his castle.",
+        "combat_use": "Curses, armies and dark magic.",
+        "visual": "Dark armor, horns and a cape.",
+        "color": "black",
+        "counters": [
+          "adventurer"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "beginner",
+        "label": "Beginner",
+        "meaning": "New adventurer.",
+        "order": 0
+      },
+      {
+        "id": "mid",
+        "label": "Mid-level",
+        "meaning": "Can take real quests.",
+        "order": 1
+      },
+      {
+        "id": "high",
+        "label": "High-level",
+        "meaning": "Strong adventurer.",
+        "order": 2
+      },
+      {
+        "id": "hero",
+        "label": "Hero",
+        "meaning": "Defeated generals.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "One-spell mages faint after casting and must be carried home.",
+      "Skill points are limited, so a bad pick wastes a whole build.",
+      "Debt from property damage piles up faster than quest rewards.",
+      "Some high-level skills embarrass the user in front of everyone."
+    ],
+    "combat_logic": [
+      "Weak classes win with tricks and timing, not raw power.",
+      "Let the tank hold the boss, then blast it from far away.",
+      "Bad luck turns every careful plan into chaos, so plan for it.",
+      "Each teammate has a fatal flaw that the plan must work around."
+    ],
+    "naming_pattern": "Characters have odd fantasy names; spells are dramatic chants. Never canon names.",
+    "rules": [
+      {
+        "id": "guild",
+        "text": "Adventurers register at the guild, get a stat card and pick quests from the board.",
+        "kind": "hard"
+      },
+      {
+        "id": "skill_points",
+        "text": "Leveling up gives skill points to spend on class skills.",
+        "kind": "hard"
+      },
+      {
+        "id": "learn",
+        "text": "Basic adventurers can learn any skill by seeing it and paying points.",
+        "kind": "hard"
+      },
+      {
+        "id": "resurrection",
+        "text": "High priests can revive the dead once, if the body is mostly intact.",
+        "kind": "hard"
+      },
+      {
+        "id": "generals",
+        "text": "The demon king's generals each guard a barrier around his castle.",
+        "kind": "hard"
+      },
+      {
+        "id": "vegetables",
+        "text": "Vegetables fly in season, and catching them pays well.",
+        "kind": "hard"
+      },
+      {
+        "id": "debt",
+        "text": "Damage caused during quests must be paid back to the city.",
+        "kind": "hard"
+      },
+      {
+        "id": "reincarnation",
+        "text": "People who die in Japan can be sent to this world by a goddess.",
+        "kind": "hard"
+      },
+      {
+        "id": "chaos",
+        "text": "Every plan goes wrong in the funniest way.",
+        "kind": "soft"
+      },
+      {
+        "id": "parody",
+        "text": "Fantasy tropes are mocked lovingly.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "card",
+        "term": "adventurer card",
+        "meaning": "Card that shows stats, class and skills",
+        "usage": "check your adventurer card before choosing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guild_t",
+        "term": "guild",
+        "meaning": "Office handing out quests and reward money",
+        "usage": "the guild posted a new quest this morning",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "quest",
+        "term": "quest",
+        "meaning": "Paid mission pinned to the guild board",
+        "usage": "let's take an easy quest for once",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "skill_t",
+        "term": "skill",
+        "meaning": "Ability bought with earned skill points",
+        "usage": "I spent all my points on a new skill",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "steal_t",
+        "term": "steal skill",
+        "meaning": "Skill that snatches one random item",
+        "usage": "my steal skill grabbed his sword again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "explosion_t",
+        "term": "explosion spell",
+        "meaning": "One giant blast spell",
+        "usage": "one explosion spell a day",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "arch",
+        "term": "arch priest",
+        "meaning": "Top-tier holy healer",
+        "usage": "our arch priest is useless",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lich_t",
+        "term": "lich",
+        "meaning": "Undead mage",
+        "usage": "the shop owner is a lich",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "general_t",
+        "term": "demon general",
+        "meaning": "Commander of the demon king",
+        "usage": "a demon general is in the castle",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cabbage",
+        "term": "flying cabbage",
+        "meaning": "Vegetable that flies in season",
+        "usage": "catch the flying cabbages",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bounty",
+        "term": "bounty",
+        "meaning": "Reward for a monster",
+        "usage": "there's a bounty on the toad",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "stat",
+        "term": "stats",
+        "meaning": "Numbers measuring strength, luck and magic",
+        "usage": "your luck stat is ridiculously high",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "class",
+        "term": "class",
+        "meaning": "Adventurer role chosen from your stats",
+        "usage": "choose your class wisely, you only get one",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "debt_t",
+        "term": "debt",
+        "meaning": "Money owed for damage",
+        "usage": "we're in debt again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "goddess",
+        "term": "goddess",
+        "meaning": "Divine being guiding the dead",
+        "usage": "I'm a goddess, worship me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "axel",
+        "term": "Axel",
+        "meaning": "Starting town for beginners",
+        "usage": "back to Axel",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Bouncy, comedic lines with exaggerated faces.",
+    "shading": "Bright pastels and warm tavern tones.",
+    "lighting": "Sunny fields, cozy guild halls and explosive flashes.",
+    "atmosphere": "Fantasy beginner town full of misfit adventurers and silly disasters.",
+    "palette": [
+      "explosion red",
+      "goddess cyan",
+      "cape green",
+      "armor gold"
+    ],
+    "composition": [
+      "party arguing at a guild table",
+      "mage collapsing after a blast",
+      "goddess crying"
+    ],
+    "vfx_language": [
+      "explosion clouds",
+      "holy light",
+      "steal sparkles"
+    ],
+    "signature_shapes": [
+      "adventurer card",
+      "witch hat",
+      "goddess staff"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels pop up with stats or comic captions.",
+    "hero_power_colors": [
+      "green",
+      "red",
+      "cyan",
+      "gold",
+      "violet"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "pastel",
+      "warm",
+      "neon"
+    ],
+    "backdrops": [
+      "houses",
+      "hills",
+      "forest_mist",
+      "plaza"
+    ],
+    "floors": [
+      "grass",
+      "stone",
+      "wood",
+      "dirt"
+    ],
+    "walls": [
+      "cream",
+      "wood",
+      "brown",
+      "blue"
+    ],
+    "cast_style": "orb",
+    "power_style": "flare",
+    "camera_bias": [
+      "two",
+      "wide",
+      "low"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "boy in a green cape",
+      "girl in a witch hat with an eyepatch",
+      "blonde knight in armor"
+    ],
+    "wardrobe": [
+      {
+        "id": "cape_w",
+        "who": "Adventurers",
+        "description": "Green cape over a tracksuit and boots",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "witch",
+        "who": "Mages",
+        "description": "Red dress, black cape, witch hat and eyepatch",
+        "renderer_outfit": "striped",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "armor_w",
+        "who": "Knights",
+        "description": "Shining plate armor with a blue skirt",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "priest_w",
+        "who": "Priests",
+        "description": "Blue robe with white sleeves and a staff",
+        "renderer_outfit": "satchel",
+        "target_outfit": "robe_cape"
+      }
+    ],
+    "hair_face": [
+      "blue hair in a loop",
+      "eyepatch",
+      "smug grin"
+    ],
+    "gear": [
+      {
+        "id": "card_g",
+        "name": "adventurer card",
+        "looks_like": "a small card",
+        "sculpt_hint": "thin rectangle"
+      },
+      {
+        "id": "staff",
+        "name": "staff",
+        "looks_like": "a staff",
+        "sculpt_hint": "long rod, orb"
+      },
+      {
+        "id": "hat",
+        "name": "witch hat",
+        "looks_like": "a pointed hat",
+        "sculpt_hint": "cone, brim"
+      }
+    ],
+    "species_traits": [
+      "crimson-eyed mage clan"
+    ],
+    "faction_marks": [
+      "guild badges",
+      "cult symbols"
+    ],
+    "oc_rules": [
+      "No lazy boy reborn with a useless goddess.",
+      "No one-spell explosion mage with an eyepatch.",
+      "OC towns and spells are new.",
+      "OC party flaws are different."
+    ]
+  },
+  "world": {
+    "regions": [
+      "beginner town",
+      "demon castle",
+      "crimson village"
+    ],
+    "institutions": [
+      "adventurer guild",
+      "church",
+      "nobility"
+    ],
+    "factions": [
+      "adventurers",
+      "demon army",
+      "cults"
+    ],
+    "hierarchy": [
+      "king",
+      "nobles",
+      "adventurers",
+      "villagers"
+    ],
+    "everyday_life": [
+      "Adventurers wait in line at the guild to accept quests.",
+      "A lich sells useless magic items in her small shop.",
+      "Farmers chase flying vegetables in the fields.",
+      "Party members argue over money at dinner.",
+      "A mage blows up a field every morning.",
+      "Kids play heroes in the town square.",
+      "Shopkeepers chase broke adventurers for unpaid bills."
+    ],
+    "environments": [
+      {
+        "id": "guild",
+        "name": "Adventurer Guild",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Busy guild hall full of noisy adventurers",
+        "architecture": "Tables, quest board, counter",
+        "lighting": "Warm lamps",
+        "key_objects": [
+          "board",
+          "table",
+          "mug"
+        ],
+        "landmark_hint": "a quest board"
+      },
+      {
+        "id": "town",
+        "name": "Beginner Town",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "pastel",
+        "visual_brief": "Cozy town for new adventurers",
+        "architecture": "Shops, fountain, gate",
+        "lighting": "Sunny day",
+        "key_objects": [
+          "fountain",
+          "stall",
+          "gate"
+        ],
+        "landmark_hint": "a town gate"
+      },
+      {
+        "id": "field",
+        "name": "Open Field",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Field where giant toads attack",
+        "architecture": "Rolling grass, rocks",
+        "lighting": "Bright sky",
+        "key_objects": [
+          "rock",
+          "grass",
+          "toad"
+        ],
+        "landmark_hint": "a big rock"
+      },
+      {
+        "id": "mansion",
+        "name": "Haunted Mansion",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Mansion the party moves into",
+        "architecture": "Hallways, fireplace, stairs",
+        "lighting": "Candlelight",
+        "key_objects": [
+          "fireplace",
+          "sofa",
+          "doll"
+        ],
+        "landmark_hint": "a fireplace"
+      },
+      {
+        "id": "castle",
+        "name": "Demon Castle",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "mountains",
+        "mood": "gloomy",
+        "visual_brief": "Castle of a demon general",
+        "architecture": "Towers, walls, gate",
+        "lighting": "Stormy",
+        "key_objects": [
+          "tower",
+          "gate",
+          "banner"
+        ],
+        "landmark_hint": "a tower"
+      },
+      {
+        "id": "shop",
+        "name": "Magic Shop",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "purple",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Shop run by a kind lich",
+        "architecture": "Shelves, potions, counter",
+        "lighting": "Soft glow",
+        "key_objects": [
+          "shelf",
+          "potion",
+          "counter"
+        ],
+        "landmark_hint": "a potion shelf"
+      },
+      {
+        "id": "village",
+        "name": "Crimson Village",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "red",
+        "backdrop": "forest_mist",
+        "mood": "warm",
+        "visual_brief": "Village of dramatic mages",
+        "architecture": "Huts, statue, school",
+        "lighting": "Sunset",
+        "key_objects": [
+          "statue",
+          "hut",
+          "sign"
+        ],
+        "landmark_hint": "a statue"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Silly, chaotic fantasy comedy about a dysfunctional adventurer party.",
+    "stakes": "Paying debts and accidentally beating demon generals.",
+    "humor": "Everything goes wrong, party flaws and parody.",
+    "pacing": "Gag-heavy episodes with surprise big battles.",
+    "themes": [
+      "friendship through chaos",
+      "embracing flaws",
+      "comedy over heroics"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "The weakest class wins.",
+      "world_hook": "In this town, the lowest-level adventurer keeps beating generals by accident."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "A silly hunt.",
+      "world_hook": "In this town, giant toads eat adventurers every spring."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "One giant spell.",
+      "world_hook": "In this town, a mage can only cast one spell a day."
+    }
+  ],
+  "threats": [
+    {
+      "id": "general_t",
+      "kind": "demon general",
+      "signature": "A headless knight curses the party after a mage keeps blasting his castle.",
+      "beats_normal_powers_by": "High-level curses and undead army.",
+      "counter_hint": "Flooding him with holy water."
+    },
+    {
+      "id": "toad",
+      "kind": "giant toad",
+      "signature": "Giant toads swallow adventurers whole in spring.",
+      "beats_normal_powers_by": "Huge mouths and resistance to hits.",
+      "counter_hint": "Explosion spell from far away."
+    },
+    {
+      "id": "fortress",
+      "kind": "walking fortress",
+      "signature": "A giant spider-like fortress walks toward town.",
+      "beats_normal_powers_by": "A magic barrier blocks attacks.",
+      "counter_hint": "Breaking the barrier with holy magic, then exploding it."
+    },
+    {
+      "id": "debt_threat",
+      "kind": "huge debt",
+      "signature": "The party owes the city a fortune after a mistake.",
+      "beats_normal_powers_by": "Money can't be fought.",
+      "counter_hint": "Selling inventions from the old world."
+    },
+    {
+      "id": "cult",
+      "kind": "pushy cult",
+      "signature": "A cult of the goddess annoys everyone in a resort town.",
+      "beats_normal_powers_by": "They are everywhere.",
+      "counter_hint": "Running away."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Plans always go wrong.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon spell names.",
+      "No fan service."
+    ],
+    "canon_characters": [
+      "Kazuma Satou",
+      "Aqua the goddess",
+      "Megumin",
+      "Lalatina Dustiness Ford",
+      "Wiz the lich",
+      "Vanir",
+      "Yunyun",
+      "Eris the goddess",
+      "Mitsurugi Kyouya",
+      "Beldia the Dullahan",
+      "Sylvia",
+      "Cecily",
+      "Komekko",
+      "Chomusuke",
+      "Wolbach",
+      "Hans the Deadly Poison Slime"
+    ],
+    "signature_moves": [
+      "Megumin explosion",
+      "Kazuma steal",
+      "Axis Cult",
+      "Crimson Demon Clan",
+      "Destroyer fortress",
+      "Axel town"
+    ],
+    "signature_combos": [
+      "A lazy boy in a green cape with a crying goddess",
+      "A one-spell mage with an eyepatch"
+    ],
+    "famous_lines": [
+      "Megumin's daily explosion"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "No spoilers.",
+    "content_limits": [
+      "No gore.",
+      "No fan service."
+    ]
+  }
+}

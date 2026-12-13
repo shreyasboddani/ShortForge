@@ -484,6 +484,25 @@
     "file_sha": "f1bfb9270077faf86f13f1d8c314d65aa3e48f71f9c1943d3bf29a2870a0f417"
   },
   {
+    "id": "fullmetal_alchemist",
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "aliases": [
+      "Fullmetal Alchemist",
+      "FMA",
+      "FMAB",
+      "Hagane no Renkinjutsushi"
+    ],
+    "subgenres": [
+      "shonen",
+      "dark_fantasy"
+    ],
+    "system_kind": "technique",
+    "system_name": "Alchemy circles, equal trade and forbidden transmutation",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "4185743512be723efd0c6f077b62aec679fbc390b4a76711aae65cda4753c624"
+  },
+  {
     "id": "future_diary",
     "title": "Future Diary",
     "aliases": [
@@ -629,6 +648,23 @@
     "file_sha": "d591c87b5d51556265b4de3c92ddebecde02a93afba7a35643593f3f580336dd"
   },
   {
+    "id": "konosuba",
+    "title": "KonoSuba: God's Blessing on This Wonderful World!",
+    "aliases": [
+      "Konosuba",
+      "Kono Subarashii Sekai ni Shukufuku wo"
+    ],
+    "subgenres": [
+      "isekai",
+      "slice_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Adventurer cards, class skills and point-bought magic",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "09f074e6d91a799fb8e516d42987aa8b63c3448bd43f655cce88608e9bd8f898"
+  },
+  {
     "id": "kuroko",
     "title": "Kuroko's Basketball",
     "aliases": [
@@ -768,6 +804,22 @@
     "file_sha": "938d11e9a5c0024c893677ab26e3a4c827f70df9be773e138fb6e6758a5eb32a"
   },
   {
+    "id": "mushoku_tensei",
+    "title": "Mushoku Tensei: Jobless Reincarnation",
+    "aliases": [
+      "Mushoku Tensei",
+      "Jobless Reincarnation"
+    ],
+    "subgenres": [
+      "isekai"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Incantation-free magic, sword god schools and demon eyes",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "7d67c11f365ef0d3a1ffa0af0fcdbdd1e7928c0aa4042cd713f8365f4845df5d"
+  },
+  {
     "id": "my_hero_academia",
     "title": "My Hero Academia",
     "aliases": [
@@ -849,6 +901,22 @@
     "file_sha": "9515827c0e865fc135b2705408f5091ea52beb6fc5324d8ce38f9987ce9416b4"
   },
   {
+    "id": "overlord",
+    "title": "Overlord",
+    "aliases": [
+      "Obarodo"
+    ],
+    "subgenres": [
+      "isekai",
+      "dark_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Tiered magic, game-born levels and loyal guardians",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "07df6c9ababad5bd83b1ca998bdc7f07c1f392bb7896232e1d6e42c18e97de8c"
+  },
+  {
     "id": "pokemon",
     "title": "Pokemon",
     "aliases": [
@@ -927,6 +995,23 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "77ba6d3ccc35b0ab836ba2d163b433c8b03659241a11b4deaa8708541f1ecd1e"
+  },
+  {
+    "id": "rurouni_kenshin",
+    "title": "Rurouni Kenshin",
+    "aliases": [
+      "Samurai X",
+      "Wandering Samurai"
+    ],
+    "subgenres": [
+      "shonen",
+      "martial_arts"
+    ],
+    "system_kind": "technique",
+    "system_name": "Sword schools, god-speed technique and a vow never to kill",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "b59c286d14db3ce1ff939a67358ba93ea40094dce4f2b744116b7c827e342ed0"
   },
   {
     "id": "sailor_moon",
@@ -1066,6 +1151,24 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "009f8d0a70b6b8970092cf87f058a7af06de2370e4bf00e43e76edb15dfc4e9a"
+  },
+  {
+    "id": "tensura",
+    "title": "That Time I Got Reincarnated as a Slime",
+    "aliases": [
+      "Tensura",
+      "Tensei Shitara Slime Datta Ken",
+      "Reincarnated as a Slime"
+    ],
+    "subgenres": [
+      "isekai",
+      "slice_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Unique skills, naming and monster evolution",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "3103c01c57e8fcfc3f6b4dd1874f66481e19020b04562d03bb09a91fbfb46ea7"
   },
   {
     "id": "apothecary_diaries",
