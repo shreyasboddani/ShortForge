@@ -1,0 +1,827 @@
+{
+ "id": "demon_slayer",
+ "title": "Demon Slayer: Kimetsu no Yaiba",
+ "aliases": [
+  "Kimetsu no Yaiba",
+  "KnY",
+  "Demon Slayer"
+ ],
+ "subgenres": [
+  "shonen",
+  "dark_fantasy"
+ ],
+ "status": "reviewed",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "version": 1,
+ "sources": [
+  {
+   "title": "TV anime episode 4",
+   "url": "https://demonslayer-anime.com/risshihen/story/04.html",
+   "note": "Final Selection duration and objective.",
+   "kind": "official"
+  },
+  {
+   "title": "TV anime episode 14",
+   "url": "https://demonslayer-anime.com/risshihen/story/14.html",
+   "note": "House with a wisteria family crest.",
+   "kind": "official"
+  },
+  {
+   "title": "TV anime episode 25",
+   "url": "https://demonslayer-anime.com/risshihen/story/25.html",
+   "note": "Training to sustain Total Concentration.",
+   "kind": "official"
+  },
+  {
+   "title": "Official character guide",
+   "url": "https://demonslayer-anime.com/infinitycastle/character/",
+   "note": "Messenger birds, ranks, breathing styles and role distinctions.",
+   "kind": "official"
+  },
+  {
+   "title": "Koyoharu Gotouge, manga volume 2, chapter 8",
+   "url": "",
+   "note": "Graduates and rank system. Rank order cross-checked with the chapter summary.",
+   "kind": "primary"
+  },
+  {
+   "title": "Koyoharu Gotouge, manga volume 17, bonus note on Murata",
+   "url": "",
+   "note": "Elemental imagery is stylistic. Keep human techniques physical.",
+   "kind": "primary"
+  },
+  {
+   "title": "Kimetsu no Yaiba Wiki, Chapter 8",
+   "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Chapter_8",
+   "note": "Ten ordinary ranks.",
+   "kind": "wiki"
+  }
+ ],
+ "power_system": {
+  "name": "Total Concentration Breathing and Blood Demon Arts",
+  "system_kind": "technique",
+  "source": "Humans gain stamina and focus through training. A demon may manifest an individual supernatural art.",
+  "acquisition": "A cultivator trains candidates. Survive seven days on Mount Fujikasane to enter the Corps.",
+  "awakening_age": null,
+  "visible_signature": "Elemental streaks trace a trained movement. No actual water or flame appears.",
+  "categories": [
+   {
+    "id": "water",
+    "name": "Water Breathing",
+    "description": "Flowing, adaptive timing.",
+    "everyday_use": "A runner delivers tea without spilling a drop.",
+    "combat_use": "Weave through a flood of false doors.",
+    "visual": "Blue curling waves.",
+    "color": "blue",
+    "counters": []
+   },
+   {
+    "id": "flame",
+    "name": "Flame Breathing",
+    "description": "Decisive forward momentum.",
+    "everyday_use": "A porter lifts a sagging awning.",
+    "combat_use": "Cross the threshold before it closes.",
+    "visual": "Orange flame trails.",
+    "color": "orange",
+    "counters": []
+   },
+   {
+    "id": "thunder",
+    "name": "Thunder Breathing",
+    "description": "Brief, explosive speed.",
+    "everyday_use": "A courier catches a rolling basket.",
+    "combat_use": "Reach the bell before the echo fades.",
+    "visual": "Yellow zigzag bolts.",
+    "color": "yellow",
+    "counters": []
+   },
+   {
+    "id": "wind",
+    "name": "Wind Breathing",
+    "description": "Unpredictable changes of direction.",
+    "everyday_use": "A climber skips across loose stones.",
+    "combat_use": "Lead a pursuing shadow away from a crowd.",
+    "visual": "Green spirals.",
+    "color": "green",
+    "counters": []
+   },
+   {
+    "id": "stone",
+    "name": "Stone Breathing",
+    "description": "Steady, grounded movement.",
+    "everyday_use": "A porter steadies a cart on a slope.",
+    "combat_use": "Keep a shelter door open against a surge.",
+    "visual": "Pale stone fragments.",
+    "color": "white",
+    "counters": []
+   },
+   {
+    "id": "derivative",
+    "name": "Derivative style",
+    "description": "An original branch of a learned style.",
+    "everyday_use": "A flower seller paces a steep climb.",
+    "combat_use": "Repeat a familiar rhythm with an unexpected pause.",
+    "visual": "Pink petal streaks.",
+    "color": "pink",
+    "counters": []
+   }
+  ],
+  "tiers": [
+   {
+    "id": "mizunoto",
+    "label": "Mizunoto",
+    "meaning": "Entry rank after Final Selection.",
+    "order": 0
+   },
+   {
+    "id": "mizunoe",
+    "label": "Mizunoe",
+    "meaning": "Ordinary Corps rank 2 of ten, counting up from entry.",
+    "order": 1
+   },
+   {
+    "id": "kanoto",
+    "label": "Kanoto",
+    "meaning": "Ordinary Corps rank 3 of ten, counting up from entry.",
+    "order": 2
+   },
+   {
+    "id": "kanoe",
+    "label": "Kanoe",
+    "meaning": "Ordinary Corps rank 4 of ten, counting up from entry.",
+    "order": 3
+   },
+   {
+    "id": "tsuchinoto",
+    "label": "Tsuchinoto",
+    "meaning": "Ordinary Corps rank 5 of ten, counting up from entry.",
+    "order": 4
+   },
+   {
+    "id": "tsuchinoe",
+    "label": "Tsuchinoe",
+    "meaning": "Ordinary Corps rank 6 of ten, counting up from entry.",
+    "order": 5
+   },
+   {
+    "id": "hinoto",
+    "label": "Hinoto",
+    "meaning": "Ordinary Corps rank 7 of ten, counting up from entry.",
+    "order": 6
+   },
+   {
+    "id": "hinoe",
+    "label": "Hinoe",
+    "meaning": "Ordinary Corps rank 8 of ten, counting up from entry.",
+    "order": 7
+   },
+   {
+    "id": "kinoto",
+    "label": "Kinoto",
+    "meaning": "Ordinary Corps rank 9 of ten, counting up from entry.",
+    "order": 8
+   },
+   {
+    "id": "kinoe",
+    "label": "Kinoe",
+    "meaning": "Highest ordinary rank.",
+    "order": 9
+   },
+   {
+    "id": "hashira",
+    "label": "Hashira",
+    "meaning": "Elite position beyond the ordinary ten ranks.",
+    "order": 10
+   }
+  ],
+  "costs_limits": [
+   "Forms cost stamina.",
+   "Human wounds need recovery.",
+   "Sustained concentration requires practice.",
+   "The art cannot conjure literal elements."
+  ],
+  "combat_logic": [
+   "Keep civilians safe until direct sunlight.",
+   "An ordinary demon can recover rapidly.",
+   "A Blood Demon Art needs a consistent tell.",
+   "A wisteria crest signals shelter, not a magical shield."
+  ],
+  "naming_pattern": "<Style> Breathing, <Ordinal> Form: <Form Name>",
+  "rules": [
+   {
+    "id": "neck_or_sun",
+    "text": "Direct sunlight is dangerous to every ordinary demon in this story.",
+    "kind": "hard"
+   },
+   {
+    "id": "regenerate",
+    "text": "Ordinary demons recover far faster than humans.",
+    "kind": "hard"
+   },
+   {
+    "id": "night_only",
+    "text": "Use nighttime or covered space for a demon encounter.",
+    "kind": "hard"
+   },
+   {
+    "id": "eat_humans",
+    "text": "A demon that feeds on people can gain strength.",
+    "kind": "soft"
+   },
+   {
+    "id": "blood_art",
+    "text": "Keep each original demon’s Blood Demon Art consistent.",
+    "kind": "hard"
+   },
+   {
+    "id": "breathing_human",
+    "text": "Breathing assists movement and never summons an element.",
+    "kind": "hard"
+   },
+   {
+    "id": "blade_color",
+    "text": "A change of colour cannot give a slayer a new power.",
+    "kind": "hard"
+   },
+   {
+    "id": "wisteria",
+    "text": "Blooming wisteria deters ordinary demons.",
+    "kind": "hard"
+   },
+   {
+    "id": "crows",
+    "text": "A messenger crow normally delivers assignments.",
+    "kind": "soft"
+   },
+   {
+    "id": "unofficial",
+    "text": "The Corps lacks government recognition.",
+    "kind": "hard"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "corps",
+    "term": "Corps",
+    "meaning": "Independent organization that opposes demons.",
+    "usage": "The Corps sent me.",
+    "canon_proper_noun": true
+   },
+   {
+    "id": "kasugai",
+    "term": "Kasugai Crow",
+    "meaning": "A messenger bird assigned to a Corps member.",
+    "usage": "My Kasugai Crow is late.",
+    "canon_proper_noun": true
+   },
+   {
+    "id": "breathing",
+    "term": "Total Concentration Breathing",
+    "meaning": "The breathing method behind every style.",
+    "usage": "breathe, focus",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "form",
+    "term": "form",
+    "meaning": "A numbered technique of a style.",
+    "usage": "Third Form",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "final_selection",
+    "term": "Final Selection",
+    "meaning": "Seven days on a demon-filled mountain to join the Corps.",
+    "usage": "I survived Final Selection",
+    "canon_proper_noun": true
+   },
+   {
+    "id": "hashira",
+    "term": "Hashira",
+    "meaning": "The elite pillars of the Corps.",
+    "usage": "one day, a Hashira",
+    "canon_proper_noun": true
+   },
+   {
+    "id": "blood_demon_art",
+    "term": "Blood Demon Art",
+    "meaning": "A demon's unique supernatural ability.",
+    "usage": "its Blood Demon Art",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "wisteria",
+    "term": "wisteria",
+    "meaning": "Purple flowers that demons cannot stand.",
+    "usage": "the wisteria gate",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "crow",
+    "term": "messenger crow",
+    "meaning": "A talking crow that delivers orders.",
+    "usage": "my crow screamed",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "kakushi",
+    "term": "Kakushi",
+    "meaning": "Corps support crew who clean up after fights.",
+    "usage": "the Kakushi came",
+    "canon_proper_noun": true
+   },
+   {
+    "id": "training_gourd",
+    "term": "training gourd",
+    "meaning": "A gourd used in rehabilitation practice.",
+    "usage": "I kept the training gourd.",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "uniform",
+    "term": "Corps uniform",
+    "meaning": "Distinctive dark clothing worn on assignment.",
+    "usage": "I tore my Corps uniform.",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "haori",
+    "term": "haori",
+    "meaning": "A patterned jacket worn over the uniform.",
+    "usage": "my grandmother's haori",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "cultivator",
+    "term": "cultivator",
+    "meaning": "A trainer who prepares candidates for Final Selection.",
+    "usage": "My cultivator made me try again.",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "lower_rank",
+    "term": "Lower Rank",
+    "meaning": "Part of an elite demon hierarchy, beyond ordinary demons.",
+    "usage": "Even a Lower Rank scares us.",
+    "canon_proper_noun": true
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Clean, crisp outlines over painterly backgrounds.",
+  "shading": "Soft painterly shading; high-contrast night scenes.",
+  "lighting": "Deep blue nights, warm lantern pools, explosive bright style effects.",
+  "atmosphere": "Taisho-era Japan: wooden villages, shrines, bamboo forests, misty mountains, early trains and gas lamps.",
+  "palette": [
+   "midnight blue",
+   "lantern orange",
+   "wisteria purple",
+   "blood red",
+   "snow white"
+  ],
+  "composition": [
+   "silhouette against the moon",
+   "low angle at a threshold",
+   "insert on a dropped lantern"
+  ],
+  "vfx_language": [
+   "woodblock waves marking the rhythm of movement",
+   "demon eyes glowing",
+   "wisteria petals drifting"
+  ],
+  "signature_shapes": [
+   "mist between pines",
+   "offset seams on a haori",
+   "wisteria trellis"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "Viewer-only breathing cues. Red marks a demon. Nobody in the scene can touch the effects.",
+  "hero_power_colors": [
+   "blue",
+   "orange",
+   "yellow",
+   "green",
+   "white",
+   "pink",
+   "violet",
+   "cyan"
+  ],
+  "crowd_color": "gold",
+  "threat_color": "red",
+  "moods": [
+   "gloomy",
+   "cool",
+   "warm"
+  ],
+  "backdrops": [
+   "mountains",
+   "trees",
+   "forest_mist",
+   "houses",
+   "hills"
+  ],
+  "floors": [
+   "wood",
+   "dirt",
+   "stone",
+   "snow",
+   "grass"
+  ],
+  "walls": [
+   "wood",
+   "cream",
+   "black",
+   "brown"
+  ],
+  "cast_style": "slash",
+  "power_style": "flare",
+  "camera_bias": [
+   "low",
+   "insert",
+   "follow"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "slim trainee in a patterned haori",
+   "towering demon with elongated shadow",
+   "masked support worker"
+  ],
+  "wardrobe": [
+   {
+    "id": "slayer",
+    "who": "Demon Slayer Corps",
+    "description": "Black high-collar uniform, white wraps on the calves, personal patterned haori.",
+    "renderer_outfit": "varsity",
+    "target_outfit": "haori"
+   },
+   {
+    "id": "villager",
+    "who": "Taisho villagers",
+    "description": "Simple kimono, apron, straw sandals.",
+    "renderer_outfit": "striped",
+    "target_outfit": "kimono"
+   },
+   {
+    "id": "city",
+    "who": "Town folk",
+    "description": "Western coats and hats mixed with kimono.",
+    "renderer_outfit": "satchel",
+    "target_outfit": ""
+   },
+   {
+    "id": "kakushi",
+    "who": "Support crew",
+    "description": "Black clothes with face covering.",
+    "renderer_outfit": "hoodie",
+    "target_outfit": ""
+   }
+  ],
+  "hair_face": [
+   "simple tied-back hair or short crops",
+   "scars and bandages on slayers",
+   "demons: slit pupils, veins, horns"
+  ],
+  "gear": [
+   {
+    "id": "lantern",
+    "name": "paper lantern",
+    "looks_like": "amber lantern with a crooked loop",
+    "sculpt_hint": "paper globe, two rings, two end caps, loop"
+   },
+   {
+    "id": "wisteria_charm",
+    "name": "wisteria charm",
+    "looks_like": "purple floral keepsake on a cord",
+    "sculpt_hint": "five petal drops, bead and loop"
+   },
+   {
+    "id": "gourd",
+    "name": "training gourd",
+    "looks_like": "double-lobed orange gourd with a dyed cord",
+    "sculpt_hint": "large and small bulbs, neck, collar, cap and cord"
+   }
+  ],
+  "species_traits": [
+   "demons keep human shape with uncanny details"
+  ],
+  "faction_marks": [
+   "high collar and plain belt",
+   "wisteria blossoms beside a safe doorway"
+  ],
+  "oc_rules": [
+   "OC haori patterns must be invented: no green-and-black checks, no yellow triangle pattern, no split two-pattern haori, no flame-hem cape.",
+   "No boar mask, no box carried on the back with a sister inside, no hanafuda earrings.",
+   "OC styles may be base styles or an OC-invented derivative; never Sun Breathing.",
+   "OCs never meet canon Hashira on screen."
+  ]
+ },
+ "world": {
+  "regions": [
+   "mountain villages",
+   "Tokyo-like city streets",
+   "rural rice country",
+   "remote mountains",
+   "hidden villages"
+  ],
+  "institutions": [
+   "Demon Slayer Corps",
+   "swordsmith village",
+   "wisteria family houses",
+   "Final Selection mountain"
+  ],
+  "factions": [
+   "Corps members",
+   "Kakushi",
+   "cultivators",
+   "unranked demons",
+   "elite demons"
+  ],
+  "hierarchy": [
+   "Hashira",
+   "ten ordinary Corps ranks from Kinoe to Mizunoto",
+   "trainees outside the ranks"
+  ],
+  "everyday_life": [
+   "A basket weaver brings unfinished work indoors before dark.",
+   "Village doors are locked and lanterns lit at sunset.",
+   "A girl practises breathing while carrying water up the shrine steps.",
+   "A rickshaw runner races through the city's gas-lit streets.",
+   "A crow lands on a slayer's shoulder and shouts an order.",
+   "A tea house keeps wisteria hanging over the door."
+  ],
+  "environments": [
+   {
+    "id": "mountain_village",
+    "name": "Snowy Mountain Village",
+    "kind": "exterior",
+    "floor": "snow",
+    "walls": "wood",
+    "backdrop": "mountains",
+    "mood": "cool",
+    "visual_brief": "Small wooden village half buried in snow",
+    "architecture": "Thatched roofs, wooden fences",
+    "lighting": "Cold blue dusk",
+    "key_objects": [
+     "well",
+     "fence",
+     "lantern"
+    ],
+    "landmark_hint": "a snowy shrine gate"
+   },
+   {
+    "id": "bamboo",
+    "name": "Bamboo Forest Path",
+    "kind": "exterior",
+    "floor": "dirt",
+    "walls": "green",
+    "backdrop": "forest_mist",
+    "mood": "gloomy",
+    "visual_brief": "Moonlit bamboo grove with a narrow path",
+    "architecture": "Tall bamboo stalks",
+    "lighting": "Moonlight shafts",
+    "key_objects": [
+     "bamboo",
+     "rock",
+     "lantern"
+    ],
+    "landmark_hint": "a broken stone lantern"
+   },
+   {
+    "id": "wisteria_house",
+    "name": "Wisteria House",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Traditional guest house with tatami and wisteria at the door",
+    "architecture": "Sliding paper doors",
+    "lighting": "Lantern glow",
+    "key_objects": [
+     "low_table",
+     "futon",
+     "lantern"
+    ],
+    "landmark_hint": "a wisteria trellis"
+   },
+   {
+    "id": "city_street",
+    "name": "Gas-Lit City Street",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "brown",
+    "backdrop": "city",
+    "mood": "warm",
+    "visual_brief": "Taisho city street with gas lamps and shop signs",
+    "architecture": "Wood and brick shops",
+    "lighting": "Warm gas lamps",
+    "key_objects": [
+     "streetlamp",
+     "rickshaw",
+     "sign"
+    ],
+    "landmark_hint": "a clock tower"
+   },
+   {
+    "id": "shrine",
+    "name": "Mountain Shrine Steps",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "red",
+    "backdrop": "trees",
+    "mood": "cool",
+    "visual_brief": "Long stone stairs through red gates up a forested hill",
+    "architecture": "Torii gates",
+    "lighting": "Dawn light",
+    "key_objects": [
+     "stairs",
+     "torii",
+     "lantern"
+    ],
+    "landmark_hint": "a red torii gate"
+   },
+   {
+    "id": "train",
+    "name": "Night Train Car",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "wood",
+    "backdrop": "none",
+    "mood": "gloomy",
+    "visual_brief": "Old wooden passenger car rattling through the night",
+    "architecture": "Bench rows, brass rails",
+    "lighting": "Flickering lamps",
+    "key_objects": [
+     "bench",
+     "window",
+     "rail"
+    ],
+    "landmark_hint": "a brass ceiling lamp"
+   },
+   {
+    "id": "recovery",
+    "name": "Recovery Ward",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Low cots and folded cloth lit by amber lamps",
+    "architecture": "Wooden beams and sliding screens",
+    "lighting": "Filtered morning light",
+    "key_objects": [
+     "cot",
+     "gourd",
+     "basin"
+    ],
+    "landmark_hint": "rack of training gourds in ascending sizes"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Tender family love against horror; grief that turns into resolve.",
+  "stakes": "A sibling's life, a village before dawn.",
+  "humor": "Short, goofy relief between dread.",
+  "pacing": "Quiet dread, sudden violence, a flash of beauty in the technique, then grief or relief.",
+  "themes": [
+   "protecting family",
+   "kindness to the monster's lost humanity",
+   "endurance until dawn",
+   "inherited will"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "monster_hunt",
+   "fit": "A slayer hunts a demon whose Blood Demon Art has a rule.",
+   "world_hook": "In this town, everyone locks their door before the lanterns go out."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "A trainee struggles to sustain a form but notices a precise break in the rhythm.",
+   "world_hook": "In this town, the last lantern goes out before a demon arrives."
+  },
+  {
+   "id": "exam_trial",
+   "fit": "Seven nights on the wisteria mountain.",
+   "world_hook": "In this town, joining the Corps means surviving seven days among demons."
+  },
+  {
+   "id": "protector_secret",
+   "fit": "Someone has been guarding the village at night in secret.",
+   "world_hook": "In this town, nobody goes out after dark, except one person."
+  }
+ ],
+ "threats": [
+  {
+   "id": "rule_demon",
+   "kind": "demon with a rule-based Blood Demon Art",
+   "signature": "Its ability follows a strict hidden rule (a sound, a count, a mirror).",
+   "beats_normal_powers_by": "Fighting harder feeds the rule.",
+   "counter_hint": "Notice the rule and break it."
+  },
+  {
+   "id": "regenerator",
+   "kind": "fast-regenerating demon",
+   "signature": "A cracked mask grows back between two blinks.",
+   "beats_normal_powers_by": "Any opening closes too fast to free the prisoners.",
+   "counter_hint": "Time a rescue to the two blinks."
+  },
+  {
+   "id": "dawn_race",
+   "kind": "demon that traps victims until dawn",
+   "signature": "A pocket of night that the sun can't reach.",
+   "beats_normal_powers_by": "Waiting for the sun fails.",
+   "counter_hint": "Reopen the shutters to let direct sunlight into the room."
+  },
+  {
+   "id": "mimic",
+   "kind": "demon wearing a trusted face",
+   "signature": "Hides among villagers.",
+   "beats_normal_powers_by": "Slayers cannot strike blindly.",
+   "counter_hint": "A smell, a habit or a clue only a close person knows."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "No instant cure for a demon.",
+   "No literal elements from breathing.",
+   "Original demons avoid direct sun.",
+   "No canon cast.",
+   "Invent the form names.",
+   "No series title."
+  ],
+  "canon_characters": [
+   "Tanjiro",
+   "Tanjiro Kamado",
+   "Nezuko",
+   "Zenitsu",
+   "Inosuke",
+   "Kanao",
+   "Giyu",
+   "Giyu Tomioka",
+   "Rengoku",
+   "Kyojuro",
+   "Shinobu",
+   "Tengen",
+   "Uzui",
+   "Muichiro",
+   "Mitsuri",
+   "Obanai",
+   "Sanemi",
+   "Gyomei",
+   "Muzan",
+   "Akaza",
+   "Doma",
+   "Douma",
+   "Kokushibo",
+   "Ubuyashiki",
+   "Urokodaki",
+   "Tamayo",
+   "Yushiro",
+   "Genya",
+   "Zenitsu Agatsuma",
+   "Nezuko Kamado",
+   "Inosuke Hashibira",
+   "Kanao Tsuyuri",
+   "Kyojuro Rengoku",
+   "Shinobu Kocho",
+   "Muzan Kibutsuji",
+   "Sakonji",
+   "Iguro",
+   "Gyutaro",
+   "Daki",
+   "Enmu",
+   "Rui"
+  ],
+  "signature_moves": [
+   "Hinokami Kagura",
+   "Sun Breathing",
+   "Dance of the Fire God",
+   "Thunderclap and Flash",
+   "Water Surface Slash",
+   "Constant Flux",
+   "Dead Calm",
+   "Unknowing Fire",
+   "Beast Breathing",
+   "Insect Breathing"
+  ],
+  "signature_combos": [
+   "A boy with a checked haori carrying his demon sister in a box",
+   "A sleeping swordsman who only fights when unconscious"
+  ],
+  "famous_lines": [
+   "set your heart ablaze"
+  ],
+  "canon_noun_budget": 2,
+  "spoiler_policy": "Avoid the progenitor's identity, late-arc villains and the final battle.",
+  "content_limits": [
+   "No graphic dismemberment or eating on screen; show shadow, red glow and dust.",
+   "Demon deaths dissolve into ash."
+  ]
+ }
+}

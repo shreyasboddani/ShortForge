@@ -1,0 +1,860 @@
+{
+ "id": "black_clover",
+ "title": "Black Clover",
+ "aliases": [
+  "BC",
+  "Burakku Kurōbā"
+ ],
+ "subgenres": [
+  "shonen"
+ ],
+ "status": "reviewed",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "version": 1,
+ "sources": [
+  {
+   "title": "TV anime world guide",
+   "url": "https://bclover.jp/world/",
+   "note": "Social strata, adjacent kingdoms, nine squads, roles, robes and grimoire variation.",
+   "kind": "official"
+  },
+  {
+   "title": "TV anime season 1 introduction",
+   "url": "https://bclover.jp/season1/diagram/1.php",
+   "note": "Age fifteen and the Magic Knights selection.",
+   "kind": "official"
+  },
+  {
+   "title": "TV anime spatial mage profile",
+   "url": "https://bclover.jp/season1/character/character04.php",
+   "note": "One documented transport ability and its constraints.",
+   "kind": "official"
+  },
+  {
+   "title": "VIZ Shonen Jump",
+   "url": "https://www.viz.com/shonenjump/chapters/black-clover",
+   "note": "Premise and protagonist exception.",
+   "kind": "official"
+  },
+  {
+   "title": "Black Clover anime episode 20, Assembly at the Royal Capital",
+   "url": "",
+   "note": "Rank ladder. Class counts cross-checked with the Magic Knights reference.",
+   "kind": "primary"
+  },
+  {
+   "title": "Black Clover Wiki, Magic Knights",
+   "url": "https://blackclover.fandom.com/wiki/Magic_Knights",
+   "note": "Rank divisions and squad responsibilities.",
+   "kind": "wiki"
+  },
+  {
+   "title": "Black Clover Wiki, Grimoire",
+   "url": "https://blackclover.fandom.com/wiki/Grimoire",
+   "note": "New inscriptions in empty pages.",
+   "kind": "wiki"
+  }
+ ],
+ "power_system": {
+  "name": "Grimoire magic (mana)",
+  "system_kind": "supernatural",
+  "source": "Mana suffuses nature. Most people have innate magic. High magic power is more common among nobles, with exceptions.",
+  "acquisition": "Young Clover mages attend a tower ceremony at fifteen. A grimoire chooses its owner. Simple magic is possible earlier.",
+  "awakening_age": 15,
+  "visible_signature": "The grimoire floats open during a spell. Use coloured light to distinguish casters.",
+  "categories": [
+   {
+    "id": "fire",
+    "name": "Flame magic",
+    "description": "Creates and shapes fire.",
+    "everyday_use": "A baker lights each oven in turn.",
+    "combat_use": "Turn fog into a visible gap.",
+    "visual": "Orange embers curl upward.",
+    "color": "orange",
+    "counters": []
+   },
+   {
+    "id": "water",
+    "name": "Water magic",
+    "description": "Draws water into shapes.",
+    "everyday_use": "One sweep waters the field.",
+    "combat_use": "Catch a falling crate in a bubble.",
+    "visual": "Blue streams with bubbles.",
+    "color": "blue",
+    "counters": [
+     "fire"
+    ]
+   },
+   {
+    "id": "wind",
+    "name": "Wind magic",
+    "description": "Steers air currents.",
+    "everyday_use": "Wind lifts laundry onto the line.",
+    "combat_use": "Curve the flight of a falling parcel.",
+    "visual": "Green spiral of leaves.",
+    "color": "green",
+    "counters": []
+   },
+   {
+    "id": "lightning",
+    "name": "Lightning magic",
+    "description": "Channels sudden electrical bursts.",
+    "everyday_use": "A courier races a closing gate.",
+    "combat_use": "Cross a gap in a flash.",
+    "visual": "Yellow branching arcs.",
+    "color": "yellow",
+    "counters": []
+   },
+   {
+    "id": "plant",
+    "name": "Plant magic",
+    "description": "Shapes living plants.",
+    "everyday_use": "A vine lifts fruit to a market stall.",
+    "combat_use": "Grow a trellis across a breach.",
+    "visual": "Green vines, pink buds.",
+    "color": "pink",
+    "counters": []
+   },
+   {
+    "id": "ice",
+    "name": "Ice magic",
+    "description": "Freezes moisture into structures.",
+    "everyday_use": "A fish seller chills the morning catch.",
+    "combat_use": "Brace a wall until people escape.",
+    "visual": "Cyan frost crystals.",
+    "color": "cyan",
+    "counters": []
+   },
+   {
+    "id": "light",
+    "name": "Light magic",
+    "description": "Shapes fast, bright rays.",
+    "everyday_use": "A night guard lights the road.",
+    "combat_use": "Signal an exit through the haze.",
+    "visual": "Thin gold bands.",
+    "color": "gold",
+    "counters": []
+   },
+   {
+    "id": "spatial",
+    "name": "Spatial magic",
+    "description": "Distorts space, sometimes linking two points.",
+    "everyday_use": "Mail drops straight into a shop.",
+    "combat_use": "Move evacuees through a portal.",
+    "visual": "Violet window in air.",
+    "color": "violet",
+    "counters": []
+   }
+  ],
+  "tiers": [
+   {
+    "id": "civilian",
+    "label": "Civilian mage",
+    "meaning": "Unranked civilian outside the squads.",
+    "order": 0
+   },
+   {
+    "id": "junior",
+    "label": "Junior Magic Knight",
+    "meaning": "Five classes from fifth to first, earned by merit.",
+    "order": 1
+   },
+   {
+    "id": "intermediate",
+    "label": "Intermediate Magic Knight",
+    "meaning": "Five classes from fifth to first, earned by merit.",
+    "order": 2
+   },
+   {
+    "id": "senior",
+    "label": "Senior Magic Knight",
+    "meaning": "Five classes from fifth to first, earned by merit.",
+    "order": 3
+   },
+   {
+    "id": "grand",
+    "label": "Grand Magic Knight",
+    "meaning": "The highest knight rank below the commander. Captain and vice-captain are squad roles.",
+    "order": 4
+   },
+   {
+    "id": "wizard_king",
+    "label": "Wizard King",
+    "meaning": "Commander of the nine squads.",
+    "order": 5
+   }
+  ],
+  "costs_limits": [
+   "Using magic depletes reserves.",
+   "Simple magic can precede a grimoire. Complex spells need it.",
+   "Greater reserves do not guarantee control.",
+   "Set a known destination for an OC transport spell."
+  ],
+  "combat_logic": [
+   "An attribute advantage can lose to raw output.",
+   "Mana sensing can reveal concealed magic.",
+   "Combine compatible spells for a joint effect.",
+   "A novice cannot master Mana Zone in a crisis."
+  ],
+  "naming_pattern": "<Attribute> Magic: <Spell Name>",
+  "rules": [
+   {
+    "id": "grimoire_at_15",
+    "text": "At fifteen a Clover mage can attend the tower ceremony.",
+    "kind": "hard"
+   },
+   {
+    "id": "one_attribute",
+    "text": "Keep each original mage within one attribute.",
+    "kind": "hard"
+   },
+   {
+    "id": "grimoire_bound",
+    "text": "An ordinary stolen grimoire cannot transfer its spells.",
+    "kind": "hard"
+   },
+   {
+    "id": "pages_grow",
+    "text": "New spells can fill blank pages as an owner grows.",
+    "kind": "hard"
+   },
+   {
+    "id": "clover_leaves",
+    "text": "Give original Clover mages ordinary three-leaf books.",
+    "kind": "hard"
+   },
+   {
+    "id": "mana_finite",
+    "text": "Mana runs out; a drained mage can collapse.",
+    "kind": "hard"
+   },
+   {
+    "id": "mana_status",
+    "text": "Rank influences access and respect but does not fix talent.",
+    "kind": "soft"
+   },
+   {
+    "id": "nine_squads",
+    "text": "Nine squads answer to the Wizard King.",
+    "kind": "hard"
+   },
+   {
+    "id": "devils_need_hosts",
+    "text": "Show any devil pact through a cost borne by its host.",
+    "kind": "hard"
+   },
+   {
+    "id": "no_resurrection",
+    "text": "Ordinary magic cannot bring back the dead.",
+    "kind": "hard"
+   },
+   {
+    "id": "underdog_climb",
+    "text": "Commoners who rise through grit are the genre's heart, and they are mocked first.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "grimoire",
+    "term": "grimoire",
+    "meaning": "The magic book that chooses its owner and holds their spells.",
+    "usage": "my grimoire",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "mana",
+    "term": "mana",
+    "meaning": "Energy found in nature and drawn on for magic.",
+    "usage": "I'm running out of mana.",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "attribute",
+    "term": "magic attribute",
+    "meaning": "The kind of magic a mage normally uses.",
+    "usage": "My magic attribute is ice.",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "tower",
+    "term": "grimoire tower",
+    "meaning": "The tower where grimoires are handed out.",
+    "usage": "at the grimoire tower",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "acceptance",
+    "term": "grimoire acceptance ceremony",
+    "meaning": "The day fifteen-year-olds receive grimoires.",
+    "usage": "the ceremony",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "magic_knights",
+    "term": "Magic Knights",
+    "meaning": "The kingdom's mage army in nine squads.",
+    "usage": "join the Magic Knights",
+    "canon_proper_noun": true
+   },
+   {
+    "id": "wizard_king",
+    "term": "Wizard King",
+    "meaning": "The commander of all Magic Knights.",
+    "usage": "become Wizard King",
+    "canon_proper_noun": true
+   },
+   {
+    "id": "clover_kingdom",
+    "term": "Clover Kingdom",
+    "meaning": "The kingdom where the story is set.",
+    "usage": "here in the Clover Kingdom",
+    "canon_proper_noun": true
+   },
+   {
+    "id": "four_leaf",
+    "term": "four-leaf grimoire",
+    "meaning": "A rare grimoire marking great luck.",
+    "usage": "a four-leaf grimoire",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "five_leaf",
+    "term": "five-leaf grimoire",
+    "meaning": "Exceptional book associated with devils. Exclude from original leads.",
+    "usage": "Nobody here has a five-leaf grimoire.",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "forsaken",
+    "term": "Forsaken Realm",
+    "meaning": "The poor border region, looked down on.",
+    "usage": "kids from the Forsaken Realm",
+    "canon_proper_noun": true
+   },
+   {
+    "id": "royal_capital",
+    "term": "Royal Capital",
+    "meaning": "The rich central city.",
+    "usage": "in the Royal Capital",
+    "canon_proper_noun": true
+   },
+   {
+    "id": "entrance_exam",
+    "term": "entrance exam",
+    "meaning": "Trial where candidates try to win a place in a squad.",
+    "usage": "I missed the entrance exam.",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "star",
+    "term": "star",
+    "meaning": "A reward for service that contributes to squad standing.",
+    "usage": "We earned our first star.",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "mana_zone",
+    "term": "Mana Zone",
+    "meaning": "Advanced control over mana in the surrounding area.",
+    "usage": "Her Mana Zone covers the yard.",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "devil",
+    "term": "devil",
+    "meaning": "A being from the underworld that may contract with a mage.",
+    "usage": "The devil wants something back.",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "dungeon",
+    "term": "dungeon",
+    "meaning": "An ancient magic ruin full of traps and treasure.",
+    "usage": "a new dungeon opened",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "robe",
+    "term": "squad robe",
+    "meaning": "The short cape that marks a knight's squad.",
+    "usage": "I finally got my robe",
+    "canon_proper_noun": false
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Bold, thick outlines; angular, energetic poses.",
+  "shading": "Cel-shaded with hard shadows; strong rim light during spells.",
+  "lighting": "Sunny pastoral daylight in villages; golden ceremonial light in towers; heavy violet-black gloom around devils.",
+  "atmosphere": "Medieval European fantasy, dusty roads, wheat fields, stone castles, floating mana particles.",
+  "palette": [
+   "wheat gold",
+   "earthy brown",
+   "royal crimson",
+   "sky blue",
+   "violet-black devil smoke"
+  ],
+  "composition": [
+   "low angle on power-ups",
+   "grimoire held forward toward camera",
+   "squads posed in wide lines"
+  ],
+  "vfx_language": [
+   "glowing grimoire pages flipping open",
+   "animal silhouettes in spell light",
+   "mana swirling as wind-like ribbons",
+   "devil power as tattered black smoke"
+  ],
+  "signature_shapes": [
+   "book with raised seams and an original clasp",
+   "tall grimoire tower with spiral stairs",
+   "short knight cape fastened at one shoulder"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "A production cue for the attribute, brightest during a spell.",
+  "hero_power_colors": [
+   "white",
+   "orange",
+   "blue",
+   "green",
+   "yellow",
+   "pink",
+   "cyan",
+   "gold",
+   "violet"
+  ],
+  "crowd_color": "gold",
+  "threat_color": "black",
+  "moods": [
+   "warm",
+   "gloomy",
+   "cool"
+  ],
+  "backdrops": [
+   "hills",
+   "trees",
+   "ruins",
+   "mountains",
+   "plaza",
+   "houses",
+   "forest_mist"
+  ],
+  "floors": [
+   "stone",
+   "dirt",
+   "grass",
+   "wood"
+  ],
+  "walls": [
+   "cream",
+   "gray",
+   "wood",
+   "gold",
+   "brown"
+  ],
+  "cast_style": "orb",
+  "power_style": "ring",
+  "camera_bias": [
+   "low",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "lean teen in tunic with belt and side-hanging grimoire",
+   "broad veteran knight in cape",
+   "slim noble with high collar"
+  ],
+  "wardrobe": [
+   {
+    "id": "knight_robe",
+    "who": "Magic Knights",
+    "description": "Shoulder cape, original braid, belted tunic and boots.",
+    "renderer_outfit": "scarf",
+    "target_outfit": "robe_cape"
+   },
+   {
+    "id": "villager",
+    "who": "Commoners and border villagers",
+    "description": "Plain linen tunic, patched trousers, rope belt.",
+    "renderer_outfit": "overalls",
+    "target_outfit": ""
+   },
+   {
+    "id": "noble",
+    "who": "Nobles and royals",
+    "description": "Tailored coat with gold trim and high collar, signet details.",
+    "renderer_outfit": "varsity",
+    "target_outfit": "noble_coat"
+   },
+   {
+    "id": "church",
+    "who": "Church orphanage staff",
+    "description": "Simple nun or priest robes.",
+    "renderer_outfit": "striped",
+    "target_outfit": ""
+   }
+  ],
+  "hair_face": [
+   "spiky or messy hair for commoner heroes",
+   "neat long hair for nobles",
+   "big determined eyes, visible scars on veterans"
+  ],
+  "gear": [
+   {
+    "id": "grimoire",
+    "name": "grimoire",
+    "looks_like": "worn leather book with brass corners and a dyed ribbon",
+    "sculpt_hint": "two flat covers, offset page block, four caps, ribbon"
+   },
+   {
+    "id": "holder",
+    "name": "grimoire holder",
+    "looks_like": "crossbody book pouch",
+    "sculpt_hint": "body, flap, loop, clasp and two broad straps"
+   },
+   {
+    "id": "badge",
+    "name": "merit pin",
+    "looks_like": "tiny brass star on a velvet disk",
+    "sculpt_hint": "short cylinder base, five triangular rays, raised dot"
+   }
+  ],
+  "species_traits": [
+   "humans dominate; elves and devils appear as story-level threats"
+  ],
+  "faction_marks": [
+   "invented stitching at the shoulder",
+   "plain brass pins"
+  ],
+  "oc_rules": [
+   "Only ordinary three-leaf grimoires for original owners.",
+   "No anti-magic, spirit-chosen rivals, official logos or matching canon robes.",
+   "OC hair and outfit combinations must not match a canon main character.",
+   "OCs may be from any realm; border-village heroes fit the genre best."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Royal Capital",
+   "Noble Realm",
+   "Common Realm",
+   "Forsaken Realm"
+  ],
+  "institutions": [
+   "Magic Knights (nine squads)",
+   "Wizard King's office",
+   "Magic Parliament and royal houses",
+   "Grimoire towers",
+   "Church orphanages"
+  ],
+  "factions": [
+   "royal families",
+   "nobility",
+   "commoners",
+   "border villagers",
+   "rival squads"
+  ],
+  "hierarchy": [
+   "royalty",
+   "nobles",
+   "commoners",
+   "peasants"
+  ],
+  "everyday_life": [
+   "A baker lights each oven in turn.",
+   "One sweep waters the field.",
+   "Wind lifts laundry onto the line.",
+   "A courier races a closing gate.",
+   "A vine lifts fruit to a market stall.",
+   "A fish seller chills the morning catch.",
+   "A night guard lights the road.",
+   "Mail drops straight into a shop."
+  ],
+  "environments": [
+   {
+    "id": "tower",
+    "name": "Grimoire Tower",
+    "kind": "interior",
+    "floor": "stone",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Tall round tower with shelves of floating books spiralling up into gold light",
+    "architecture": "Stone spiral, wooden shelves",
+    "lighting": "Warm shafts from high windows",
+    "key_objects": [
+     "bookshelf",
+     "spiral_stairs",
+     "lectern"
+    ],
+    "landmark_hint": "a spiral shelf column with floating books"
+   },
+   {
+    "id": "village",
+    "name": "Border Village Square",
+    "kind": "exterior",
+    "floor": "dirt",
+    "walls": "wood",
+    "backdrop": "hills",
+    "mood": "warm",
+    "visual_brief": "Poor farming village with a church, well and windmill",
+    "architecture": "Timber houses, thatched roofs",
+    "lighting": "Low golden sun",
+    "key_objects": [
+     "well",
+     "cart",
+     "fence"
+    ],
+    "landmark_hint": "a wooden windmill"
+   },
+   {
+    "id": "capital",
+    "name": "Royal Capital Plaza",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "gold",
+    "backdrop": "plaza",
+    "mood": "warm",
+    "visual_brief": "White stone plaza with gold-trimmed spires and banners",
+    "architecture": "Tall white towers, arches",
+    "lighting": "Bright noon",
+    "key_objects": [
+     "fountain",
+     "banner_pole",
+     "bench"
+    ],
+    "landmark_hint": "a clover-shaped fountain"
+   },
+   {
+    "id": "dungeon",
+    "name": "Ancient Dungeon Hall",
+    "kind": "interior",
+    "floor": "stone",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "gloomy",
+    "visual_brief": "Ruined underground hall with cracked pillars and glowing runes",
+    "architecture": "Broken columns, carved arches",
+    "lighting": "Dim rune glow",
+    "key_objects": [
+     "pillar",
+     "altar",
+     "rubble"
+    ],
+    "landmark_hint": "a rune-carved altar"
+   },
+   {
+    "id": "base",
+    "name": "Squad Hideout",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Rowdy knight base with a long table and trophy wall",
+    "architecture": "Timber beams, stone fireplace",
+    "lighting": "Fireplace glow",
+    "key_objects": [
+     "table",
+     "fireplace",
+     "chair"
+    ],
+    "landmark_hint": "a squad emblem banner"
+   },
+   {
+    "id": "forest",
+    "name": "Witch Forest Edge",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "forest_mist",
+    "mood": "gloomy",
+    "visual_brief": "Misty enchanted forest with giant roots and floating spores",
+    "architecture": "Twisted trees",
+    "lighting": "Green mist",
+    "key_objects": [
+     "tree",
+     "rock",
+     "mushroom"
+    ],
+    "landmark_hint": "a giant hollow tree"
+   },
+   {
+    "id": "throne",
+    "name": "Throne Hall",
+    "kind": "interior",
+    "floor": "stone",
+    "walls": "red",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Grand hall with red carpet, pillars and a high throne",
+    "architecture": "Columns, arched windows",
+    "lighting": "Gold chandeliers",
+    "key_objects": [
+     "throne",
+     "pillar",
+     "carpet"
+    ],
+    "landmark_hint": "a tall carved throne"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Loud, earnest, never-give-up shonen with class prejudice and found-family squads.",
+  "stakes": "Village lives, a loved one, recognition after mockery.",
+  "humor": "Brash banter and teasing, then one sincere beat.",
+  "pacing": "Fast escalation; one quiet clue beat; explosive release.",
+  "themes": [
+   "proving the mockers wrong",
+   "loyalty to a rival",
+   "status vs grit",
+   "luck vs effort"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "underdog_reveal",
+   "fit": "A mocked spell turns an unnoticed limit into the solution.",
+   "world_hook": "In this kingdom, at fifteen a grimoire chooses you."
+  },
+  {
+   "id": "exam_trial",
+   "fit": "The knights entrance exam is a public stage for humiliation and triumph.",
+   "world_hook": "In this kingdom, the Magic Knights pick recruits in front of everyone."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "A noble rival and a commoner clash, then fight side by side.",
+   "world_hook": "In this kingdom, the more mana you have, the higher you stand."
+  },
+  {
+   "id": "monster_hunt",
+   "fit": "A dungeon or devil threat tests a squad.",
+   "world_hook": "In this kingdom, squads race to explore new dungeons."
+  }
+ ],
+ "threats": [
+  {
+   "id": "devil_host",
+   "kind": "devil-possessed host",
+   "signature": "Eats or mirrors spells and grows stronger.",
+   "beats_normal_powers_by": "Every spell thrown at it feeds it.",
+   "counter_hint": "A power that changes, slows, seals or reroutes magic instead of adding more."
+  },
+  {
+   "id": "dungeon_beast",
+   "kind": "magic beast from a dungeon",
+   "signature": "Armoured hide that shrugs off elemental spells.",
+   "beats_normal_powers_by": "Elemental attacks bounce off its hide.",
+   "counter_hint": "Lure it away with reflected light."
+  },
+  {
+   "id": "raid_squad",
+   "kind": "foreign kingdom raid squad",
+   "signature": "A coordinated combination spell.",
+   "beats_normal_powers_by": "Outnumbers lone defenders.",
+   "counter_hint": "A support power that links or redirects the defenders."
+  },
+  {
+   "id": "curse",
+   "kind": "creeping curse mist",
+   "signature": "Drains mana from everyone it touches.",
+   "beats_normal_powers_by": "The stronger your mana, the faster it eats you.",
+   "counter_hint": "A modest spell limits the drain long enough to lead people out."
+  },
+  {
+   "id": "runaway_spell",
+   "kind": "a noble's runaway spell",
+   "signature": "A giant construct gone out of control.",
+   "beats_normal_powers_by": "Too much mana for anyone to overpower.",
+   "counter_hint": "A power that unravels or redirects rather than overpowers."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "No complex spells before fifteen.",
+   "One attribute per OC.",
+   "No spell theft via stolen books.",
+   "No resurrection.",
+   "No canon cast.",
+   "No anti-magic or canon moves.",
+   "No series title."
+  ],
+  "canon_characters": [
+   "Asta",
+   "Yuno",
+   "Noelle",
+   "Noelle Silva",
+   "Yami",
+   "Yami Sukehiro",
+   "Julius",
+   "Julius Novachrono",
+   "Mimosa",
+   "Magna",
+   "Luck",
+   "Finral",
+   "Charmy",
+   "Gauche",
+   "Vanessa",
+   "Zora",
+   "Nacht",
+   "Liebe",
+   "Lumiere",
+   "Licht",
+   "Mereoleona",
+   "Fuegoleon",
+   "Nozel",
+   "William Vangeance",
+   "Lucius",
+   "Patry",
+   "Secre",
+   "Sister Lily",
+   "Klaus",
+   "Leopold",
+   "Luck Voltia",
+   "Magna Swing",
+   "Mimosa Vermillion",
+   "Mereoleona Vermillion",
+   "William",
+   "Yuno Grinberryall",
+   "Charmy Pappitson",
+   "Finral Roulacase",
+   "Nero",
+   "Nozel Silva",
+   "Fuegoleon Vermillion"
+  ],
+  "signature_moves": [
+   "Demon-Slayer Sword",
+   "Demon-Dweller Sword",
+   "Demon-Destroyer Sword",
+   "Black Asta",
+   "Black Divider",
+   "Spirit of Zephyr",
+   "Calamity Leo",
+   "Sea Dragon's Roar",
+   "Dark Cloaked Dimension Slash",
+   "Anti Magic",
+   "Anti-Magic"
+  ],
+  "signature_combos": [
+   "Black anti-magic swords drawn from a five-leaf grimoire",
+   "A wind-spirit-blessed four-leaf grimoire on the hero's rival"
+  ],
+  "famous_lines": [
+   "surpassing my limits",
+   "Not giving up is my magic"
+  ],
+  "canon_noun_budget": 2,
+  "spoiler_policy": "Avoid late-series reveals (elf reincarnation, royal lineage secrets, underworld rulers).",
+  "content_limits": [
+   "No graphic gore; injuries shown as glow, smoke and knockback.",
+   "No real-world religious mockery."
+  ]
+ }
+}

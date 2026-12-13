@@ -1,0 +1,649 @@
+{
+  "id": "one_piece",
+  "title": "One Piece",
+  "aliases": [
+    "Wan Pīsu",
+    "ワンピース"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "ONE PIECE.com Devil Fruit guide",
+      "url": "https://one-piece.com/devilfruit/",
+      "note": "Three families, one eater, water and resistance."
+    },
+    {
+      "kind": "official",
+      "title": "ONE PIECE episode 857",
+      "url": "https://one-piece.com/anime/o4869/index.html",
+      "note": "Focus and the limits of Observation."
+    },
+    {
+      "kind": "official",
+      "title": "ONE PIECE.com Alabasta",
+      "url": "https://one-piece.com/story/alabasta/index.html",
+      "note": "Early Grand Line routes."
+    },
+    {
+      "kind": "primary",
+      "title": "Eiichiro Oda, One Piece chapter 597",
+      "url": "",
+      "note": "Haki branches. This packet uses only two for ordinary crew stories."
+    }
+  ],
+  "power_system": {
+    "system_kind": "supernatural",
+    "name": "Devil Fruits and Haki",
+    "source": "A fruit changes its eater. Haki expresses will.",
+    "acquisition": "Eat one fruit or train an aptitude. No standard birthday.",
+    "visible_signature": "One impossible material change or a telling reaction before danger.",
+    "naming_pattern": "<material> <action>",
+    "categories": [
+      {
+        "id": "special",
+        "name": "Paramecia",
+        "description": "A particular change to a body or its surroundings.",
+        "everyday_use": "A tailor folds a whole tent into a cuff.",
+        "combat_use": "Change the shape of a falling sail.",
+        "visual": "Cloth folds in square steps.",
+        "color": "pink"
+      },
+      {
+        "id": "animal",
+        "name": "Zoan",
+        "description": "A creature form with an intermediate hybrid.",
+        "everyday_use": "An otter courier sorts clams on dry land.",
+        "combat_use": "Animal balance saves a falling mast lookout.",
+        "visual": "Two curved ears rise above a satchel.",
+        "color": "orange"
+      },
+      {
+        "id": "element",
+        "name": "Logia",
+        "description": "A natural substance can replace the user's body.",
+        "everyday_use": "A pollen vendor draws an arrow on a window.",
+        "combat_use": "Flow around a tumbling crate.",
+        "visual": "A yellow cloud parts and regathers.",
+        "color": "yellow"
+      },
+      {
+        "id": "sense",
+        "name": "Observation Haki",
+        "description": "Presence and intent can be felt.",
+        "everyday_use": "A cook senses a stowaway behind flour sacks.",
+        "combat_use": "Hear a lost crew member over the storm.",
+        "visual": "Blue circles close around an empty doorway.",
+        "color": "blue"
+      },
+      {
+        "id": "coat",
+        "name": "Armament Haki",
+        "description": "Will reinforces a body or object.",
+        "everyday_use": "A porter braces a shoulder beneath a heavy basket.",
+        "combat_use": "Support a cracked hatch during a rescue.",
+        "visual": "Dark gloss rolls down one arm.",
+        "color": "black"
+      }
+    ],
+    "tiers": [
+      {
+        "order": 0,
+        "id": "hand",
+        "label": "Deckhand",
+        "meaning": "Learns a job aboard ship."
+      },
+      {
+        "order": 1,
+        "id": "specialist",
+        "label": "Navigator",
+        "meaning": "Trusted with route choices."
+      },
+      {
+        "order": 2,
+        "id": "captain",
+        "label": "Captain",
+        "meaning": "Responsible for this crew. These are story responsibilities, not ability grades."
+      }
+    ],
+    "costs_limits": [
+      "Fruit eaters cannot swim",
+      "Immersion drains strength",
+      "Attention can slip",
+      "Navigation takes time"
+    ],
+    "combat_logic": [
+      "Armament permits contact but does not cancel a fruit",
+      "A Zoan still needs footing",
+      "Observation cannot guarantee a rescue",
+      "Use the weather as a constraint"
+    ],
+    "rules": [
+      {
+        "id": "eater",
+        "kind": "hard",
+        "text": "Only one person gains a fruit's ability."
+      },
+      {
+        "id": "limit",
+        "kind": "hard",
+        "text": "An ordinary crew member cannot acquire two fruits."
+      },
+      {
+        "id": "soak",
+        "kind": "hard",
+        "text": "Deep standing water weakens a fruit user."
+      },
+      {
+        "id": "ocean",
+        "kind": "hard",
+        "text": "Swimming practice cannot undo the sea weakness."
+      },
+      {
+        "id": "focus",
+        "kind": "hard",
+        "text": "A panicked observer can miss a presence."
+      },
+      {
+        "id": "animal",
+        "kind": "hard",
+        "text": "A standard Zoan has a hybrid form."
+      },
+      {
+        "id": "material",
+        "kind": "hard",
+        "text": "A Logia has a natural substance."
+      },
+      {
+        "id": "route",
+        "kind": "hard",
+        "text": "On the Grand Line a normal compass cannot plot the island route."
+      },
+      {
+        "id": "crew",
+        "kind": "soft",
+        "text": "Make the captain answer for a bad course."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "devil_fruit",
+        "term": "Devil Fruit",
+        "meaning": "Source of a specific ability",
+        "usage": "My aunt cut up a Devil Fruit.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "paramecia",
+        "term": "Paramecia",
+        "meaning": "Unusual effect outside the other two types",
+        "usage": "A Paramecia did that to his sleeves.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "zoan",
+        "term": "Zoan",
+        "meaning": "Creature transformation",
+        "usage": "Her Zoan gives her a tail.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "logia",
+        "term": "Logia",
+        "meaning": "Elemental body",
+        "usage": "His Logia scatters in the wind.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "haki",
+        "term": "Haki",
+        "meaning": "Force of will",
+        "usage": "She calls it Haki.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "observation_haki",
+        "term": "Observation Haki",
+        "meaning": "Sensing presence",
+        "usage": "My Observation Haki picks up a heartbeat.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "armament_haki",
+        "term": "Armament Haki",
+        "meaning": "Reinforcement",
+        "usage": "His Armament Haki keeps the beam steady.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "log_pose",
+        "term": "Log Pose",
+        "meaning": "Island magnetic guide",
+        "usage": "Our Log Pose still points back.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "eternal_pose",
+        "term": "Eternal Pose",
+        "meaning": "Fixed island bearing",
+        "usage": "I borrowed an Eternal Pose for home.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "grand_line",
+        "term": "Grand Line",
+        "meaning": "Sea with challenging navigation",
+        "usage": "We just entered the Grand Line.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "marines",
+        "term": "Marines",
+        "meaning": "Sea law enforcement",
+        "usage": "The Marines know this dock.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "bounty",
+        "term": "bounty",
+        "meaning": "Reward offered for capture",
+        "usage": "My bounty barely buys lunch.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "east_blue",
+        "term": "East Blue",
+        "meaning": "One of four seas",
+        "usage": "My cousins live in East Blue.",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Variable heavy contour",
+    "shading": "Bright flat shadow bands",
+    "lighting": "Tropical bounce",
+    "atmosphere": "Boisterous sea breeze",
+    "palette": [
+      "papaya",
+      "lagoon teal",
+      "brass",
+      "sailcloth"
+    ],
+    "composition": [
+      "tilted horizon on mistakes",
+      "wide deck reveal",
+      "insert on pointer"
+    ],
+    "vfx_language": [
+      "fold ripples",
+      "squash on landing",
+      "spray fans"
+    ],
+    "signature_shapes": [
+      "portholes",
+      "barrel curves",
+      "arched sails"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial spark around exertion",
+    "hero_power_colors": [
+      "blue",
+      "pink",
+      "yellow",
+      "orange"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "violet",
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "low"
+    ],
+    "moods": [
+      "warm",
+      "cool",
+      "pastel",
+      "gloomy"
+    ],
+    "floors": [
+      "stone",
+      "wood",
+      "street",
+      "grass"
+    ],
+    "walls": [
+      "teal",
+      "cream",
+      "blue",
+      "pink",
+      "brown",
+      "white"
+    ],
+    "backdrops": [
+      "harbor",
+      "sea",
+      "houses",
+      "plaza",
+      "hills"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "broad bell trousers",
+      "round pack and high collar",
+      "one oversized sleeve"
+    ],
+    "hair_face": [
+      "windblown curls",
+      "freckles and thick brows",
+      "close crop with a pale streak"
+    ],
+    "wardrobe": [
+      {
+        "id": "porter",
+        "who": "Wharf worker",
+        "description": "Apricot bib over cream sleeves",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "guide",
+        "who": "Navigator",
+        "description": "Chart pocket on a short indigo jacket",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "chef",
+        "who": "Galley hand",
+        "description": "Seafoam bands and a lemon apron",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "skipper",
+        "who": "Captain",
+        "description": "High plum collar with ivory cuffs",
+        "renderer_outfit": "scarf",
+        "target_outfit": "noble_coat"
+      }
+    ],
+    "gear": [
+      {
+        "id": "dial",
+        "name": "route dial",
+        "looks_like": "A cloudy bubble over a brass disk",
+        "sculpt_hint": "Two disks, bubble, pointer, four studs and strap blocks"
+      },
+      {
+        "id": "box",
+        "name": "cargo case",
+        "looks_like": "A short coral box with twin bands",
+        "sculpt_hint": "Lid, base, side straps, feet and brass clasp"
+      },
+      {
+        "id": "roll",
+        "name": "chart roll",
+        "looks_like": "Wavy parchment tied with blue cloth",
+        "sculpt_hint": "Tube, end rings, two ties and a tag"
+      }
+    ],
+    "oc_rules": [
+      "Use a unique head shape",
+      "Skip straw hats",
+      "Draw a fresh sail motif",
+      "No familiar face scars"
+    ]
+  },
+  "world": {
+    "regions": [
+      "East Blue",
+      "South Blue",
+      "Grand Line"
+    ],
+    "institutions": [
+      "Marines",
+      "World Government",
+      "local royal court"
+    ],
+    "factions": [
+      "pirate crews",
+      "merchant sailors",
+      "naval patrols"
+    ],
+    "hierarchy": [
+      "deckhands",
+      "ship specialists",
+      "captains"
+    ],
+    "everyday_life": [
+      "Balance a breakfast tray as the deck tilts",
+      "Fold a huge sail for laundry day",
+      "Spot a shy passenger by presence",
+      "Trade charts for fruit",
+      "Deliver fish by rooftop",
+      "Tie a marker to the tidal stairs"
+    ],
+    "environments": [
+      {
+        "id": "stairs",
+        "name": "Tide steps",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "teal",
+        "backdrop": "harbor",
+        "mood": "warm",
+        "visual_brief": "Barnacle stripes show a rising tide.",
+        "architecture": "Crescent stairs",
+        "lighting": "Peach sun",
+        "key_objects": [
+          "fish crates",
+          "tide marks"
+        ],
+        "landmark_hint": "Stacked steps around a striped tide post"
+      },
+      {
+        "id": "galley",
+        "name": "Rolling galley",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "sea",
+        "mood": "warm",
+        "visual_brief": "Breakfast plates slide to port.",
+        "architecture": "Barrel vault",
+        "lighting": "Stove bounce",
+        "key_objects": [
+          "hanging mugs",
+          "flour sacks"
+        ],
+        "landmark_hint": "Tilting dish rack with uneven shelves"
+      },
+      {
+        "id": "sail",
+        "name": "Canvas loft",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "blue",
+        "backdrop": "houses",
+        "mood": "cool",
+        "visual_brief": "Sails fill the room like clouds.",
+        "architecture": "Bow rafters",
+        "lighting": "High side slits",
+        "key_objects": [
+          "spools",
+          "awnings"
+        ],
+        "landmark_hint": "Multiwheel cloth spindle"
+      },
+      {
+        "id": "bazaar",
+        "name": "Pear market",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "pink",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "A fruit stall floats above a flooded street.",
+        "architecture": "Painted arcades",
+        "lighting": "Awning spill",
+        "key_objects": [
+          "scales",
+          "pear baskets"
+        ],
+        "landmark_hint": "Fruit balance shaped like a bird"
+      },
+      {
+        "id": "pier",
+        "name": "Split pier",
+        "kind": "exterior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "sea",
+        "mood": "gloomy",
+        "visual_brief": "Two walkways part over white foam.",
+        "architecture": "Broken fork deck",
+        "lighting": "Cloud breaks",
+        "key_objects": [
+          "mooring loops",
+          "lantern"
+        ],
+        "landmark_hint": "Forked timber clock"
+      },
+      {
+        "id": "lookout",
+        "name": "Cliff watch",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "white",
+        "backdrop": "hills",
+        "mood": "cool",
+        "visual_brief": "A ship dwindles below a lookout.",
+        "architecture": "Round signal house",
+        "lighting": "Sea haze",
+        "key_objects": [
+          "flags",
+          "weather vane"
+        ],
+        "landmark_hint": "Bent whale-shaped weather vane"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Salt and loud laughs",
+    "stakes": "Someone misses the last boat",
+    "humor": "A hungry cook bargains mid-crisis",
+    "pacing": "Fast setup and one held horizon",
+    "themes": [
+      "loyalty",
+      "freedom",
+      "crew trust"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "rival_to_ally",
+      "fit": "Two rival skippers must share a return route.",
+      "world_hook": "In this port, our compasses point anywhere except home."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "A fruit eater hides their inability to swim.",
+      "world_hook": "In this port, the strongest swimmers never eat a Devil Fruit."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "A navigator needs to read an island bearing.",
+      "world_hook": "In this port, a needle decides when we leave."
+    }
+  ],
+  "threats": [
+    {
+      "id": "tide",
+      "kind": "Tidal surge",
+      "signature": "Fish boxes bob above the doors.",
+      "beats_normal_powers_by": "Strong fruit users weaken in deep water.",
+      "counter_hint": "Let a dry-side skill move the cargo."
+    },
+    {
+      "id": "echo",
+      "kind": "Decoy regatta",
+      "signature": "A dozen identical sails turn.",
+      "beats_normal_powers_by": "Sensing people alone cannot identify the right cargo.",
+      "counter_hint": "Read a distinctive loading pattern."
+    },
+    {
+      "id": "mill",
+      "kind": "Sail mill",
+      "signature": "Canvas rolls into a giant ball.",
+      "beats_normal_powers_by": "Struggling adds more fabric.",
+      "counter_hint": "Reuse a harmless fold."
+    },
+    {
+      "id": "ferry",
+      "kind": "Runaway ferry",
+      "signature": "The dock shrinks behind schoolbags.",
+      "beats_normal_powers_by": "A heavy hull ignores a single shove.",
+      "counter_hint": "Turn its sail into a message."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Only one original fruit",
+      "No effortless swimming",
+      "No copied crew emblems",
+      "No inherited royal destiny",
+      "Preserve route limits",
+      "No lesson that grants supreme Haki"
+    ],
+    "canon_characters": [
+      "Monkey D. Luffy",
+      "Luffy",
+      "Roronoa Zoro",
+      "Zoro",
+      "Nami",
+      "Usopp",
+      "Sanji",
+      "Tony Tony Chopper",
+      "Chopper",
+      "Nico Robin",
+      "Franky",
+      "Brook",
+      "Jinbe",
+      "Shanks",
+      "Ace",
+      "Trafalgar Law",
+      "Blackbeard",
+      "Kaido"
+    ],
+    "signature_moves": [
+      "Gum-Gum Pistol",
+      "Gear Second",
+      "Gear Fourth",
+      "Gear Five",
+      "Gum-Gum Gatling",
+      "Diable Jambe",
+      "Room Shambles"
+    ],
+    "signature_combos": [
+      "Rubber body plus straw hat",
+      "Three styles plus green hair"
+    ],
+    "spoiler_policy": "Avoid fruit identity twists, late islands and family reveals.",
+    "content_limits": [
+      "No graphic peril",
+      "No real-world piracy guidance"
+    ]
+  }
+}

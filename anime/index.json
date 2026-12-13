@@ -1,0 +1,169 @@
+[
+  {
+    "id": "attack_on_titan",
+    "title": "Attack on Titan",
+    "aliases": [
+      "Shingeki no Kyojin",
+      "進撃の巨人"
+    ],
+    "subgenres": [
+      "dark_fantasy"
+    ],
+    "system_kind": "technology",
+    "system_name": "Wall districts, cadet training and ODM mobility",
+    "status": "draft",
+    "depth_score": 86,
+    "file_sha": "9a0dd34b51d38953878d928aeb59f330e042a0f1079ebfb28697155fe070dc68"
+  },
+  {
+    "id": "black_clover",
+    "title": "Black Clover",
+    "aliases": [
+      "BC",
+      "Burakku Kurōbā"
+    ],
+    "subgenres": [
+      "shonen"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Grimoire magic (mana)",
+    "status": "reviewed",
+    "depth_score": 100,
+    "file_sha": "97cf0024090980a0214592903781160a47f6339aac145ae1315ca15321ef45ad"
+  },
+  {
+    "id": "bleach",
+    "title": "Bleach",
+    "aliases": [
+      "Burīchi",
+      "ブリーチ"
+    ],
+    "subgenres": [
+      "shonen",
+      "supernatural"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Reiryoku, reiatsu and Soul Reaper disciplines",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "5737897f489efbf07952e81620f5abd89aa30a576c1fa23af37ac562c808a1f8"
+  },
+  {
+    "id": "demon_slayer",
+    "title": "Demon Slayer: Kimetsu no Yaiba",
+    "aliases": [
+      "Kimetsu no Yaiba",
+      "KnY",
+      "Demon Slayer"
+    ],
+    "subgenres": [
+      "shonen",
+      "dark_fantasy"
+    ],
+    "system_kind": "technique",
+    "system_name": "Total Concentration Breathing and Blood Demon Arts",
+    "status": "reviewed",
+    "depth_score": 96,
+    "file_sha": "d14580efe13832cff72fc89da66938a5fa63c2c0972a6594f8d02de93d8037be"
+  },
+  {
+    "id": "hunter_x_hunter",
+    "title": "Hunter x Hunter",
+    "aliases": [
+      "HxH",
+      "Hunter × Hunter",
+      "ハンター×ハンター"
+    ],
+    "subgenres": [
+      "shonen"
+    ],
+    "system_kind": "technique",
+    "system_name": "Nen and aura affinities",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "cc34f60eeaea65f3dea7e0b9802e285aba3f133898602f4626d1df6e1e26d799"
+  },
+  {
+    "id": "jujutsu_kaisen",
+    "title": "Jujutsu Kaisen",
+    "aliases": [
+      "JJK",
+      "呪術廻戦"
+    ],
+    "subgenres": [
+      "shonen",
+      "dark_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Cursed energy and jujutsu",
+    "status": "draft",
+    "depth_score": 86,
+    "file_sha": "6bf32724b8c183b8b45ce1962e23b3a73534fe24b87df2e032a2f1e53ea26500"
+  },
+  {
+    "id": "my_hero_academia",
+    "title": "My Hero Academia",
+    "aliases": [
+      "MHA",
+      "Boku no Hero Academia",
+      "BNHA"
+    ],
+    "subgenres": [
+      "shonen"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Quirks and hero licensing",
+    "status": "draft",
+    "depth_score": 86,
+    "file_sha": "2d8a0374fb0a744ec32a5c7a59683b1c1f055ae4ae023cfbf3c88da663bb66cb"
+  },
+  {
+    "id": "naruto",
+    "title": "Naruto",
+    "aliases": [
+      "Naruto Shippuden",
+      "Naruto Shippūden",
+      "ナルト"
+    ],
+    "subgenres": [
+      "shonen"
+    ],
+    "system_kind": "technique",
+    "system_name": "Chakra and nature transformation",
+    "status": "draft",
+    "depth_score": 88,
+    "file_sha": "33d2a0652a266e145ec638fa1f5708f8d820866355a3b2a092ff1409b9944071"
+  },
+  {
+    "id": "one_piece",
+    "title": "One Piece",
+    "aliases": [
+      "Wan Pīsu",
+      "ワンピース"
+    ],
+    "subgenres": [
+      "shonen"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Devil Fruits and Haki",
+    "status": "draft",
+    "depth_score": 89,
+    "file_sha": "14b4d7128cd371df9ec5b90f7eed2b2aadc9ac20519899be4dc4177b16cf893d"
+  },
+  {
+    "id": "solo_leveling",
+    "title": "Solo Leveling",
+    "aliases": [
+      "Only I Level Up",
+      "나 혼자만 레벨업"
+    ],
+    "subgenres": [
+      "isekai"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Awakened hunters, mana ranks and gates",
+    "status": "draft",
+    "depth_score": 87,
+    "file_sha": "db2aa2840a7a0c30f559d3ad31460a174139075c08b8c3f6acdccc9672d0405b"
+  }
+]

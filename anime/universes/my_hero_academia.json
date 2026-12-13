@@ -1,0 +1,634 @@
+{
+  "id": "my_hero_academia",
+  "title": "My Hero Academia",
+  "aliases": [
+    "MHA",
+    "Boku no Hero Academia",
+    "BNHA"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Kohei Horikoshi, My Hero Academia, volume 1 and the provisional license arc",
+      "kind": "primary",
+      "note": "Primary reading anchor. Original staging examples and imagined threats are story options, not canon events."
+    },
+    {
+      "title": "Official terminology guide",
+      "kind": "official",
+      "url": "https://heroaca.com/special/terminology.html",
+      "note": "Quirk inheritance, schools and licenses."
+    },
+    {
+      "title": "VIZ series page",
+      "kind": "official",
+      "url": "https://www.viz.com/my-hero-academia",
+      "note": "Quirk prevalence and hero training."
+    }
+  ],
+  "power_system": {
+    "name": "Quirks and hero licensing",
+    "system_kind": "supernatural",
+    "source": "Most people inherit a biological ability called a Quirk.",
+    "acquisition": "Usually evident by four. Training builds control, not legal permission.",
+    "visible_signature": "A recurring body cue signals output or strain.",
+    "categories": [
+      {
+        "id": "emit",
+        "name": "Emitter",
+        "description": "An effect extends beyond the user.",
+        "everyday_use": "At practice a pupil lifts a tarp with bubbles.",
+        "combat_use": "Float rescue signs over a flood.",
+        "visual": "Blue pearls drift up",
+        "color": "blue"
+      },
+      {
+        "id": "change",
+        "name": "Transformation",
+        "description": "Temporarily change the body.",
+        "everyday_use": "Stretch fingers around a stack of cups.",
+        "combat_use": "Spread into a cushion.",
+        "visual": "Soft orange folds",
+        "color": "orange"
+      },
+      {
+        "id": "mutant",
+        "name": "Mutant",
+        "description": "Permanent physical trait.",
+        "everyday_use": "Sort fabric by touch with sensory pads.",
+        "combat_use": "Feel people moving below the floor.",
+        "visual": "Green fingertip ridges",
+        "color": "green"
+      },
+      {
+        "id": "support",
+        "name": "Support work",
+        "description": "A design skill rather than a fourth Quirk type.",
+        "everyday_use": "Fit a pressure glove.",
+        "combat_use": "Make a hidden cost legible.",
+        "visual": "Yellow gauge climbs",
+        "color": "yellow"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "student",
+        "label": "Hero student",
+        "meaning": "School supervision",
+        "order": 0
+      },
+      {
+        "id": "provisional",
+        "label": "Provisional license",
+        "meaning": "Conditional emergency work",
+        "order": 1
+      },
+      {
+        "id": "pro",
+        "label": "Pro Hero",
+        "meaning": "Professional public duties",
+        "order": 2
+      }
+    ],
+    "costs_limits": [
+      "Output strains the body",
+      "Licensing matters",
+      "Temporary forms expire",
+      "Support gear needs maintenance"
+    ],
+    "combat_logic": [
+      "Choose rescue over a score",
+      "Show an overuse cue",
+      "Change the task to suit the body",
+      "Use a supervised setting"
+    ],
+    "naming_pattern": "Quirk: <concrete noun>",
+    "rules": [
+      {
+        "id": "inherit",
+        "text": "A Quirk can reflect one parent or a blend.",
+        "kind": "hard"
+      },
+      {
+        "id": "age",
+        "text": "Most Quirks appear by about four, with some evident from birth.",
+        "kind": "hard"
+      },
+      {
+        "id": "exist",
+        "text": "Quirkless people exist.",
+        "kind": "hard"
+      },
+      {
+        "id": "public",
+        "text": "Having a Quirk does not license public hero work.",
+        "kind": "hard"
+      },
+      {
+        "id": "license",
+        "text": "An agency internship is not a full license.",
+        "kind": "hard"
+      },
+      {
+        "id": "school",
+        "text": "Support students have a different curriculum from hero students.",
+        "kind": "hard"
+      },
+      {
+        "id": "train",
+        "text": "Training improves a Quirk without granting an unrelated second one.",
+        "kind": "hard"
+      },
+      {
+        "id": "body",
+        "text": "Permanent heteromorphic traits do not normally vanish after class.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "quirk",
+        "term": "Quirk",
+        "meaning": "Individual biological ability.",
+        "usage": "My Quirk makes bubbles."
+      },
+      {
+        "id": "absent",
+        "term": "Quirkless",
+        "meaning": "Born without a Quirk.",
+        "usage": "My brother's Quirkless."
+      },
+      {
+        "id": "hero",
+        "term": "Pro Hero",
+        "meaning": "Licensed professional.",
+        "usage": "A Pro Hero is keeping score."
+      },
+      {
+        "id": "agency",
+        "term": "agency",
+        "meaning": "Hero workplace.",
+        "usage": "Our agency flooded."
+      },
+      {
+        "id": "side",
+        "term": "sidekick",
+        "meaning": "Professional assistant.",
+        "usage": "Her sidekick takes the call."
+      },
+      {
+        "id": "support",
+        "term": "support item",
+        "meaning": "Tool tailored to a user.",
+        "usage": "My support item flashes pink."
+      },
+      {
+        "id": "license",
+        "term": "provisional license",
+        "meaning": "Conditional permission.",
+        "usage": "I need my provisional license."
+      },
+      {
+        "id": "villain",
+        "term": "villain",
+        "meaning": "Criminal misusing a power.",
+        "usage": "The villain is a teacher in costume."
+      },
+      {
+        "id": "course",
+        "term": "Hero Course",
+        "meaning": "Hero training track.",
+        "usage": "My cousin's in the Hero Course."
+      },
+      {
+        "id": "intern",
+        "term": "internship",
+        "meaning": "Agency experience.",
+        "usage": "My internship starts today."
+      },
+      {
+        "id": "name",
+        "term": "hero name",
+        "meaning": "Public identity.",
+        "usage": "I hate my hero name."
+      },
+      {
+        "id": "rescue",
+        "term": "rescue points",
+        "meaning": "Entrance exam credit for saving people.",
+        "usage": "She gets rescue points."
+      },
+      {
+        "id": "school",
+        "term": "U.A. High School",
+        "meaning": "One prominent training school.",
+        "usage": "We're visiting U.A. High School.",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Graphic outlines",
+    "shading": "Halftone-like blocks",
+    "lighting": "Bright fill",
+    "atmosphere": "Crowded civic optimism",
+    "palette": [
+      "Mint",
+      "Plum",
+      "Coral",
+      "Sun yellow"
+    ],
+    "composition": [
+      "Score then face",
+      "Boot level",
+      "Tall body reveal"
+    ],
+    "vfx_language": [
+      "Gauge tick",
+      "Stretch arc",
+      "Colour flash"
+    ],
+    "signature_shapes": [
+      "Badge",
+      "Bubble",
+      "Glove"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Quirk activity shown as editorial colour",
+    "hero_power_colors": [
+      "green",
+      "pink",
+      "orange",
+      "yellow",
+      "cyan"
+    ],
+    "crowd_color": "blue",
+    "threat_color": "violet",
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "wide",
+      "two",
+      "low"
+    ],
+    "floors": [
+      "street",
+      "tile",
+      "carpet",
+      "concrete",
+      "stone",
+      "grass"
+    ],
+    "walls": [
+      "blue",
+      "teal",
+      "cream",
+      "orange",
+      "yellow",
+      "white"
+    ],
+    "backdrops": [
+      "city",
+      "walls",
+      "plaza",
+      "schoolyard"
+    ],
+    "moods": [
+      "pastel",
+      "cool",
+      "warm",
+      "neon"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "Ankle fins",
+      "Round work smock",
+      "Oversized mitts"
+    ],
+    "wardrobe": [
+      {
+        "id": "trainee",
+        "who": "rescue student",
+        "description": "Mint padded sleeves on a plum suit",
+        "renderer_outfit": "varsity",
+        "target_outfit": "hero_suit"
+      },
+      {
+        "id": "intern",
+        "who": "agency intern",
+        "description": "Yellow collar under blue jacket",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "design",
+        "who": "support student",
+        "description": "Copper dungarees with blank tags",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "tutor",
+        "who": "rescue tutor",
+        "description": "Split lilac coat with foam shoulders",
+        "renderer_outfit": "hoodie",
+        "target_outfit": "noble_coat"
+      }
+    ],
+    "hair_face": [
+      "Coiled side bun",
+      "Round ear tufts",
+      "Golden freckles"
+    ],
+    "gear": [
+      {
+        "id": "meter",
+        "name": "pressure gauge",
+        "looks_like": "Coral wrist dial",
+        "sculpt_hint": "Disc, strap, wedge and four ticks"
+      },
+      {
+        "id": "pass",
+        "name": "training pass",
+        "looks_like": "Mint card with slot",
+        "sculpt_hint": "Card, two raised bars, ring and clip"
+      },
+      {
+        "id": "flag",
+        "name": "rescue flag",
+        "looks_like": "Orange checked cloth",
+        "sculpt_hint": "Folded planes, short grip and square patches"
+      }
+    ],
+    "faction_marks": [
+      "Training number",
+      "Agency colour band"
+    ],
+    "oc_rules": [
+      "No green curls with a mask",
+      "No split red and white hair",
+      "Costume must serve the ability",
+      "Design a new agency patch"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Musutafu",
+      "Tokyo",
+      "Yokohama"
+    ],
+    "institutions": [
+      "Hero schools",
+      "Hero agencies",
+      "Hero Public Safety Commission"
+    ],
+    "factions": [
+      "Hero students",
+      "Support teams",
+      "Pro Heroes"
+    ],
+    "hierarchy": [
+      "Trainee",
+      "Provisional holder",
+      "Professional"
+    ],
+    "everyday_life": [
+      "Fit a pressure meter",
+      "Sign for a practice vest",
+      "Lift stage scenery",
+      "Score a mock rescue",
+      "Queue for an internship",
+      "Design a weatherproof collar"
+    ],
+    "environments": [
+      {
+        "id": "gate",
+        "name": "Exam gate",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "blue",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Applicants wait behind a stripe",
+        "architecture": "Boxy turnstiles",
+        "lighting": "Cold daylight",
+        "key_objects": [
+          "badge",
+          "gate"
+        ],
+        "landmark_hint": "Arch of blank tiles"
+      },
+      {
+        "id": "pool",
+        "name": "Flood course",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "walls",
+        "mood": "cool",
+        "visual_brief": "Paper roofs bob on water",
+        "architecture": "Stepped pool",
+        "lighting": "Sun strips",
+        "key_objects": [
+          "buoy",
+          "towel"
+        ],
+        "landmark_hint": "Tilted foam tower"
+      },
+      {
+        "id": "office",
+        "name": "Agency lobby",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "cream",
+        "backdrop": "city",
+        "mood": "warm",
+        "visual_brief": "Capes hang in cubbies",
+        "architecture": "Glass lobby",
+        "lighting": "Amber panels",
+        "key_objects": [
+          "card",
+          "desk"
+        ],
+        "landmark_hint": "Curved reception counter"
+      },
+      {
+        "id": "lab",
+        "name": "Support workshop",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "orange",
+        "backdrop": "walls",
+        "mood": "neon",
+        "visual_brief": "Racks of padded gloves",
+        "architecture": "Mezzanine benches",
+        "lighting": "Task lamps",
+        "key_objects": [
+          "dial",
+          "clip"
+        ],
+        "landmark_hint": "Stack of oversized mitts"
+      },
+      {
+        "id": "street",
+        "name": "Training plaza",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "yellow",
+        "backdrop": "plaza",
+        "mood": "warm",
+        "visual_brief": "Practice storefronts fold flat",
+        "architecture": "False facades",
+        "lighting": "Noon glare",
+        "key_objects": [
+          "sign",
+          "crate"
+        ],
+        "landmark_hint": "Hinged shop front"
+      },
+      {
+        "id": "class",
+        "name": "Course yard",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "white",
+        "backdrop": "schoolyard",
+        "mood": "pastel",
+        "visual_brief": "School bags mark lanes",
+        "architecture": "Broad stands",
+        "lighting": "Open sky",
+        "key_objects": [
+          "bag",
+          "flag"
+        ],
+        "landmark_hint": "Numbered bleachers"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Bright school drama",
+    "stakes": "One overlooked evacuee",
+    "humor": "Awkward costume fitting",
+    "pacing": "Count down to a pause",
+    "themes": [
+      "Service",
+      "Access",
+      "Ingenuity"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "exam_trial",
+      "fit": "Rescue work earns unexpected credit",
+      "world_hook": "At our hero school, saving a dummy earns one point."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Equipment needs a partner",
+      "world_hook": "In our class, support students get paired with a hero."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A side effect saves someone",
+      "world_hook": "In our city, even the weirdest Quirk gets a safety test."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "A quiet intern notices the missing person",
+      "world_hook": "At my agency, every rescued kid gets a green wristband."
+    }
+  ],
+  "threats": [
+    {
+      "id": "foam",
+      "kind": "foam villain",
+      "signature": "Puffs fill a practice street",
+      "beats_normal_powers_by": "Bubbles merge and wide limbs stick",
+      "counter_hint": "Follow air between puffs"
+    },
+    {
+      "id": "test",
+      "kind": "scoring robot",
+      "signature": "Only counts fast rescues",
+      "beats_normal_powers_by": "Emitters and mutants race past one quiet survivor",
+      "counter_hint": "Stop to listen"
+    },
+    {
+      "id": "lift",
+      "kind": "moving floor",
+      "signature": "Shifts with weight",
+      "beats_normal_powers_by": "Cushions and sensory pads lose contact",
+      "counter_hint": "Float a position marker"
+    },
+    {
+      "id": "glare",
+      "kind": "light thief",
+      "signature": "Washes signs white",
+      "beats_normal_powers_by": "Signal bubbles and gauges disappear",
+      "counter_hint": "Read by touch"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No green curls with a mask",
+      "No split red and white hair",
+      "No severe school injuries",
+      "No harassment of physical differences",
+      "Training improves a Quirk without granting an unrelated second one.",
+      "Permanent heteromorphic traits do not normally vanish after class."
+    ],
+    "canon_characters": [
+      "Izuku",
+      "Midoriya",
+      "Deku",
+      "Bakugo",
+      "Bakugou",
+      "Katsuki",
+      "Shoto",
+      "Todoroki",
+      "Ochaco",
+      "Uraraka",
+      "All Might",
+      "Yagi",
+      "Aizawa",
+      "Endeavor",
+      "Shigaraki",
+      "Hawks",
+      "Dabi",
+      "Toga",
+      "Iida",
+      "Tsuyu"
+    ],
+    "signature_moves": [
+      "One For All",
+      "All For One",
+      "Half-Cold Half-Hot",
+      "Detroit Smash",
+      "Hellflame",
+      "Zero Gravity",
+      "Dark Shadow"
+    ],
+    "signature_combos": [
+      "Quirkless fan inherits a stockpiled gift from the top hero",
+      "Split-haired ice and fire prodigy"
+    ],
+    "famous_lines": [
+      "I am here",
+      "Plus Ultra"
+    ],
+    "spoiler_policy": "No succession reveals or late rankings.",
+    "content_limits": [
+      "No severe school injuries",
+      "No harassment of physical differences"
+    ]
+  }
+}

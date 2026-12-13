@@ -1,0 +1,647 @@
+{
+  "id": "jujutsu_kaisen",
+  "title": "Jujutsu Kaisen",
+  "aliases": [
+    "JJK",
+    "呪術廻戦"
+  ],
+  "subgenres": [
+    "shonen",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Gege Akutami, Jujutsu Kaisen, vols. 1–3",
+      "kind": "primary",
+      "note": "Primary reading anchor. Original staging examples and imagined threats are story options, not canon events."
+    },
+    {
+      "title": "Official series introduction",
+      "kind": "official",
+      "url": "https://www.viz.com/jujutsu-kaisen",
+      "note": "Hidden school, cursed spirits and dangerous cursed objects."
+    },
+    {
+      "title": "Anime character index",
+      "kind": "official",
+      "url": "https://jujutsukaisen.jp/character/",
+      "note": "Grades, barriers, schools, shikigami and cursed corpses. Contains spoilers."
+    }
+  ],
+  "power_system": {
+    "name": "Cursed energy and jujutsu",
+    "system_kind": "supernatural",
+    "source": "Negative emotions produce cursed energy. Leaks can collect into curses.",
+    "acquisition": "Train energy control. Innate techniques are inborn and vary by person.",
+    "visible_signature": "An unnatural edge gathers around the part being reinforced.",
+    "categories": [
+      {
+        "id": "reinforce",
+        "name": "Reinforcement",
+        "description": "Channel energy through the body.",
+        "everyday_use": "Carry a stack of wet mats.",
+        "combat_use": "Brace a sinking floor.",
+        "visual": "Dense cuff on the wrists",
+        "color": "blue"
+      },
+      {
+        "id": "barrier",
+        "name": "Barrier technique",
+        "description": "Define a space with entry or visibility conditions.",
+        "everyday_use": "Hide a training session.",
+        "combat_use": "Keep a curse in one hall.",
+        "visual": "A black sheet drops from above",
+        "color": "black"
+      },
+      {
+        "id": "familiar",
+        "name": "Shikigami",
+        "description": "Manifest a familiar through a medium.",
+        "everyday_use": "Fetch chalk from a high shelf.",
+        "combat_use": "Lead stranded pupils out.",
+        "visual": "Paper animal unfolds in the air",
+        "color": "green"
+      },
+      {
+        "id": "innate",
+        "name": "Innate technique",
+        "description": "An individual rule converts energy into an effect.",
+        "everyday_use": "A clerk stamps a sound into a receipt.",
+        "combat_use": "Release that sound as a decoy.",
+        "visual": "Stamped circles pulse twice",
+        "color": "gold"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "four",
+        "label": "Grade 4",
+        "meaning": "Entry classification",
+        "order": 0
+      },
+      {
+        "id": "three",
+        "label": "Grade 3",
+        "meaning": "Developing field sorcerer",
+        "order": 1
+      },
+      {
+        "id": "two",
+        "label": "Grade 2",
+        "meaning": "Trusted with harder fieldwork",
+        "order": 2
+      },
+      {
+        "id": "one",
+        "label": "Grade 1",
+        "meaning": "Seasoned mission leader",
+        "order": 3
+      },
+      {
+        "id": "special",
+        "label": "Special grade",
+        "meaning": "Exceptional case outside the usual ladder",
+        "order": 4
+      }
+    ],
+    "costs_limits": [
+      "Output has a ceiling",
+      "A barrier needs conditions",
+      "A vow costs an option",
+      "Overuse drains reserves"
+    ],
+    "combat_logic": [
+      "Track residuals back to a site",
+      "Test one entry condition at a time",
+      "Distinguish fear from controlled output",
+      "Break the curse with jujutsu"
+    ],
+    "naming_pattern": "Cursed Technique: <specific noun>",
+    "rules": [
+      {
+        "id": "origin",
+        "text": "Negative emotion can feed a curse.",
+        "kind": "hard"
+      },
+      {
+        "id": "sight",
+        "text": "Most civilians cannot normally see cursed spirits.",
+        "kind": "hard"
+      },
+      {
+        "id": "finish",
+        "text": "Ordinary physical force alone cannot exorcise a cursed spirit.",
+        "kind": "hard"
+      },
+      {
+        "id": "control",
+        "text": "Feeling terrified does not confer trained control.",
+        "kind": "hard"
+      },
+      {
+        "id": "innate",
+        "text": "A new innate technique cannot be learned from a textbook.",
+        "kind": "hard"
+      },
+      {
+        "id": "vow",
+        "text": "A self-imposed binding vow needs a real restriction for its benefit.",
+        "kind": "hard"
+      },
+      {
+        "id": "grade",
+        "text": "A school year does not determine a sorcerer’s grade.",
+        "kind": "hard"
+      },
+      {
+        "id": "barrier",
+        "text": "A Curtain hides a site without automatically stopping every entrant.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "energy",
+        "term": "cursed energy",
+        "meaning": "Power generated from negative emotions.",
+        "usage": "I can't keep my cursed energy steady."
+      },
+      {
+        "id": "spirit",
+        "term": "cursed spirit",
+        "meaning": "A curse with form.",
+        "usage": "A cursed spirit lives in our locker room."
+      },
+      {
+        "id": "curse",
+        "term": "curse",
+        "meaning": "A supernatural burden or entity.",
+        "usage": "The curse keeps turning the clock back."
+      },
+      {
+        "id": "object",
+        "term": "cursed object",
+        "meaning": "Item carrying a curse.",
+        "usage": "That bell's a cursed object."
+      },
+      {
+        "id": "sorcerer",
+        "term": "sorcerer",
+        "meaning": "Trained practitioner of jujutsu.",
+        "usage": "My sister's a sorcerer."
+      },
+      {
+        "id": "barrier",
+        "term": "barrier",
+        "meaning": "Bounded supernatural space.",
+        "usage": "The barrier ends at that gate."
+      },
+      {
+        "id": "curtain",
+        "term": "Curtain",
+        "meaning": "Barrier concealing a location.",
+        "usage": "The Curtain drops over our bus."
+      },
+      {
+        "id": "familiar",
+        "term": "shikigami",
+        "meaning": "Summoned helper.",
+        "usage": "My shikigami won't cross that line."
+      },
+      {
+        "id": "technique",
+        "term": "cursed technique",
+        "meaning": "An effect fueled by cursed energy.",
+        "usage": "My cursed technique saves sounds."
+      },
+      {
+        "id": "vow",
+        "term": "binding vow",
+        "meaning": "Exchange with conditions.",
+        "usage": "I made a binding vow."
+      },
+      {
+        "id": "trace",
+        "term": "residuals",
+        "meaning": "Traces of expended energy.",
+        "usage": "The residuals lead upstairs."
+      },
+      {
+        "id": "grade",
+        "term": "grade",
+        "meaning": "Assessment of a sorcerer or curse.",
+        "usage": "They got the grade wrong."
+      },
+      {
+        "id": "school",
+        "term": "Jujutsu High",
+        "meaning": "Specialist training school.",
+        "usage": "I go to Jujutsu High.",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Hard urban diagonals",
+    "shading": "Pool shadow under awnings",
+    "lighting": "Sodium rim against cold fill",
+    "atmosphere": "A familiar room gone quiet",
+    "palette": [
+      "Rail blue",
+      "Wet charcoal",
+      "Ticket pink",
+      "Aged brass"
+    ],
+    "composition": [
+      "Reflection first",
+      "Threshold in foreground",
+      "Isolate the empty seat"
+    ],
+    "vfx_language": [
+      "Ragged edge",
+      "Ink ripples",
+      "Trace fading to blue"
+    ],
+    "signature_shapes": [
+      "Ticket slit",
+      "Gate bars",
+      "Inset seal"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Visible cursed energy for the viewer",
+    "hero_power_colors": [
+      "blue",
+      "green",
+      "gold",
+      "violet",
+      "cyan"
+    ],
+    "crowd_color": "blue",
+    "threat_color": "red",
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "shoulder",
+      "insert",
+      "low"
+    ],
+    "floors": [
+      "tile",
+      "concrete",
+      "stone",
+      "street",
+      "wood"
+    ],
+    "walls": [
+      "teal",
+      "gray",
+      "wood",
+      "navy",
+      "brown",
+      "cream"
+    ],
+    "backdrops": [
+      "walls",
+      "city",
+      "trees",
+      "schoolyard"
+    ],
+    "moods": [
+      "cool",
+      "gloomy",
+      "warm",
+      "neon"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "Short box jacket",
+      "Slender commuter coat",
+      "Rolled sleeves over broad cuffs"
+    ],
+    "wardrobe": [
+      {
+        "id": "pupil",
+        "who": "first year",
+        "description": "Navy cropped uniform with plain copper snaps",
+        "renderer_outfit": "varsity",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "assistant",
+        "who": "assistant manager",
+        "description": "Smoke tailored jacket and green ID card",
+        "renderer_outfit": "satchel",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "visitor",
+        "who": "visiting student",
+        "description": "Cream neck wrap over loose indigo layers",
+        "renderer_outfit": "scarf",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "caretaker",
+        "who": "site keeper",
+        "description": "Plum work coat tied at the hip",
+        "renderer_outfit": "overalls",
+        "target_outfit": "haori"
+      }
+    ],
+    "hair_face": [
+      "Side-swept dark fringe",
+      "Round brows above a long nose",
+      "Brown coils with pearl clips"
+    ],
+    "gear": [
+      {
+        "id": "receipt",
+        "name": "paper receipt",
+        "looks_like": "Thin pink strip with two round stamps",
+        "sculpt_hint": "Flat strip, curled lip, raised discs and folded corner"
+      },
+      {
+        "id": "pass",
+        "name": "transit pass",
+        "looks_like": "Sea green card on a cord",
+        "sculpt_hint": "Rounded slab, inset rectangle, clip and cord loops"
+      },
+      {
+        "id": "bell",
+        "name": "counter bell",
+        "looks_like": "Brass dome with a black base",
+        "sculpt_hint": "Two stacked drums, dome, stem and round button"
+      }
+    ],
+    "faction_marks": [
+      "Blank tab at the hem",
+      "A double stitch used by one class"
+    ],
+    "oc_rules": [
+      "No face markings from a vessel",
+      "No blindfold with white spikes",
+      "Give the uniform an original fastening",
+      "Use an everyday object as the medium"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Tokyo",
+      "Kyoto",
+      "Saitama"
+    ],
+    "institutions": [
+      "Tokyo Jujutsu High",
+      "Kyoto Jujutsu High",
+      "Jujutsu headquarters"
+    ],
+    "factions": [
+      "Students",
+      "Assistant managers",
+      "Curse users"
+    ],
+    "hierarchy": [
+      "Pupil",
+      "Instructor",
+      "Principal"
+    ],
+    "everyday_life": [
+      "Put away wet mats",
+      "Trade sound stamps after practice",
+      "Trace a locker curse",
+      "Move a drill behind a Curtain",
+      "Sign out a sealed box",
+      "Have a paper familiar return a lost train pass"
+    ],
+    "environments": [
+      {
+        "id": "locker",
+        "name": "Last locker room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "walls",
+        "mood": "cool",
+        "visual_brief": "One open door leaks light",
+        "architecture": "Louvered lockers in ranks",
+        "lighting": "Cold strip glow",
+        "key_objects": [
+          "bench",
+          "chalk dust"
+        ],
+        "landmark_hint": "Tilt one locker on broken feet"
+      },
+      {
+        "id": "ticket",
+        "name": "Closed ticket hall",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Bent clock above empty gates",
+        "architecture": "Columns support a shallow roof",
+        "lighting": "Orange ticket slit",
+        "key_objects": [
+          "clock",
+          "receipt roll"
+        ],
+        "landmark_hint": "Gate arms framing the exit"
+      },
+      {
+        "id": "porch",
+        "name": "School approach",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "wood",
+        "backdrop": "trees",
+        "mood": "warm",
+        "visual_brief": "Stone steps disappear under trees",
+        "architecture": "Deep timber eaves",
+        "lighting": "Warm low sun",
+        "key_objects": [
+          "broom",
+          "board"
+        ],
+        "landmark_hint": "Layered eave and offset lanterns"
+      },
+      {
+        "id": "bridge",
+        "name": "Last train crossing",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Rails shine in the rain",
+        "architecture": "Riveted iron trusses",
+        "lighting": "Crosswalk pulses",
+        "key_objects": [
+          "bus stop",
+          "umbrella"
+        ],
+        "landmark_hint": "Leaning timetable box"
+      },
+      {
+        "id": "room",
+        "name": "Sealed archive",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "walls",
+        "mood": "gloomy",
+        "visual_brief": "Tags tremble on the drawers",
+        "architecture": "Low stacked cabinets",
+        "lighting": "One green lamp",
+        "key_objects": [
+          "cord",
+          "sealed box"
+        ],
+        "landmark_hint": "Giant numbered drawer"
+      },
+      {
+        "id": "roof",
+        "name": "Practice roof",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "cool",
+        "visual_brief": "Loose paper circles a drain",
+        "architecture": "Chain fence and service hut",
+        "lighting": "Late blue sky",
+        "key_objects": [
+          "drain",
+          "water tank"
+        ],
+        "landmark_hint": "Cylindrical tank on uneven legs"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Street horror with warmth",
+    "stakes": "Get a classmate through one last gate",
+    "humor": "A familiar with a day job",
+    "pacing": "Linger on silence then cut fast",
+    "themes": [
+      "Duty",
+      "Fear",
+      "Connection"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "exam_trial",
+      "fit": "A test of control becomes a rescue",
+      "world_hook": "In our class, a curse gets louder every time someone runs."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Civilians cannot see the danger",
+      "world_hook": "At our station, only sorcerers see the extra passenger."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A vow binds the pair",
+      "world_hook": "In my school, a promise can cost you your voice."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A small trick reads a condition",
+      "world_hook": "On my block, every broken promise feeds the same curse."
+    }
+  ],
+  "threats": [
+    {
+      "id": "echo",
+      "kind": "platform curse",
+      "signature": "Copies the last loud noise",
+      "beats_normal_powers_by": "Bracing and familiars both make noise",
+      "counter_hint": "Mark a stretch of silence"
+    },
+    {
+      "id": "exit",
+      "kind": "turnstile spirit",
+      "signature": "Folds the last gate into the first",
+      "beats_normal_powers_by": "Strong hands and barrier lines stay inside its loop",
+      "counter_hint": "Pass a stamped note through the gap"
+    },
+    {
+      "id": "chalk",
+      "kind": "classroom curse",
+      "signature": "Erases anything the teacher names",
+      "beats_normal_powers_by": "Muscle and familiars vanish on roll call",
+      "counter_hint": "Use a personal nickname"
+    },
+    {
+      "id": "rush",
+      "kind": "commuter curse",
+      "signature": "Splits with each footfall",
+      "beats_normal_powers_by": "Reinforcement and chasing familiars both add steps",
+      "counter_hint": "Move the queue instead"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No face markings from a vessel",
+      "No blindfold with white spikes",
+      "No dismemberment",
+      "No possession body horror",
+      "A school year does not determine a sorcerer’s grade.",
+      "A Curtain hides a site without automatically stopping every entrant."
+    ],
+    "canon_characters": [
+      "Yuji",
+      "Itadori",
+      "Megumi",
+      "Fushiguro",
+      "Nobara",
+      "Kugisaki",
+      "Satoru",
+      "Gojo",
+      "Gojō",
+      "Sukuna",
+      "Geto",
+      "Suguru",
+      "Maki",
+      "Yuta",
+      "Okkotsu",
+      "Nanami",
+      "Mahito",
+      "Toji",
+      "Inumaki",
+      "Panda",
+      "Kenjaku"
+    ],
+    "signature_moves": [
+      "Limitless",
+      "Six Eyes",
+      "Hollow Purple",
+      "Ten Shadows Technique",
+      "Malevolent Shrine",
+      "Unlimited Void",
+      "Idle Transfiguration",
+      "Divergent Fist"
+    ],
+    "signature_combos": [
+      "Blindfolded space controller with exceptional eyes",
+      "A student hosting a legendary curse after eating a relic"
+    ],
+    "famous_lines": [
+      "Nah, I'd win",
+      "Throughout heaven and earth"
+    ],
+    "spoiler_policy": "Skip late identities, major losses and endgame barrier politics.",
+    "content_limits": [
+      "No dismemberment",
+      "No possession body horror"
+    ]
+  }
+}

@@ -1,0 +1,669 @@
+{
+  "id": "naruto",
+  "title": "Naruto",
+  "aliases": [
+    "Naruto Shippuden",
+    "Naruto Shippūden",
+    "ナルト"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Masashi Kishimoto, Naruto, vols. 1–5 and 35",
+      "kind": "primary",
+      "note": "Primary reading anchor. Original staging examples and imagined threats are story options, not canon events."
+    },
+    {
+      "title": "Official episode guide, The Forest of Chakra",
+      "kind": "official",
+      "url": "https://naruto-official.com/en/anime/naruto1/list/01_234",
+      "note": "Training chakra control."
+    },
+    {
+      "title": "Official episode guide, Genin Takedown",
+      "kind": "official",
+      "url": "https://naruto-official.com/en/anime/naruto1/list/01_247",
+      "note": "Genin teams taking the Chunin Exam."
+    },
+    {
+      "title": "VIZ Shippuden, Part 3",
+      "kind": "official",
+      "url": "https://www.viz.com/anime/tv-show/naruto-shippuden-video/video-unit/11",
+      "note": "Nature training and mission context."
+    }
+  ],
+  "power_system": {
+    "name": "Chakra and nature transformation",
+    "system_kind": "technique",
+    "source": "A ninja molds physical and spiritual energy into chakra.",
+    "acquisition": "Training develops control, then a specialist learns to change chakra nature.",
+    "visible_signature": "Footprints hold on water or bark. A nature change visibly affects nearby material.",
+    "categories": [
+      {
+        "id": "fire",
+        "name": "Fire",
+        "description": "Chakra takes on heat and flame.",
+        "everyday_use": "Warm a forge for the village potter.",
+        "combat_use": "Clear a frozen path.",
+        "visual": "Orange folds curl upward",
+        "color": "orange",
+        "counters": [
+          "water"
+        ]
+      },
+      {
+        "id": "water",
+        "name": "Water",
+        "description": "Chakra shapes water or creates a flow.",
+        "everyday_use": "Fill a dry rice channel.",
+        "combat_use": "Carry a stranded raft.",
+        "visual": "Blue arc divides in two",
+        "color": "blue",
+        "counters": [
+          "earth"
+        ]
+      },
+      {
+        "id": "earth",
+        "name": "Earth",
+        "description": "Change terrain with chakra.",
+        "everyday_use": "Lift the sunken market step.",
+        "combat_use": "Shelter a team from falling tiles.",
+        "visual": "Banded stone rises in slabs",
+        "color": "gold",
+        "counters": [
+          "lightning"
+        ]
+      },
+      {
+        "id": "lightning",
+        "name": "Lightning",
+        "description": "Convert chakra into an electrical effect.",
+        "everyday_use": "Light a practice bulb.",
+        "combat_use": "Interrupt an earthen jutsu.",
+        "visual": "Short bright forks",
+        "color": "yellow",
+        "counters": [
+          "wind"
+        ]
+      },
+      {
+        "id": "wind",
+        "name": "Wind",
+        "description": "Mold moving air.",
+        "everyday_use": "Lift fallen leaves off a roof.",
+        "combat_use": "Turn a smoke bank aside.",
+        "visual": "Leaves spiral sideways",
+        "color": "green",
+        "counters": [
+          "fire"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "genin",
+        "label": "Genin",
+        "meaning": "Junior ninja on an assigned team",
+        "order": 0
+      },
+      {
+        "id": "chunin",
+        "label": "Chunin",
+        "meaning": "Can lead a mission",
+        "order": 1
+      },
+      {
+        "id": "jonin",
+        "label": "Jonin",
+        "meaning": "Elite ninja often trusted to train a squad",
+        "order": 2
+      }
+    ],
+    "costs_limits": [
+      "Chakra runs out",
+      "Control takes practice",
+      "Nature aptitude varies",
+      "Team tasks cost time"
+    ],
+    "combat_logic": [
+      "Water checks fire",
+      "Earth checks water",
+      "Lightning checks earth",
+      "Wind checks lightning",
+      "Fire checks wind",
+      "Skill and output still matter"
+    ],
+    "naming_pattern": "<Nature> Style: <specific image> Jutsu",
+    "rules": [
+      {
+        "id": "mold",
+        "text": "Chakra draws on physical and spiritual energy.",
+        "kind": "hard"
+      },
+      {
+        "id": "skill",
+        "text": "An affinity alone does not teach a finished jutsu.",
+        "kind": "hard"
+      },
+      {
+        "id": "climb",
+        "text": "Tree climbing requires steady chakra at the feet.",
+        "kind": "hard"
+      },
+      {
+        "id": "blood",
+        "text": "A bloodline limit cannot be picked up as an ordinary class lesson.",
+        "kind": "hard"
+      },
+      {
+        "id": "cost",
+        "text": "A depleted ninja needs recovery before large chakra expenditures.",
+        "kind": "hard"
+      },
+      {
+        "id": "rank",
+        "text": "Winning one exam match does not guarantee promotion.",
+        "kind": "hard"
+      },
+      {
+        "id": "nature",
+        "text": "Two teammates combining effects do not gain a new bloodline.",
+        "kind": "hard"
+      },
+      {
+        "id": "place",
+        "text": "A Kage leads a hidden village rather than the entire country.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "chakra",
+        "term": "chakra",
+        "meaning": "Power molded by ninja.",
+        "usage": "I'm wasting chakra."
+      },
+      {
+        "id": "ninja",
+        "term": "ninja",
+        "meaning": "A trained operative.",
+        "usage": "Both my parents are ninja."
+      },
+      {
+        "id": "shinobi",
+        "term": "shinobi",
+        "meaning": "Another name for a ninja.",
+        "usage": "Even shinobi need a break."
+      },
+      {
+        "id": "jutsu",
+        "term": "jutsu",
+        "meaning": "A practiced technique.",
+        "usage": "My jutsu moves one tile."
+      },
+      {
+        "id": "ninjutsu",
+        "term": "ninjutsu",
+        "meaning": "Techniques that use chakra to produce effects.",
+        "usage": "Ninjutsu is my worst class."
+      },
+      {
+        "id": "genjutsu",
+        "term": "genjutsu",
+        "meaning": "An illusion affecting perception.",
+        "usage": "That bridge is a genjutsu."
+      },
+      {
+        "id": "taijutsu",
+        "term": "taijutsu",
+        "meaning": "Physical training and movement arts.",
+        "usage": "We practice taijutsu before lunch."
+      },
+      {
+        "id": "genin",
+        "term": "genin",
+        "meaning": "Junior field rank.",
+        "usage": "I'm still a genin."
+      },
+      {
+        "id": "chunin",
+        "term": "chunin",
+        "meaning": "Middle ninja rank.",
+        "usage": "Our only chunin is stuck outside."
+      },
+      {
+        "id": "jonin",
+        "term": "jonin",
+        "meaning": "Elite field rank.",
+        "usage": "Our jonin watches from a tree."
+      },
+      {
+        "id": "nature",
+        "term": "chakra nature",
+        "meaning": "Elemental property of chakra.",
+        "usage": "My chakra nature is wind."
+      },
+      {
+        "id": "mission",
+        "term": "mission",
+        "meaning": "Assigned village task.",
+        "usage": "Our mission is delivering rice."
+      },
+      {
+        "id": "leaf",
+        "term": "Hidden Leaf Village",
+        "meaning": "Hidden village of the Land of Fire.",
+        "usage": "I grew up in the Hidden Leaf Village.",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Bold contour with scuffed edges",
+    "shading": "Simple shadow wedges",
+    "lighting": "Late light through slats",
+    "atmosphere": "Road dust and leaf scatter",
+    "palette": [
+      "Clay red",
+      "Pine green",
+      "Ink navy",
+      "Wheat yellow"
+    ],
+    "composition": [
+      "Track sandals",
+      "Hold the team triangle",
+      "Look over a roof ridge"
+    ],
+    "vfx_language": [
+      "Dust trails",
+      "Water rings",
+      "Leaf wakes"
+    ],
+    "signature_shapes": [
+      "Scroll curl",
+      "Sloped tile",
+      "Knotted parcel"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "trail",
+    "mark_meaning": "Chakra flow visualized through contact",
+    "hero_power_colors": [
+      "green",
+      "gold",
+      "yellow",
+      "blue",
+      "orange"
+    ],
+    "crowd_color": "cyan",
+    "threat_color": "violet",
+    "cast_style": "beam",
+    "power_style": "ring",
+    "camera_bias": [
+      "follow",
+      "wide",
+      "insert"
+    ],
+    "floors": [
+      "dirt",
+      "wood",
+      "grass",
+      "stone",
+      "tile"
+    ],
+    "walls": [
+      "wood",
+      "cream",
+      "red",
+      "brown",
+      "teal"
+    ],
+    "backdrops": [
+      "hills",
+      "schoolyard",
+      "trees",
+      "houses",
+      "walls",
+      "harbor"
+    ],
+    "moods": [
+      "warm",
+      "cool",
+      "pastel",
+      "gloomy"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "Short vest over long tunic",
+      "Rolled trousers and calf wraps",
+      "Sling bag across a capelet"
+    ],
+    "wardrobe": [
+      {
+        "id": "courier",
+        "who": "river messenger",
+        "description": "Plum short jacket with square parcel pouch",
+        "renderer_outfit": "satchel",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "teacher",
+        "who": "academy tutor",
+        "description": "Slate vest over a rust tunic",
+        "renderer_outfit": "varsity",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "potter",
+        "who": "kiln worker",
+        "description": "Apricot apron with smooth clay patches",
+        "renderer_outfit": "overalls",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "leader",
+        "who": "team lead",
+        "description": "Moss shoulder layers and an ivory neck wrap",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      }
+    ],
+    "hair_face": [
+      "Low bun held by string",
+      "Thick uneven bangs",
+      "Freckles and square glasses"
+    ],
+    "gear": [
+      {
+        "id": "map",
+        "name": "route map",
+        "looks_like": "Creased ochre paper with blue river",
+        "sculpt_hint": "Folded planes, raised river bends and corner tabs"
+      },
+      {
+        "id": "rice",
+        "name": "rice parcel",
+        "looks_like": "Two pale leaf folds tied in red",
+        "sculpt_hint": "Soft wedge, leaf plates, cross bands and knot"
+      },
+      {
+        "id": "tile",
+        "name": "roof tile",
+        "looks_like": "Curved green ceramic with a chip",
+        "sculpt_hint": "Nested curved strips, two lips and pale chip"
+      }
+    ],
+    "faction_marks": [
+      "Team thread on a bag",
+      "Plain cloth patch without a village emblem"
+    ],
+    "oc_rules": [
+      "No cheek whiskers with orange gear",
+      "No inherited eye patterns",
+      "Vary ties by village craft",
+      "Use an unmarked band instead of a copied crest"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Land of Fire",
+      "Land of Wind",
+      "Land of Waves"
+    ],
+    "institutions": [
+      "Ninja Academy",
+      "Mission assignment office",
+      "Kage office"
+    ],
+    "factions": [
+      "Village teams",
+      "Medical ninja",
+      "Travelling merchants"
+    ],
+    "hierarchy": [
+      "Genin",
+      "Chunin",
+      "Jonin"
+    ],
+    "everyday_life": [
+      "Deliver a rice order",
+      "Climb for lost laundry",
+      "Lift silt from a gate",
+      "Find a flooded trail",
+      "Test a bulb with lightning chakra",
+      "Catch a ferry with a puff of wind"
+    ],
+    "environments": [
+      {
+        "id": "mill",
+        "name": "Upper rice mill",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "wood",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Paddy terraces behind the wheel",
+        "architecture": "Timber loft on posts",
+        "lighting": "Honey morning",
+        "key_objects": [
+          "wheel",
+          "grain sacks"
+        ],
+        "landmark_hint": "Oversized worn water wheel"
+      },
+      {
+        "id": "class",
+        "name": "Academy practice room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Paper curls by a window",
+        "architecture": "Tiered wooden desks",
+        "lighting": "Window stripes",
+        "key_objects": [
+          "brush",
+          "chalk tray"
+        ],
+        "landmark_hint": "Low teaching plinth"
+      },
+      {
+        "id": "stream",
+        "name": "Forest crossing",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "wood",
+        "backdrop": "trees",
+        "mood": "cool",
+        "visual_brief": "Wet planks over blue current",
+        "architecture": "Swaying narrow bridge",
+        "lighting": "Dappled green shade",
+        "key_objects": [
+          "rope rail",
+          "mile post"
+        ],
+        "landmark_hint": "Offset bridge posts over reeds"
+      },
+      {
+        "id": "gate",
+        "name": "Delivery gate",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "houses",
+        "mood": "pastel",
+        "visual_brief": "A line of parcels in the sun",
+        "architecture": "Double roof above a passage",
+        "lighting": "Bright edge light",
+        "key_objects": [
+          "parcel",
+          "awning"
+        ],
+        "landmark_hint": "Three stacked roof ridges"
+      },
+      {
+        "id": "office",
+        "name": "Mission desk",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "brown",
+        "backdrop": "walls",
+        "mood": "gloomy",
+        "visual_brief": "Task scrolls fill a tiny room",
+        "architecture": "Curved shelving and a deep desk",
+        "lighting": "Lantern at elbow height",
+        "key_objects": [
+          "map",
+          "ink pad"
+        ],
+        "landmark_hint": "Layered map rack"
+      },
+      {
+        "id": "quay",
+        "name": "River village pier",
+        "kind": "exterior",
+        "floor": "wood",
+        "walls": "teal",
+        "backdrop": "harbor",
+        "mood": "cool",
+        "visual_brief": "A ferry drifts past reeds",
+        "architecture": "Sloping dock and fish sheds",
+        "lighting": "Fog over pale water",
+        "key_objects": [
+          "oar",
+          "rice parcel"
+        ],
+        "landmark_hint": "Crooked signal post with cloth ribbons"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Team adventure",
+    "stakes": "A village depends on an ordinary delivery",
+    "humor": "An embarrassing practice exercise",
+    "pacing": "Quick travel then a long choice",
+    "themes": [
+      "Trust",
+      "Control",
+      "Resourcefulness"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "exam_trial",
+      "fit": "Control matters more than speed",
+      "world_hook": "In our village, the exam starts halfway up a tree."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Opposite natures solve one task",
+      "world_hook": "On our team, every rookie has to cross the river dry."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "The mentor once failed this route",
+      "world_hook": "In our village, a lost delivery counts as a failed mission."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Protect the client without revealing a disguise",
+      "world_hook": "On this ferry, one passenger is a ninja in disguise."
+    }
+  ],
+  "threats": [
+    {
+      "id": "silt",
+      "kind": "moving silt jutsu",
+      "signature": "Swallows the mill posts",
+      "beats_normal_powers_by": "Water spreads silt and earth sinks with the load",
+      "counter_hint": "Float the load first"
+    },
+    {
+      "id": "echo",
+      "kind": "false path illusion",
+      "signature": "Shows identical bridge exits",
+      "beats_normal_powers_by": "Fire and lightning reveal the same false image",
+      "counter_hint": "Ask a teammate outside to interrupt the illusion"
+    },
+    {
+      "id": "raft",
+      "kind": "loose ferry",
+      "signature": "Drifts away with the food",
+      "beats_normal_powers_by": "Wind spins it and water pushes it past the pier",
+      "counter_hint": "Change the shape of the bank"
+    },
+    {
+      "id": "fog",
+      "kind": "chakra fog",
+      "signature": "Hides the academy markers",
+      "beats_normal_powers_by": "Fire makes steam and wind only shifts it",
+      "counter_hint": "Read ripples at ankle height"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No cheek whiskers with orange gear",
+      "No inherited eye patterns",
+      "No graphic ninja injuries",
+      "No real-world fighting instructions",
+      "Two teammates combining effects do not gain a new bloodline.",
+      "A Kage leads a hidden village rather than the entire country."
+    ],
+    "canon_characters": [
+      "Naruto",
+      "Uzumaki",
+      "Sasuke",
+      "Uchiha",
+      "Sakura",
+      "Haruno",
+      "Kakashi",
+      "Hatake",
+      "Hinata",
+      "Hyuga",
+      "Hyūga",
+      "Itachi",
+      "Gaara",
+      "Rock Lee",
+      "Jiraiya",
+      "Orochimaru",
+      "Tsunade",
+      "Madara",
+      "Obito",
+      "Shikamaru",
+      "Minato",
+      "Kurama"
+    ],
+    "signature_moves": [
+      "Rasengan",
+      "Chidori",
+      "Sharingan",
+      "Byakugan",
+      "Rinnegan",
+      "Rasenshuriken",
+      "Susanoo",
+      "Shadow Clone Jutsu"
+    ],
+    "signature_combos": [
+      "Orange outcast hosts a fox and wants to lead the village",
+      "Last heir with copied eyes seeking an older sibling"
+    ],
+    "famous_lines": [
+      "Believe it",
+      "That’s my ninja way"
+    ],
+    "spoiler_policy": "Avoid war outcomes, family reveals and successor-era politics.",
+    "content_limits": [
+      "No graphic ninja injuries",
+      "No real-world fighting instructions"
+    ]
+  }
+}

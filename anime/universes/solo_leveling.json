@@ -1,0 +1,651 @@
+{
+  "id": "solo_leveling",
+  "title": "Solo Leveling",
+  "aliases": [
+    "Only I Level Up",
+    "나 혼자만 레벨업"
+  ],
+  "subgenres": [
+    "isekai"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Anime episode 1",
+      "url": "https://sololeveling-anime.net/story/1st.html?id=01",
+      "note": "Gate premise and rank on awakening."
+    },
+    {
+      "kind": "official",
+      "title": "Anime season one",
+      "url": "https://sololeveling-anime.net/1st/",
+      "note": "Hunters work inside dungeons."
+    },
+    {
+      "kind": "official",
+      "title": "Yen Press novel volume one",
+      "url": "https://yenpress.com/titles/9781975319281-solo-leveling-vol-1-novel",
+      "note": "English terminology."
+    }
+  ],
+  "power_system": {
+    "system_kind": "supernatural",
+    "name": "Awakened hunters, mana ranks and gates",
+    "source": "Awakening gives a human magical ability.",
+    "acquisition": "Awaken, have mana assessed and register for raids.",
+    "visible_signature": "A rank badge and a change in the air beside a gate.",
+    "naming_pattern": "<effect> <role>",
+    "categories": [
+      {
+        "id": "guard",
+        "name": "Tank",
+        "description": "A durable front liner protects others.",
+        "everyday_use": "Hold a lift door while the crew loads.",
+        "combat_use": "Keep falling debris off the medic.",
+        "visual": "Amber dome dents.",
+        "color": "gold"
+      },
+      {
+        "id": "heal",
+        "name": "Healer",
+        "description": "A support hunter restores injured allies.",
+        "everyday_use": "Relieve a strained wrist after work.",
+        "combat_use": "Care for a teammate during a retreat.",
+        "visual": "Green dots return to a pulse.",
+        "color": "green"
+      },
+      {
+        "id": "caster",
+        "name": "Mage",
+        "description": "A spell specialist shapes mana.",
+        "everyday_use": "Light a loading dock with pale sparks.",
+        "combat_use": "Illuminate a dark cavern.",
+        "visual": "Blue squares climb a wall.",
+        "color": "blue"
+      },
+      {
+        "id": "fighter",
+        "name": "Fighter",
+        "description": "An awakened athlete excels at physical work.",
+        "everyday_use": "Lift a stone sample for a miner.",
+        "combat_use": "Carry a tired teammate home.",
+        "visual": "White footprints sink into dust.",
+        "color": "white"
+      }
+    ],
+    "tiers": [
+      {
+        "order": 0,
+        "id": "rank_e",
+        "label": "E-rank",
+        "meaning": "Lowest assessed category."
+      },
+      {
+        "order": 1,
+        "id": "rank_d",
+        "label": "D-rank",
+        "meaning": "One grade above E."
+      },
+      {
+        "order": 2,
+        "id": "rank_c",
+        "label": "C-rank",
+        "meaning": "Middle of ordinary raid work."
+      },
+      {
+        "order": 3,
+        "id": "rank_b",
+        "label": "B-rank",
+        "meaning": "Above C."
+      },
+      {
+        "order": 4,
+        "id": "rank_a",
+        "label": "A-rank",
+        "meaning": "High measured ability."
+      },
+      {
+        "order": 5,
+        "id": "rank_s",
+        "label": "S-rank",
+        "meaning": "Top standard classification."
+      }
+    ],
+    "costs_limits": [
+      "Rank rarely changes",
+      "Mana runs low",
+      "Gate ratings can mislead",
+      "Teams depend on support"
+    ],
+    "combat_logic": [
+      "An empty mana pool stops casting",
+      "A stronger hunter may misread a clue",
+      "A medic cannot fix a blocked road",
+      "Clear the team before the exit closes"
+    ],
+    "rules": [
+      {
+        "id": "gate",
+        "kind": "hard",
+        "text": "A gate connects the ordinary world to a dungeon."
+      },
+      {
+        "id": "measure",
+        "kind": "hard",
+        "text": "A hunter's rank depends on measured magical power."
+      },
+      {
+        "id": "fixed",
+        "kind": "hard",
+        "text": "Ordinary hunters do not gain levels after raids."
+      },
+      {
+        "id": "rare",
+        "kind": "hard",
+        "text": "Reawakening is exceptional."
+      },
+      {
+        "id": "floor",
+        "kind": "hard",
+        "text": "E is the lowest recognized hunter rank."
+      },
+      {
+        "id": "ceiling",
+        "kind": "hard",
+        "text": "S is the highest ordinary letter rank."
+      },
+      {
+        "id": "raid",
+        "kind": "hard",
+        "text": "A raid team can contain different specialties."
+      },
+      {
+        "id": "player",
+        "kind": "hard",
+        "text": "An ordinary hunter cannot access the protagonist's interface."
+      },
+      {
+        "id": "team",
+        "kind": "soft",
+        "text": "Treat the porter as a witness to what others missed."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "hunter",
+        "term": "hunter",
+        "meaning": "Awakened raid worker",
+        "usage": "Dad is a hunter too.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gate",
+        "term": "gate",
+        "meaning": "Entrance to another dimension",
+        "usage": "A gate opens by the bakery.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dungeon",
+        "term": "dungeon",
+        "meaning": "Realm behind the gate",
+        "usage": "Our dungeon smells like rain.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "raid",
+        "term": "raid",
+        "meaning": "Expedition into a dungeon",
+        "usage": "This is my first raid.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guild",
+        "term": "guild",
+        "meaning": "Organized hunter group",
+        "usage": "The guild pays for the bus.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mana",
+        "term": "mana",
+        "meaning": "Magical energy",
+        "usage": "I barely have any mana left.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "awakening",
+        "term": "awakening",
+        "meaning": "First onset of power",
+        "usage": "My awakening happens during lunch.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "e_rank",
+        "term": "E-rank",
+        "meaning": "Lowest grade",
+        "usage": "My card says E-rank.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "s_rank",
+        "term": "S-rank",
+        "meaning": "Highest normal grade",
+        "usage": "An S-rank walks past us.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "healer",
+        "term": "healer",
+        "meaning": "Support specialist",
+        "usage": "The healer knows my name.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tank",
+        "term": "tank",
+        "meaning": "Protective front liner",
+        "usage": "Our tank takes the heavy bag.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mage",
+        "term": "mage",
+        "meaning": "Spell specialist",
+        "usage": "A mage lights the path.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dungeon_break",
+        "term": "dungeon break",
+        "meaning": "Monsters escape into the city",
+        "usage": "We're afraid of a dungeon break.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Precise edges",
+    "shading": "Deep cool shadows",
+    "lighting": "Electric rim",
+    "atmosphere": "Modern workday broken by the impossible",
+    "palette": [
+      "ice blue",
+      "asphalt",
+      "tangerine",
+      "mint"
+    ],
+    "composition": [
+      "insert rank card",
+      "wide portal",
+      "shoulder behind porter"
+    ],
+    "vfx_language": [
+      "angular mana shards",
+      "cold ripples",
+      "panel light"
+    ],
+    "signature_shapes": [
+      "broken rings",
+      "hexagonal crystals",
+      "badge rectangles"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Hunter rank shown to viewers",
+    "hero_power_colors": [
+      "blue",
+      "white",
+      "green",
+      "gold"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "insert",
+      "wide",
+      "shoulder"
+    ],
+    "moods": [
+      "cool",
+      "warm",
+      "neon",
+      "gloomy"
+    ],
+    "floors": [
+      "street",
+      "tile",
+      "concrete",
+      "stone"
+    ],
+    "walls": [
+      "blue",
+      "white",
+      "orange",
+      "gray",
+      "purple",
+      "cream"
+    ],
+    "backdrops": [
+      "city",
+      "yard",
+      "alley",
+      "ruins",
+      "suburban"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "padded vest",
+      "long split raincoat",
+      "oversized porter bag"
+    ],
+    "hair_face": [
+      "wavy cropped hair",
+      "soft eyebrows",
+      "asymmetrical fringe"
+    ],
+    "wardrobe": [
+      {
+        "id": "porter",
+        "who": "Porter",
+        "description": "Sun yellow vest and gray backpack",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "medic",
+        "who": "Healer",
+        "description": "Mint work coat over dark trousers",
+        "renderer_outfit": "hoodie",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "miner",
+        "who": "Miner",
+        "description": "Rust bib and dull blue pockets",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "chief",
+        "who": "Guild coordinator",
+        "description": "Gray jacket with an orange lanyard",
+        "renderer_outfit": "varsity",
+        "target_outfit": "noble_coat"
+      }
+    ],
+    "gear": [
+      {
+        "id": "badge",
+        "name": "rank badge",
+        "looks_like": "A plastic card under a cloudy sleeve",
+        "sculpt_hint": "Flat card, rim strips, clip and rank plate"
+      },
+      {
+        "id": "stone",
+        "name": "mana crystal",
+        "looks_like": "A blue mineral in a sample tray",
+        "sculpt_hint": "Long prism, chips, base and rim"
+      },
+      {
+        "id": "meter",
+        "name": "reading meter",
+        "looks_like": "Orange case with a dull glass screen",
+        "sculpt_hint": "Body, face, two buttons, handle and indicator"
+      }
+    ],
+    "oc_rules": [
+      "No floating status windows",
+      "Avoid black hood and purple eyes",
+      "Use an original guild patch",
+      "Keep gear consistent with pay grade"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Seoul",
+      "Busan",
+      "Jeju Island"
+    ],
+    "institutions": [
+      "Hunters Association",
+      "guild offices",
+      "raid teams"
+    ],
+    "factions": [
+      "independent hunters",
+      "guild hunters",
+      "mining crews"
+    ],
+    "hierarchy": [
+      "porters",
+      "team leaders",
+      "guild masters"
+    ],
+    "everyday_life": [
+      "Check rank cards",
+      "Pack lunches for miners",
+      "Test a meter",
+      "Queue at the association",
+      "Take a shuttle to a gate",
+      "Sort crystals by color"
+    ],
+    "environments": [
+      {
+        "id": "stop",
+        "name": "Gate shuttle",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "blue",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "A portal reflects in bus windows.",
+        "architecture": "Steel shelter",
+        "lighting": "Morning glass glare",
+        "key_objects": [
+          "fare board",
+          "benches"
+        ],
+        "landmark_hint": "A leaning bus timetable"
+      },
+      {
+        "id": "desk",
+        "name": "Assessment desk",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "An old number shines on a card.",
+        "architecture": "High reception bays",
+        "lighting": "Panel light",
+        "key_objects": [
+          "queue tickets",
+          "reader"
+        ],
+        "landmark_hint": "Two tier registration kiosk"
+      },
+      {
+        "id": "yard",
+        "name": "Miner yard",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "orange",
+        "backdrop": "yard",
+        "mood": "warm",
+        "visual_brief": "Dust coats neat rows of bags.",
+        "architecture": "Low loading sheds",
+        "lighting": "Late orange sun",
+        "key_objects": [
+          "totes",
+          "cart"
+        ],
+        "landmark_hint": "Tiered sorting bin"
+      },
+      {
+        "id": "mouth",
+        "name": "Gate mouth",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "alley",
+        "mood": "neon",
+        "visual_brief": "A portal doubles the wet street.",
+        "architecture": "High utility walls",
+        "lighting": "Blue edge light",
+        "key_objects": [
+          "barriers",
+          "markers"
+        ],
+        "landmark_hint": "Offset rings around a dark opening"
+      },
+      {
+        "id": "cave",
+        "name": "Glass gallery",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "purple",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Crystals repeat every footstep.",
+        "architecture": "Oblique rock shelves",
+        "lighting": "Reflected blue",
+        "key_objects": [
+          "crystal clusters",
+          "lanterns"
+        ],
+        "landmark_hint": "Tall leaning crystal fan"
+      },
+      {
+        "id": "rest",
+        "name": "Crew canteen",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "cream",
+        "backdrop": "suburban",
+        "mood": "warm",
+        "visual_brief": "A meal tray waits on an empty table.",
+        "architecture": "Vinyl booths",
+        "lighting": "Hanging bulbs",
+        "key_objects": [
+          "lunch tins",
+          "cups"
+        ],
+        "landmark_hint": "A row of dented meal lockers"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Workplace suspense",
+    "stakes": "A teammate gets forgotten",
+    "humor": "The porter has the best snacks",
+    "pacing": "Quiet setup then a frantic return",
+    "themes": [
+      "worth",
+      "solidarity",
+      "attention"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "The lowest grade notices a valuable property.",
+      "world_hook": "In this city, a letter decides how much a hunter earns."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "An experienced porter remembers a medic's advice.",
+      "world_hook": "In this guild, the healer checks the porters first."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Two applicants carry one team home.",
+      "world_hook": "In this guild, even rivals share a raid roster."
+    }
+  ],
+  "threats": [
+    {
+      "id": "hush",
+      "kind": "Quiet cavern",
+      "signature": "Sound stops at a bright line.",
+      "beats_normal_powers_by": "Warnings never reach the rear.",
+      "counter_hint": "Signal with a familiar light."
+    },
+    {
+      "id": "mirror",
+      "kind": "Crystal mimic",
+      "signature": "A hundred exits shine.",
+      "beats_normal_powers_by": "Running and stronger light multiply confusion.",
+      "counter_hint": "Recognize the real shuttle reflection."
+    },
+    {
+      "id": "drain",
+      "kind": "Mana leech",
+      "signature": "Nearby spells flicker out.",
+      "beats_normal_powers_by": "Casting feeds the glow.",
+      "counter_hint": "Use the mundane badge."
+    },
+    {
+      "id": "error",
+      "kind": "Missing porter",
+      "signature": "A name disappears from the board.",
+      "beats_normal_powers_by": "High ranks cannot restore a roster.",
+      "counter_hint": "Compare lunch counts."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No daily quests",
+      "No level gains",
+      "No shadow army",
+      "No instant reawakening",
+      "No universal player screen",
+      "Count ordinary workers"
+    ],
+    "canon_characters": [
+      "Sung Jinwoo",
+      "Jinwoo",
+      "Sung Jin-Woo",
+      "Jin-Woo",
+      "Cha Hae-In",
+      "Hae-In",
+      "Yoo Jinho",
+      "Jinho",
+      "Go Gunhee",
+      "Gunhee",
+      "Woo Jinchul",
+      "Jinchul",
+      "Choi Jong-In",
+      "Baek Yoonho",
+      "Lee Joohee",
+      "Igris",
+      "Beru",
+      "Thomas Andre"
+    ],
+    "signature_moves": [
+      "Shadow Extraction",
+      "Shadow Exchange",
+      "Shadow Storage",
+      "Ruler’s Authority",
+      "Monarch’s Domain",
+      "Demon Castle Key"
+    ],
+    "signature_combos": [
+      "Weakest hunter plus a private leveling window",
+      "Shadow ruler with a growing army"
+    ],
+    "spoiler_policy": "No origins of gates, ruler identities or late family reveals.",
+    "content_limits": [
+      "No graphic injuries",
+      "No fatal penalty challenges"
+    ]
+  }
+}

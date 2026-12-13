@@ -1,0 +1,632 @@
+{
+  "id": "attack_on_titan",
+  "title": "Attack on Titan",
+  "aliases": [
+    "Shingeki no Kyojin",
+    "進撃の巨人"
+  ],
+  "subgenres": [
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Anime season one glossary",
+      "url": "https://shingeki.tv/season1/yougo/",
+      "note": "Walls, branches and training."
+    },
+    {
+      "kind": "official",
+      "title": "Season one episode 7",
+      "url": "https://shingeki.tv/season1/story/episode_07.php",
+      "note": "Mobility and supply limits."
+    },
+    {
+      "kind": "official",
+      "title": "Season one character guide",
+      "url": "https://shingeki.tv/season1/character/",
+      "note": "Cadet roles."
+    },
+    {
+      "kind": "official",
+      "title": "Kodansha volume one",
+      "url": "https://kodansha.us/series/attack-on-titan/volume-1/",
+      "note": "Opening setting."
+    }
+  ],
+  "power_system": {
+    "system_kind": "technology",
+    "name": "Wall districts, cadet training and ODM mobility",
+    "source": "Human training and limited equipment within the walls.",
+    "acquisition": "Enroll as a cadet, qualify, then serve in one branch.",
+    "visible_signature": "A chalk tally tracks the people still missing.",
+    "naming_pattern": "<district task> <crew nickname>",
+    "categories": [
+      {
+        "id": "runner",
+        "name": "Courier",
+        "description": "A trained runner physically carries news.",
+        "everyday_use": "Deliver the bakery count before dawn.",
+        "combat_use": "Reach a shelter with a route change.",
+        "visual": "White scarf cuts across red tile.",
+        "color": "white"
+      },
+      {
+        "id": "rider",
+        "name": "Horsemanship",
+        "description": "Stable hands care for the district horses.",
+        "everyday_use": "Carry grain across a pasture.",
+        "combat_use": "Move a late passenger at ground level.",
+        "visual": "Brown hoof prints in wet dirt.",
+        "color": "orange"
+      },
+      {
+        "id": "clerk",
+        "name": "Supply",
+        "description": "A clerk accounts for people and provisions.",
+        "everyday_use": "Catch a duplicate ration entry.",
+        "combat_use": "Find names left off a shelter list.",
+        "visual": "Gold ticks on a slate.",
+        "color": "gold"
+      },
+      {
+        "id": "cadet",
+        "name": "Mobility",
+        "description": "Qualified cadets can traverse city heights.",
+        "everyday_use": "Return a lost school pennant during a supervised drill.",
+        "combat_use": "Check a roof for a stranded civilian.",
+        "visual": "A green cloak sweeps past chimneys.",
+        "color": "green"
+      }
+    ],
+    "tiers": [
+      {
+        "order": 0,
+        "id": "cadet",
+        "label": "Cadet",
+        "meaning": "Learns under supervision."
+      },
+      {
+        "order": 1,
+        "id": "graduate",
+        "label": "Graduate",
+        "meaning": "May enter an eligible branch."
+      },
+      {
+        "order": 2,
+        "id": "leader",
+        "label": "Squad leader",
+        "meaning": "Responsible for a small group. This is a career sketch."
+      }
+    ],
+    "costs_limits": [
+      "Fatigue slows a runner",
+      "A horse needs rest",
+      "Gas supplies run out",
+      "News can be stale"
+    ],
+    "combat_logic": [
+      "An empty wagon can mean someone is missing",
+      "A Titan changes the available time",
+      "Crowds hide small children",
+      "Distance matters"
+    ],
+    "rules": [
+      {
+        "id": "finite",
+        "kind": "hard",
+        "text": "ODM travel cannot continue on empty gas."
+      },
+      {
+        "id": "walls",
+        "kind": "hard",
+        "text": "Wall Rose lies inside Wall Maria."
+      },
+      {
+        "id": "inner",
+        "kind": "hard",
+        "text": "Wall Sina is the innermost of the three."
+      },
+      {
+        "id": "garrison",
+        "kind": "hard",
+        "text": "The Garrison protects towns and walls."
+      },
+      {
+        "id": "expedition",
+        "kind": "hard",
+        "text": "The Survey Corps travels beyond the walls."
+      },
+      {
+        "id": "school",
+        "kind": "hard",
+        "text": "Cadets train before choosing a branch."
+      },
+      {
+        "id": "human",
+        "kind": "hard",
+        "text": "An ordinary cadet has no magic."
+      },
+      {
+        "id": "civic",
+        "kind": "hard",
+        "text": "A ration card cannot appoint an officer."
+      },
+      {
+        "id": "timeline",
+        "kind": "soft",
+        "text": "Keep a new district crisis local to one street."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "cadet",
+        "term": "cadet",
+        "meaning": "Trainee",
+        "usage": "I'm the last cadet here.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "district",
+        "term": "district",
+        "meaning": "Town along the walls",
+        "usage": "Our district smells like bread.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "titan",
+        "term": "Titan",
+        "meaning": "Giant that threatens humans",
+        "usage": "A Titan towers over the roofs.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "garrison",
+        "term": "Garrison",
+        "meaning": "Town defenders",
+        "usage": "The Garrison needs my count.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "survey_corps",
+        "term": "Survey Corps",
+        "meaning": "Expedition branch",
+        "usage": "My cousin joins the Survey Corps.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "military_police",
+        "term": "Military Police",
+        "meaning": "Interior service",
+        "usage": "The Military Police ask for names.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "wall_maria",
+        "term": "Wall Maria",
+        "meaning": "Outer wall",
+        "usage": "Grandma lived near Wall Maria.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "wall_rose",
+        "term": "Wall Rose",
+        "meaning": "Middle wall",
+        "usage": "We can see Wall Rose.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "wall_sina",
+        "term": "Wall Sina",
+        "meaning": "Inner wall",
+        "usage": "My letters go to Wall Sina.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "odm_gear",
+        "term": "ODM gear",
+        "meaning": "Specialized mobility equipment",
+        "usage": "My cousin trains with ODM gear.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "training_corps",
+        "term": "training corps",
+        "meaning": "Cadet school",
+        "usage": "I join the training corps.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "supply_depot",
+        "term": "supply depot",
+        "meaning": "Place to replenish supplies",
+        "usage": "The supply depot has one cart left.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Scratchy silhouette",
+    "shading": "Muted planes",
+    "lighting": "Dusty shafts",
+    "atmosphere": "Small humans under stone",
+    "palette": [
+      "brick",
+      "sage",
+      "oat",
+      "smoke"
+    ],
+    "composition": [
+      "wall looming above faces",
+      "insert on count",
+      "long street perspective"
+    ],
+    "vfx_language": [
+      "dust plumes",
+      "chalk lines",
+      "flapping cloth"
+    ],
+    "signature_shapes": [
+      "high arches",
+      "red roofs",
+      "stacked masonry"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Editorial count of missing residents",
+    "hero_power_colors": [
+      "white",
+      "gold",
+      "orange",
+      "green"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "cast_style": "ring",
+    "power_style": "ring",
+    "camera_bias": [
+      "low",
+      "wide",
+      "insert"
+    ],
+    "moods": [
+      "warm",
+      "cool",
+      "gloomy"
+    ],
+    "floors": [
+      "stone",
+      "dirt",
+      "wood",
+      "street",
+      "grass"
+    ],
+    "walls": [
+      "cream",
+      "wood",
+      "brown",
+      "gray",
+      "red"
+    ],
+    "backdrops": [
+      "houses",
+      "yard",
+      "plaza",
+      "walls",
+      "alley",
+      "hills"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "square cropped coat",
+      "oversized wool cape",
+      "patched apron with deep pockets"
+    ],
+    "hair_face": [
+      "cropped curls",
+      "freckled cheeks",
+      "low braid"
+    ],
+    "wardrobe": [
+      {
+        "id": "runner",
+        "who": "Courier",
+        "description": "Ochre jacket over a flax shirt",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "hand",
+        "who": "Stable hand",
+        "description": "Rough russet bib and patched cuffs",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "clerk",
+        "who": "Ration clerk",
+        "description": "Gray sleeve bands and canvas bag",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "scout",
+        "who": "Scout",
+        "description": "Dull moss cloak with a plain tab",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      }
+    ],
+    "gear": [
+      {
+        "id": "slate",
+        "name": "count slate",
+        "looks_like": "Chalk marks on a worn rectangle",
+        "sculpt_hint": "Dark slab, wood strips, chalk stub and loop"
+      },
+      {
+        "id": "tag",
+        "name": "stable tag",
+        "looks_like": "A copper disk with a raised dot",
+        "sculpt_hint": "Disk, rim, dots, ribbon and knot"
+      },
+      {
+        "id": "loaf",
+        "name": "bread parcel",
+        "looks_like": "Round loaf in checkered cloth",
+        "sculpt_hint": "Oval loaf, folded corners, cord and paper seal"
+      }
+    ],
+    "oc_rules": [
+      "No franchise emblems",
+      "No named family traits",
+      "Use worn fabric",
+      "Avoid signature scarves"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Wall Maria",
+      "Wall Rose",
+      "Wall Sina"
+    ],
+    "institutions": [
+      "Training Corps",
+      "Garrison",
+      "Military Police"
+    ],
+    "factions": [
+      "cadets",
+      "refugees",
+      "district officials"
+    ],
+    "hierarchy": [
+      "trainee",
+      "graduate",
+      "squad leader"
+    ],
+    "everyday_life": [
+      "Mark bread crates",
+      "Return a stable key",
+      "Swap laundry days",
+      "Count cups in a shelter",
+      "Deliver folded messages",
+      "Bring a horse water"
+    ],
+    "environments": [
+      {
+        "id": "oven",
+        "name": "District bakery",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Flour hangs above a cooling rack.",
+        "architecture": "Brick arches",
+        "lighting": "Oven glow",
+        "key_objects": [
+          "bread boards",
+          "sacks"
+        ],
+        "landmark_hint": "Double oven with crooked flues"
+      },
+      {
+        "id": "yard",
+        "name": "Stable court",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "wood",
+        "backdrop": "yard",
+        "mood": "warm",
+        "visual_brief": "The empty stall still has fresh straw.",
+        "architecture": "Low timber shed",
+        "lighting": "Light through slats",
+        "key_objects": [
+          "trough",
+          "hay"
+        ],
+        "landmark_hint": "Slanted hay loft"
+      },
+      {
+        "id": "square",
+        "name": "Ration square",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "brown",
+        "backdrop": "plaza",
+        "mood": "cool",
+        "visual_brief": "Lines bend around a fountain.",
+        "architecture": "Tall half timber fronts",
+        "lighting": "Rain reflection",
+        "key_objects": [
+          "carts",
+          "baskets"
+        ],
+        "landmark_hint": "Empty basin ringed by tins"
+      },
+      {
+        "id": "school",
+        "name": "Bell hall",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "gray",
+        "backdrop": "walls",
+        "mood": "gloomy",
+        "visual_brief": "Blankets cover desks.",
+        "architecture": "Thick stone gable",
+        "lighting": "Weak slit light",
+        "key_objects": [
+          "slates",
+          "blankets"
+        ],
+        "landmark_hint": "Hanging bell frame"
+      },
+      {
+        "id": "lane",
+        "name": "Tile lane",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "red",
+        "backdrop": "alley",
+        "mood": "gloomy",
+        "visual_brief": "Chimney dust falls on washing.",
+        "architecture": "Narrow eaves",
+        "lighting": "Distant shadow",
+        "key_objects": [
+          "sheets",
+          "shutters"
+        ],
+        "landmark_hint": "Diagonal clothes rack"
+      },
+      {
+        "id": "rise",
+        "name": "Wall meadow",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "gray",
+        "backdrop": "hills",
+        "mood": "cool",
+        "visual_brief": "Wall shadow splits a meadow.",
+        "architecture": "Towering stone face",
+        "lighting": "Cold horizon",
+        "key_objects": [
+          "fences",
+          "bales"
+        ],
+        "landmark_hint": "Stone milepost with three stacked markers"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Grounded urgency",
+    "stakes": "A family is left behind",
+    "humor": "A horse steals an apple",
+    "pacing": "A tightening deadline and a long exhale",
+    "themes": [
+      "belonging",
+      "duty",
+      "witness"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A clerk knows a family was missed.",
+      "world_hook": "In this district, one chalk mark means one family is safe."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "A counting drill suddenly matters.",
+      "world_hook": "In this district, cadets count every door before breakfast."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A former trainee returns a favor.",
+      "world_hook": "In this district, the last cart waits for the roll call."
+    }
+  ],
+  "threats": [
+    {
+      "id": "crowd",
+      "kind": "Market crush",
+      "signature": "Baskets tip in a narrow street.",
+      "beats_normal_powers_by": "Riders and runners both stall.",
+      "counter_hint": "Find a familiar voice."
+    },
+    {
+      "id": "shadow",
+      "kind": "Distant Titan",
+      "signature": "One moving shadow covers a roof.",
+      "beats_normal_powers_by": "People leave before the tally is complete.",
+      "counter_hint": "Count something they leave behind."
+    },
+    {
+      "id": "fog",
+      "kind": "River mist",
+      "signature": "The wall vanishes behind gray.",
+      "beats_normal_powers_by": "Horses and couriers lose their landmarks.",
+      "counter_hint": "Remember the bakery smell."
+    },
+    {
+      "id": "entry",
+      "kind": "Duplicate name",
+      "signature": "Two identical names sit together.",
+      "beats_normal_powers_by": "A quick check misses one family.",
+      "counter_hint": "Compare the children's drawings."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No magic",
+      "No copied insignia",
+      "No transformation gift",
+      "No instant travel",
+      "No hidden royal heir",
+      "Keep civilian stakes"
+    ],
+    "canon_characters": [
+      "Eren Yeager",
+      "Eren",
+      "Mikasa Ackerman",
+      "Mikasa",
+      "Armin Arlert",
+      "Armin",
+      "Levi Ackerman",
+      "Levi",
+      "Erwin Smith",
+      "Erwin",
+      "Hange Zoe",
+      "Hange",
+      "Jean Kirstein",
+      "Connie Springer",
+      "Sasha Blouse",
+      "Reiner Braun",
+      "Annie Leonhart",
+      "Historia Reiss"
+    ],
+    "signature_moves": [
+      "Founding Titan",
+      "Colossal Titan",
+      "Armored Titan",
+      "Female Titan",
+      "Beast Titan",
+      "War Hammer Titan"
+    ],
+    "signature_combos": [
+      "Basement key and a transformation",
+      "Red scarf and elite lineage"
+    ],
+    "spoiler_policy": "Use early cadet-era knowledge only. Avoid Titan origins and the outside world.",
+    "content_limits": [
+      "No gore or graphic peril",
+      "No real tactics or equipment instructions"
+    ]
+  }
+}

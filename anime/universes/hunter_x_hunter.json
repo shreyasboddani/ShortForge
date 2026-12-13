@@ -1,0 +1,657 @@
+{
+  "id": "hunter_x_hunter",
+  "title": "Hunter x Hunter",
+  "aliases": [
+    "HxH",
+    "Hunter × Hunter",
+    "ハンター×ハンター"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Yoshihiro Togashi, Hunter x Hunter, volumes 6 and 7",
+      "kind": "primary",
+      "note": "Primary reading anchor. Original staging examples and imagined threats are story options, not canon events."
+    },
+    {
+      "title": "NTV terminology",
+      "kind": "official",
+      "url": "https://www.ntv.co.jp/hunterhunter/dictionary/",
+      "note": "Aura types, training and Water Divination."
+    },
+    {
+      "title": "VIZ volume six",
+      "kind": "official",
+      "url": "https://www.viz.com/manga-books/manga/hunter-x-hunter-volume-6/product/532",
+      "note": "Arena training context."
+    }
+  ],
+  "power_system": {
+    "name": "Nen and aura affinities",
+    "system_kind": "technique",
+    "source": "Living beings produce aura. Nen teaches control of that life energy.",
+    "acquisition": "Train the basics with a teacher. Water Divination indicates affinity.",
+    "visible_signature": "Aura outlines the body for trained eyes. A leaf on a cup reacts to Ren.",
+    "categories": [
+      {
+        "id": "enhance",
+        "name": "Enhancement",
+        "description": "Strengthen an existing quality.",
+        "everyday_use": "Keep a worn basket intact.",
+        "combat_use": "Hold up a sagging lift.",
+        "visual": "White dense shell",
+        "color": "white"
+      },
+      {
+        "id": "emit",
+        "name": "Emission",
+        "description": "Separate aura from its owner.",
+        "everyday_use": "Send a light signal.",
+        "combat_use": "Mark a distant exit.",
+        "visual": "Orange travelling dot",
+        "color": "orange"
+      },
+      {
+        "id": "transmute",
+        "name": "Transmutation",
+        "description": "Change aura properties.",
+        "everyday_use": "Make a warm seat.",
+        "combat_use": "Produce a springy cushion.",
+        "visual": "Green waves",
+        "color": "green"
+      },
+      {
+        "id": "conjure",
+        "name": "Conjuration",
+        "description": "Materialize an imagined object.",
+        "everyday_use": "Create a folding ruler.",
+        "combat_use": "Measure a moving wall.",
+        "visual": "Gold outline fills in",
+        "color": "gold"
+      },
+      {
+        "id": "manipulate",
+        "name": "Manipulation",
+        "description": "Control a target under conditions.",
+        "everyday_use": "Sort marked envelopes.",
+        "combat_use": "Guide a raft.",
+        "visual": "Pink tabs twitch",
+        "color": "pink"
+      },
+      {
+        "id": "special",
+        "name": "Specialization",
+        "description": "Ability outside the other five.",
+        "everyday_use": "Read a bell’s last echo.",
+        "combat_use": "Reveal a hidden condition.",
+        "visual": "Violet clock face",
+        "color": "violet"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "rookie",
+        "label": "Rookie Hunter",
+        "meaning": "Newly licensed",
+        "order": 0
+      },
+      {
+        "id": "single",
+        "label": "Single-Star Hunter",
+        "meaning": "Field achievement",
+        "order": 1
+      },
+      {
+        "id": "double",
+        "label": "Double-Star Hunter",
+        "meaning": "Leadership and mentorship recognized",
+        "order": 2
+      },
+      {
+        "id": "triple",
+        "label": "Triple-Star Hunter",
+        "meaning": "Exceptional contributions across fields",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Aura reserves drain",
+      "Distance from affinity reduces efficiency",
+      "Conditions restrict options",
+      "Zetsu leaves one exposed"
+    ],
+    "combat_logic": [
+      "Test the activation condition",
+      "Use Gyo to inspect hidden aura",
+      "Track remaining output",
+      "Infer the cost from a repeated habit"
+    ],
+    "naming_pattern": "<Personal metaphor> with an optional subtitle",
+    "rules": [
+      {
+        "id": "aura",
+        "text": "Aura comes from living beings.",
+        "kind": "hard"
+      },
+      {
+        "id": "license",
+        "text": "Passing the public Hunter Exam does not teach Nen.",
+        "kind": "hard"
+      },
+      {
+        "id": "type",
+        "text": "Affinity affects efficiency when learning other categories.",
+        "kind": "hard"
+      },
+      {
+        "id": "test",
+        "text": "Water Divination reveals affinity rather than granting an ability.",
+        "kind": "hard"
+      },
+      {
+        "id": "stars",
+        "text": "Stars reflect professional achievements rather than aura quantity.",
+        "kind": "hard"
+      },
+      {
+        "id": "hide",
+        "text": "Zetsu suppresses the user's aura flow and lowers protection.",
+        "kind": "hard"
+      },
+      {
+        "id": "limit",
+        "text": "A condition must actually constrain the user to strengthen an ability.",
+        "kind": "hard"
+      },
+      {
+        "id": "see",
+        "text": "Most untrained people cannot see raw aura.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "nen",
+        "term": "Nen",
+        "meaning": "Practice of controlling aura.",
+        "usage": "I learn Nen after the exam."
+      },
+      {
+        "id": "aura",
+        "term": "aura",
+        "meaning": "Life energy.",
+        "usage": "My aura keeps leaking."
+      },
+      {
+        "id": "ten",
+        "term": "Ten",
+        "meaning": "Keep aura close.",
+        "usage": "I hold Ten through lunch."
+      },
+      {
+        "id": "ren",
+        "term": "Ren",
+        "meaning": "Increase aura output.",
+        "usage": "Ren makes the water rise."
+      },
+      {
+        "id": "zetsu",
+        "term": "Zetsu",
+        "meaning": "Close off aura flow.",
+        "usage": "I drop into Zetsu."
+      },
+      {
+        "id": "hatsu",
+        "term": "Hatsu",
+        "meaning": "Individual expression of Nen.",
+        "usage": "My Hatsu measures things."
+      },
+      {
+        "id": "gyo",
+        "term": "Gyo",
+        "meaning": "Concentrate aura locally.",
+        "usage": "I use Gyo to check the hinge."
+      },
+      {
+        "id": "test",
+        "term": "Water Divination",
+        "meaning": "Cup and leaf affinity test.",
+        "usage": "I spill my Water Divination cup."
+      },
+      {
+        "id": "license",
+        "term": "Hunter License",
+        "meaning": "Professional credential.",
+        "usage": "My Hunter License gets us in."
+      },
+      {
+        "id": "hunter",
+        "term": "Hunter",
+        "meaning": "Licensed specialist.",
+        "usage": "Mom's a Hunter."
+      },
+      {
+        "id": "condition",
+        "term": "condition",
+        "meaning": "Requirement for an ability.",
+        "usage": "My condition is simple."
+      },
+      {
+        "id": "vow",
+        "term": "vow",
+        "meaning": "Serious self-imposed promise.",
+        "usage": "I won't break my vow."
+      },
+      {
+        "id": "assoc",
+        "term": "Hunter Association",
+        "meaning": "Professional body.",
+        "usage": "I call the Hunter Association.",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Fine expressive edges",
+    "shading": "Clean blocks of tone",
+    "lighting": "Glare on glass",
+    "atmosphere": "Playful puzzle turning serious",
+    "palette": [
+      "Pear green",
+      "Plum",
+      "Brass",
+      "Sea teal"
+    ],
+    "composition": [
+      "Top down test",
+      "Profile reaction",
+      "Arena scale"
+    ],
+    "vfx_language": [
+      "Aura rim",
+      "Ripples",
+      "Disappearing traces"
+    ],
+    "signature_shapes": [
+      "Leaf",
+      "Octagon",
+      "Number tile"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Aura visible to trained observers",
+    "hero_power_colors": [
+      "green",
+      "gold",
+      "white",
+      "pink",
+      "orange",
+      "violet"
+    ],
+    "crowd_color": "blue",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "insert",
+      "two",
+      "overhead"
+    ],
+    "floors": [
+      "wood",
+      "carpet",
+      "tile",
+      "dirt",
+      "stone"
+    ],
+    "walls": [
+      "teal",
+      "cream",
+      "gold",
+      "blue",
+      "brown",
+      "green"
+    ],
+    "backdrops": [
+      "harbor",
+      "walls",
+      "city",
+      "forest_mist",
+      "hills"
+    ],
+    "moods": [
+      "cool",
+      "warm",
+      "neon",
+      "gloomy",
+      "pastel"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "Baggy travel tunic",
+      "Long auction jacket",
+      "Rolled expedition trousers"
+    ],
+    "wardrobe": [
+      {
+        "id": "field",
+        "who": "field trainee",
+        "description": "Sand vest and plum pocket roll",
+        "renderer_outfit": "satchel",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "clerk",
+        "who": "auction clerk",
+        "description": "Indigo tails with brass piping",
+        "renderer_outfit": "varsity",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "ferry",
+        "who": "deckhand",
+        "description": "Marigold bib over green knit",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "teacher",
+        "who": "Nen tutor",
+        "description": "Soft slate layers and a looped collar",
+        "renderer_outfit": "scarf",
+        "target_outfit": "haori"
+      }
+    ],
+    "hair_face": [
+      "Long forked brow",
+      "Flat rust curls",
+      "Square reading lenses"
+    ],
+    "gear": [
+      {
+        "id": "cup",
+        "name": "leaf cup",
+        "looks_like": "Clear cup topped by one floating leaf",
+        "sculpt_hint": "Clear drum, lip, base, water disc and paired leaf planes"
+      },
+      {
+        "id": "ticket",
+        "name": "auction ticket",
+        "looks_like": "Plum card with round notch",
+        "sculpt_hint": "Card, rim, tabs and inset dots"
+      },
+      {
+        "id": "basket",
+        "name": "fruit basket",
+        "looks_like": "Tan weave with blue handles",
+        "sculpt_hint": "Tapered body, coils, arcs and feet"
+      }
+    ],
+    "faction_marks": [
+      "Blank rectangular credential",
+      "Regional travel patch"
+    ],
+    "oc_rules": [
+      "No green shorts and pointed hair",
+      "No white spiky hair with lightning",
+      "Design a profession first",
+      "Use personal conditions instead of borrowed powers"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Yorknew City",
+      "Whale Island",
+      "Republic of Padokea"
+    ],
+    "institutions": [
+      "Hunter Association",
+      "Heavens Arena",
+      "Auction houses"
+    ],
+    "factions": [
+      "Exam applicants",
+      "Licensed Hunters",
+      "Collectors"
+    ],
+    "hierarchy": [
+      "Rookie",
+      "Single star",
+      "Double star",
+      "Triple star"
+    ],
+    "everyday_life": [
+      "Carry ripe fruit",
+      "Test aura over tea",
+      "Catalogue auction lots",
+      "Ship a specimen",
+      "Keep a basket dry",
+      "Send an aura signal from a pier"
+    ],
+    "environments": [
+      {
+        "id": "ferry",
+        "name": "Island ferry",
+        "kind": "exterior",
+        "floor": "wood",
+        "walls": "teal",
+        "backdrop": "harbor",
+        "mood": "cool",
+        "visual_brief": "Sea spray catches a hanging basket",
+        "architecture": "Angled rails",
+        "lighting": "White sky",
+        "key_objects": [
+          "basket",
+          "bell"
+        ],
+        "landmark_hint": "Stacked cargo cradle"
+      },
+      {
+        "id": "class",
+        "name": "Practice lounge",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "walls",
+        "mood": "warm",
+        "visual_brief": "Cups on low tables",
+        "architecture": "Sliding screens",
+        "lighting": "Soft lamp",
+        "key_objects": [
+          "cup",
+          "leaf"
+        ],
+        "landmark_hint": "Offset tea shelves"
+      },
+      {
+        "id": "auction",
+        "name": "Lot room",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gold",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Numbers rise above red seats",
+        "architecture": "Steep steps",
+        "lighting": "Spotlights",
+        "key_objects": [
+          "ticket",
+          "chair"
+        ],
+        "landmark_hint": "Broad lot board"
+      },
+      {
+        "id": "hall",
+        "name": "Arena lobby",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "blue",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Floor signs sweep upward",
+        "architecture": "Tube elevators",
+        "lighting": "Bright white lights",
+        "key_objects": [
+          "badge",
+          "lamp"
+        ],
+        "landmark_hint": "Transparent lift shaft"
+      },
+      {
+        "id": "trail",
+        "name": "Exam trail",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Tags flutter above a muddy fork",
+        "architecture": "Timber posts",
+        "lighting": "Grey fog",
+        "key_objects": [
+          "tag",
+          "basket"
+        ],
+        "landmark_hint": "Knotted path marker"
+      },
+      {
+        "id": "office",
+        "name": "Field registry",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "green",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Travel cases crowd the door",
+        "architecture": "Map alcoves",
+        "lighting": "Peach dawn",
+        "key_objects": [
+          "map",
+          "case"
+        ],
+        "landmark_hint": "Spinning destination board"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Bright logic puzzle",
+    "stakes": "A promise or a seat home",
+    "humor": "Overly specific restrictions",
+    "pacing": "State rule then test twice",
+    "themes": [
+      "Curiosity",
+      "Restraint",
+      "Friendship"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "exam_trial",
+      "fit": "An examiner rewards observation",
+      "world_hook": "In this exam, spilling one drop sends you home."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A promise limits a student's options",
+      "world_hook": "In our class, each Nen trick has a price."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A weak condition is useful at auction",
+      "world_hook": "At this auction, your aura sets the price."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Two affinities make one solution",
+      "world_hook": "On this ferry, Hunters have to work in pairs."
+    }
+  ],
+  "threats": [
+    {
+      "id": "scale",
+      "kind": "auction condition",
+      "signature": "Price climbs with aura output",
+      "beats_normal_powers_by": "Enhancement and Emission raise the bid",
+      "counter_hint": "Keep the cup still"
+    },
+    {
+      "id": "tide",
+      "kind": "borrowed ferry",
+      "signature": "Changes course with each order",
+      "beats_normal_powers_by": "Commands and signals confuse its route",
+      "counter_hint": "Use a marked basket"
+    },
+    {
+      "id": "lot",
+      "kind": "conjured box",
+      "signature": "Folds into smaller boxes",
+      "beats_normal_powers_by": "Force and measuring tools restart it",
+      "counter_hint": "Count lid openings"
+    },
+    {
+      "id": "lift",
+      "kind": "arena test",
+      "signature": "Lift sinks under active aura",
+      "beats_normal_powers_by": "Signals and cushions add output",
+      "counter_hint": "Find a moment to suppress aura"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No green shorts and pointed hair",
+      "No white spiky hair with lightning",
+      "No graphic exam casualties",
+      "No lethal vow reenactment",
+      "A condition must actually constrain the user to strengthen an ability.",
+      "Most untrained people cannot see raw aura."
+    ],
+    "canon_characters": [
+      "Gon",
+      "Freecss",
+      "Killua",
+      "Zoldyck",
+      "Kurapika",
+      "Leorio",
+      "Hisoka",
+      "Chrollo",
+      "Netero",
+      "Meruem",
+      "Neferpitou",
+      "Biscuit",
+      "Bisky",
+      "Ging",
+      "Illumi",
+      "Kite",
+      "Alluka"
+    ],
+    "signature_moves": [
+      "Bungee Gum",
+      "Texture Surprise",
+      "Jajanken",
+      "Godspeed",
+      "Chain Jail",
+      "Skill Hunter",
+      "Crazy Slots"
+    ],
+    "signature_combos": [
+      "Island child searches for Hunter father with a fishing rod",
+      "White-haired prodigy channels electricity with a speed mode"
+    ],
+    "famous_lines": [
+      "Bungee Gum possesses"
+    ],
+    "spoiler_policy": "No election results or family secrets.",
+    "content_limits": [
+      "No graphic exam casualties",
+      "No lethal vow reenactment"
+    ]
+  }
+}

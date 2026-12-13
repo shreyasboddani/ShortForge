@@ -1,0 +1,668 @@
+{
+  "id": "bleach",
+  "title": "Bleach",
+  "aliases": [
+    "Burīchi",
+    "ブリーチ"
+  ],
+  "subgenres": [
+    "shonen",
+    "supernatural"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "BLEACH anime keyword archive",
+      "url": "https://bleach-anime.com/keyword/",
+      "note": "Japanese terminology, movement and spiritual energy."
+    },
+    {
+      "kind": "official",
+      "title": "BLEACH character directory",
+      "url": "https://bleach-anime.com/en/character/?chara=11",
+      "note": "Squad structure and medical roles."
+    },
+    {
+      "kind": "official",
+      "title": "BLEACH first cour story",
+      "url": "https://bleach-anime.com/en/story/story-1st.html",
+      "note": "Hollow numbers and realm balance."
+    },
+    {
+      "kind": "primary",
+      "title": "Tite Kubo, Bleach volume 1",
+      "url": "",
+      "note": "Soul guidance and early Hollow encounters."
+    }
+  ],
+  "power_system": {
+    "system_kind": "supernatural",
+    "name": "Reiryoku, reiatsu and Soul Reaper disciplines",
+    "source": "Spiritual power fuels techniques. Its pressure can be sensed.",
+    "acquisition": "A spiritually capable soul trains in a discipline.",
+    "visible_signature": "Paper lifts and a distant spirit turns before the caster enters.",
+    "naming_pattern": "<spirit motif> <effect>",
+    "categories": [
+      {
+        "id": "bind",
+        "name": "Bakudo",
+        "description": "Binding and defensive spells constrain space.",
+        "everyday_use": "A trainee catches a runaway laundry cart.",
+        "combat_use": "Hold a spirit away from a crowd.",
+        "visual": "Gold lattice tightens.",
+        "color": "gold"
+      },
+      {
+        "id": "pulse",
+        "name": "Hado",
+        "description": "Spells project destructive energy.",
+        "everyday_use": "A student marks a practice tile in class.",
+        "combat_use": "Clear a supernatural blockage in a passage.",
+        "visual": "Blue bead opens in a bright fan.",
+        "color": "blue"
+      },
+      {
+        "id": "step",
+        "name": "Hoho",
+        "description": "Footwork governs rapid movement.",
+        "everyday_use": "A courier crosses a courtyard before ink dries.",
+        "combat_use": "Reach a lost soul before a gate shuts.",
+        "visual": "White afterimages skip across tiles.",
+        "color": "white"
+      },
+      {
+        "id": "care",
+        "name": "Kaido",
+        "description": "Healing arts require controlled spiritual energy.",
+        "everyday_use": "A medic eases a runner's aching foot.",
+        "combat_use": "Keep a distressed soul stable.",
+        "visual": "Green mist settles over palms.",
+        "color": "green"
+      },
+      {
+        "id": "sense",
+        "name": "Reikaku",
+        "description": "Spiritual perception detects unseen presences.",
+        "everyday_use": "Find the last student waiting behind the screens.",
+        "combat_use": "Follow a familiar pressure through fog.",
+        "visual": "Cyan threads tighten toward a doorway.",
+        "color": "cyan"
+      }
+    ],
+    "tiers": [
+      {
+        "order": 0,
+        "id": "member",
+        "label": "Unseated member",
+        "meaning": "Carries messages for the squad."
+      },
+      {
+        "order": 1,
+        "id": "seat",
+        "label": "Seated officer",
+        "meaning": "Holds a numbered position."
+      },
+      {
+        "order": 2,
+        "id": "deputy",
+        "label": "Lieutenant",
+        "meaning": "Serves as deputy."
+      },
+      {
+        "order": 3,
+        "id": "chief",
+        "label": "Captain",
+        "meaning": "Leads one squad."
+      }
+    ],
+    "costs_limits": [
+      "Pressure can betray a hiding place",
+      "Skipping incantations can cost strength",
+      "Fast movement needs training",
+      "A healer needs time"
+    ],
+    "combat_logic": [
+      "Distinguish restraint from healing",
+      "An afterimage is not a clone",
+      "Match the spell to the barrier",
+      "Protect the soul before pursuing glory"
+    ],
+    "rules": [
+      {
+        "id": "veil",
+        "kind": "hard",
+        "text": "Ordinary living people usually cannot see spiritual beings."
+      },
+      {
+        "id": "energy",
+        "kind": "hard",
+        "text": "Spiritual pressure is an expression of spiritual power."
+      },
+      {
+        "id": "bind",
+        "kind": "hard",
+        "text": "Bakudo can bind or defend without purifying a Hollow."
+      },
+      {
+        "id": "step",
+        "kind": "hard",
+        "text": "Flash Step does not open a passage between worlds."
+      },
+      {
+        "id": "soul",
+        "kind": "hard",
+        "text": "A Soul Burial guides a departed soul onward."
+      },
+      {
+        "id": "hollow",
+        "kind": "hard",
+        "text": "An ordinary Hollow threatens souls."
+      },
+      {
+        "id": "gate",
+        "kind": "hard",
+        "text": "Travel between realms requires a suitable passage."
+      },
+      {
+        "id": "rank",
+        "kind": "hard",
+        "text": "A strong pressure reading alone does not appoint a captain."
+      },
+      {
+        "id": "care",
+        "kind": "soft",
+        "text": "A squad healer should prioritize the patient."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "reiatsu",
+        "term": "reiatsu",
+        "meaning": "Spiritual pressure",
+        "usage": "My reiatsu rattles the shutters.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "reiryoku",
+        "term": "reiryoku",
+        "meaning": "Spiritual power",
+        "usage": "I'm running low on reiryoku.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "reishi",
+        "term": "reishi",
+        "meaning": "Spirit particles",
+        "usage": "The air here is full of reishi.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "soul_reaper",
+        "term": "Soul Reaper",
+        "meaning": "Guide and protector of souls",
+        "usage": "A Soul Reaper hears the crying too.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hollow",
+        "term": "Hollow",
+        "meaning": "Predatory spirit",
+        "usage": "A Hollow is following the crowd.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "soul_burial",
+        "term": "Soul Burial",
+        "meaning": "Rite of passage for a soul",
+        "usage": "She stays for the Soul Burial.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kido",
+        "term": "Kido",
+        "meaning": "Spell arts",
+        "usage": "I keep failing Kido.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bakudo",
+        "term": "Bakudo",
+        "meaning": "Binding spell branch",
+        "usage": "My Bakudo holds the gate.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hado",
+        "term": "Hado",
+        "meaning": "Destructive spell branch",
+        "usage": "His Hado splits the practice tile.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "flash_step",
+        "term": "Flash Step",
+        "meaning": "Rapid movement",
+        "usage": "One Flash Step takes her upstairs.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "soul_society",
+        "term": "Soul Society",
+        "meaning": "Realm of souls",
+        "usage": "We live in the Soul Society.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "rukongai",
+        "term": "Rukongai",
+        "meaning": "Districts around the central city",
+        "usage": "Our family stays in Rukongai.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "seireitei",
+        "term": "Seireitei",
+        "meaning": "Enclosed central city",
+        "usage": "I can see the Seireitei.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "senkaimon",
+        "term": "Senkaimon",
+        "meaning": "Passage between worlds",
+        "usage": "The Senkaimon opens at sunset.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sparse tapered edges",
+    "shading": "Bold black shapes and white air",
+    "lighting": "High contrast rim",
+    "atmosphere": "Quiet until pressure swells",
+    "palette": [
+      "ink black",
+      "bone white",
+      "jade",
+      "icy cyan"
+    ],
+    "composition": [
+      "leave empty space for unseen presence",
+      "low angle for pressure",
+      "overhead for seals"
+    ],
+    "vfx_language": [
+      "air ripples",
+      "broken light grids",
+      "ink trails"
+    ],
+    "signature_shapes": [
+      "sliding rectangles",
+      "sweeping hems",
+      "gate posts"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Pressure a sensitive witness feels",
+    "hero_power_colors": [
+      "green",
+      "blue",
+      "cyan",
+      "gold",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "cast_style": "beam",
+    "power_style": "ring",
+    "camera_bias": [
+      "low",
+      "overhead",
+      "shoulder"
+    ],
+    "moods": [
+      "warm",
+      "pastel",
+      "cool",
+      "gloomy",
+      "neon"
+    ],
+    "floors": [
+      "dirt",
+      "wood",
+      "stone",
+      "concrete"
+    ],
+    "walls": [
+      "cream",
+      "white",
+      "green",
+      "black",
+      "gray"
+    ],
+    "backdrops": [
+      "houses",
+      "yard",
+      "walls",
+      "trees",
+      "forest_mist",
+      "city"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "deep sleeves over narrow wrists",
+      "boxy white medical tabard",
+      "short uniform and long sash"
+    ],
+    "hair_face": [
+      "loose side braid",
+      "round glasses and soft jaw",
+      "high curls with temple wisps"
+    ],
+    "wardrobe": [
+      {
+        "id": "student",
+        "who": "Academy student",
+        "description": "Indigo lapels over cream panels",
+        "renderer_outfit": "varsity",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "medic",
+        "who": "Ward runner",
+        "description": "Pale mint outer layer with folded towels",
+        "renderer_outfit": "satchel",
+        "target_outfit": "haori"
+      },
+      {
+        "id": "scribe",
+        "who": "Registry clerk",
+        "description": "Dark crossed robe and gray cuff ties",
+        "renderer_outfit": "striped",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "messenger",
+        "who": "Squad courier",
+        "description": "Black pleats with a short maroon shoulder cloth",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "pass tablet",
+        "looks_like": "Amber lacquer over black grain",
+        "sculpt_hint": "Two panels, bevel strips, tassel and clasp"
+      },
+      {
+        "id": "ink",
+        "name": "ink box",
+        "looks_like": "Sliding lid with a cloudy blue inset",
+        "sculpt_hint": "Base, inset, lid, two runners, felt pad"
+      },
+      {
+        "id": "light",
+        "name": "paper lantern",
+        "looks_like": "Pleated cylinder with a crooked foot",
+        "sculpt_hint": "Paper drum, ring ribs, loop and three feet"
+      }
+    ],
+    "oc_rules": [
+      "Reserve formal captain imagery for the proper rank",
+      "Avoid a split white mask",
+      "No orange spiky silhouette",
+      "Use a fresh cuff motif"
+    ]
+  },
+  "world": {
+    "regions": [
+      "World of the Living",
+      "Soul Society",
+      "Hueco Mundo"
+    ],
+    "institutions": [
+      "Thirteen Court Guard Squads",
+      "Shinō Academy",
+      "Central 46"
+    ],
+    "factions": [
+      "Soul Reapers",
+      "Hollows",
+      "Quincies"
+    ],
+    "hierarchy": [
+      "unseated members",
+      "seated officers",
+      "lieutenants",
+      "captains"
+    ],
+    "everyday_life": [
+      "A courier races a closing screen",
+      "A student steadies a paper cup by calming down",
+      "A medic warms a tired hand",
+      "Spirit pressure wrinkles ink",
+      "A lost soul follows a bell",
+      "A trainee holds a practice barrier"
+    ],
+    "environments": [
+      {
+        "id": "lane",
+        "name": "Paper lane",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Dipping roofs crowd a delivery cart.",
+        "architecture": "Wood lintels",
+        "lighting": "Thin late sun",
+        "key_objects": [
+          "hanging sheets",
+          "cart"
+        ],
+        "landmark_hint": "A three-storey pigeon rack"
+      },
+      {
+        "id": "study",
+        "name": "Copy room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "yard",
+        "mood": "pastel",
+        "visual_brief": "A draft flips the last page.",
+        "architecture": "Paper partitions",
+        "lighting": "Milky backlight",
+        "key_objects": [
+          "ink trays",
+          "scroll shelves"
+        ],
+        "landmark_hint": "A writing desk with a revolving lectern"
+      },
+      {
+        "id": "school",
+        "name": "Silent square",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "walls",
+        "mood": "cool",
+        "visual_brief": "One shadow crosses the white paving.",
+        "architecture": "Stepped wall",
+        "lighting": "Hard morning light",
+        "key_objects": [
+          "practice tiles",
+          "markers"
+        ],
+        "landmark_hint": "Stacked slates in an open arch"
+      },
+      {
+        "id": "ward",
+        "name": "Quiet ward",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "warm",
+        "visual_brief": "A folded towel rises with a pulse.",
+        "architecture": "Low screens",
+        "lighting": "Honey lanterns",
+        "key_objects": [
+          "basins",
+          "bed mats"
+        ],
+        "landmark_hint": "Curved folding screen with hanging cloth"
+      },
+      {
+        "id": "bridge",
+        "name": "Mist crossing",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Footprints vanish halfway over a stream.",
+        "architecture": "Steep bridge",
+        "lighting": "Cold ground haze",
+        "key_objects": [
+          "marker stones",
+          "reeds"
+        ],
+        "landmark_hint": "Split arch with suspended streamers"
+      },
+      {
+        "id": "station",
+        "name": "Empty platform",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Living commuters pass a lone spirit.",
+        "architecture": "Flat shelter",
+        "lighting": "Violet signs",
+        "key_objects": [
+          "benches",
+          "timetable"
+        ],
+        "landmark_hint": "Twin clocks showing different times"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Clean tension",
+    "stakes": "One soul may be left behind",
+    "humor": "A neat clerk keeps losing paper",
+    "pacing": "Slow negative space punctuated by quick moves",
+    "themes": [
+      "restraint",
+      "grief",
+      "service"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "mentor_debt",
+      "fit": "A medic returns a lesson under pressure.",
+      "world_hook": "In this ward, the louder my power gets, the more patients shake."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "An academy drill tests control.",
+      "world_hook": "In this school, a spell fails if the paper inside tears."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "A human crowd cannot see the person being saved.",
+      "world_hook": "In this station, only I can see the stranded passengers."
+    }
+  ],
+  "threats": [
+    {
+      "id": "fog",
+      "kind": "Hollow in mist",
+      "signature": "Every lantern dims in sequence.",
+      "beats_normal_powers_by": "Fast couriers lose sight of the patient.",
+      "counter_hint": "Track the one familiar pressure."
+    },
+    {
+      "id": "stampede",
+      "kind": "Fleeing souls",
+      "signature": "Sandals slide toward a shut door.",
+      "beats_normal_powers_by": "Louder spells heighten panic.",
+      "counter_hint": "Make a gentle path visible."
+    },
+    {
+      "id": "rift",
+      "kind": "Interrupted crossing",
+      "signature": "A gateway flickers out of rhythm.",
+      "beats_normal_powers_by": "Rushing cannot restore a passage.",
+      "counter_hint": "Use a repeated visible signal to call the keeper."
+    },
+    {
+      "id": "echo",
+      "kind": "Imitating Hollow",
+      "signature": "The same cry moves between rooftops.",
+      "beats_normal_powers_by": "A sound alone misdirects even a swift patrol.",
+      "counter_hint": "Use the clue that distinguishes the living voice."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No instant mastery",
+      "No named captain as mentor",
+      "Pressure and power differ",
+      "A binding cannot revive anyone",
+      "Plain humans miss spirits",
+      "Respect realm boundaries"
+    ],
+    "canon_characters": [
+      "Ichigo Kurosaki",
+      "Ichigo",
+      "Rukia Kuchiki",
+      "Rukia",
+      "Orihime Inoue",
+      "Orihime",
+      "Uryu Ishida",
+      "Uryu",
+      "Yasutora Sado",
+      "Renji Abarai",
+      "Renji",
+      "Byakuya Kuchiki",
+      "Byakuya",
+      "Kisuke Urahara",
+      "Urahara",
+      "Yoruichi",
+      "Sosuke Aizen",
+      "Aizen",
+      "Kenpachi",
+      "Toshiro Hitsugaya",
+      "Hitsugaya"
+    ],
+    "signature_moves": [
+      "Getsuga Tensho",
+      "Tensa Zangetsu",
+      "Senbonzakura Kageyoshi",
+      "Sode no Shirayuki",
+      "Kyoka Suigetsu",
+      "Ryujin Jakka"
+    ],
+    "signature_combos": [
+      "Orange hair plus borrowed Soul Reaper ability",
+      "Petal clouds plus an aristocratic white scarf"
+    ],
+    "spoiler_policy": "Leave heritage, hidden loyalties and war outcomes unrevealed.",
+    "content_limits": [
+      "No body horror",
+      "No graphic spirit consumption"
+    ]
+  }
+}
