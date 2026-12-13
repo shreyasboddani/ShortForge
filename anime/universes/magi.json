@@ -1,0 +1,612 @@
+{
+  "id": "magi",
+  "title": "Magi: The Labyrinth of Magic",
+  "aliases": [
+    "Magi The Labyrinth of Magic"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Magi: The Labyrinth of Magic · publisher or series page",
+      "kind": "official",
+      "url": "https://www.viz.com/vizmanga/chapters/magi",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Magoi and Rukh",
+    "system_kind": "supernatural",
+    "source": "Rukh connects living things to the world",
+    "acquisition": "Magicians train to guide Rukh",
+    "visible_signature": "Red ribbons",
+    "categories": [
+      {
+        "id": "heat_magic",
+        "name": "Heat magic",
+        "description": "Influence heat",
+        "everyday_use": "I warm bread at the docks.",
+        "visual": "Red ribbons",
+        "color": "orange",
+        "combat_use": "Shade the market"
+      },
+      {
+        "id": "water_magic",
+        "name": "Water magic",
+        "description": "Direct water",
+        "everyday_use": "My cousin lifts water from a cistern.",
+        "visual": "Blue loops",
+        "color": "violet",
+        "combat_use": "Catch it beneath the stones"
+      },
+      {
+        "id": "light_magic",
+        "name": "Light magic",
+        "description": "Bend illumination",
+        "everyday_use": "I guide the evening ferry.",
+        "visual": "Gold rays",
+        "color": "white",
+        "combat_use": "Look for the shadow"
+      },
+      {
+        "id": "wind_magic",
+        "name": "Wind magic",
+        "description": "Move air",
+        "everyday_use": "I fill a sail.",
+        "visual": "White spiral",
+        "color": "pink",
+        "combat_use": "Open a channel"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "apprentice",
+        "label": "Apprentice",
+        "order": 0,
+        "meaning": "learning"
+      },
+      {
+        "id": "magician",
+        "label": "Magician",
+        "order": 1,
+        "meaning": "practitioner"
+      },
+      {
+        "id": "teacher",
+        "label": "Teacher",
+        "order": 2,
+        "meaning": "school mentor"
+      }
+    ],
+    "costs_limits": [
+      "Ordinary magoi reserves are finite",
+      "Magi have exceptional access to surrounding Rukh",
+      "A Dungeon contains a Djinn",
+      "A Metal Vessel requires a Djinn bond"
+    ],
+    "combat_logic": [
+      "Shade the market",
+      "Catch it beneath the stones",
+      "Look for the shadow",
+      "Open a channel"
+    ],
+    "naming_pattern": "<Element> Magic: <image>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Rukh connects living things to the world.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Magicians train to guide Rukh.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Ordinary magoi reserves are finite.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Magi have exceptional access to surrounding Rukh.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "A Dungeon contains a Djinn.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "A Metal Vessel requires a Djinn bond.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Household power derives from a related vessel.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "Not every magician is a Magi.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "magoi",
+        "term": "magoi",
+        "meaning": "personal magical energy",
+        "usage": "My friend explains magoi.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rukh",
+        "term": "Rukh",
+        "meaning": "guiding flow",
+        "usage": "My friend explains Rukh.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "magician",
+        "term": "magician",
+        "meaning": "trained user",
+        "usage": "That’s what they call magician.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "djinn",
+        "term": "Djinn",
+        "meaning": "Dungeon spirit",
+        "usage": "We call it Djinn.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dungeon",
+        "term": "Dungeon",
+        "meaning": "magical trial",
+        "usage": "That’s what they call Dungeon.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "metal_vessel",
+        "term": "Metal Vessel",
+        "meaning": "Djinn home",
+        "usage": "That’s what they call Metal Vessel.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "household_vessel",
+        "term": "Household Vessel",
+        "meaning": "linked item",
+        "usage": "My friend explains Household Vessel.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "borg",
+        "term": "Borg",
+        "meaning": "magical defense",
+        "usage": "That’s what they call Borg.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "heat_magic",
+        "term": "Heat magic",
+        "meaning": "Influence heat",
+        "usage": "I warm bread at the docks.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "water_magic",
+        "term": "Water magic",
+        "meaning": "Direct water",
+        "usage": "My cousin lifts water from a cistern.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "light_magic",
+        "term": "Light magic",
+        "meaning": "Bend illumination",
+        "usage": "I guide the evening ferry.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wind_magic",
+        "term": "Wind magic",
+        "meaning": "Move air",
+        "usage": "I fill a sail.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Ornamental swirls",
+    "shading": "lapis shadow planes with linen trim",
+    "lighting": "Sun reflected in sand",
+    "atmosphere": "Luminous voyage",
+    "palette": [
+      "lapis",
+      "amber",
+      "rose",
+      "linen"
+    ],
+    "composition": [
+      "wide view at Harbor Bakery",
+      "overhead view at Lamp School",
+      "shoulder view at Court Store",
+      "two view at Wind Pier"
+    ],
+    "vfx_language": [
+      "Red ribbons",
+      "Blue loops",
+      "Gold rays",
+      "White spiral"
+    ],
+    "signature_shapes": [
+      "tiled oven",
+      "carved chest",
+      "water arch"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Magoi and Rukh status",
+    "hero_power_colors": [
+      "orange",
+      "violet",
+      "white",
+      "pink"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "blue",
+    "cast_style": "orb",
+    "power_style": "flare",
+    "camera_bias": [
+      "wide",
+      "overhead",
+      "shoulder",
+      "two"
+    ],
+    "floors": [
+      "stone",
+      "tile",
+      "sand",
+      "street"
+    ],
+    "walls": [
+      "white",
+      "teal",
+      "brown"
+    ],
+    "backdrops": [
+      "harbor",
+      "hills",
+      "walls",
+      "sea",
+      "houses",
+      "desert"
+    ],
+    "moods": [
+      "gloomy",
+      "neon",
+      "warm",
+      "cool"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "lapis folded apron",
+      "amber light shawl",
+      "rose trimmed robe",
+      "linen layered sash"
+    ],
+    "wardrobe": [
+      {
+        "id": "baker",
+        "who": "baker",
+        "description": "lapis folded apron",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "guide",
+        "who": "guide",
+        "description": "amber light shawl",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "student",
+        "who": "student",
+        "description": "rose trimmed robe",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "merchant",
+        "who": "merchant",
+        "description": "linen layered sash",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Wide cheeks and a blunt fringe",
+      "Scattered freckles",
+      "Rounded nose and dark lips"
+    ],
+    "gear": [
+      {
+        "id": "loaf",
+        "name": "loaf",
+        "looks_like": "lapis loaf with a amber edge",
+        "sculpt_hint": "Shape the loaf silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "lens",
+        "name": "lens",
+        "looks_like": "amber lens with a rose edge",
+        "sculpt_hint": "Shape the lens silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "jar",
+        "name": "jar",
+        "looks_like": "rose jar with a linen edge",
+        "sculpt_hint": "Shape the jar silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the baker distinct from Aladdin",
+      "Give the guide a unique profile",
+      "Borrow the rose from Court Store for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Sindria",
+      "Balbadd",
+      "Magnostadt"
+    ],
+    "institutions": [
+      "Magnostadt Academy",
+      "Sindrian court",
+      "Merchant guilds"
+    ],
+    "factions": [
+      "baker",
+      "guide",
+      "student",
+      "merchant"
+    ],
+    "hierarchy": [
+      "Apprentice",
+      "Magician",
+      "Teacher"
+    ],
+    "everyday_life": [
+      "I warm bread at the docks.",
+      "My cousin lifts water from a cistern.",
+      "I guide the evening ferry.",
+      "I fill a sail.",
+      "A baker returns the loaf to Harbor Bakery.",
+      "A guide returns the lens to Lamp School.",
+      "A student returns the jar to Court Store."
+    ],
+    "environments": [
+      {
+        "id": "harbor_bakery",
+        "name": "Harbor Bakery",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "harbor",
+        "mood": "gloomy",
+        "visual_brief": "Loaf beside the tiled oven, lapis against amber",
+        "architecture": "arched ramp",
+        "lighting": "Sun reflected in sand across the tiled oven",
+        "key_objects": [
+          "loaf",
+          "tiled oven"
+        ],
+        "landmark_hint": "Nest tiled oven against the arched ramp"
+      },
+      {
+        "id": "lamp_school",
+        "name": "Lamp School",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "hills",
+        "mood": "neon",
+        "visual_brief": "Lens beside the orb stand, amber against rose",
+        "architecture": "tilted aisles",
+        "lighting": "Sun reflected in sand across the orb stand",
+        "key_objects": [
+          "lens",
+          "orb stand"
+        ],
+        "landmark_hint": "Cluster orb stand against the tilted aisles"
+      },
+      {
+        "id": "court_store",
+        "name": "Court Store",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "walls",
+        "mood": "gloomy",
+        "visual_brief": "Jar beside the carved chest, rose against linen",
+        "architecture": "shallow entry",
+        "lighting": "Sun reflected in sand across the carved chest",
+        "key_objects": [
+          "jar",
+          "carved chest"
+        ],
+        "landmark_hint": "Offset carved chest against the shallow entry"
+      },
+      {
+        "id": "wind_pier",
+        "name": "Wind Pier",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "brown",
+        "backdrop": "sea",
+        "mood": "warm",
+        "visual_brief": "Sail beside the mooring tower, linen against lapis",
+        "architecture": "stepped canopy",
+        "lighting": "Sun reflected in sand across the mooring tower",
+        "key_objects": [
+          "sail",
+          "mooring tower"
+        ],
+        "landmark_hint": "Stack mooring tower against the stepped canopy"
+      },
+      {
+        "id": "cistern_lane",
+        "name": "Cistern Lane",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "brown",
+        "backdrop": "houses",
+        "mood": "cool",
+        "visual_brief": "Cup beside the water arch, lapis against amber",
+        "architecture": "sloping approach",
+        "lighting": "Sun reflected in sand across the water arch",
+        "key_objects": [
+          "cup",
+          "water arch"
+        ],
+        "landmark_hint": "Nest water arch against the sloping approach"
+      },
+      {
+        "id": "dune_market",
+        "name": "Dune Market",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "teal",
+        "backdrop": "desert",
+        "mood": "gloomy",
+        "visual_brief": "Cloth beside the striped canopy, amber against rose",
+        "architecture": "split stairs",
+        "lighting": "Sun reflected in sand across the striped canopy",
+        "key_objects": [
+          "cloth",
+          "striped canopy"
+        ],
+        "landmark_hint": "Frame striped canopy against the split stairs"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Luminous voyage",
+    "stakes": "Bring a ship home",
+    "humor": "A gull steals bread",
+    "pacing": "Quick first tests and a long decision",
+    "themes": [
+      "Bring a ship home",
+      "Luminous voyage",
+      "Trust between baker and guide"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "thirst spirit tests whether the baker can shade the market",
+      "world_hook": "In our port, light magic tells ships which way is home."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "porous floor tests whether the guide can catch it beneath the stones",
+      "world_hook": "My cousin lifts water from a cistern."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "mirror maze tests whether the student can look for the shadow",
+      "world_hook": "I guide the evening ferry."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "breathless bay tests whether the merchant can open a channel",
+      "world_hook": "I fill a sail."
+    }
+  ],
+  "threats": [
+    {
+      "id": "thirst_spirit",
+      "kind": "thirst spirit",
+      "signature": "Heat dries everything",
+      "beats_normal_powers_by": "Heat dries everything, mist disappears",
+      "counter_hint": "Shade the market"
+    },
+    {
+      "id": "porous_floor",
+      "kind": "porous floor",
+      "signature": "Water drains",
+      "beats_normal_powers_by": "Water drains, the street stays dry",
+      "counter_hint": "Catch it beneath the stones"
+    },
+    {
+      "id": "mirror_maze",
+      "kind": "mirror maze",
+      "signature": "Each lamp gains doubles",
+      "beats_normal_powers_by": "Each lamp gains doubles, the path splits",
+      "counter_hint": "Look for the shadow"
+    },
+    {
+      "id": "breathless_bay",
+      "kind": "breathless bay",
+      "signature": "Gusts swirl back",
+      "beats_normal_powers_by": "Gusts swirl back, the boat stalls",
+      "counter_hint": "Open a channel"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Ordinary magoi reserves are finite",
+      "Magi have exceptional access to surrounding Rukh",
+      "A Dungeon contains a Djinn",
+      "A Metal Vessel requires a Djinn bond",
+      "Household power derives from a related vessel",
+      "Not every magician is a Magi"
+    ],
+    "canon_characters": [
+      "Aladdin",
+      "Alibaba",
+      "Morgiana",
+      "Sinbad",
+      "Judar",
+      "Judal",
+      "Hakuryuu",
+      "Kougyoku",
+      "Scheherazade",
+      "Ugo",
+      "Yamraiha",
+      "Sharrkan",
+      "Ja’far"
+    ],
+    "signature_moves": [
+      "Amon",
+      "Baal",
+      "Belial",
+      "Zagan",
+      "Vinea",
+      "Bararaq Saiqa"
+    ],
+    "signature_combos": [
+      "Little magician with giant in flute",
+      "King bonded to seven Djinn"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

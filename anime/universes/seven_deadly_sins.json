@@ -1,0 +1,612 @@
+{
+  "id": "seven_deadly_sins",
+  "title": "The Seven Deadly Sins",
+  "aliases": [
+    "Nanatsu no Taizai"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "The Seven Deadly Sins · publisher or series page",
+      "kind": "official",
+      "url": "https://kodansha.us/series/the-seven-deadly-sins/",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Personal magic of Britannia",
+    "system_kind": "supernatural",
+    "source": "Personal magic varies with its bearer",
+    "acquisition": "Practice develops control",
+    "visible_signature": "Golden bands",
+    "categories": [
+      {
+        "id": "magic",
+        "name": "Magic",
+        "description": "Individual magical gift",
+        "everyday_use": "I colour festival ribbons.",
+        "visual": "Golden bands",
+        "color": "white",
+        "combat_use": "Use knots instead"
+      },
+      {
+        "id": "strength",
+        "name": "Strength",
+        "description": "Physical capacity",
+        "everyday_use": "I roll a cheese barrel.",
+        "visual": "Deep wheel marks",
+        "color": "gold",
+        "combat_use": "Spread the load"
+      },
+      {
+        "id": "spirit",
+        "name": "Spirit",
+        "description": "Resolve and composure",
+        "everyday_use": "I sing through a storm.",
+        "visual": "Steady pulse",
+        "color": "cyan",
+        "combat_use": "Answer the smallest voice"
+      },
+      {
+        "id": "healing_magic",
+        "name": "Healing magic",
+        "description": "Restore injured allies",
+        "everyday_use": "Our healer helps a tired horse.",
+        "visual": "Green arcs",
+        "color": "blue",
+        "combat_use": "Shorten the route"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "squire",
+        "label": "Squire",
+        "order": 0,
+        "meaning": "training"
+      },
+      {
+        "id": "holy_knight",
+        "label": "Holy Knight",
+        "order": 1,
+        "meaning": "sworn service"
+      },
+      {
+        "id": "great_holy_knight",
+        "label": "Great Holy Knight",
+        "order": 2,
+        "meaning": "senior authority"
+      }
+    ],
+    "costs_limits": [
+      "Knighthood is an office",
+      "Power readings combine several attributes",
+      "A giant’s traits are not human defaults",
+      "Fairy abilities differ by individual"
+    ],
+    "combat_logic": [
+      "Use knots instead",
+      "Spread the load",
+      "Answer the smallest voice",
+      "Shorten the route"
+    ],
+    "naming_pattern": "<Trait> <image>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Personal magic varies with its bearer.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Practice develops control.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Knighthood is an office.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Power readings combine several attributes.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "A giant’s traits are not human defaults.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "Fairy abilities differ by individual.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Magical endurance runs out.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "A high reading does not guarantee victory.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "holy_knight",
+        "term": "Holy Knight",
+        "meaning": "kingdom protector",
+        "usage": "I ask about Holy Knight.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "britannia",
+        "term": "Britannia",
+        "meaning": "continent",
+        "usage": "My friend explains Britannia.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fairy",
+        "term": "fairy",
+        "meaning": "forest race",
+        "usage": "We call it fairy.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "giant",
+        "term": "giant",
+        "meaning": "large race",
+        "usage": "I finally get what they mean by giant.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "clan",
+        "term": "clan",
+        "meaning": "people",
+        "usage": "I ask about clan.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "power_level",
+        "term": "power level",
+        "meaning": "strength estimate",
+        "usage": "I finally get what they mean by power level.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "squire",
+        "term": "squire",
+        "meaning": "trainee",
+        "usage": "That’s what they call squire.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kingdom",
+        "term": "kingdom",
+        "meaning": "realm",
+        "usage": "I finally get what they mean by kingdom.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "magic",
+        "term": "Magic",
+        "meaning": "Individual magical gift",
+        "usage": "I colour festival ribbons.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "strength",
+        "term": "Strength",
+        "meaning": "Physical capacity",
+        "usage": "I roll a cheese barrel.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit",
+        "term": "Spirit",
+        "meaning": "Resolve and composure",
+        "usage": "I sing through a storm.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "healing_magic",
+        "term": "Healing magic",
+        "meaning": "Restore injured allies",
+        "usage": "Our healer helps a tired horse.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Thick sweeping forms",
+    "shading": "moss shadow planes with brown trim",
+    "lighting": "Dappled sun",
+    "atmosphere": "Rustic quest",
+    "palette": [
+      "moss",
+      "honey",
+      "pearl",
+      "brown"
+    ],
+    "composition": [
+      "low view at Coaching Inn",
+      "overhead view at Stable",
+      "insert view at Court Stair",
+      "two view at Fair Tents"
+    ],
+    "vfx_language": [
+      "Golden bands",
+      "Deep wheel marks",
+      "Steady pulse",
+      "Green arcs"
+    ],
+    "signature_shapes": [
+      "barrel rack",
+      "stone dais",
+      "tilted cart"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Personal magic of Britannia status",
+    "hero_power_colors": [
+      "white",
+      "gold",
+      "cyan",
+      "blue"
+    ],
+    "crowd_color": "violet",
+    "threat_color": "orange",
+    "cast_style": "orb",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "overhead",
+      "insert",
+      "two"
+    ],
+    "floors": [
+      "wood",
+      "stone",
+      "tile",
+      "grass"
+    ],
+    "walls": [
+      "wood",
+      "teal",
+      "cream"
+    ],
+    "backdrops": [
+      "houses",
+      "hills",
+      "walls",
+      "plaza",
+      "trees",
+      "forest_mist"
+    ],
+    "moods": [
+      "warm",
+      "cool",
+      "neon",
+      "gloomy"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "moss quilted jacket",
+      "honey linen vest",
+      "pearl riding cloak",
+      "brown hooded tunic"
+    ],
+    "wardrobe": [
+      {
+        "id": "squire",
+        "who": "squire",
+        "description": "moss quilted jacket",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "host",
+        "who": "host",
+        "description": "honey linen vest",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "messenger",
+        "who": "messenger",
+        "description": "pearl riding cloak",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "healer",
+        "who": "healer",
+        "description": "brown hooded tunic",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Low bun and laugh lines",
+      "Black plait with copper bands",
+      "Cloud of brown curls"
+    ],
+    "gear": [
+      {
+        "id": "ribbon",
+        "name": "ribbon",
+        "looks_like": "moss ribbon with a honey edge",
+        "sculpt_hint": "Shape the ribbon silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "brush",
+        "name": "brush",
+        "looks_like": "honey brush with a pearl edge",
+        "sculpt_hint": "Shape the brush silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "seal",
+        "name": "seal",
+        "looks_like": "pearl seal with a brown edge",
+        "sculpt_hint": "Shape the seal silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the squire distinct from Meliodas",
+      "Give the host a unique profile",
+      "Borrow the pearl from Court Stair for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Liones",
+      "Camelot",
+      "Fairy King’s Forest"
+    ],
+    "institutions": [
+      "Royal court",
+      "Holy Knights",
+      "Village council"
+    ],
+    "factions": [
+      "squire",
+      "host",
+      "messenger",
+      "healer"
+    ],
+    "hierarchy": [
+      "Squire",
+      "Holy Knight",
+      "Great Holy Knight"
+    ],
+    "everyday_life": [
+      "I colour festival ribbons.",
+      "I roll a cheese barrel.",
+      "I sing through a storm.",
+      "Our healer helps a tired horse.",
+      "A squire returns the ribbon to Coaching Inn.",
+      "A host returns the brush to Stable.",
+      "A messenger returns the seal to Court Stair."
+    ],
+    "environments": [
+      {
+        "id": "coaching_inn",
+        "name": "Coaching Inn",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Ribbon beside the barrel rack, moss against honey",
+        "architecture": "timber-framed aisles",
+        "lighting": "Dappled sun across the barrel rack",
+        "key_objects": [
+          "ribbon",
+          "barrel rack"
+        ],
+        "landmark_hint": "Offset barrel rack against the timber-framed aisles"
+      },
+      {
+        "id": "stable",
+        "name": "Stable",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "teal",
+        "backdrop": "hills",
+        "mood": "cool",
+        "visual_brief": "Brush beside the hay loft, honey against pearl",
+        "architecture": "stepped aisles",
+        "lighting": "Dappled sun across the hay loft",
+        "key_objects": [
+          "brush",
+          "hay loft"
+        ],
+        "landmark_hint": "Nest hay loft against the stepped aisles"
+      },
+      {
+        "id": "court_stair",
+        "name": "Court Stair",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "cream",
+        "backdrop": "walls",
+        "mood": "neon",
+        "visual_brief": "Seal beside the stone dais, pearl against brown",
+        "architecture": "open-sided alcoves",
+        "lighting": "Dappled sun across the stone dais",
+        "key_objects": [
+          "seal",
+          "stone dais"
+        ],
+        "landmark_hint": "Nest stone dais against the open-sided alcoves"
+      },
+      {
+        "id": "fair_tents",
+        "name": "Fair Tents",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "wood",
+        "backdrop": "plaza",
+        "mood": "neon",
+        "visual_brief": "Cup beside the striped pavilion, brown against moss",
+        "architecture": "timber-framed arcade",
+        "lighting": "Dappled sun across the striped pavilion",
+        "key_objects": [
+          "cup",
+          "striped pavilion"
+        ],
+        "landmark_hint": "Stack striped pavilion against the timber-framed arcade"
+      },
+      {
+        "id": "rutted_path",
+        "name": "Rutted Path",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "wood",
+        "backdrop": "trees",
+        "mood": "neon",
+        "visual_brief": "Wheel beside the tilted cart, moss against honey",
+        "architecture": "open-sided canopy",
+        "lighting": "Dappled sun across the tilted cart",
+        "key_objects": [
+          "wheel",
+          "tilted cart"
+        ],
+        "landmark_hint": "Cluster tilted cart against the open-sided canopy"
+      },
+      {
+        "id": "standing_stones",
+        "name": "Standing Stones",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Charm beside the stone arch, honey against pearl",
+        "architecture": "paneled arcade",
+        "lighting": "Dappled sun across the stone arch",
+        "key_objects": [
+          "charm",
+          "stone arch"
+        ],
+        "landmark_hint": "Stack stone arch against the paneled arcade"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Rustic quest",
+    "stakes": "Finish a rescue relay",
+    "humor": "A stubborn cart horse",
+    "pacing": "Build pressure with progressively shorter shots",
+    "themes": [
+      "Finish a rescue relay",
+      "Rustic quest",
+      "Trust between squire and host"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "colour thief tests whether the squire can use knots instead",
+      "world_hook": "In our village, knights are judged by what they save."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "mud field tests whether the host can spread the load",
+      "world_hook": "I roll a cheese barrel."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "doubt mist tests whether the messenger can answer the smallest voice",
+      "world_hook": "I sing through a storm."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "endless trail tests whether the healer can shorten the route",
+      "world_hook": "Our healer helps a tired horse."
+    }
+  ],
+  "threats": [
+    {
+      "id": "colour_thief",
+      "kind": "colour thief",
+      "signature": "Fabric turns grey",
+      "beats_normal_powers_by": "Fabric turns grey, teams lose their signs",
+      "counter_hint": "Use knots instead"
+    },
+    {
+      "id": "mud_field",
+      "kind": "mud field",
+      "signature": "Heavy steps sink",
+      "beats_normal_powers_by": "Heavy steps sink, carts stall",
+      "counter_hint": "Spread the load"
+    },
+    {
+      "id": "doubt_mist",
+      "kind": "doubt mist",
+      "signature": "Voices fade",
+      "beats_normal_powers_by": "Voices fade, the crowd separates",
+      "counter_hint": "Answer the smallest voice"
+    },
+    {
+      "id": "endless_trail",
+      "kind": "endless trail",
+      "signature": "Fatigue returns",
+      "beats_normal_powers_by": "Fatigue returns, nobody reaches shelter",
+      "counter_hint": "Shorten the route"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Knighthood is an office",
+      "Power readings combine several attributes",
+      "A giant’s traits are not human defaults",
+      "Fairy abilities differ by individual",
+      "Magical endurance runs out",
+      "A high reading does not guarantee victory"
+    ],
+    "canon_characters": [
+      "Meliodas",
+      "Elizabeth Liones",
+      "Ban",
+      "Diane",
+      "King Harlequin",
+      "Gowther",
+      "Merlin",
+      "Escanor",
+      "Hawk",
+      "Zeldris",
+      "Gilthunder",
+      "Hendrickson",
+      "Elaine"
+    ],
+    "signature_moves": [
+      "Full Counter",
+      "Snatch",
+      "Sunshine",
+      "Disaster",
+      "Invasion",
+      "Perfect Cube"
+    ],
+    "signature_combos": [
+      "Blond innkeeper reflects magic",
+      "Prideful noon giant who shrinks at night"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

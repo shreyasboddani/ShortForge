@@ -1,0 +1,612 @@
+{
+  "id": "dandadan",
+  "title": "Dandadan",
+  "aliases": [
+    "Dan Da Dan"
+  ],
+  "subgenres": [
+    "shonen",
+    "supernatural"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Dandadan · publisher or series page",
+      "kind": "official",
+      "url": "https://www.viz.com/dandadan",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Psychic gifts and uncanny encounters",
+    "system_kind": "supernatural",
+    "source": "Aliens and spirits both exist",
+    "acquisition": "An encounter can awaken latent psychic ability",
+    "visible_signature": "Translucent grip",
+    "categories": [
+      {
+        "id": "psychokinesis",
+        "name": "Psychokinesis",
+        "description": "Move something mentally",
+        "everyday_use": "I reel in lost laundry.",
+        "visual": "Translucent grip",
+        "color": "green",
+        "combat_use": "Relax the tension"
+      },
+      {
+        "id": "mediumship",
+        "name": "Mediumship",
+        "description": "Sense the departed",
+        "everyday_use": "I greet the empty swing.",
+        "visual": "Pale handprint",
+        "color": "pink",
+        "combat_use": "Pass one speaking token"
+      },
+      {
+        "id": "alien_technology",
+        "name": "Alien technology",
+        "description": "Strange devices",
+        "everyday_use": "A visitor folds a school desk.",
+        "visual": "Geometric flicker",
+        "color": "violet",
+        "combat_use": "Check which desk is missing"
+      },
+      {
+        "id": "curse",
+        "name": "Curse",
+        "description": "Conditional influence",
+        "everyday_use": "My shoes squeak near spirits.",
+        "visual": "Bouncing footprints",
+        "color": "white",
+        "combat_use": "Move in time together"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "witness",
+        "label": "Witness",
+        "order": 0,
+        "meaning": "first encounter"
+      },
+      {
+        "id": "helper",
+        "label": "Helper",
+        "order": 1,
+        "meaning": "trusted friend"
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 2,
+        "meaning": "local expert"
+      }
+    ],
+    "costs_limits": [
+      "Yokai have individual histories",
+      "Supernatural sight varies",
+      "Alien machinery is distinct from spiritual talent",
+      "A curse carries particular conditions"
+    ],
+    "combat_logic": [
+      "Relax the tension",
+      "Pass one speaking token",
+      "Check which desk is missing",
+      "Move in time together"
+    ],
+    "naming_pattern": "<Local rumor> <action>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Aliens and spirits both exist.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "An encounter can awaken latent psychic ability.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Yokai have individual histories.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Supernatural sight varies.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Alien machinery is distinct from spiritual talent.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "A curse carries particular conditions.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Transformed bodies have limits.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "A rumor alone is not proof.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "yokai",
+        "term": "yokai",
+        "meaning": "supernatural being",
+        "usage": "I ask about yokai.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "alien",
+        "term": "alien",
+        "meaning": "offworld visitor",
+        "usage": "That’s what they call alien.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ghost",
+        "term": "ghost",
+        "meaning": "departed spirit",
+        "usage": "My friend explains ghost.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "psychic_power",
+        "term": "psychic power",
+        "meaning": "mental force",
+        "usage": "I finally get what they mean by psychic power.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "possession",
+        "term": "possession",
+        "meaning": "spirit takeover",
+        "usage": "I finally get what they mean by possession.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "aura",
+        "term": "aura",
+        "meaning": "energy trace",
+        "usage": "I finally get what they mean by aura.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ufo",
+        "term": "UFO",
+        "meaning": "unknown craft",
+        "usage": "That’s what they call UFO.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "medium",
+        "term": "medium",
+        "meaning": "spiritual intermediary",
+        "usage": "I finally get what they mean by medium.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "psychokinesis",
+        "term": "Psychokinesis",
+        "meaning": "Move something mentally",
+        "usage": "I reel in lost laundry.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mediumship",
+        "term": "Mediumship",
+        "meaning": "Sense the departed",
+        "usage": "I greet the empty swing.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "alien_technology",
+        "term": "Alien technology",
+        "meaning": "Strange devices",
+        "usage": "A visitor folds a school desk.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "curse",
+        "term": "Curse",
+        "meaning": "Conditional influence",
+        "usage": "My shoes squeak near spirits.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Spiraling perspective",
+    "shading": "vermilion shadow planes with peach trim",
+    "lighting": "Red neon bleed",
+    "atmosphere": "Frantic friendship",
+    "palette": [
+      "vermilion",
+      "blue",
+      "black",
+      "peach"
+    ],
+    "composition": [
+      "follow view at Club Annex",
+      "insert view at Folding Room",
+      "overhead view at Visitor Cabin",
+      "wide view at Quiet Tunnel"
+    ],
+    "vfx_language": [
+      "Translucent grip",
+      "Pale handprint",
+      "Geometric flicker",
+      "Bouncing footprints"
+    ],
+    "signature_shapes": [
+      "box TV",
+      "ribbed arch",
+      "giant clock"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Psychic gifts and uncanny encounters status",
+    "hero_power_colors": [
+      "green",
+      "pink",
+      "violet",
+      "white"
+    ],
+    "crowd_color": "orange",
+    "threat_color": "blue",
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "follow",
+      "insert",
+      "overhead",
+      "wide"
+    ],
+    "floors": [
+      "stone",
+      "wood",
+      "sand",
+      "grass"
+    ],
+    "walls": [
+      "teal",
+      "navy",
+      "gray"
+    ],
+    "backdrops": [
+      "schoolyard",
+      "houses",
+      "space",
+      "alley",
+      "city",
+      "trees"
+    ],
+    "moods": [
+      "gloomy",
+      "cool",
+      "neon"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "vermilion rolled blazer",
+      "blue festival coat",
+      "black ridged cape",
+      "peach long sleeves"
+    ],
+    "wardrobe": [
+      {
+        "id": "student",
+        "who": "student",
+        "description": "vermilion rolled blazer",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "host",
+        "who": "host",
+        "description": "blue festival coat",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "visitor",
+        "who": "visitor",
+        "description": "black ridged cape",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "medium",
+        "who": "medium",
+        "description": "peach long sleeves",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Wide cheeks and a blunt fringe",
+      "Loose coils swept left",
+      "Pale lashes"
+    ],
+    "gear": [
+      {
+        "id": "ruler",
+        "name": "ruler",
+        "looks_like": "vermilion ruler with a blue edge",
+        "sculpt_hint": "Shape the ruler silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "shirt",
+        "name": "shirt",
+        "looks_like": "blue shirt with a black edge",
+        "sculpt_hint": "Shape the shirt silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "disc",
+        "name": "disc",
+        "looks_like": "black disc with a peach edge",
+        "sculpt_hint": "Shape the disc silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the student distinct from Momo Ayase",
+      "Give the host a unique profile",
+      "Borrow the black from Visitor Cabin for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Kamigoe",
+      "Mountain settlement",
+      "School district"
+    ],
+    "institutions": [
+      "Secondary school",
+      "Local shrine",
+      "Occult club"
+    ],
+    "factions": [
+      "student",
+      "host",
+      "visitor",
+      "medium"
+    ],
+    "hierarchy": [
+      "Witness",
+      "Helper",
+      "Specialist"
+    ],
+    "everyday_life": [
+      "I reel in lost laundry.",
+      "I greet the empty swing.",
+      "A visitor folds a school desk.",
+      "My shoes squeak near spirits.",
+      "A student returns the ruler to Club Annex.",
+      "A host returns the shirt to Folding Room.",
+      "A visitor returns the disc to Visitor Cabin."
+    ],
+    "environments": [
+      {
+        "id": "club_annex",
+        "name": "Club Annex",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "teal",
+        "backdrop": "schoolyard",
+        "mood": "gloomy",
+        "visual_brief": "Ruler beside the box TV, vermilion against blue",
+        "architecture": "timber-framed entry",
+        "lighting": "Red neon bleed across the box TV",
+        "key_objects": [
+          "ruler",
+          "box TV"
+        ],
+        "landmark_hint": "Frame box TV against the timber-framed entry"
+      },
+      {
+        "id": "folding_room",
+        "name": "Folding Room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "navy",
+        "backdrop": "houses",
+        "mood": "cool",
+        "visual_brief": "Shirt beside the dryer, blue against black",
+        "architecture": "vaulted ramp",
+        "lighting": "Red neon bleed across the dryer",
+        "key_objects": [
+          "shirt",
+          "dryer"
+        ],
+        "landmark_hint": "Nest dryer against the vaulted ramp"
+      },
+      {
+        "id": "visitor_cabin",
+        "name": "Visitor Cabin",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "navy",
+        "backdrop": "space",
+        "mood": "gloomy",
+        "visual_brief": "Disc beside the ribbed arch, black against peach",
+        "architecture": "tilted entry",
+        "lighting": "Red neon bleed across the ribbed arch",
+        "key_objects": [
+          "disc",
+          "ribbed arch"
+        ],
+        "landmark_hint": "Frame ribbed arch against the tilted entry"
+      },
+      {
+        "id": "quiet_tunnel",
+        "name": "Quiet Tunnel",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "teal",
+        "backdrop": "alley",
+        "mood": "gloomy",
+        "visual_brief": "Shoe beside the echo wall, peach against vermilion",
+        "architecture": "sloping terraces",
+        "lighting": "Red neon bleed across the echo wall",
+        "key_objects": [
+          "shoe",
+          "echo wall"
+        ],
+        "landmark_hint": "Stagger echo wall against the sloping terraces"
+      },
+      {
+        "id": "roof_stop",
+        "name": "Roof Stop",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Bus pass beside the giant clock, vermilion against blue",
+        "architecture": "split canopy",
+        "lighting": "Red neon bleed across the giant clock",
+        "key_objects": [
+          "bus pass",
+          "giant clock"
+        ],
+        "landmark_hint": "Frame giant clock against the split canopy"
+      },
+      {
+        "id": "festival_bend",
+        "name": "Festival Bend",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "navy",
+        "backdrop": "trees",
+        "mood": "neon",
+        "visual_brief": "Fan beside the drum stage, blue against black",
+        "architecture": "arched railings",
+        "lighting": "Red neon bleed across the drum stage",
+        "key_objects": [
+          "fan",
+          "drum stage"
+        ],
+        "landmark_hint": "Frame drum stage against the arched railings"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Frantic friendship",
+    "stakes": "Get two friends home",
+    "humor": "An alien hates stairs",
+    "pacing": "Slow setup then a sudden reversal",
+    "themes": [
+      "Get two friends home",
+      "Frantic friendship",
+      "Trust between student and host"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "elastic phantom tests whether the student can relax the tension",
+      "world_hook": "At my school, the last bus picks up ghosts and aliens."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "lonely chorus tests whether the host can pass one speaking token",
+      "world_hook": "I greet the empty swing."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "space pocket tests whether the visitor can check which desk is missing",
+      "world_hook": "A visitor folds a school desk."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "noise yokai tests whether the medium can move in time together",
+      "world_hook": "My shoes squeak near spirits."
+    }
+  ],
+  "threats": [
+    {
+      "id": "elastic_phantom",
+      "kind": "elastic phantom",
+      "signature": "Tugging stretches the line",
+      "beats_normal_powers_by": "Tugging stretches the line, nothing comes free",
+      "counter_hint": "Relax the tension"
+    },
+    {
+      "id": "lonely_chorus",
+      "kind": "lonely chorus",
+      "signature": "Voices drown each other",
+      "beats_normal_powers_by": "Voices drown each other, names blur",
+      "counter_hint": "Pass one speaking token"
+    },
+    {
+      "id": "space_pocket",
+      "kind": "space pocket",
+      "signature": "Corridors repeat",
+      "beats_normal_powers_by": "Corridors repeat, maps loop",
+      "counter_hint": "Check which desk is missing"
+    },
+    {
+      "id": "noise_yokai",
+      "kind": "noise yokai",
+      "signature": "Every step adds an echo",
+      "beats_normal_powers_by": "Every step adds an echo, footsteps vanish",
+      "counter_hint": "Move in time together"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Yokai have individual histories",
+      "Supernatural sight varies",
+      "Alien machinery is distinct from spiritual talent",
+      "A curse carries particular conditions",
+      "Transformed bodies have limits",
+      "A rumor alone is not proof"
+    ],
+    "canon_characters": [
+      "Momo Ayase",
+      "Okarun",
+      "Ken Takakura",
+      "Aira",
+      "Jiji",
+      "Seiko",
+      "Turbo Granny",
+      "Kinta",
+      "Vamola",
+      "Rin Sawaki",
+      "Unji Zuma",
+      "Serpo",
+      "Acrobatic Silky"
+    ],
+    "signature_moves": [
+      "Evil Eye",
+      "Turbo Granny Curse",
+      "Evil Gun",
+      "Moe Moe Tri-Beam",
+      "Great Kinta",
+      "Kur Lady"
+    ],
+    "signature_combos": [
+      "Alien believer cursed by a racing ghost",
+      "Psychic teen and fast cursed classmate"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

@@ -1,0 +1,615 @@
+{
+  "id": "kaiju_no_8",
+  "title": "Kaiju No. 8",
+  "aliases": [
+    "Kaiju No 8"
+  ],
+  "subgenres": [
+    "shonen",
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Kaiju No. 8 · publisher or series page",
+      "kind": "official",
+      "url": "https://www.viz.com/kaiju-no-8",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Suit compatibility and response",
+    "system_kind": "technology",
+    "source": "Defense suits derive power from kaiju material",
+    "acquisition": "Training improves compatibility",
+    "visible_signature": "Suit bars glow",
+    "categories": [
+      {
+        "id": "released_force",
+        "name": "Released force",
+        "description": "Suit output",
+        "everyday_use": "I move a practice block.",
+        "visual": "Suit bars glow",
+        "color": "pink",
+        "combat_use": "Lift from both sides"
+      },
+      {
+        "id": "cleanup",
+        "name": "Cleanup",
+        "description": "Clear damaged sites",
+        "everyday_use": "I roll up a stained tarp.",
+        "visual": "Grey dust",
+        "color": "green",
+        "combat_use": "Locate the empty husk"
+      },
+      {
+        "id": "operations",
+        "name": "Operations",
+        "description": "Coordinate reports",
+        "everyday_use": "I sort district requests.",
+        "visual": "Split display",
+        "color": "violet",
+        "combat_use": "Match the footprints"
+      },
+      {
+        "id": "survey",
+        "name": "Survey",
+        "description": "Map creature traces",
+        "everyday_use": "I measure a print.",
+        "visual": "Amber outline",
+        "color": "white",
+        "combat_use": "Mark the moving ridge"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "officer",
+        "label": "Officer",
+        "order": 0,
+        "meaning": "division member"
+      },
+      {
+        "id": "platoon_leader",
+        "label": "Platoon leader",
+        "order": 1,
+        "meaning": "small team"
+      },
+      {
+        "id": "captain",
+        "label": "Captain",
+        "order": 2,
+        "meaning": "division command"
+      }
+    ],
+    "costs_limits": [
+      "Suit output varies by wearer",
+      "A percentage is not a monster rating",
+      "Kaiju can have smaller accompanying creatures",
+      "Cleanup follows the response"
+    ],
+    "combat_logic": [
+      "Lift from both sides",
+      "Locate the empty husk",
+      "Match the footprints",
+      "Mark the moving ridge"
+    ],
+    "naming_pattern": "<Duty> <call sign>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Defense suits derive power from kaiju material.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Training improves compatibility.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Suit output varies by wearer.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "A percentage is not a monster rating.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Kaiju can have smaller accompanying creatures.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "Cleanup follows the response.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Identified kaiju receive numbers.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "Ordinary recruits cannot transform into kaiju.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "kaiju",
+        "term": "kaiju",
+        "meaning": "large creature",
+        "usage": "That’s what they call kaiju.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fortitude",
+        "term": "fortitude",
+        "meaning": "kaiju rating",
+        "usage": "We call it fortitude.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "yoju",
+        "term": "yoju",
+        "meaning": "smaller attendant",
+        "usage": "We call it yoju.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "honju",
+        "term": "honju",
+        "meaning": "main creature",
+        "usage": "I finally get what they mean by honju.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "division",
+        "term": "division",
+        "meaning": "assigned unit",
+        "usage": "I finally get what they mean by division.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "captain",
+        "term": "captain",
+        "meaning": "division head",
+        "usage": "I finally get what they mean by captain.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "officer",
+        "term": "officer",
+        "meaning": "field member",
+        "usage": "My friend explains officer.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "suit",
+        "term": "suit",
+        "meaning": "powered uniform",
+        "usage": "My friend explains suit.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "released_force",
+        "term": "Released force",
+        "meaning": "Suit output",
+        "usage": "I move a practice block.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cleanup",
+        "term": "Cleanup",
+        "meaning": "Clear damaged sites",
+        "usage": "I roll up a stained tarp.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "operations",
+        "term": "Operations",
+        "meaning": "Coordinate reports",
+        "usage": "I sort district requests.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "survey",
+        "term": "Survey",
+        "meaning": "Map creature traces",
+        "usage": "I measure a print.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Chunky industrial cuts",
+    "shading": "petrol shadow planes with ash trim",
+    "lighting": "Blue work lamps",
+    "atmosphere": "Workplace suspense",
+    "palette": [
+      "petrol",
+      "cyan",
+      "orange",
+      "ash"
+    ],
+    "composition": [
+      "two view at Aptitude Hall",
+      "insert view at Dispatch Room",
+      "overhead view at Wash Bay",
+      "follow view at Bay Works"
+    ],
+    "vfx_language": [
+      "Suit bars glow",
+      "Grey dust",
+      "Split display",
+      "Amber outline"
+    ],
+    "signature_shapes": [
+      "raised lane",
+      "rolling drum",
+      "collapsed arcade"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Editorial cue for Suit compatibility and response status",
+    "hero_power_colors": [
+      "pink",
+      "green",
+      "violet",
+      "white"
+    ],
+    "crowd_color": "cyan",
+    "threat_color": "blue",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "two",
+      "insert",
+      "overhead",
+      "follow"
+    ],
+    "floors": [
+      "stone",
+      "tile",
+      "dirt"
+    ],
+    "walls": [
+      "navy",
+      "cream",
+      "teal",
+      "wood",
+      "white"
+    ],
+    "backdrops": [
+      "schoolyard",
+      "city",
+      "walls",
+      "harbor",
+      "ruins",
+      "yard"
+    ],
+    "moods": [
+      "neon",
+      "pastel",
+      "gloomy",
+      "cool",
+      "warm"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "petrol padded sleeves",
+      "cyan wide bib",
+      "orange buttoned tunic",
+      "ash high collar"
+    ],
+    "wardrobe": [
+      {
+        "id": "cadet",
+        "who": "cadet",
+        "description": "petrol padded sleeves",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "cleaner",
+        "who": "cleaner",
+        "description": "cyan wide bib",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "analyst",
+        "who": "analyst",
+        "description": "orange buttoned tunic",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "supervisor",
+        "who": "supervisor",
+        "description": "ash high collar",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Wide cheeks and a blunt fringe",
+      "Cropped temple curls",
+      "Loose coils swept left"
+    ],
+    "gear": [
+      {
+        "id": "block",
+        "name": "block",
+        "looks_like": "petrol block with a cyan edge",
+        "sculpt_hint": "Shape the block silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "headset",
+        "name": "headset",
+        "looks_like": "cyan headset with a orange edge",
+        "sculpt_hint": "Shape the headset silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "bucket",
+        "name": "bucket",
+        "looks_like": "orange bucket with a ash edge",
+        "sculpt_hint": "Shape the bucket silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the cadet distinct from Kafka",
+      "Give the cleaner a unique profile",
+      "Borrow the orange from Wash Bay for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Tokyo",
+      "Tachikawa",
+      "Yokohama"
+    ],
+    "institutions": [
+      "Japan Defense Force",
+      "Cleanup companies",
+      "Operations branch"
+    ],
+    "factions": [
+      "cadet",
+      "cleaner",
+      "analyst",
+      "supervisor"
+    ],
+    "hierarchy": [
+      "Officer",
+      "Platoon leader",
+      "Captain"
+    ],
+    "everyday_life": [
+      "I move a practice block.",
+      "I roll up a stained tarp.",
+      "I sort district requests.",
+      "I measure a print.",
+      "A cadet returns the block to Aptitude Hall.",
+      "A cleaner returns the headset to Dispatch Room.",
+      "A analyst returns the bucket to Wash Bay."
+    ],
+    "environments": [
+      {
+        "id": "aptitude_hall",
+        "name": "Aptitude Hall",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "navy",
+        "backdrop": "schoolyard",
+        "mood": "neon",
+        "visual_brief": "Block beside the raised lane, petrol against cyan",
+        "architecture": "paneled entry",
+        "lighting": "Blue work lamps across the raised lane",
+        "key_objects": [
+          "block",
+          "raised lane"
+        ],
+        "landmark_hint": "Stagger raised lane against the paneled entry"
+      },
+      {
+        "id": "dispatch_room",
+        "name": "Dispatch Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "cream",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Headset beside the console, cyan against orange",
+        "architecture": "split hall",
+        "lighting": "Blue work lamps across the console",
+        "key_objects": [
+          "headset",
+          "console"
+        ],
+        "landmark_hint": "Nest console against the split hall"
+      },
+      {
+        "id": "wash_bay",
+        "name": "Wash Bay",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "walls",
+        "mood": "gloomy",
+        "visual_brief": "Bucket beside the rolling drum, orange against ash",
+        "architecture": "narrow hall",
+        "lighting": "Blue work lamps across the rolling drum",
+        "key_objects": [
+          "bucket",
+          "rolling drum"
+        ],
+        "landmark_hint": "Cluster rolling drum against the narrow hall"
+      },
+      {
+        "id": "bay_works",
+        "name": "Bay Works",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "teal",
+        "backdrop": "harbor",
+        "mood": "pastel",
+        "visual_brief": "Tarp beside the dock crane, ash against petrol",
+        "architecture": "narrow crossing",
+        "lighting": "Blue work lamps across the dock crane",
+        "key_objects": [
+          "tarp",
+          "dock crane"
+        ],
+        "landmark_hint": "Offset dock crane against the narrow crossing"
+      },
+      {
+        "id": "ruined_strip",
+        "name": "Ruined Strip",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "wood",
+        "backdrop": "ruins",
+        "mood": "cool",
+        "visual_brief": "Tile beside the collapsed arcade, petrol against cyan",
+        "architecture": "narrow arcade",
+        "lighting": "Blue work lamps across the collapsed arcade",
+        "key_objects": [
+          "tile",
+          "collapsed arcade"
+        ],
+        "landmark_hint": "Nest collapsed arcade against the narrow arcade"
+      },
+      {
+        "id": "track_course",
+        "name": "Track Course",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "yard",
+        "mood": "warm",
+        "visual_brief": "Cone beside the relay wall, cyan against orange",
+        "architecture": "open-sided awnings",
+        "lighting": "Blue work lamps across the relay wall",
+        "key_objects": [
+          "cone",
+          "relay wall"
+        ],
+        "landmark_hint": "Stack relay wall against the open-sided awnings"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Workplace suspense",
+    "stakes": "Locate a missing cleaner",
+    "humor": "Laundry duty",
+    "pacing": "Two failures then a quiet answer",
+    "themes": [
+      "Locate a missing cleaner",
+      "Workplace suspense",
+      "Trust between cadet and cleaner"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "rubbery rubble tests whether the cadet can lift from both sides",
+      "world_hook": "In my unit, every suit shows how much power we can draw."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "molting remnant tests whether the cleaner can locate the empty husk",
+      "world_hook": "I roll up a stained tarp."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "double alarm tests whether the analyst can match the footprints",
+      "world_hook": "I sort district requests."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "burrowing juvenile tests whether the supervisor can mark the moving ridge",
+      "world_hook": "I measure a print."
+    }
+  ],
+  "threats": [
+    {
+      "id": "rubbery_rubble",
+      "kind": "rubbery rubble",
+      "signature": "Pressure squeezes the gap shut",
+      "beats_normal_powers_by": "Pressure squeezes the gap shut",
+      "counter_hint": "Lift from both sides"
+    },
+    {
+      "id": "molting_remnant",
+      "kind": "molting remnant",
+      "signature": "Old shell shifts",
+      "beats_normal_powers_by": "Old shell shifts, new debris appears",
+      "counter_hint": "Locate the empty husk"
+    },
+    {
+      "id": "double_alarm",
+      "kind": "double alarm",
+      "signature": "One shadow crosses two zones",
+      "beats_normal_powers_by": "One shadow crosses two zones, calls repeat",
+      "counter_hint": "Match the footprints"
+    },
+    {
+      "id": "burrowing_juvenile",
+      "kind": "burrowing juvenile",
+      "signature": "Tracks end suddenly",
+      "beats_normal_powers_by": "Tracks end suddenly, the road rises",
+      "counter_hint": "Mark the moving ridge"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Suit output varies by wearer",
+      "A percentage is not a monster rating",
+      "Kaiju can have smaller accompanying creatures",
+      "Cleanup follows the response",
+      "Identified kaiju receive numbers",
+      "Ordinary recruits cannot transform into kaiju"
+    ],
+    "canon_characters": [
+      "Kafka",
+      "Hibino",
+      "Mina Ashiro",
+      "Reno",
+      "Ichikawa",
+      "Kikoru",
+      "Shinomiya",
+      "Hoshina",
+      "Narumi",
+      "Isao",
+      "Iharu",
+      "Aoi Kaguragi",
+      "Konomi"
+    ],
+    "signature_moves": [
+      "Numbers 1",
+      "Numbers 2",
+      "Numbers 4",
+      "Numbers 6",
+      "Numbers 10",
+      "Kaiju No. 9"
+    ],
+    "signature_combos": [
+      "Older cleaner becomes a numbered monster",
+      "Prodigy inheriting a parent’s numbered suit"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

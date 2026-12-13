@@ -1,0 +1,611 @@
+{
+  "id": "fairy_tail",
+  "title": "Fairy Tail",
+  "aliases": [
+    "FairyTail"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Fairy Tail · publisher or series page",
+      "kind": "official",
+      "url": "https://kodansha.us/series/fairy-tail/",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Guild magic",
+    "system_kind": "supernatural",
+    "source": "Mages channel magic from reserves",
+    "acquisition": "Practice develops spells",
+    "visible_signature": "Whirling shirts",
+    "categories": [
+      {
+        "id": "caster_magic",
+        "name": "Caster Magic",
+        "description": "Use internal magic",
+        "everyday_use": "I fold laundry with a breeze.",
+        "visual": "Whirling shirts",
+        "color": "cyan",
+        "combat_use": "Slow the rotation"
+      },
+      {
+        "id": "holder_magic",
+        "name": "Holder Magic",
+        "description": "Use a magical object",
+        "everyday_use": "I light a lantern.",
+        "visual": "Etched glass",
+        "color": "pink",
+        "combat_use": "Follow warm footprints"
+      },
+      {
+        "id": "water_magic",
+        "name": "Water Magic",
+        "description": "Shape currents",
+        "everyday_use": "I wash the guild windows.",
+        "visual": "Blue curtains",
+        "color": "gold",
+        "combat_use": "Drain one channel"
+      },
+      {
+        "id": "letter_magic",
+        "name": "Letter Magic",
+        "description": "Give words form",
+        "everyday_use": "I hang a floating menu.",
+        "visual": "Bold drifting letters",
+        "color": "blue",
+        "combat_use": "Use pictures"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "applicant",
+        "label": "Applicant",
+        "order": 0,
+        "meaning": "seeking entry"
+      },
+      {
+        "id": "guild_mage",
+        "label": "Guild mage",
+        "order": 1,
+        "meaning": "takes jobs"
+      },
+      {
+        "id": "s_class_mage",
+        "label": "S class mage",
+        "order": 2,
+        "meaning": "elite work"
+      }
+    ],
+    "costs_limits": [
+      "Power drains with use",
+      "Guild jobs have conditions",
+      "A contract matters for summoning",
+      "S class work needs clearance"
+    ],
+    "combat_logic": [
+      "Slow the rotation",
+      "Follow warm footprints",
+      "Drain one channel",
+      "Use pictures"
+    ],
+    "naming_pattern": "<Magic type> Magic: <image>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Mages channel magic from reserves.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Practice develops spells.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Power drains with use.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Guild jobs have conditions.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "A contract matters for summoning.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "S class work needs clearance.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Guild marks show belonging.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "Different magic types solve different tasks.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "guild",
+        "term": "guild",
+        "meaning": "wizard association",
+        "usage": "I ask about guild.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mage",
+        "term": "mage",
+        "meaning": "magic user",
+        "usage": "We call it mage.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "job",
+        "term": "job",
+        "meaning": "paid task",
+        "usage": "We call it job.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "request",
+        "term": "request",
+        "meaning": "client need",
+        "usage": "That’s what they call request.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guild_master",
+        "term": "guild master",
+        "meaning": "leader",
+        "usage": "That’s what they call guild master.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "s_class",
+        "term": "S class",
+        "meaning": "elite grade",
+        "usage": "I finally get what they mean by S class.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "magic_council",
+        "term": "Magic Council",
+        "meaning": "regulator",
+        "usage": "My friend explains Magic Council.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "jewel",
+        "term": "Jewel",
+        "meaning": "currency",
+        "usage": "We call it Jewel.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "caster_magic",
+        "term": "Caster Magic",
+        "meaning": "Use internal magic",
+        "usage": "I fold laundry with a breeze.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "holder_magic",
+        "term": "Holder Magic",
+        "meaning": "Use a magical object",
+        "usage": "I light a lantern.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "water_magic",
+        "term": "Water Magic",
+        "meaning": "Shape currents",
+        "usage": "I wash the guild windows.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "letter_magic",
+        "term": "Letter Magic",
+        "meaning": "Give words form",
+        "usage": "I hang a floating menu.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Heavy curved flourishes",
+    "shading": "wine shadow planes with ivory trim",
+    "lighting": "Lantern haze",
+    "atmosphere": "Noisy found family",
+    "palette": [
+      "wine",
+      "copper",
+      "moss",
+      "ivory"
+    ],
+    "composition": [
+      "low view at Request Hall",
+      "two view at Canal Inn",
+      "insert view at Platform Office",
+      "overhead view at Spell Market"
+    ],
+    "vfx_language": [
+      "Whirling shirts",
+      "Etched glass",
+      "Blue curtains",
+      "Bold drifting letters"
+    ],
+    "signature_shapes": [
+      "noticeboard",
+      "arched window",
+      "ferry wheel"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Guild magic status",
+    "hero_power_colors": [
+      "cyan",
+      "pink",
+      "gold",
+      "blue"
+    ],
+    "crowd_color": "green",
+    "threat_color": "orange",
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "two",
+      "insert",
+      "overhead"
+    ],
+    "floors": [
+      "wood",
+      "tile",
+      "dirt"
+    ],
+    "walls": [
+      "gray",
+      "brown",
+      "navy"
+    ],
+    "backdrops": [
+      "houses",
+      "harbor",
+      "city",
+      "plaza",
+      "sea",
+      "trees"
+    ],
+    "moods": [
+      "gloomy",
+      "pastel",
+      "cool",
+      "warm"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "wine leather vest",
+      "copper rolled cuff blouse",
+      "moss long sash",
+      "ivory layered cape"
+    ],
+    "wardrobe": [
+      {
+        "id": "porter",
+        "who": "porter",
+        "description": "wine leather vest",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "scribe",
+        "who": "scribe",
+        "description": "copper rolled cuff blouse",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "mage",
+        "who": "mage",
+        "description": "moss long sash",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "master",
+        "who": "master",
+        "description": "ivory layered cape",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Scattered freckles",
+      "Rounded nose and dark lips",
+      "Narrow brows and a heart-shaped jaw"
+    ],
+    "gear": [
+      {
+        "id": "poster",
+        "name": "poster",
+        "looks_like": "wine poster with a copper edge",
+        "sculpt_hint": "Shape the poster silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "menu",
+        "name": "menu",
+        "looks_like": "copper menu with a moss edge",
+        "sculpt_hint": "Shape the menu silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "ticket",
+        "name": "ticket",
+        "looks_like": "moss ticket with a ivory edge",
+        "sculpt_hint": "Shape the ticket silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the porter distinct from Natsu",
+      "Give the scribe a unique profile",
+      "Borrow the moss from Platform Office for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Fiore",
+      "Magnolia",
+      "Hargeon"
+    ],
+    "institutions": [
+      "Magic Council",
+      "Guild hall",
+      "Station office"
+    ],
+    "factions": [
+      "porter",
+      "scribe",
+      "mage",
+      "master"
+    ],
+    "hierarchy": [
+      "Applicant",
+      "Guild mage",
+      "S class mage"
+    ],
+    "everyday_life": [
+      "I fold laundry with a breeze.",
+      "I light a lantern.",
+      "I wash the guild windows.",
+      "I hang a floating menu.",
+      "A porter returns the poster to Request Hall.",
+      "A scribe returns the menu to Canal Inn.",
+      "A mage returns the ticket to Platform Office."
+    ],
+    "environments": [
+      {
+        "id": "request_hall",
+        "name": "Request Hall",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "gray",
+        "backdrop": "houses",
+        "mood": "gloomy",
+        "visual_brief": "Poster beside the noticeboard, wine against copper",
+        "architecture": "arched bays",
+        "lighting": "Lantern haze across the noticeboard",
+        "key_objects": [
+          "poster",
+          "noticeboard"
+        ],
+        "landmark_hint": "Stagger noticeboard against the arched bays"
+      },
+      {
+        "id": "canal_inn",
+        "name": "Canal Inn",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "harbor",
+        "mood": "gloomy",
+        "visual_brief": "Menu beside the brass counter, copper against moss",
+        "architecture": "arched hall",
+        "lighting": "Lantern haze across the brass counter",
+        "key_objects": [
+          "menu",
+          "brass counter"
+        ],
+        "landmark_hint": "Frame brass counter against the arched hall"
+      },
+      {
+        "id": "platform_office",
+        "name": "Platform Office",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "brown",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Ticket beside the arched window, moss against ivory",
+        "architecture": "timber-framed loft",
+        "lighting": "Lantern haze across the arched window",
+        "key_objects": [
+          "ticket",
+          "arched window"
+        ],
+        "landmark_hint": "Offset arched window against the timber-framed loft"
+      },
+      {
+        "id": "spell_market",
+        "name": "Spell Market",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "navy",
+        "backdrop": "plaza",
+        "mood": "cool",
+        "visual_brief": "Lantern beside the folding stall, ivory against wine",
+        "architecture": "narrow railings",
+        "lighting": "Lantern haze across the folding stall",
+        "key_objects": [
+          "lantern",
+          "folding stall"
+        ],
+        "landmark_hint": "Frame folding stall against the narrow railings"
+      },
+      {
+        "id": "barge_pier",
+        "name": "Barge Pier",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "gray",
+        "backdrop": "sea",
+        "mood": "pastel",
+        "visual_brief": "Rope beside the ferry wheel, wine against copper",
+        "architecture": "tilted crossing",
+        "lighting": "Lantern haze across the ferry wheel",
+        "key_objects": [
+          "rope",
+          "ferry wheel"
+        ],
+        "landmark_hint": "Nest ferry wheel against the tilted crossing"
+      },
+      {
+        "id": "pine_slope",
+        "name": "Pine Slope",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "trees",
+        "mood": "warm",
+        "visual_brief": "Pack beside the bell tower, copper against moss",
+        "architecture": "vaulted terraces",
+        "lighting": "Lantern haze across the bell tower",
+        "key_objects": [
+          "pack",
+          "bell tower"
+        ],
+        "landmark_hint": "Frame bell tower against the vaulted terraces"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Noisy found family",
+    "stakes": "Save a client’s shop",
+    "humor": "Arguments over rent",
+    "pacing": "Two failures then a quiet answer",
+    "themes": [
+      "Save a client’s shop",
+      "Noisy found family",
+      "Trust between porter and scribe"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "spinning stair tests whether the porter can slow the rotation",
+      "world_hook": "In our guild, the smallest job pays the biggest reward."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "fog merchant tests whether the scribe can follow warm footprints",
+      "world_hook": "I light a lantern."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "flood mimic tests whether the mage can drain one channel",
+      "world_hook": "I wash the guild windows."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "ink eater tests whether the master can use pictures",
+      "world_hook": "I hang a floating menu."
+    }
+  ],
+  "threats": [
+    {
+      "id": "spinning_stair",
+      "kind": "spinning stair",
+      "signature": "Air circles higher",
+      "beats_normal_powers_by": "Air circles higher, steps slip away",
+      "counter_hint": "Slow the rotation"
+    },
+    {
+      "id": "fog_merchant",
+      "kind": "fog merchant",
+      "signature": "Fog drinks light",
+      "beats_normal_powers_by": "Fog drinks light, glass clouds",
+      "counter_hint": "Follow warm footprints"
+    },
+    {
+      "id": "flood_mimic",
+      "kind": "flood mimic",
+      "signature": "Reflections rise",
+      "beats_normal_powers_by": "Reflections rise, water doubles them",
+      "counter_hint": "Drain one channel"
+    },
+    {
+      "id": "ink_eater",
+      "kind": "ink eater",
+      "signature": "Signs disappear",
+      "beats_normal_powers_by": "Signs disappear, orders vanish",
+      "counter_hint": "Use pictures"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Power drains with use",
+      "Guild jobs have conditions",
+      "A contract matters for summoning",
+      "S class work needs clearance",
+      "Guild marks show belonging",
+      "Different magic types solve different tasks"
+    ],
+    "canon_characters": [
+      "Natsu",
+      "Lucy",
+      "Gray Fullbuster",
+      "Erza",
+      "Happy",
+      "Wendy",
+      "Gajeel",
+      "Juvia",
+      "Makarov",
+      "Laxus",
+      "Mirajane",
+      "Zeref",
+      "Levy"
+    ],
+    "signature_moves": [
+      "Fire Dragon Roar",
+      "Fairy Law",
+      "Fairy Glitter",
+      "Fairy Sphere",
+      "Ice-Make",
+      "Gate of the Lion"
+    ],
+    "signature_combos": [
+      "Fire eater in a checked scarf",
+      "Blonde celestial key collector"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

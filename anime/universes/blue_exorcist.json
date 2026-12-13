@@ -1,0 +1,613 @@
+{
+  "id": "blue_exorcist",
+  "title": "Blue Exorcist",
+  "aliases": [
+    "Ao no Exorcist"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Blue Exorcist · publisher or series page",
+      "kind": "official",
+      "url": "https://www.viz.com/blue-exorcist",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Meister disciplines",
+    "system_kind": "supernatural",
+    "source": "Demons come from Gehenna",
+    "acquisition": "Exorcists train for Meister specialties",
+    "visible_signature": "Paper wings",
+    "categories": [
+      {
+        "id": "tamer",
+        "name": "Tamer",
+        "description": "Work with familiars",
+        "everyday_use": "My familiar sorts mail.",
+        "visual": "Paper wings",
+        "color": "pink",
+        "combat_use": "Signal by colour"
+      },
+      {
+        "id": "aria",
+        "name": "Aria",
+        "description": "Recite sacred words",
+        "everyday_use": "I rehearse beside the fountain.",
+        "visual": "Rings on water",
+        "color": "cyan",
+        "combat_use": "Keep one steady rhythm"
+      },
+      {
+        "id": "doctor",
+        "name": "Doctor",
+        "description": "Care for the affected",
+        "everyday_use": "I deliver clinic towels.",
+        "visual": "Soft white folds",
+        "color": "violet",
+        "combat_use": "Track the warm bundle"
+      },
+      {
+        "id": "exwire",
+        "name": "Exwire",
+        "description": "Supervised field work",
+        "everyday_use": "I log possessed objects.",
+        "visual": "Ink ticks",
+        "color": "green",
+        "combat_use": "Compare chipped edges"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "page",
+        "label": "Page",
+        "order": 0,
+        "meaning": "student"
+      },
+      {
+        "id": "exwire",
+        "label": "Exwire",
+        "order": 1,
+        "meaning": "trainee"
+      },
+      {
+        "id": "exorcist",
+        "label": "Exorcist",
+        "order": 2,
+        "meaning": "qualified professional"
+      }
+    ],
+    "costs_limits": [
+      "Demons possess material vessels in Assiah",
+      "A familiar requires a pact",
+      "A demon wound can open human sight",
+      "Aria work takes time"
+    ],
+    "combat_logic": [
+      "Signal by colour",
+      "Keep one steady rhythm",
+      "Track the warm bundle",
+      "Compare chipped edges"
+    ],
+    "naming_pattern": "<Rite> of <symbol>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Demons come from Gehenna.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Exorcists train for Meister specialties.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Demons possess material vessels in Assiah.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "A familiar requires a pact.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "A demon wound can open human sight.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "Aria work takes time.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Students answer to the Order.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "Exwires still need supervision.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "demon",
+        "term": "demon",
+        "meaning": "otherworldly being",
+        "usage": "I ask about demon.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "assiah",
+        "term": "Assiah",
+        "meaning": "material world",
+        "usage": "I ask about Assiah.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gehenna",
+        "term": "Gehenna",
+        "meaning": "demon realm",
+        "usage": "I ask about Gehenna.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "meister",
+        "term": "Meister",
+        "meaning": "qualification",
+        "usage": "We call it Meister.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "familiar",
+        "term": "familiar",
+        "meaning": "contracted helper",
+        "usage": "We call it familiar.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "page",
+        "term": "Page",
+        "meaning": "beginner",
+        "usage": "My friend explains Page.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "exorcist",
+        "term": "Exorcist",
+        "meaning": "trained specialist",
+        "usage": "My friend explains Exorcist.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "order",
+        "term": "Order",
+        "meaning": "governing body",
+        "usage": "I ask about Order.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tamer",
+        "term": "Tamer",
+        "meaning": "Work with familiars",
+        "usage": "My familiar sorts mail.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "aria",
+        "term": "Aria",
+        "meaning": "Recite sacred words",
+        "usage": "I rehearse beside the fountain.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "doctor",
+        "term": "Doctor",
+        "meaning": "Care for the affected",
+        "usage": "I deliver clinic towels.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "exwire",
+        "term": "Exwire",
+        "meaning": "Supervised field work",
+        "usage": "I log possessed objects.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Gothic arches",
+    "shading": "plum shadow planes with honey trim",
+    "lighting": "Violet shadow bounce",
+    "atmosphere": "School mystery",
+    "palette": [
+      "plum",
+      "linen",
+      "ink",
+      "honey"
+    ],
+    "composition": [
+      "wide view at Cram Room",
+      "low view at Clinic Annex",
+      "two view at Chant Chamber",
+      "follow view at Academy Stairs"
+    ],
+    "vfx_language": [
+      "Paper wings",
+      "Rings on water",
+      "Soft white folds",
+      "Ink ticks"
+    ],
+    "signature_shapes": [
+      "slate board",
+      "choir steps",
+      "stone birdbath"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Meister disciplines status",
+    "hero_power_colors": [
+      "pink",
+      "cyan",
+      "violet",
+      "green"
+    ],
+    "crowd_color": "blue",
+    "threat_color": "white",
+    "cast_style": "ring",
+    "power_style": "ring",
+    "camera_bias": [
+      "wide",
+      "low",
+      "two",
+      "follow"
+    ],
+    "floors": [
+      "tile",
+      "wood",
+      "concrete",
+      "street",
+      "sand"
+    ],
+    "walls": [
+      "gray",
+      "white",
+      "wood"
+    ],
+    "backdrops": [
+      "schoolyard",
+      "trees",
+      "walls",
+      "city",
+      "yard",
+      "forest_mist"
+    ],
+    "moods": [
+      "warm",
+      "cool",
+      "pastel",
+      "gloomy"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "plum high linen collar",
+      "linen ink apron",
+      "ink short blazer",
+      "honey loose cuffs"
+    ],
+    "wardrobe": [
+      {
+        "id": "reader",
+        "who": "reader",
+        "description": "plum high linen collar",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "porter",
+        "who": "porter",
+        "description": "linen ink apron",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "student",
+        "who": "student",
+        "description": "ink short blazer",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "tamer",
+        "who": "tamer",
+        "description": "honey loose cuffs",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Black plait with copper bands",
+      "Scattered freckles",
+      "Rounded nose and dark lips"
+    ],
+    "gear": [
+      {
+        "id": "notebook",
+        "name": "notebook",
+        "looks_like": "plum notebook with a linen edge",
+        "sculpt_hint": "Shape the notebook silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "towel",
+        "name": "towel",
+        "looks_like": "linen towel with a ink edge",
+        "sculpt_hint": "Shape the towel silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "book",
+        "name": "book",
+        "looks_like": "ink book with a honey edge",
+        "sculpt_hint": "Shape the book silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the reader distinct from Rin Okumura",
+      "Give the porter a unique profile",
+      "Borrow the ink from Chant Chamber for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Kyoto",
+      "Tokyo",
+      "True Cross Academy Town"
+    ],
+    "institutions": [
+      "True Cross Order",
+      "True Cross Academy",
+      "Exorcist Cram School"
+    ],
+    "factions": [
+      "reader",
+      "porter",
+      "student",
+      "tamer"
+    ],
+    "hierarchy": [
+      "Page",
+      "Exwire",
+      "Exorcist"
+    ],
+    "everyday_life": [
+      "My familiar sorts mail.",
+      "I rehearse beside the fountain.",
+      "I deliver clinic towels.",
+      "I log possessed objects.",
+      "A reader returns the notebook to Cram Room.",
+      "A porter returns the towel to Clinic Annex.",
+      "A student returns the book to Chant Chamber."
+    ],
+    "environments": [
+      {
+        "id": "cram_room",
+        "name": "Cram Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Notebook beside the slate board, plum against linen",
+        "architecture": "tilted entry",
+        "lighting": "Violet shadow bounce across the slate board",
+        "key_objects": [
+          "notebook",
+          "slate board"
+        ],
+        "landmark_hint": "Nest slate board against the tilted entry"
+      },
+      {
+        "id": "clinic_annex",
+        "name": "Clinic Annex",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "trees",
+        "mood": "cool",
+        "visual_brief": "Towel beside the arched cabinet, linen against ink",
+        "architecture": "sloping hall",
+        "lighting": "Violet shadow bounce across the arched cabinet",
+        "key_objects": [
+          "towel",
+          "arched cabinet"
+        ],
+        "landmark_hint": "Frame arched cabinet against the sloping hall"
+      },
+      {
+        "id": "chant_chamber",
+        "name": "Chant Chamber",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "wood",
+        "backdrop": "walls",
+        "mood": "cool",
+        "visual_brief": "Book beside the choir steps, ink against honey",
+        "architecture": "sunken aisles",
+        "lighting": "Violet shadow bounce across the choir steps",
+        "key_objects": [
+          "book",
+          "choir steps"
+        ],
+        "landmark_hint": "Stack choir steps against the sunken aisles"
+      },
+      {
+        "id": "academy_stairs",
+        "name": "Academy Stairs",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Satchel beside the steep tower, honey against plum",
+        "architecture": "split overlook",
+        "lighting": "Violet shadow bounce across the steep tower",
+        "key_objects": [
+          "satchel",
+          "steep tower"
+        ],
+        "landmark_hint": "Nest steep tower against the split overlook"
+      },
+      {
+        "id": "courier_garden",
+        "name": "Courier Garden",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "white",
+        "backdrop": "yard",
+        "mood": "gloomy",
+        "visual_brief": "Letter beside the stone birdbath, plum against linen",
+        "architecture": "arched overlook",
+        "lighting": "Violet shadow bounce across the stone birdbath",
+        "key_objects": [
+          "letter",
+          "stone birdbath"
+        ],
+        "landmark_hint": "Frame stone birdbath against the arched overlook"
+      },
+      {
+        "id": "temple_walk",
+        "name": "Temple Walk",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "white",
+        "backdrop": "forest_mist",
+        "mood": "warm",
+        "visual_brief": "Ribbon beside the cedar arch, linen against ink",
+        "architecture": "sloping canopy",
+        "lighting": "Violet shadow bounce across the cedar arch",
+        "key_objects": [
+          "ribbon",
+          "cedar arch"
+        ],
+        "landmark_hint": "Stack cedar arch against the sloping canopy"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "School mystery",
+    "stakes": "Protect a class secret",
+    "humor": "Familiar steals lunch",
+    "pacing": "Slow setup then a sudden reversal",
+    "themes": [
+      "Protect a class secret",
+      "School mystery",
+      "Trust between reader and porter"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "nest demon tests whether the reader can signal by colour",
+      "world_hook": "At our school, seeing demons means something already touched you."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "echo hall tests whether the porter can keep one steady rhythm",
+      "world_hook": "I rehearse beside the fountain."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "laundry imp tests whether the student can track the warm bundle",
+      "world_hook": "I deliver clinic towels."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "switching jars tests whether the tamer can compare chipped edges",
+      "world_hook": "I log possessed objects."
+    }
+  ],
+  "threats": [
+    {
+      "id": "nest_demon",
+      "kind": "nest demon",
+      "signature": "It copies calls",
+      "beats_normal_powers_by": "It copies calls, helpers lose direction",
+      "counter_hint": "Signal by colour"
+    },
+    {
+      "id": "echo_hall",
+      "kind": "echo hall",
+      "signature": "Voices overlap",
+      "beats_normal_powers_by": "Voices overlap, verses fall apart",
+      "counter_hint": "Keep one steady rhythm"
+    },
+    {
+      "id": "laundry_imp",
+      "kind": "laundry imp",
+      "signature": "Cloth floats off",
+      "beats_normal_powers_by": "Cloth floats off, supplies scatter",
+      "counter_hint": "Track the warm bundle"
+    },
+    {
+      "id": "switching_jars",
+      "kind": "switching jars",
+      "signature": "Labels slide around",
+      "beats_normal_powers_by": "Labels slide around, tallies fail",
+      "counter_hint": "Compare chipped edges"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Demons possess material vessels in Assiah",
+      "A familiar requires a pact",
+      "A demon wound can open human sight",
+      "Aria work takes time",
+      "Students answer to the Order",
+      "Exwires still need supervision"
+    ],
+    "canon_characters": [
+      "Rin Okumura",
+      "Yukio",
+      "Shiemi",
+      "Mephisto",
+      "Suguro",
+      "Izumo",
+      "Kuro",
+      "Shura",
+      "Shiro Fujimoto",
+      "Amaimon",
+      "Satan",
+      "Renzou",
+      "Konekomaru"
+    ],
+    "signature_moves": [
+      "Kurikara",
+      "Blue Flames",
+      "Satan Bomb",
+      "Kuro the Cat",
+      "Satan Slash",
+      "Greenman Nee"
+    ],
+    "signature_combos": [
+      "Demonic twin with blue flames",
+      "Glasses wearing twin teacher"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

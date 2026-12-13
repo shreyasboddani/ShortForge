@@ -1,0 +1,612 @@
+{
+  "id": "mob_psycho_100",
+  "title": "Mob Psycho 100",
+  "aliases": [
+    "Mob Psycho"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Mob Psycho 100 · publisher or series page",
+      "kind": "official",
+      "url": "https://digital.darkhorse.com/books/3c3d2d69109b4801873eb67e69c9f9ee/mob-psycho-100-volume-1",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Psychic ability and spirits",
+    "system_kind": "supernatural",
+    "source": "Espers possess psychic powers",
+    "acquisition": "Practice improves control",
+    "visible_signature": "Pastel wobble",
+    "categories": [
+      {
+        "id": "telekinesis",
+        "name": "Telekinesis",
+        "description": "Move matter remotely",
+        "everyday_use": "I stack club chairs.",
+        "visual": "Pastel wobble",
+        "color": "blue",
+        "combat_use": "Make room for one guest"
+      },
+      {
+        "id": "barrier",
+        "name": "Barrier",
+        "description": "Project protection",
+        "everyday_use": "I keep a poster dry.",
+        "visual": "Soft lens",
+        "color": "gold",
+        "combat_use": "Tilt the cover"
+      },
+      {
+        "id": "exorcism",
+        "name": "Exorcism",
+        "description": "Deal with hostile spirits",
+        "everyday_use": "We clear a noisy cupboard.",
+        "visual": "Prism puff",
+        "color": "green",
+        "combat_use": "Ask what it wants"
+      },
+      {
+        "id": "telepathy",
+        "name": "Telepathy",
+        "description": "Mental communication",
+        "everyday_use": "I send a silent reminder.",
+        "visual": "Dotted curve",
+        "color": "yellow",
+        "combat_use": "Agree on one image"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "rookie",
+        "label": "Rookie",
+        "order": 0,
+        "meaning": "first case"
+      },
+      {
+        "id": "assistant",
+        "label": "Assistant",
+        "order": 1,
+        "meaning": "client support"
+      },
+      {
+        "id": "consultant",
+        "label": "Consultant",
+        "order": 2,
+        "meaning": "handles cases"
+      }
+    ],
+    "costs_limits": [
+      "Spiritual power does not confer social maturity",
+      "Spirits may attach to places",
+      "Possession changes behavior",
+      "Strong emotions can disrupt control"
+    ],
+    "combat_logic": [
+      "Make room for one guest",
+      "Tilt the cover",
+      "Ask what it wants",
+      "Agree on one image"
+    ],
+    "naming_pattern": "<Everyday verb> <shape>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Espers possess psychic powers.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Practice improves control.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Spiritual power does not confer social maturity.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Spirits may attach to places.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Possession changes behavior.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "Strong emotions can disrupt control.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Nonpsychics can solve personal conflicts.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "One esper’s percentage cycle is not universal.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "esper",
+        "term": "esper",
+        "meaning": "psychic person",
+        "usage": "I ask about esper.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit",
+        "term": "spirit",
+        "meaning": "ghostly being",
+        "usage": "I ask about spirit.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "psychic_power",
+        "term": "psychic power",
+        "meaning": "mental ability",
+        "usage": "My friend explains psychic power.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "possession",
+        "term": "possession",
+        "meaning": "spirit influence",
+        "usage": "We call it possession.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "aura",
+        "term": "aura",
+        "meaning": "psychic outline",
+        "usage": "That’s what they call aura.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "club",
+        "term": "club",
+        "meaning": "school activity",
+        "usage": "I ask about club.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "evil_spirit",
+        "term": "evil spirit",
+        "meaning": "hostile apparition",
+        "usage": "We call it evil spirit.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "consultation",
+        "term": "consultation",
+        "meaning": "client meeting",
+        "usage": "I ask about consultation.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "telekinesis",
+        "term": "Telekinesis",
+        "meaning": "Move matter remotely",
+        "usage": "I stack club chairs.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "barrier",
+        "term": "Barrier",
+        "meaning": "Project protection",
+        "usage": "I keep a poster dry.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "exorcism",
+        "term": "Exorcism",
+        "meaning": "Deal with hostile spirits",
+        "usage": "We clear a noisy cupboard.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "telepathy",
+        "term": "Telepathy",
+        "meaning": "Mental communication",
+        "usage": "I send a silent reminder.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Loose crayon waves",
+    "shading": "mint shadow planes with lemon trim",
+    "lighting": "Flat afternoon glow",
+    "atmosphere": "Tender absurdity",
+    "palette": [
+      "mint",
+      "salmon",
+      "grey",
+      "lemon"
+    ],
+    "composition": [
+      "insert view at Club Room",
+      "shoulder view at Consultation Desk",
+      "follow view at Laundry Shop",
+      "overhead view at Crossing"
+    ],
+    "vfx_language": [
+      "Pastel wobble",
+      "Soft lens",
+      "Prism puff",
+      "Dotted curve"
+    ],
+    "signature_shapes": [
+      "stacked lockers",
+      "round dryer",
+      "garden frame"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Psychic ability and spirits status",
+    "hero_power_colors": [
+      "blue",
+      "gold",
+      "green",
+      "yellow"
+    ],
+    "crowd_color": "cyan",
+    "threat_color": "orange",
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "insert",
+      "shoulder",
+      "follow",
+      "overhead"
+    ],
+    "floors": [
+      "tile",
+      "stone",
+      "street"
+    ],
+    "walls": [
+      "white",
+      "navy",
+      "wood",
+      "gray"
+    ],
+    "backdrops": [
+      "schoolyard",
+      "city",
+      "houses",
+      "suburban",
+      "yard"
+    ],
+    "moods": [
+      "cool",
+      "pastel",
+      "gloomy",
+      "warm"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "mint loose tracksuit",
+      "salmon crooked tie",
+      "grey long cardigan",
+      "lemon canvas jacket"
+    ],
+    "wardrobe": [
+      {
+        "id": "pupil",
+        "who": "pupil",
+        "description": "mint loose tracksuit",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "consultant",
+        "who": "consultant",
+        "description": "salmon crooked tie",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "neighbor",
+        "who": "neighbor",
+        "description": "grey long cardigan",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "coach",
+        "who": "coach",
+        "description": "lemon canvas jacket",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Wide cheeks and a blunt fringe",
+      "Rounded nose and dark lips",
+      "Cropped temple curls"
+    ],
+    "gear": [
+      {
+        "id": "chair",
+        "name": "chair",
+        "looks_like": "mint chair with a salmon edge",
+        "sculpt_hint": "Shape the chair silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "stamp",
+        "name": "stamp",
+        "looks_like": "salmon stamp with a grey edge",
+        "sculpt_hint": "Shape the stamp silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "basket",
+        "name": "basket",
+        "looks_like": "grey basket with a lemon edge",
+        "sculpt_hint": "Shape the basket silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the pupil distinct from Mob",
+      "Give the consultant a unique profile",
+      "Borrow the grey from Laundry Shop for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Seasoning City",
+      "Salt Middle School district",
+      "Spice City"
+    ],
+    "institutions": [
+      "Counseling office",
+      "School clubs",
+      "Esper groups"
+    ],
+    "factions": [
+      "pupil",
+      "consultant",
+      "neighbor",
+      "coach"
+    ],
+    "hierarchy": [
+      "Rookie",
+      "Assistant",
+      "Consultant"
+    ],
+    "everyday_life": [
+      "I stack club chairs.",
+      "I keep a poster dry.",
+      "We clear a noisy cupboard.",
+      "I send a silent reminder.",
+      "A pupil returns the chair to Club Room.",
+      "A consultant returns the stamp to Consultation Desk.",
+      "A neighbor returns the basket to Laundry Shop."
+    ],
+    "environments": [
+      {
+        "id": "club_room",
+        "name": "Club Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "schoolyard",
+        "mood": "cool",
+        "visual_brief": "Chair beside the stacked lockers, mint against salmon",
+        "architecture": "timber-framed loft",
+        "lighting": "Flat afternoon glow across the stacked lockers",
+        "key_objects": [
+          "chair",
+          "stacked lockers"
+        ],
+        "landmark_hint": "Frame stacked lockers against the timber-framed loft"
+      },
+      {
+        "id": "consultation_desk",
+        "name": "Consultation Desk",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Stamp beside the folding screen, salmon against grey",
+        "architecture": "timber-framed gallery",
+        "lighting": "Flat afternoon glow across the folding screen",
+        "key_objects": [
+          "stamp",
+          "folding screen"
+        ],
+        "landmark_hint": "Stagger folding screen against the timber-framed gallery"
+      },
+      {
+        "id": "laundry_shop",
+        "name": "Laundry Shop",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "navy",
+        "backdrop": "houses",
+        "mood": "gloomy",
+        "visual_brief": "Basket beside the round dryer, grey against lemon",
+        "architecture": "sunken aisles",
+        "lighting": "Flat afternoon glow across the round dryer",
+        "key_objects": [
+          "basket",
+          "round dryer"
+        ],
+        "landmark_hint": "Stack round dryer against the sunken aisles"
+      },
+      {
+        "id": "crossing",
+        "name": "Crossing",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "wood",
+        "backdrop": "suburban",
+        "mood": "gloomy",
+        "visual_brief": "Bag beside the bus shelter, lemon against mint",
+        "architecture": "open-sided awnings",
+        "lighting": "Flat afternoon glow across the bus shelter",
+        "key_objects": [
+          "bag",
+          "bus shelter"
+        ],
+        "landmark_hint": "Stack bus shelter against the open-sided awnings"
+      },
+      {
+        "id": "vegetable_patch",
+        "name": "Vegetable Patch",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "wood",
+        "backdrop": "yard",
+        "mood": "warm",
+        "visual_brief": "Cabbage beside the garden frame, mint against salmon",
+        "architecture": "sloping arcade",
+        "lighting": "Flat afternoon glow across the garden frame",
+        "key_objects": [
+          "cabbage",
+          "garden frame"
+        ],
+        "landmark_hint": "Stack garden frame against the sloping arcade"
+      },
+      {
+        "id": "river_stairs",
+        "name": "River Stairs",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Towel beside the concrete steps, salmon against grey",
+        "architecture": "timber-framed canopy",
+        "lighting": "Flat afternoon glow across the concrete steps",
+        "key_objects": [
+          "towel",
+          "concrete steps"
+        ],
+        "landmark_hint": "Nest concrete steps against the timber-framed canopy"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Tender absurdity",
+    "stakes": "Show up for a friend",
+    "humor": "Terrible homemade posters",
+    "pacing": "Two failures then a quiet answer",
+    "themes": [
+      "Show up for a friend",
+      "Tender absurdity",
+      "Trust between pupil and consultant"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "chair ghost tests whether the pupil can make room for one guest",
+      "world_hook": "In our town, a ghost can ruin a perfectly normal club meeting."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "rain spirit tests whether the consultant can tilt the cover",
+      "world_hook": "I keep a poster dry."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "lonely rumor tests whether the neighbor can ask what it wants",
+      "world_hook": "We clear a noisy cupboard."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "crowded thoughts tests whether the coach can agree on one image",
+      "world_hook": "I send a silent reminder."
+    }
+  ],
+  "threats": [
+    {
+      "id": "chair_ghost",
+      "kind": "chair ghost",
+      "signature": "Desks stack themselves",
+      "beats_normal_powers_by": "Desks stack themselves, furniture pins the door",
+      "counter_hint": "Make room for one guest"
+    },
+    {
+      "id": "rain_spirit",
+      "kind": "rain spirit",
+      "signature": "Water pools inside",
+      "beats_normal_powers_by": "Water pools inside, the shell traps it",
+      "counter_hint": "Tilt the cover"
+    },
+    {
+      "id": "lonely_rumor",
+      "kind": "lonely rumor",
+      "signature": "Attention brings it back",
+      "beats_normal_powers_by": "Attention brings it back, noise spreads",
+      "counter_hint": "Ask what it wants"
+    },
+    {
+      "id": "crowded_thoughts",
+      "kind": "crowded thoughts",
+      "signature": "A hundred replies collide",
+      "beats_normal_powers_by": "A hundred replies collide, words blur",
+      "counter_hint": "Agree on one image"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Spiritual power does not confer social maturity",
+      "Spirits may attach to places",
+      "Possession changes behavior",
+      "Strong emotions can disrupt control",
+      "Nonpsychics can solve personal conflicts",
+      "One esper’s percentage cycle is not universal"
+    ],
+    "canon_characters": [
+      "Mob",
+      "Shigeo",
+      "Kageyama",
+      "Reigen",
+      "Arataka",
+      "Ritsu",
+      "Dimple",
+      "Teruki",
+      "Hanazawa",
+      "Serizawa",
+      "Toichiro",
+      "Tsubomi",
+      "Tome",
+      "Mogami"
+    ],
+    "signature_moves": [
+      "Salt Splash",
+      "Self-Defense Rush",
+      "Psychic Helmet",
+      "Divine Tree",
+      "Spirits and Such",
+      "100 Percent Courage"
+    ],
+    "signature_combos": [
+      "Bowl cut psychic reaching one hundred",
+      "Fake psychic mentoring a gifted pupil"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

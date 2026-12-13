@@ -1,0 +1,613 @@
+{
+  "id": "dragon_ball",
+  "title": "Dragon Ball",
+  "aliases": [
+    "DBZ"
+  ],
+  "subgenres": [
+    "shonen",
+    "martial_arts"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Dragon Ball · publisher or series page",
+      "kind": "official",
+      "url": "https://www.viz.com/dragon-ball",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Ki training",
+    "system_kind": "technique",
+    "source": "Ki reflects life energy",
+    "acquisition": "Practice builds control",
+    "visible_signature": "Pulsing outline",
+    "categories": [
+      {
+        "id": "ki_sensing",
+        "name": "Ki sensing",
+        "description": "Read a presence",
+        "everyday_use": "I find a friend behind the crowd.",
+        "visual": "Pulsing outline",
+        "color": "violet",
+        "combat_use": "Wait for a heartbeat"
+      },
+      {
+        "id": "flight",
+        "name": "Flight",
+        "description": "Ki supports movement",
+        "everyday_use": "I carry fruit uphill.",
+        "visual": "Bright wake",
+        "color": "orange",
+        "combat_use": "Balance the load"
+      },
+      {
+        "id": "ki_control",
+        "name": "Ki control",
+        "description": "Regulate output",
+        "everyday_use": "I warm a tea bowl.",
+        "visual": "White halo",
+        "color": "gold",
+        "combat_use": "Let the aura fade"
+      },
+      {
+        "id": "martial_arts",
+        "name": "Martial arts",
+        "description": "Trained movement",
+        "everyday_use": "I catch a falling tray.",
+        "visual": "Heel skid",
+        "color": "yellow",
+        "combat_use": "Shift weight together"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "novice",
+        "label": "Novice",
+        "order": 0,
+        "meaning": "learning balance"
+      },
+      {
+        "id": "competitor",
+        "label": "Competitor",
+        "order": 1,
+        "meaning": "enters bouts"
+      },
+      {
+        "id": "instructor",
+        "label": "Instructor",
+        "order": 2,
+        "meaning": "teaches control"
+      }
+    ],
+    "costs_limits": [
+      "Distance clouds sensing",
+      "Flying takes energy",
+      "Seven Earth balls call a dragon",
+      "Earth balls scatter after use"
+    ],
+    "combat_logic": [
+      "Wait for a heartbeat",
+      "Balance the load",
+      "Let the aura fade",
+      "Shift weight together"
+    ],
+    "naming_pattern": "<Action> <Natural image>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Ki reflects life energy.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Practice builds control.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Distance clouds sensing.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Flying takes energy.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Seven Earth balls call a dragon.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "Earth balls scatter after use.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "A wish depends on its dragon.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "A ring out can settle a tournament.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "ki",
+        "term": "ki",
+        "meaning": "living energy",
+        "usage": "That’s what they call ki.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "aura",
+        "term": "aura",
+        "meaning": "visible output",
+        "usage": "I ask about aura.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dojo",
+        "term": "dojo",
+        "meaning": "practice hall",
+        "usage": "My friend explains dojo.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ring_out",
+        "term": "ring out",
+        "meaning": "exit loss",
+        "usage": "My friend explains ring out.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tournament",
+        "term": "tournament",
+        "meaning": "public contest",
+        "usage": "My friend explains tournament.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wish",
+        "term": "wish",
+        "meaning": "dragon request",
+        "usage": "I ask about wish.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "capsule",
+        "term": "capsule",
+        "meaning": "portable storage",
+        "usage": "I finally get what they mean by capsule.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "scouter",
+        "term": "scouter",
+        "meaning": "power reader",
+        "usage": "I ask about scouter.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ki_sensing",
+        "term": "Ki sensing",
+        "meaning": "Read a presence",
+        "usage": "I find a friend behind the crowd.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "flight",
+        "term": "Flight",
+        "meaning": "Ki supports movement",
+        "usage": "I carry fruit uphill.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ki_control",
+        "term": "Ki control",
+        "meaning": "Regulate output",
+        "usage": "I warm a tea bowl.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "martial_arts",
+        "term": "Martial arts",
+        "meaning": "Trained movement",
+        "usage": "I catch a falling tray.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Round speed strokes",
+    "shading": "coral shadow planes with navy trim",
+    "lighting": "Strong noon bounce",
+    "atmosphere": "Sunny rivalry",
+    "palette": [
+      "coral",
+      "turquoise",
+      "sand",
+      "navy"
+    ],
+    "composition": [
+      "shoulder view at Hill Dojo",
+      "wide view at Tea Shack",
+      "two view at Flight School",
+      "insert view at Island Ring"
+    ],
+    "vfx_language": [
+      "Pulsing outline",
+      "Bright wake",
+      "White halo",
+      "Heel skid"
+    ],
+    "signature_shapes": [
+      "training mat",
+      "landing pad",
+      "windmill"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Ki training status",
+    "hero_power_colors": [
+      "violet",
+      "orange",
+      "gold",
+      "yellow"
+    ],
+    "crowd_color": "white",
+    "threat_color": "blue",
+    "cast_style": "orb",
+    "power_style": "flare",
+    "camera_bias": [
+      "shoulder",
+      "wide",
+      "two",
+      "insert"
+    ],
+    "floors": [
+      "stone",
+      "tile",
+      "sand",
+      "grass"
+    ],
+    "walls": [
+      "cream",
+      "gray",
+      "navy",
+      "teal"
+    ],
+    "backdrops": [
+      "hills",
+      "trees",
+      "city",
+      "sea"
+    ],
+    "moods": [
+      "gloomy",
+      "cool",
+      "pastel",
+      "neon"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "coral short vest",
+      "turquoise formal jacket",
+      "sand apron",
+      "navy loose gi"
+    ],
+    "wardrobe": [
+      {
+        "id": "runner",
+        "who": "runner",
+        "description": "coral short vest",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "referee",
+        "who": "referee",
+        "description": "turquoise formal jacket",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "vendor",
+        "who": "vendor",
+        "description": "sand apron",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "tutor",
+        "who": "tutor",
+        "description": "navy loose gi",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Uneven bob",
+      "Scattered freckles",
+      "Loose coils swept left"
+    ],
+    "gear": [
+      {
+        "id": "towel",
+        "name": "towel",
+        "looks_like": "coral towel with a turquoise edge",
+        "sculpt_hint": "Shape the towel silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "bowl",
+        "name": "bowl",
+        "looks_like": "turquoise bowl with a sand edge",
+        "sculpt_hint": "Shape the bowl silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "badge",
+        "name": "badge",
+        "looks_like": "sand badge with a navy edge",
+        "sculpt_hint": "Shape the badge silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the runner distinct from Goku",
+      "Give the referee a unique profile",
+      "Borrow the sand from Flight School for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "West City",
+      "East City",
+      "South City"
+    ],
+    "institutions": [
+      "Tournament committee",
+      "Mountain dojo",
+      "Capsule Corporation"
+    ],
+    "factions": [
+      "runner",
+      "referee",
+      "vendor",
+      "tutor"
+    ],
+    "hierarchy": [
+      "Novice",
+      "Competitor",
+      "Instructor"
+    ],
+    "everyday_life": [
+      "I find a friend behind the crowd.",
+      "I carry fruit uphill.",
+      "I warm a tea bowl.",
+      "I catch a falling tray.",
+      "A runner returns the towel to Hill Dojo.",
+      "A referee returns the bowl to Tea Shack.",
+      "A vendor returns the badge to Flight School."
+    ],
+    "environments": [
+      {
+        "id": "hill_dojo",
+        "name": "Hill Dojo",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "hills",
+        "mood": "gloomy",
+        "visual_brief": "Towel beside the training mat, coral against turquoise",
+        "architecture": "narrow aisles",
+        "lighting": "Strong noon bounce across the training mat",
+        "key_objects": [
+          "towel",
+          "training mat"
+        ],
+        "landmark_hint": "Nest training mat against the narrow aisles"
+      },
+      {
+        "id": "tea_shack",
+        "name": "Tea Shack",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "trees",
+        "mood": "cool",
+        "visual_brief": "Bowl beside the kettle, turquoise against sand",
+        "architecture": "narrow gallery",
+        "lighting": "Strong noon bounce across the kettle",
+        "key_objects": [
+          "bowl",
+          "kettle"
+        ],
+        "landmark_hint": "Offset kettle against the narrow gallery"
+      },
+      {
+        "id": "flight_school",
+        "name": "Flight School",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Badge beside the landing pad, sand against navy",
+        "architecture": "split gallery",
+        "lighting": "Strong noon bounce across the landing pad",
+        "key_objects": [
+          "badge",
+          "landing pad"
+        ],
+        "landmark_hint": "Stagger landing pad against the split gallery"
+      },
+      {
+        "id": "island_ring",
+        "name": "Island Ring",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "gray",
+        "backdrop": "sea",
+        "mood": "cool",
+        "visual_brief": "Flag beside the arched gate, navy against coral",
+        "architecture": "stepped overlook",
+        "lighting": "Strong noon bounce across the arched gate",
+        "key_objects": [
+          "flag",
+          "arched gate"
+        ],
+        "landmark_hint": "Offset arched gate against the stepped overlook"
+      },
+      {
+        "id": "fruit_ridge",
+        "name": "Fruit Ridge",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "navy",
+        "backdrop": "hills",
+        "mood": "neon",
+        "visual_brief": "Peach beside the windmill, coral against turquoise",
+        "architecture": "sloping terraces",
+        "lighting": "Strong noon bounce across the windmill",
+        "key_objects": [
+          "peach",
+          "windmill"
+        ],
+        "landmark_hint": "Stagger windmill against the sloping terraces"
+      },
+      {
+        "id": "capsule_block",
+        "name": "Capsule Block",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "teal",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Case beside the dome, turquoise against sand",
+        "architecture": "sunken awnings",
+        "lighting": "Strong noon bounce across the dome",
+        "key_objects": [
+          "case",
+          "dome"
+        ],
+        "landmark_hint": "Stagger dome against the sunken awnings"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Sunny rivalry",
+    "stakes": "Keep the village team together",
+    "humor": "Levitating lunch",
+    "pacing": "Two failures then a quiet answer",
+    "themes": [
+      "Keep the village team together",
+      "Sunny rivalry",
+      "Trust between runner and referee"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "false beacon tests whether the runner can wait for a heartbeat",
+      "world_hook": "In this valley, we feel our rivals before they arrive."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "heavy basket tests whether the referee can balance the load",
+      "world_hook": "I carry fruit uphill."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "overheated cup tests whether the vendor can let the aura fade",
+      "world_hook": "I warm a tea bowl."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "tilting ring tests whether the tutor can shift weight together",
+      "world_hook": "I catch a falling tray."
+    }
+  ],
+  "threats": [
+    {
+      "id": "false_beacon",
+      "kind": "false beacon",
+      "signature": "Echoes overlap",
+      "beats_normal_powers_by": "Echoes overlap, every trace looks familiar",
+      "counter_hint": "Wait for a heartbeat"
+    },
+    {
+      "id": "heavy_basket",
+      "kind": "heavy basket",
+      "signature": "Fruit tips out",
+      "beats_normal_powers_by": "Fruit tips out, speed spills more",
+      "counter_hint": "Balance the load"
+    },
+    {
+      "id": "overheated_cup",
+      "kind": "overheated cup",
+      "signature": "Steam covers the rim",
+      "beats_normal_powers_by": "Steam covers the rim, heat feeds it",
+      "counter_hint": "Let the aura fade"
+    },
+    {
+      "id": "tilting_ring",
+      "kind": "tilting ring",
+      "signature": "Floor swings back",
+      "beats_normal_powers_by": "Floor swings back, pushing worsens it",
+      "counter_hint": "Shift weight together"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Distance clouds sensing",
+      "Flying takes energy",
+      "Seven Earth balls call a dragon",
+      "Earth balls scatter after use",
+      "A wish depends on its dragon",
+      "A ring out can settle a tournament"
+    ],
+    "canon_characters": [
+      "Goku",
+      "Gohan",
+      "Vegeta",
+      "Bulma",
+      "Piccolo",
+      "Krillin",
+      "Frieza",
+      "Cell",
+      "Trunks",
+      "Goten",
+      "Roshi",
+      "Yamcha",
+      "Beerus",
+      "Broly"
+    ],
+    "signature_moves": [
+      "Kamehameha",
+      "Spirit Bomb",
+      "Final Flash",
+      "Instant Transmission",
+      "Kaio-ken",
+      "Flying Nimbus"
+    ],
+    "signature_combos": [
+      "Orange fighter with golden hair",
+      "Royal rival with a widow’s peak"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

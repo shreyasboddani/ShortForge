@@ -1,0 +1,614 @@
+{
+  "id": "yu_yu_hakusho",
+  "title": "Yu Yu Hakusho",
+  "aliases": [
+    "YuYu Hakusho"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Yu Yu Hakusho · publisher or series page",
+      "kind": "official",
+      "url": "https://www.viz.com/yuyu-hakusho",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Spirit and demon energy",
+    "system_kind": "supernatural",
+    "source": "Humans can harness spirit energy",
+    "acquisition": "Training improves awareness",
+    "visible_signature": "Blue vapor",
+    "categories": [
+      {
+        "id": "spirit_energy",
+        "name": "Spirit energy",
+        "description": "Human spiritual power",
+        "everyday_use": "I warm an old charm.",
+        "visual": "Blue vapor",
+        "color": "gold",
+        "combat_use": "Stop feeding the glow"
+      },
+      {
+        "id": "demon_energy",
+        "name": "Demon energy",
+        "description": "Power of demons",
+        "everyday_use": "A vendor chills our juice.",
+        "visual": "Purple sparks",
+        "color": "white",
+        "combat_use": "Read the cup prints"
+      },
+      {
+        "id": "psychic_ability",
+        "name": "Psychic ability",
+        "description": "Individual mental gift",
+        "everyday_use": "My friend hears lost keys.",
+        "visual": "Silver pulses",
+        "color": "blue",
+        "combat_use": "Ask for the silent key"
+      },
+      {
+        "id": "spirit_awareness",
+        "name": "Spirit awareness",
+        "description": "Sense other beings",
+        "everyday_use": "I save a seat for a ghost.",
+        "visual": "Empty indentation",
+        "color": "pink",
+        "combat_use": "Count spaces instead"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "observer",
+        "label": "Observer",
+        "order": 0,
+        "meaning": "first contact"
+      },
+      {
+        "id": "apprentice",
+        "label": "Apprentice",
+        "order": 1,
+        "meaning": "guided cases"
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 2,
+        "meaning": "case leader"
+      }
+    ],
+    "costs_limits": [
+      "Most civilians miss spirits",
+      "Demons use demon energy",
+      "Spirit World supervises cases",
+      "Apparitions have motives"
+    ],
+    "combat_logic": [
+      "Stop feeding the glow",
+      "Read the cup prints",
+      "Ask for the silent key",
+      "Count spaces instead"
+    ],
+    "naming_pattern": "Spirit <gesture>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Humans can harness spirit energy.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Training improves awareness.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Most civilians miss spirits.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Demons use demon energy.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Spirit World supervises cases.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "Apparitions have motives.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Energy output drains reserves.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "A tournament has specific rules.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "spirit",
+        "term": "spirit",
+        "meaning": "departed soul",
+        "usage": "I finally get what they mean by spirit.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon",
+        "term": "demon",
+        "meaning": "otherworld being",
+        "usage": "I finally get what they mean by demon.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "apparition",
+        "term": "apparition",
+        "meaning": "spirit presence",
+        "usage": "We call it apparition.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "aura",
+        "term": "aura",
+        "meaning": "energy outline",
+        "usage": "I ask about aura.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "medium",
+        "term": "medium",
+        "meaning": "spirit contact",
+        "usage": "We call it medium.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit_detective",
+        "term": "Spirit Detective",
+        "meaning": "case investigator",
+        "usage": "My friend explains Spirit Detective.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit_world",
+        "term": "Spirit World",
+        "meaning": "afterlife administration",
+        "usage": "My friend explains Spirit World.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "human_world",
+        "term": "Human World",
+        "meaning": "mortal realm",
+        "usage": "I finally get what they mean by Human World.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit_energy",
+        "term": "Spirit energy",
+        "meaning": "Human spiritual power",
+        "usage": "I warm an old charm.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon_energy",
+        "term": "Demon energy",
+        "meaning": "Power of demons",
+        "usage": "A vendor chills our juice.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "psychic_ability",
+        "term": "Psychic ability",
+        "meaning": "Individual mental gift",
+        "usage": "My friend hears lost keys.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit_awareness",
+        "term": "Spirit awareness",
+        "meaning": "Sense other beings",
+        "usage": "I save a seat for a ghost.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sharp retro brush",
+    "shading": "indigo shadow planes with rose trim",
+    "lighting": "Cloudy rim",
+    "atmosphere": "Streetwise compassion",
+    "palette": [
+      "indigo",
+      "teal",
+      "rust",
+      "rose"
+    ],
+    "composition": [
+      "two view at Lost Office",
+      "insert view at Old Gym",
+      "shoulder view at Spirit Desk",
+      "low view at Market Gate"
+    ],
+    "vfx_language": [
+      "Blue vapor",
+      "Purple sparks",
+      "Silver pulses",
+      "Empty indentation"
+    ],
+    "signature_shapes": [
+      "peg wall",
+      "queue rail",
+      "willow seat"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Spirit and demon energy status",
+    "hero_power_colors": [
+      "gold",
+      "white",
+      "blue",
+      "pink"
+    ],
+    "crowd_color": "cyan",
+    "threat_color": "green",
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "two",
+      "insert",
+      "shoulder",
+      "low"
+    ],
+    "floors": [
+      "stone",
+      "tile",
+      "grass",
+      "street"
+    ],
+    "walls": [
+      "white",
+      "navy",
+      "wood",
+      "gray",
+      "brown"
+    ],
+    "backdrops": [
+      "walls",
+      "schoolyard",
+      "moon",
+      "houses",
+      "hills",
+      "alley"
+    ],
+    "moods": [
+      "gloomy",
+      "warm",
+      "neon",
+      "pastel"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "indigo long sash",
+      "teal open jacket",
+      "rust draped tunic",
+      "rose formal coat"
+    ],
+    "wardrobe": [
+      {
+        "id": "attendant",
+        "who": "attendant",
+        "description": "indigo long sash",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "witness",
+        "who": "witness",
+        "description": "teal open jacket",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "visitor",
+        "who": "visitor",
+        "description": "rust draped tunic",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "inspector",
+        "who": "inspector",
+        "description": "rose formal coat",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Wide cheeks and a blunt fringe",
+      "Rounded nose and dark lips",
+      "Black plait with copper bands"
+    ],
+    "gear": [
+      {
+        "id": "key",
+        "name": "key",
+        "looks_like": "indigo key with a teal edge",
+        "sculpt_hint": "Shape the key silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "towel",
+        "name": "towel",
+        "looks_like": "teal towel with a rust edge",
+        "sculpt_hint": "Shape the towel silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "seal",
+        "name": "seal",
+        "looks_like": "rust seal with a rose edge",
+        "sculpt_hint": "Shape the seal silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the attendant distinct from Yusuke",
+      "Give the witness a unique profile",
+      "Borrow the rust from Spirit Desk for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Human World",
+      "Demon World",
+      "Spirit World"
+    ],
+    "institutions": [
+      "Spirit World offices",
+      "Local school",
+      "Tournament committee"
+    ],
+    "factions": [
+      "attendant",
+      "witness",
+      "visitor",
+      "inspector"
+    ],
+    "hierarchy": [
+      "Observer",
+      "Apprentice",
+      "Specialist"
+    ],
+    "everyday_life": [
+      "I warm an old charm.",
+      "A vendor chills our juice.",
+      "My friend hears lost keys.",
+      "I save a seat for a ghost.",
+      "A attendant returns the key to Lost Office.",
+      "A witness returns the towel to Old Gym.",
+      "A visitor returns the seal to Spirit Desk."
+    ],
+    "environments": [
+      {
+        "id": "lost_office",
+        "name": "Lost Office",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "walls",
+        "mood": "gloomy",
+        "visual_brief": "Key beside the peg wall, indigo against teal",
+        "architecture": "vaulted walkway",
+        "lighting": "Cloudy rim across the peg wall",
+        "key_objects": [
+          "key",
+          "peg wall"
+        ],
+        "landmark_hint": "Offset peg wall against the vaulted walkway"
+      },
+      {
+        "id": "old_gym",
+        "name": "Old Gym",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "navy",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Towel beside the wood stands, teal against rust",
+        "architecture": "vaulted gallery",
+        "lighting": "Cloudy rim across the wood stands",
+        "key_objects": [
+          "towel",
+          "wood stands"
+        ],
+        "landmark_hint": "Frame wood stands against the vaulted gallery"
+      },
+      {
+        "id": "spirit_desk",
+        "name": "Spirit Desk",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "wood",
+        "backdrop": "moon",
+        "mood": "warm",
+        "visual_brief": "Seal beside the queue rail, rust against rose",
+        "architecture": "open-sided bays",
+        "lighting": "Cloudy rim across the queue rail",
+        "key_objects": [
+          "seal",
+          "queue rail"
+        ],
+        "landmark_hint": "Nest queue rail against the open-sided bays"
+      },
+      {
+        "id": "market_gate",
+        "name": "Market Gate",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "white",
+        "backdrop": "houses",
+        "mood": "neon",
+        "visual_brief": "Cup beside the drinks kiosk, rose against indigo",
+        "architecture": "shallow landing",
+        "lighting": "Cloudy rim across the drinks kiosk",
+        "key_objects": [
+          "cup",
+          "drinks kiosk"
+        ],
+        "landmark_hint": "Offset drinks kiosk against the shallow landing"
+      },
+      {
+        "id": "river_bench",
+        "name": "River Bench",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Charm beside the willow seat, indigo against teal",
+        "architecture": "narrow landing",
+        "lighting": "Cloudy rim across the willow seat",
+        "key_objects": [
+          "charm",
+          "willow seat"
+        ],
+        "landmark_hint": "Stack willow seat against the narrow landing"
+      },
+      {
+        "id": "ghost_lane",
+        "name": "Ghost Lane",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "brown",
+        "backdrop": "alley",
+        "mood": "neon",
+        "visual_brief": "Ticket beside the station clock, teal against rust",
+        "architecture": "narrow awnings",
+        "lighting": "Cloudy rim across the station clock",
+        "key_objects": [
+          "ticket",
+          "station clock"
+        ],
+        "landmark_hint": "Nest station clock against the narrow awnings"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Streetwise compassion",
+    "stakes": "Return a missing soul",
+    "humor": "Bureaucratic ghosts",
+    "pacing": "Two failures then a quiet answer",
+    "themes": [
+      "Return a missing soul",
+      "Streetwise compassion",
+      "Trust between attendant and witness"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "energy sponge tests whether the attendant can stop feeding the glow",
+      "world_hook": "At our station, ghosts queue beside the living every Friday."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "ice guest tests whether the witness can read the cup prints",
+      "world_hook": "A vendor chills our juice."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "key collector tests whether the visitor can ask for the silent key",
+      "world_hook": "My friend hears lost keys."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "invisible crowd tests whether the inspector can count spaces instead",
+      "world_hook": "I save a seat for a ghost."
+    }
+  ],
+  "threats": [
+    {
+      "id": "energy_sponge",
+      "kind": "energy sponge",
+      "signature": "Light disappears",
+      "beats_normal_powers_by": "Light disappears, the hall darkens",
+      "counter_hint": "Stop feeding the glow"
+    },
+    {
+      "id": "ice_guest",
+      "kind": "ice guest",
+      "signature": "Cold thickens the fog",
+      "beats_normal_powers_by": "Cold thickens the fog, no one sees",
+      "counter_hint": "Read the cup prints"
+    },
+    {
+      "id": "key_collector",
+      "kind": "key collector",
+      "signature": "A hundred jingles answer",
+      "beats_normal_powers_by": "A hundred jingles answer, we lose the trail",
+      "counter_hint": "Ask for the silent key"
+    },
+    {
+      "id": "invisible_crowd",
+      "kind": "invisible crowd",
+      "signature": "Everyone claims one bench",
+      "beats_normal_powers_by": "Everyone claims one bench, shapes overlap",
+      "counter_hint": "Count spaces instead"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Most civilians miss spirits",
+      "Demons use demon energy",
+      "Spirit World supervises cases",
+      "Apparitions have motives",
+      "Energy output drains reserves",
+      "A tournament has specific rules"
+    ],
+    "canon_characters": [
+      "Yusuke",
+      "Urameshi",
+      "Kuwabara",
+      "Kurama",
+      "Hiei",
+      "Botan",
+      "Koenma",
+      "Genkai",
+      "Toguro",
+      "Sensui",
+      "Keiko Yukimura",
+      "Yukina",
+      "Raizen"
+    ],
+    "signature_moves": [
+      "Spirit Gun",
+      "Spirit Sword",
+      "Dragon of the Darkness Flame",
+      "Rose Whip",
+      "Spirit Wave",
+      "Sacred Energy"
+    ],
+    "signature_combos": [
+      "Delinquent revived as detective",
+      "Fox spirit in human student body"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

@@ -1,0 +1,615 @@
+{
+  "id": "undead_unluck",
+  "title": "Undead Unluck",
+  "aliases": [
+    "Undead Unluck manga"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Undead Unluck · publisher or series page",
+      "kind": "official",
+      "url": "https://www.viz.com/undead-unluck",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Negation of rules",
+    "system_kind": "supernatural",
+    "source": "Negators negate a specific rule",
+    "acquisition": "Abilities can manifest unexpectedly",
+    "visible_signature": "Rigid fabric",
+    "categories": [
+      {
+        "id": "self_targeting",
+        "name": "Self targeting",
+        "description": "Rule applies to user",
+        "everyday_use": "My uniform never creases on me.",
+        "visual": "Rigid fabric",
+        "color": "orange",
+        "combat_use": "Pass the jacket separately"
+      },
+      {
+        "id": "external_targeting",
+        "name": "External targeting",
+        "description": "Effect on others",
+        "everyday_use": "I keep our chalk from fading.",
+        "visual": "Persistent writing",
+        "color": "white",
+        "combat_use": "Use fresh paper"
+      },
+      {
+        "id": "compulsory_activation",
+        "name": "Compulsory activation",
+        "description": "Triggers automatically",
+        "everyday_use": "My reflection disappears whenever I smile.",
+        "visual": "Blank mirror",
+        "color": "yellow",
+        "combat_use": "Use a second observer"
+      },
+      {
+        "id": "voluntary_activation",
+        "name": "Voluntary activation",
+        "description": "Chosen within limits",
+        "everyday_use": "I stop a flag from curling.",
+        "visual": "Flat bright panel",
+        "color": "pink",
+        "combat_use": "Read the clouds"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "recruit",
+        "label": "Recruit",
+        "order": 0,
+        "meaning": "first briefing"
+      },
+      {
+        "id": "partner",
+        "label": "Partner",
+        "order": 1,
+        "meaning": "paired missions"
+      },
+      {
+        "id": "coordinator",
+        "label": "Coordinator",
+        "order": 2,
+        "meaning": "assignments"
+      }
+    ],
+    "costs_limits": [
+      "Interpretation affects application",
+      "Activation conditions matter",
+      "Self targeting differs from external targeting",
+      "Compulsory negation is not freely optional"
+    ],
+    "combat_logic": [
+      "Pass the jacket separately",
+      "Use fresh paper",
+      "Use a second observer",
+      "Read the clouds"
+    ],
+    "naming_pattern": "Un<negated concept>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Negators negate a specific rule.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Abilities can manifest unexpectedly.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Interpretation affects application.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Activation conditions matter.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Self targeting differs from external targeting.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "Compulsory negation is not freely optional.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "UMAs embody rules.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "Quests may impose penalties.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "negator",
+        "term": "Negator",
+        "meaning": "rule exception",
+        "usage": "I finally get what they mean by Negator.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rule",
+        "term": "rule",
+        "meaning": "world property",
+        "usage": "I ask about rule.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "negation",
+        "term": "negation",
+        "meaning": "inverted effect",
+        "usage": "We call it negation.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "uma",
+        "term": "UMA",
+        "meaning": "embodied rule",
+        "usage": "That’s what they call UMA.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "quest",
+        "term": "quest",
+        "meaning": "assigned task",
+        "usage": "That’s what they call quest.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "penalty",
+        "term": "penalty",
+        "meaning": "failed task consequence",
+        "usage": "I finally get what they mean by penalty.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "artifact",
+        "term": "Artifact",
+        "meaning": "special object",
+        "usage": "My friend explains Artifact.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "union",
+        "term": "Union",
+        "meaning": "organization of Negators",
+        "usage": "My friend explains Union.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "self_targeting",
+        "term": "Self targeting",
+        "meaning": "Rule applies to user",
+        "usage": "My uniform never creases on me.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "external_targeting",
+        "term": "External targeting",
+        "meaning": "Effect on others",
+        "usage": "I keep our chalk from fading.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "compulsory_activation",
+        "term": "Compulsory activation",
+        "meaning": "Triggers automatically",
+        "usage": "My reflection disappears whenever I smile.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "voluntary_activation",
+        "term": "Voluntary activation",
+        "meaning": "Chosen within limits",
+        "usage": "I stop a flag from curling.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Bold typography",
+    "shading": "crimson shadow planes with sky trim",
+    "lighting": "Edge flashes",
+    "atmosphere": "Chaotic puzzle",
+    "palette": [
+      "crimson",
+      "pearl",
+      "black",
+      "sky"
+    ],
+    "composition": [
+      "insert view at Rule Room",
+      "shoulder view at Arrival Lounge",
+      "follow view at Archive",
+      "overhead view at Wind Lane"
+    ],
+    "vfx_language": [
+      "Rigid fabric",
+      "Persistent writing",
+      "Blank mirror",
+      "Flat bright panel"
+    ],
+    "signature_shapes": [
+      "blackboard",
+      "mirror wall",
+      "awning"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Negation of rules status",
+    "hero_power_colors": [
+      "orange",
+      "white",
+      "yellow",
+      "pink"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "cyan",
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "insert",
+      "shoulder",
+      "follow",
+      "overhead"
+    ],
+    "floors": [
+      "stone",
+      "tile",
+      "street"
+    ],
+    "walls": [
+      "brown",
+      "cream",
+      "teal",
+      "white",
+      "gray"
+    ],
+    "backdrops": [
+      "walls",
+      "city",
+      "plaza",
+      "harbor",
+      "yard"
+    ],
+    "moods": [
+      "cool",
+      "pastel",
+      "warm",
+      "neon",
+      "gloomy"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "crimson glass visor",
+      "pearl cuffed pants",
+      "black double vest",
+      "sky high scarf"
+    ],
+    "wardrobe": [
+      {
+        "id": "observer",
+        "who": "observer",
+        "description": "crimson glass visor",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "runner",
+        "who": "runner",
+        "description": "pearl cuffed pants",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "clerk",
+        "who": "clerk",
+        "description": "black double vest",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "partner",
+        "who": "partner",
+        "description": "sky high scarf",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Rounded nose and dark lips",
+      "Cloud of brown curls",
+      "Cropped temple curls"
+    ],
+    "gear": [
+      {
+        "id": "chalk",
+        "name": "chalk",
+        "looks_like": "crimson chalk with a pearl edge",
+        "sculpt_hint": "Shape the chalk silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "pass",
+        "name": "pass",
+        "looks_like": "pearl pass with a black edge",
+        "sculpt_hint": "Shape the pass silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "folder",
+        "name": "folder",
+        "looks_like": "black folder with a sky edge",
+        "sculpt_hint": "Shape the folder silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the observer distinct from Andy",
+      "Give the runner a unique profile",
+      "Borrow the black from Archive for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Japan",
+      "New York",
+      "Brazil"
+    ],
+    "institutions": [
+      "Union",
+      "Roundtable",
+      "Research team"
+    ],
+    "factions": [
+      "observer",
+      "runner",
+      "clerk",
+      "partner"
+    ],
+    "hierarchy": [
+      "Recruit",
+      "Partner",
+      "Coordinator"
+    ],
+    "everyday_life": [
+      "My uniform never creases on me.",
+      "I keep our chalk from fading.",
+      "My reflection disappears whenever I smile.",
+      "I stop a flag from curling.",
+      "A observer returns the chalk to Rule Room.",
+      "A runner returns the pass to Arrival Lounge.",
+      "A clerk returns the folder to Archive."
+    ],
+    "environments": [
+      {
+        "id": "rule_room",
+        "name": "Rule Room",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "brown",
+        "backdrop": "walls",
+        "mood": "cool",
+        "visual_brief": "Chalk beside the blackboard, crimson against pearl",
+        "architecture": "sunken alcoves",
+        "lighting": "Edge flashes across the blackboard",
+        "key_objects": [
+          "chalk",
+          "blackboard"
+        ],
+        "landmark_hint": "Stagger blackboard against the sunken alcoves"
+      },
+      {
+        "id": "arrival_lounge",
+        "name": "Arrival Lounge",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Pass beside the armchair, pearl against black",
+        "architecture": "paneled loft",
+        "lighting": "Edge flashes across the armchair",
+        "key_objects": [
+          "pass",
+          "armchair"
+        ],
+        "landmark_hint": "Cluster armchair against the paneled loft"
+      },
+      {
+        "id": "archive",
+        "name": "Archive",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "walls",
+        "mood": "warm",
+        "visual_brief": "Folder beside the mirror wall, black against sky",
+        "architecture": "vaulted aisles",
+        "lighting": "Edge flashes across the mirror wall",
+        "key_objects": [
+          "folder",
+          "mirror wall"
+        ],
+        "landmark_hint": "Cluster mirror wall against the vaulted aisles"
+      },
+      {
+        "id": "wind_lane",
+        "name": "Wind Lane",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "plaza",
+        "mood": "neon",
+        "visual_brief": "Flag beside the display pole, sky against crimson",
+        "architecture": "open-sided stairs",
+        "lighting": "Edge flashes across the display pole",
+        "key_objects": [
+          "flag",
+          "display pole"
+        ],
+        "landmark_hint": "Cluster display pole against the open-sided stairs"
+      },
+      {
+        "id": "port_queue",
+        "name": "Port Queue",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "harbor",
+        "mood": "cool",
+        "visual_brief": "Case beside the awning, crimson against pearl",
+        "architecture": "stepped awnings",
+        "lighting": "Edge flashes across the awning",
+        "key_objects": [
+          "case",
+          "awning"
+        ],
+        "landmark_hint": "Stagger awning against the stepped awnings"
+      },
+      {
+        "id": "rain_test",
+        "name": "Rain Test",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "teal",
+        "backdrop": "yard",
+        "mood": "gloomy",
+        "visual_brief": "Hat beside the rotating door, pearl against black",
+        "architecture": "open-sided canopy",
+        "lighting": "Edge flashes across the rotating door",
+        "key_objects": [
+          "hat",
+          "rotating door"
+        ],
+        "landmark_hint": "Offset rotating door against the open-sided canopy"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Chaotic puzzle",
+    "stakes": "Escape a cruel condition",
+    "humor": "A useless uniform perk",
+    "pacing": "Quick first tests and a long decision",
+    "themes": [
+      "Escape a cruel condition",
+      "Chaotic puzzle",
+      "Trust between observer and runner"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "folding doorway tests whether the observer can pass the jacket separately",
+      "world_hook": "In our crew, each power cancels one rule, even when we wish it wouldn't."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "chalk storm tests whether the runner can use fresh paper",
+      "world_hook": "I keep our chalk from fading."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "mirror quest tests whether the clerk can use a second observer",
+      "world_hook": "My reflection disappears whenever I smile."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "weather UMA tests whether the partner can read the clouds",
+      "world_hook": "I stop a flag from curling."
+    }
+  ],
+  "threats": [
+    {
+      "id": "folding_doorway",
+      "kind": "folding doorway",
+      "signature": "Flat surfaces bend",
+      "beats_normal_powers_by": "Flat surfaces bend, my collar jams",
+      "counter_hint": "Pass the jacket separately"
+    },
+    {
+      "id": "chalk_storm",
+      "kind": "chalk storm",
+      "signature": "Signs overlap",
+      "beats_normal_powers_by": "Signs overlap, the board fills",
+      "counter_hint": "Use fresh paper"
+    },
+    {
+      "id": "mirror_quest",
+      "kind": "mirror quest",
+      "signature": "Glass expects a grin",
+      "beats_normal_powers_by": "Glass expects a grin, the image vanishes",
+      "counter_hint": "Use a second observer"
+    },
+    {
+      "id": "weather_uma",
+      "kind": "weather UMA",
+      "signature": "Flags snap back",
+      "beats_normal_powers_by": "Flags snap back, wind changes rapidly",
+      "counter_hint": "Read the clouds"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Interpretation affects application",
+      "Activation conditions matter",
+      "Self targeting differs from external targeting",
+      "Compulsory negation is not freely optional",
+      "UMAs embody rules",
+      "Quests may impose penalties"
+    ],
+    "canon_characters": [
+      "Andy",
+      "Fuuko",
+      "Izumo",
+      "Shen",
+      "Mui",
+      "Juiz",
+      "Billy",
+      "Rip Tristan",
+      "Tatiana",
+      "Chikara",
+      "Gina Chamber",
+      "Nico Vorgeil",
+      "Victor",
+      "Latla"
+    ],
+    "signature_moves": [
+      "Undead",
+      "Unluck",
+      "Untruth",
+      "Unfair",
+      "Unmove",
+      "Untouchable",
+      "Unchange"
+    ],
+    "signature_combos": [
+      "Immortal seeking fatal luck",
+      "Touch causes misfortune based on affection"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

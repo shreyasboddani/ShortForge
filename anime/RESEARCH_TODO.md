@@ -33,3 +33,7 @@ tomodachi_game — Use a fictional nonfinancial trust exercise only. Omit debt m
 future_diary — Keep the original twelve off screen. Treat a separate forecast exercise as an OC premise.
 assassination_classroom — Academic side stories only. Avoid violent assignments, recognizable teacher imagery and canon event copies.
 Check the cited editions, rank terminology, translated move exclusions and local staging suggestions before review for haikyuu blue_lock kuroko slam_dunk hajime_no_ippo prince_of_tennis ace_of_diamond yowamushi_pedal food_wars megalo_box promised_neverland classroom_elite tomodachi_game future_diary assassination_classroom.
+
+## Wave 3 · draft profiles
+
+Check the cited editions, rank terminology, translated move exclusions and local staging suggestions before review for blue_exorcist dandadan dragon_ball fairy_tail fire_force kaiju_no_8 magi mashle mob_psycho_100 one_punch_man seven_deadly_sins shaman_king soul_eater undead_unluck yu_yu_hakusho.

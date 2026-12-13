@@ -1,0 +1,615 @@
+{
+  "id": "shaman_king",
+  "title": "Shaman King",
+  "aliases": [
+    "Shaman King 2021"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Shaman King · publisher or series page",
+      "kind": "official",
+      "url": "https://kodansha.us/series/Shaman-King/",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Spirit partners and furyoku",
+    "system_kind": "supernatural",
+    "source": "Shamans communicate with spirits",
+    "acquisition": "Training develops spiritual capacity",
+    "visible_signature": "Twin silhouettes",
+    "categories": [
+      {
+        "id": "integration",
+        "name": "Integration",
+        "description": "Share a spirit’s skill",
+        "everyday_use": "I dance with a theater ghost.",
+        "visual": "Twin silhouettes",
+        "color": "white",
+        "combat_use": "Let the spirit lead"
+      },
+      {
+        "id": "over_soul",
+        "name": "Over Soul",
+        "description": "Externalize a spirit",
+        "everyday_use": "Our pot glows with a baker’s memory.",
+        "visual": "Amber shell",
+        "color": "pink",
+        "combat_use": "Find a meaningful substitute medium"
+      },
+      {
+        "id": "spirit_sight",
+        "name": "Spirit sight",
+        "description": "Notice unseen visitors",
+        "everyday_use": "I find a lost station ghost.",
+        "visual": "Air ripples",
+        "color": "cyan",
+        "combat_use": "Wait at the empty stall"
+      },
+      {
+        "id": "mediumship",
+        "name": "Mediumship",
+        "description": "Convey a spirit message",
+        "everyday_use": "I finish a grandparent’s song.",
+        "visual": "Floating notes",
+        "color": "green",
+        "combat_use": "Listen for a forgotten rest"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "beginner",
+        "label": "Beginner",
+        "order": 0,
+        "meaning": "meets partner"
+      },
+      {
+        "id": "contestant",
+        "label": "Contestant",
+        "order": 1,
+        "meaning": "enters trials"
+      },
+      {
+        "id": "finalist",
+        "label": "Finalist",
+        "order": 2,
+        "meaning": "advanced rounds"
+      }
+    ],
+    "costs_limits": [
+      "A spirit has its own personality",
+      "An Over Soul needs a medium",
+      "Furyoku sustains manifestations",
+      "Losing an Over Soul costs resources"
+    ],
+    "combat_logic": [
+      "Let the spirit lead",
+      "Find a meaningful substitute medium",
+      "Wait at the empty stall",
+      "Listen for a forgotten rest"
+    ],
+    "naming_pattern": "Over Soul: <medium image>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Shamans communicate with spirits.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Training develops spiritual capacity.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "A spirit has its own personality.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "An Over Soul needs a medium.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Furyoku sustains manifestations.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "Losing an Over Soul costs resources.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "The Patch oversee the Shaman Fight.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "An ordinary ghost does not grant endless power.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "shaman",
+        "term": "shaman",
+        "meaning": "spirit mediator",
+        "usage": "My friend explains shaman.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit",
+        "term": "spirit",
+        "meaning": "departed being",
+        "usage": "We call it spirit.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guardian_ghost",
+        "term": "guardian ghost",
+        "meaning": "partner",
+        "usage": "I ask about guardian ghost.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "medium",
+        "term": "medium",
+        "meaning": "physical vessel",
+        "usage": "My friend explains medium.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "furyoku",
+        "term": "furyoku",
+        "meaning": "spiritual capacity",
+        "usage": "We call it furyoku.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "patch",
+        "term": "Patch",
+        "meaning": "tournament officials",
+        "usage": "I ask about Patch.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shaman_fight",
+        "term": "Shaman Fight",
+        "meaning": "competition",
+        "usage": "That’s what they call Shaman Fight.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "great_spirit",
+        "term": "Great Spirit",
+        "meaning": "vast collective",
+        "usage": "My friend explains Great Spirit.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "integration",
+        "term": "Integration",
+        "meaning": "Share a spirit’s skill",
+        "usage": "I dance with a theater ghost.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "over_soul",
+        "term": "Over Soul",
+        "meaning": "Externalize a spirit",
+        "usage": "Our pot glows with a baker’s memory.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit_sight",
+        "term": "Spirit sight",
+        "meaning": "Notice unseen visitors",
+        "usage": "I find a lost station ghost.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mediumship",
+        "term": "Mediumship",
+        "meaning": "Convey a spirit message",
+        "usage": "I finish a grandparent’s song.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Loose rounded ink",
+    "shading": "indigo shadow planes with cream trim",
+    "lighting": "Firefly backlight",
+    "atmosphere": "Warm ancestral adventure",
+    "palette": [
+      "indigo",
+      "ochre",
+      "coral",
+      "cream"
+    ],
+    "composition": [
+      "shoulder view at Memory Kitchen",
+      "low view at Dance Studio",
+      "wide view at Rail Hall",
+      "insert view at Spirit Grove"
+    ],
+    "vfx_language": [
+      "Twin silhouettes",
+      "Amber shell",
+      "Air ripples",
+      "Floating notes"
+    ],
+    "signature_shapes": [
+      "stone hearth",
+      "ticket booth",
+      "lantern float"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Spirit partners and furyoku status",
+    "hero_power_colors": [
+      "white",
+      "pink",
+      "cyan",
+      "green"
+    ],
+    "crowd_color": "violet",
+    "threat_color": "orange",
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "shoulder",
+      "low",
+      "wide",
+      "insert"
+    ],
+    "floors": [
+      "concrete",
+      "wood",
+      "dirt",
+      "street",
+      "sand"
+    ],
+    "walls": [
+      "brown",
+      "wood",
+      "navy",
+      "teal",
+      "white"
+    ],
+    "backdrops": [
+      "houses",
+      "walls",
+      "city",
+      "forest_mist",
+      "plaza",
+      "canyon"
+    ],
+    "moods": [
+      "pastel",
+      "gloomy",
+      "neon",
+      "cool"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "indigo indigo tunic",
+      "ochre canvas bag",
+      "coral short apron",
+      "cream woven shawl"
+    ],
+    "wardrobe": [
+      {
+        "id": "singer",
+        "who": "singer",
+        "description": "indigo indigo tunic",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "traveler",
+        "who": "traveler",
+        "description": "ochre canvas bag",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "attendant",
+        "who": "attendant",
+        "description": "coral short apron",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "judge",
+        "who": "judge",
+        "description": "cream woven shawl",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Wide cheeks and a blunt fringe",
+      "Low bun and laugh lines",
+      "Uneven bob"
+    ],
+    "gear": [
+      {
+        "id": "pot",
+        "name": "pot",
+        "looks_like": "indigo pot with a ochre edge",
+        "sculpt_hint": "Shape the pot silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "fan",
+        "name": "fan",
+        "looks_like": "ochre fan with a coral edge",
+        "sculpt_hint": "Shape the fan silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "pass",
+        "name": "pass",
+        "looks_like": "coral pass with a cream edge",
+        "sculpt_hint": "Shape the pass silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the singer distinct from Yoh Asakura",
+      "Give the traveler a unique profile",
+      "Borrow the coral from Rail Hall for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Japan",
+      "America",
+      "Patch Village"
+    ],
+    "institutions": [
+      "Patch Tribe",
+      "Shaman Fight",
+      "Local shrine"
+    ],
+    "factions": [
+      "singer",
+      "traveler",
+      "attendant",
+      "judge"
+    ],
+    "hierarchy": [
+      "Beginner",
+      "Contestant",
+      "Finalist"
+    ],
+    "everyday_life": [
+      "I dance with a theater ghost.",
+      "Our pot glows with a baker’s memory.",
+      "I find a lost station ghost.",
+      "I finish a grandparent’s song.",
+      "A singer returns the pot to Memory Kitchen.",
+      "A traveler returns the fan to Dance Studio.",
+      "A attendant returns the pass to Rail Hall."
+    ],
+    "environments": [
+      {
+        "id": "memory_kitchen",
+        "name": "Memory Kitchen",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "brown",
+        "backdrop": "houses",
+        "mood": "pastel",
+        "visual_brief": "Pot beside the stone hearth, indigo against ochre",
+        "architecture": "paneled entry",
+        "lighting": "Firefly backlight across the stone hearth",
+        "key_objects": [
+          "pot",
+          "stone hearth"
+        ],
+        "landmark_hint": "Offset stone hearth against the paneled entry"
+      },
+      {
+        "id": "dance_studio",
+        "name": "Dance Studio",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "wood",
+        "backdrop": "walls",
+        "mood": "pastel",
+        "visual_brief": "Fan beside the practice rail, ochre against coral",
+        "architecture": "arched aisles",
+        "lighting": "Firefly backlight across the practice rail",
+        "key_objects": [
+          "fan",
+          "practice rail"
+        ],
+        "landmark_hint": "Stack practice rail against the arched aisles"
+      },
+      {
+        "id": "rail_hall",
+        "name": "Rail Hall",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Pass beside the ticket booth, coral against cream",
+        "architecture": "split walkway",
+        "lighting": "Firefly backlight across the ticket booth",
+        "key_objects": [
+          "pass",
+          "ticket booth"
+        ],
+        "landmark_hint": "Frame ticket booth against the split walkway"
+      },
+      {
+        "id": "spirit_grove",
+        "name": "Spirit Grove",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "teal",
+        "backdrop": "forest_mist",
+        "mood": "neon",
+        "visual_brief": "Chime beside the cedar stump, cream against indigo",
+        "architecture": "narrow arcade",
+        "lighting": "Firefly backlight across the cedar stump",
+        "key_objects": [
+          "chime",
+          "cedar stump"
+        ],
+        "landmark_hint": "Frame cedar stump against the narrow arcade"
+      },
+      {
+        "id": "festival_lane",
+        "name": "Festival Lane",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "white",
+        "backdrop": "plaza",
+        "mood": "cool",
+        "visual_brief": "Mask beside the lantern float, indigo against ochre",
+        "architecture": "stepped stairs",
+        "lighting": "Firefly backlight across the lantern float",
+        "key_objects": [
+          "mask",
+          "lantern float"
+        ],
+        "landmark_hint": "Cluster lantern float against the stepped stairs"
+      },
+      {
+        "id": "trial_bluff",
+        "name": "Trial Bluff",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "teal",
+        "backdrop": "canyon",
+        "mood": "neon",
+        "visual_brief": "Cloth beside the wind arch, ochre against coral",
+        "architecture": "tilted awnings",
+        "lighting": "Firefly backlight across the wind arch",
+        "key_objects": [
+          "cloth",
+          "wind arch"
+        ],
+        "landmark_hint": "Stack wind arch against the tilted awnings"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Warm ancestral adventure",
+    "stakes": "Honor a forgotten promise",
+    "humor": "Ghost learns new slang",
+    "pacing": "Build pressure with progressively shorter shots",
+    "themes": [
+      "Honor a forgotten promise",
+      "Warm ancestral adventure",
+      "Trust between singer and traveler"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "rhythm thief tests whether the singer can let the spirit lead",
+      "world_hook": "In our family, a spirit chooses its own partner."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "cracked vessel tests whether the traveler can find a meaningful substitute medium",
+      "world_hook": "Our pot glows with a baker’s memory."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "festival crowd tests whether the attendant can wait at the empty stall",
+      "world_hook": "I find a lost station ghost."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "false chorus tests whether the judge can listen for a forgotten rest",
+      "world_hook": "I finish a grandparent’s song."
+    }
+  ],
+  "threats": [
+    {
+      "id": "rhythm_thief",
+      "kind": "rhythm thief",
+      "signature": "Two tempos clash",
+      "beats_normal_powers_by": "Two tempos clash, our feet slip",
+      "counter_hint": "Let the spirit lead"
+    },
+    {
+      "id": "cracked_vessel",
+      "kind": "cracked vessel",
+      "signature": "Light leaks",
+      "beats_normal_powers_by": "Light leaks, the form weakens",
+      "counter_hint": "Find a meaningful substitute medium"
+    },
+    {
+      "id": "festival_crowd",
+      "kind": "festival crowd",
+      "signature": "Lanterns hide silhouettes",
+      "beats_normal_powers_by": "Lanterns hide silhouettes, everyone moves",
+      "counter_hint": "Wait at the empty stall"
+    },
+    {
+      "id": "false_chorus",
+      "kind": "false chorus",
+      "signature": "Voices copy the melody",
+      "beats_normal_powers_by": "Voices copy the melody, the message repeats",
+      "counter_hint": "Listen for a forgotten rest"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "A spirit has its own personality",
+      "An Over Soul needs a medium",
+      "Furyoku sustains manifestations",
+      "Losing an Over Soul costs resources",
+      "The Patch oversee the Shaman Fight",
+      "An ordinary ghost does not grant endless power"
+    ],
+    "canon_characters": [
+      "Yoh Asakura",
+      "Hao",
+      "Anna Kyoyama",
+      "Manta",
+      "Amidamaru",
+      "Tao Ren",
+      "HoroHoro",
+      "Faust VIII",
+      "Lyserg",
+      "Chocolove",
+      "Ryu",
+      "Tamao",
+      "Matamune"
+    ],
+    "signature_moves": [
+      "Spirit of Fire",
+      "Spirit of Earth",
+      "Spirit of Rain",
+      "Spirit of Wind",
+      "Spirit of Thunder",
+      "Byakko"
+    ],
+    "signature_combos": [
+      "Headphone boy with samurai ghost",
+      "Reincarnated twin seeking the throne"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

@@ -1,0 +1,617 @@
+{
+  "id": "one_punch_man",
+  "title": "One-Punch Man",
+  "aliases": [
+    "OPM"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "One-Punch Man · publisher or series page",
+      "kind": "official",
+      "url": "https://www.viz.com/one-punch-man",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Hero Association classes",
+    "system_kind": "social",
+    "source": "Heroes register with the Association",
+    "acquisition": "Tests assign initial standing",
+    "visible_signature": "Green arrows",
+    "categories": [
+      {
+        "id": "rescue",
+        "name": "Rescue",
+        "description": "Civilian evacuation",
+        "everyday_use": "I carry groceries upstairs.",
+        "visual": "Green arrows",
+        "color": "violet",
+        "combat_use": "Follow window numbers"
+      },
+      {
+        "id": "speed",
+        "name": "Speed",
+        "description": "Rapid travel",
+        "everyday_use": "I race a delivery truck.",
+        "visual": "Streaked curbs",
+        "color": "cyan",
+        "combat_use": "Open a second path"
+      },
+      {
+        "id": "strength",
+        "name": "Strength",
+        "description": "Exceptional lifting",
+        "everyday_use": "I move our office fridge.",
+        "visual": "Buckling tiles",
+        "color": "white",
+        "combat_use": "Let it roll downhill"
+      },
+      {
+        "id": "engineering",
+        "name": "Engineering",
+        "description": "Hero support tech",
+        "everyday_use": "My cart counts empty seats.",
+        "visual": "Amber display",
+        "color": "orange",
+        "combat_use": "Count passengers instead"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "class_c",
+        "label": "Class C",
+        "order": 0,
+        "meaning": "entry"
+      },
+      {
+        "id": "class_b",
+        "label": "Class B",
+        "order": 1,
+        "meaning": "recognized"
+      },
+      {
+        "id": "class_a",
+        "label": "Class A",
+        "order": 2,
+        "meaning": "elite"
+      },
+      {
+        "id": "class_s",
+        "label": "Class S",
+        "order": 3,
+        "meaning": "extraordinary"
+      }
+    ],
+    "costs_limits": [
+      "Rank differs from disaster level",
+      "Class C has activity requirements",
+      "Credit may go to the wrong hero",
+      "Monsters have varied origins"
+    ],
+    "combat_logic": [
+      "Follow window numbers",
+      "Open a second path",
+      "Let it roll downhill",
+      "Count passengers instead"
+    ],
+    "naming_pattern": "<Unlikely object> <action>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Heroes register with the Association.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Tests assign initial standing.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Rank differs from disaster level.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Class C has activity requirements.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Credit may go to the wrong hero.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "Monsters have varied origins.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Technology can support a hero.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "No shared energy system governs heroes.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "hero",
+        "term": "hero",
+        "meaning": "public protector",
+        "usage": "I finally get what they mean by hero.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "monster",
+        "term": "monster",
+        "meaning": "abnormal threat",
+        "usage": "That’s what they call monster.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rank",
+        "term": "rank",
+        "meaning": "standing",
+        "usage": "I finally get what they mean by rank.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "disaster_level",
+        "term": "disaster level",
+        "meaning": "threat scale",
+        "usage": "I finally get what they mean by disaster level.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wolf",
+        "term": "Wolf",
+        "meaning": "possible danger",
+        "usage": "We call it Wolf.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tiger",
+        "term": "Tiger",
+        "meaning": "many lives threatened",
+        "usage": "We call it Tiger.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon",
+        "term": "Demon",
+        "meaning": "city danger",
+        "usage": "I ask about Demon.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dragon",
+        "term": "Dragon",
+        "meaning": "multiple cities endangered",
+        "usage": "My friend explains Dragon.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rescue",
+        "term": "Rescue",
+        "meaning": "Civilian evacuation",
+        "usage": "I carry groceries upstairs.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "speed",
+        "term": "Speed",
+        "meaning": "Rapid travel",
+        "usage": "I race a delivery truck.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "strength",
+        "term": "Strength",
+        "meaning": "Exceptional lifting",
+        "usage": "I move our office fridge.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "engineering",
+        "term": "Engineering",
+        "meaning": "Hero support tech",
+        "usage": "My cart counts empty seats.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Extreme perspective",
+    "shading": "fuchsia shadow planes with lime trim",
+    "lighting": "White fluorescent wash",
+    "atmosphere": "Dry civic satire",
+    "palette": [
+      "fuchsia",
+      "cream",
+      "steel",
+      "lime"
+    ],
+    "composition": [
+      "two view at License Hall",
+      "shoulder view at Empty Gym",
+      "wide view at Market Basement",
+      "overhead view at Trolley Stop"
+    ],
+    "vfx_language": [
+      "Green arrows",
+      "Streaked curbs",
+      "Buckling tiles",
+      "Amber display"
+    ],
+    "signature_shapes": [
+      "counter",
+      "freezer",
+      "tilted facade"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Editorial cue for Hero Association classes status",
+    "hero_power_colors": [
+      "violet",
+      "cyan",
+      "white",
+      "orange"
+    ],
+    "crowd_color": "green",
+    "threat_color": "pink",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "two",
+      "shoulder",
+      "wide",
+      "overhead"
+    ],
+    "floors": [
+      "tile",
+      "stone",
+      "sand",
+      "dirt"
+    ],
+    "walls": [
+      "gray",
+      "teal",
+      "wood",
+      "white"
+    ],
+    "backdrops": [
+      "city",
+      "walls",
+      "ruins",
+      "plaza"
+    ],
+    "moods": [
+      "neon",
+      "pastel",
+      "cool"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "fuchsia puffy vest",
+      "cream numbered tabard",
+      "steel striped bib",
+      "lime short jacket"
+    ],
+    "wardrobe": [
+      {
+        "id": "rookie",
+        "who": "rookie",
+        "description": "fuchsia puffy vest",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "clerk",
+        "who": "clerk",
+        "description": "cream numbered tabard",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "porter",
+        "who": "porter",
+        "description": "steel striped bib",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "runner",
+        "who": "runner",
+        "description": "lime short jacket",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Cropped temple curls",
+      "Rounded nose and dark lips",
+      "Square reading frames"
+    ],
+    "gear": [
+      {
+        "id": "form",
+        "name": "form",
+        "looks_like": "fuchsia form with a cream edge",
+        "sculpt_hint": "Shape the form silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "weight",
+        "name": "weight",
+        "looks_like": "cream weight with a steel edge",
+        "sculpt_hint": "Shape the weight silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "bag",
+        "name": "bag",
+        "looks_like": "steel bag with a lime edge",
+        "sculpt_hint": "Shape the bag silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the rookie distinct from Saitama",
+      "Give the clerk a unique profile",
+      "Borrow the steel from Market Basement for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "City A",
+      "City B",
+      "City Z"
+    ],
+    "institutions": [
+      "Hero Association",
+      "Municipal shelters",
+      "Registration office"
+    ],
+    "factions": [
+      "rookie",
+      "clerk",
+      "porter",
+      "runner"
+    ],
+    "hierarchy": [
+      "Class C",
+      "Class B",
+      "Class A",
+      "Class S"
+    ],
+    "everyday_life": [
+      "I carry groceries upstairs.",
+      "I race a delivery truck.",
+      "I move our office fridge.",
+      "My cart counts empty seats.",
+      "A rookie returns the form to License Hall.",
+      "A clerk returns the weight to Empty Gym.",
+      "A porter returns the bag to Market Basement."
+    ],
+    "environments": [
+      {
+        "id": "license_hall",
+        "name": "License Hall",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Form beside the counter, fuchsia against cream",
+        "architecture": "open-sided aisles",
+        "lighting": "White fluorescent wash across the counter",
+        "key_objects": [
+          "form",
+          "counter"
+        ],
+        "landmark_hint": "Offset counter against the open-sided aisles"
+      },
+      {
+        "id": "empty_gym",
+        "name": "Empty Gym",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "walls",
+        "mood": "neon",
+        "visual_brief": "Weight beside the bench rack, cream against steel",
+        "architecture": "stepped entry",
+        "lighting": "White fluorescent wash across the bench rack",
+        "key_objects": [
+          "weight",
+          "bench rack"
+        ],
+        "landmark_hint": "Nest bench rack against the stepped entry"
+      },
+      {
+        "id": "market_basement",
+        "name": "Market Basement",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "walls",
+        "mood": "pastel",
+        "visual_brief": "Bag beside the freezer, steel against lime",
+        "architecture": "timber-framed entry",
+        "lighting": "White fluorescent wash across the freezer",
+        "key_objects": [
+          "bag",
+          "freezer"
+        ],
+        "landmark_hint": "Stagger freezer against the timber-framed entry"
+      },
+      {
+        "id": "trolley_stop",
+        "name": "Trolley Stop",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "wood",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Ticket beside the tram sign, lime against fuchsia",
+        "architecture": "vaulted awnings",
+        "lighting": "White fluorescent wash across the tram sign",
+        "key_objects": [
+          "ticket",
+          "tram sign"
+        ],
+        "landmark_hint": "Frame tram sign against the vaulted awnings"
+      },
+      {
+        "id": "abandoned_block",
+        "name": "Abandoned Block",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "wood",
+        "backdrop": "ruins",
+        "mood": "neon",
+        "visual_brief": "Cart beside the tilted facade, fuchsia against cream",
+        "architecture": "arched stairs",
+        "lighting": "White fluorescent wash across the tilted facade",
+        "key_objects": [
+          "cart",
+          "tilted facade"
+        ],
+        "landmark_hint": "Nest tilted facade against the arched stairs"
+      },
+      {
+        "id": "discount_strip",
+        "name": "Discount Strip",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "white",
+        "backdrop": "plaza",
+        "mood": "neon",
+        "visual_brief": "Coupon beside the price board, cream against steel",
+        "architecture": "sloping awnings",
+        "lighting": "White fluorescent wash across the price board",
+        "key_objects": [
+          "coupon",
+          "price board"
+        ],
+        "landmark_hint": "Stagger price board against the sloping awnings"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Dry civic satire",
+    "stakes": "Recognition for a rescue",
+    "humor": "Unpaid overtime",
+    "pacing": "Quick first tests and a long decision",
+    "themes": [
+      "Recognition for a rescue",
+      "Dry civic satire",
+      "Trust between rookie and clerk"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "elevator monster tests whether the rookie can follow window numbers",
+      "world_hook": "In our city, a rescue only counts if somebody reports it."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "traffic jam tests whether the clerk can open a second path",
+      "world_hook": "I race a delivery truck."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "rubber giant tests whether the porter can let it roll downhill",
+      "world_hook": "I move our office fridge."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "copy machine beast tests whether the runner can count passengers instead",
+      "world_hook": "My cart counts empty seats."
+    }
+  ],
+  "threats": [
+    {
+      "id": "elevator_monster",
+      "kind": "elevator monster",
+      "signature": "Buttons swap floors",
+      "beats_normal_powers_by": "Buttons swap floors, evacuees return",
+      "counter_hint": "Follow window numbers"
+    },
+    {
+      "id": "traffic_jam",
+      "kind": "traffic jam",
+      "signature": "Everyone rushes forward",
+      "beats_normal_powers_by": "Everyone rushes forward, streets clog",
+      "counter_hint": "Open a second path"
+    },
+    {
+      "id": "rubber_giant",
+      "kind": "rubber giant",
+      "signature": "Weight rebounds",
+      "beats_normal_powers_by": "Weight rebounds, lifting fails",
+      "counter_hint": "Let it roll downhill"
+    },
+    {
+      "id": "copy_machine_beast",
+      "kind": "copy machine beast",
+      "signature": "Tickets multiply",
+      "beats_normal_powers_by": "Tickets multiply, the counter overflows",
+      "counter_hint": "Count passengers instead"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Rank differs from disaster level",
+      "Class C has activity requirements",
+      "Credit may go to the wrong hero",
+      "Monsters have varied origins",
+      "Technology can support a hero",
+      "No shared energy system governs heroes"
+    ],
+    "canon_characters": [
+      "Saitama",
+      "Genos",
+      "Fubuki",
+      "Tatsumaki",
+      "Boros",
+      "Garou",
+      "Mumen Rider",
+      "Sonic",
+      "Bang",
+      "Blast",
+      "Sweet Mask",
+      "Metal Bat",
+      "King"
+    ],
+    "signature_moves": [
+      "Serious Punch",
+      "Consecutive Normal Punches",
+      "Incineration Cannon",
+      "Water Stream Rock Smashing Fist",
+      "Justice Crash",
+      "Serious Series"
+    ],
+    "signature_combos": [
+      "Bald shopper ends every fight instantly",
+      "Cyborg requests lessons from unbeatable neighbor"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

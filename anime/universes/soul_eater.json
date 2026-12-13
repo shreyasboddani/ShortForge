@@ -1,0 +1,613 @@
+{
+  "id": "soul_eater",
+  "title": "Soul Eater",
+  "aliases": [
+    "Soul Eater NOT!"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Soul Eater · publisher or series page",
+      "kind": "official",
+      "url": "https://www.penguinrandomhouse.com/series/FYD/soul-eater-the-perfect-edition/",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Soul wavelength resonance",
+    "system_kind": "supernatural",
+    "source": "Souls have wavelengths",
+    "acquisition": "Pairs learn to synchronize",
+    "visible_signature": "Floating dots",
+    "categories": [
+      {
+        "id": "soul_perception",
+        "name": "Soul Perception",
+        "description": "Read soul qualities",
+        "everyday_use": "I count students behind a curtain.",
+        "visual": "Floating dots",
+        "color": "green",
+        "combat_use": "Recognize a missed beat"
+      },
+      {
+        "id": "soul_resonance",
+        "name": "Soul Resonance",
+        "description": "Combine compatible waves",
+        "everyday_use": "We light the class meter together.",
+        "visual": "Twin loops",
+        "color": "cyan",
+        "combat_use": "Match the quietest tick"
+      },
+      {
+        "id": "meister",
+        "name": "Meister",
+        "description": "Partner coordination",
+        "everyday_use": "I call the practice count.",
+        "visual": "Heel taps",
+        "color": "white",
+        "combat_use": "Count with shadows"
+      },
+      {
+        "id": "soul_protect",
+        "name": "Soul Protect",
+        "description": "Hide a witch wavelength",
+        "everyday_use": "A visitor blends into the queue.",
+        "visual": "Fading halo",
+        "color": "yellow",
+        "combat_use": "Check the invitation"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "new_pair",
+        "label": "New pair",
+        "order": 0,
+        "meaning": "testing rhythm"
+      },
+      {
+        "id": "field_pair",
+        "label": "Field pair",
+        "order": 1,
+        "meaning": "assigned work"
+      },
+      {
+        "id": "instructor",
+        "label": "Instructor",
+        "order": 2,
+        "meaning": "pair mentor"
+      }
+    ],
+    "costs_limits": [
+      "Forcing a mismatch breaks rhythm",
+      "Soul perception is a talent",
+      "Witches can hide their wavelength",
+      "Madness can distort judgment"
+    ],
+    "combat_logic": [
+      "Recognize a missed beat",
+      "Match the quietest tick",
+      "Count with shadows",
+      "Check the invitation"
+    ],
+    "naming_pattern": "Soul <musical metaphor>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Souls have wavelengths.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Pairs learn to synchronize.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Forcing a mismatch breaks rhythm.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Soul perception is a talent.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Witches can hide their wavelength.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "Madness can distort judgment.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Academy assignments have rules.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "Resonance depends on compatibility.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "soul",
+        "term": "soul",
+        "meaning": "inner essence",
+        "usage": "My friend explains soul.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wavelength",
+        "term": "wavelength",
+        "meaning": "soul pattern",
+        "usage": "I ask about wavelength.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "witch",
+        "term": "witch",
+        "meaning": "magic user",
+        "usage": "I finally get what they mean by witch.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "madness",
+        "term": "madness",
+        "meaning": "distorting influence",
+        "usage": "I finally get what they mean by madness.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "partner",
+        "term": "partner",
+        "meaning": "resonance companion",
+        "usage": "My friend explains partner.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dwma",
+        "term": "DWMA",
+        "meaning": "academy",
+        "usage": "I finally get what they mean by DWMA.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "death_city",
+        "term": "Death City",
+        "meaning": "academy town",
+        "usage": "We call it Death City.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kishin",
+        "term": "Kishin",
+        "meaning": "catastrophic being",
+        "usage": "My friend explains Kishin.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "soul_perception",
+        "term": "Soul Perception",
+        "meaning": "Read soul qualities",
+        "usage": "I count students behind a curtain.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "soul_resonance",
+        "term": "Soul Resonance",
+        "meaning": "Combine compatible waves",
+        "usage": "We light the class meter together.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "meister",
+        "term": "Meister",
+        "meaning": "Partner coordination",
+        "usage": "I call the practice count.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "soul_protect",
+        "term": "Soul Protect",
+        "meaning": "Hide a witch wavelength",
+        "usage": "A visitor blends into the queue.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Crooked checker edges",
+    "shading": "black shadow planes with cream trim",
+    "lighting": "Hard theatrical spots",
+    "atmosphere": "Gothic slapstick",
+    "palette": [
+      "black",
+      "lime",
+      "lilac",
+      "cream"
+    ],
+    "composition": [
+      "insert view at Beat Lab",
+      "follow view at Pair Hall",
+      "low view at Music Loft",
+      "overhead view at Clock Hill"
+    ],
+    "vfx_language": [
+      "Floating dots",
+      "Twin loops",
+      "Heel taps",
+      "Fading halo"
+    ],
+    "signature_shapes": [
+      "spiral dial",
+      "crooked organ",
+      "zigzag stands"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Soul wavelength resonance status",
+    "hero_power_colors": [
+      "green",
+      "cyan",
+      "white",
+      "yellow"
+    ],
+    "crowd_color": "orange",
+    "threat_color": "violet",
+    "cast_style": "orb",
+    "power_style": "flare",
+    "camera_bias": [
+      "insert",
+      "follow",
+      "low",
+      "overhead"
+    ],
+    "floors": [
+      "tile",
+      "wood",
+      "grass",
+      "dirt",
+      "stone"
+    ],
+    "walls": [
+      "wood",
+      "navy",
+      "brown",
+      "teal"
+    ],
+    "backdrops": [
+      "walls",
+      "city",
+      "moon",
+      "houses",
+      "schoolyard",
+      "desert"
+    ],
+    "moods": [
+      "neon",
+      "pastel",
+      "warm"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "black short plaid coat",
+      "lime flared jacket",
+      "lilac striped waistcoat",
+      "cream round shawl"
+    ],
+    "wardrobe": [
+      {
+        "id": "conductor",
+        "who": "conductor",
+        "description": "black short plaid coat",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "partner",
+        "who": "partner",
+        "description": "lime flared jacket",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "tutor",
+        "who": "tutor",
+        "description": "lilac striped waistcoat",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "visitor",
+        "who": "visitor",
+        "description": "cream round shawl",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Square reading frames",
+      "Scattered freckles",
+      "Wide cheeks and a blunt fringe"
+    ],
+    "gear": [
+      {
+        "id": "meter",
+        "name": "meter",
+        "looks_like": "black meter with a lime edge",
+        "sculpt_hint": "Shape the meter silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "badge",
+        "name": "badge",
+        "looks_like": "lime badge with a lilac edge",
+        "sculpt_hint": "Shape the badge silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "drum",
+        "name": "drum",
+        "looks_like": "lilac drum with a cream edge",
+        "sculpt_hint": "Shape the drum silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the conductor distinct from Maka",
+      "Give the partner a unique profile",
+      "Borrow the lilac from Music Loft for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Death City",
+      "Nevada",
+      "Italy"
+    ],
+    "institutions": [
+      "DWMA",
+      "Academy infirmary",
+      "Witch community"
+    ],
+    "factions": [
+      "conductor",
+      "partner",
+      "tutor",
+      "visitor"
+    ],
+    "hierarchy": [
+      "New pair",
+      "Field pair",
+      "Instructor"
+    ],
+    "everyday_life": [
+      "I count students behind a curtain.",
+      "We light the class meter together.",
+      "I call the practice count.",
+      "A visitor blends into the queue.",
+      "A conductor returns the meter to Beat Lab.",
+      "A partner returns the badge to Pair Hall.",
+      "A tutor returns the drum to Music Loft."
+    ],
+    "environments": [
+      {
+        "id": "beat_lab",
+        "name": "Beat Lab",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "wood",
+        "backdrop": "walls",
+        "mood": "neon",
+        "visual_brief": "Meter beside the spiral dial, black against lime",
+        "architecture": "open-sided ramp",
+        "lighting": "Hard theatrical spots across the spiral dial",
+        "key_objects": [
+          "meter",
+          "spiral dial"
+        ],
+        "landmark_hint": "Nest spiral dial against the open-sided ramp"
+      },
+      {
+        "id": "pair_hall",
+        "name": "Pair Hall",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Badge beside the twin podiums, lime against lilac",
+        "architecture": "open-sided bays",
+        "lighting": "Hard theatrical spots across the twin podiums",
+        "key_objects": [
+          "badge",
+          "twin podiums"
+        ],
+        "landmark_hint": "Nest twin podiums against the open-sided bays"
+      },
+      {
+        "id": "music_loft",
+        "name": "Music Loft",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "brown",
+        "backdrop": "moon",
+        "mood": "warm",
+        "visual_brief": "Drum beside the crooked organ, lilac against cream",
+        "architecture": "tilted walkway",
+        "lighting": "Hard theatrical spots across the crooked organ",
+        "key_objects": [
+          "drum",
+          "crooked organ"
+        ],
+        "landmark_hint": "Nest crooked organ against the tilted walkway"
+      },
+      {
+        "id": "clock_hill",
+        "name": "Clock Hill",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "teal",
+        "backdrop": "houses",
+        "mood": "pastel",
+        "visual_brief": "Ticket beside the leaning clock, cream against black",
+        "architecture": "sloping overlook",
+        "lighting": "Hard theatrical spots across the leaning clock",
+        "key_objects": [
+          "ticket",
+          "leaning clock"
+        ],
+        "landmark_hint": "Stack leaning clock against the sloping overlook"
+      },
+      {
+        "id": "tile_court",
+        "name": "Tile Court",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "schoolyard",
+        "mood": "neon",
+        "visual_brief": "Mat beside the zigzag stands, black against lime",
+        "architecture": "split terraces",
+        "lighting": "Hard theatrical spots across the zigzag stands",
+        "key_objects": [
+          "mat",
+          "zigzag stands"
+        ],
+        "landmark_hint": "Stagger zigzag stands against the split terraces"
+      },
+      {
+        "id": "dune_stop",
+        "name": "Dune Stop",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "wood",
+        "backdrop": "desert",
+        "mood": "pastel",
+        "visual_brief": "Cup beside the bent awning, lime against lilac",
+        "architecture": "timber-framed crossing",
+        "lighting": "Hard theatrical spots across the bent awning",
+        "key_objects": [
+          "cup",
+          "bent awning"
+        ],
+        "landmark_hint": "Frame bent awning against the timber-framed crossing"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Gothic slapstick",
+    "stakes": "Repair trust",
+    "humor": "Out of tune applause",
+    "pacing": "Quick first tests and a long decision",
+    "themes": [
+      "Repair trust",
+      "Gothic slapstick",
+      "Trust between conductor and partner"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "copy choir tests whether the conductor can recognize a missed beat",
+      "world_hook": "At our academy, the loudest soul can drown out a partner."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "broken duet tests whether the partner can match the quietest tick",
+      "world_hook": "We light the class meter together."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "empty classroom tests whether the tutor can count with shadows",
+      "world_hook": "I call the practice count."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "masked guest tests whether the visitor can check the invitation",
+      "world_hook": "A visitor blends into the queue."
+    }
+  ],
+  "threats": [
+    {
+      "id": "copy_choir",
+      "kind": "copy choir",
+      "signature": "Echoes impersonate friends",
+      "beats_normal_powers_by": "Echoes impersonate friends, counts double",
+      "counter_hint": "Recognize a missed beat"
+    },
+    {
+      "id": "broken_duet",
+      "kind": "broken duet",
+      "signature": "The faster pulse leads",
+      "beats_normal_powers_by": "The faster pulse leads, the slower falls away",
+      "counter_hint": "Match the quietest tick"
+    },
+    {
+      "id": "empty_classroom",
+      "kind": "empty classroom",
+      "signature": "Voices return late",
+      "beats_normal_powers_by": "Voices return late, steps scatter",
+      "counter_hint": "Count with shadows"
+    },
+    {
+      "id": "masked_guest",
+      "kind": "masked guest",
+      "signature": "Everyone seems ordinary",
+      "beats_normal_powers_by": "Everyone seems ordinary, a disguise holds",
+      "counter_hint": "Check the invitation"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Forcing a mismatch breaks rhythm",
+      "Soul perception is a talent",
+      "Witches can hide their wavelength",
+      "Madness can distort judgment",
+      "Academy assignments have rules",
+      "Resonance depends on compatibility"
+    ],
+    "canon_characters": [
+      "Maka",
+      "Albarn",
+      "Soul Evans",
+      "Black Star",
+      "Tsubaki",
+      "Death the Kid",
+      "Liz Thompson",
+      "Patty Thompson",
+      "Crona",
+      "Medusa",
+      "Stein",
+      "Asura",
+      "Blair"
+    ],
+    "signature_moves": [
+      "Witch Hunter",
+      "Demon Hunter",
+      "Kishin Hunter",
+      "Black Blood",
+      "Vector Arrow",
+      "Madness of Order"
+    ],
+    "signature_combos": [
+      "Symmetry obsessed child of Death",
+      "Pigtail student and white-haired jazz partner"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

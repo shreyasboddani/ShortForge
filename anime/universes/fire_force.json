@@ -1,0 +1,616 @@
+{
+  "id": "fire_force",
+  "title": "Fire Force",
+  "aliases": [
+    "Enen no Shouboutai"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Fire Force · publisher or series page",
+      "kind": "official",
+      "url": "https://kodansha.us/book/fire-force/",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Ignition generations",
+    "system_kind": "supernatural",
+    "source": "Spontaneous combustion creates Infernals",
+    "acquisition": "Trained recruits join companies",
+    "visible_signature": "Fire curls",
+    "categories": [
+      {
+        "id": "second_generation",
+        "name": "Second Generation",
+        "description": "Redirect existing flame",
+        "everyday_use": "I bend a candle sideways.",
+        "visual": "Fire curls",
+        "color": "violet",
+        "combat_use": "Ask a teammate for a spark"
+      },
+      {
+        "id": "third_generation",
+        "name": "Third Generation",
+        "description": "Generate fire",
+        "everyday_use": "I draw a glowing circle in practice.",
+        "visual": "Orange fingertips",
+        "color": "yellow",
+        "combat_use": "Let a second crew take over"
+      },
+      {
+        "id": "company_support",
+        "name": "Company support",
+        "description": "Nonpowered logistics",
+        "everyday_use": "I count returning helmets.",
+        "visual": "White tally",
+        "color": "orange",
+        "combat_use": "Pair calls with names"
+      },
+      {
+        "id": "sister",
+        "name": "Sister",
+        "description": "Offer prayer",
+        "everyday_use": "I ring the chapel bell.",
+        "visual": "Sunlit folds",
+        "color": "blue",
+        "combat_use": "Carry a visible signal"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "recruit",
+        "label": "Recruit",
+        "order": 0,
+        "meaning": "first tour"
+      },
+      {
+        "id": "lieutenant",
+        "label": "Lieutenant",
+        "order": 1,
+        "meaning": "field officer"
+      },
+      {
+        "id": "captain",
+        "label": "Captain",
+        "order": 2,
+        "meaning": "leads company"
+      }
+    ],
+    "costs_limits": [
+      "Second generations manipulate existing flames",
+      "Third generations produce their own fire",
+      "Overuse risks overheating",
+      "The first generation describes Infernals"
+    ],
+    "combat_logic": [
+      "Ask a teammate for a spark",
+      "Let a second crew take over",
+      "Pair calls with names",
+      "Carry a visible signal"
+    ],
+    "naming_pattern": "<Thermal image>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Spontaneous combustion creates Infernals.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Trained recruits join companies.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Second generations manipulate existing flames.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Third generations produce their own fire.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Overuse risks overheating.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "The first generation describes Infernals.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Ordinary humans also serve.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "Holy Sol rites accompany repose.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "infernal",
+        "term": "Infernal",
+        "meaning": "transformed person",
+        "usage": "We call it Infernal.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ignition",
+        "term": "ignition",
+        "meaning": "fire ability",
+        "usage": "That’s what they call ignition.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "company",
+        "term": "company",
+        "meaning": "response unit",
+        "usage": "I finally get what they mean by company.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "captain",
+        "term": "captain",
+        "meaning": "company leader",
+        "usage": "I finally get what they mean by captain.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lieutenant",
+        "term": "lieutenant",
+        "meaning": "officer",
+        "usage": "I ask about lieutenant.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "repose",
+        "term": "repose",
+        "meaning": "ritual farewell",
+        "usage": "My friend explains repose.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "adolla_burst",
+        "term": "Adolla Burst",
+        "meaning": "rare flame",
+        "usage": "I ask about Adolla Burst.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "holy_sol_temple",
+        "term": "Holy Sol Temple",
+        "meaning": "religious institution",
+        "usage": "We call it Holy Sol Temple.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "second_generation",
+        "term": "Second Generation",
+        "meaning": "Redirect existing flame",
+        "usage": "I bend a candle sideways.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "third_generation",
+        "term": "Third Generation",
+        "meaning": "Generate fire",
+        "usage": "I draw a glowing circle in practice.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "company_support",
+        "term": "Company support",
+        "meaning": "Nonpowered logistics",
+        "usage": "I count returning helmets.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sister",
+        "term": "Sister",
+        "meaning": "Offer prayer",
+        "usage": "I ring the chapel bell.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Angular soot silhouettes",
+    "shading": "charcoal shadow planes with slate trim",
+    "lighting": "Amber rim through vapor",
+    "atmosphere": "Solemn teamwork",
+    "palette": [
+      "charcoal",
+      "sky",
+      "amber",
+      "slate"
+    ],
+    "composition": [
+      "shoulder view at Engine Bay",
+      "insert view at Prayer Room",
+      "follow view at Crew Mess",
+      "low view at Steam Alley"
+    ],
+    "vfx_language": [
+      "Fire curls",
+      "Orange fingertips",
+      "White tally",
+      "Sunlit folds"
+    ],
+    "signature_shapes": [
+      "rolling gate",
+      "meal board",
+      "water clock"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Ignition generations status",
+    "hero_power_colors": [
+      "violet",
+      "yellow",
+      "orange",
+      "blue"
+    ],
+    "crowd_color": "white",
+    "threat_color": "gold",
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "shoulder",
+      "insert",
+      "follow",
+      "low"
+    ],
+    "floors": [
+      "tile",
+      "concrete",
+      "street",
+      "dirt",
+      "grass"
+    ],
+    "walls": [
+      "gray",
+      "navy",
+      "brown",
+      "teal",
+      "wood"
+    ],
+    "backdrops": [
+      "city",
+      "walls",
+      "houses",
+      "alley",
+      "plaza",
+      "yard"
+    ],
+    "moods": [
+      "neon",
+      "pastel",
+      "gloomy",
+      "warm",
+      "cool"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "charcoal oversized jacket",
+      "sky headset vest",
+      "amber flowing linen",
+      "slate stiff collar"
+    ],
+    "wardrobe": [
+      {
+        "id": "recruit",
+        "who": "recruit",
+        "description": "charcoal oversized jacket",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "dispatcher",
+        "who": "dispatcher",
+        "description": "sky headset vest",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "sister",
+        "who": "sister",
+        "description": "amber flowing linen",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "captain",
+        "who": "captain",
+        "description": "slate stiff collar",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Loose coils swept left",
+      "Scattered freckles",
+      "Cropped temple curls"
+    ],
+    "gear": [
+      {
+        "id": "helmet",
+        "name": "helmet",
+        "looks_like": "charcoal helmet with a sky edge",
+        "sculpt_hint": "Shape the helmet silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "bell",
+        "name": "bell",
+        "looks_like": "sky bell with a amber edge",
+        "sculpt_hint": "Shape the bell silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "mug",
+        "name": "mug",
+        "looks_like": "amber mug with a slate edge",
+        "sculpt_hint": "Shape the mug silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the recruit distinct from Shinra",
+      "Give the dispatcher a unique profile",
+      "Borrow the amber from Crew Mess for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Tokyo Empire",
+      "Asakusa",
+      "Tokyo Peninsula"
+    ],
+    "institutions": [
+      "Special Fire Force",
+      "Holy Sol Temple",
+      "Haijima Industries"
+    ],
+    "factions": [
+      "recruit",
+      "dispatcher",
+      "sister",
+      "captain"
+    ],
+    "hierarchy": [
+      "Recruit",
+      "Lieutenant",
+      "Captain"
+    ],
+    "everyday_life": [
+      "I bend a candle sideways.",
+      "I draw a glowing circle in practice.",
+      "I count returning helmets.",
+      "I ring the chapel bell.",
+      "A recruit returns the helmet to Engine Bay.",
+      "A dispatcher returns the bell to Prayer Room.",
+      "A sister returns the mug to Crew Mess."
+    ],
+    "environments": [
+      {
+        "id": "engine_bay",
+        "name": "Engine Bay",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Helmet beside the rolling gate, charcoal against sky",
+        "architecture": "sloping loft",
+        "lighting": "Amber rim through vapor across the rolling gate",
+        "key_objects": [
+          "helmet",
+          "rolling gate"
+        ],
+        "landmark_hint": "Stack rolling gate against the sloping loft"
+      },
+      {
+        "id": "prayer_room",
+        "name": "Prayer Room",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "walls",
+        "mood": "pastel",
+        "visual_brief": "Bell beside the stone arch, sky against amber",
+        "architecture": "paneled bays",
+        "lighting": "Amber rim through vapor across the stone arch",
+        "key_objects": [
+          "bell",
+          "stone arch"
+        ],
+        "landmark_hint": "Offset stone arch against the paneled bays"
+      },
+      {
+        "id": "crew_mess",
+        "name": "Crew Mess",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "houses",
+        "mood": "gloomy",
+        "visual_brief": "Mug beside the meal board, amber against slate",
+        "architecture": "shallow loft",
+        "lighting": "Amber rim through vapor across the meal board",
+        "key_objects": [
+          "mug",
+          "meal board"
+        ],
+        "landmark_hint": "Nest meal board against the shallow loft"
+      },
+      {
+        "id": "steam_alley",
+        "name": "Steam Alley",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "brown",
+        "backdrop": "alley",
+        "mood": "warm",
+        "visual_brief": "Bucket beside the roof ducts, slate against charcoal",
+        "architecture": "timber-framed overlook",
+        "lighting": "Amber rim through vapor across the roof ducts",
+        "key_objects": [
+          "bucket",
+          "roof ducts"
+        ],
+        "landmark_hint": "Stack roof ducts against the timber-framed overlook"
+      },
+      {
+        "id": "station_square",
+        "name": "Station Square",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "teal",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Flag beside the water clock, charcoal against sky",
+        "architecture": "open-sided railings",
+        "lighting": "Amber rim through vapor across the water clock",
+        "key_objects": [
+          "flag",
+          "water clock"
+        ],
+        "landmark_hint": "Offset water clock against the open-sided railings"
+      },
+      {
+        "id": "cooling_court",
+        "name": "Cooling Court",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "wood",
+        "backdrop": "yard",
+        "mood": "cool",
+        "visual_brief": "Towel beside the tall cistern, sky against amber",
+        "architecture": "sunken overlook",
+        "lighting": "Amber rim through vapor across the tall cistern",
+        "key_objects": [
+          "towel",
+          "tall cistern"
+        ],
+        "landmark_hint": "Offset tall cistern against the sunken overlook"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Solemn teamwork",
+    "stakes": "Bring every recruit home",
+    "humor": "Helmet mixups",
+    "pacing": "Two failures then a quiet answer",
+    "themes": [
+      "Bring every recruit home",
+      "Solemn teamwork",
+      "Trust between recruit and dispatcher"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "empty brazier tests whether the recruit can ask a teammate for a spark",
+      "world_hook": "In my company, some people light flames and others steer them."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "overheating drill tests whether the dispatcher can let a second crew take over",
+      "world_hook": "I draw a glowing circle in practice."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "missing crew tests whether the sister can pair calls with names",
+      "world_hook": "I count returning helmets."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "silent district tests whether the captain can carry a visible signal",
+      "world_hook": "I ring the chapel bell."
+    }
+  ],
+  "threats": [
+    {
+      "id": "empty_brazier",
+      "kind": "empty brazier",
+      "signature": "No flame remains",
+      "beats_normal_powers_by": "No flame remains, redirection fails",
+      "counter_hint": "Ask a teammate for a spark"
+    },
+    {
+      "id": "overheating_drill",
+      "kind": "overheating drill",
+      "signature": "Heat climbs",
+      "beats_normal_powers_by": "Heat climbs, output falters",
+      "counter_hint": "Let a second crew take over"
+    },
+    {
+      "id": "missing_crew",
+      "kind": "missing crew",
+      "signature": "Smoke hides stripes",
+      "beats_normal_powers_by": "Smoke hides stripes, helmets look alike",
+      "counter_hint": "Pair calls with names"
+    },
+    {
+      "id": "silent_district",
+      "kind": "silent district",
+      "signature": "The bell goes quiet",
+      "beats_normal_powers_by": "The bell goes quiet, nobody hears",
+      "counter_hint": "Carry a visible signal"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Second generations manipulate existing flames",
+      "Third generations produce their own fire",
+      "Overuse risks overheating",
+      "The first generation describes Infernals",
+      "Ordinary humans also serve",
+      "Holy Sol rites accompany repose"
+    ],
+    "canon_characters": [
+      "Shinra",
+      "Kusakabe",
+      "Arthur Boyle",
+      "Obi",
+      "Hinawa",
+      "Maki",
+      "Iris",
+      "Tamaki",
+      "Benimaru",
+      "Sho Kusakabe",
+      "Joker",
+      "Hibana",
+      "Haumea"
+    ],
+    "signature_moves": [
+      "Adolla Link",
+      "Excalibur",
+      "Devil’s Footprints",
+      "Rapid",
+      "Crimson Moon",
+      "Witch Queen"
+    ],
+    "signature_combos": [
+      "Flaming feet with a nervous grin",
+      "Knight persona with plasma"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}

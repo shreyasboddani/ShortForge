@@ -1,0 +1,613 @@
+{
+  "id": "mashle",
+  "title": "Mashle: Magic and Muscles",
+  "aliases": [
+    "Mashle"
+  ],
+  "subgenres": [
+    "shonen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Mashle: Magic and Muscles · publisher or series page",
+      "kind": "official",
+      "url": "https://www.viz.com/mashle-magic-and-muscles",
+      "note": "Series reference only. Review world rules against the primary work before release."
+    }
+  ],
+  "power_system": {
+    "name": "Magic lines and academy merit",
+    "system_kind": "supernatural",
+    "source": "Most people use magic",
+    "acquisition": "Students practice a particular talent",
+    "visible_signature": "Tendrils curl",
+    "categories": [
+      {
+        "id": "plant_magic",
+        "name": "Plant magic",
+        "description": "Control growth",
+        "everyday_use": "I train a vine to hold lunch trays.",
+        "visual": "Tendrils curl",
+        "color": "green",
+        "combat_use": "Follow the original stem"
+      },
+      {
+        "id": "gravity_magic",
+        "name": "Gravity magic",
+        "description": "Alter weight",
+        "everyday_use": "A pupil lightens the school bags.",
+        "visual": "Dust rises",
+        "color": "violet",
+        "combat_use": "Change one tile at a time"
+      },
+      {
+        "id": "sound_magic",
+        "name": "Sound magic",
+        "description": "Project tones",
+        "everyday_use": "Our choir carries announcements.",
+        "visual": "Rippling loops",
+        "color": "cyan",
+        "combat_use": "Choose a silent cue"
+      },
+      {
+        "id": "physical_training",
+        "name": "Physical training",
+        "description": "Ordinary conditioning",
+        "everyday_use": "I sprint between lessons.",
+        "visual": "Heel marks",
+        "color": "yellow",
+        "combat_use": "Observe a slow walker"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "first_year",
+        "label": "First year",
+        "order": 0,
+        "meaning": "novice"
+      },
+      {
+        "id": "senior",
+        "label": "Senior",
+        "order": 1,
+        "meaning": "experienced student"
+      },
+      {
+        "id": "instructor",
+        "label": "Instructor",
+        "order": 2,
+        "meaning": "teaches spells"
+      }
+    ],
+    "costs_limits": [
+      "Face lines indicate magical potential",
+      "Magicless people face persecution",
+      "Muscle is not a spell",
+      "School coins represent achievement"
+    ],
+    "combat_logic": [
+      "Follow the original stem",
+      "Change one tile at a time",
+      "Choose a silent cue",
+      "Observe a slow walker"
+    ],
+    "naming_pattern": "<Material> Magic: <motion>",
+    "rules": [
+      {
+        "id": "law1",
+        "text": "Most people use magic.",
+        "kind": "hard"
+      },
+      {
+        "id": "law2",
+        "text": "Students practice a particular talent.",
+        "kind": "hard"
+      },
+      {
+        "id": "law3",
+        "text": "Face lines indicate magical potential.",
+        "kind": "hard"
+      },
+      {
+        "id": "law4",
+        "text": "Magicless people face persecution.",
+        "kind": "hard"
+      },
+      {
+        "id": "law5",
+        "text": "Muscle is not a spell.",
+        "kind": "hard"
+      },
+      {
+        "id": "law6",
+        "text": "School coins represent achievement.",
+        "kind": "hard"
+      },
+      {
+        "id": "law7",
+        "text": "Divine Visionaries are exceptional.",
+        "kind": "hard"
+      },
+      {
+        "id": "law8",
+        "text": "A student cannot invent extra lines at will.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "magic",
+        "term": "magic",
+        "meaning": "supernatural skill",
+        "usage": "My friend explains magic.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "line",
+        "term": "line",
+        "meaning": "facial mark",
+        "usage": "I ask about line.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "coin",
+        "term": "coin",
+        "meaning": "school merit",
+        "usage": "I ask about coin.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "silver_coin",
+        "term": "silver coin",
+        "meaning": "achievement token",
+        "usage": "I finally get what they mean by silver coin.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gold_coin",
+        "term": "gold coin",
+        "meaning": "high merit",
+        "usage": "That’s what they call gold coin.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dorm",
+        "term": "dorm",
+        "meaning": "school house",
+        "usage": "We call it dorm.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "academy",
+        "term": "academy",
+        "meaning": "magic school",
+        "usage": "We call it academy.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "divine_visionary",
+        "term": "Divine Visionary",
+        "meaning": "exceptional position",
+        "usage": "I finally get what they mean by Divine Visionary.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "plant_magic",
+        "term": "Plant magic",
+        "meaning": "Control growth",
+        "usage": "I train a vine to hold lunch trays.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gravity_magic",
+        "term": "Gravity magic",
+        "meaning": "Alter weight",
+        "usage": "A pupil lightens the school bags.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sound_magic",
+        "term": "Sound magic",
+        "meaning": "Project tones",
+        "usage": "Our choir carries announcements.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "physical_training",
+        "term": "Physical training",
+        "meaning": "Ordinary conditioning",
+        "usage": "I sprint between lessons.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Rounded reaction faces",
+    "shading": "gold shadow planes with cream trim",
+    "lighting": "Sunny shafts",
+    "atmosphere": "Absurd school pressure",
+    "palette": [
+      "gold",
+      "ink",
+      "plum",
+      "cream"
+    ],
+    "composition": [
+      "two view at Coin Hall",
+      "follow view at Lesson Tower",
+      "shoulder view at Baking Club",
+      "overhead view at Broom Lawn"
+    ],
+    "vfx_language": [
+      "Tendrils curl",
+      "Dust rises",
+      "Rippling loops",
+      "Heel marks"
+    ],
+    "signature_shapes": [
+      "glass scales",
+      "arched oven",
+      "clock arch"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Editorial cue for Magic lines and academy merit status",
+    "hero_power_colors": [
+      "green",
+      "violet",
+      "cyan",
+      "yellow"
+    ],
+    "crowd_color": "pink",
+    "threat_color": "orange",
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "two",
+      "follow",
+      "shoulder",
+      "overhead"
+    ],
+    "floors": [
+      "concrete",
+      "wood",
+      "sand",
+      "dirt",
+      "stone"
+    ],
+    "walls": [
+      "white",
+      "gray",
+      "brown",
+      "navy",
+      "wood"
+    ],
+    "backdrops": [
+      "walls",
+      "hills",
+      "schoolyard",
+      "trees",
+      "houses",
+      "yard"
+    ],
+    "moods": [
+      "neon",
+      "warm",
+      "cool"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "gold black robe",
+      "ink white smock",
+      "plum gold sash",
+      "cream knitted cuffs"
+    ],
+    "wardrobe": [
+      {
+        "id": "prefect",
+        "who": "prefect",
+        "description": "gold black robe",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "baker",
+        "who": "baker",
+        "description": "ink white smock",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "examiner",
+        "who": "examiner",
+        "description": "plum gold sash",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "runner",
+        "who": "runner",
+        "description": "cream knitted cuffs",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "Low bun and laugh lines",
+      "Wide cheeks and a blunt fringe",
+      "Black plait with copper bands"
+    ],
+    "gear": [
+      {
+        "id": "coin",
+        "name": "coin",
+        "looks_like": "gold coin with a ink edge",
+        "sculpt_hint": "Shape the coin silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "quill",
+        "name": "quill",
+        "looks_like": "ink quill with a plum edge",
+        "sculpt_hint": "Shape the quill silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      },
+      {
+        "id": "tray",
+        "name": "tray",
+        "looks_like": "plum tray with a cream edge",
+        "sculpt_hint": "Shape the tray silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+      }
+    ],
+    "oc_rules": [
+      "Keep the prefect distinct from Mash Burnedead",
+      "Give the baker a unique profile",
+      "Borrow the plum from Baking Club for a sleeve seam",
+      "Avoid canon insignia or a recognizable face"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Easton",
+      "Lang district",
+      "Magic Realm"
+    ],
+    "institutions": [
+      "Easton Magic Academy",
+      "Bureau of Magic",
+      "School dorms"
+    ],
+    "factions": [
+      "prefect",
+      "baker",
+      "examiner",
+      "runner"
+    ],
+    "hierarchy": [
+      "First year",
+      "Senior",
+      "Instructor"
+    ],
+    "everyday_life": [
+      "I train a vine to hold lunch trays.",
+      "A pupil lightens the school bags.",
+      "Our choir carries announcements.",
+      "I sprint between lessons.",
+      "A prefect returns the coin to Coin Hall.",
+      "A baker returns the quill to Lesson Tower.",
+      "A examiner returns the tray to Baking Club."
+    ],
+    "environments": [
+      {
+        "id": "coin_hall",
+        "name": "Coin Hall",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "white",
+        "backdrop": "walls",
+        "mood": "neon",
+        "visual_brief": "Coin beside the glass scales, gold against ink",
+        "architecture": "paneled gallery",
+        "lighting": "Sunny shafts across the glass scales",
+        "key_objects": [
+          "coin",
+          "glass scales"
+        ],
+        "landmark_hint": "Nest glass scales against the paneled gallery"
+      },
+      {
+        "id": "lesson_tower",
+        "name": "Lesson Tower",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "hills",
+        "mood": "neon",
+        "visual_brief": "Quill beside the tilted desk, ink against plum",
+        "architecture": "tilted alcoves",
+        "lighting": "Sunny shafts across the tilted desk",
+        "key_objects": [
+          "quill",
+          "tilted desk"
+        ],
+        "landmark_hint": "Offset tilted desk against the tilted alcoves"
+      },
+      {
+        "id": "baking_club",
+        "name": "Baking Club",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Tray beside the arched oven, plum against cream",
+        "architecture": "paneled ramp",
+        "lighting": "Sunny shafts across the arched oven",
+        "key_objects": [
+          "tray",
+          "arched oven"
+        ],
+        "landmark_hint": "Cluster arched oven against the paneled ramp"
+      },
+      {
+        "id": "broom_lawn",
+        "name": "Broom Lawn",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "navy",
+        "backdrop": "trees",
+        "mood": "cool",
+        "visual_brief": "Bag beside the goal rings, cream against gold",
+        "architecture": "stepped railings",
+        "lighting": "Sunny shafts across the goal rings",
+        "key_objects": [
+          "bag",
+          "goal rings"
+        ],
+        "landmark_hint": "Stack goal rings against the stepped railings"
+      },
+      {
+        "id": "covered_path",
+        "name": "Covered Path",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "wood",
+        "backdrop": "houses",
+        "mood": "cool",
+        "visual_brief": "Bell beside the clock arch, gold against ink",
+        "architecture": "shallow crossing",
+        "lighting": "Sunny shafts across the clock arch",
+        "key_objects": [
+          "bell",
+          "clock arch"
+        ],
+        "landmark_hint": "Cluster clock arch against the shallow crossing"
+      },
+      {
+        "id": "maze_pitch",
+        "name": "Maze Pitch",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "brown",
+        "backdrop": "yard",
+        "mood": "neon",
+        "visual_brief": "Fan beside the hedge tower, ink against plum",
+        "architecture": "tilted awnings",
+        "lighting": "Sunny shafts across the hedge tower",
+        "key_objects": [
+          "fan",
+          "hedge tower"
+        ],
+        "landmark_hint": "Cluster hedge tower against the tilted awnings"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Absurd school pressure",
+    "stakes": "Keep a dorm open",
+    "humor": "Overcomplicated chores",
+    "pacing": "Quick first tests and a long decision",
+    "themes": [
+      "Keep a dorm open",
+      "Absurd school pressure",
+      "Trust between prefect and baker"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "hungry hedge tests whether the prefect can follow the original stem",
+      "world_hook": "At our academy, even the cleaning contest earns silver coins."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "heavy ceiling tests whether the baker can change one tile at a time",
+      "world_hook": "A pupil lightens the school bags."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "late bell tests whether the examiner can choose a silent cue",
+      "world_hook": "Our choir carries announcements."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "moving corridor tests whether the runner can observe a slow walker",
+      "world_hook": "I sprint between lessons."
+    }
+  ],
+  "threats": [
+    {
+      "id": "hungry_hedge",
+      "kind": "hungry hedge",
+      "signature": "Leaves multiply",
+      "beats_normal_powers_by": "Leaves multiply, the exit disappears",
+      "counter_hint": "Follow the original stem"
+    },
+    {
+      "id": "heavy_ceiling",
+      "kind": "heavy ceiling",
+      "signature": "Everything moves together",
+      "beats_normal_powers_by": "Everything moves together, the gap stays closed",
+      "counter_hint": "Change one tile at a time"
+    },
+    {
+      "id": "late_bell",
+      "kind": "late bell",
+      "signature": "Sound returns delayed",
+      "beats_normal_powers_by": "Sound returns delayed, classes collide",
+      "counter_hint": "Choose a silent cue"
+    },
+    {
+      "id": "moving_corridor",
+      "kind": "moving corridor",
+      "signature": "Fast runners miss the side door",
+      "beats_normal_powers_by": "Fast runners miss the side door",
+      "counter_hint": "Observe a slow walker"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Face lines indicate magical potential",
+      "Magicless people face persecution",
+      "Muscle is not a spell",
+      "School coins represent achievement",
+      "Divine Visionaries are exceptional",
+      "A student cannot invent extra lines at will"
+    ],
+    "canon_characters": [
+      "Mash Burnedead",
+      "Finn Ames",
+      "Lance Crown",
+      "Dot Barrett",
+      "Lemon Irvine",
+      "Rayne Ames",
+      "Wahlberg",
+      "Innocent Zero",
+      "Abel Walker",
+      "Abyss Razor",
+      "Orter Madl",
+      "Margarette Macaron"
+    ],
+    "signature_moves": [
+      "Muscle Magic",
+      "Graviole",
+      "Explomb",
+      "Marioness",
+      "Partisan",
+      "Sounds"
+    ],
+    "signature_combos": [
+      "Cream puff fan hides impossible strength",
+      "Gravity student obsessed with little sister"
+    ],
+    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "content_limits": [
+      "Avoid graphic injuries",
+      "Keep peril stylised and rescues legible"
+    ]
+  }
+}
