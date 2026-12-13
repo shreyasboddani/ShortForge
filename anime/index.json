@@ -1,5 +1,20 @@
 [
   {
+    "id": "eighty_six",
+    "title": "86 EIGHTY-SIX",
+    "aliases": [
+      "Eighty-Six"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "Juggernauts, Legion",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "77fc4e4198b74e1fd848465d40f71f05f7a319c63a3dee6111d88c432ce122bf"
+  },
+  {
     "id": "ace_of_diamond",
     "title": "Ace of Diamond",
     "aliases": [
@@ -13,6 +28,21 @@
     "status": "draft",
     "depth_score": 78,
     "file_sha": "ee50306408defbfdf3eabbddac4aa73885d88fd5d9527b98fbdb30096d349b18"
+  },
+  {
+    "id": "akira",
+    "title": "Akira",
+    "aliases": [
+      "Akira manga"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "psychic powers, Neo-Tokyo",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "28fe7553f642677903dbf9aa59c09b295fb854281f9bf34e642b03b2048f5e8c"
   },
   {
     "id": "assassination_classroom",
@@ -125,6 +155,51 @@
     "file_sha": "fca8fe511f271869890f0f9a8f76027149730ab637262b0c76386bba6c53c0f7"
   },
   {
+    "id": "code_geass",
+    "title": "Code Geass",
+    "aliases": [
+      "Lelouch of the Rebellion"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Geass, Knightmare Frames",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "025d8203a09274fcb39fec31bcd3f323ccb630c173987579ce94401a98d706db"
+  },
+  {
+    "id": "cowboy_bebop",
+    "title": "Cowboy Bebop",
+    "aliases": [
+      "Kaubōi Bibappu"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "bounty hunting, gates",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "6d1f24c2960b135474f54a1f0ed22e34de09d5b516e227c02700c012bbe92d71"
+  },
+  {
+    "id": "cyberpunk_edgerunners",
+    "title": "Cyberpunk: Edgerunners",
+    "aliases": [
+      "Edgerunners"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "cyberware, cyberpsychosis",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "1b632a00a64259f17c333e99d191adf69e62df9698160fc41a7385104b153c82"
+  },
+  {
     "id": "dandadan",
     "title": "Dandadan",
     "aliases": [
@@ -139,6 +214,21 @@
     "status": "draft",
     "depth_score": 75,
     "file_sha": "f4831c9778987178ac2ee967d3e9acca202f82e52bb4f9a8fda3fe78aa89e391"
+  },
+  {
+    "id": "darling_franxx",
+    "title": "Darling in the Franxx",
+    "aliases": [
+      "DarliFra"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "Franxx pairs, klaxosaurs",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "2baf276bfdab0786e26fa7101f52a5cae99eaba624ff5611d6423f38b3d287c6"
   },
   {
     "id": "demon_slayer",
@@ -233,6 +323,36 @@
     "status": "draft",
     "depth_score": 78,
     "file_sha": "07402e17449aa151bc19eb5dbfc49171a610fd8202719ab4a6db9ce001aedece"
+  },
+  {
+    "id": "ghost_in_the_shell",
+    "title": "Ghost in the Shell",
+    "aliases": [
+      "Stand Alone Complex"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "cyberbrains, cyborgs",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "6f3a36235e950de65704b196c62417ac0c825fd1578f84abc6d31dfe570edb5b"
+  },
+  {
+    "id": "gurren_lagann",
+    "title": "Gurren Lagann",
+    "aliases": [
+      "Tengen Toppa"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "spiral power, Gunmen",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "d8e21dfb6021d3298f4205c2a988cc5d9da23f2443339d801d628380bc16239b"
   },
   {
     "id": "haikyuu",
@@ -332,6 +452,21 @@
     "file_sha": "383a2f97e28cde443f8bfdcde7dcbf15f59bf4f40aed9af910b7ab461a6949e4"
   },
   {
+    "id": "macross",
+    "title": "Macross",
+    "aliases": [
+      "Super Dimension Fortress Macross"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "Valkyries, song culture",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "fc2564acaa1c713f72e6984b4c68b98aacc4e9d4f194afe2afe30e9b4a094d5f"
+  },
+  {
     "id": "magi",
     "title": "Magi: The Labyrinth of Magic",
     "aliases": [
@@ -393,6 +528,36 @@
     "file_sha": "4aa7839bae1be8121a88622959ee0cf53d3bc0d8e84e21727c96715ce5352528"
   },
   {
+    "id": "gundam_uc",
+    "title": "Mobile Suit Gundam (Universal Century)",
+    "aliases": [
+      "Universal Century"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "mobile suits, Newtypes",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "db010920ebc85072784ec149628dea4201274a127cc9c7442a0688d825a12a1f"
+  },
+  {
+    "id": "gundam_witch",
+    "title": "Mobile Suit Gundam: The Witch from Mercury",
+    "aliases": [
+      "The Witch from Mercury"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "Permet, school duels",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "fedfad0acf6b8f5f98d7cfc725f0bd02e714125a1a28f5b498424370be9b55ea"
+  },
+  {
     "id": "my_hero_academia",
     "title": "My Hero Academia",
     "aliases": [
@@ -427,6 +592,21 @@
     "file_sha": "33d2a0652a266e145ec638fa1f5708f8d820866355a3b2a092ff1409b9944071"
   },
   {
+    "id": "evangelion",
+    "title": "Neon Genesis Evangelion",
+    "aliases": [
+      "Eva"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "Evas, Angels, sync ratio",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "d260172fc533252e1366b76f47d92c3902a4ecbdf44367d1affd3105c888c634"
+  },
+  {
     "id": "one_piece",
     "title": "One Piece",
     "aliases": [
@@ -456,6 +636,37 @@
     "status": "draft",
     "depth_score": 75,
     "file_sha": "6a308e2e1bb9e96ebae483079ae468adc096eee484af5098cf52fd3f8ce44f42"
+  },
+  {
+    "id": "promare",
+    "title": "Promare",
+    "aliases": [
+      "Puromea"
+    ],
+    "subgenres": [
+      "scifi_mecha"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Burnish flames, rescue mechs",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "3133adfa991522fa042fe26644d35d30e0e2f9de56262dda2c60c57e9e93e944"
+  },
+  {
+    "id": "psycho_pass",
+    "title": "Psycho-Pass",
+    "aliases": [
+      "Saiko Pasu"
+    ],
+    "subgenres": [
+      "scifi_mecha",
+      "psychological"
+    ],
+    "system_kind": "technology",
+    "system_name": "Sibyl System, crime coefficient",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "f307c6a201c20df3ad95b55a694cb8248f3365ce494341e639b6aba186256d3f"
   },
   {
     "id": "shaman_king",
@@ -517,6 +728,22 @@
     "status": "draft",
     "depth_score": 75,
     "file_sha": "fd76ac84e87e9aecf489de564b97221038e9a919a4053088a618cf0ec2a24b92"
+  },
+  {
+    "id": "steins_gate",
+    "title": "Steins;Gate",
+    "aliases": [
+      "Shutainzu Gēto"
+    ],
+    "subgenres": [
+      "scifi_mecha",
+      "psychological"
+    ],
+    "system_kind": "technology",
+    "system_name": "D-mail, world lines",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "4fc440ca42faaa5c6b38f250f06ff8544ccb7412e02bec3c44059091f6bde287"
   },
   {
     "id": "prince_of_tennis",

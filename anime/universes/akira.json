@@ -1,0 +1,608 @@
+{
+  "id": "akira",
+  "title": "Akira",
+  "aliases": [
+    "Akira manga"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Akira — kodansha.us",
+      "url": "https://kodansha.us/series/akira/",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "psychic powers, Neo-Tokyo",
+    "system_kind": "supernatural",
+    "source": "Neo-Tokyo follows destruction of old Tokyo",
+    "acquisition": "Keep ordinary teens outside the research program and abilities rare.",
+    "visible_signature": "Water rings widen",
+    "categories": [
+      {
+        "id": "perception",
+        "name": "Perception",
+        "description": "Perception in Evening class — Notice a rattling cup",
+        "everyday_use": "Notice a rattling cup",
+        "combat_use": "Use the water ripples",
+        "visual": "Water rings widen",
+        "color": "blue"
+      },
+      {
+        "id": "drawing",
+        "name": "Drawing",
+        "description": "Drawing in Child bedroom — Sketch a recurring dream",
+        "everyday_use": "Sketch a recurring dream",
+        "combat_use": "Compare the old drawing",
+        "visual": "Charcoal spirals",
+        "color": "white"
+      },
+      {
+        "id": "telekinesis",
+        "name": "Telekinesis",
+        "description": "Telekinesis in Observation bay — Float a paper crane",
+        "everyday_use": "Float a paper crane",
+        "combat_use": "Return a familiar paper toy",
+        "visual": "A corner lifts",
+        "color": "pink"
+      },
+      {
+        "id": "reassurance",
+        "name": "Reassurance",
+        "description": "Reassurance in Elevated street — Read a story aloud",
+        "everyday_use": "Read a story aloud",
+        "combat_use": "Repeat a quiet story",
+        "visual": "Pages settle",
+        "color": "gold"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the perception scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the drawing scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the telekinesis scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "Glass makes speech inaudible",
+      "A dream is mistaken for news",
+      "Children panic over movement",
+      "People shout over the child"
+    ],
+    "combat_logic": [
+      "Use the water ripples",
+      "Compare the old drawing",
+      "Return a familiar paper toy",
+      "Repeat a quiet story"
+    ],
+    "naming_pattern": "Use a plain nickname based on water rings widen. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "Neo-Tokyo follows destruction of old Tokyo."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Psychic ability is rare."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "The city has government research subjects."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "An esper can have a youthful body."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Uncontrolled power can disturb matter."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Power is not proof of emotional maturity."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Ordinary students cannot learn telekinesis in class."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "Construction and unrest coexist."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "Use the manga timeline consistently."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "neo_tokyo",
+        "term": "Neo-Tokyo",
+        "meaning": "the rebuilt capital",
+        "usage": "Neo-Tokyo? That's the rebuilt capital.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "esper",
+        "term": "esper",
+        "meaning": "a psychic subject",
+        "usage": "esper? That's a psychic subject.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "telekinesis",
+        "term": "telekinesis",
+        "meaning": "movement by mental force",
+        "usage": "telekinesis? That's movement by mental force.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "psychic_power",
+        "term": "psychic power",
+        "meaning": "an extraordinary mental ability",
+        "usage": "psychic power? That's an extraordinary mental ability.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "number",
+        "term": "number",
+        "meaning": "an experimental identifier",
+        "usage": "number? That's an experimental identifier.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "crater",
+        "term": "crater",
+        "meaning": "a scar from destruction",
+        "usage": "crater? That's a scar from destruction.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "stadium",
+        "term": "stadium",
+        "meaning": "a major construction site",
+        "usage": "stadium? That's a major construction site.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "olympics",
+        "term": "Olympics",
+        "meaning": "a planned event",
+        "usage": "Olympics? That's a planned event.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "colonel",
+        "term": "colonel",
+        "meaning": "a senior officer",
+        "usage": "colonel? That's a senior officer.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lab",
+        "term": "lab",
+        "meaning": "a research room",
+        "usage": "lab? That's a research room.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "protest",
+        "term": "protest",
+        "meaning": "a public demonstration",
+        "usage": "protest? That's a public demonstration.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "capsule",
+        "term": "capsule",
+        "meaning": "a sealed container",
+        "usage": "capsule? That's a sealed container.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "dense hatching",
+    "shading": "Split values with blue in the shadow",
+    "lighting": "late sun against leaf dapple",
+    "atmosphere": "Urban dread",
+    "palette": [
+      "blue",
+      "white",
+      "pink",
+      "gold"
+    ],
+    "composition": [
+      "Open wide on Evening class",
+      "Isolate paper crane",
+      "Close on Quiet garden"
+    ],
+    "vfx_language": [
+      "Water rings widen",
+      "Charcoal spirals",
+      "A corner lifts",
+      "Pages settle"
+    ],
+    "signature_shapes": [
+      "dense hatching",
+      "orbital curves",
+      "broken towers"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Perception. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "blue",
+      "white",
+      "pink",
+      "gold"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "wood",
+      "tile",
+      "street",
+      "stone",
+      "grass"
+    ],
+    "walls": [
+      "cream",
+      "gray",
+      "green"
+    ],
+    "moods": [
+      "warm",
+      "cool",
+      "gloomy",
+      "pastel"
+    ],
+    "backdrops": [
+      "schoolyard",
+      "houses",
+      "city",
+      "ruins",
+      "trees"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "dense hatching silhouette",
+      "orbital curves silhouette",
+      "broken towers silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "perception",
+        "who": "Perception specialist",
+        "description": "blue satchel with dense hatching on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "drawing",
+        "who": "Drawing specialist",
+        "description": "white varsity with orbital curves on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "telekinesis",
+        "who": "Telekinesis specialist",
+        "description": "pink overalls with broken towers on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "reassurance",
+        "who": "Reassurance specialist",
+        "description": "gold scarf with dense hatching on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "evening class pass",
+        "looks_like": "blue pass bearing a sketch of tea glass",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "child bedroom parcel",
+        "looks_like": "white parcel bearing a sketch of charcoal sketch",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "observation bay journal",
+        "looks_like": "pink journal bearing a sketch of paper crane",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No red bike and unstable childhood friend",
+      "Create a worker from Neo-Tokyo",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Neo-Tokyo",
+      "old Tokyo",
+      "Olympic site"
+    ],
+    "institutions": [
+      "research program",
+      "city council",
+      "secondary school"
+    ],
+    "factions": [
+      "students",
+      "espers",
+      "protesters"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Notice a rattling cup",
+      "Sketch a recurring dream",
+      "Float a paper crane",
+      "Read a story aloud",
+      "Inventory tilted clock",
+      "Sketch picture book",
+      "Run errands between Evening class and Child bedroom"
+    ],
+    "environments": [
+      {
+        "id": "evening_class",
+        "name": "Evening class",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Evening class — tea glass against wide classroom windows, blue accents.",
+        "architecture": "wide classroom windows",
+        "lighting": "late sun",
+        "key_objects": [
+          "tea glass",
+          "desk"
+        ],
+        "landmark_hint": "tea glass framed by wide classroom windows"
+      },
+      {
+        "id": "child_bedroom",
+        "name": "Child bedroom",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Child bedroom — charcoal sketch against narrow alcoves, white accents.",
+        "architecture": "narrow alcoves",
+        "lighting": "lamp pools",
+        "key_objects": [
+          "charcoal sketch",
+          "folding stool"
+        ],
+        "landmark_hint": "charcoal sketch framed by narrow alcoves"
+      },
+      {
+        "id": "observation_bay",
+        "name": "Observation bay",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Observation bay — paper crane against glazed dividers, pink accents.",
+        "architecture": "glazed dividers",
+        "lighting": "diffuse strips",
+        "key_objects": [
+          "paper crane",
+          "rolling stool"
+        ],
+        "landmark_hint": "paper crane framed by glazed dividers"
+      },
+      {
+        "id": "elevated_street",
+        "name": "Elevated street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Elevated street — construction board against tower blocks, gold accents.",
+        "architecture": "tower blocks",
+        "lighting": "wet reflections",
+        "key_objects": [
+          "construction board",
+          "road sign"
+        ],
+        "landmark_hint": "construction board framed by tower blocks"
+      },
+      {
+        "id": "old_district",
+        "name": "Old district",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Old district — tilted clock against fractured arcade, blue accents.",
+        "architecture": "fractured arcade",
+        "lighting": "dusty rays",
+        "key_objects": [
+          "tilted clock",
+          "broken pillar"
+        ],
+        "landmark_hint": "tilted clock framed by fractured arcade"
+      },
+      {
+        "id": "quiet_garden",
+        "name": "Quiet garden",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Quiet garden — picture book against garden terraces, white accents.",
+        "architecture": "garden terraces",
+        "lighting": "leaf dapple",
+        "key_objects": [
+          "picture book",
+          "garden bench"
+        ],
+        "landmark_hint": "picture book framed by garden terraces"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Urban dread",
+    "stakes": "A frightened child is treated like a disaster",
+    "humor": "A harmless mix-up involving charcoal sketch",
+    "pacing": "Quick demonstrations, a held reaction at Old district, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Perception"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A frightened child is treated like a disaster",
+      "world_hook": "In our city, the pavement shakes when one kid has a nightmare."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Compare the old drawing",
+      "world_hook": "In this class, two kids draw tomorrow differently."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Repeat a quiet story",
+      "world_hook": "In our block, the teacher knows what every tremor means."
+    }
+  ],
+  "threats": [
+    {
+      "id": "tremor",
+      "kind": "Tremor",
+      "signature": "Tremor at Observation bay — paper crane in foreground.",
+      "beats_normal_powers_by": "Glass makes speech inaudible",
+      "counter_hint": "Use the water ripples"
+    },
+    {
+      "id": "false_alarm",
+      "kind": "False alarm",
+      "signature": "False alarm at Elevated street — construction board in foreground.",
+      "beats_normal_powers_by": "A dream is mistaken for news",
+      "counter_hint": "Compare the old drawing"
+    },
+    {
+      "id": "floating_desks",
+      "kind": "Floating desks",
+      "signature": "Floating desks at Old district — tilted clock in foreground.",
+      "beats_normal_powers_by": "Children panic over movement",
+      "counter_hint": "Return a familiar paper toy"
+    },
+    {
+      "id": "crowd_fear",
+      "kind": "Crowd fear",
+      "signature": "Crowd fear at Quiet garden — picture book in foreground.",
+      "beats_normal_powers_by": "People shout over the child",
+      "counter_hint": "Repeat a quiet story"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Neo-Tokyo follows destruction of old Tokyo",
+      "Psychic ability is rare",
+      "The city has government research subjects",
+      "An esper can have a youthful body",
+      "Uncontrolled power can disturb matter",
+      "No red bike and unstable childhood friend"
+    ],
+    "canon_characters": [
+      "Kaneda",
+      "Shotaro Kaneda",
+      "Tetsuo",
+      "Tetsuo Shima",
+      "Kei",
+      "Kaori",
+      "Takashi",
+      "Kiyoko",
+      "Masaru",
+      "Lady Miyako",
+      "Colonel Shikishima",
+      "Yamagata",
+      "Kai",
+      "Ryu",
+      "Nezu",
+      "Chiyoko"
+    ],
+    "signature_moves": [
+      "Number 28",
+      "Number 41",
+      "Number 25",
+      "Number 26",
+      "Number 27",
+      "Great Tokyo Empire"
+    ],
+    "signature_combos": [
+      "No red bike and unstable childhood friend",
+      "Do not combine Number 28 with Number 41"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

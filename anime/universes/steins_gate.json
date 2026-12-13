@@ -1,0 +1,610 @@
+{
+  "id": "steins_gate",
+  "title": "Steins;Gate",
+  "aliases": [
+    "Shutainzu Gēto"
+  ],
+  "subgenres": [
+    "scifi_mecha",
+    "psychological"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Steins;Gate — www.spike-chunsoft.com",
+      "url": "https://www.spike-chunsoft.com/news/steins-gate-reboot-available-now-nintendo-switch-2-switch-playstation-5-xbox-series-xs/",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "D-mail, world lines",
+    "system_kind": "technology",
+    "source": "D-Mail can affect past decisions",
+    "acquisition": "Keep the OC an ordinary Akihabara resident affected by changed events.",
+    "visible_signature": "Flash washes the wall",
+    "categories": [
+      {
+        "id": "photography",
+        "name": "Photography",
+        "description": "Photography in Photo counter — Print festival snapshots",
+        "everyday_use": "Print festival snapshots",
+        "combat_use": "Invite the friend again",
+        "visual": "Flash washes the wall",
+        "color": "green"
+      },
+      {
+        "id": "repair",
+        "name": "Repair",
+        "description": "Repair in Repair shed — Straighten a sign",
+        "everyday_use": "Straighten a sign",
+        "combat_use": "Recognize the window shape",
+        "visual": "Letters align",
+        "color": "gold"
+      },
+      {
+        "id": "planning",
+        "name": "Planning",
+        "description": "Planning in Club room — Mark a meeting time",
+        "everyday_use": "Mark a meeting time",
+        "combat_use": "Make a tiny celebration",
+        "visual": "Calendar flips",
+        "color": "white"
+      },
+      {
+        "id": "memory",
+        "name": "Memory",
+        "description": "Memory in Station exit — Recall an old tune",
+        "everyday_use": "Recall an old tune",
+        "combat_use": "Hum the melody together",
+        "visual": "Notes echo",
+        "color": "blue"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the photography scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the repair scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the planning scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "The meeting was never arranged",
+      "A shop has another name",
+      "A new schedule conflicts",
+      "Details refuse to settle"
+    ],
+    "combat_logic": [
+      "Invite the friend again",
+      "Recognize the window shape",
+      "Make a tiny celebration",
+      "Hum the melody together"
+    ],
+    "naming_pattern": "Use a plain nickname based on flash washes the wall. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "D-Mail can affect past decisions."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "A small change can shift world lines."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Ordinary people usually remember the current history."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "Physical records may change too."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "A world line can have convergence points."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "A time leap sends memories."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Time travel is not a public service."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "A past message need not change the world."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "A civilian lacks the protagonist's reliable recall."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "d_mail",
+        "term": "D-Mail",
+        "meaning": "a message to the past",
+        "usage": "D-Mail? That's a message to the past.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "world_line",
+        "term": "world line",
+        "meaning": "a possible history",
+        "usage": "world line? That's a possible history.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "divergence",
+        "term": "divergence",
+        "meaning": "distance between histories",
+        "usage": "divergence? That's distance between histories.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "convergence",
+        "term": "convergence",
+        "meaning": "events drawing together",
+        "usage": "convergence? That's events drawing together.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "attractor_field",
+        "term": "attractor field",
+        "meaning": "a group of world lines",
+        "usage": "attractor field? That's a group of world lines.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "time_leap",
+        "term": "time leap",
+        "meaning": "a memory transfer",
+        "usage": "time leap? That's a memory transfer.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "akihabara",
+        "term": "Akihabara",
+        "meaning": "an electronics district",
+        "usage": "Akihabara? That's an electronics district.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "radio_kaikan",
+        "term": "Radio Kaikan",
+        "meaning": "a landmark building",
+        "usage": "Radio Kaikan? That's a landmark building.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "sern",
+        "term": "SERN",
+        "meaning": "a research body",
+        "usage": "SERN? That's a research body.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "lab_member",
+        "term": "lab member",
+        "meaning": "a club participant",
+        "usage": "lab member? That's a club participant.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gadget",
+        "term": "gadget",
+        "meaning": "an invention",
+        "usage": "gadget? That's an invention.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "future",
+        "term": "future",
+        "meaning": "a possible outcome",
+        "usage": "future? That's a possible outcome.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "fine crosshatching",
+    "shading": "Split values with green in the shadow",
+    "lighting": "lit signs against lamp pools",
+    "atmosphere": "Summer unease",
+    "palette": [
+      "green",
+      "gold",
+      "white",
+      "blue"
+    ],
+    "composition": [
+      "Open wide on Photo counter",
+      "Isolate calendar wheel",
+      "Close on Attic flat"
+    ],
+    "vfx_language": [
+      "Flash washes the wall",
+      "Letters align",
+      "Calendar flips",
+      "Notes echo"
+    ],
+    "signature_shapes": [
+      "fine crosshatching",
+      "glare circles",
+      "pixel rows"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Photography. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "green",
+      "gold",
+      "white",
+      "blue"
+    ],
+    "crowd_color": "blue",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "wood"
+    ],
+    "walls": [
+      "black",
+      "white",
+      "cream",
+      "navy",
+      "gray"
+    ],
+    "moods": [
+      "neon",
+      "cool",
+      "warm",
+      "gloomy"
+    ],
+    "backdrops": [
+      "alley",
+      "yard",
+      "schoolyard",
+      "suburban",
+      "city",
+      "houses"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "fine crosshatching silhouette",
+      "glare circles silhouette",
+      "pixel rows silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "photography",
+        "who": "Photography specialist",
+        "description": "green satchel with fine crosshatching on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "repair",
+        "who": "Repair specialist",
+        "description": "gold varsity with glare circles on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "planning",
+        "who": "Planning specialist",
+        "description": "white overalls with pixel rows on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "memory",
+        "who": "Memory specialist",
+        "description": "blue scarf with fine crosshatching on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "photo counter pass",
+        "looks_like": "green pass bearing a sketch of print rack",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "repair shed parcel",
+        "looks_like": "gold parcel bearing a sketch of striped sign",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "club room journal",
+        "looks_like": "white journal bearing a sketch of calendar wheel",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No lab coat inventor with persistent world line memory",
+      "Create a worker from Akihabara",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Akihabara",
+      "Tokyo",
+      "Radio Kaikan"
+    ],
+    "institutions": [
+      "Future Gadget Laboratory",
+      "SERN",
+      "local electronics store"
+    ],
+    "factions": [
+      "lab members",
+      "students",
+      "shopkeepers"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Print festival snapshots",
+      "Straighten a sign",
+      "Mark a meeting time",
+      "Recall an old tune",
+      "Inventory paper star",
+      "Sketch music box",
+      "Run errands between Photo counter and Repair shed"
+    ],
+    "environments": [
+      {
+        "id": "photo_counter",
+        "name": "Photo counter",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "black",
+        "backdrop": "alley",
+        "mood": "neon",
+        "visual_brief": "Photo counter — print rack against crowded balconies, green accents.",
+        "architecture": "crowded balconies",
+        "lighting": "lit signs",
+        "key_objects": [
+          "print rack",
+          "bench"
+        ],
+        "landmark_hint": "print rack framed by crowded balconies"
+      },
+      {
+        "id": "repair_shed",
+        "name": "Repair shed",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "white",
+        "backdrop": "yard",
+        "mood": "cool",
+        "visual_brief": "Repair shed — striped sign against prefab work bays, gold accents.",
+        "architecture": "prefab work bays",
+        "lighting": "sloping daylight",
+        "key_objects": [
+          "striped sign",
+          "service cart"
+        ],
+        "landmark_hint": "striped sign framed by prefab work bays"
+      },
+      {
+        "id": "club_room",
+        "name": "Club room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Club room — calendar wheel against wide classroom windows, white accents.",
+        "architecture": "wide classroom windows",
+        "lighting": "late sun",
+        "key_objects": [
+          "calendar wheel",
+          "desk"
+        ],
+        "landmark_hint": "calendar wheel framed by wide classroom windows"
+      },
+      {
+        "id": "station_exit",
+        "name": "Station exit",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "suburban",
+        "mood": "cool",
+        "visual_brief": "Station exit — meeting clock against covered walkway, blue accents.",
+        "architecture": "covered walkway",
+        "lighting": "morning haze",
+        "key_objects": [
+          "meeting clock",
+          "timetable"
+        ],
+        "landmark_hint": "meeting clock framed by covered walkway"
+      },
+      {
+        "id": "festival_street",
+        "name": "Festival street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Festival street — paper star against tower blocks, green accents.",
+        "architecture": "tower blocks",
+        "lighting": "wet reflections",
+        "key_objects": [
+          "paper star",
+          "road sign"
+        ],
+        "landmark_hint": "paper star framed by tower blocks"
+      },
+      {
+        "id": "attic_flat",
+        "name": "Attic flat",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Attic flat — music box against narrow alcoves, gold accents.",
+        "architecture": "narrow alcoves",
+        "lighting": "lamp pools",
+        "key_objects": [
+          "music box",
+          "folding stool"
+        ],
+        "landmark_hint": "music box framed by narrow alcoves"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Summer unease",
+    "stakes": "A broken promise seems to have never happened",
+    "humor": "A harmless mix-up involving striped sign",
+    "pacing": "Quick demonstrations, a held reaction at Festival street, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Photography"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A broken promise seems to have never happened",
+      "world_hook": "On my street, yesterday depends on which message arrived."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Recognize the window shape",
+      "world_hook": "In this club, two photographers remember different summers."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Hum the melody together",
+      "world_hook": "At our shop, an old tune means a customer is late."
+    }
+  ],
+  "threats": [
+    {
+      "id": "altered_plan",
+      "kind": "Altered plan",
+      "signature": "Altered plan at Club room — calendar wheel in foreground.",
+      "beats_normal_powers_by": "The meeting was never arranged",
+      "counter_hint": "Invite the friend again"
+    },
+    {
+      "id": "changed_street",
+      "kind": "Changed street",
+      "signature": "Changed street at Station exit — meeting clock in foreground.",
+      "beats_normal_powers_by": "A shop has another name",
+      "counter_hint": "Recognize the window shape"
+    },
+    {
+      "id": "missed_festival",
+      "kind": "Missed festival",
+      "signature": "Missed festival at Festival street — paper star in foreground.",
+      "beats_normal_powers_by": "A new schedule conflicts",
+      "counter_hint": "Make a tiny celebration"
+    },
+    {
+      "id": "faint_recollection",
+      "kind": "Faint recollection",
+      "signature": "Faint recollection at Attic flat — music box in foreground.",
+      "beats_normal_powers_by": "Details refuse to settle",
+      "counter_hint": "Hum the melody together"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "D-Mail can affect past decisions",
+      "A small change can shift world lines",
+      "Ordinary people usually remember the current history",
+      "Physical records may change too",
+      "A world line can have convergence points",
+      "No lab coat inventor with persistent world line memory"
+    ],
+    "canon_characters": [
+      "Rintaro Okabe",
+      "Okabe",
+      "Mayuri Shiina",
+      "Mayuri",
+      "Kurisu Makise",
+      "Kurisu",
+      "Itaru Hashida",
+      "Daru",
+      "Suzuha Amane",
+      "Suzuha",
+      "Faris NyanNyan",
+      "Luka Urushibara",
+      "Moeka Kiryu",
+      "Yugo Tennouji",
+      "Nae Tennouji",
+      "John Titor"
+    ],
+    "signature_moves": [
+      "Reading Steiner",
+      "PhoneWave",
+      "Operation Skuld",
+      "IBN 5100",
+      "Future Gadget 8",
+      "El Psy Kongroo"
+    ],
+    "signature_combos": [
+      "No lab coat inventor with persistent world line memory",
+      "Do not combine Reading Steiner with PhoneWave"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

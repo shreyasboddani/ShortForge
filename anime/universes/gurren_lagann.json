@@ -1,0 +1,603 @@
+{
+  "id": "gurren_lagann",
+  "title": "Gurren Lagann",
+  "aliases": [
+    "Tengen Toppa"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Gurren Lagann — www.gurren-lagann.net",
+      "url": "https://www.gurren-lagann.net/mecha/main.html",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "spiral power, Gunmen",
+    "system_kind": "supernatural",
+    "source": "Many humans live underground early on",
+    "acquisition": "Grow up underground and learn to solve problems in a village crew.",
+    "visible_signature": "Clay spins",
+    "categories": [
+      {
+        "id": "pottery",
+        "name": "Pottery",
+        "description": "Pottery in Clay pit — Turn a clay bowl",
+        "everyday_use": "Turn a clay bowl",
+        "combat_use": "Mark the path in clay",
+        "visual": "Clay spins",
+        "color": "orange"
+      },
+      {
+        "id": "farming",
+        "name": "Farming",
+        "description": "Farming in Root shed — Count root crops",
+        "everyday_use": "Count root crops",
+        "combat_use": "Recover a green sprout",
+        "visual": "Leaves shake",
+        "color": "green"
+      },
+      {
+        "id": "singing",
+        "name": "Singing",
+        "description": "Singing in Chant cave — Teach a work chant",
+        "everyday_use": "Teach a work chant",
+        "combat_use": "Wait for the familiar rhythm",
+        "visual": "Echoes ripple",
+        "color": "blue"
+      },
+      {
+        "id": "mapping",
+        "name": "Mapping",
+        "description": "Mapping in Map room — Sketch a tunnel",
+        "everyday_use": "Sketch a tunnel",
+        "combat_use": "Recognize a painted bowl",
+        "visual": "Chalk loops",
+        "color": "gold"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the pottery scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the farming scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the singing scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "Light scatters",
+      "Sunlight feels impossible",
+      "Shouts overlap",
+      "Maps disagree"
+    ],
+    "combat_logic": [
+      "Mark the path in clay",
+      "Recover a green sprout",
+      "Wait for the familiar rhythm",
+      "Recognize a painted bowl"
+    ],
+    "naming_pattern": "Use a plain nickname based on clay spins. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "Many humans live underground early on."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Surface settlements face Beastmen."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Gunmen are large machines."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "Spiral Power relates to evolution."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Determination influences Spiral expression."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "A machine requires a compatible operator."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Village rules can restrict travel."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "Ordinary workers tire."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "A drawing of the sky is not daylight."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "gunmen",
+        "term": "Gunmen",
+        "meaning": "large mechs",
+        "usage": "Gunmen? That's large mechs.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "beastmen",
+        "term": "Beastmen",
+        "meaning": "surface inhabitants",
+        "usage": "Beastmen? That's surface inhabitants.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spiral_power",
+        "term": "Spiral Power",
+        "meaning": "energy tied to evolution",
+        "usage": "Spiral Power? That's energy tied to evolution.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "surface",
+        "term": "surface",
+        "meaning": "land above ground",
+        "usage": "surface? That's land above ground.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "underground_village",
+        "term": "underground village",
+        "meaning": "a buried settlement",
+        "usage": "underground village? That's a buried settlement.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pilot",
+        "term": "pilot",
+        "meaning": "machine operator",
+        "usage": "pilot? That's machine operator.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spiral_king",
+        "term": "Spiral King",
+        "meaning": "a ruler",
+        "usage": "Spiral King? That's a ruler.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "jeeha",
+        "term": "Jeeha",
+        "meaning": "a village",
+        "usage": "Jeeha? That's a village.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "littner",
+        "term": "Littner",
+        "meaning": "a settlement",
+        "usage": "Littner? That's a settlement.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "teppelin",
+        "term": "Teppelin",
+        "meaning": "a capital",
+        "usage": "Teppelin? That's a capital.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "core_drill",
+        "term": "Core Drill",
+        "meaning": "a special artifact",
+        "usage": "Core Drill? That's a special artifact.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spiral_beings",
+        "term": "Spiral beings",
+        "meaning": "potential bearers of Spiral energy",
+        "usage": "Spiral beings? That's potential bearers of Spiral energy.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "bold wedges",
+    "shading": "Split values with orange in the shadow",
+    "lighting": "dim floor light against honey rim",
+    "atmosphere": "Dusty defiance",
+    "palette": [
+      "orange",
+      "green",
+      "blue",
+      "gold"
+    ],
+    "composition": [
+      "Open wide on Clay pit",
+      "Isolate echo bowl",
+      "Close on Open hillside"
+    ],
+    "vfx_language": [
+      "Clay spins",
+      "Leaves shake",
+      "Echoes ripple",
+      "Chalk loops"
+    ],
+    "signature_shapes": [
+      "bold wedges",
+      "spirals",
+      "toothy arches"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Visible cue for Pottery. A stylized effect.",
+    "hero_power_colors": [
+      "orange",
+      "green",
+      "blue",
+      "gold"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "red",
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "stone",
+      "wood",
+      "sand",
+      "grass"
+    ],
+    "walls": [
+      "black",
+      "brown"
+    ],
+    "moods": [
+      "gloomy",
+      "warm"
+    ],
+    "backdrops": [
+      "ruins",
+      "hills",
+      "yard",
+      "canyon"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "bold wedges silhouette",
+      "spirals silhouette",
+      "toothy arches silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "pottery",
+        "who": "Pottery specialist",
+        "description": "orange satchel with bold wedges on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "farming",
+        "who": "Farming specialist",
+        "description": "green varsity with spirals on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "singing",
+        "who": "Singing specialist",
+        "description": "blue overalls with toothy arches on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "mapping",
+        "who": "Mapping specialist",
+        "description": "gold scarf with bold wedges on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "clay pit pass",
+        "looks_like": "orange pass bearing a sketch of pot wheel",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "root shed parcel",
+        "looks_like": "green parcel bearing a sketch of bean ladder",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "chant cave journal",
+        "looks_like": "blue journal bearing a sketch of echo bowl",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No digger boy with a unique spiral key",
+      "Create a worker from underground village",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "underground village",
+      "surface",
+      "wasteland"
+    ],
+    "institutions": [
+      "village council",
+      "work crew",
+      "surface camp"
+    ],
+    "factions": [
+      "villagers",
+      "Beastmen",
+      "travelers"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Turn a clay bowl",
+      "Count root crops",
+      "Teach a work chant",
+      "Sketch a tunnel",
+      "Inventory green sprout",
+      "Sketch sun flag",
+      "Run errands between Clay pit and Root shed"
+    ],
+    "environments": [
+      {
+        "id": "clay_pit",
+        "name": "Clay pit",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Clay pit — pot wheel against jagged vaults, orange accents.",
+        "architecture": "jagged vaults",
+        "lighting": "dim floor light",
+        "key_objects": [
+          "pot wheel",
+          "ore tray"
+        ],
+        "landmark_hint": "pot wheel framed by jagged vaults"
+      },
+      {
+        "id": "root_shed",
+        "name": "Root shed",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Root shed — bean ladder against open timber barn, green accents.",
+        "architecture": "open timber barn",
+        "lighting": "golden slats",
+        "key_objects": [
+          "bean ladder",
+          "straw pile"
+        ],
+        "landmark_hint": "bean ladder framed by open timber barn"
+      },
+      {
+        "id": "chant_cave",
+        "name": "Chant cave",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Chant cave — echo bowl against jagged vaults, blue accents.",
+        "architecture": "jagged vaults",
+        "lighting": "dim floor light",
+        "key_objects": [
+          "echo bowl",
+          "ore tray"
+        ],
+        "landmark_hint": "echo bowl framed by jagged vaults"
+      },
+      {
+        "id": "map_room",
+        "name": "Map room",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "brown",
+        "backdrop": "yard",
+        "mood": "warm",
+        "visual_brief": "Map room — chalk wheel against smoke-dark rafters, gold accents.",
+        "architecture": "smoke-dark rafters",
+        "lighting": "apricot sparks",
+        "key_objects": [
+          "chalk wheel",
+          "worktable"
+        ],
+        "landmark_hint": "chalk wheel framed by smoke-dark rafters"
+      },
+      {
+        "id": "dry_ridge",
+        "name": "Dry ridge",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "brown",
+        "backdrop": "canyon",
+        "mood": "warm",
+        "visual_brief": "Dry ridge — green sprout against dry arches, orange accents.",
+        "architecture": "dry arches",
+        "lighting": "white noon",
+        "key_objects": [
+          "green sprout",
+          "stone marker"
+        ],
+        "landmark_hint": "green sprout framed by dry arches"
+      },
+      {
+        "id": "open_hillside",
+        "name": "Open hillside",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "brown",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Open hillside — sun flag against low terraces, green accents.",
+        "architecture": "low terraces",
+        "lighting": "honey rim",
+        "key_objects": [
+          "sun flag",
+          "stile"
+        ],
+        "landmark_hint": "sun flag framed by low terraces"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Dusty defiance",
+    "stakes": "A child has never seen daylight",
+    "humor": "A harmless mix-up involving bean ladder",
+    "pacing": "Quick demonstrations, a held reaction at Dry ridge, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Pottery"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A child has never seen daylight",
+      "world_hook": "In my village, the sky is a rumor."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Recover a green sprout",
+      "world_hook": "In this cave, two crews claim the same patch of sunlight."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Recognize a painted bowl",
+      "world_hook": "In my village, our oldest potter draws clouds."
+    }
+  ],
+  "threats": [
+    {
+      "id": "dust_cloud",
+      "kind": "Dust cloud",
+      "signature": "Dust cloud at Chant cave — echo bowl in foreground.",
+      "beats_normal_powers_by": "Light scatters",
+      "counter_hint": "Mark the path in clay"
+    },
+    {
+      "id": "crop_shortage",
+      "kind": "Crop shortage",
+      "signature": "Crop shortage at Map room — chalk wheel in foreground.",
+      "beats_normal_powers_by": "Sunlight feels impossible",
+      "counter_hint": "Recover a green sprout"
+    },
+    {
+      "id": "echo_chamber",
+      "kind": "Echo chamber",
+      "signature": "Echo chamber at Dry ridge — green sprout in foreground.",
+      "beats_normal_powers_by": "Shouts overlap",
+      "counter_hint": "Wait for the familiar rhythm"
+    },
+    {
+      "id": "wrong_tunnel",
+      "kind": "Wrong tunnel",
+      "signature": "Wrong tunnel at Open hillside — sun flag in foreground.",
+      "beats_normal_powers_by": "Maps disagree",
+      "counter_hint": "Recognize a painted bowl"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Many humans live underground early on",
+      "Surface settlements face Beastmen",
+      "Gunmen are large machines",
+      "Spiral Power relates to evolution",
+      "Determination influences Spiral expression",
+      "No digger boy with a unique spiral key"
+    ],
+    "canon_characters": [
+      "Simon",
+      "Kamina",
+      "Yoko Littner",
+      "Yoko",
+      "Nia Teppelin",
+      "Viral",
+      "Leeron",
+      "Rossiu",
+      "Kittan",
+      "Kinon",
+      "Kiyal",
+      "Kiyoh",
+      "Dayakka",
+      "Lordgenome",
+      "Adiane",
+      "Thymilph"
+    ],
+    "signature_moves": [
+      "Giga Drill Break",
+      "Core Drill",
+      "Lagann",
+      "Gurren",
+      "Enki",
+      "Dai-Gurren"
+    ],
+    "signature_combos": [
+      "No digger boy with a unique spiral key",
+      "Do not combine Giga Drill Break with Core Drill"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

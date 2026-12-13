@@ -1,0 +1,612 @@
+{
+  "id": "gundam_uc",
+  "title": "Mobile Suit Gundam (Universal Century)",
+  "aliases": [
+    "Universal Century"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Mobile Suit Gundam (Universal Century) — en.gundam-official.com",
+      "url": "https://en.gundam-official.com/series/mobile-suit-gundam",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "mobile suits, Newtypes",
+    "system_kind": "technology",
+    "source": "Many people live in space colonies",
+    "acquisition": "Study colony operations as a civilian apprentice.",
+    "visible_signature": "Yellow board flips",
+    "categories": [
+      {
+        "id": "transit",
+        "name": "Transit",
+        "description": "Transit in Transit ring — Check shuttle tickets",
+        "everyday_use": "Check shuttle tickets",
+        "combat_use": "Recognize the delayed family",
+        "visual": "Yellow board flips",
+        "color": "blue"
+      },
+      {
+        "id": "agriculture",
+        "name": "Agriculture",
+        "description": "Agriculture in Green cylinder — Rotate seed beds",
+        "everyday_use": "Rotate seed beds",
+        "combat_use": "Share seedlings between homes",
+        "visual": "Green leaves bend sideways",
+        "color": "white"
+      },
+      {
+        "id": "dispatch",
+        "name": "Dispatch",
+        "description": "Dispatch in Housing bureau — Call apartment numbers",
+        "everyday_use": "Call apartment numbers",
+        "combat_use": "Compare handwritten street maps",
+        "visual": "Number tiles blink",
+        "color": "orange"
+      },
+      {
+        "id": "hosting",
+        "name": "Hosting",
+        "description": "Hosting in Passenger berth — Offer travelers warm soup",
+        "everyday_use": "Offer travelers warm soup",
+        "combat_use": "Count untouched cups",
+        "visual": "Steam curls in a sphere",
+        "color": "gold"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the transit scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the agriculture scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the dispatch scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "Board lists old times",
+      "Sun lamps go dark",
+      "Two apartment blocks have matching numbers",
+      "Workers skipped dinner"
+    ],
+    "combat_logic": [
+      "Recognize the delayed family",
+      "Share seedlings between homes",
+      "Compare handwritten street maps",
+      "Count untouched cups"
+    ],
+    "naming_pattern": "Use a plain nickname based on yellow board flips. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "Many people live in space colonies."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "The setting uses Universal Century years."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Zeon fights the Earth Federation in UC 0079."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "A space habitat needs life support."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Mobile suits are machines."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Newtype sensitivity is unusual."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Human travelers need protection in vacuum."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "Travel between colonies takes time."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "Civilians cannot stroll outside in ordinary clothing."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "universal_century",
+        "term": "Universal Century",
+        "meaning": "the calendar here",
+        "usage": "Universal Century? That's the calendar here.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "space_colony",
+        "term": "space colony",
+        "meaning": "a human habitat",
+        "usage": "space colony? That's a human habitat.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "side",
+        "term": "Side",
+        "meaning": "a colony group",
+        "usage": "Side? That's a colony group.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "side_7",
+        "term": "Side 7",
+        "meaning": "a colony site",
+        "usage": "Side 7? That's a colony site.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "zeon",
+        "term": "Zeon",
+        "meaning": "a wartime power",
+        "usage": "Zeon? That's a wartime power.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "earth_federation",
+        "term": "Earth Federation",
+        "meaning": "a government",
+        "usage": "Earth Federation? That's a government.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "mobile_suit",
+        "term": "mobile suit",
+        "meaning": "a piloted machine",
+        "usage": "mobile suit? That's a piloted machine.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "newtype",
+        "term": "Newtype",
+        "meaning": "a sensitive human",
+        "usage": "Newtype? That's a sensitive human.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "normal_suit",
+        "term": "normal suit",
+        "meaning": "space clothing",
+        "usage": "normal suit? That's space clothing.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "luna_ii",
+        "term": "Luna II",
+        "meaning": "a space base",
+        "usage": "Luna II? That's a space base.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "shuttle",
+        "term": "shuttle",
+        "meaning": "a short haul craft",
+        "usage": "shuttle? That's a short haul craft.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spacenoid",
+        "term": "spacenoid",
+        "meaning": "a person born or living in space",
+        "usage": "spacenoid? That's a person born or living in space.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "broad panel lines",
+    "shading": "Split values with blue in the shadow",
+    "lighting": "silver rim against lamp pools",
+    "atmosphere": "Homesick orbital realism",
+    "palette": [
+      "blue",
+      "white",
+      "orange",
+      "gold"
+    ],
+    "composition": [
+      "Open wide on Transit ring",
+      "Isolate block model",
+      "Close on Family kitchen"
+    ],
+    "vfx_language": [
+      "Yellow board flips",
+      "Green leaves bend sideways",
+      "Number tiles blink",
+      "Steam curls in a sphere"
+    ],
+    "signature_shapes": [
+      "broad panel lines",
+      "offset circles",
+      "folded fins"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Transit. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "blue",
+      "white",
+      "orange",
+      "gold"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "tile",
+      "grass",
+      "carpet",
+      "concrete",
+      "wood"
+    ],
+    "walls": [
+      "white",
+      "green",
+      "gray",
+      "navy",
+      "black",
+      "cream"
+    ],
+    "moods": [
+      "cool",
+      "pastel",
+      "neon",
+      "warm"
+    ],
+    "backdrops": [
+      "orbit",
+      "trees",
+      "city",
+      "space",
+      "moon",
+      "houses"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "broad panel lines silhouette",
+      "offset circles silhouette",
+      "folded fins silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "transit",
+        "who": "Transit specialist",
+        "description": "blue satchel with broad panel lines on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "agriculture",
+        "who": "Agriculture specialist",
+        "description": "white varsity with offset circles on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "dispatch",
+        "who": "Dispatch specialist",
+        "description": "orange overalls with folded fins on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "hosting",
+        "who": "Hosting specialist",
+        "description": "gold scarf with broad panel lines on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "transit ring pass",
+        "looks_like": "blue pass bearing a sketch of flip board",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "green cylinder parcel",
+        "looks_like": "white parcel bearing a sketch of seed rack",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "housing bureau journal",
+        "looks_like": "orange journal bearing a sketch of block model",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No red ace and face mask",
+      "Create a worker from Side 7",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Side 7",
+      "Earth",
+      "Luna II"
+    ],
+    "institutions": [
+      "Earth Federation",
+      "Zeon",
+      "colony government"
+    ],
+    "factions": [
+      "evacuees",
+      "dock workers",
+      "transport crews"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Check shuttle tickets",
+      "Rotate seed beds",
+      "Call apartment numbers",
+      "Offer travelers warm soup",
+      "Inventory floating case",
+      "Sketch soup dispenser",
+      "Run errands between Transit ring and Green cylinder"
+    ],
+    "environments": [
+      {
+        "id": "transit_ring",
+        "name": "Transit ring",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "orbit",
+        "mood": "cool",
+        "visual_brief": "Transit ring — flip board against round airlocks, blue accents.",
+        "architecture": "round airlocks",
+        "lighting": "silver rim",
+        "key_objects": [
+          "flip board",
+          "folding seat"
+        ],
+        "landmark_hint": "flip board framed by round airlocks"
+      },
+      {
+        "id": "green_cylinder",
+        "name": "Green cylinder",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Green cylinder — seed rack against garden terraces, white accents.",
+        "architecture": "garden terraces",
+        "lighting": "leaf dapple",
+        "key_objects": [
+          "seed rack",
+          "garden bench"
+        ],
+        "landmark_hint": "seed rack framed by garden terraces"
+      },
+      {
+        "id": "housing_bureau",
+        "name": "Housing bureau",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Housing bureau — block model against straight office grids, orange accents.",
+        "architecture": "straight office grids",
+        "lighting": "flat panels",
+        "key_objects": [
+          "block model",
+          "swivel chair"
+        ],
+        "landmark_hint": "block model framed by straight office grids"
+      },
+      {
+        "id": "passenger_berth",
+        "name": "Passenger berth",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "space",
+        "mood": "neon",
+        "visual_brief": "Passenger berth — folding cot against riveted pressure ribs, gold accents.",
+        "architecture": "riveted pressure ribs",
+        "lighting": "blue panel bounce",
+        "key_objects": [
+          "folding cot",
+          "flight bench"
+        ],
+        "landmark_hint": "folding cot framed by riveted pressure ribs"
+      },
+      {
+        "id": "moon_apron",
+        "name": "Moon apron",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "black",
+        "backdrop": "moon",
+        "mood": "neon",
+        "visual_brief": "Moon apron — floating case against stepped domes, blue accents.",
+        "architecture": "stepped domes",
+        "lighting": "black sky rim",
+        "key_objects": [
+          "floating case",
+          "marker post"
+        ],
+        "landmark_hint": "floating case framed by stepped domes"
+      },
+      {
+        "id": "family_kitchen",
+        "name": "Family kitchen",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Family kitchen — soup dispenser against narrow alcoves, white accents.",
+        "architecture": "narrow alcoves",
+        "lighting": "lamp pools",
+        "key_objects": [
+          "soup dispenser",
+          "folding stool"
+        ],
+        "landmark_hint": "soup dispenser framed by narrow alcoves"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Homesick orbital realism",
+    "stakes": "A family loses its evacuation berth",
+    "humor": "A harmless mix-up involving seed rack",
+    "pacing": "Quick demonstrations, a held reaction at Moon apron, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Transit"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A family loses its evacuation berth",
+      "world_hook": "In our colony, even sunset runs on a schedule."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Share seedlings between homes",
+      "world_hook": "In our colony, the last garden gets the first sunlight."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Count untouched cups",
+      "world_hook": "In our colony, even a kid can read the sky clock."
+    }
+  ],
+  "threats": [
+    {
+      "id": "missed_shuttle",
+      "kind": "Missed shuttle",
+      "signature": "Missed shuttle at Housing bureau — block model in foreground.",
+      "beats_normal_powers_by": "Board lists old times",
+      "counter_hint": "Recognize the delayed family"
+    },
+    {
+      "id": "crop_blackout",
+      "kind": "Crop blackout",
+      "signature": "Crop blackout at Passenger berth — folding cot in foreground.",
+      "beats_normal_powers_by": "Sun lamps go dark",
+      "counter_hint": "Share seedlings between homes"
+    },
+    {
+      "id": "double_booking",
+      "kind": "Double booking",
+      "signature": "Double booking at Moon apron — floating case in foreground.",
+      "beats_normal_powers_by": "Two apartment blocks have matching numbers",
+      "counter_hint": "Compare handwritten street maps"
+    },
+    {
+      "id": "empty_table",
+      "kind": "Empty table",
+      "signature": "Empty table at Family kitchen — soup dispenser in foreground.",
+      "beats_normal_powers_by": "Workers skipped dinner",
+      "counter_hint": "Count untouched cups"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Many people live in space colonies",
+      "The setting uses Universal Century years",
+      "Zeon fights the Earth Federation in UC 0079",
+      "A space habitat needs life support",
+      "Mobile suits are machines",
+      "No red ace and face mask"
+    ],
+    "canon_characters": [
+      "Amuro Ray",
+      "Amuro",
+      "Char Aznable",
+      "Char",
+      "Sayla Mass",
+      "Sayla",
+      "Bright Noa",
+      "Mirai Yashima",
+      "Fraw Bow",
+      "Kai Shiden",
+      "Hayato Kobayashi",
+      "Lalah Sune",
+      "Garma Zabi",
+      "Dozle Zabi",
+      "Gihren Zabi",
+      "Ramba Ral"
+    ],
+    "signature_moves": [
+      "RX-78-2",
+      "White Base",
+      "Red Comet",
+      "Core Fighter",
+      "Zaku II",
+      "Guncannon"
+    ],
+    "signature_combos": [
+      "No red ace and face mask",
+      "Do not combine RX-78-2 with White Base"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

@@ -1,0 +1,607 @@
+{
+  "id": "ghost_in_the_shell",
+  "title": "Ghost in the Shell",
+  "aliases": [
+    "Stand Alone Complex"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Ghost in the Shell — theghostintheshell.jp",
+      "url": "https://theghostintheshell.jp/en/series/stand_alone_complex",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "cyberbrains, cyborgs",
+    "system_kind": "technology",
+    "source": "Cyberbrains are commonplace",
+    "acquisition": "Learn a public service role in a cyberized city.",
+    "visible_signature": "Metal flexes",
+    "categories": [
+      {
+        "id": "prosthetics",
+        "name": "Prosthetics",
+        "description": "Prosthetics in Clinic mirror — Choose a new sleeve",
+        "everyday_use": "Choose a new sleeve",
+        "combat_use": "Repeat a family gesture",
+        "visual": "Metal flexes",
+        "color": "cyan"
+      },
+      {
+        "id": "translation",
+        "name": "Translation",
+        "description": "Translation in Caption desk — Caption a family video",
+        "everyday_use": "Caption a family video",
+        "combat_use": "Ask for the original sound",
+        "visual": "Subtitles glow",
+        "color": "white"
+      },
+      {
+        "id": "archiving",
+        "name": "Archiving",
+        "description": "Archiving in Portrait flat — Sort old portraits",
+        "everyday_use": "Sort old portraits",
+        "combat_use": "Find the crooked finger pose",
+        "visual": "Faces slide",
+        "color": "blue"
+      },
+      {
+        "id": "music",
+        "name": "Music",
+        "description": "Music in Piano room — Practice piano keys",
+        "everyday_use": "Practice piano keys",
+        "combat_use": "Let a relative set the tempo",
+        "visual": "Hands mirror",
+        "color": "gold"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the prosthetics scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the translation scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the archiving scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "Familiar features are gone",
+      "A pet name is missing",
+      "Only the hands remain",
+      "The player misses a chord"
+    ],
+    "combat_logic": [
+      "Repeat a family gesture",
+      "Ask for the original sound",
+      "Find the crooked finger pose",
+      "Let a relative set the tempo"
+    ],
+    "naming_pattern": "Use a plain nickname based on metal flexes. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "Cyberbrains are commonplace."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Bodies may be largely prosthetic."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Appearance does not establish identity."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "Ghost refers to a sense of self."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Memories can be unreliable."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Artificial intelligence exists."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Section 9 is a public security unit."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "People differ in cyberization."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "The chosen continuity is Stand Alone Complex."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "cyberbrain",
+        "term": "cyberbrain",
+        "meaning": "an enhanced brain",
+        "usage": "cyberbrain? That's an enhanced brain.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ghost",
+        "term": "ghost",
+        "meaning": "a person's inner identity",
+        "usage": "ghost? That's a person's inner identity.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "prosthetic_body",
+        "term": "prosthetic body",
+        "meaning": "an artificial body",
+        "usage": "prosthetic body? That's an artificial body.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cyborg",
+        "term": "cyborg",
+        "meaning": "a person with cybernetic parts",
+        "usage": "cyborg? That's a person with cybernetic parts.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "section_9",
+        "term": "Section 9",
+        "meaning": "a public security unit",
+        "usage": "Section 9? That's a public security unit.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "niihama",
+        "term": "Niihama",
+        "meaning": "a city",
+        "usage": "Niihama? That's a city.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "ai",
+        "term": "AI",
+        "meaning": "artificial intelligence",
+        "usage": "AI? That's artificial intelligence.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "network",
+        "term": "network",
+        "meaning": "a shared digital space",
+        "usage": "network? That's a shared digital space.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "optic_camouflage",
+        "term": "optic camouflage",
+        "meaning": "visual concealment",
+        "usage": "optic camouflage? That's visual concealment.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "memory",
+        "term": "memory",
+        "meaning": "a recollection",
+        "usage": "memory? That's a recollection.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shell",
+        "term": "shell",
+        "meaning": "an outer body",
+        "usage": "shell? That's an outer body.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cyberization",
+        "term": "cyberization",
+        "meaning": "human augmentation",
+        "usage": "cyberization? That's human augmentation.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "slender seams",
+    "shading": "Split values with cyan in the shadow",
+    "lighting": "diffuse strips against glare off water",
+    "atmosphere": "Reflective near future",
+    "palette": [
+      "cyan",
+      "white",
+      "blue",
+      "gold"
+    ],
+    "composition": [
+      "Open wide on Clinic mirror",
+      "Isolate family album",
+      "Close on Ferry porch"
+    ],
+    "vfx_language": [
+      "Metal flexes",
+      "Subtitles glow",
+      "Faces slide",
+      "Hands mirror"
+    ],
+    "signature_shapes": [
+      "slender seams",
+      "rain beads",
+      "glass faces"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Prosthetics. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "cyan",
+      "white",
+      "blue",
+      "gold"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "tile",
+      "carpet",
+      "wood",
+      "stone"
+    ],
+    "walls": [
+      "gray",
+      "cream",
+      "purple",
+      "black",
+      "blue"
+    ],
+    "moods": [
+      "cool",
+      "warm",
+      "neon"
+    ],
+    "backdrops": [
+      "city",
+      "houses",
+      "neon",
+      "harbor"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "slender seams silhouette",
+      "rain beads silhouette",
+      "glass faces silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "prosthetics",
+        "who": "Prosthetics specialist",
+        "description": "cyan satchel with slender seams on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "translation",
+        "who": "Translation specialist",
+        "description": "white varsity with rain beads on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "archiving",
+        "who": "Archiving specialist",
+        "description": "blue overalls with glass faces on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "music",
+        "who": "Music specialist",
+        "description": "gold scarf with slender seams on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "clinic mirror pass",
+        "looks_like": "cyan pass bearing a sketch of sleeve rack",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "caption desk parcel",
+        "looks_like": "white parcel bearing a sketch of old monitor",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "portrait flat journal",
+        "looks_like": "blue journal bearing a sketch of family album",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No synthetic major with violet bob",
+      "Create a worker from Niihama",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Niihama",
+      "Japan",
+      "port district"
+    ],
+    "institutions": [
+      "Section 9",
+      "Public Security",
+      "city hospital"
+    ],
+    "factions": [
+      "cyborg residents",
+      "care workers",
+      "officials"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Choose a new sleeve",
+      "Caption a family video",
+      "Sort old portraits",
+      "Practice piano keys",
+      "Inventory puddle clock",
+      "Sketch glass railing",
+      "Run errands between Clinic mirror and Caption desk"
+    ],
+    "environments": [
+      {
+        "id": "clinic_mirror",
+        "name": "Clinic mirror",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Clinic mirror — sleeve rack against glazed dividers, cyan accents.",
+        "architecture": "glazed dividers",
+        "lighting": "diffuse strips",
+        "key_objects": [
+          "sleeve rack",
+          "rolling stool"
+        ],
+        "landmark_hint": "sleeve rack framed by glazed dividers"
+      },
+      {
+        "id": "caption_desk",
+        "name": "Caption desk",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Caption desk — old monitor against straight office grids, white accents.",
+        "architecture": "straight office grids",
+        "lighting": "flat panels",
+        "key_objects": [
+          "old monitor",
+          "swivel chair"
+        ],
+        "landmark_hint": "old monitor framed by straight office grids"
+      },
+      {
+        "id": "portrait_flat",
+        "name": "Portrait flat",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Portrait flat — family album against narrow alcoves, blue accents.",
+        "architecture": "narrow alcoves",
+        "lighting": "lamp pools",
+        "key_objects": [
+          "family album",
+          "folding stool"
+        ],
+        "landmark_hint": "family album framed by narrow alcoves"
+      },
+      {
+        "id": "piano_room",
+        "name": "Piano room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "purple",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Piano room — pedal stool against stepped seating, gold accents.",
+        "architecture": "stepped seating",
+        "lighting": "colored spots",
+        "key_objects": [
+          "pedal stool",
+          "platform"
+        ],
+        "landmark_hint": "pedal stool framed by stepped seating"
+      },
+      {
+        "id": "canal_overpass",
+        "name": "Canal overpass",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Canal overpass — puddle clock against sweeping elevated curve, cyan accents.",
+        "architecture": "sweeping elevated curve",
+        "lighting": "city shine",
+        "key_objects": [
+          "puddle clock",
+          "painted railing"
+        ],
+        "landmark_hint": "puddle clock framed by sweeping elevated curve"
+      },
+      {
+        "id": "ferry_porch",
+        "name": "Ferry porch",
+        "kind": "exterior",
+        "floor": "wood",
+        "walls": "blue",
+        "backdrop": "harbor",
+        "mood": "warm",
+        "visual_brief": "Ferry porch — glass railing against timber steps, white accents.",
+        "architecture": "timber steps",
+        "lighting": "glare off water",
+        "key_objects": [
+          "glass railing",
+          "broad cleat"
+        ],
+        "landmark_hint": "glass railing framed by timber steps"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Reflective near future",
+    "stakes": "A grandparent cannot recognize a loved one",
+    "humor": "A harmless mix-up involving old monitor",
+    "pacing": "Quick demonstrations, a held reaction at Canal overpass, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Prosthetics"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A grandparent cannot recognize a loved one",
+      "world_hook": "On my street, a person can come home with a different face."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Ask for the original sound",
+      "world_hook": "In this ward, two patients remember the same song."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Let a relative set the tempo",
+      "world_hook": "In my family, our piano teacher knows us by touch."
+    }
+  ],
+  "threats": [
+    {
+      "id": "changed_appearance",
+      "kind": "Changed appearance",
+      "signature": "Changed appearance at Portrait flat — family album in foreground.",
+      "beats_normal_powers_by": "Familiar features are gone",
+      "counter_hint": "Repeat a family gesture"
+    },
+    {
+      "id": "translation_error",
+      "kind": "Translation error",
+      "signature": "Translation error at Piano room — pedal stool in foreground.",
+      "beats_normal_powers_by": "A pet name is missing",
+      "counter_hint": "Ask for the original sound"
+    },
+    {
+      "id": "damaged_photo",
+      "kind": "Damaged photo",
+      "signature": "Damaged photo at Canal overpass — puddle clock in foreground.",
+      "beats_normal_powers_by": "Only the hands remain",
+      "counter_hint": "Find the crooked finger pose"
+    },
+    {
+      "id": "new_touch",
+      "kind": "New touch",
+      "signature": "New touch at Ferry porch — glass railing in foreground.",
+      "beats_normal_powers_by": "The player misses a chord",
+      "counter_hint": "Let a relative set the tempo"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Cyberbrains are commonplace",
+      "Bodies may be largely prosthetic",
+      "Appearance does not establish identity",
+      "Ghost refers to a sense of self",
+      "Memories can be unreliable",
+      "No synthetic major with violet bob"
+    ],
+    "canon_characters": [
+      "Motoko Kusanagi",
+      "Motoko",
+      "Kusanagi",
+      "Batou",
+      "Togusa",
+      "Daisuke Aramaki",
+      "Aramaki",
+      "Ishikawa",
+      "Saito",
+      "Borma",
+      "Paz",
+      "Aoi",
+      "Hideo Kuze",
+      "Kuze",
+      "Gouda",
+      "Proto"
+    ],
+    "signature_moves": [
+      "Laughing Man",
+      "Individual Eleven",
+      "Tachikoma",
+      "Project 2501",
+      "Puppet Master",
+      "Fuchikoma"
+    ],
+    "signature_combos": [
+      "No synthetic major with violet bob",
+      "Do not combine Laughing Man with Individual Eleven"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

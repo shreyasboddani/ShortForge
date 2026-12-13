@@ -1,0 +1,610 @@
+{
+  "id": "darling_franxx",
+  "title": "Darling in the Franxx",
+  "aliases": [
+    "DarliFra"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Darling in the Franxx — darli-fra.jp",
+      "url": "https://darli-fra.jp/story/?no=intro",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "Franxx pairs, klaxosaurs",
+    "system_kind": "technology",
+    "source": "Plantations move",
+    "acquisition": "Qualify through supervised team training in a mobile city.",
+    "visible_signature": "Hands meet",
+    "categories": [
+      {
+        "id": "timing",
+        "name": "Timing",
+        "description": "Timing in Practice floor — Lead a clapping drill",
+        "everyday_use": "Lead a clapping drill",
+        "combat_use": "Copy a visible hand sign",
+        "visual": "Hands meet",
+        "color": "white"
+      },
+      {
+        "id": "garden_care",
+        "name": "Garden care",
+        "description": "Garden care in Indoor garden — Water paired pots",
+        "everyday_use": "Water paired pots",
+        "combat_use": "Split the planters",
+        "visual": "Leaves uncurl",
+        "color": "blue"
+      },
+      {
+        "id": "memory",
+        "name": "Memory",
+        "description": "Memory in Record class — Remember nicknames",
+        "everyday_use": "Remember nicknames",
+        "combat_use": "Recall each nickname",
+        "visual": "Names fill a page",
+        "color": "green"
+      },
+      {
+        "id": "portraits",
+        "name": "Portraits",
+        "description": "Portraits in Squad lounge — Arrange seats",
+        "everyday_use": "Arrange seats",
+        "combat_use": "Use a reflection",
+        "visual": "Chairs slide",
+        "color": "gold"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the timing scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the garden care scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the memory scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "No one hears the last beat",
+      "One plant needs shade",
+      "Records show numbers",
+      "Photographer stands outside the frame"
+    ],
+    "combat_logic": [
+      "Copy a visible hand sign",
+      "Split the planters",
+      "Recall each nickname",
+      "Use a reflection"
+    ],
+    "naming_pattern": "Use a plain nickname based on hands meet. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "Plantations move."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Trainees use codes."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Children live separately from adults."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "Franxx normally require partners."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Compatibility matters."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Klaxosaurs threaten the cities."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Adult privileges are restricted."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "A nickname does not change a code."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "Trainees live in assigned groups."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "plantation",
+        "term": "Plantation",
+        "meaning": "a mobile city",
+        "usage": "Plantation? That's a mobile city.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "parasite",
+        "term": "parasite",
+        "meaning": "a trainee pilot",
+        "usage": "parasite? That's a trainee pilot.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "franxx",
+        "term": "Franxx",
+        "meaning": "a paired machine",
+        "usage": "Franxx? That's a paired machine.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "klaxosaur",
+        "term": "klaxosaur",
+        "meaning": "a huge threat",
+        "usage": "klaxosaur? That's a huge threat.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "code",
+        "term": "code",
+        "meaning": "a personal number",
+        "usage": "code? That's a personal number.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ape",
+        "term": "APE",
+        "meaning": "the ruling body",
+        "usage": "APE? That's the ruling body.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "garden",
+        "term": "Garden",
+        "meaning": "a training site",
+        "usage": "Garden? That's a training site.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "mistilteinn",
+        "term": "Mistilteinn",
+        "meaning": "a residence",
+        "usage": "Mistilteinn? That's a residence.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "squad",
+        "term": "squad",
+        "meaning": "a working group",
+        "usage": "squad? That's a working group.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "stamen",
+        "term": "stamen",
+        "meaning": "a pilot role",
+        "usage": "stamen? That's a pilot role.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pistil",
+        "term": "pistil",
+        "meaning": "a partner role",
+        "usage": "pistil? That's a partner role.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "magma_energy",
+        "term": "magma energy",
+        "meaning": "a city resource",
+        "usage": "magma energy? That's a city resource.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "soft curves",
+    "shading": "Split values with white in the shadow",
+    "lighting": "opal glow against blue panel bounce",
+    "atmosphere": "Sterile halls and fragile friendship",
+    "palette": [
+      "white",
+      "blue",
+      "green",
+      "gold"
+    ],
+    "composition": [
+      "Open wide on Practice floor",
+      "Isolate number board",
+      "Close on Observation deck"
+    ],
+    "vfx_language": [
+      "Hands meet",
+      "Leaves uncurl",
+      "Names fill a page",
+      "Chairs slide"
+    ],
+    "signature_shapes": [
+      "soft curves",
+      "paired seats",
+      "petal windows"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Timing. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "white",
+      "blue",
+      "green",
+      "gold"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "tile",
+      "grass",
+      "wood",
+      "concrete"
+    ],
+    "walls": [
+      "teal",
+      "green",
+      "cream",
+      "white",
+      "navy"
+    ],
+    "moods": [
+      "pastel",
+      "warm",
+      "cool",
+      "neon"
+    ],
+    "backdrops": [
+      "plaza",
+      "trees",
+      "schoolyard",
+      "houses",
+      "yard",
+      "space"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "soft curves silhouette",
+      "paired seats silhouette",
+      "petal windows silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "timing",
+        "who": "Timing specialist",
+        "description": "white satchel with soft curves on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "garden_care",
+        "who": "Garden care specialist",
+        "description": "blue varsity with paired seats on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "memory",
+        "who": "Memory specialist",
+        "description": "green overalls with petal windows on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "portraits",
+        "who": "Portraits specialist",
+        "description": "gold scarf with soft curves on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "practice floor pass",
+        "looks_like": "white pass bearing a sketch of paired mats",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "indoor garden parcel",
+        "looks_like": "blue parcel bearing a sketch of flower trough",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "record class journal",
+        "looks_like": "green journal bearing a sketch of number board",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No horned recruit paired with a failed prodigy",
+      "Create a worker from Plantation",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Plantation",
+      "Garden",
+      "Mistilteinn"
+    ],
+    "institutions": [
+      "APE",
+      "Garden",
+      "squad residence"
+    ],
+    "factions": [
+      "adults",
+      "trainees",
+      "caretakers"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Lead a clapping drill",
+      "Water paired pots",
+      "Remember nicknames",
+      "Arrange seats",
+      "Inventory silver window",
+      "Sketch twin seats",
+      "Run errands between Practice floor and Indoor garden"
+    ],
+    "environments": [
+      {
+        "id": "practice_floor",
+        "name": "Practice floor",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Practice floor — paired mats against slim beams, white accents.",
+        "architecture": "slim beams",
+        "lighting": "opal glow",
+        "key_objects": [
+          "paired mats",
+          "perforated bench"
+        ],
+        "landmark_hint": "paired mats framed by slim beams"
+      },
+      {
+        "id": "indoor_garden",
+        "name": "Indoor garden",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Indoor garden — flower trough against garden terraces, blue accents.",
+        "architecture": "garden terraces",
+        "lighting": "leaf dapple",
+        "key_objects": [
+          "flower trough",
+          "garden bench"
+        ],
+        "landmark_hint": "flower trough framed by garden terraces"
+      },
+      {
+        "id": "record_class",
+        "name": "Record class",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Record class — number board against wide classroom windows, green accents.",
+        "architecture": "wide classroom windows",
+        "lighting": "late sun",
+        "key_objects": [
+          "number board",
+          "desk"
+        ],
+        "landmark_hint": "number board framed by wide classroom windows"
+      },
+      {
+        "id": "squad_lounge",
+        "name": "Squad lounge",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Squad lounge — portrait frame against narrow alcoves, gold accents.",
+        "architecture": "narrow alcoves",
+        "lighting": "lamp pools",
+        "key_objects": [
+          "portrait frame",
+          "folding stool"
+        ],
+        "landmark_hint": "portrait frame framed by narrow alcoves"
+      },
+      {
+        "id": "residence_step",
+        "name": "Residence step",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "white",
+        "backdrop": "yard",
+        "mood": "cool",
+        "visual_brief": "Residence step — silver window against prefab work bays, white accents.",
+        "architecture": "prefab work bays",
+        "lighting": "sloping daylight",
+        "key_objects": [
+          "silver window",
+          "service cart"
+        ],
+        "landmark_hint": "silver window framed by prefab work bays"
+      },
+      {
+        "id": "observation_deck",
+        "name": "Observation deck",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "space",
+        "mood": "neon",
+        "visual_brief": "Observation deck — twin seats against riveted pressure ribs, blue accents.",
+        "architecture": "riveted pressure ribs",
+        "lighting": "blue panel bounce",
+        "key_objects": [
+          "twin seats",
+          "flight bench"
+        ],
+        "landmark_hint": "twin seats framed by riveted pressure ribs"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Sterile halls and fragile friendship",
+    "stakes": "A recruit is left out of the partner photo",
+    "humor": "A harmless mix-up involving flower trough",
+    "pacing": "Quick demonstrations, a held reaction at Residence step, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Timing"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A recruit is left out of the partner photo",
+      "world_hook": "In our city, every recruit gets a number before a name."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Split the planters",
+      "world_hook": "In our squad, rivals share a practice mat."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Use a reflection",
+      "world_hook": "In our city, the caretaker keeps every class photo."
+    }
+  ],
+  "threats": [
+    {
+      "id": "broken_rhythm",
+      "kind": "Broken rhythm",
+      "signature": "Broken rhythm at Record class — number board in foreground.",
+      "beats_normal_powers_by": "No one hears the last beat",
+      "counter_hint": "Copy a visible hand sign"
+    },
+    {
+      "id": "wilted_pair",
+      "kind": "Wilted pair",
+      "signature": "Wilted pair at Squad lounge — portrait frame in foreground.",
+      "beats_normal_powers_by": "One plant needs shade",
+      "counter_hint": "Split the planters"
+    },
+    {
+      "id": "blank_roster",
+      "kind": "Blank roster",
+      "signature": "Blank roster at Residence step — silver window in foreground.",
+      "beats_normal_powers_by": "Records show numbers",
+      "counter_hint": "Recall each nickname"
+    },
+    {
+      "id": "missing_face",
+      "kind": "Missing face",
+      "signature": "Missing face at Observation deck — twin seats in foreground.",
+      "beats_normal_powers_by": "Photographer stands outside the frame",
+      "counter_hint": "Use a reflection"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Plantations move",
+      "Trainees use codes",
+      "Children live separately from adults",
+      "Franxx normally require partners",
+      "Compatibility matters",
+      "No horned recruit paired with a failed prodigy"
+    ],
+    "canon_characters": [
+      "Hiro",
+      "Zero Two",
+      "Ichigo",
+      "Goro",
+      "Ikuno",
+      "Mitsuru",
+      "Zorome",
+      "Miku",
+      "Kokoro",
+      "Futoshi",
+      "Nana",
+      "Hachi",
+      "Dr Franxx",
+      "Klaxosaur Princess",
+      "Code 002",
+      "Code 016"
+    ],
+    "signature_moves": [
+      "Strelizia",
+      "Delphinium",
+      "Argentea",
+      "Chlorophytum",
+      "Genista",
+      "Star Entity"
+    ],
+    "signature_combos": [
+      "No horned recruit paired with a failed prodigy",
+      "Do not combine Strelizia with Delphinium"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

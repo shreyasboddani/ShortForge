@@ -1,0 +1,607 @@
+{
+  "id": "cyberpunk_edgerunners",
+  "title": "Cyberpunk: Edgerunners",
+  "aliases": [
+    "Edgerunners"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Cyberpunk: Edgerunners — www.cyberpunk.net",
+      "url": "https://www.cyberpunk.net/en/edgerunners",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "cyberware, cyberpsychosis",
+    "system_kind": "technology",
+    "source": "Cyberware alters bodies",
+    "acquisition": "Work in a neighborhood studio with commonplace cyberware.",
+    "visible_signature": "Edges pulse",
+    "categories": [
+      {
+        "id": "optics",
+        "name": "Optics",
+        "description": "Optics in Sign shop — Sort paint colors",
+        "everyday_use": "Sort paint colors",
+        "combat_use": "Read texture by touch",
+        "visual": "Edges pulse",
+        "color": "yellow"
+      },
+      {
+        "id": "sound",
+        "name": "Sound",
+        "description": "Sound in Roof show — Balance a street concert",
+        "everyday_use": "Balance a street concert",
+        "combat_use": "Pass a rhythm along the railing",
+        "visual": "Levels bounce",
+        "color": "cyan"
+      },
+      {
+        "id": "mural_work",
+        "name": "Mural work",
+        "description": "Mural work in Apartment wall — Trace old handprints",
+        "everyday_use": "Trace old handprints",
+        "combat_use": "Carry the painting on fabric",
+        "visual": "Yellow palm appears",
+        "color": "pink"
+      },
+      {
+        "id": "dispatch",
+        "name": "Dispatch",
+        "description": "Dispatch in Delivery desk — Send delivery notices",
+        "everyday_use": "Send delivery notices",
+        "combat_use": "Display the finished artwork in a window",
+        "visual": "Windows glow",
+        "color": "green"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the optics scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the sound scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the mural work scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "Colors run together",
+      "The block cannot hear the show",
+      "The wall belongs to a corporation",
+      "No one receives a message"
+    ],
+    "combat_logic": [
+      "Read texture by touch",
+      "Pass a rhythm along the railing",
+      "Carry the painting on fabric",
+      "Display the finished artwork in a window"
+    ],
+    "naming_pattern": "Use a plain nickname based on edges pulse. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "Cyberware alters bodies."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Chrome costs money."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Implants have limits."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "Night City is divided by wealth."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Corporations hold immense power."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Edgerunners work outside conventional careers."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "An upgrade cannot buy loyalty."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "Cyberpsychosis is a serious risk."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "Ordinary people still work for rent."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "night_city",
+        "term": "Night City",
+        "meaning": "a corporate metropolis",
+        "usage": "Night City? That's a corporate metropolis.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "chrome",
+        "term": "chrome",
+        "meaning": "cyberware",
+        "usage": "chrome? That's cyberware.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "eddies",
+        "term": "eddies",
+        "meaning": "money",
+        "usage": "eddies? That's money.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "choom",
+        "term": "choom",
+        "meaning": "a friend",
+        "usage": "choom? That's a friend.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "corpo",
+        "term": "corpo",
+        "meaning": "a corporate employee",
+        "usage": "corpo? That's a corporate employee.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "edgerunner",
+        "term": "edgerunner",
+        "meaning": "an independent operator",
+        "usage": "edgerunner? That's an independent operator.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ripperdoc",
+        "term": "ripperdoc",
+        "meaning": "a specialist clinician",
+        "usage": "ripperdoc? That's a specialist clinician.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "braindance",
+        "term": "braindance",
+        "meaning": "a recorded experience",
+        "usage": "braindance? That's a recorded experience.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fixer",
+        "term": "fixer",
+        "meaning": "a job broker",
+        "usage": "fixer? That's a job broker.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gig",
+        "term": "gig",
+        "meaning": "a short job",
+        "usage": "gig? That's a short job.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "arasaka",
+        "term": "Arasaka",
+        "meaning": "a corporation",
+        "usage": "Arasaka? That's a corporation.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "cyberpsychosis",
+        "term": "cyberpsychosis",
+        "meaning": "a fictional disorder",
+        "usage": "cyberpsychosis? That's a fictional disorder.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "jagged outlines",
+    "shading": "Split values with yellow in the shadow",
+    "lighting": "lit signs against lamp pools",
+    "atmosphere": "Neon working class anxiety",
+    "palette": [
+      "yellow",
+      "cyan",
+      "pink",
+      "green"
+    ],
+    "composition": [
+      "Open wide on Sign shop",
+      "Isolate handprint banner",
+      "Close on Rented room"
+    ],
+    "vfx_language": [
+      "Edges pulse",
+      "Levels bounce",
+      "Yellow palm appears",
+      "Windows glow"
+    ],
+    "signature_shapes": [
+      "jagged outlines",
+      "stacked signs",
+      "bright seams"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Optics. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "yellow",
+      "cyan",
+      "pink",
+      "green"
+    ],
+    "crowd_color": "green",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "street",
+      "wood",
+      "carpet",
+      "stone"
+    ],
+    "walls": [
+      "black",
+      "purple",
+      "gray",
+      "cream"
+    ],
+    "moods": [
+      "neon",
+      "gloomy",
+      "cool",
+      "warm"
+    ],
+    "backdrops": [
+      "alley",
+      "neon",
+      "city",
+      "houses"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "jagged outlines silhouette",
+      "stacked signs silhouette",
+      "bright seams silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "optics",
+        "who": "Optics specialist",
+        "description": "yellow satchel with jagged outlines on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "sound",
+        "who": "Sound specialist",
+        "description": "cyan varsity with stacked signs on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "mural_work",
+        "who": "Mural work specialist",
+        "description": "pink overalls with bright seams on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "dispatch",
+        "who": "Dispatch specialist",
+        "description": "green scarf with jagged outlines on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "sign shop pass",
+        "looks_like": "yellow pass bearing a sketch of paint fan",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "roof show parcel",
+        "looks_like": "cyan parcel bearing a sketch of speaker stack",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "apartment wall journal",
+        "looks_like": "pink journal bearing a sketch of handprint banner",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No yellow jacket and time distortion",
+      "Create a worker from Night City",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Night City",
+      "Watson",
+      "Santo Domingo"
+    ],
+    "institutions": [
+      "Arasaka Academy",
+      "city clinic",
+      "transit company"
+    ],
+    "factions": [
+      "corpos",
+      "street artists",
+      "edgerunners"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Sort paint colors",
+      "Balance a street concert",
+      "Trace old handprints",
+      "Send delivery notices",
+      "Inventory wide screen",
+      "Sketch fabric mural",
+      "Run errands between Sign shop and Roof show"
+    ],
+    "environments": [
+      {
+        "id": "sign_shop",
+        "name": "Sign shop",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "black",
+        "backdrop": "alley",
+        "mood": "neon",
+        "visual_brief": "Sign shop — paint fan against crowded balconies, yellow accents.",
+        "architecture": "crowded balconies",
+        "lighting": "lit signs",
+        "key_objects": [
+          "paint fan",
+          "bench"
+        ],
+        "landmark_hint": "paint fan framed by crowded balconies"
+      },
+      {
+        "id": "roof_show",
+        "name": "Roof show",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "purple",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Roof show — speaker stack against stepped seating, cyan accents.",
+        "architecture": "stepped seating",
+        "lighting": "colored spots",
+        "key_objects": [
+          "speaker stack",
+          "platform"
+        ],
+        "landmark_hint": "speaker stack framed by stepped seating"
+      },
+      {
+        "id": "apartment_wall",
+        "name": "Apartment wall",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Apartment wall — handprint banner against tower blocks, pink accents.",
+        "architecture": "tower blocks",
+        "lighting": "wet reflections",
+        "key_objects": [
+          "handprint banner",
+          "road sign"
+        ],
+        "landmark_hint": "handprint banner framed by tower blocks"
+      },
+      {
+        "id": "delivery_desk",
+        "name": "Delivery desk",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Delivery desk — parcel tower against straight office grids, green accents.",
+        "architecture": "straight office grids",
+        "lighting": "flat panels",
+        "key_objects": [
+          "parcel tower",
+          "swivel chair"
+        ],
+        "landmark_hint": "parcel tower framed by straight office grids"
+      },
+      {
+        "id": "neon_bridge",
+        "name": "Neon bridge",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Neon bridge — wide screen against sweeping elevated curve, yellow accents.",
+        "architecture": "sweeping elevated curve",
+        "lighting": "city shine",
+        "key_objects": [
+          "wide screen",
+          "painted railing"
+        ],
+        "landmark_hint": "wide screen framed by sweeping elevated curve"
+      },
+      {
+        "id": "rented_room",
+        "name": "Rented room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Rented room — fabric mural against narrow alcoves, cyan accents.",
+        "architecture": "narrow alcoves",
+        "lighting": "lamp pools",
+        "key_objects": [
+          "fabric mural",
+          "folding stool"
+        ],
+        "landmark_hint": "fabric mural framed by narrow alcoves"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Neon working class anxiety",
+    "stakes": "A friend cannot afford to keep making art",
+    "humor": "A harmless mix-up involving speaker stack",
+    "pacing": "Quick demonstrations, a held reaction at Neon bridge, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Optics"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A friend cannot afford to keep making art",
+      "world_hook": "In my building, even your eyes come with a bill."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Pass a rhythm along the railing",
+      "world_hook": "On this street, two artists rent the same wall."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Display the finished artwork in a window",
+      "world_hook": "In my building, the oldest artist works without chrome."
+    }
+  ],
+  "threats": [
+    {
+      "id": "visual_fatigue",
+      "kind": "Visual fatigue",
+      "signature": "Visual fatigue at Apartment wall — handprint banner in foreground.",
+      "beats_normal_powers_by": "Colors run together",
+      "counter_hint": "Read texture by touch"
+    },
+    {
+      "id": "dead_speakers",
+      "kind": "Dead speakers",
+      "signature": "Dead speakers at Delivery desk — parcel tower in foreground.",
+      "beats_normal_powers_by": "The block cannot hear the show",
+      "counter_hint": "Pass a rhythm along the railing"
+    },
+    {
+      "id": "rent_hike",
+      "kind": "Rent hike",
+      "signature": "Rent hike at Neon bridge — wide screen in foreground.",
+      "beats_normal_powers_by": "The wall belongs to a corporation",
+      "counter_hint": "Carry the painting on fabric"
+    },
+    {
+      "id": "canceled_service",
+      "kind": "Canceled service",
+      "signature": "Canceled service at Rented room — fabric mural in foreground.",
+      "beats_normal_powers_by": "No one receives a message",
+      "counter_hint": "Display the finished artwork in a window"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Cyberware alters bodies",
+      "Chrome costs money",
+      "Implants have limits",
+      "Night City is divided by wealth",
+      "Corporations hold immense power",
+      "No yellow jacket and time distortion"
+    ],
+    "canon_characters": [
+      "David Martinez",
+      "David",
+      "Lucy Kushinada",
+      "Lucy",
+      "Maine",
+      "Dorio",
+      "Rebecca",
+      "Pilar",
+      "Kiwi",
+      "Falco",
+      "Gloria Martinez",
+      "Gloria",
+      "Faraday",
+      "Adam Smasher",
+      "Sasha Yakovleva",
+      "Doc"
+    ],
+    "signature_moves": [
+      "Sandevistan",
+      "Cyberskeleton",
+      "Arasaka Tower",
+      "Trauma Team",
+      "MaxTac",
+      "Relic chip"
+    ],
+    "signature_combos": [
+      "No yellow jacket and time distortion",
+      "Do not combine Sandevistan with Cyberskeleton"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

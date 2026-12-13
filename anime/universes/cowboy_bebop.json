@@ -1,0 +1,610 @@
+{
+  "id": "cowboy_bebop",
+  "title": "Cowboy Bebop",
+  "aliases": [
+    "Kaubōi Bibappu"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Cowboy Bebop — www.cowboy-bebop.net",
+      "url": "https://www.cowboy-bebop.net/world/",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "bounty hunting, gates",
+    "system_kind": "technology",
+    "source": "The story stays in the solar system",
+    "acquisition": "Take a civilian spaceport job to pay for the next passage.",
+    "visible_signature": "Steam rises",
+    "categories": [
+      {
+        "id": "cooking",
+        "name": "Cooking",
+        "description": "Cooking in Ferry galley — Divide leftover noodles",
+        "everyday_use": "Divide leftover noodles",
+        "combat_use": "Share the last bowl",
+        "visual": "Steam rises",
+        "color": "gold"
+      },
+      {
+        "id": "ticketing",
+        "name": "Ticketing",
+        "description": "Ticketing in Transit desk — Count transfer slips",
+        "everyday_use": "Count transfer slips",
+        "combat_use": "Find the station clerk",
+        "visual": "Paper curls",
+        "color": "blue"
+      },
+      {
+        "id": "broadcasting",
+        "name": "Broadcasting",
+        "description": "Broadcasting in News booth — Read the morning bulletin",
+        "everyday_use": "Read the morning bulletin",
+        "combat_use": "Listen for a live announcement",
+        "visual": "Screen blinks",
+        "color": "orange"
+      },
+      {
+        "id": "busking",
+        "name": "Busking",
+        "description": "Busking in Jazz walk — Play a station tune",
+        "everyday_use": "Play a station tune",
+        "combat_use": "Play a remembered lullaby",
+        "visual": "Coins bounce",
+        "color": "white"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the cooking scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the ticketing scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the broadcasting scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "No bounty paid",
+      "Passes expired",
+      "News repeats yesterday",
+      "No fare for home"
+    ],
+    "combat_logic": [
+      "Share the last bowl",
+      "Find the station clerk",
+      "Listen for a live announcement",
+      "Play a remembered lullaby"
+    ],
+    "naming_pattern": "Use a plain nickname based on steam rises. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "The story stays in the solar system."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Humans live on multiple worlds."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Astral gates connect travel routes."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "Cowboys seek bounties."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "A posted bounty is not cash in hand."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Ships need upkeep."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Earth suffers falling debris."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "Mars has inhabited cities."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "Meals cost money."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "cowboy",
+        "term": "cowboy",
+        "meaning": "a bounty hunter",
+        "usage": "cowboy? That's a bounty hunter.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "woolong",
+        "term": "woolong",
+        "meaning": "everyday currency",
+        "usage": "woolong? That's everyday currency.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hyperspace_gate",
+        "term": "hyperspace gate",
+        "meaning": "a travel link",
+        "usage": "hyperspace gate? That's a travel link.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "issp",
+        "term": "ISSP",
+        "meaning": "solar police",
+        "usage": "ISSP? That's solar police.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "mars",
+        "term": "Mars",
+        "meaning": "a settled planet",
+        "usage": "Mars? That's a settled planet.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "ganymede",
+        "term": "Ganymede",
+        "meaning": "an inhabited moon",
+        "usage": "Ganymede? That's an inhabited moon.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "earth",
+        "term": "Earth",
+        "meaning": "a damaged home world",
+        "usage": "Earth? That's a damaged home world.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "bounty",
+        "term": "bounty",
+        "meaning": "a posted reward",
+        "usage": "bounty? That's a posted reward.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spaceship",
+        "term": "spaceship",
+        "meaning": "a travel vessel",
+        "usage": "spaceship? That's a travel vessel.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gate_fee",
+        "term": "gate fee",
+        "meaning": "a transit charge",
+        "usage": "gate fee? That's a transit charge.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "big_shot",
+        "term": "Big Shot",
+        "meaning": "a bounty program",
+        "usage": "Big Shot? That's a bounty program.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "venus",
+        "term": "Venus",
+        "meaning": "a settled planet",
+        "usage": "Venus? That's a settled planet.",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "thick silhouettes",
+    "shading": "Split values with gold in the shadow",
+    "lighting": "silver rim against lamp pools",
+    "atmosphere": "Jazz and threadbare hope",
+    "palette": [
+      "gold",
+      "blue",
+      "orange",
+      "white"
+    ],
+    "composition": [
+      "Open wide on Ferry galley",
+      "Isolate tiny television",
+      "Close on Crew cabin"
+    ],
+    "vfx_language": [
+      "Steam rises",
+      "Paper curls",
+      "Screen blinks",
+      "Coins bounce"
+    ],
+    "signature_shapes": [
+      "thick silhouettes",
+      "scuffed circles",
+      "window slats"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Cooking. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "gold",
+      "blue",
+      "orange",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "tile",
+      "concrete",
+      "carpet",
+      "street",
+      "wood"
+    ],
+    "walls": [
+      "white",
+      "navy",
+      "gray",
+      "black",
+      "cream"
+    ],
+    "moods": [
+      "cool",
+      "neon",
+      "warm"
+    ],
+    "backdrops": [
+      "orbit",
+      "space",
+      "city",
+      "alley",
+      "moon",
+      "houses"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "thick silhouettes silhouette",
+      "scuffed circles silhouette",
+      "window slats silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "cooking",
+        "who": "Cooking specialist",
+        "description": "gold satchel with thick silhouettes on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "ticketing",
+        "who": "Ticketing specialist",
+        "description": "blue varsity with scuffed circles on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "broadcasting",
+        "who": "Broadcasting specialist",
+        "description": "orange overalls with window slats on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "busking",
+        "who": "Busking specialist",
+        "description": "white scarf with thick silhouettes on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "ferry galley pass",
+        "looks_like": "gold pass bearing a sketch of noodle boiler",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "transit desk parcel",
+        "looks_like": "blue parcel bearing a sketch of ticket reel",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "news booth journal",
+        "looks_like": "orange journal bearing a sketch of tiny television",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No lanky blue suited cowboy with a lost love",
+      "Create a worker from Mars",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Mars",
+      "Ganymede",
+      "Earth"
+    ],
+    "institutions": [
+      "ISSP",
+      "gate authority",
+      "spaceport office"
+    ],
+    "factions": [
+      "cowboys",
+      "porters",
+      "passengers"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Divide leftover noodles",
+      "Count transfer slips",
+      "Read the morning bulletin",
+      "Play a station tune",
+      "Inventory battered suitcase",
+      "Sketch empty cupboards",
+      "Run errands between Ferry galley and Transit desk"
+    ],
+    "environments": [
+      {
+        "id": "ferry_galley",
+        "name": "Ferry galley",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "orbit",
+        "mood": "cool",
+        "visual_brief": "Ferry galley — noodle boiler against round airlocks, gold accents.",
+        "architecture": "round airlocks",
+        "lighting": "silver rim",
+        "key_objects": [
+          "noodle boiler",
+          "folding seat"
+        ],
+        "landmark_hint": "noodle boiler framed by round airlocks"
+      },
+      {
+        "id": "transit_desk",
+        "name": "Transit desk",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "space",
+        "mood": "neon",
+        "visual_brief": "Transit desk — ticket reel against riveted pressure ribs, blue accents.",
+        "architecture": "riveted pressure ribs",
+        "lighting": "blue panel bounce",
+        "key_objects": [
+          "ticket reel",
+          "flight bench"
+        ],
+        "landmark_hint": "ticket reel framed by riveted pressure ribs"
+      },
+      {
+        "id": "news_booth",
+        "name": "News booth",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "News booth — tiny television against straight office grids, orange accents.",
+        "architecture": "straight office grids",
+        "lighting": "flat panels",
+        "key_objects": [
+          "tiny television",
+          "swivel chair"
+        ],
+        "landmark_hint": "tiny television framed by straight office grids"
+      },
+      {
+        "id": "jazz_walk",
+        "name": "Jazz walk",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "black",
+        "backdrop": "alley",
+        "mood": "neon",
+        "visual_brief": "Jazz walk — piano bench against crowded balconies, white accents.",
+        "architecture": "crowded balconies",
+        "lighting": "lit signs",
+        "key_objects": [
+          "piano bench",
+          "bench"
+        ],
+        "landmark_hint": "piano bench framed by crowded balconies"
+      },
+      {
+        "id": "outbound_pier",
+        "name": "Outbound pier",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "black",
+        "backdrop": "moon",
+        "mood": "neon",
+        "visual_brief": "Outbound pier — battered suitcase against stepped domes, gold accents.",
+        "architecture": "stepped domes",
+        "lighting": "black sky rim",
+        "key_objects": [
+          "battered suitcase",
+          "marker post"
+        ],
+        "landmark_hint": "battered suitcase framed by stepped domes"
+      },
+      {
+        "id": "crew_cabin",
+        "name": "Crew cabin",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Crew cabin — empty cupboards against narrow alcoves, blue accents.",
+        "architecture": "narrow alcoves",
+        "lighting": "lamp pools",
+        "key_objects": [
+          "empty cupboards",
+          "folding stool"
+        ],
+        "landmark_hint": "empty cupboards framed by narrow alcoves"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Jazz and threadbare hope",
+    "stakes": "A crew must choose between fare money and a reunion",
+    "humor": "A harmless mix-up involving ticket reel",
+    "pacing": "Quick demonstrations, a held reaction at Outbound pier, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Cooking"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A crew must choose between fare money and a reunion",
+      "world_hook": "At our station, a bounty pays for breakfast or nothing."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Find the station clerk",
+      "world_hook": "On this moon, even our musicians race for gate money."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Play a remembered lullaby",
+      "world_hook": "In this diner, the cook saves a meal for everyone."
+    }
+  ],
+  "threats": [
+    {
+      "id": "empty_galley",
+      "kind": "Empty galley",
+      "signature": "Empty galley at News booth — tiny television in foreground.",
+      "beats_normal_powers_by": "No bounty paid",
+      "counter_hint": "Share the last bowl"
+    },
+    {
+      "id": "late_arrival",
+      "kind": "Late arrival",
+      "signature": "Late arrival at Jazz walk — piano bench in foreground.",
+      "beats_normal_powers_by": "Passes expired",
+      "counter_hint": "Find the station clerk"
+    },
+    {
+      "id": "old_bulletin",
+      "kind": "Old bulletin",
+      "signature": "Old bulletin at Outbound pier — battered suitcase in foreground.",
+      "beats_normal_powers_by": "News repeats yesterday",
+      "counter_hint": "Listen for a live announcement"
+    },
+    {
+      "id": "lost_traveler",
+      "kind": "Lost traveler",
+      "signature": "Lost traveler at Crew cabin — empty cupboards in foreground.",
+      "beats_normal_powers_by": "No fare for home",
+      "counter_hint": "Play a remembered lullaby"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "The story stays in the solar system",
+      "Humans live on multiple worlds",
+      "Astral gates connect travel routes",
+      "Cowboys seek bounties",
+      "A posted bounty is not cash in hand",
+      "No lanky blue suited cowboy with a lost love"
+    ],
+    "canon_characters": [
+      "Spike Spiegel",
+      "Spike",
+      "Jet Black",
+      "Faye Valentine",
+      "Faye",
+      "Edward Wong",
+      "Ed Wong",
+      "Ein",
+      "Vicious",
+      "Julia",
+      "Gren",
+      "Annie",
+      "Lin",
+      "Shin",
+      "Vincent Volaju",
+      "Elektra Ovirowa"
+    ],
+    "signature_moves": [
+      "Swordfish II",
+      "Red Tail",
+      "Hammerhead",
+      "Bebop",
+      "Red Dragon Syndicate",
+      "Big Shot"
+    ],
+    "signature_combos": [
+      "No lanky blue suited cowboy with a lost love",
+      "Do not combine Swordfish II with Red Tail"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

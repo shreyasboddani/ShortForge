@@ -1,0 +1,609 @@
+{
+  "id": "code_geass",
+  "title": "Code Geass",
+  "aliases": [
+    "Lelouch of the Rebellion"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Code Geass — geass.jp",
+      "url": "https://geass.jp/first/story_01.html",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "Geass, Knightmare Frames",
+    "system_kind": "supernatural",
+    "source": "Japan is called Area 11 under occupation",
+    "acquisition": "Attend an academy or work in an occupied district.",
+    "visible_signature": "Ink darkens",
+    "categories": [
+      {
+        "id": "archive",
+        "name": "Archive",
+        "description": "Archive in Post room — Sort letters",
+        "everyday_use": "Sort letters",
+        "combat_use": "Read an old postmark",
+        "visual": "Ink darkens",
+        "color": "gold"
+      },
+      {
+        "id": "drama",
+        "name": "Drama",
+        "description": "Drama in Drama stage — Rehearse a play",
+        "everyday_use": "Rehearse a play",
+        "combat_use": "Use a painted route",
+        "visual": "Curtain lifts",
+        "color": "blue"
+      },
+      {
+        "id": "art",
+        "name": "Art",
+        "description": "Art in Art class — Paint an old skyline",
+        "everyday_use": "Paint an old skyline",
+        "combat_use": "Recognize a distinctive roof",
+        "visual": "Blue roofs appear",
+        "color": "violet"
+      },
+      {
+        "id": "delivery",
+        "name": "Delivery",
+        "description": "Delivery in Old quarter — Carry school mail",
+        "everyday_use": "Carry school mail",
+        "combat_use": "Find the sender's class",
+        "visual": "Envelopes spill",
+        "color": "white"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the archive scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the drama scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the art scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "Official maps differ",
+      "Invitations show old names",
+      "Names vanish in paint",
+      "Recipient moved"
+    ],
+    "combat_logic": [
+      "Read an old postmark",
+      "Use a painted route",
+      "Recognize a distinctive roof",
+      "Find the sender's class"
+    ],
+    "naming_pattern": "Use a plain nickname based on ink darkens. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "Japan is called Area 11 under occupation."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Britannia governs the settlement."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Residents face unequal treatment."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "Geass varies between holders."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "A contract can grant Geass."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Ordinary students lack Geass."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Knightmare Frames are machines."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "An academy title is no noble rank."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "An identity can be concealed socially."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "area_11",
+        "term": "Area 11",
+        "meaning": "occupied Japan",
+        "usage": "Area 11? That's occupied Japan.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "britannia",
+        "term": "Britannia",
+        "meaning": "the empire",
+        "usage": "Britannia? That's the empire.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "eleven",
+        "term": "Eleven",
+        "meaning": "an imposed label",
+        "usage": "Eleven? That's an imposed label.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "geass",
+        "term": "Geass",
+        "meaning": "a supernatural gift",
+        "usage": "Geass? That's a supernatural gift.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "contract",
+        "term": "contract",
+        "meaning": "a special pact",
+        "usage": "contract? That's a special pact.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "settlement",
+        "term": "settlement",
+        "meaning": "a controlled city area",
+        "usage": "settlement? That's a controlled city area.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ashford_academy",
+        "term": "Ashford Academy",
+        "meaning": "a school",
+        "usage": "Ashford Academy? That's a school.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "student_council",
+        "term": "student council",
+        "meaning": "campus representatives",
+        "usage": "student council? That's campus representatives.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "knightmare_frame",
+        "term": "Knightmare Frame",
+        "meaning": "a piloted machine",
+        "usage": "Knightmare Frame? That's a piloted machine.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sakuradite",
+        "term": "Sakuradite",
+        "meaning": "a mineral resource",
+        "usage": "Sakuradite? That's a mineral resource.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "viceroy",
+        "term": "viceroy",
+        "meaning": "imperial administrator",
+        "usage": "viceroy? That's imperial administrator.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shinjuku",
+        "term": "Shinjuku",
+        "meaning": "a district",
+        "usage": "Shinjuku? That's a district.",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "fine diagonals",
+    "shading": "Split values with gold in the shadow",
+    "lighting": "flat panels against hard sidelight",
+    "atmosphere": "Courtly double meanings",
+    "palette": [
+      "gold",
+      "blue",
+      "violet",
+      "white"
+    ],
+    "composition": [
+      "Open wide on Post room",
+      "Isolate easel",
+      "Close on School entrance"
+    ],
+    "vfx_language": [
+      "Ink darkens",
+      "Curtain lifts",
+      "Blue roofs appear",
+      "Envelopes spill"
+    ],
+    "signature_shapes": [
+      "fine diagonals",
+      "checker tiles",
+      "high collars"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Archive. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "gold",
+      "blue",
+      "violet",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "carpet",
+      "wood",
+      "street",
+      "stone"
+    ],
+    "walls": [
+      "gray",
+      "purple",
+      "cream",
+      "black",
+      "orange"
+    ],
+    "moods": [
+      "cool",
+      "neon",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "neon",
+      "schoolyard",
+      "alley",
+      "plaza",
+      "walls"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "fine diagonals silhouette",
+      "checker tiles silhouette",
+      "high collars silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "archive",
+        "who": "Archive specialist",
+        "description": "gold satchel with fine diagonals on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "drama",
+        "who": "Drama specialist",
+        "description": "blue varsity with checker tiles on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "art",
+        "who": "Art specialist",
+        "description": "violet overalls with high collars on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "delivery",
+        "who": "Delivery specialist",
+        "description": "white scarf with fine diagonals on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "post room pass",
+        "looks_like": "gold pass bearing a sketch of stamp tray",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "drama stage parcel",
+        "looks_like": "blue parcel bearing a sketch of velvet curtain",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "art class journal",
+        "looks_like": "violet journal bearing a sketch of easel",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No masked royal student with absolute command",
+      "Create a worker from Area 11",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Area 11",
+      "Tokyo Settlement",
+      "Shinjuku"
+    ],
+    "institutions": [
+      "Britannian administration",
+      "Ashford Academy",
+      "student council"
+    ],
+    "factions": [
+      "Britannians",
+      "Elevens",
+      "residents"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Sort letters",
+      "Rehearse a play",
+      "Paint an old skyline",
+      "Carry school mail",
+      "Inventory rose stand",
+      "Sketch mailbox",
+      "Run errands between Post room and Drama stage"
+    ],
+    "environments": [
+      {
+        "id": "post_room",
+        "name": "Post room",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Post room — stamp tray against straight office grids, gold accents.",
+        "architecture": "straight office grids",
+        "lighting": "flat panels",
+        "key_objects": [
+          "stamp tray",
+          "swivel chair"
+        ],
+        "landmark_hint": "stamp tray framed by straight office grids"
+      },
+      {
+        "id": "drama_stage",
+        "name": "Drama stage",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "purple",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Drama stage — velvet curtain against stepped seating, blue accents.",
+        "architecture": "stepped seating",
+        "lighting": "colored spots",
+        "key_objects": [
+          "velvet curtain",
+          "platform"
+        ],
+        "landmark_hint": "velvet curtain framed by stepped seating"
+      },
+      {
+        "id": "art_class",
+        "name": "Art class",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Art class — easel against wide classroom windows, violet accents.",
+        "architecture": "wide classroom windows",
+        "lighting": "late sun",
+        "key_objects": [
+          "easel",
+          "desk"
+        ],
+        "landmark_hint": "easel framed by wide classroom windows"
+      },
+      {
+        "id": "old_quarter",
+        "name": "Old quarter",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "black",
+        "backdrop": "alley",
+        "mood": "neon",
+        "visual_brief": "Old quarter — blank street sign against crowded balconies, white accents.",
+        "architecture": "crowded balconies",
+        "lighting": "lit signs",
+        "key_objects": [
+          "blank street sign",
+          "bench"
+        ],
+        "landmark_hint": "blank street sign framed by crowded balconies"
+      },
+      {
+        "id": "flower_arcade",
+        "name": "Flower arcade",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "orange",
+        "backdrop": "plaza",
+        "mood": "warm",
+        "visual_brief": "Flower arcade — rose stand against striped stalls, gold accents.",
+        "architecture": "striped stalls",
+        "lighting": "bright fabric bounce",
+        "key_objects": [
+          "rose stand",
+          "produce cart"
+        ],
+        "landmark_hint": "rose stand framed by striped stalls"
+      },
+      {
+        "id": "school_entrance",
+        "name": "School entrance",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "walls",
+        "mood": "cool",
+        "visual_brief": "School entrance — mailbox against tall arch, blue accents.",
+        "architecture": "tall arch",
+        "lighting": "hard sidelight",
+        "key_objects": [
+          "mailbox",
+          "milestone"
+        ],
+        "landmark_hint": "mailbox framed by tall arch"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Courtly double meanings",
+    "stakes": "A displaced family loses its address",
+    "humor": "A harmless mix-up involving velvet curtain",
+    "pacing": "Quick demonstrations, a held reaction at Flower arcade, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Archive"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A displaced family loses its address",
+      "world_hook": "In my district, our old street names disappear overnight."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Use a painted route",
+      "world_hook": "In our play, rival kids have to share a name."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Find the sender's class",
+      "world_hook": "In this district, my teacher saves every old map."
+    }
+  ],
+  "threats": [
+    {
+      "id": "address_change",
+      "kind": "Address change",
+      "signature": "Address change at Art class — easel in foreground.",
+      "beats_normal_powers_by": "Official maps differ",
+      "counter_hint": "Read an old postmark"
+    },
+    {
+      "id": "cancelled_show",
+      "kind": "Cancelled show",
+      "signature": "Cancelled show at Old quarter — blank street sign in foreground.",
+      "beats_normal_powers_by": "Invitations show old names",
+      "counter_hint": "Use a painted route"
+    },
+    {
+      "id": "whitewashed_mural",
+      "kind": "Whitewashed mural",
+      "signature": "Whitewashed mural at Flower arcade — rose stand in foreground.",
+      "beats_normal_powers_by": "Names vanish in paint",
+      "counter_hint": "Recognize a distinctive roof"
+    },
+    {
+      "id": "returned_parcel",
+      "kind": "Returned parcel",
+      "signature": "Returned parcel at School entrance — mailbox in foreground.",
+      "beats_normal_powers_by": "Recipient moved",
+      "counter_hint": "Find the sender's class"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Japan is called Area 11 under occupation",
+      "Britannia governs the settlement",
+      "Residents face unequal treatment",
+      "Geass varies between holders",
+      "A contract can grant Geass",
+      "No masked royal student with absolute command"
+    ],
+    "canon_characters": [
+      "Lelouch",
+      "Lelouch Lamperouge",
+      "Suzaku Kururugi",
+      "Suzaku",
+      "C.C.",
+      "Kallen Kozuki",
+      "Kallen",
+      "Nunnally",
+      "Shirley Fenette",
+      "Shirley",
+      "Milly Ashford",
+      "Euphemia",
+      "Cornelia",
+      "Charles zi Britannia",
+      "Jeremiah Gottwald",
+      "Schneizel"
+    ],
+    "signature_moves": [
+      "Absolute Obedience",
+      "Code Bearer",
+      "Lancelot",
+      "Guren Mk-II",
+      "Zero Requiem",
+      "Black Rebellion"
+    ],
+    "signature_combos": [
+      "No masked royal student with absolute command",
+      "Do not combine Absolute Obedience with Code Bearer"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

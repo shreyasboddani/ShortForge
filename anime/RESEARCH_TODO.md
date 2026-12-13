@@ -37,3 +37,7 @@ Check the cited editions, rank terminology, translated move exclusions and local
 ## Wave 3 · draft profiles
 
 Check the cited editions, rank terminology, translated move exclusions and local staging suggestions before review for blue_exorcist dandadan dragon_ball fairy_tail fire_force kaiju_no_8 magi mashle mob_psycho_100 one_punch_man seven_deadly_sins shaman_king soul_eater undead_unluck yu_yu_hakusho.
+
+## Wave 4 · draft profiles
+
+Check the cited editions, rank terminology, translated move exclusions and local staging suggestions before review for akira code_geass cowboy_bebop cyberpunk_edgerunners darling_franxx eighty_six evangelion ghost_in_the_shell gundam_uc gundam_witch gurren_lagann macross promare psycho_pass steins_gate.

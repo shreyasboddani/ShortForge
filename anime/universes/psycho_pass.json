@@ -1,0 +1,610 @@
+{
+  "id": "psycho_pass",
+  "title": "Psycho-Pass",
+  "aliases": [
+    "Saiko Pasu"
+  ],
+  "subgenres": [
+    "scifi_mecha",
+    "psychological"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Psycho-Pass — psycho-pass.com",
+      "url": "https://psycho-pass.com/3rd/story/introduction.php",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "Sibyl System, crime coefficient",
+    "system_kind": "technology",
+    "source": "Sibyl evaluates mental states",
+    "acquisition": "Train in public counseling or take a vocational placement.",
+    "visible_signature": "Chairs form a circle",
+    "categories": [
+      {
+        "id": "counseling",
+        "name": "Counseling",
+        "description": "Counseling in Wellness room — Host a quiet hour",
+        "everyday_use": "Host a quiet hour",
+        "combat_use": "Offer one sketchbook",
+        "visual": "Chairs form a circle",
+        "color": "blue"
+      },
+      {
+        "id": "career_planning",
+        "name": "Career planning",
+        "description": "Career planning in Career center — Sort career cards",
+        "everyday_use": "Sort career cards",
+        "combat_use": "Share the unfinished plans",
+        "visual": "Colored strips slide",
+        "color": "green"
+      },
+      {
+        "id": "art",
+        "name": "Art",
+        "description": "Art in Art booth — Draw daily feelings",
+        "everyday_use": "Draw daily feelings",
+        "combat_use": "Show how a painting changes",
+        "visual": "Brush strokes widen",
+        "color": "pink"
+      },
+      {
+        "id": "care",
+        "name": "Care",
+        "description": "Care in Intake lobby — Welcome a new pupil",
+        "everyday_use": "Welcome a new pupil",
+        "combat_use": "Pull two desks together",
+        "visual": "A name tag unfolds",
+        "color": "white"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the counseling scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the career planning scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the art scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "Every speaker interrupts",
+      "Two friends get different choices",
+      "A color becomes a cruel label",
+      "Nobody sits nearby"
+    ],
+    "combat_logic": [
+      "Offer one sketchbook",
+      "Share the unfinished plans",
+      "Show how a painting changes",
+      "Pull two desks together"
+    ],
+    "naming_pattern": "Use a plain nickname based on chairs form a circle. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "Sibyl evaluates mental states."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Hue can cloud."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Crime Coefficient represents assessed potential."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "A reading is not proof of a past act."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Inspectors supervise Enforcers."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Enforcers are latent criminals."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Career recommendations influence work."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "Public welfare shapes ordinary life."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "A friend cannot override Sibyl."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "sibyl_system",
+        "term": "Sibyl System",
+        "meaning": "social assessment system",
+        "usage": "Sibyl System? That's social assessment system.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "hue",
+        "term": "Hue",
+        "meaning": "a visible color reading",
+        "usage": "Hue? That's a visible color reading.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "crime_coefficient",
+        "term": "Crime Coefficient",
+        "meaning": "a risk score",
+        "usage": "Crime Coefficient? That's a risk score.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "inspector",
+        "term": "Inspector",
+        "meaning": "a supervising investigator",
+        "usage": "Inspector? That's a supervising investigator.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "enforcer",
+        "term": "Enforcer",
+        "meaning": "a field investigator",
+        "usage": "Enforcer? That's a field investigator.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "latent_criminal",
+        "term": "latent criminal",
+        "meaning": "an official category",
+        "usage": "latent criminal? That's an official category.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "public_safety_bureau",
+        "term": "Public Safety Bureau",
+        "meaning": "a government office",
+        "usage": "Public Safety Bureau? That's a government office.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "ministry_of_welfare",
+        "term": "Ministry of Welfare",
+        "meaning": "a ministry",
+        "usage": "Ministry of Welfare? That's a ministry.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "hologram",
+        "term": "hologram",
+        "meaning": "a projected appearance",
+        "usage": "hologram? That's a projected appearance.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "drone",
+        "term": "drone",
+        "meaning": "an automated machine",
+        "usage": "drone? That's an automated machine.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "counseling",
+        "term": "counseling",
+        "meaning": "guided care",
+        "usage": "counseling? That's guided care.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "therapy",
+        "term": "therapy",
+        "meaning": "mental health support",
+        "usage": "therapy? That's mental health support.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "precise grids",
+    "shading": "Split values with blue in the shadow",
+    "lighting": "flat panels against morning haze",
+    "atmosphere": "Sterile unease",
+    "palette": [
+      "blue",
+      "green",
+      "pink",
+      "white"
+    ],
+    "composition": [
+      "Open wide on Wellness room",
+      "Isolate light palette",
+      "Close on School platform"
+    ],
+    "vfx_language": [
+      "Chairs form a circle",
+      "Colored strips slide",
+      "Brush strokes widen",
+      "A name tag unfolds"
+    ],
+    "signature_shapes": [
+      "precise grids",
+      "hue swatches",
+      "glass partitions"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Counseling. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "blue",
+      "green",
+      "pink",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "carpet",
+      "wood",
+      "tile",
+      "grass",
+      "concrete"
+    ],
+    "walls": [
+      "gray",
+      "cream",
+      "teal",
+      "green",
+      "navy"
+    ],
+    "moods": [
+      "cool",
+      "warm",
+      "pastel"
+    ],
+    "backdrops": [
+      "city",
+      "schoolyard",
+      "plaza",
+      "trees",
+      "suburban"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "precise grids silhouette",
+      "hue swatches silhouette",
+      "glass partitions silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "counseling",
+        "who": "Counseling specialist",
+        "description": "blue satchel with precise grids on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "career_planning",
+        "who": "Career planning specialist",
+        "description": "green varsity with hue swatches on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "art",
+        "who": "Art specialist",
+        "description": "pink overalls with glass partitions on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "care",
+        "who": "Care specialist",
+        "description": "white scarf with precise grids on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "wellness room pass",
+        "looks_like": "blue pass bearing a sketch of round stool",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "career center parcel",
+        "looks_like": "green parcel bearing a sketch of job panel",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "art booth journal",
+        "looks_like": "pink journal bearing a sketch of light palette",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No immune mastermind and gifted inspector pairing",
+      "Create a worker from Tokyo",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Tokyo",
+      "residential district",
+      "industrial district"
+    ],
+    "institutions": [
+      "Public Safety Bureau",
+      "Ministry of Welfare",
+      "counseling office"
+    ],
+    "factions": [
+      "Inspectors",
+      "Enforcers",
+      "citizens"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Host a quiet hour",
+      "Sort career cards",
+      "Draw daily feelings",
+      "Welcome a new pupil",
+      "Inventory rain sculpture",
+      "Sketch paired seats",
+      "Run errands between Wellness room and Career center"
+    ],
+    "environments": [
+      {
+        "id": "wellness_room",
+        "name": "Wellness room",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Wellness room — round stool against straight office grids, blue accents.",
+        "architecture": "straight office grids",
+        "lighting": "flat panels",
+        "key_objects": [
+          "round stool",
+          "swivel chair"
+        ],
+        "landmark_hint": "round stool framed by straight office grids"
+      },
+      {
+        "id": "career_center",
+        "name": "Career center",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Career center — job panel against wide classroom windows, green accents.",
+        "architecture": "wide classroom windows",
+        "lighting": "late sun",
+        "key_objects": [
+          "job panel",
+          "desk"
+        ],
+        "landmark_hint": "job panel framed by wide classroom windows"
+      },
+      {
+        "id": "art_booth",
+        "name": "Art booth",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Art booth — light palette against glazed dividers, pink accents.",
+        "architecture": "glazed dividers",
+        "lighting": "diffuse strips",
+        "key_objects": [
+          "light palette",
+          "rolling stool"
+        ],
+        "landmark_hint": "light palette framed by glazed dividers"
+      },
+      {
+        "id": "intake_lobby",
+        "name": "Intake lobby",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Intake lobby — ticket holder against slim beams, white accents.",
+        "architecture": "slim beams",
+        "lighting": "opal glow",
+        "key_objects": [
+          "ticket holder",
+          "perforated bench"
+        ],
+        "landmark_hint": "ticket holder framed by slim beams"
+      },
+      {
+        "id": "civic_garden",
+        "name": "Civic garden",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Civic garden — rain sculpture against garden terraces, blue accents.",
+        "architecture": "garden terraces",
+        "lighting": "leaf dapple",
+        "key_objects": [
+          "rain sculpture",
+          "garden bench"
+        ],
+        "landmark_hint": "rain sculpture framed by garden terraces"
+      },
+      {
+        "id": "school_platform",
+        "name": "School platform",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "suburban",
+        "mood": "cool",
+        "visual_brief": "School platform — paired seats against covered walkway, green accents.",
+        "architecture": "covered walkway",
+        "lighting": "morning haze",
+        "key_objects": [
+          "paired seats",
+          "timetable"
+        ],
+        "landmark_hint": "paired seats framed by covered walkway"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Sterile unease",
+    "stakes": "A classmate fears being defined by a reading",
+    "humor": "A harmless mix-up involving job panel",
+    "pacing": "Quick demonstrations, a held reaction at Civic garden, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Counseling"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A classmate fears being defined by a reading",
+      "world_hook": "In this city, my stress shows up as a color."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Share the unfinished plans",
+      "world_hook": "In our class, we compete for matching career cards."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Pull two desks together",
+      "world_hook": "In my school, one counselor keeps drawings from every year."
+    }
+  ],
+  "threats": [
+    {
+      "id": "group_anxiety",
+      "kind": "Group anxiety",
+      "signature": "Group anxiety at Art booth — light palette in foreground.",
+      "beats_normal_powers_by": "Every speaker interrupts",
+      "counter_hint": "Offer one sketchbook"
+    },
+    {
+      "id": "career_pressure",
+      "kind": "Career pressure",
+      "signature": "Career pressure at Intake lobby — ticket holder in foreground.",
+      "beats_normal_powers_by": "Two friends get different choices",
+      "counter_hint": "Share the unfinished plans"
+    },
+    {
+      "id": "public_embarrassment",
+      "kind": "Public embarrassment",
+      "signature": "Public embarrassment at Civic garden — rain sculpture in foreground.",
+      "beats_normal_powers_by": "A color becomes a cruel label",
+      "counter_hint": "Show how a painting changes"
+    },
+    {
+      "id": "isolation",
+      "kind": "Isolation",
+      "signature": "Isolation at School platform — paired seats in foreground.",
+      "beats_normal_powers_by": "Nobody sits nearby",
+      "counter_hint": "Pull two desks together"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Sibyl evaluates mental states",
+      "Hue can cloud",
+      "Crime Coefficient represents assessed potential",
+      "A reading is not proof of a past act",
+      "Inspectors supervise Enforcers",
+      "No immune mastermind and gifted inspector pairing"
+    ],
+    "canon_characters": [
+      "Akane Tsunemori",
+      "Akane",
+      "Shinya Kogami",
+      "Kogami",
+      "Shogo Makishima",
+      "Makishima",
+      "Nobuchika Ginoza",
+      "Ginoza",
+      "Tomomi Masaoka",
+      "Masaoka",
+      "Shusei Kagari",
+      "Kagari",
+      "Yayoi Kunizuka",
+      "Shion Karanomori",
+      "Mika Shimotsuki",
+      "Mika"
+    ],
+    "signature_moves": [
+      "Dominator",
+      "Destroy Decomposer",
+      "Lethal Eliminator",
+      "Non-Lethal Paralyzer",
+      "Criminally Asymptomatic",
+      "Sibyl core"
+    ],
+    "signature_combos": [
+      "No immune mastermind and gifted inspector pairing",
+      "Do not combine Dominator with Destroy Decomposer"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

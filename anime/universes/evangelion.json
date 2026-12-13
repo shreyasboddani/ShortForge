@@ -1,0 +1,608 @@
+{
+  "id": "evangelion",
+  "title": "Neon Genesis Evangelion",
+  "aliases": [
+    "Eva"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Neon Genesis Evangelion — www.netflix.com",
+      "url": "https://www.netflix.com/title/81033445?preventIntent=true",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "Evas, Angels, sync ratio",
+    "system_kind": "technology",
+    "source": "Second Impact reshaped the world",
+    "acquisition": "Work in a city shelter under trained adult staff.",
+    "visible_signature": "Empty chair swings",
+    "categories": [
+      {
+        "id": "attendance",
+        "name": "Attendance",
+        "description": "Attendance in Empty class — Call roll",
+        "everyday_use": "Call roll",
+        "combat_use": "Ask for the attendance song",
+        "visual": "Empty chair swings",
+        "color": "orange"
+      },
+      {
+        "id": "hospitality",
+        "name": "Hospitality",
+        "description": "Hospitality in Lunch room — Share rice trays",
+        "everyday_use": "Share rice trays",
+        "combat_use": "Repeat a familiar rhythm",
+        "visual": "Chopsticks tap",
+        "color": "blue"
+      },
+      {
+        "id": "transport",
+        "name": "Transport",
+        "description": "Transport in School stop — Wheel school supplies",
+        "everyday_use": "Wheel school supplies",
+        "combat_use": "Carry the class project together",
+        "visual": "Cart rattles",
+        "color": "white"
+      },
+      {
+        "id": "projection",
+        "name": "Projection",
+        "description": "Projection in Retracting block — Read a wall diagram",
+        "everyday_use": "Read a wall diagram",
+        "combat_use": "Recognize a teacher's mural",
+        "visual": "Block icons sink",
+        "color": "green"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the attendance scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the hospitality scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the transport scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "Everyone changed rooms",
+      "Children are scared",
+      "The cart cannot turn",
+      "The diagram is outdated"
+    ],
+    "combat_logic": [
+      "Ask for the attendance song",
+      "Repeat a familiar rhythm",
+      "Carry the class project together",
+      "Recognize a teacher's mural"
+    ],
+    "naming_pattern": "Use a plain nickname based on empty chair swings. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "Second Impact reshaped the world."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Tokyo-3 has retractable buildings."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Angels threaten the city."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "NERV operates Evas."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Evas require compatible pilots."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Synchronization varies."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "The GeoFront is underground."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "School attendance confers no piloting rights."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "An Angel is no ordinary visitor."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "tokyo_3",
+        "term": "Tokyo-3",
+        "meaning": "the fortified city",
+        "usage": "Tokyo-3? That's the fortified city.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "angel",
+        "term": "Angel",
+        "meaning": "an extraordinary threat",
+        "usage": "Angel? That's an extraordinary threat.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "eva",
+        "term": "Eva",
+        "meaning": "a giant piloted being",
+        "usage": "Eva? That's a giant piloted being.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "nerv",
+        "term": "NERV",
+        "meaning": "the operating agency",
+        "usage": "NERV? That's the operating agency.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "synchronization",
+        "term": "synchronization",
+        "meaning": "pilot compatibility",
+        "usage": "synchronization? That's pilot compatibility.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "geofront",
+        "term": "GeoFront",
+        "meaning": "an underground space",
+        "usage": "GeoFront? That's an underground space.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "second_impact",
+        "term": "Second Impact",
+        "meaning": "a past catastrophe",
+        "usage": "Second Impact? That's a past catastrophe.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lcl",
+        "term": "LCL",
+        "meaning": "pilot fluid",
+        "usage": "LCL? That's pilot fluid.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "seele",
+        "term": "SEELE",
+        "meaning": "a secret council",
+        "usage": "SEELE? That's a secret council.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "a_t_field",
+        "term": "A.T. Field",
+        "meaning": "a special barrier",
+        "usage": "A.T. Field? That's a special barrier.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "magi",
+        "term": "MAGI",
+        "meaning": "computer system",
+        "usage": "MAGI? That's computer system.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "entry_plug",
+        "term": "entry plug",
+        "meaning": "a pilot capsule",
+        "usage": "entry plug? That's a pilot capsule.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "clean contours",
+    "shading": "Split values with orange in the shadow",
+    "lighting": "late sun against diffuse strips",
+    "atmosphere": "Stillness under public alarms",
+    "palette": [
+      "orange",
+      "blue",
+      "white",
+      "green"
+    ],
+    "composition": [
+      "Open wide on Empty class",
+      "Isolate bus map",
+      "Close on Shelter lobby"
+    ],
+    "vfx_language": [
+      "Empty chair swings",
+      "Chopsticks tap",
+      "Cart rattles",
+      "Block icons sink"
+    ],
+    "signature_shapes": [
+      "clean contours",
+      "hexagons",
+      "elevator shafts"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Attendance. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "orange",
+      "blue",
+      "white",
+      "green"
+    ],
+    "crowd_color": "green",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "wood",
+      "concrete",
+      "street",
+      "tile"
+    ],
+    "walls": [
+      "cream",
+      "navy",
+      "gray",
+      "teal"
+    ],
+    "moods": [
+      "warm",
+      "cool",
+      "gloomy",
+      "pastel"
+    ],
+    "backdrops": [
+      "schoolyard",
+      "houses",
+      "suburban",
+      "city",
+      "plaza"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "clean contours silhouette",
+      "hexagons silhouette",
+      "elevator shafts silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "attendance",
+        "who": "Attendance specialist",
+        "description": "orange satchel with clean contours on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "hospitality",
+        "who": "Hospitality specialist",
+        "description": "blue varsity with hexagons on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "transport",
+        "who": "Transport specialist",
+        "description": "white overalls with elevator shafts on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "projection",
+        "who": "Projection specialist",
+        "description": "green scarf with clean contours on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "empty class pass",
+        "looks_like": "orange pass bearing a sketch of roll book",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "lunch room parcel",
+        "looks_like": "blue parcel bearing a sketch of rice cooker",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "school stop journal",
+        "looks_like": "white journal bearing a sketch of bus map",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No chosen pilot with purple giant",
+      "Create a worker from Tokyo-3",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Tokyo-3",
+      "GeoFront",
+      "Tokyo-2"
+    ],
+    "institutions": [
+      "NERV",
+      "SEELE",
+      "city office"
+    ],
+    "factions": [
+      "students",
+      "operators",
+      "evacuees"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Call roll",
+      "Share rice trays",
+      "Wheel school supplies",
+      "Read a wall diagram",
+      "Inventory class mural",
+      "Sketch paper crane",
+      "Run errands between Empty class and Lunch room"
+    ],
+    "environments": [
+      {
+        "id": "empty_class",
+        "name": "Empty class",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Empty class — roll book against wide classroom windows, orange accents.",
+        "architecture": "wide classroom windows",
+        "lighting": "late sun",
+        "key_objects": [
+          "roll book",
+          "desk"
+        ],
+        "landmark_hint": "roll book framed by wide classroom windows"
+      },
+      {
+        "id": "lunch_room",
+        "name": "Lunch room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Lunch room — rice cooker against narrow alcoves, blue accents.",
+        "architecture": "narrow alcoves",
+        "lighting": "lamp pools",
+        "key_objects": [
+          "rice cooker",
+          "folding stool"
+        ],
+        "landmark_hint": "rice cooker framed by narrow alcoves"
+      },
+      {
+        "id": "school_stop",
+        "name": "School stop",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "suburban",
+        "mood": "cool",
+        "visual_brief": "School stop — bus map against covered walkway, white accents.",
+        "architecture": "covered walkway",
+        "lighting": "morning haze",
+        "key_objects": [
+          "bus map",
+          "timetable"
+        ],
+        "landmark_hint": "bus map framed by covered walkway"
+      },
+      {
+        "id": "retracting_block",
+        "name": "Retracting block",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Retracting block — street clock against tower blocks, green accents.",
+        "architecture": "tower blocks",
+        "lighting": "wet reflections",
+        "key_objects": [
+          "street clock",
+          "road sign"
+        ],
+        "landmark_hint": "street clock framed by tower blocks"
+      },
+      {
+        "id": "lower_concourse",
+        "name": "Lower concourse",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Lower concourse — class mural against slim beams, orange accents.",
+        "architecture": "slim beams",
+        "lighting": "opal glow",
+        "key_objects": [
+          "class mural",
+          "perforated bench"
+        ],
+        "landmark_hint": "class mural framed by slim beams"
+      },
+      {
+        "id": "shelter_lobby",
+        "name": "Shelter lobby",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Shelter lobby — paper crane against glazed dividers, blue accents.",
+        "architecture": "glazed dividers",
+        "lighting": "diffuse strips",
+        "key_objects": [
+          "paper crane",
+          "rolling stool"
+        ],
+        "landmark_hint": "paper crane framed by glazed dividers"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Stillness under public alarms",
+    "stakes": "One classroom goes missing from a census",
+    "humor": "A harmless mix-up involving rice cooker",
+    "pacing": "Quick demonstrations, a held reaction at Lower concourse, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Attendance"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "One classroom goes missing from a census",
+      "world_hook": "In this city, buildings go underground before we do."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Repeat a familiar rhythm",
+      "world_hook": "In this city, two classes share one shelter."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Recognize a teacher's mural",
+      "world_hook": "In our shelter, the teacher always counts twice."
+    }
+  ],
+  "threats": [
+    {
+      "id": "empty_classroom",
+      "kind": "Empty classroom",
+      "signature": "Empty classroom at School stop — bus map in foreground.",
+      "beats_normal_powers_by": "Everyone changed rooms",
+      "counter_hint": "Ask for the attendance song"
+    },
+    {
+      "id": "silent_lunch",
+      "kind": "Silent lunch",
+      "signature": "Silent lunch at Retracting block — street clock in foreground.",
+      "beats_normal_powers_by": "Children are scared",
+      "counter_hint": "Repeat a familiar rhythm"
+    },
+    {
+      "id": "blocked_hallway",
+      "kind": "Blocked hallway",
+      "signature": "Blocked hallway at Lower concourse — class mural in foreground.",
+      "beats_normal_powers_by": "The cart cannot turn",
+      "counter_hint": "Carry the class project together"
+    },
+    {
+      "id": "wrong_floor",
+      "kind": "Wrong floor",
+      "signature": "Wrong floor at Shelter lobby — paper crane in foreground.",
+      "beats_normal_powers_by": "The diagram is outdated",
+      "counter_hint": "Recognize a teacher's mural"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Second Impact reshaped the world",
+      "Tokyo-3 has retractable buildings",
+      "Angels threaten the city",
+      "NERV operates Evas",
+      "Evas require compatible pilots",
+      "No chosen pilot with purple giant"
+    ],
+    "canon_characters": [
+      "Shinji Ikari",
+      "Shinji",
+      "Rei Ayanami",
+      "Asuka Langley",
+      "Asuka",
+      "Misato Katsuragi",
+      "Misato",
+      "Gendo Ikari",
+      "Gendo",
+      "Kaworu Nagisa",
+      "Kaworu",
+      "Ritsuko Akagi",
+      "Kaji",
+      "Toji Suzuhara",
+      "Maya Ibuki",
+      "Yui Ikari"
+    ],
+    "signature_moves": [
+      "Unit-01",
+      "Unit-00",
+      "Unit-02",
+      "Human Instrumentality",
+      "Third Impact",
+      "Dummy Plug"
+    ],
+    "signature_combos": [
+      "No chosen pilot with purple giant",
+      "Do not combine Unit-01 with Unit-00"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

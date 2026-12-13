@@ -1,0 +1,610 @@
+{
+  "id": "macross",
+  "title": "Macross",
+  "aliases": [
+    "Super Dimension Fortress Macross"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Macross — macross.jp",
+      "url": "https://macross.jp/pages/series?title=macross",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "Valkyries, song culture",
+    "system_kind": "technology",
+    "source": "A civilian city travels aboard the ship",
+    "acquisition": "Join the civilian community aboard the displaced fortress.",
+    "visible_signature": "Notes bounce",
+    "categories": [
+      {
+        "id": "performance",
+        "name": "Performance",
+        "description": "Performance in Dance arcade — Sing the lunch special",
+        "everyday_use": "Sing the lunch special",
+        "combat_use": "Sing from a kitchen window",
+        "visual": "Notes bounce",
+        "color": "pink"
+      },
+      {
+        "id": "catering",
+        "name": "Catering",
+        "description": "Catering in Corner diner — Serve a full queue",
+        "everyday_use": "Serve a full queue",
+        "combat_use": "Share portable meals",
+        "visual": "Trays tilt",
+        "color": "cyan"
+      },
+      {
+        "id": "wayfinding",
+        "name": "Wayfinding",
+        "description": "Wayfinding in Moving block — Draw a street sign",
+        "everyday_use": "Draw a street sign",
+        "combat_use": "Follow the restaurant smell",
+        "visual": "Arrows turn",
+        "color": "blue"
+      },
+      {
+        "id": "broadcasting",
+        "name": "Broadcasting",
+        "description": "Broadcasting in Station booth — Announce a reunion",
+        "everyday_use": "Announce a reunion",
+        "combat_use": "Teach a simple clap",
+        "visual": "Microphone glows",
+        "color": "white"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the performance scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the catering scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the wayfinding scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "The plaza moved",
+      "The floor lurches",
+      "Old arrows disagree",
+      "No shared language"
+    ],
+    "combat_logic": [
+      "Sing from a kitchen window",
+      "Share portable meals",
+      "Follow the restaurant smell",
+      "Teach a simple clap"
+    ],
+    "naming_pattern": "Use a plain nickname based on notes bounce. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "A civilian city travels aboard the ship."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Zentradi are giant aliens."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Human culture can surprise Zentradi."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "Songs are not mind control."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Ship transformations affect civilians."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Space travel separates families."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Variable fighters are machines."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "Culture shock takes time."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "The setting follows the original television series."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "zentradi",
+        "term": "Zentradi",
+        "meaning": "a giant alien people",
+        "usage": "Zentradi? That's a giant alien people.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "u_n_spacy",
+        "term": "U.N. Spacy",
+        "meaning": "a service branch",
+        "usage": "U.N. Spacy? That's a service branch.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "fold",
+        "term": "fold",
+        "meaning": "a space jump",
+        "usage": "fold? That's a space jump.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "south_ataria_island",
+        "term": "South Ataria Island",
+        "meaning": "an island on Earth",
+        "usage": "South Ataria Island? That's an island on Earth.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "miclone",
+        "term": "miclone",
+        "meaning": "a human sized being",
+        "usage": "miclone? That's a human sized being.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "protoculture",
+        "term": "Protoculture",
+        "meaning": "an ancient civilization",
+        "usage": "Protoculture? That's an ancient civilization.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "idol",
+        "term": "idol",
+        "meaning": "a popular performer",
+        "usage": "idol? That's a popular performer.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "civilian",
+        "term": "civilian",
+        "meaning": "a nonmilitary resident",
+        "usage": "civilian? That's a nonmilitary resident.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fortress",
+        "term": "fortress",
+        "meaning": "a huge spacecraft",
+        "usage": "fortress? That's a huge spacecraft.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "broadcast",
+        "term": "broadcast",
+        "meaning": "a public transmission",
+        "usage": "broadcast? That's a public transmission.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "transformation",
+        "term": "transformation",
+        "meaning": "a change of configuration",
+        "usage": "transformation? That's a change of configuration.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "earth",
+        "term": "Earth",
+        "meaning": "the home planet",
+        "usage": "Earth? That's the home planet.",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "long curves",
+    "shading": "Split values with pink in the shadow",
+    "lighting": "colored spots against black sky rim",
+    "atmosphere": "Bright culture amid displacement",
+    "palette": [
+      "pink",
+      "cyan",
+      "blue",
+      "white"
+    ],
+    "composition": [
+      "Open wide on Dance arcade",
+      "Isolate street arrows",
+      "Close on Viewing terrace"
+    ],
+    "vfx_language": [
+      "Notes bounce",
+      "Trays tilt",
+      "Arrows turn",
+      "Microphone glows"
+    ],
+    "signature_shapes": [
+      "long curves",
+      "stage circles",
+      "stacked balconies"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Performance. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "pink",
+      "cyan",
+      "blue",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "wood",
+      "tile",
+      "concrete"
+    ],
+    "walls": [
+      "purple",
+      "cream",
+      "white",
+      "navy",
+      "teal",
+      "black"
+    ],
+    "moods": [
+      "neon",
+      "warm",
+      "cool",
+      "pastel"
+    ],
+    "backdrops": [
+      "neon",
+      "houses",
+      "orbit",
+      "space",
+      "plaza",
+      "moon"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "long curves silhouette",
+      "stage circles silhouette",
+      "stacked balconies silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "performance",
+        "who": "Performance specialist",
+        "description": "pink satchel with long curves on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "catering",
+        "who": "Catering specialist",
+        "description": "cyan varsity with stage circles on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "wayfinding",
+        "who": "Wayfinding specialist",
+        "description": "blue overalls with stacked balconies on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "broadcasting",
+        "who": "Broadcasting specialist",
+        "description": "white scarf with long curves on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "dance arcade pass",
+        "looks_like": "pink pass bearing a sketch of mirror ball",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "corner diner parcel",
+        "looks_like": "cyan parcel bearing a sketch of noodle stand",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "moving block journal",
+        "looks_like": "blue journal bearing a sketch of street arrows",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No idol and ace pilot romantic triangle",
+      "Create a worker from South Ataria Island",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "South Ataria Island",
+      "Earth",
+      "shipboard city"
+    ],
+    "institutions": [
+      "U.N. Spacy",
+      "civilian council",
+      "broadcast studio"
+    ],
+    "factions": [
+      "civilians",
+      "Zentradi",
+      "crew"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Sing the lunch special",
+      "Serve a full queue",
+      "Draw a street sign",
+      "Announce a reunion",
+      "Inventory empty stage",
+      "Sketch planet projection",
+      "Run errands between Dance arcade and Corner diner"
+    ],
+    "environments": [
+      {
+        "id": "dance_arcade",
+        "name": "Dance arcade",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "purple",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Dance arcade — mirror ball against stepped seating, pink accents.",
+        "architecture": "stepped seating",
+        "lighting": "colored spots",
+        "key_objects": [
+          "mirror ball",
+          "platform"
+        ],
+        "landmark_hint": "mirror ball framed by stepped seating"
+      },
+      {
+        "id": "corner_diner",
+        "name": "Corner diner",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Corner diner — noodle stand against narrow alcoves, cyan accents.",
+        "architecture": "narrow alcoves",
+        "lighting": "lamp pools",
+        "key_objects": [
+          "noodle stand",
+          "folding stool"
+        ],
+        "landmark_hint": "noodle stand framed by narrow alcoves"
+      },
+      {
+        "id": "moving_block",
+        "name": "Moving block",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "orbit",
+        "mood": "cool",
+        "visual_brief": "Moving block — street arrows against round airlocks, blue accents.",
+        "architecture": "round airlocks",
+        "lighting": "silver rim",
+        "key_objects": [
+          "street arrows",
+          "folding seat"
+        ],
+        "landmark_hint": "street arrows framed by round airlocks"
+      },
+      {
+        "id": "station_booth",
+        "name": "Station booth",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "space",
+        "mood": "neon",
+        "visual_brief": "Station booth — round microphone against riveted pressure ribs, white accents.",
+        "architecture": "riveted pressure ribs",
+        "lighting": "blue panel bounce",
+        "key_objects": [
+          "round microphone",
+          "flight bench"
+        ],
+        "landmark_hint": "round microphone framed by riveted pressure ribs"
+      },
+      {
+        "id": "shop_atrium",
+        "name": "Shop atrium",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Shop atrium — empty stage against slim beams, pink accents.",
+        "architecture": "slim beams",
+        "lighting": "opal glow",
+        "key_objects": [
+          "empty stage",
+          "perforated bench"
+        ],
+        "landmark_hint": "empty stage framed by slim beams"
+      },
+      {
+        "id": "viewing_terrace",
+        "name": "Viewing terrace",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "black",
+        "backdrop": "moon",
+        "mood": "neon",
+        "visual_brief": "Viewing terrace — planet projection against stepped domes, cyan accents.",
+        "architecture": "stepped domes",
+        "lighting": "black sky rim",
+        "key_objects": [
+          "planet projection",
+          "marker post"
+        ],
+        "landmark_hint": "planet projection framed by stepped domes"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Bright culture amid displacement",
+    "stakes": "Neighbors separated during a move lose their festival",
+    "humor": "A harmless mix-up involving noodle stand",
+    "pacing": "Quick demonstrations, a held reaction at Shop atrium, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Performance"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "Neighbors separated during a move lose their festival",
+      "world_hook": "In our city, the streets move whenever the ship does."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Share portable meals",
+      "world_hook": "In our city, rival cafés perform on the same stage."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Teach a simple clap",
+      "world_hook": "On this ship, our oldest cook remembers every neighborhood."
+    }
+  ],
+  "threats": [
+    {
+      "id": "cancelled_concert",
+      "kind": "Cancelled concert",
+      "signature": "Cancelled concert at Moving block — street arrows in foreground.",
+      "beats_normal_powers_by": "The plaza moved",
+      "counter_hint": "Sing from a kitchen window"
+    },
+    {
+      "id": "food_spill",
+      "kind": "Food spill",
+      "signature": "Food spill at Station booth — round microphone in foreground.",
+      "beats_normal_powers_by": "The floor lurches",
+      "counter_hint": "Share portable meals"
+    },
+    {
+      "id": "new_street_plan",
+      "kind": "New street plan",
+      "signature": "New street plan at Shop atrium — empty stage in foreground.",
+      "beats_normal_powers_by": "Old arrows disagree",
+      "counter_hint": "Follow the restaurant smell"
+    },
+    {
+      "id": "silent_audience",
+      "kind": "Silent audience",
+      "signature": "Silent audience at Viewing terrace — planet projection in foreground.",
+      "beats_normal_powers_by": "No shared language",
+      "counter_hint": "Teach a simple clap"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "A civilian city travels aboard the ship",
+      "Zentradi are giant aliens",
+      "Human culture can surprise Zentradi",
+      "Songs are not mind control",
+      "Ship transformations affect civilians",
+      "No idol and ace pilot romantic triangle"
+    ],
+    "canon_characters": [
+      "Hikaru Ichijyo",
+      "Hikaru",
+      "Lynn Minmay",
+      "Minmay",
+      "Misa Hayase",
+      "Misa",
+      "Roy Focker",
+      "Roy",
+      "Maximilian Jenius",
+      "Milia Jenius",
+      "Claudia LaSalle",
+      "Bruno Global",
+      "Exsedol",
+      "Britai",
+      "Hayao Kakizaki",
+      "Lynn Kaifun"
+    ],
+    "signature_moves": [
+      "SDF-1",
+      "VF-1 Valkyrie",
+      "Skull One",
+      "Daedalus Attack",
+      "Do You Remember Love",
+      "My Boyfriend Is a Pilot"
+    ],
+    "signature_combos": [
+      "No idol and ace pilot romantic triangle",
+      "Do not combine SDF-1 with VF-1 Valkyrie"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

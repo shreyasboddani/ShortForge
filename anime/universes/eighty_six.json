@@ -1,0 +1,609 @@
+{
+  "id": "eighty_six",
+  "title": "86 EIGHTY-SIX",
+  "aliases": [
+    "Eighty-Six"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "86 EIGHTY-SIX — yenpress.com",
+      "url": "https://yenpress.com/titles/9781975303136-86-eighty-six-vol-1-light-novel",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "Juggernauts, Legion",
+    "system_kind": "technology",
+    "source": "The Republic recognizes eighty-five districts",
+    "acquisition": "Assign a civilian support job in an isolated district.",
+    "visible_signature": "Ink soaks paper",
+    "categories": [
+      {
+        "id": "clerical_work",
+        "name": "Clerical work",
+        "description": "Clerical work in Records floor — Copy real names",
+        "everyday_use": "Copy real names",
+        "combat_use": "Compare signed drawings",
+        "visual": "Ink soaks paper",
+        "color": "white"
+      },
+      {
+        "id": "kitchen_duty",
+        "name": "Kitchen duty",
+        "description": "Kitchen duty in Mess room — Portion stew",
+        "everyday_use": "Portion stew",
+        "combat_use": "Ask who prepared each bowl",
+        "visual": "Steam rises",
+        "color": "blue"
+      },
+      {
+        "id": "gardening",
+        "name": "Gardening",
+        "description": "Gardening in Memorial strip — Plant memorial flowers",
+        "everyday_use": "Plant memorial flowers",
+        "combat_use": "Press a flower in a notebook",
+        "visual": "White petals open",
+        "color": "gold"
+      },
+      {
+        "id": "listening",
+        "name": "Listening",
+        "description": "Listening in Listening room — Remember a friend's voice",
+        "everyday_use": "Remember a friend's voice",
+        "combat_use": "Recall a shared greeting",
+        "visual": "Waveform flickers",
+        "color": "green"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the clerical work scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the kitchen duty scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the gardening scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "A report counts machines only",
+      "The roster no longer matches",
+      "Nobody can visit",
+      "A familiar voice is missing"
+    ],
+    "combat_logic": [
+      "Compare signed drawings",
+      "Ask who prepared each bowl",
+      "Press a flower in a notebook",
+      "Recall a shared greeting"
+    ],
+    "naming_pattern": "Use a plain nickname based on ink soaks paper. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "The Republic recognizes eighty-five districts."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "The Eighty-Six are excluded."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "The Republic promotes a false casualty narrative."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "Processors are people."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Handlers work remotely."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "Para-RAID carries sensory communication."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "The Legion is automated."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "Alba hold privileged status in the Republic."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "Official reports may conceal suffering."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "republic_of_san_magnolia",
+        "term": "Republic of San Magnolia",
+        "meaning": "a discriminatory state",
+        "usage": "Republic of San Magnolia? That's a discriminatory state.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "alba",
+        "term": "Alba",
+        "meaning": "a privileged population",
+        "usage": "Alba? That's a privileged population.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "colorata",
+        "term": "Colorata",
+        "meaning": "a diverse population",
+        "usage": "Colorata? That's a diverse population.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "processor",
+        "term": "Processor",
+        "meaning": "a human operator",
+        "usage": "Processor? That's a human operator.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "handler",
+        "term": "Handler",
+        "meaning": "a remote coordinator",
+        "usage": "Handler? That's a remote coordinator.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "para_raid",
+        "term": "Para-RAID",
+        "meaning": "a sensory link",
+        "usage": "Para-RAID? That's a sensory link.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "legion",
+        "term": "Legion",
+        "meaning": "automated forces",
+        "usage": "Legion? That's automated forces.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "eighty_six",
+        "term": "Eighty-Six",
+        "meaning": "excluded people",
+        "usage": "Eighty-Six? That's excluded people.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "juggernaut",
+        "term": "Juggernaut",
+        "meaning": "a piloted machine",
+        "usage": "Juggernaut? That's a piloted machine.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "district",
+        "term": "district",
+        "meaning": "a residential division",
+        "usage": "district? That's a residential division.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "personal_name",
+        "term": "Personal Name",
+        "meaning": "a chosen identifier",
+        "usage": "Personal Name? That's a chosen identifier.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "squadron",
+        "term": "squadron",
+        "meaning": "a unit",
+        "usage": "squadron? That's a unit.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "thin edges",
+    "shading": "Split values with white in the shadow",
+    "lighting": "flat panels against leaf dapple",
+    "atmosphere": "Pastoral grief and official silence",
+    "palette": [
+      "white",
+      "blue",
+      "gold",
+      "green"
+    ],
+    "composition": [
+      "Open wide on Records floor",
+      "Isolate flower bed",
+      "Close on Old schoolyard"
+    ],
+    "vfx_language": [
+      "Ink soaks paper",
+      "Steam rises",
+      "White petals open",
+      "Waveform flickers"
+    ],
+    "signature_shapes": [
+      "thin edges",
+      "pale flowers",
+      "empty rectangles"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Visible cue for Clerical work. Editorial overlay only, no new powers.",
+    "hero_power_colors": [
+      "white",
+      "blue",
+      "gold",
+      "green"
+    ],
+    "crowd_color": "green",
+    "threat_color": "red",
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "carpet",
+      "wood",
+      "grass",
+      "tile",
+      "concrete"
+    ],
+    "walls": [
+      "gray",
+      "cream",
+      "brown",
+      "white",
+      "green"
+    ],
+    "moods": [
+      "cool",
+      "warm",
+      "pastel"
+    ],
+    "backdrops": [
+      "city",
+      "houses",
+      "hills",
+      "yard",
+      "trees"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "thin edges silhouette",
+      "pale flowers silhouette",
+      "empty rectangles silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "clerical_work",
+        "who": "Clerical work specialist",
+        "description": "white satchel with thin edges on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "kitchen_duty",
+        "who": "Kitchen duty specialist",
+        "description": "blue varsity with pale flowers on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "gardening",
+        "who": "Gardening specialist",
+        "description": "gold overalls with empty rectangles on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "listening",
+        "who": "Listening specialist",
+        "description": "green scarf with thin edges on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "records floor pass",
+        "looks_like": "white pass bearing a sketch of empty ledger",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "mess room parcel",
+        "looks_like": "blue parcel bearing a sketch of ladle stand",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "memorial strip journal",
+        "looks_like": "gold journal bearing a sketch of flower bed",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No privileged handler paired with a listener of the dead",
+      "Create a worker from Republic of San Magnolia",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Republic of San Magnolia",
+      "Eighty-Sixth Sector",
+      "first district"
+    ],
+    "institutions": [
+      "Republic command",
+      "school",
+      "local depot"
+    ],
+    "factions": [
+      "Alba",
+      "Colorata",
+      "Processors"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Copy real names",
+      "Portion stew",
+      "Plant memorial flowers",
+      "Remember a friend's voice",
+      "Inventory painted crate",
+      "Sketch name board",
+      "Run errands between Records floor and Mess room"
+    ],
+    "environments": [
+      {
+        "id": "records_floor",
+        "name": "Records floor",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Records floor — empty ledger against straight office grids, white accents.",
+        "architecture": "straight office grids",
+        "lighting": "flat panels",
+        "key_objects": [
+          "empty ledger",
+          "swivel chair"
+        ],
+        "landmark_hint": "empty ledger framed by straight office grids"
+      },
+      {
+        "id": "mess_room",
+        "name": "Mess room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Mess room — ladle stand against narrow alcoves, blue accents.",
+        "architecture": "narrow alcoves",
+        "lighting": "lamp pools",
+        "key_objects": [
+          "ladle stand",
+          "folding stool"
+        ],
+        "landmark_hint": "ladle stand framed by narrow alcoves"
+      },
+      {
+        "id": "memorial_strip",
+        "name": "Memorial strip",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "brown",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Memorial strip — flower bed against low terraces, gold accents.",
+        "architecture": "low terraces",
+        "lighting": "honey rim",
+        "key_objects": [
+          "flower bed",
+          "stile"
+        ],
+        "landmark_hint": "flower bed framed by low terraces"
+      },
+      {
+        "id": "listening_room",
+        "name": "Listening room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Listening room — voice panel against glazed dividers, green accents.",
+        "architecture": "glazed dividers",
+        "lighting": "diffuse strips",
+        "key_objects": [
+          "voice panel",
+          "rolling stool"
+        ],
+        "landmark_hint": "voice panel framed by glazed dividers"
+      },
+      {
+        "id": "supply_porch",
+        "name": "Supply porch",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "white",
+        "backdrop": "yard",
+        "mood": "cool",
+        "visual_brief": "Supply porch — painted crate against prefab work bays, white accents.",
+        "architecture": "prefab work bays",
+        "lighting": "sloping daylight",
+        "key_objects": [
+          "painted crate",
+          "service cart"
+        ],
+        "landmark_hint": "painted crate framed by prefab work bays"
+      },
+      {
+        "id": "old_schoolyard",
+        "name": "Old schoolyard",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Old schoolyard — name board against garden terraces, blue accents.",
+        "architecture": "garden terraces",
+        "lighting": "leaf dapple",
+        "key_objects": [
+          "name board",
+          "garden bench"
+        ],
+        "landmark_hint": "name board framed by garden terraces"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Pastoral grief and official silence",
+    "stakes": "A friend is missing from an official record",
+    "humor": "A harmless mix-up involving ladle stand",
+    "pacing": "Quick demonstrations, a held reaction at Supply porch, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Clerical work"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A friend is missing from an official record",
+      "world_hook": "In my district, official reports say nobody lives here."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Ask who prepared each bowl",
+      "world_hook": "In this kitchen, two cooks count different numbers."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Recall a shared greeting",
+      "world_hook": "At our depot, the oldest clerk keeps a second list."
+    }
+  ],
+  "threats": [
+    {
+      "id": "erased_names",
+      "kind": "Erased names",
+      "signature": "Erased names at Memorial strip — flower bed in foreground.",
+      "beats_normal_powers_by": "A report counts machines only",
+      "counter_hint": "Compare signed drawings"
+    },
+    {
+      "id": "empty_chairs",
+      "kind": "Empty chairs",
+      "signature": "Empty chairs at Listening room — voice panel in foreground.",
+      "beats_normal_powers_by": "The roster no longer matches",
+      "counter_hint": "Ask who prepared each bowl"
+    },
+    {
+      "id": "wilted_garden",
+      "kind": "Wilted garden",
+      "signature": "Wilted garden at Supply porch — painted crate in foreground.",
+      "beats_normal_powers_by": "Nobody can visit",
+      "counter_hint": "Press a flower in a notebook"
+    },
+    {
+      "id": "silence",
+      "kind": "Silence",
+      "signature": "Silence at Old schoolyard — name board in foreground.",
+      "beats_normal_powers_by": "A familiar voice is missing",
+      "counter_hint": "Recall a shared greeting"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "The Republic recognizes eighty-five districts",
+      "The Eighty-Six are excluded",
+      "The Republic promotes a false casualty narrative",
+      "Processors are people",
+      "Handlers work remotely",
+      "No privileged handler paired with a listener of the dead"
+    ],
+    "canon_characters": [
+      "Shinei Nouzen",
+      "Shin",
+      "Vladilena Milizé",
+      "Lena",
+      "Raiden Shuga",
+      "Raiden",
+      "Anju Emma",
+      "Anju",
+      "Theoto Rikka",
+      "Theo",
+      "Kurena Kukumila",
+      "Kurena",
+      "Kaie Taniya",
+      "Daiya Irma",
+      "Annette",
+      "Frederica"
+    ],
+    "signature_moves": [
+      "Undertaker",
+      "Werewolf",
+      "Laughing Fox",
+      "Snow Witch",
+      "Gunslinger",
+      "Spearhead Squadron"
+    ],
+    "signature_combos": [
+      "No privileged handler paired with a listener of the dead",
+      "Do not combine Undertaker with Werewolf"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}

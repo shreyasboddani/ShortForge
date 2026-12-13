@@ -1,0 +1,610 @@
+{
+  "id": "promare",
+  "title": "Promare",
+  "aliases": [
+    "Puromea"
+  ],
+  "subgenres": [
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "kind": "official",
+      "title": "Promare — promare-movie.com",
+      "url": "https://promare-movie.com/about/",
+      "note": "Premise or series listing. Local scene ideas and task tiers are original suggestions."
+    }
+  ],
+  "power_system": {
+    "name": "Burnish flames, rescue mechs",
+    "system_kind": "supernatural",
+    "source": "Burnish manifest fire",
+    "acquisition": "Choose an original Burnish gift or civic rescue support role.",
+    "visible_signature": "Pink facets float",
+    "categories": [
+      {
+        "id": "expression",
+        "name": "Expression",
+        "description": "Expression in Flower terraces — Draw a glowing flower",
+        "everyday_use": "Draw a glowing flower",
+        "combat_use": "Repeat the flower shape",
+        "visual": "Pink facets float",
+        "color": "pink"
+      },
+      {
+        "id": "painting",
+        "name": "Painting",
+        "description": "Painting in Color avenue — Color a mural",
+        "everyday_use": "Color a mural",
+        "combat_use": "Show the original sketch",
+        "visual": "Teal squares align",
+        "color": "cyan"
+      },
+      {
+        "id": "dispatch",
+        "name": "Dispatch",
+        "description": "Dispatch in Festival desk — Count festival guests",
+        "everyday_use": "Count festival guests",
+        "combat_use": "Read the thank you card",
+        "visual": "Numbers stack",
+        "color": "yellow"
+      },
+      {
+        "id": "comfort",
+        "name": "Comfort",
+        "description": "Comfort in Visitor lobby — Help a lost visitor",
+        "everyday_use": "Help a lost visitor",
+        "combat_use": "Bring the music outside",
+        "visual": "Hands open",
+        "color": "white"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "learner",
+        "label": "Learner",
+        "order": 0,
+        "meaning": "Needs guidance in the expression scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "specialist",
+        "label": "Specialist",
+        "order": 1,
+        "meaning": "Can act independently in the painting scene. Story duty only, not a canon power level."
+      },
+      {
+        "id": "lead",
+        "label": "Lead",
+        "order": 2,
+        "meaning": "Answers for others in the dispatch scene. Story duty only, not a canon power level."
+      }
+    ],
+    "costs_limits": [
+      "The crowd misreads emotion",
+      "A symbol gets blamed",
+      "A family left early",
+      "Neighbors are frightened"
+    ],
+    "combat_logic": [
+      "Repeat the flower shape",
+      "Show the original sketch",
+      "Read the thank you card",
+      "Bring the music outside"
+    ],
+    "naming_pattern": "Use a plain nickname based on pink facets float. No named canon ability.",
+    "rules": [
+      {
+        "id": "law_1",
+        "kind": "hard",
+        "text": "Burnish manifest fire."
+      },
+      {
+        "id": "law_2",
+        "kind": "hard",
+        "text": "Burnish are people."
+      },
+      {
+        "id": "law_3",
+        "kind": "hard",
+        "text": "Not all Burnish belong to Mad Burnish."
+      },
+      {
+        "id": "law_4",
+        "kind": "hard",
+        "text": "Burning Rescue responds to emergencies."
+      },
+      {
+        "id": "law_5",
+        "kind": "hard",
+        "text": "Promepolis has a city administration."
+      },
+      {
+        "id": "law_6",
+        "kind": "hard",
+        "text": "The Great World Blaze predates the story."
+      },
+      {
+        "id": "law_7",
+        "kind": "hard",
+        "text": "Prejudice affects ordinary residents."
+      },
+      {
+        "id": "law_8",
+        "kind": "hard",
+        "text": "A civilian cannot gain Burnish powers by imitation."
+      },
+      {
+        "id": "law_9",
+        "kind": "hard",
+        "text": "Flame shapes are highly stylized."
+      }
+    ],
+    "terminology": [
+      {
+        "id": "burnish",
+        "term": "Burnish",
+        "meaning": "a person with flame powers",
+        "usage": "Burnish? That's a person with flame powers.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "promepolis",
+        "term": "Promepolis",
+        "meaning": "a major city",
+        "usage": "Promepolis? That's a major city.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "burning_rescue",
+        "term": "Burning Rescue",
+        "meaning": "a response team",
+        "usage": "Burning Rescue? That's a response team.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "mad_burnish",
+        "term": "Mad Burnish",
+        "meaning": "a particular group",
+        "usage": "Mad Burnish? That's a particular group.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "fdpp",
+        "term": "FDPP",
+        "meaning": "a rescue institution",
+        "usage": "FDPP? That's a rescue institution.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "great_world_blaze",
+        "term": "Great World Blaze",
+        "meaning": "a historical catastrophe",
+        "usage": "Great World Blaze? That's a historical catastrophe.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "governor",
+        "term": "governor",
+        "meaning": "a city leader",
+        "usage": "governor? That's a city leader.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rescue",
+        "term": "rescue",
+        "meaning": "a public service",
+        "usage": "rescue? That's a public service.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "flame",
+        "term": "flame",
+        "meaning": "a visible power",
+        "usage": "flame? That's a visible power.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mech",
+        "term": "mech",
+        "meaning": "a large machine",
+        "usage": "mech? That's a large machine.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "freeze_force",
+        "term": "Freeze Force",
+        "meaning": "a special unit",
+        "usage": "Freeze Force? That's a special unit.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "district",
+        "term": "district",
+        "meaning": "a city section",
+        "usage": "district? That's a city section.",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "razor polygons",
+    "shading": "Split values with pink in the shadow",
+    "lighting": "leaf dapple against city shine",
+    "atmosphere": "Pop geometry and stubborn solidarity",
+    "palette": [
+      "pink",
+      "cyan",
+      "yellow",
+      "white"
+    ],
+    "composition": [
+      "Open wide on Flower terraces",
+      "Isolate guest stack",
+      "Close on Prism crossing"
+    ],
+    "vfx_language": [
+      "Pink facets float",
+      "Teal squares align",
+      "Numbers stack",
+      "Hands open"
+    ],
+    "signature_shapes": [
+      "razor polygons",
+      "triangles",
+      "tilted blocks"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Visible cue for Expression. A stylized effect.",
+    "hero_power_colors": [
+      "pink",
+      "cyan",
+      "yellow",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "shoulder"
+    ],
+    "floors": [
+      "grass",
+      "street",
+      "carpet",
+      "tile",
+      "wood",
+      "stone"
+    ],
+    "walls": [
+      "green",
+      "gray",
+      "teal",
+      "purple",
+      "black"
+    ],
+    "moods": [
+      "pastel",
+      "gloomy",
+      "cool",
+      "neon"
+    ],
+    "backdrops": [
+      "trees",
+      "city",
+      "plaza",
+      "neon"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "razor polygons silhouette",
+      "triangles silhouette",
+      "tilted blocks silhouette"
+    ],
+    "hair_face": [
+      "short curls",
+      "low knot",
+      "soft brows"
+    ],
+    "wardrobe": [
+      {
+        "id": "expression",
+        "who": "Expression specialist",
+        "description": "pink satchel with razor polygons on the cuffs",
+        "renderer_outfit": "satchel"
+      },
+      {
+        "id": "painting",
+        "who": "Painting specialist",
+        "description": "cyan varsity with triangles on the cuffs",
+        "renderer_outfit": "varsity"
+      },
+      {
+        "id": "dispatch",
+        "who": "Dispatch specialist",
+        "description": "yellow overalls with tilted blocks on the cuffs",
+        "renderer_outfit": "overalls"
+      },
+      {
+        "id": "comfort",
+        "who": "Comfort specialist",
+        "description": "white scarf with razor polygons on the cuffs",
+        "renderer_outfit": "scarf"
+      }
+    ],
+    "gear": [
+      {
+        "id": "pass",
+        "name": "flower terraces pass",
+        "looks_like": "pink pass bearing a sketch of prism planter",
+        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+      },
+      {
+        "id": "parcel",
+        "name": "color avenue parcel",
+        "looks_like": "cyan parcel bearing a sketch of mural scaffold",
+        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+      },
+      {
+        "id": "journal",
+        "name": "festival desk journal",
+        "looks_like": "yellow journal bearing a sketch of guest stack",
+        "sculpt_hint": "cover, folded pages, spine, three tabs"
+      }
+    ],
+    "oc_rules": [
+      "No blue haired rescuer and fire leader duo",
+      "Create a worker from Promepolis",
+      "Use an original seam motif",
+      "No canon insignia"
+    ]
+  },
+  "world": {
+    "regions": [
+      "Promepolis",
+      "industrial district",
+      "outer settlement"
+    ],
+    "institutions": [
+      "FDPP",
+      "Burning Rescue",
+      "city administration"
+    ],
+    "factions": [
+      "Burnish",
+      "residents",
+      "rescue crews"
+    ],
+    "hierarchy": [
+      "learner",
+      "specialist",
+      "lead"
+    ],
+    "everyday_life": [
+      "Draw a glowing flower",
+      "Color a mural",
+      "Count festival guests",
+      "Help a lost visitor",
+      "Inventory geometric stage",
+      "Sketch reflection panel",
+      "Run errands between Flower terraces and Color avenue"
+    ],
+    "environments": [
+      {
+        "id": "flower_terraces",
+        "name": "Flower terraces",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Flower terraces — prism planter against garden terraces, pink accents.",
+        "architecture": "garden terraces",
+        "lighting": "leaf dapple",
+        "key_objects": [
+          "prism planter",
+          "garden bench"
+        ],
+        "landmark_hint": "prism planter framed by garden terraces"
+      },
+      {
+        "id": "color_avenue",
+        "name": "Color avenue",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Color avenue — mural scaffold against tower blocks, cyan accents.",
+        "architecture": "tower blocks",
+        "lighting": "wet reflections",
+        "key_objects": [
+          "mural scaffold",
+          "road sign"
+        ],
+        "landmark_hint": "mural scaffold framed by tower blocks"
+      },
+      {
+        "id": "festival_desk",
+        "name": "Festival desk",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Festival desk — guest stack against straight office grids, yellow accents.",
+        "architecture": "straight office grids",
+        "lighting": "flat panels",
+        "key_objects": [
+          "guest stack",
+          "swivel chair"
+        ],
+        "landmark_hint": "guest stack framed by straight office grids"
+      },
+      {
+        "id": "visitor_lobby",
+        "name": "Visitor lobby",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Visitor lobby — faceted chair against slim beams, white accents.",
+        "architecture": "slim beams",
+        "lighting": "opal glow",
+        "key_objects": [
+          "faceted chair",
+          "perforated bench"
+        ],
+        "landmark_hint": "faceted chair framed by slim beams"
+      },
+      {
+        "id": "outdoor_festival",
+        "name": "Outdoor festival",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "purple",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Outdoor festival — geometric stage against stepped seating, pink accents.",
+        "architecture": "stepped seating",
+        "lighting": "colored spots",
+        "key_objects": [
+          "geometric stage",
+          "platform"
+        ],
+        "landmark_hint": "geometric stage framed by stepped seating"
+      },
+      {
+        "id": "prism_crossing",
+        "name": "Prism crossing",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Prism crossing — reflection panel against sweeping elevated curve, cyan accents.",
+        "architecture": "sweeping elevated curve",
+        "lighting": "city shine",
+        "key_objects": [
+          "reflection panel",
+          "painted railing"
+        ],
+        "landmark_hint": "reflection panel framed by sweeping elevated curve"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Pop geometry and stubborn solidarity",
+    "stakes": "A harmless resident fears rejection",
+    "humor": "A harmless mix-up involving mural scaffold",
+    "pacing": "Quick demonstrations, a held reaction at Outdoor festival, then quiet proof.",
+    "themes": [
+      "duty",
+      "trust",
+      "Expression"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A harmless resident fears rejection",
+      "world_hook": "In our city, my feelings come out in triangles of fire."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Show the original sketch",
+      "world_hook": "In our city, rival artists share a single wall."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Bring the music outside",
+      "world_hook": "At our festival, a painter teaches me about fire."
+    }
+  ],
+  "threats": [
+    {
+      "id": "fear_flare",
+      "kind": "Fear flare",
+      "signature": "Fear flare at Festival desk — guest stack in foreground.",
+      "beats_normal_powers_by": "The crowd misreads emotion",
+      "counter_hint": "Repeat the flower shape"
+    },
+    {
+      "id": "ruined_mural",
+      "kind": "Ruined mural",
+      "signature": "Ruined mural at Visitor lobby — faceted chair in foreground.",
+      "beats_normal_powers_by": "A symbol gets blamed",
+      "counter_hint": "Show the original sketch"
+    },
+    {
+      "id": "missing_guest",
+      "kind": "Missing guest",
+      "signature": "Missing guest at Outdoor festival — geometric stage in foreground.",
+      "beats_normal_powers_by": "A family left early",
+      "counter_hint": "Read the thank you card"
+    },
+    {
+      "id": "empty_festival",
+      "kind": "Empty festival",
+      "signature": "Empty festival at Prism crossing — reflection panel in foreground.",
+      "beats_normal_powers_by": "Neighbors are frightened",
+      "counter_hint": "Bring the music outside"
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Burnish manifest fire",
+      "Burnish are people",
+      "Not all Burnish belong to Mad Burnish",
+      "Burning Rescue responds to emergencies",
+      "Promepolis has a city administration",
+      "No blue haired rescuer and fire leader duo"
+    ],
+    "canon_characters": [
+      "Galo Thymos",
+      "Galo",
+      "Lio Fotia",
+      "Lio",
+      "Kray Foresight",
+      "Kray",
+      "Aina Ardebit",
+      "Aina",
+      "Lucia Fex",
+      "Remi Puguna",
+      "Ignis Ex",
+      "Luce",
+      "Heris Ardebit",
+      "Meis",
+      "Guiera",
+      "Vulcan"
+    ],
+    "signature_moves": [
+      "Matoi Tech",
+      "Lio de Galon",
+      "Galo de Lion",
+      "Deus X Machina",
+      "Promare Engine",
+      "Rescue Gear Matoi"
+    ],
+    "signature_combos": [
+      "No blue haired rescuer and fire leader duo",
+      "Do not combine Matoi Tech with Lio de Galon"
+    ],
+    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "content_limits": [
+      "No gore",
+      "No sexual content",
+      "Keep dangerous equipment off screen"
+    ]
+  }
+}
