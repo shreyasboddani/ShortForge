@@ -35,10 +35,8 @@ def main():
     if args.command=='packet':
         print(u.universe_packet(profiles[0],args.level))
         return
+    flagged = sorted({i for a,b,_ in u.templated(profiles) for i in (a,b)}) if args.command in ('templated','check') and not args.id else []
     if args.command=='templated':
-        # shortcut: reports only; fold into check once every profile is rewritten
-        pairs = list(u.templated(profiles))
-        flagged = sorted({i for a,b,_ in pairs for i in (a,b)})
         print('\n'.join(flagged))
         print(f'templated: {len(flagged)} of {len(profiles)} profiles share 6+ five-word phrases with another')
         sys.exit(1 if flagged else 0)
@@ -50,6 +48,8 @@ def main():
         conflicts = list(u.duplicates(profiles))
         if conflicts:
             parser.error(f'Overlapping profiles: {conflicts}')
+    if flagged:
+        parser.error(f'Templated profiles (rewrite by hand): {flagged}')
     if args.command=='index':
         temp=u.INDEX.with_suffix('.tmp')
         temp.write_bytes((json.dumps(u.index_for(profiles),ensure_ascii=False,indent=2)+'\n').encode())
