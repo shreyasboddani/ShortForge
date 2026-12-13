@@ -1,625 +1,723 @@
 {
- "id": "tomodachi_game",
- "title": "Tomodachi Game",
- "aliases": [
-  "Friends Game"
- ],
- "subgenres": [
-  "psychological"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Tomodachi Game · tomodachi-anime.com",
-   "kind": "official",
-   "url": "https://tomodachi-anime.com/",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "tomodachi_game",
+  "title": "Tomodachi Game",
+  "aliases": [
+    "Friends Game"
+  ],
+  "subgenres": [
+    "psychological"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Tomodachi Game · tomodachi-anime.com",
+      "kind": "official",
+      "url": "https://tomodachi-anime.com/",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Friendship trust games run by a masked game master",
+    "system_kind": "social",
+    "source": "A group of friends is pulled into a series of trust games where any lie, secret or betrayal changes the score.",
+    "acquisition": "Five classmates wake up in a game room and must play every round together.",
+    "awakening_age": null,
+    "visible_signature": "Each player's trust meter hangs above them on the game screen; it drops when they are caught lying.",
+    "categories": [
+      {
+        "id": "liar",
+        "name": "Deceiver",
+        "description": "Wins by convincing lies and masks.",
+        "everyday_use": "A boy convinces his little sister that broccoli is candy.",
+        "combat_use": "False confessions, bluffs.",
+        "visual": "A paper mask slipping.",
+        "color": "violet",
+        "counters": [
+          "honest"
+        ]
+      },
+      {
+        "id": "honest",
+        "name": "Honest heart",
+        "description": "Trusts everyone and is hard to doubt.",
+        "everyday_use": "A girl returns a lost wallet to the station every week.",
+        "combat_use": "Votes others believe.",
+        "visual": "Clear light around the chest.",
+        "color": "white",
+        "counters": [
+          "mastermind"
+        ]
+      },
+      {
+        "id": "analyst",
+        "name": "Analyst",
+        "description": "Reads micro-expressions and patterns.",
+        "everyday_use": "A boy knows who ate the last pudding from one glance.",
+        "combat_use": "Spotting liars.",
+        "visual": "Zoomed eyes and pulse lines.",
+        "color": "cyan",
+        "counters": [
+          "liar"
+        ]
+      },
+      {
+        "id": "mastermind",
+        "name": "Hidden mastermind",
+        "description": "Pretends to be weak while controlling the game.",
+        "everyday_use": "A quiet kid who always ends up class rep without running.",
+        "combat_use": "Turning the rules against the game master.",
+        "visual": "A grin in shadow.",
+        "color": "black",
+        "counters": [
+          "analyst"
+        ]
+      },
+      {
+        "id": "peacemaker",
+        "name": "Peacemaker",
+        "description": "Holds the group together.",
+        "everyday_use": "A girl splits snacks so everyone gets equal.",
+        "combat_use": "Calming panic.",
+        "visual": "Warm glow linking friends.",
+        "color": "pink",
+        "counters": [
+          "liar"
+        ]
+      },
+      {
+        "id": "wildcard",
+        "name": "Wildcard",
+        "description": "Acts on impulse and breaks plans.",
+        "everyday_use": "A boy who jumps into the river on a dare.",
+        "combat_use": "Chaos that confuses everyone.",
+        "visual": "Sparks and jittery lines.",
+        "color": "orange",
+        "counters": [
+          "mastermind"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "new",
+        "label": "New player",
+        "meaning": "Just pulled into the game.",
+        "order": 0
+      },
+      {
+        "id": "survivor",
+        "label": "Round survivor",
+        "meaning": "Passed one game.",
+        "order": 1
+      },
+      {
+        "id": "suspect",
+        "label": "Prime suspect",
+        "meaning": "Accused of being the traitor.",
+        "order": 2
+      },
+      {
+        "id": "cleared",
+        "label": "Cleared",
+        "meaning": "Group trusts them fully.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Every lie risks the group's score.",
+      "The traitor is hidden among friends.",
+      "Time limits force rushed votes.",
+      "Rules change each round."
+    ],
+    "combat_logic": [
+      "Assume one friend is a traitor.",
+      "Win the room's trust, not the argument.",
+      "Read the rules for loopholes.",
+      "Use the game master's greed."
+    ],
+    "naming_pattern": "Rounds are named after childhood games: '<Kids Game> Round'. Never canon game names.",
+    "rules": [
+      {
+        "id": "together",
+        "text": "All five friends play every round together.",
+        "kind": "hard"
+      },
+      {
+        "id": "traitor",
+        "text": "One player brought the group into the game and is hiding it.",
+        "kind": "hard"
+      },
+      {
+        "id": "rules_read",
+        "text": "The game master states the rules once and then enforces them strictly.",
+        "kind": "hard"
+      },
+      {
+        "id": "score_drop",
+        "text": "Lies exposed in a round drop the group's trust score.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_escape",
+        "text": "Nobody leaves the game room until the round ends.",
+        "kind": "hard"
+      },
+      {
+        "id": "vote",
+        "text": "Some rounds end in a secret vote.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_powers",
+        "text": "No supernatural powers; only psychology.",
+        "kind": "hard"
+      },
+      {
+        "id": "master_neutral",
+        "text": "The game master doesn't cheat but loves drama.",
+        "kind": "hard"
+      },
+      {
+        "id": "secrets",
+        "text": "Every player is hiding at least one secret.",
+        "kind": "hard"
+      },
+      {
+        "id": "friendship",
+        "text": "True friendship survives the worst reveal.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "game_master",
+        "term": "game master",
+        "meaning": "The masked host.",
+        "usage": "the game master just giggled",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "traitor_t",
+        "term": "traitor",
+        "meaning": "The friend who signed everyone up.",
+        "usage": "one of us is a traitor",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "trust",
+        "term": "trust score",
+        "meaning": "The group's shared meter.",
+        "usage": "our trust score dropped again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "round",
+        "term": "round",
+        "meaning": "One game.",
+        "usage": "round two starts now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "vote_t",
+        "term": "secret vote",
+        "meaning": "An anonymous ballot.",
+        "usage": "the secret vote said yes",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bluff",
+        "term": "bluff",
+        "meaning": "Pretending to know something.",
+        "usage": "I bluffed with an empty hand",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "confession",
+        "term": "confession",
+        "meaning": "Admitting a secret.",
+        "usage": "his confession ruined the round",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tell",
+        "term": "tell",
+        "meaning": "A habit that shows a lie.",
+        "usage": "his tell is touching his ear",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "alibi",
+        "term": "alibi",
+        "meaning": "Proof of where someone was.",
+        "usage": "she had no alibi",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "loophole",
+        "term": "loophole",
+        "meaning": "A gap in the rules.",
+        "usage": "I found a loophole",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mask",
+        "term": "mask",
+        "meaning": "A fake face, literal or not.",
+        "usage": "everybody wears a mask",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ally_t",
+        "term": "alliance",
+        "meaning": "Two players working together.",
+        "usage": "a secret alliance",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "group_chat",
+        "term": "group chat",
+        "meaning": "Their old friend chat.",
+        "usage": "our group chat went quiet",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "suspicion",
+        "term": "suspicion",
+        "meaning": "Distrust aimed at someone.",
+        "usage": "all the suspicion went to me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "reveal",
+        "term": "reveal",
+        "meaning": "Unmasking the traitor.",
+        "usage": "the reveal came in round four",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rules_card",
+        "term": "rule card",
+        "meaning": "Card listing each round's rules.",
+        "usage": "read the rule card twice",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sharp lines, exaggerated villain faces.",
+    "shading": "High contrast, dark shadows on schemers.",
+    "lighting": "Cold game-room light, bright flashbacks.",
+    "atmosphere": "Sterile rooms, screens, a cute mascot host.",
+    "palette": [
+      "game-room white",
+      "warning red",
+      "mask pink",
+      "screen blue"
+    ],
+    "composition": [
+      "extreme close-ups on faces",
+      "five friends in a circle",
+      "host on a big screen"
+    ],
+    "vfx_language": [
+      "cracking glass over faces",
+      "trust meter dropping",
+      "shadowed grins"
+    ],
+    "signature_shapes": [
+      "mascot mask",
+      "voting buttons",
+      "round table"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show each player's trust level; they drop when caught lying.",
+    "hero_power_colors": [
+      "white",
+      "cyan",
+      "pink",
+      "orange",
+      "violet"
+    ],
+    "crowd_color": "yellow",
+    "threat_color": "red",
+    "moods": [
+      "cool",
+      "gloomy",
+      "neon"
+    ],
+    "backdrops": [
+      "walls",
+      "city",
+      "none"
+    ],
+    "floors": [
+      "tile",
+      "carpet",
+      "concrete"
+    ],
+    "walls": [
+      "white",
+      "gray",
+      "black",
+      "pink"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "insert",
+      "two",
+      "overhead"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "friendly boy whose smile turns sinister",
+      "nervous girl clutching her bag",
+      "host in a mascot mask"
+    ],
+    "wardrobe": [
+      {
+        "id": "school",
+        "who": "Players",
+        "description": "School uniforms.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "casual",
+        "who": "Weekends",
+        "description": "Hoodies and jeans.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "host",
+        "who": "Game master",
+        "description": "Mascot costume with a smiling head.",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "staff",
+        "who": "Staff",
+        "description": "Black suits.",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "innocent eyes that sharpen",
+      "sweat when lying",
+      "forced smiles"
+    ],
+    "gear": [
+      {
+        "id": "button",
+        "name": "voting button",
+        "looks_like": "a big red push button",
+        "sculpt_hint": "cylinder base, dome top"
+      },
+      {
+        "id": "mask_g",
+        "name": "mascot mask",
+        "looks_like": "a cartoon mask",
+        "sculpt_hint": "sphere, ear cones, flat face plate"
+      },
+      {
+        "id": "card",
+        "name": "rule card",
+        "looks_like": "a white card",
+        "sculpt_hint": "thin flat box"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "player numbers",
+      "host logo"
+    ],
+    "oc_rules": [
+      "No smiling boy who reveals he is a manipulator.",
+      "No game mascot copying canon design.",
+      "Games are nonfinancial trust exercises.",
+      "OC friend groups are original."
+    ]
+  },
+  "world": {
+    "regions": [
+      "their hometown",
+      "the game facility",
+      "the school"
+    ],
+    "institutions": [
+      "the game organization",
+      "the school",
+      "the players' families"
+    ],
+    "factions": [
+      "friend group",
+      "game master",
+      "hidden sponsor"
+    ],
+    "hierarchy": [
+      "organizer",
+      "game master",
+      "players"
+    ],
+    "everyday_life": [
+      "Friends share lunch on the school stairs.",
+      "A group chat pings with dumb memes all night.",
+      "Kids swear oaths with pinky promises.",
+      "A boy covers for a friend's lie to their teacher.",
+      "Friends play cards at the convenience store.",
+      "A girl writes everyone's birthdays in a notebook.",
+      "Five friends walk the same route home."
+    ],
+    "environments": [
+      {
+        "id": "game_room",
+        "name": "Game Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Empty room with five chairs and a screen",
+        "architecture": "Bare walls",
+        "lighting": "Cold",
+        "key_objects": [
+          "chair",
+          "screen",
+          "button"
+        ],
+        "landmark_hint": "a huge wall screen"
+      },
+      {
+        "id": "voting_booth",
+        "name": "Voting Booths",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Five booths in a row",
+        "architecture": "Curtains",
+        "lighting": "Dim",
+        "key_objects": [
+          "booth",
+          "button",
+          "curtain"
+        ],
+        "landmark_hint": "red buttons"
+      },
+      {
+        "id": "classroom",
+        "name": "Classroom",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Normal classroom",
+        "architecture": "Desks",
+        "lighting": "Daylight",
+        "key_objects": [
+          "desk",
+          "board",
+          "window"
+        ],
+        "landmark_hint": "a chalkboard"
+      },
+      {
+        "id": "street",
+        "name": "Walk Home Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "orange",
+        "backdrop": "suburban",
+        "mood": "warm",
+        "visual_brief": "Friends walking at sunset",
+        "architecture": "Houses",
+        "lighting": "Sunset",
+        "key_objects": [
+          "streetlamp",
+          "vending_machine",
+          "fence"
+        ],
+        "landmark_hint": "a vending machine"
+      },
+      {
+        "id": "hall",
+        "name": "Hallway Maze",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Corridors with arrows",
+        "architecture": "Doors",
+        "lighting": "Neon strips",
+        "key_objects": [
+          "door",
+          "arrow",
+          "camera"
+        ],
+        "landmark_hint": "a glowing arrow"
+      },
+      {
+        "id": "forest",
+        "name": "Mountain Game Site",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "green",
+        "backdrop": "mountains",
+        "mood": "cool",
+        "visual_brief": "Outdoor round in the hills",
+        "architecture": "Cabins",
+        "lighting": "Overcast",
+        "key_objects": [
+          "cabin",
+          "sign",
+          "rope"
+        ],
+        "landmark_hint": "a wooden sign"
+      },
+      {
+        "id": "store",
+        "name": "Convenience Store",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Late-night snack run",
+        "architecture": "Aisles",
+        "lighting": "Bright",
+        "key_objects": [
+          "shelf",
+          "register",
+          "magazine_rack"
+        ],
+        "landmark_hint": "a fridge door"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Twisty trust thriller with dark comedy.",
+    "stakes": "The friendship itself.",
+    "humor": "Absurd mascot host.",
+    "pacing": "Rules, panic, accusation, reveal.",
+    "themes": [
+      "what friendship means",
+      "lies kindly told",
+      "betrayal"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "Someone lies to protect a friend.",
+      "world_hook": "In this town, if your friends catch you lying, everyone loses."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "The quiet friend saves the group.",
+      "world_hook": "In this town, five friends wake up in a room with a smiling mascot."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "A strange trust test.",
+      "world_hook": "In this town, the school gives a test on your friends."
+    }
+  ],
+  "threats": [
+    {
+      "id": "traitor_threat",
+      "kind": "hidden traitor",
+      "signature": "Steers votes.",
+      "beats_normal_powers_by": "Honest players get framed.",
+      "counter_hint": "A trap only the traitor would fall for."
+    },
+    {
+      "id": "master",
+      "kind": "game master",
+      "signature": "Rules with tricks.",
+      "beats_normal_powers_by": "Logic gets twisted.",
+      "counter_hint": "Read every word of the rules."
+    },
+    {
+      "id": "secret",
+      "kind": "exposed secret",
+      "signature": "A shameful secret is revealed.",
+      "beats_normal_powers_by": "Trust collapses.",
+      "counter_hint": "Forgiveness."
+    },
+    {
+      "id": "panic",
+      "kind": "time panic",
+      "signature": "Ten seconds to vote.",
+      "beats_normal_powers_by": "Analysts can't think.",
+      "counter_hint": "A calm peacemaker."
+    },
+    {
+      "id": "mastermind_t",
+      "kind": "mastermind friend",
+      "signature": "Pretends to be weak.",
+      "beats_normal_powers_by": "Everyone trusts him.",
+      "counter_hint": "An analyst who noticed one tiny tell."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No supernatural powers.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No debt, money or gambling mechanics.",
+      "No canon game copies.",
+      "No violence."
+    ],
+    "canon_characters": [
+      "Yuichi",
+      "Yuichi Katagiri",
+      "Shiho",
+      "Shiho Sawaragi",
+      "Tenji",
+      "Tenji Mikasa",
+      "Yutori",
+      "Yutori Kokorogi",
+      "Makabe",
+      "Manabu",
+      "Manabu-kun",
+      "Shibe",
+      "Kirika",
+      "Mayu",
+      "Sawaragi",
+      "Katagiri"
+    ],
+    "signature_moves": [
+      "Manabu-kun",
+      "Kokkuri-san Game",
+      "Friend Game",
+      "Friendship Is Money",
+      "Kageguchi Game",
+      "Tomodachi Debt"
+    ],
+    "signature_combos": [
+      "A smiling friend who is secretly a cold manipulator",
+      "A cute mascot host holding a debt over five friends"
+    ],
+    "famous_lines": [
+      "friendship is more important than money"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the traitor reveal.",
+    "content_limits": [
+      "No debt or gambling mechanics.",
+      "No violence."
+    ]
   }
- ],
- "power_system": {
-  "name": "debt games",
-  "system_kind": "social",
-  "source": "Trust under a public accusation",
-  "acquisition": "Enter a compulsory friendship exercise with public rules.",
-  "visible_signature": "fingers on a photo",
-  "categories": [
-   {
-    "id": "witness",
-    "name": "Witness",
-    "description": "Recalls a shared detail.",
-    "everyday_use": "Collect class pictures.",
-    "combat_use": "Name the absent photographer.",
-    "visual": "fingers on a photo",
-    "color": "white"
-   },
-   {
-    "id": "speaker",
-    "name": "Speaker",
-    "description": "Voices group concerns.",
-    "everyday_use": "Read announcements.",
-    "combat_use": "Repeat their words.",
-    "visual": "shaking note",
-    "color": "green"
-   },
-   {
-    "id": "mediator",
-    "name": "Mediator",
-    "description": "Makes room for dissent.",
-    "everyday_use": "Share lunch seating.",
-    "combat_use": "Restore the old circle.",
-    "visual": "chair turns inward",
-    "color": "blue"
-   },
-   {
-    "id": "recorder",
-    "name": "Recorder",
-    "description": "Checks chronology.",
-    "everyday_use": "Date club minutes.",
-    "combat_use": "Check the meeting notes.",
-    "visual": "lined cards",
-    "color": "violet"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "participant",
-    "label": "participant",
-    "meaning": "Enter a compulsory friendship exercise with public rules.",
-    "order": 0
-   },
-   {
-    "id": "spokesperson",
-    "label": "spokesperson",
-    "meaning": "A group decision changes trust",
-    "order": 1
-   },
-   {
-    "id": "mediator",
-    "label": "mediator",
-    "meaning": "An accusation needs evidence",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "A posted rule governs speech",
-   "A group decision changes trust",
-   "Private knowledge is limited",
-   "Nobody reads minds"
-  ],
-  "combat_logic": [
-   "Friends assume guilt.",
-   "A friend feels abandoned.",
-   "Friends stop listening.",
-   "Confidence masks an error."
-  ],
-  "naming_pattern": "Invent a short debt games nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "A posted rule governs speech.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "A group decision changes trust.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Private knowledge is limited.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "Nobody reads minds.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "An accusation needs evidence.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "A confession has a cost.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Use a school friendship.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Resolve without money.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "trust",
-    "term": "trust",
-    "meaning": "confidence in friends",
-    "usage": "trust — confidence in friends",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "participant",
-    "term": "participant",
-    "meaning": "person under review",
-    "usage": "participant — person under review",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "host",
-    "term": "host",
-    "meaning": "rule announcer",
-    "usage": "host — rule announcer",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "round",
-    "term": "round",
-    "meaning": "one exercise",
-    "usage": "round — one exercise",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "secret",
-    "term": "secret",
-    "meaning": "private fact",
-    "usage": "secret — private fact",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "accusation",
-    "term": "accusation",
-    "meaning": "claim of fault",
-    "usage": "accusation — claim of fault",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "confession",
-    "term": "confession",
-    "meaning": "admission",
-    "usage": "confession — admission",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "promise",
-    "term": "promise",
-    "meaning": "pledge",
-    "usage": "promise — pledge",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "group",
-    "term": "group",
-    "meaning": "friend circle",
-    "usage": "group — friend circle",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rule",
-    "term": "rule",
-    "meaning": "stated constraint",
-    "usage": "rule — stated constraint",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "record",
-    "term": "record",
-    "meaning": "shared account",
-    "usage": "record — shared account",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "doubt",
-    "term": "doubt",
-    "meaning": "uncertainty",
-    "usage": "doubt — uncertainty",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "witness",
-    "term": "Witness",
-    "meaning": "Recalls a shared detail.",
-    "usage": "Our witness has a plan."
-   },
-   {
-    "id": "speaker",
-    "term": "Speaker",
-    "meaning": "Voices group concerns.",
-    "usage": "Our speaker has a plan."
-   },
-   {
-    "id": "mediator",
-    "term": "Mediator",
-    "meaning": "Makes room for dissent.",
-    "usage": "Our mediator has a plan."
-   },
-   {
-    "id": "recorder",
-    "term": "Recorder",
-    "meaning": "Checks chronology.",
-    "usage": "Our recorder has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against split circles",
-  "shading": "Two tones under the desk",
-  "lighting": "Fluorescents across the clock",
-  "atmosphere": "Nervous pauses and earned apologies",
-  "palette": [
-   "white",
-   "green",
-   "blue",
-   "violet"
-  ],
-  "composition": [
-   "low past photo",
-   "overhead at Presentation room",
-   "tight on clock"
-  ],
-  "vfx_language": [
-   "fingers on a photo",
-   "shaking note",
-   "chair turns inward",
-   "lined cards"
-  ],
-  "signature_shapes": [
-   "paper square",
-   "steel dial",
-   "folding stool"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for trust under a public accusation",
-  "hero_power_colors": [
-   "white",
-   "green",
-   "blue",
-   "violet"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "cool",
-   "neon",
-   "gloomy"
-  ],
-  "backdrops": [
-   "none",
-   "yard",
-   "houses",
-   "trees",
-   "plaza"
-  ],
-  "floors": [
-   "wood",
-   "tile",
-   "carpet",
-   "stone",
-   "concrete"
-  ],
-  "walls": [
-   "brown",
-   "gray",
-   "navy",
-   "black",
-   "teal",
-   "cream"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "white cropped jacket with split circles trim",
-   "green loose overshirt with split circles trim",
-   "blue rolled cuffs with split circles trim",
-   "violet layered vest with split circles trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "witness",
-    "who": "witness",
-    "description": "white cropped jacket with split circles trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "student",
-    "who": "student",
-    "description": "green loose overshirt with split circles trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "clerk",
-    "who": "clerk",
-    "description": "blue rolled cuffs with split circles trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "host",
-    "who": "host",
-    "description": "violet layered vest with split circles trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "photo",
-    "name": "photo",
-    "looks_like": "paper square",
-    "sculpt_hint": "Block the photo silhouette, split the paper square into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "clock",
-    "name": "clock",
-    "looks_like": "steel dial",
-    "sculpt_hint": "Block the clock silhouette, split the steel dial into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "chair",
-    "name": "chair",
-    "looks_like": "folding stool",
-    "sculpt_hint": "Block the chair silhouette, split the folding stool into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with split circles",
-   "short uneven fringe",
-   "an expressive brow beneath a blue band"
-  ],
-  "oc_rules": [
-   "Invent a local witness outside the central cast.",
-   "Use split circles as an original motif.",
-   "Leave insignia blank.",
-   "Never combine smiling class manipulator."
-  ]
- },
- "world": {
-  "regions": [
-   "school",
-   "annex",
-   "assembly hall"
-  ],
-  "institutions": [
-   "homeroom",
-   "student club",
-   "event staff"
-  ],
-  "factions": [
-   "friends",
-   "moderators",
-   "observers"
-  ],
-  "hierarchy": [
-   "participant",
-   "spokesperson",
-   "mediator"
-  ],
-  "everyday_life": [
-   "Collect class pictures.",
-   "Read announcements.",
-   "Share lunch seating.",
-   "Date club minutes.",
-   "A witness checks the photo before leaving Classroom.",
-   "A student checks the clock before leaving Waiting hall.",
-   "A clerk checks the chair before leaving Presentation room."
-  ],
-  "environments": [
-   {
-    "id": "classroom",
-    "name": "Classroom",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Classroom, desk framed by cubbies with bag in the foreground.",
-    "architecture": "Cubbies along the wood approach to the desk",
-    "lighting": "Sidelights across the bag",
-    "key_objects": [
-     "desk",
-     "bag"
-    ],
-    "landmark_hint": "Oversize desk in silhouette above the bag"
-   },
-   {
-    "id": "waiting_hall",
-    "name": "Waiting hall",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Waiting hall, chair framed by partitions with clock in the foreground.",
-    "architecture": "Partitions along the tile approach to the chair",
-    "lighting": "Fluorescents across the clock",
-    "key_objects": [
-     "chair",
-     "clock"
-    ],
-    "landmark_hint": "Oversize chair in silhouette above the clock"
-   },
-   {
-    "id": "presentation_room",
-    "name": "Presentation room",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Presentation room, screen framed by curtains with mic in the foreground.",
-    "architecture": "Curtains along the carpet approach to the screen",
-    "lighting": "Spotlights across the mic",
-    "key_objects": [
-     "screen",
-     "mic"
-    ],
-    "landmark_hint": "Oversize screen in silhouette above the mic"
-   },
-   {
-    "id": "passage",
-    "name": "Passage",
-    "kind": "interior",
-    "floor": "stone",
-    "walls": "black",
-    "backdrop": "none",
-    "mood": "gloomy",
-    "visual_brief": "Passage, door framed by columns with card in the foreground.",
-    "architecture": "Columns along the stone approach to the door",
-    "lighting": "Lanterns across the card",
-    "key_objects": [
-     "door",
-     "card"
-    ],
-    "landmark_hint": "Oversize door in silhouette above the card"
-   },
-   {
-    "id": "roof",
-    "name": "Roof",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "teal",
-    "backdrop": "yard",
-    "mood": "cool",
-    "visual_brief": "Roof, rail framed by fences with bench in the foreground.",
-    "architecture": "Fences along the concrete approach to the rail",
-    "lighting": "Floodlights across the bench",
-    "key_objects": [
-     "rail",
-     "bench"
-    ],
-    "landmark_hint": "Oversize rail in silhouette above the bench"
-   },
-   {
-    "id": "school_gate",
-    "name": "School gate",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "brown",
-    "backdrop": "houses",
-    "mood": "warm",
-    "visual_brief": "School gate, sign framed by porticos with photo in the foreground.",
-    "architecture": "Porticos along the stone approach to the sign",
-    "lighting": "Sunset across the photo",
-    "key_objects": [
-     "sign",
-     "photo"
-    ],
-    "landmark_hint": "Oversize sign in silhouette above the photo"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Nervous pauses and earned apologies",
-  "stakes": "A portrait turns over.",
-  "humor": "Read announcements.",
-  "pacing": "Pause at one answer goes unheard. before the choice.",
-  "themes": [
-   "Trust under a public accusation",
-   "participant,spokesperson,mediator",
-   "Split group"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Recalls a shared detail. Name the absent photographer.",
-   "world_hook": "In this room, a single secret can split five friends."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Voices group concerns. Repeat their words.",
-   "world_hook": "In this town, a posted rule governs speech."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Makes room for dissent. Restore the old circle.",
-   "world_hook": "In this town, a group decision changes trust."
-  }
- ],
- "threats": [
-  {
-   "id": "rumor",
-   "kind": "Rumor",
-   "signature": "A portrait turns over.",
-   "beats_normal_powers_by": "Friends assume guilt.",
-   "counter_hint": "Name the absent photographer."
-  },
-  {
-   "id": "silence",
-   "kind": "Silence",
-   "signature": "One answer goes unheard.",
-   "beats_normal_powers_by": "A friend feels abandoned.",
-   "counter_hint": "Repeat their words."
-  },
-  {
-   "id": "split_group",
-   "kind": "Split group",
-   "signature": "Chairs face opposite walls.",
-   "beats_normal_powers_by": "Friends stop listening.",
-   "counter_hint": "Restore the old circle."
-  },
-  {
-   "id": "false_memory",
-   "kind": "False memory",
-   "signature": "A clock disagrees.",
-   "beats_normal_powers_by": "Confidence masks an error.",
-   "counter_hint": "Check the meeting notes."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "A posted rule governs speech",
-   "A group decision changes trust",
-   "Private knowledge is limited",
-   "Nobody reads minds",
-   "An accusation needs evidence",
-   "A confession has a cost"
-  ],
-  "canon_characters": [
-   "Yuichi",
-   "Shiho",
-   "Tenji",
-   "Yutori",
-   "Shibe",
-   "Manabu",
-   "Tsukino",
-   "Maria",
-   "Kei",
-   "Satone",
-   "Katagiri",
-   "Sawaragi"
-  ],
-  "signature_moves": [
-   "Kokkuri Game",
-   "Bad Mouth Sugoroku",
-   "Friendship Hide and Seek",
-   "Friendship Trial",
-   "Manabu Kun",
-   "Friend Murder Game"
-  ],
-  "signature_combos": [
-   "smiling class manipulator",
-   "mascot administering debt games"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

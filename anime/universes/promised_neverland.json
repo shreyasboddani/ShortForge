@@ -1,618 +1,727 @@
 {
- "id": "promised_neverland",
- "title": "The Promised Neverland",
- "aliases": [
-  "Yakusoku no Neverland"
- ],
- "subgenres": [
-  "psychological",
-  "dark_fantasy"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "The Promised Neverland · www.viz.com",
-   "kind": "official",
-   "url": "https://www.viz.com/the-promised-neverland",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "promised_neverland",
+  "title": "The Promised Neverland",
+  "aliases": [
+    "Yakusoku no Neverland"
+  ],
+  "subgenres": [
+    "psychological",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "The Promised Neverland · www.viz.com",
+      "kind": "official",
+      "url": "https://www.viz.com/the-promised-neverland",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Orphanage-farm escape: intelligence, test scores and the pact",
+    "system_kind": "social",
+    "source": "No magic for the children; their weapons are memory, planning, trust and the daily test scores that measure their brains.",
+    "acquisition": "Children raised in a perfect-seeming home train their minds daily without knowing why.",
+    "awakening_age": null,
+    "visible_signature": "Each child has a number printed on the neck; high test scores are announced every morning.",
+    "categories": [
+      {
+        "id": "strategist",
+        "name": "Strategist",
+        "description": "Plans escapes ten steps ahead.",
+        "everyday_use": "A girl plans the week's chores so the little ones never argue.",
+        "combat_use": "Decoys, timed routes, misdirection.",
+        "visual": "Chess pieces and route lines in the air.",
+        "color": "blue",
+        "counters": [
+          "observer"
+        ]
+      },
+      {
+        "id": "runner",
+        "name": "Runner",
+        "description": "Fast, agile, the best at tag.",
+        "everyday_use": "A boy wins every game of tag in the woods.",
+        "combat_use": "Carrying messages, leading pursuers away.",
+        "visual": "A blur through trees.",
+        "color": "green",
+        "counters": [
+          "guardian"
+        ]
+      },
+      {
+        "id": "observer",
+        "name": "Observer",
+        "description": "Notices tiny details others miss.",
+        "everyday_use": "A kid knows which floorboard creaks.",
+        "combat_use": "Finding trackers, hidden doors, lies.",
+        "visual": "Magnified details glowing.",
+        "color": "cyan",
+        "counters": [
+          "strategist"
+        ]
+      },
+      {
+        "id": "caretaker",
+        "name": "Caretaker",
+        "description": "Keeps the young ones calm and fed.",
+        "everyday_use": "An older girl braids five kids' hair before breakfast.",
+        "combat_use": "Moving a crowd quietly.",
+        "visual": "A warm ring around little kids.",
+        "color": "pink",
+        "counters": []
+      },
+      {
+        "id": "inventor",
+        "name": "Inventor",
+        "description": "Builds tools from scraps.",
+        "everyday_use": "A boy makes a toy boat from laundry pins.",
+        "combat_use": "Ropes, signals, decoys.",
+        "visual": "Sparks of small gadgets.",
+        "color": "yellow",
+        "counters": [
+          "guardian"
+        ]
+      },
+      {
+        "id": "guardian",
+        "name": "Mother figure",
+        "description": "An adult caretaker who watches everything.",
+        "everyday_use": "A caretaker always knows where every child is.",
+        "combat_use": "Tracking, anticipating plans.",
+        "visual": "Eyes in the windows.",
+        "color": "white",
+        "counters": [
+          "runner"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "little",
+        "label": "Little one",
+        "meaning": "Too young to know.",
+        "order": 0
+      },
+      {
+        "id": "older",
+        "label": "Older child",
+        "meaning": "Takes care of younger kids.",
+        "order": 1
+      },
+      {
+        "id": "top_scorer",
+        "label": "Top scorer",
+        "meaning": "Full marks on the tests.",
+        "order": 2
+      },
+      {
+        "id": "escapee",
+        "label": "Escapee",
+        "meaning": "Has seen beyond the gate.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Adults can track the children.",
+      "The little ones can't run fast or keep secrets.",
+      "Every plan has a deadline.",
+      "Trust can be betrayed by anyone."
+    ],
+    "combat_logic": [
+      "Information beats strength.",
+      "Hide plans in plain sight.",
+      "Everyone escapes or nobody does.",
+      "Fake one plan to protect the real one."
+    ],
+    "naming_pattern": "Children's plans get codewords from games: '<Game> Plan', e.g. 'Hide-and-Seek Plan'. Never canon names.",
+    "rules": [
+      {
+        "id": "numbers",
+        "text": "Every child has a number marked on the neck.",
+        "kind": "hard"
+      },
+      {
+        "id": "daily_tests",
+        "text": "Children take tests every day; high scores are praised.",
+        "kind": "hard"
+      },
+      {
+        "id": "gate",
+        "text": "Children never go past the gate or the fence by the woods.",
+        "kind": "hard"
+      },
+      {
+        "id": "adoption",
+        "text": "Children leave the home before a set age, said to be adopted.",
+        "kind": "hard"
+      },
+      {
+        "id": "caretaker_watch",
+        "text": "The caretaker is always watching and has ways to track children.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic",
+        "text": "Children have no magic; only wits and courage.",
+        "kind": "hard"
+      },
+      {
+        "id": "monsters",
+        "text": "Monstrous beings exist outside and cannot be fought head-on.",
+        "kind": "hard"
+      },
+      {
+        "id": "wall",
+        "text": "The home is surrounded by a forest and a high wall.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_one_left",
+        "text": "Heroes refuse to leave the little ones behind.",
+        "kind": "soft"
+      },
+      {
+        "id": "secret",
+        "text": "Telling the young ones the truth too early ruins everything.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "house",
+        "term": "the House",
+        "meaning": "The orphanage-farm.",
+        "usage": "the House is perfect, too perfect",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mom",
+        "term": "Mom",
+        "meaning": "The caretaker.",
+        "usage": "Mom always knows",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shipped",
+        "term": "shipped out",
+        "meaning": "What really happens to adopted kids.",
+        "usage": "she wasn't adopted, she was shipped out",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tracker",
+        "term": "tracker",
+        "meaning": "A hidden device that locates children.",
+        "usage": "the tracker's in our ears",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "test",
+        "term": "daily test",
+        "meaning": "The brain test every morning.",
+        "usage": "full marks on the daily test",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "number",
+        "term": "number",
+        "meaning": "A child's ID code.",
+        "usage": "my number's on my neck",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gate_t",
+        "term": "the gate",
+        "meaning": "The forbidden exit.",
+        "usage": "never go near the gate",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "woods",
+        "term": "the woods",
+        "meaning": "The forest where children play.",
+        "usage": "tag in the woods after lunch",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "escape",
+        "term": "escape",
+        "meaning": "Running away from the farm.",
+        "usage": "we're planning an escape",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon",
+        "term": "demon",
+        "meaning": "A monster that eats humans.",
+        "usage": "I saw a demon",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sister",
+        "term": "Sister",
+        "meaning": "An assistant caretaker.",
+        "usage": "Sister is watching us",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "farm",
+        "term": "farm",
+        "meaning": "The truth of the home.",
+        "usage": "we were raised on a farm",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ally",
+        "term": "ally",
+        "meaning": "A child who knows the secret.",
+        "usage": "I need an ally",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rope",
+        "term": "rope",
+        "meaning": "Rope made from sheets.",
+        "usage": "we tied sheets into rope",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pen",
+        "term": "pen",
+        "meaning": "A gift pen with secrets.",
+        "usage": "the pen had a code",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "promise",
+        "term": "the promise",
+        "meaning": "The ancient pact between humans and demons.",
+        "usage": "the promise made this world",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Soft lines turning sharp in tension.",
+    "shading": "Painterly, cold shadows.",
+    "lighting": "Warm daylight inside, eerie twilight outside.",
+    "atmosphere": "Idyllic orphanage, white uniforms, deep forest, monsters behind the wall.",
+    "palette": [
+      "uniform white",
+      "forest green",
+      "gate black",
+      "sunset orange"
+    ],
+    "composition": [
+      "kids in a line under a big tree",
+      "close-up of a neck number",
+      "silhouette of the gate"
+    ],
+    "vfx_language": [
+      "shadow eyes in the woods",
+      "ticking clock overlays",
+      "calm smiles over menace"
+    ],
+    "signature_shapes": [
+      "neck number",
+      "iron gate",
+      "big tree"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show each child's number and test score.",
+    "hero_power_colors": [
+      "blue",
+      "green",
+      "cyan",
+      "yellow",
+      "pink"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "pastel",
+      "gloomy",
+      "cool"
+    ],
+    "backdrops": [
+      "trees",
+      "forest_mist",
+      "houses",
+      "walls"
+    ],
+    "floors": [
+      "grass",
+      "wood",
+      "dirt"
+    ],
+    "walls": [
+      "white",
+      "cream",
+      "green",
+      "black"
+    ],
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "insert",
+      "wide",
+      "overhead"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "kid in white uniform with a neck number",
+      "tall calm caretaker in an apron",
+      "small child holding a stuffed toy"
+    ],
+    "wardrobe": [
+      {
+        "id": "uniform",
+        "who": "Children",
+        "description": "Plain white shirt and pants or dress.",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "caretaker",
+        "who": "Caretakers",
+        "description": "Long dress, apron, cardigan.",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "escape",
+        "who": "Escaped children",
+        "description": "Patched cloaks and bags.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "outsider",
+        "who": "Outside world",
+        "description": "Hunting jacket, boots.",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "numbers on necks",
+      "wide clever eyes",
+      "messy hair from running"
+    ],
+    "gear": [
+      {
+        "id": "rope",
+        "name": "bedsheet rope",
+        "looks_like": "knotted sheets",
+        "sculpt_hint": "chain of thin twisted cylinders"
+      },
+      {
+        "id": "pen",
+        "name": "fountain pen",
+        "looks_like": "a decorated pen",
+        "sculpt_hint": "long thin cylinder, cap, clip"
+      },
+      {
+        "id": "book",
+        "name": "library book",
+        "looks_like": "an old book with hidden notes",
+        "sculpt_hint": "box cover, page block"
+      }
+    ],
+    "species_traits": [
+      "demons outside are monstrous and wear masks"
+    ],
+    "faction_marks": [
+      "numbers on necks",
+      "house sign"
+    ],
+    "oc_rules": [
+      "No orange-haired optimist with a number on her neck.",
+      "No genius black-haired boy with a hidden death wish.",
+      "OC houses and caretakers are invented.",
+      "OC numbers follow new patterns."
+    ]
+  },
+  "world": {
+    "regions": [
+      "the home",
+      "the forest",
+      "the outside world"
+    ],
+    "institutions": [
+      "the home",
+      "the farms",
+      "the outside demon society"
+    ],
+    "factions": [
+      "children",
+      "caretakers",
+      "demons",
+      "escaped humans"
+    ],
+    "hierarchy": [
+      "demon nobility",
+      "farm owners",
+      "caretakers",
+      "children"
+    ],
+    "everyday_life": [
+      "Kids play tag in the forest after lunch.",
+      "Older children read stories to the little ones.",
+      "Everyone takes a test before breakfast.",
+      "Laundry flaps on long lines behind the house.",
+      "A boy draws maps in the dirt.",
+      "The caretaker rings a bell for dinner.",
+      "A child waves goodbye at the gate to an adopted friend."
+    ],
+    "environments": [
+      {
+        "id": "house",
+        "name": "Orphanage Dining Hall",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Long tables full of laughing kids",
+        "architecture": "Big windows",
+        "lighting": "Warm",
+        "key_objects": [
+          "table",
+          "bell",
+          "window"
+        ],
+        "landmark_hint": "a big dinner bell"
+      },
+      {
+        "id": "forest",
+        "name": "Forest Edge",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Deep woods near the wall",
+        "architecture": "Trees",
+        "lighting": "Shafts",
+        "key_objects": [
+          "tree",
+          "rock",
+          "fence"
+        ],
+        "landmark_hint": "a huge old tree"
+      },
+      {
+        "id": "gate",
+        "name": "The Gate",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "black",
+        "backdrop": "trees",
+        "mood": "gloomy",
+        "visual_brief": "Lit iron gate at night",
+        "architecture": "Iron gate",
+        "lighting": "Lamp",
+        "key_objects": [
+          "gate",
+          "lamp",
+          "truck"
+        ],
+        "landmark_hint": "an iron gate with a lamp"
+      },
+      {
+        "id": "library",
+        "name": "Library",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Shelves of books and a reading table",
+        "architecture": "Shelves",
+        "lighting": "Lamp",
+        "key_objects": [
+          "bookshelf",
+          "table",
+          "lamp"
+        ],
+        "landmark_hint": "a ladder"
+      },
+      {
+        "id": "dorm",
+        "name": "Children's Dormitory",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Rows of beds at night",
+        "architecture": "Beds",
+        "lighting": "Moonlight",
+        "key_objects": [
+          "bed",
+          "window",
+          "lamp"
+        ],
+        "landmark_hint": "rows of white beds"
+      },
+      {
+        "id": "wall",
+        "name": "The Wall",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "gray",
+        "backdrop": "walls",
+        "mood": "cool",
+        "visual_brief": "Endless stone wall",
+        "architecture": "Stone",
+        "lighting": "Dusk",
+        "key_objects": [
+          "wall",
+          "rope",
+          "tree"
+        ],
+        "landmark_hint": "a towering wall"
+      },
+      {
+        "id": "laundry",
+        "name": "Laundry Field",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "white",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Sheets drying in the sun",
+        "architecture": "Poles",
+        "lighting": "Noon",
+        "key_objects": [
+          "laundry_line",
+          "basket",
+          "pole"
+        ],
+        "landmark_hint": "long laundry lines"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Sweet childhood hiding horror; a chess match of escape.",
+    "stakes": "Every child's life.",
+    "humor": "Little ones' innocent mischief.",
+    "pacing": "Calm days, sudden dread, quiet plotting.",
+    "themes": [
+      "protecting family",
+      "trust",
+      "freedom"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "An older child secretly shields the little ones.",
+      "world_hook": "In this town, no child ever comes back after being adopted."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A low scorer's overlooked talent saves the plan.",
+      "world_hook": "In this town, every child takes a test before breakfast."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "A test that decides who leaves.",
+      "world_hook": "In this town, the kids with the best scores get picked first."
+    }
+  ],
+  "threats": [
+    {
+      "id": "mom",
+      "kind": "all-seeing caretaker",
+      "signature": "Knows every plan.",
+      "beats_normal_powers_by": "Runners get tracked, plans read.",
+      "counter_hint": "A fake plan she will discover."
+    },
+    {
+      "id": "tracker_t",
+      "kind": "hidden tracker",
+      "signature": "Shows where every child is.",
+      "beats_normal_powers_by": "Hiding fails.",
+      "counter_hint": "Finding and moving it."
+    },
+    {
+      "id": "hunters",
+      "kind": "demon hunters",
+      "signature": "Hunt in the forest.",
+      "beats_normal_powers_by": "Kids can't outrun them.",
+      "counter_hint": "Misdirection and hiding."
+    },
+    {
+      "id": "traitor",
+      "kind": "traitor",
+      "signature": "A friend reports the plan.",
+      "beats_normal_powers_by": "Trust breaks the team.",
+      "counter_hint": "Telling each person a different part."
+    },
+    {
+      "id": "deadline",
+      "kind": "shipping date",
+      "signature": "A friend leaves tomorrow.",
+      "beats_normal_powers_by": "No time to plan.",
+      "counter_hint": "An instant improvised escape."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Children have no magic.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore; implied danger only.",
+      "No canon plans.",
+      "Never show a child harmed."
+    ],
+    "canon_characters": [
+      "Emma",
+      "Norman",
+      "Ray",
+      "Isabella",
+      "Krone",
+      "Phil",
+      "Don",
+      "Gilda",
+      "Mujika",
+      "Sonju",
+      "Peter Ratri",
+      "Yugo",
+      "Lucas",
+      "Conny",
+      "Grace Field",
+      "Minerva"
+    ],
+    "signature_moves": [
+      "Grace Field",
+      "Plant 3",
+      "Goldy Pond",
+      "Lambda",
+      "The Promise",
+      "Minerva's Pen"
+    ],
+    "signature_combos": [
+      "An orange-haired girl and two genius boys escaping a perfect orphanage",
+      "A caretaker mom with a pocket tracker watch"
+    ],
+    "famous_lines": [
+      "the promise"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid post-escape arcs.",
+    "content_limits": [
+      "No child gore.",
+      "Demons shown as shadows and masks."
+    ]
   }
- ],
- "power_system": {
-  "name": "farm escape, demons",
-  "system_kind": "social",
-  "source": "Protecting the youngest",
-  "acquisition": "Learn the daily routines of an isolated children's home.",
-  "visible_signature": "ear by doorway",
-  "categories": [
-   {
-    "id": "listener",
-    "name": "Listener",
-    "description": "Knows each voice.",
-    "everyday_use": "Recognize a lullaby.",
-    "combat_use": "Hum the missing bar.",
-    "visual": "ear by doorway",
-    "color": "green"
-   },
-   {
-    "id": "caretaker",
-    "name": "Caretaker",
-    "description": "Keeps children calm.",
-    "everyday_use": "Pair tiny socks.",
-    "combat_use": "Count by bedtime pairs.",
-    "visual": "joined hands",
-    "color": "white"
-   },
-   {
-    "id": "scholar",
-    "name": "Scholar",
-    "description": "Sees patterns.",
-    "everyday_use": "Check test sheets.",
-    "combat_use": "Recall a birthday.",
-    "visual": "pencil dots",
-    "color": "gold"
-   },
-   {
-    "id": "artist",
-    "name": "Artist",
-    "description": "Draws remembered rooms.",
-    "everyday_use": "Make a picture book.",
-    "combat_use": "Leave a drawing.",
-    "visual": "chalk outlines",
-    "color": "cyan"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "new_arrival",
-    "label": "new arrival",
-    "meaning": "Learn the daily routines of an isolated children's home.",
-    "order": 0
-   },
-   {
-    "id": "helper",
-    "label": "helper",
-    "meaning": "Children share meals",
-    "order": 1
-   },
-   {
-    "id": "older_sibling",
-    "label": "older sibling",
-    "meaning": "The caretaker controls information",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "The home schedules tests",
-   "Children share meals",
-   "Departures need adult permission",
-   "The outer boundary is restricted"
-  ],
-  "combat_logic": [
-   "Everyone fears speaking.",
-   "Children scatter.",
-   "The schedule breaks.",
-   "A promise gets forgotten."
-  ],
-  "naming_pattern": "Invent a short farm escape nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "The home schedules tests.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Children share meals.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Departures need adult permission.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "The outer boundary is restricted.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "The caretaker controls information.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "A younger child needs support.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Keep horror implied.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Reveal clues through chores.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "home",
-    "term": "home",
-    "meaning": "sheltered residence",
-    "usage": "home — sheltered residence",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "test",
-    "term": "test",
-    "meaning": "daily assessment",
-    "usage": "test — daily assessment",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "gate",
-    "term": "gate",
-    "meaning": "forbidden boundary",
-    "usage": "gate — forbidden boundary",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "number",
-    "term": "number",
-    "meaning": "identifier",
-    "usage": "number — identifier",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "dormitory",
-    "term": "dormitory",
-    "meaning": "shared bedroom",
-    "usage": "dormitory — shared bedroom",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "caretaker",
-    "term": "caretaker",
-    "meaning": "house authority",
-    "usage": "caretaker — house authority",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "adoption",
-    "term": "adoption",
-    "meaning": "promised departure",
-    "usage": "adoption — promised departure",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "forest",
-    "term": "forest",
-    "meaning": "play area",
-    "usage": "forest — play area",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "score",
-    "term": "score",
-    "meaning": "test result",
-    "usage": "score — test result",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "sibling",
-    "term": "sibling",
-    "meaning": "housemate",
-    "usage": "sibling — housemate",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "farm",
-    "term": "farm",
-    "meaning": "hidden purpose",
-    "usage": "farm — hidden purpose",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "curfew",
-    "term": "curfew",
-    "meaning": "return time",
-    "usage": "curfew — return time",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "listener",
-    "term": "Listener",
-    "meaning": "Knows each voice.",
-    "usage": "Our listener has a plan."
-   },
-   {
-    "id": "scholar",
-    "term": "Scholar",
-    "meaning": "Sees patterns.",
-    "usage": "Our scholar has a plan."
-   },
-   {
-    "id": "artist",
-    "term": "Artist",
-    "meaning": "Draws remembered rooms.",
-    "usage": "Our artist has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against stitched numbers",
-  "shading": "Two tones under the table",
-  "lighting": "Sunbeams across the ball",
-  "atmosphere": "Bright meals under quiet dread",
-  "palette": [
-   "green",
-   "white",
-   "gold",
-   "cyan"
-  ],
-  "composition": [
-   "low past chair",
-   "overhead at Classroom",
-   "tight on calendar"
-  ],
-  "vfx_language": [
-   "ear by doorway",
-   "joined hands",
-   "pencil dots",
-   "chalk outlines"
-  ],
-  "signature_shapes": [
-   "low wooden seat",
-   "paper grid",
-   "cloth figure"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for protecting the youngest",
-  "hero_power_colors": [
-   "green",
-   "white",
-   "gold",
-   "cyan"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "gloomy",
-   "cool"
-  ],
-  "backdrops": [
-   "none",
-   "trees",
-   "forest_mist",
-   "houses",
-   "plaza"
-  ],
-  "floors": [
-   "wood",
-   "grass",
-   "dirt",
-   "stone"
-  ],
-  "walls": [
-   "cream",
-   "green",
-   "brown",
-   "wood",
-   "black",
-   "gray"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "green cropped jacket with stitched numbers trim",
-   "white loose overshirt with stitched numbers trim",
-   "gold rolled cuffs with stitched numbers trim",
-   "cyan layered vest with stitched numbers trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "helper",
-    "who": "helper",
-    "description": "green cropped jacket with stitched numbers trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "student",
-    "who": "student",
-    "description": "white loose overshirt with stitched numbers trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "gardener",
-    "who": "gardener",
-    "description": "gold rolled cuffs with stitched numbers trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "caretaker",
-    "who": "caretaker",
-    "description": "cyan layered vest with stitched numbers trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "chair",
-    "name": "chair",
-    "looks_like": "low wooden seat",
-    "sculpt_hint": "Block the chair silhouette, split the low wooden seat into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "calendar",
-    "name": "calendar",
-    "looks_like": "paper grid",
-    "sculpt_hint": "Block the calendar silhouette, split the paper grid into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "doll",
-    "name": "doll",
-    "looks_like": "cloth figure",
-    "sculpt_hint": "Block the doll silhouette, split the cloth figure into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with stitched numbers",
-   "short uneven fringe",
-   "an expressive brow beneath a gold band"
-  ],
-  "oc_rules": [
-   "Invent a local helper outside the central cast.",
-   "Use stitched numbers as an original motif.",
-   "Leave insignia blank.",
-   "Never combine orange-haired orphan leads escape."
-  ]
- },
- "world": {
-  "regions": [
-   "house grounds",
-   "woodland",
-   "outer district"
-  ],
-  "institutions": [
-   "nursery",
-   "residential school",
-   "farm office"
-  ],
-  "factions": [
-   "caregivers",
-   "older children",
-   "toddlers"
-  ],
-  "hierarchy": [
-   "new arrival",
-   "helper",
-   "older sibling"
-  ],
-  "everyday_life": [
-   "Recognize a lullaby.",
-   "Pair tiny socks.",
-   "Check test sheets.",
-   "Make a picture book.",
-   "A helper checks the chair before leaving Dining room.",
-   "A student checks the calendar before leaving Play yard.",
-   "A gardener checks the doll before leaving Classroom."
-  ],
-  "environments": [
-   {
-    "id": "dining_room",
-    "name": "Dining room",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Dining room, table framed by lintels with plate in the foreground.",
-    "architecture": "Lintels along the wood approach to the table",
-    "lighting": "Candles across the plate",
-    "key_objects": [
-     "table",
-     "plate"
-    ],
-    "landmark_hint": "Oversize table in silhouette above the plate"
-   },
-   {
-    "id": "play_yard",
-    "name": "Play yard",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Play yard, swing framed by canopies with ball in the foreground.",
-    "architecture": "Canopies along the grass approach to the swing",
-    "lighting": "Sunbeams across the ball",
-    "key_objects": [
-     "swing",
-     "ball"
-    ],
-    "landmark_hint": "Oversize swing in silhouette above the ball"
-   },
-   {
-    "id": "classroom",
-    "name": "Classroom",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Classroom, desk framed by cubbies with pencil in the foreground.",
-    "architecture": "Cubbies along the wood approach to the desk",
-    "lighting": "Sidelights across the pencil",
-    "key_objects": [
-     "desk",
-     "pencil"
-    ],
-    "landmark_hint": "Oversize desk in silhouette above the pencil"
-   },
-   {
-    "id": "fence",
-    "name": "Fence",
-    "kind": "exterior",
-    "floor": "dirt",
-    "walls": "wood",
-    "backdrop": "forest_mist",
-    "mood": "gloomy",
-    "visual_brief": "Fence, gate framed by trunks with leaf in the foreground.",
-    "architecture": "Trunks along the dirt approach to the gate",
-    "lighting": "Moonlight across the leaf",
-    "key_objects": [
-     "gate",
-     "leaf"
-    ],
-    "landmark_hint": "Oversize gate in silhouette above the leaf"
-   },
-   {
-    "id": "nursery",
-    "name": "Nursery",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Nursery, crib framed by lintels with toy in the foreground.",
-    "architecture": "Lintels along the wood approach to the crib",
-    "lighting": "Candles across the toy",
-    "key_objects": [
-     "crib",
-     "toy"
-    ],
-    "landmark_hint": "Oversize crib in silhouette above the toy"
-   },
-   {
-    "id": "storage",
-    "name": "Storage",
-    "kind": "interior",
-    "floor": "stone",
-    "walls": "black",
-    "backdrop": "none",
-    "mood": "gloomy",
-    "visual_brief": "Storage, crate framed by columns with blanket in the foreground.",
-    "architecture": "Columns along the stone approach to the crate",
-    "lighting": "Lanterns across the blanket",
-    "key_objects": [
-     "crate",
-     "blanket"
-    ],
-    "landmark_hint": "Oversize crate in silhouette above the blanket"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Bright meals under quiet dread",
-  "stakes": "A song stops.",
-  "humor": "Pair tiny socks.",
-  "pacing": "Pause at a chair sits empty. before the choice.",
-  "themes": [
-   "Protecting the youngest",
-   "new arrival,helper,older sibling",
-   "Missing date"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Knows each voice. Hum the missing bar.",
-   "world_hook": "In this house, every birthday takes another chair away."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Keeps children calm. Count by bedtime pairs.",
-   "world_hook": "In this town, the home schedules tests."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Sees patterns. Recall a birthday.",
-   "world_hook": "In this town, children share meals."
-  }
- ],
- "threats": [
-  {
-   "id": "silent_supper",
-   "kind": "Silent supper",
-   "signature": "A song stops.",
-   "beats_normal_powers_by": "Everyone fears speaking.",
-   "counter_hint": "Hum the missing bar."
-  },
-  {
-   "id": "head_count",
-   "kind": "Head count",
-   "signature": "A chair sits empty.",
-   "beats_normal_powers_by": "Children scatter.",
-   "counter_hint": "Count by bedtime pairs."
-  },
-  {
-   "id": "missing_date",
-   "kind": "Missing date",
-   "signature": "Two calendars disagree.",
-   "beats_normal_powers_by": "The schedule breaks.",
-   "counter_hint": "Recall a birthday."
-  },
-  {
-   "id": "moving_day",
-   "kind": "Moving day",
-   "signature": "A suitcase shuts.",
-   "beats_normal_powers_by": "A promise gets forgotten.",
-   "counter_hint": "Leave a drawing."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "The home schedules tests",
-   "Children share meals",
-   "Departures need adult permission",
-   "The outer boundary is restricted",
-   "The caretaker controls information",
-   "A younger child needs support"
-  ],
-  "canon_characters": [
-   "Emma",
-   "Norman",
-   "Ray",
-   "Isabella",
-   "Krone",
-   "Don",
-   "Gilda",
-   "Phil",
-   "Conny",
-   "Anna",
-   "Thomas",
-   "Lannion"
-  ],
-  "signature_moves": [
-   "Grace Field House",
-   "Little Bunny",
-   "Minerva Pen",
-   "Promised Pen",
-   "Grandma Sarah",
-   "Goldy Pond"
-  ],
-  "signature_combos": [
-   "orange-haired orphan leads escape",
-   "stuffed rabbit at gate"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

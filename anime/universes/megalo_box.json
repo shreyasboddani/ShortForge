@@ -1,622 +1,727 @@
 {
- "id": "megalo_box",
- "title": "Megalo Box",
- "aliases": [
-  "Megalobox"
- ],
- "subgenres": [
-  "sports",
-  "scifi_mecha"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Megalo Box · megalobox.com",
-   "kind": "official",
-   "url": "https://megalobox.com/megalobox/story.html",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "megalo_box",
+  "title": "Megalo Box",
+  "aliases": [
+    "Megalobox"
+  ],
+  "subgenres": [
+    "sports",
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Megalo Box · megalobox.com",
+      "kind": "official",
+      "url": "https://megalobox.com/megalobox/story.html",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Gear-assisted boxing in a walled future city",
+    "system_kind": "technology",
+    "source": "Boxers wear mechanical Gear frames on arms and spine that multiply punching power; skill still decides the fight.",
+    "acquisition": "Licensed fighters get Gear from sponsors; outsiders build or scavenge their own and need a citizen ID to enter official bouts.",
+    "awakening_age": null,
+    "visible_signature": "Metal Gear frames along the arms and shoulders, hissing pistons, glowing joint lights when a punch loads.",
+    "categories": [
+      {
+        "id": "heavy_gear",
+        "name": "Heavy Gear brawler",
+        "description": "Big corporate Gear tuned for raw punch force.",
+        "everyday_use": "A dock worker in a loader frame lifts a car-sized crate one-handed.",
+        "combat_use": "Piston-driven hooks that shatter guards.",
+        "visual": "Thick armored forearms venting steam.",
+        "color": "red",
+        "counters": [
+          "light_gear"
+        ]
+      },
+      {
+        "id": "light_gear",
+        "name": "Light Gear speedster",
+        "description": "Stripped-down Gear for speed and combos.",
+        "everyday_use": "A courier in a light arm frame juggles packages between bikes.",
+        "combat_use": "Rapid jabs and evasive footwork.",
+        "visual": "Thin frames with blinking lights.",
+        "color": "cyan",
+        "counters": [
+          "ai_gear"
+        ]
+      },
+      {
+        "id": "gearless",
+        "name": "Gearless boxer",
+        "description": "Fights with no Gear at all, relying only on the body.",
+        "everyday_use": "A shoe-shine boy dodges every swat from a grumpy customer.",
+        "combat_use": "Speed, timing and the cross counter, with no armor.",
+        "visual": "Bare arms wrapped in tape against metal opponents.",
+        "color": "white",
+        "counters": [
+          "heavy_gear"
+        ]
+      },
+      {
+        "id": "ai_gear",
+        "name": "AI-assisted Gear",
+        "description": "Gear that predicts opponent motion.",
+        "everyday_use": "Traffic poles in the city predict where pedestrians step.",
+        "combat_use": "Auto-dodges and counters.",
+        "visual": "Holographic target lines.",
+        "color": "violet",
+        "counters": [
+          "heavy_gear"
+        ]
+      },
+      {
+        "id": "scrap_gear",
+        "name": "Scrap-built Gear",
+        "description": "Homemade frames from junk parts.",
+        "everyday_use": "A mechanic's kid rebuilds a moped from three dead ones.",
+        "combat_use": "Unpredictable tricks, fragile parts.",
+        "visual": "Mismatched metal, duct tape.",
+        "color": "orange",
+        "counters": [
+          "ai_gear"
+        ]
+      },
+      {
+        "id": "counter_style",
+        "name": "Counter-puncher",
+        "description": "Waits for an overcommitted punch.",
+        "everyday_use": "A gambler's dog who only bites after you lunge.",
+        "combat_use": "Cross counters.",
+        "visual": "Head slipping, fist meeting chin.",
+        "color": "yellow",
+        "counters": [
+          "light_gear"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "underground",
+        "label": "Underground fighter",
+        "meaning": "Fixed fights in the slums.",
+        "order": 0
+      },
+      {
+        "id": "licensed",
+        "label": "Licensed boxer",
+        "meaning": "Has an ID and official bouts.",
+        "order": 1
+      },
+      {
+        "id": "contender",
+        "label": "Tournament contender",
+        "meaning": "Entered in the big tournament.",
+        "order": 2
+      },
+      {
+        "id": "champion",
+        "label": "Champion",
+        "meaning": "Holds the top title.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Gear breaks, and a broken frame can hurt the wearer.",
+      "Fighting without Gear means every hit lands on bone.",
+      "Corporate Gear costs more than a slum family earns in years.",
+      "No ID means no official fights."
+    ],
+    "combat_logic": [
+      "Gear multiplies force but slows reactions.",
+      "Speed beats weight if the boxer survives the first round.",
+      "AI prediction fails against unpredictable rhythm.",
+      "The corner repairs Gear between rounds."
+    ],
+    "naming_pattern": "Ring names from street life: '<Junk Object> <Animal>', e.g. 'Rust Heron'. Never a canon ring name.",
+    "rules": [
+      {
+        "id": "gear_required",
+        "text": "Official bouts expect fighters to wear registered Gear.",
+        "kind": "hard"
+      },
+      {
+        "id": "id_required",
+        "text": "Only people with a citizen ID can fight in licensed bouts.",
+        "kind": "hard"
+      },
+      {
+        "id": "ten_count",
+        "text": "A downed boxer loses at the ten count.",
+        "kind": "hard"
+      },
+      {
+        "id": "gloves_only_mb",
+        "text": "Only punches count; no kicks or grabs.",
+        "kind": "hard"
+      },
+      {
+        "id": "walls",
+        "text": "The city is split between rich citizens and unregistered slum dwellers.",
+        "kind": "hard"
+      },
+      {
+        "id": "sponsor",
+        "text": "Big fighters are owned by corporations that build their Gear.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic_mb",
+        "text": "No magic; all advantages are metal, code or training.",
+        "kind": "hard"
+      },
+      {
+        "id": "tournament",
+        "text": "A grand tournament decides the top boxer.",
+        "kind": "hard"
+      },
+      {
+        "id": "rounds_mb",
+        "text": "Bouts are timed rounds with rest between.",
+        "kind": "hard"
+      },
+      {
+        "id": "dog_bond",
+        "text": "A trainer and fighter are bound by debt as much as loyalty.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "gear",
+        "term": "Gear",
+        "meaning": "A mechanical frame boosting a boxer's punches.",
+        "usage": "my Gear's held together with wire",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gearless_t",
+        "term": "gearless",
+        "meaning": "Fighting with no Gear.",
+        "usage": "he's going in gearless",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "id",
+        "term": "citizen ID",
+        "meaning": "Papers that prove you belong in the city.",
+        "usage": "no citizen ID, no fight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "slum",
+        "term": "the slums",
+        "meaning": "Unregistered districts outside the city.",
+        "usage": "kids from the slums don't get licenses",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cross",
+        "term": "cross counter",
+        "meaning": "A punch thrown over the opponent's punch.",
+        "usage": "one cross counter and he dropped",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fixed",
+        "term": "fixed fight",
+        "meaning": "A fight where the loser is decided.",
+        "usage": "I threw another fixed fight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "corner_mb",
+        "term": "corner",
+        "meaning": "Trainer and mechanic between rounds.",
+        "usage": "my corner's a drunk and a kid",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sponsor_t",
+        "term": "sponsor",
+        "meaning": "Company paying for a fighter.",
+        "usage": "no sponsor wants a junk fighter",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "piston",
+        "term": "piston",
+        "meaning": "Gear part that drives the punch.",
+        "usage": "my left piston jammed",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "frame",
+        "term": "frame",
+        "meaning": "The Gear skeleton.",
+        "usage": "the frame cracked in round two",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mechanic",
+        "term": "mechanic",
+        "meaning": "Person who tunes Gear.",
+        "usage": "our mechanic is twelve",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ring_name",
+        "term": "ring name",
+        "meaning": "A fighter's stage name.",
+        "usage": "my ring name came off a junk tag",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bout",
+        "term": "bout",
+        "meaning": "A match.",
+        "usage": "my first real bout",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "towel_mb",
+        "term": "towel",
+        "meaning": "Stopping the fight.",
+        "usage": "don't throw the towel",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "title",
+        "term": "title shot",
+        "meaning": "A chance at the championship.",
+        "usage": "one win from a title shot",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "megalonia",
+        "term": "Megalonia",
+        "meaning": "The grand tournament.",
+        "usage": "we're entering Megalonia",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Gritty retro lines, 70s boxing manga feel.",
+    "shading": "Grainy, film-like texture.",
+    "lighting": "Dusty sunsets, neon slums, harsh arena lights.",
+    "atmosphere": "Dusty outskirts, junkyards, gleaming city towers behind walls.",
+    "palette": [
+      "rust orange",
+      "dusty yellow",
+      "steel gray",
+      "slum neon pink"
+    ],
+    "composition": [
+      "boxer silhouetted against a dust sunset",
+      "close-up of Gear pistons",
+      "wide shot of a cage ring"
+    ],
+    "vfx_language": [
+      "piston steam bursts",
+      "sparks from metal clashes",
+      "dust kicked up by footwork"
+    ],
+    "signature_shapes": [
+      "mechanical arm frame",
+      "chain-link cage",
+      "motorcycle"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show ring name and Gear type; they flash on a knockdown.",
+    "hero_power_colors": [
+      "white",
+      "orange",
+      "cyan",
+      "yellow",
+      "violet"
+    ],
+    "crowd_color": "pink",
+    "threat_color": "red",
+    "moods": [
+      "gloomy",
+      "neon",
+      "warm"
+    ],
+    "backdrops": [
+      "desert",
+      "city",
+      "neon",
+      "ruins"
+    ],
+    "floors": [
+      "dirt",
+      "concrete",
+      "sand"
+    ],
+    "walls": [
+      "gray",
+      "brown",
+      "orange",
+      "black"
+    ],
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "low",
+      "insert",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "lean boxer with a hoodie and mechanical arm frames",
+      "bulky champion in polished Gear",
+      "old trainer with an eyepatch and cane"
+    ],
+    "wardrobe": [
+      {
+        "id": "gear_suit",
+        "who": "Boxers",
+        "description": "Shorts, wraps, and Gear frames on arms and back.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "slum",
+        "who": "Slum dwellers",
+        "description": "Worn hoodie, patched jeans.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "mechanic_mb",
+        "who": "Mechanics",
+        "description": "Overalls with oil stains.",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "corporate",
+        "who": "Sponsors",
+        "description": "Sharp suit, earpiece.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "noble_coat"
+      }
+    ],
+    "hair_face": [
+      "scruffy hair",
+      "scarred brows",
+      "sunburned faces"
+    ],
+    "gear": [
+      {
+        "id": "gear_frame",
+        "name": "Gear frame",
+        "looks_like": "a mechanical arm brace with pistons",
+        "sculpt_hint": "long bar with joint spheres, small cylinders"
+      },
+      {
+        "id": "motorcycle",
+        "name": "motorcycle",
+        "looks_like": "an old dirt bike",
+        "sculpt_hint": "two torus wheels, box body, handlebar"
+      },
+      {
+        "id": "wraps",
+        "name": "hand wraps",
+        "looks_like": "taped fists",
+        "sculpt_hint": "two wrapped mitt shapes"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "corporate logos on Gear",
+      "slum gang tags"
+    ],
+    "oc_rules": [
+      "No hooded boxer who fights gearless after a fake ID.",
+      "No eye-patched drunk trainer.",
+      "OC ring names are invented.",
+      "OC Gear shapes are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "the walled city",
+      "the unregistered slums",
+      "the desert outskirts"
+    ],
+    "institutions": [
+      "boxing league",
+      "corporate Gear makers",
+      "underground fight bosses"
+    ],
+    "factions": [
+      "citizens",
+      "unregistered",
+      "corporations",
+      "gangs"
+    ],
+    "hierarchy": [
+      "champion",
+      "contenders",
+      "licensed boxers",
+      "underground fighters"
+    ],
+    "everyday_life": [
+      "Dock workers in loader frames stack crates by the sea.",
+      "Kids bet bottle caps on shadow fights.",
+      "A junkyard owner sells scrap Gear parts.",
+      "Citizens watch bouts on huge screens behind the wall.",
+      "Slum mechanics fix mopeds by lamplight.",
+      "A fruit seller swats flies with a mechanical arm.",
+      "Old men tell stories about the last gearless champ."
+    ],
+    "environments": [
+      {
+        "id": "cage",
+        "name": "Underground Cage",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Chain cage under hanging bulbs",
+        "architecture": "Fence cage, bleachers",
+        "lighting": "Dim bulbs",
+        "key_objects": [
+          "cage_fence",
+          "bulb",
+          "bucket"
+        ],
+        "landmark_hint": "a chain-link cage"
+      },
+      {
+        "id": "junkyard",
+        "name": "Junkyard Workshop",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Piles of scrap and a workbench",
+        "architecture": "Tin shack",
+        "lighting": "Dusty sun",
+        "key_objects": [
+          "workbench",
+          "scrap_pile",
+          "tire"
+        ],
+        "landmark_hint": "a crane hook"
+      },
+      {
+        "id": "arena",
+        "name": "Tournament Arena",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Gleaming ring with screens",
+        "architecture": "Seats",
+        "lighting": "Floodlights",
+        "key_objects": [
+          "ring",
+          "screen",
+          "stool"
+        ],
+        "landmark_hint": "giant screens"
+      },
+      {
+        "id": "slums",
+        "name": "Slum Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "orange",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Crowded street with signs",
+        "architecture": "Shacks",
+        "lighting": "Neon",
+        "key_objects": [
+          "stall",
+          "sign",
+          "moped"
+        ],
+        "landmark_hint": "a flickering sign"
+      },
+      {
+        "id": "desert_road",
+        "name": "Desert Road",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "yellow",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Empty road, a bike and dust",
+        "architecture": "Power poles",
+        "lighting": "Sunset",
+        "key_objects": [
+          "pole",
+          "motorcycle",
+          "rock"
+        ],
+        "landmark_hint": "a lone power pole"
+      },
+      {
+        "id": "tower",
+        "name": "Corporate Tower Office",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Glass office above the city",
+        "architecture": "Glass walls",
+        "lighting": "Cold",
+        "key_objects": [
+          "desk",
+          "window",
+          "screen"
+        ],
+        "landmark_hint": "a corporate logo wall"
+      },
+      {
+        "id": "gym",
+        "name": "Rooftop Gym",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Bag hanging from a water tower",
+        "architecture": "Rooftop",
+        "lighting": "Dawn",
+        "key_objects": [
+          "heavy_bag",
+          "tower",
+          "tire"
+        ],
+        "landmark_hint": "a water tower"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Dusty, soulful underdog boxing with retro cool.",
+    "stakes": "An ID, a title, a family.",
+    "humor": "Dry banter between broke misfits.",
+    "pacing": "Slow grit, then a single round of chaos.",
+    "themes": [
+      "no Gear, no fear",
+      "outsiders vs the walled city",
+      "found family"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A gearless fighter's edge.",
+      "world_hook": "In this town, no fighter steps into the ring without metal on his arms."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A trainer's debt.",
+      "world_hook": "In this town, the old trainer owes money to every fight boss."
+    },
+    {
+      "id": "tournament_upset",
+      "fit": "A slum kid enters the big tournament.",
+      "world_hook": "In this town, you need papers to throw a punch that counts."
+    }
+  ],
+  "threats": [
+    {
+      "id": "champ",
+      "kind": "corporate champion",
+      "signature": "Perfect heavy Gear.",
+      "beats_normal_powers_by": "Scrap Gear shatters.",
+      "counter_hint": "Speed and a cross counter."
+    },
+    {
+      "id": "ai",
+      "kind": "AI Gear boxer",
+      "signature": "Predicts every punch.",
+      "beats_normal_powers_by": "Normal combos are read.",
+      "counter_hint": "Gearless, unpredictable rhythm."
+    },
+    {
+      "id": "boss",
+      "kind": "fight boss",
+      "signature": "Demands you throw fights.",
+      "beats_normal_powers_by": "Winning gets your friends hurt.",
+      "counter_hint": "A public bout he can't fix."
+    },
+    {
+      "id": "id_check",
+      "kind": "ID check",
+      "signature": "No papers, no fight.",
+      "beats_normal_powers_by": "Skill doesn't matter.",
+      "counter_hint": "An honest sponsor."
+    },
+    {
+      "id": "broken_gear",
+      "kind": "broken Gear",
+      "signature": "Frame snaps mid-fight.",
+      "beats_normal_powers_by": "Power disappears.",
+      "counter_hint": "Fighting on with bare arms."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No magic.",
+      "No canon fighters.",
+      "Do not name the anime in narration.",
+      "Boxing rules apply.",
+      "No canon ring names.",
+      "No betting shown."
+    ],
+    "canon_characters": [
+      "Joe",
+      "Junk Dog",
+      "Nanbu",
+      "Gansaku Nanbu",
+      "Sachio",
+      "Yuri",
+      "Yukiko",
+      "Shirato",
+      "Fujimaki",
+      "Aragaki",
+      "Mac",
+      "Chief",
+      "Mio",
+      "Liu",
+      "Ryuji",
+      "Joe Gearless"
+    ],
+    "signature_moves": [
+      "Gearless Joe",
+      "Junk Dog",
+      "Megalonia",
+      "Shirato Group",
+      "Gearless Cross Counter",
+      "Yuri's Gear"
+    ],
+    "signature_combos": [
+      "A gearless hooded boxer with a fake ID and a drunk trainer",
+      "A cyborg champion with a fused spine"
+    ],
+    "famous_lines": [
+      "Gearless Joe"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid the second season.",
+    "content_limits": [
+      "No betting or illegal fight instructions.",
+      "No graphic injury."
+    ]
   }
- ],
- "power_system": {
-  "name": "gear boxing",
-  "system_kind": "technology",
-  "source": "Recognition in industrial sport",
-  "acquisition": "Earn eligibility through a regulated exhibition circuit.",
-  "visible_signature": "sweat on brow",
-  "categories": [
-   {
-    "id": "athlete",
-    "name": "Athlete",
-    "description": "Manages effort.",
-    "everyday_use": "Count gym laps.",
-    "combat_use": "Ask the coach for rest.",
-    "visual": "sweat on brow",
-    "color": "gold"
-   },
-   {
-    "id": "official",
-    "name": "Official",
-    "description": "Checks registration.",
-    "everyday_use": "Sort entry cards.",
-    "combat_use": "Bring a witness.",
-    "visual": "stamp on paper",
-    "color": "blue"
-   },
-   {
-    "id": "technician",
-    "name": "Technician",
-    "description": "Checks event readiness.",
-    "everyday_use": "Count uniforms.",
-    "combat_use": "Request inspection.",
-    "visual": "status lamp",
-    "color": "orange"
-   },
-   {
-    "id": "second",
-    "name": "Second",
-    "description": "Supports an athlete.",
-    "everyday_use": "Carry water.",
-    "combat_use": "Read the name aloud.",
-    "visual": "still towel",
-    "color": "white"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "candidate",
-    "label": "candidate",
-    "meaning": "Earn eligibility through a regulated exhibition circuit.",
-    "order": 0
-   },
-   {
-    "id": "qualifier",
-    "label": "qualifier",
-    "meaning": "Gear is visible equipment",
-    "order": 1
-   },
-   {
-    "id": "finalist",
-    "label": "finalist",
-    "meaning": "Time limits matter",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "The event controls entry",
-   "Gear is visible equipment",
-   "A coach may withdraw an athlete",
-   "Rank is earned through results"
-  ],
-  "combat_logic": [
-   "The crowd wants more.",
-   "A line forms behind.",
-   "Warmup time vanishes.",
-   "Nobody recognizes the entrant."
-  ],
-  "naming_pattern": "Invent a short gear boxing nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "The event controls entry.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Gear is visible equipment.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "A coach may withdraw an athlete.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "Rank is earned through results.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "Time limits matter.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "Officials decide outcomes.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Contrast wealth and access.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Protect athletes.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "gear",
-    "term": "Gear",
-    "meaning": "augmented sporting equipment",
-    "usage": "Gear — augmented sporting equipment",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rank",
-    "term": "rank",
-    "meaning": "event position",
-    "usage": "rank — event position",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "arena",
-    "term": "arena",
-    "meaning": "public venue",
-    "usage": "arena — public venue",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "badge",
-    "term": "badge",
-    "meaning": "entry credential",
-    "usage": "badge — entry credential",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "corner",
-    "term": "corner",
-    "meaning": "support area",
-    "usage": "corner — support area",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "coach",
-    "term": "coach",
-    "meaning": "team adviser",
-    "usage": "coach — team adviser",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "round",
-    "term": "round",
-    "meaning": "timed contest",
-    "usage": "round — timed contest",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "bell",
-    "term": "bell",
-    "meaning": "round signal",
-    "usage": "bell — round signal",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "second",
-    "term": "second",
-    "meaning": "athlete assistant",
-    "usage": "second — athlete assistant",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "qualifier",
-    "term": "qualifier",
-    "meaning": "entry bout",
-    "usage": "qualifier — entry bout",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "sponsor",
-    "term": "sponsor",
-    "meaning": "financial backer",
-    "usage": "sponsor — financial backer",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "registration",
-    "term": "registration",
-    "meaning": "official entry",
-    "usage": "registration — official entry",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "athlete",
-    "term": "Athlete",
-    "meaning": "Manages effort.",
-    "usage": "Our athlete has a plan."
-   },
-   {
-    "id": "official",
-    "term": "Official",
-    "meaning": "Checks registration.",
-    "usage": "Our official has a plan."
-   },
-   {
-    "id": "technician",
-    "term": "Technician",
-    "meaning": "Checks event readiness.",
-    "usage": "Our technician has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Angular movement cuts around worn canvas",
-  "shading": "Two tones under the mat",
-  "lighting": "Headlights across the truck",
-  "atmosphere": "Rust against polished glass",
-  "palette": [
-   "gold",
-   "blue",
-   "orange",
-   "white"
-  ],
-  "composition": [
-   "low past pass",
-   "overhead at Intake",
-   "tight on clock"
-  ],
-  "vfx_language": [
-   "sweat on brow",
-   "stamp on paper",
-   "status lamp",
-   "still towel"
-  ],
-  "signature_shapes": [
-   "stamped card",
-   "dark dial",
-   "steel seat"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for recognition in industrial sport",
-  "hero_power_colors": [
-   "gold",
-   "blue",
-   "orange",
-   "white"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "cool",
-   "neon"
-  ],
-  "backdrops": [
-   "none",
-   "city",
-   "yard",
-   "harbor",
-   "trees",
-   "houses",
-   "plaza"
-  ],
-  "floors": [
-   "wood",
-   "street",
-   "tile",
-   "carpet",
-   "concrete",
-   "stone"
-  ],
-  "walls": [
-   "brown",
-   "gray",
-   "navy",
-   "teal",
-   "blue",
-   "cream"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "follow",
-   "low",
-   "two"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "gold cropped jacket with worn canvas trim",
-   "blue loose overshirt with worn canvas trim",
-   "orange rolled cuffs with worn canvas trim",
-   "white layered vest with worn canvas trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "second",
-    "who": "second",
-    "description": "gold cropped jacket with worn canvas trim",
-    "renderer_outfit": "varsity"
-   },
-   {
-    "id": "trainer",
-    "who": "trainer",
-    "description": "blue loose overshirt with worn canvas trim",
-    "renderer_outfit": "hoodie"
-   },
-   {
-    "id": "entrant",
-    "who": "entrant",
-    "description": "orange rolled cuffs with worn canvas trim",
-    "renderer_outfit": "striped"
-   },
-   {
-    "id": "official",
-    "who": "official",
-    "description": "white layered vest with worn canvas trim",
-    "renderer_outfit": "satchel"
-   }
-  ],
-  "gear": [
-   {
-    "id": "pass",
-    "name": "pass",
-    "looks_like": "stamped card",
-    "sculpt_hint": "Block the pass silhouette, split the stamped card into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "clock",
-    "name": "clock",
-    "looks_like": "dark dial",
-    "sculpt_hint": "Block the clock silhouette, split the dark dial into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "stool",
-    "name": "stool",
-    "looks_like": "steel seat",
-    "sculpt_hint": "Block the stool silhouette, split the steel seat into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with worn canvas",
-   "short uneven fringe",
-   "an expressive brow beneath a orange band"
-  ],
-  "oc_rules": [
-   "Invent a local second outside the central cast.",
-   "Use worn canvas as an original motif.",
-   "Leave insignia blank.",
-   "Never combine nameless gearless challenger."
-  ]
- },
- "world": {
-  "regions": [
-   "outskirts",
-   "licensed district",
-   "docks"
-  ],
-  "institutions": [
-   "gym",
-   "league office",
-   "arena clinic"
-  ],
-  "factions": [
-   "entrants",
-   "staff",
-   "sponsors"
-  ],
-  "hierarchy": [
-   "candidate",
-   "qualifier",
-   "finalist"
-  ],
-  "everyday_life": [
-   "Count gym laps.",
-   "Sort entry cards.",
-   "Count uniforms.",
-   "Carry water.",
-   "A second checks the pass before leaving Training shed.",
-   "A trainer checks the clock before leaving Overpass.",
-   "A entrant checks the stool before leaving Intake."
-  ],
-  "environments": [
-   {
-    "id": "training_shed",
-    "name": "Training shed",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Training shed, mat framed by cubbies with water in the foreground.",
-    "architecture": "Cubbies along the wood approach to the mat",
-    "lighting": "Sidelights across the water",
-    "key_objects": [
-     "mat",
-     "water"
-    ],
-    "landmark_hint": "Oversize mat in silhouette above the water"
-   },
-   {
-    "id": "overpass",
-    "name": "Overpass",
-    "kind": "exterior",
-    "floor": "street",
-    "walls": "gray",
-    "backdrop": "city",
-    "mood": "cool",
-    "visual_brief": "Overpass, sign framed by steps with truck in the foreground.",
-    "architecture": "Steps along the street approach to the sign",
-    "lighting": "Headlights across the truck",
-    "key_objects": [
-     "sign",
-     "truck"
-    ],
-    "landmark_hint": "Oversize sign in silhouette above the truck"
-   },
-   {
-    "id": "intake",
-    "name": "Intake",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Intake, scanner framed by partitions with card in the foreground.",
-    "architecture": "Partitions along the tile approach to the scanner",
-    "lighting": "Fluorescents across the card",
-    "key_objects": [
-     "scanner",
-     "card"
-    ],
-    "landmark_hint": "Oversize scanner in silhouette above the card"
-   },
-   {
-    "id": "ring",
-    "name": "Ring",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Ring, clock framed by curtains with rope in the foreground.",
-    "architecture": "Curtains along the carpet approach to the clock",
-    "lighting": "Spotlights across the rope",
-    "key_objects": [
-     "clock",
-     "rope"
-    ],
-    "landmark_hint": "Oversize clock in silhouette above the rope"
-   },
-   {
-    "id": "yard",
-    "name": "Yard",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "teal",
-    "backdrop": "yard",
-    "mood": "cool",
-    "visual_brief": "Yard, gate framed by fences with crate in the foreground.",
-    "architecture": "Fences along the concrete approach to the gate",
-    "lighting": "Floodlights across the crate",
-    "key_objects": [
-     "gate",
-     "crate"
-    ],
-    "landmark_hint": "Oversize gate in silhouette above the crate"
-   },
-   {
-    "id": "dock",
-    "name": "Dock",
-    "kind": "exterior",
-    "floor": "wood",
-    "walls": "blue",
-    "backdrop": "harbor",
-    "mood": "cool",
-    "visual_brief": "Dock, crane framed by docks with bag in the foreground.",
-    "architecture": "Docks along the wood approach to the crane",
-    "lighting": "Glints across the bag",
-    "key_objects": [
-     "crane",
-     "bag"
-    ],
-    "landmark_hint": "Oversize crane in silhouette above the bag"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Rust against polished glass",
-  "stakes": "A knee trembles.",
-  "humor": "Sort entry cards.",
-  "pacing": "Pause at a pass goes gray. before the choice.",
-  "themes": [
-   "Recognition in industrial sport",
-   "candidate,qualifier,finalist",
-   "Delay"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "tournament_upset",
-   "fit": "Manages effort. Ask the coach for rest.",
-   "world_hook": "In this town, even a champion needs a valid entry."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Checks registration. Bring a witness.",
-   "world_hook": "In this town, the event controls entry."
-  },
-  {
-   "id": "mentor_debt",
-   "fit": "Checks event readiness. Request inspection.",
-   "world_hook": "In this town, gear is visible equipment."
-  }
- ],
- "threats": [
-  {
-   "id": "fatigue",
-   "kind": "Fatigue",
-   "signature": "A knee trembles.",
-   "beats_normal_powers_by": "The crowd wants more.",
-   "counter_hint": "Ask the coach for rest."
-  },
-  {
-   "id": "name_mismatch",
-   "kind": "Name mismatch",
-   "signature": "A pass goes gray.",
-   "beats_normal_powers_by": "A line forms behind.",
-   "counter_hint": "Bring a witness."
-  },
-  {
-   "id": "delay",
-   "kind": "Delay",
-   "signature": "A lamp stays amber.",
-   "beats_normal_powers_by": "Warmup time vanishes.",
-   "counter_hint": "Request inspection."
-  },
-  {
-   "id": "sponsor_pressure",
-   "kind": "Sponsor pressure",
-   "signature": "A logo covers a name.",
-   "beats_normal_powers_by": "Nobody recognizes the entrant.",
-   "counter_hint": "Read the name aloud."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "The event controls entry",
-   "Gear is visible equipment",
-   "A coach may withdraw an athlete",
-   "Rank is earned through results",
-   "Time limits matter",
-   "Officials decide outcomes"
-  ],
-  "canon_characters": [
-   "Joe",
-   "Junk Dog",
-   "Nanbu",
-   "Sachio",
-   "Yuri",
-   "Yukiko",
-   "Aragaki",
-   "Mikio",
-   "Chief",
-   "Mac",
-   "Bonjiri",
-   "Oicho"
-  ],
-  "signature_moves": [
-   "Gearless Joe",
-   "Team Nowhere",
-   "Shirato Gear",
-   "ACE Gear",
-   "Mac Time",
-   "Nomad Joe"
-  ],
-  "signature_combos": [
-   "nameless gearless challenger",
-   "one-eyed trainer and orphan"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

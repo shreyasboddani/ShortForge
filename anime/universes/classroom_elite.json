@@ -1,615 +1,727 @@
 {
- "id": "classroom_elite",
- "title": "Classroom of the Elite",
- "aliases": [
-  "Youkoso Jitsuryoku"
- ],
- "subgenres": [
-  "psychological"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Classroom of the Elite · sevenseasentertainment.com",
-   "kind": "official",
-   "url": "https://sevenseasentertainment.com/series/classroom-of-the-elite-light-novel/",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "classroom_elite",
+  "title": "Classroom of the Elite",
+  "aliases": [
+    "Youkoso Jitsuryoku"
+  ],
+  "subgenres": [
+    "psychological"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Classroom of the Elite · sevenseasentertainment.com",
+      "kind": "official",
+      "url": "https://sevenseasentertainment.com/series/classroom-of-the-elite-light-novel/",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Point-based school society: class points, private points and special exams",
+    "system_kind": "social",
+    "source": "A government school pays students monthly points based on class behavior; everything is bought with points, and special exams move whole classes up or down.",
+    "acquisition": "Enter the school, get sorted into a class A to D, and fight with schemes, alliances and test scores.",
+    "awakening_age": null,
+    "visible_signature": "A phone app shows each student's private points; a board in the hall ranks the four classes.",
+    "categories": [
+      {
+        "id": "schemer",
+        "name": "Schemer",
+        "description": "Wins exams through hidden plans and manipulation.",
+        "everyday_use": "A boy gets a whole class to clean the room by letting them think it was their idea.",
+        "combat_use": "Traps, double agents, fake alliances.",
+        "visual": "Chess pieces and strings over the room.",
+        "color": "violet",
+        "counters": [
+          "leader"
+        ]
+      },
+      {
+        "id": "leader",
+        "name": "Charismatic leader",
+        "description": "Unites a class through trust.",
+        "everyday_use": "A girl ends a lunchroom argument with one smile.",
+        "combat_use": "Votes, team exams.",
+        "visual": "Warm light spreading across a crowd.",
+        "color": "gold",
+        "counters": [
+          "bully"
+        ]
+      },
+      {
+        "id": "scholar",
+        "name": "Scholar",
+        "description": "Top test scores; carries written exams.",
+        "everyday_use": "A girl explains a math problem to the whole bus.",
+        "combat_use": "Written exams, tutoring weak classmates.",
+        "visual": "Equations floating.",
+        "color": "blue",
+        "counters": [
+          "athlete"
+        ]
+      },
+      {
+        "id": "athlete",
+        "name": "Athlete",
+        "description": "Wins physical events.",
+        "everyday_use": "A boy carries the class's water jugs up four floors.",
+        "combat_use": "Sports festival, island survival.",
+        "visual": "Running streaks.",
+        "color": "green",
+        "counters": [
+          "schemer"
+        ]
+      },
+      {
+        "id": "bully",
+        "name": "Intimidator",
+        "description": "Rules through fear.",
+        "everyday_use": "A senior who gets the best table every day.",
+        "combat_use": "Threats, forcing deals.",
+        "visual": "Red shadow behind the eyes.",
+        "color": "red",
+        "counters": [
+          "scholar"
+        ]
+      },
+      {
+        "id": "info",
+        "name": "Information broker",
+        "description": "Knows everyone's secrets.",
+        "everyday_use": "A girl knows every dating rumor before lunch.",
+        "combat_use": "Blackmail, intel trades.",
+        "visual": "Glowing phone screens.",
+        "color": "cyan",
+        "counters": [
+          "schemer"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "class_d",
+        "label": "Class D",
+        "meaning": "The lowest class, called defective.",
+        "order": 0
+      },
+      {
+        "id": "class_c",
+        "label": "Class C",
+        "meaning": "Lower middle class.",
+        "order": 1
+      },
+      {
+        "id": "class_b",
+        "label": "Class B",
+        "meaning": "Upper middle class.",
+        "order": 2
+      },
+      {
+        "id": "class_a",
+        "label": "Class A",
+        "meaning": "The top class, guaranteed good futures.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Bad behavior costs the whole class points.",
+      "Expulsion can happen in special exams.",
+      "Points can buy almost anything, even test scores.",
+      "Students can't leave campus or contact the outside."
+    ],
+    "combat_logic": [
+      "Class rankings move by class points.",
+      "Exams hide extra rules to find.",
+      "Alliances between classes are temporary.",
+      "Information is worth more than points."
+    ],
+    "naming_pattern": "Plans named after games: '<Card or Board Game> Gambit'. Never canon exam names.",
+    "rules": [
+      {
+        "id": "monthly",
+        "text": "Each month students get private points based on their class's points.",
+        "kind": "hard"
+      },
+      {
+        "id": "four_classes",
+        "text": "A year is split into classes A to D, ranked by class points.",
+        "kind": "hard"
+      },
+      {
+        "id": "class_a_future",
+        "text": "Only the class finishing as A gets the promised future.",
+        "kind": "hard"
+      },
+      {
+        "id": "points_buy",
+        "text": "Private points buy food, items and sometimes favors or scores.",
+        "kind": "hard"
+      },
+      {
+        "id": "special_exams",
+        "text": "Special exams with hidden rules can move points or expel students.",
+        "kind": "hard"
+      },
+      {
+        "id": "closed_campus",
+        "text": "Students live on a closed campus with no outside contact.",
+        "kind": "hard"
+      },
+      {
+        "id": "cameras",
+        "text": "Cameras watch most areas, but not all.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic",
+        "text": "No powers; only brains, bodies and social skill.",
+        "kind": "hard"
+      },
+      {
+        "id": "class_switch",
+        "text": "Moving to another class costs a huge number of points.",
+        "kind": "hard"
+      },
+      {
+        "id": "hidden_ace",
+        "text": "The quiet student is often hiding his true ability.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "private_points",
+        "term": "private points",
+        "meaning": "Personal money on your phone.",
+        "usage": "I had eight private points left",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "class_points",
+        "term": "class points",
+        "meaning": "Your class's group score.",
+        "usage": "we lost three hundred class points",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "special_exam",
+        "term": "special exam",
+        "meaning": "An unusual test with hidden rules.",
+        "usage": "a special exam on an island",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "expulsion",
+        "term": "expulsion",
+        "meaning": "Being kicked out.",
+        "usage": "one student will face expulsion",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "class_d_t",
+        "term": "Class D",
+        "meaning": "The lowest-ranked class.",
+        "usage": "Class D, the defects",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "student_council",
+        "term": "student council",
+        "meaning": "Students who run campus affairs.",
+        "usage": "the student council president",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "alliance",
+        "term": "alliance",
+        "meaning": "A deal between classes.",
+        "usage": "an alliance with Class B",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "betrayal",
+        "term": "betrayal",
+        "meaning": "Breaking an alliance.",
+        "usage": "the betrayal came on day three",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "leader_t",
+        "term": "class leader",
+        "meaning": "The person a class follows.",
+        "usage": "who's our class leader",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "camera",
+        "term": "surveillance camera",
+        "meaning": "School cameras.",
+        "usage": "no camera covers that stairwell",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mock",
+        "term": "mock exam",
+        "meaning": "A practice test.",
+        "usage": "I aced the mock exam",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "vote",
+        "term": "class vote",
+        "meaning": "A vote that can expel someone.",
+        "usage": "the class vote is tomorrow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "protect",
+        "term": "protect point",
+        "meaning": "A point that saves you from expulsion.",
+        "usage": "I traded my protect point",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "festival",
+        "term": "sports festival",
+        "meaning": "Athletics event that moves points.",
+        "usage": "the sports festival decides it",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "store",
+        "term": "campus store",
+        "meaning": "Shop selling everything for points.",
+        "usage": "free vegetables at the campus store",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "advanced_nurturing",
+        "term": "Advanced Nurturing High School",
+        "meaning": "The elite government school.",
+        "usage": "welcome to Advanced Nurturing",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Crisp clean lines.",
+    "shading": "Soft cel shading, sharp eye glints.",
+    "lighting": "Bright campus days, dim scheming rooms.",
+    "atmosphere": "Pristine modern campus, cameras everywhere.",
+    "palette": [
+      "uniform red",
+      "blazer white",
+      "campus green",
+      "phone blue"
+    ],
+    "composition": [
+      "cold close-up of half-lidded eyes",
+      "wide classroom shot",
+      "chessboard metaphor"
+    ],
+    "vfx_language": [
+      "chess pieces",
+      "phone point counters",
+      "ice-cold blue overlays"
+    ],
+    "signature_shapes": [
+      "class ranking board",
+      "smartphone point app",
+      "chess pieces"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show class letter and point balance; they rise or fall after exams.",
+    "hero_power_colors": [
+      "violet",
+      "blue",
+      "gold",
+      "green",
+      "cyan"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "moods": [
+      "cool",
+      "pastel",
+      "gloomy"
+    ],
+    "backdrops": [
+      "schoolyard",
+      "city",
+      "sea",
+      "plaza"
+    ],
+    "floors": [
+      "tile",
+      "wood",
+      "sand"
+    ],
+    "walls": [
+      "white",
+      "red",
+      "gray",
+      "cream"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "insert",
+      "two",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "expressionless boy with hands in pockets",
+      "sharp girl with long hair and crossed arms",
+      "grinning delinquent leader"
+    ],
+    "wardrobe": [
+      {
+        "id": "blazer",
+        "who": "Students",
+        "description": "Red blazer with white trim.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "pe",
+        "who": "PE and exams",
+        "description": "Gym tracksuit.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "teacher",
+        "who": "Teachers",
+        "description": "Suit, ID lanyard.",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "island",
+        "who": "Survival exam",
+        "description": "Gym clothes and survival pack.",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "blank eyes",
+      "small smirks",
+      "neat school hair"
+    ],
+    "gear": [
+      {
+        "id": "phone",
+        "name": "smartphone",
+        "looks_like": "a phone showing points",
+        "sculpt_hint": "flat rounded box, screen inset"
+      },
+      {
+        "id": "chess",
+        "name": "chess piece",
+        "looks_like": "a black king",
+        "sculpt_hint": "cylinder base, sphere, small cross"
+      },
+      {
+        "id": "card",
+        "name": "exam card",
+        "looks_like": "a sealed envelope card",
+        "sculpt_hint": "thin box, flap"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "class letter badges",
+      "council armband"
+    ],
+    "oc_rules": [
+      "No blank-faced genius hiding at half effort.",
+      "No stern black-haired girl who wants Class A alone.",
+      "OC exams are invented.",
+      "OC classes have new teachers."
+    ]
+  },
+  "world": {
+    "regions": [
+      "the campus",
+      "a survival island",
+      "a cruise ship"
+    ],
+    "institutions": [
+      "the school",
+      "student council",
+      "teachers"
+    ],
+    "factions": [
+      "Class A",
+      "Class B",
+      "Class C",
+      "Class D"
+    ],
+    "hierarchy": [
+      "council",
+      "Class A",
+      "Class B",
+      "Class C",
+      "Class D"
+    ],
+    "everyday_life": [
+      "Students buy free vegetables when points run low.",
+      "A girl counts her points before buying a drink.",
+      "The ranking board draws a crowd every month.",
+      "A boy reads alone on a bench every lunch.",
+      "Students whisper about the next exam.",
+      "A café on campus is full of schemers.",
+      "Kids nervously check their phones at midnight for points."
+    ],
+    "environments": [
+      {
+        "id": "classroom",
+        "name": "Classroom",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Bright classroom with a camera in the corner",
+        "architecture": "Desks",
+        "lighting": "Daylight",
+        "key_objects": [
+          "desk",
+          "camera",
+          "board"
+        ],
+        "landmark_hint": "a corner camera"
+      },
+      {
+        "id": "island",
+        "name": "Survival Island",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "green",
+        "backdrop": "sea",
+        "mood": "warm",
+        "visual_brief": "Beach with a tent camp",
+        "architecture": "Tents",
+        "lighting": "Hot sun",
+        "key_objects": [
+          "tent",
+          "fire_pit",
+          "flag"
+        ],
+        "landmark_hint": "a class flag"
+      },
+      {
+        "id": "cafe",
+        "name": "Campus Café",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Quiet tables for deals",
+        "architecture": "Counter",
+        "lighting": "Soft",
+        "key_objects": [
+          "table",
+          "cup",
+          "counter"
+        ],
+        "landmark_hint": "a coffee counter"
+      },
+      {
+        "id": "rooftop",
+        "name": "Rooftop",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Secret meetings by the fence",
+        "architecture": "Fence",
+        "lighting": "Dusk",
+        "key_objects": [
+          "fence",
+          "door",
+          "bench"
+        ],
+        "landmark_hint": "a stairwell door"
+      },
+      {
+        "id": "ship",
+        "name": "Cruise Ship Deck",
+        "kind": "exterior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "sea",
+        "mood": "warm",
+        "visual_brief": "Luxury ship deck",
+        "architecture": "Rails",
+        "lighting": "Sun",
+        "key_objects": [
+          "rail",
+          "chair",
+          "pool"
+        ],
+        "landmark_hint": "a lifeboat"
+      },
+      {
+        "id": "council",
+        "name": "Student Council Room",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Formal room with a long desk",
+        "architecture": "Long desk",
+        "lighting": "Cold",
+        "key_objects": [
+          "desk",
+          "chair",
+          "file"
+        ],
+        "landmark_hint": "a president's chair"
+      },
+      {
+        "id": "store",
+        "name": "Campus Store",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Shelves and a free-items bin",
+        "architecture": "Shelves",
+        "lighting": "Bright",
+        "key_objects": [
+          "shelf",
+          "bin",
+          "register"
+        ],
+        "landmark_hint": "a free-items bin"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Cold, clever social chess.",
+    "stakes": "Expulsion, class rank, a future.",
+    "humor": "Dry, awkward social moments.",
+    "pacing": "Slow scheming, sudden reveal.",
+    "themes": [
+      "true ability",
+      "using people",
+      "equality is a lie"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A Class D student's hidden plan.",
+      "world_hook": "In this town, the school pays you every month for being good."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "A special exam with hidden rules.",
+      "world_hook": "In this town, every test has a rule they don't tell you."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Someone secretly saves a classmate from expulsion.",
+      "world_hook": "In this town, one student gets voted out every term."
+    }
+  ],
+  "threats": [
+    {
+      "id": "tyrant",
+      "kind": "tyrant class leader",
+      "signature": "Uses fear and betrayal.",
+      "beats_normal_powers_by": "Honest leaders get crushed.",
+      "counter_hint": "A trap he walks into."
+    },
+    {
+      "id": "vote",
+      "kind": "expulsion vote",
+      "signature": "Class must expel one student.",
+      "beats_normal_powers_by": "Kindness can't save everyone.",
+      "counter_hint": "Points that buy protection."
+    },
+    {
+      "id": "spy",
+      "kind": "inside spy",
+      "signature": "Leaks plans.",
+      "beats_normal_powers_by": "Every plan is known.",
+      "counter_hint": "Feed the spy a false plan."
+    },
+    {
+      "id": "hidden_rule",
+      "kind": "hidden exam rule",
+      "signature": "A rule nobody noticed.",
+      "beats_normal_powers_by": "Scores don't matter.",
+      "counter_hint": "An observer who reads the fine print."
+    },
+    {
+      "id": "genius",
+      "kind": "genius rival",
+      "signature": "Perfect in every subject.",
+      "beats_normal_powers_by": "Outscores everyone.",
+      "counter_hint": "Win in a different game."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No supernatural powers.",
+      "No canon students.",
+      "Do not name the anime in narration.",
+      "Point rules apply.",
+      "No canon exam copies.",
+      "No real violence shown."
+    ],
+    "canon_characters": [
+      "Ayanokoji",
+      "Kiyotaka Ayanokoji",
+      "Horikita",
+      "Suzune Horikita",
+      "Kushida",
+      "Kikyo Kushida",
+      "Ryuen",
+      "Sakayanagi",
+      "Ichinose",
+      "Hirata",
+      "Karuizawa",
+      "Sudo",
+      "Chabashira",
+      "Katsuragi",
+      "Manabu",
+      "Koenji"
+    ],
+    "signature_moves": [
+      "White Room",
+      "Class D Defects",
+      "Island Special Exam",
+      "Advanced Nurturing",
+      "Protect Point Gambit",
+      "Sakayanagi Chess"
+    ],
+    "signature_combos": [
+      "An expressionless genius hiding in the worst class with a sharp-tongued partner",
+      "A cane-using girl who rules Class A"
+    ],
+    "famous_lines": [
+      "All people are nothing but tools"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid second-year arcs.",
+    "content_limits": [
+      "No violence shown as rewarded.",
+      "No sexual content."
+    ]
   }
- ],
- "power_system": {
-  "name": "class points, special exams",
-  "system_kind": "social",
-  "source": "Collective costs of status",
-  "acquisition": "Enroll in an isolated merit-based high school.",
-  "visible_signature": "raised notebook",
-  "categories": [
-   {
-    "id": "delegate",
-    "name": "Delegate",
-    "description": "Represents the class.",
-    "everyday_use": "Count attendance.",
-    "combat_use": "Read the absent note.",
-    "visual": "raised notebook",
-    "color": "gold"
-   },
-   {
-    "id": "organizer",
-    "name": "Organizer",
-    "description": "Budgets shared time.",
-    "everyday_use": "Set study groups.",
-    "combat_use": "Trade the time slot.",
-    "visual": "calendar tabs",
-    "color": "blue"
-   },
-   {
-    "id": "observer",
-    "name": "Observer",
-    "description": "Notices unfair assumptions.",
-    "everyday_use": "Return lost stationery.",
-    "combat_use": "Ask for a dated record.",
-    "visual": "turned name card",
-    "color": "cyan"
-   },
-   {
-    "id": "tutor",
-    "name": "Tutor",
-    "description": "Shares practice.",
-    "everyday_use": "Explain a homework problem.",
-    "combat_use": "Pair across friend groups.",
-    "visual": "split chalk line",
-    "color": "pink"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "student",
-    "label": "student",
-    "meaning": "Enroll in an isolated merit-based high school.",
-    "order": 0
-   },
-   {
-    "id": "delegate",
-    "label": "delegate",
-    "meaning": "Private points belong to individuals",
-    "order": 1
-   },
-   {
-    "id": "class_leader",
-    "label": "class leader",
-    "meaning": "A class decision has consequences",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Class points affect standing",
-   "Private points belong to individuals",
-   "Exam conditions vary",
-   "Students live on campus"
-  ],
-  "combat_logic": [
-   "A vote feels unfair.",
-   "Two teams miss rehearsal.",
-   "The class takes sides.",
-   "Pride prevents help."
-  ],
-  "naming_pattern": "Invent a short class points nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Class points affect standing.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Private points belong to individuals.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Exam conditions vary.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "Students live on campus.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "A class decision has consequences.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "An announced deadline matters.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Allow rival cooperation.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Avoid omniscient schemes.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "class_points",
-    "term": "class points",
-    "meaning": "group standing",
-    "usage": "class points — group standing",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "private_points",
-    "term": "private points",
-    "meaning": "personal credits",
-    "usage": "private points — personal credits",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "special_exam",
-    "term": "special exam",
-    "meaning": "unusual assessment",
-    "usage": "special exam — unusual assessment",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "class_a",
-    "term": "Class A",
-    "meaning": "top placement",
-    "usage": "Class A — top placement",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "class_d",
-    "term": "Class D",
-    "meaning": "lower placement",
-    "usage": "Class D — lower placement",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "campus",
-    "term": "campus",
-    "meaning": "school grounds",
-    "usage": "campus — school grounds",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "dorm",
-    "term": "dorm",
-    "meaning": "student residence",
-    "usage": "dorm — student residence",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rank",
-    "term": "rank",
-    "meaning": "relative position",
-    "usage": "rank — relative position",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "council",
-    "term": "council",
-    "meaning": "student leadership",
-    "usage": "council — student leadership",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "expulsion",
-    "term": "expulsion",
-    "meaning": "forced departure",
-    "usage": "expulsion — forced departure",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "homeroom",
-    "term": "homeroom",
-    "meaning": "class meeting",
-    "usage": "homeroom — class meeting",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "delegate",
-    "term": "delegate",
-    "meaning": "chosen representative",
-    "usage": "delegate — chosen representative",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "organizer",
-    "term": "Organizer",
-    "meaning": "Budgets shared time.",
-    "usage": "Our organizer has a plan."
-   },
-   {
-    "id": "observer",
-    "term": "Observer",
-    "meaning": "Notices unfair assumptions.",
-    "usage": "Our observer has a plan."
-   },
-   {
-    "id": "tutor",
-    "term": "Tutor",
-    "meaning": "Shares practice.",
-    "usage": "Our tutor has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against gold braid",
-  "shading": "Two tones under the screen",
-  "lighting": "Sidelights across the timer",
-  "atmosphere": "Still smiles and shifting alliances",
-  "palette": [
-   "gold",
-   "blue",
-   "cyan",
-   "pink"
-  ],
-  "composition": [
-   "low past point card",
-   "overhead at Mall",
-   "tight on receipt"
-  ],
-  "vfx_language": [
-   "raised notebook",
-   "calendar tabs",
-   "turned name card",
-   "split chalk line"
-  ],
-  "signature_shapes": [
-   "plastic tile",
-   "curled paper",
-   "ring binding"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for collective costs of status",
-  "hero_power_colors": [
-   "gold",
-   "blue",
-   "cyan",
-   "pink"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "cool",
-   "warm",
-   "pastel"
-  ],
-  "backdrops": [
-   "none",
-   "schoolyard",
-   "plaza",
-   "trees",
-   "houses"
-  ],
-  "floors": [
-   "tile",
-   "wood",
-   "dirt",
-   "stone"
-  ],
-  "walls": [
-   "gray",
-   "brown",
-   "white",
-   "cream"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "gold cropped jacket with gold braid trim",
-   "blue loose overshirt with gold braid trim",
-   "cyan rolled cuffs with gold braid trim",
-   "pink layered vest with gold braid trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "delegate",
-    "who": "delegate",
-    "description": "gold cropped jacket with gold braid trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "student",
-    "who": "student",
-    "description": "blue loose overshirt with gold braid trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "tutor",
-    "who": "tutor",
-    "description": "cyan rolled cuffs with gold braid trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "monitor",
-    "who": "monitor",
-    "description": "pink layered vest with gold braid trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "point_card",
-    "name": "point card",
-    "looks_like": "plastic tile",
-    "sculpt_hint": "Block the point card silhouette, split the plastic tile into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "receipt",
-    "name": "receipt",
-    "looks_like": "curled paper",
-    "sculpt_hint": "Block the receipt silhouette, split the curled paper into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "notebook",
-    "name": "notebook",
-    "looks_like": "ring binding",
-    "sculpt_hint": "Block the notebook silhouette, split the ring binding into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with gold braid",
-   "short uneven fringe",
-   "an expressive brow beneath a cyan band"
-  ],
-  "oc_rules": [
-   "Invent a local delegate outside the central cast.",
-   "Use gold braid as an original motif.",
-   "Leave insignia blank.",
-   "Never combine detached genius hides skills."
-  ]
- },
- "world": {
-  "regions": [
-   "academic wing",
-   "dorm quarter",
-   "shopping district"
-  ],
-  "institutions": [
-   "student council",
-   "homeroom",
-   "exam board"
-  ],
-  "factions": [
-   "delegates",
-   "sports club",
-   "tutors"
-  ],
-  "hierarchy": [
-   "student",
-   "delegate",
-   "class leader"
-  ],
-  "everyday_life": [
-   "Count attendance.",
-   "Set study groups.",
-   "Return lost stationery.",
-   "Explain a homework problem.",
-   "A delegate checks the point card before leaving Lecture hall.",
-   "A student checks the receipt before leaving Dorm lounge.",
-   "A tutor checks the notebook before leaving Mall."
-  ],
-  "environments": [
-   {
-    "id": "lecture_hall",
-    "name": "Lecture hall",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Lecture hall, screen framed by partitions with desk in the foreground.",
-    "architecture": "Partitions along the tile approach to the screen",
-    "lighting": "Fluorescents across the desk",
-    "key_objects": [
-     "screen",
-     "desk"
-    ],
-    "landmark_hint": "Oversize screen in silhouette above the desk"
-   },
-   {
-    "id": "dorm_lounge",
-    "name": "Dorm lounge",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Dorm lounge, sofa framed by cubbies with timer in the foreground.",
-    "architecture": "Cubbies along the wood approach to the sofa",
-    "lighting": "Sidelights across the timer",
-    "key_objects": [
-     "sofa",
-     "timer"
-    ],
-    "landmark_hint": "Oversize sofa in silhouette above the timer"
-   },
-   {
-    "id": "mall",
-    "name": "Mall",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "white",
-    "backdrop": "none",
-    "mood": "pastel",
-    "visual_brief": "Mall, register framed by shelves with receipt in the foreground.",
-    "architecture": "Shelves along the tile approach to the register",
-    "lighting": "Pendants across the receipt",
-    "key_objects": [
-     "register",
-     "receipt"
-    ],
-    "landmark_hint": "Oversize register in silhouette above the receipt"
-   },
-   {
-    "id": "track",
-    "name": "Track",
-    "kind": "exterior",
-    "floor": "dirt",
-    "walls": "brown",
-    "backdrop": "schoolyard",
-    "mood": "warm",
-    "visual_brief": "Track, flag framed by stands with cone in the foreground.",
-    "architecture": "Stands along the dirt approach to the flag",
-    "lighting": "Sunshine across the cone",
-    "key_objects": [
-     "flag",
-     "cone"
-    ],
-    "landmark_hint": "Oversize flag in silhouette above the cone"
-   },
-   {
-    "id": "courtyard",
-    "name": "Courtyard",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "cream",
-    "backdrop": "plaza",
-    "mood": "pastel",
-    "visual_brief": "Courtyard, fountain framed by balconies with bench in the foreground.",
-    "architecture": "Balconies along the stone approach to the fountain",
-    "lighting": "Daylight across the bench",
-    "key_objects": [
-     "fountain",
-     "bench"
-    ],
-    "landmark_hint": "Oversize fountain in silhouette above the bench"
-   },
-   {
-    "id": "library",
-    "name": "Library",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Library, shelf framed by lintels with book in the foreground.",
-    "architecture": "Lintels along the wood approach to the shelf",
-    "lighting": "Candles across the book",
-    "key_objects": [
-     "shelf",
-     "book"
-    ],
-    "landmark_hint": "Oversize shelf in silhouette above the book"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Still smiles and shifting alliances",
-  "stakes": "One desk stays empty.",
-  "humor": "Set study groups.",
-  "pacing": "Pause at rooms fill up. before the choice.",
-  "themes": [
-   "Collective costs of status",
-   "student,delegate,class leader",
-   "Rumor"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Represents the class. Read the absent note.",
-   "world_hook": "In this school, one late student can cost us all points."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Budgets shared time. Trade the time slot.",
-   "world_hook": "In this town, class points affect standing."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Notices unfair assumptions. Ask for a dated record.",
-   "world_hook": "In this town, private points belong to individuals."
-  }
- ],
- "threats": [
-  {
-   "id": "absent_voice",
-   "kind": "Absent voice",
-   "signature": "One desk stays empty.",
-   "beats_normal_powers_by": "A vote feels unfair.",
-   "counter_hint": "Read the absent note."
-  },
-  {
-   "id": "schedule_clash",
-   "kind": "Schedule clash",
-   "signature": "Rooms fill up.",
-   "beats_normal_powers_by": "Two teams miss rehearsal.",
-   "counter_hint": "Trade the time slot."
-  },
-  {
-   "id": "rumor",
-   "kind": "Rumor",
-   "signature": "A name gets crossed out.",
-   "beats_normal_powers_by": "The class takes sides.",
-   "counter_hint": "Ask for a dated record."
-  },
-  {
-   "id": "surprise_test",
-   "kind": "Surprise test",
-   "signature": "Scores flash low.",
-   "beats_normal_powers_by": "Pride prevents help.",
-   "counter_hint": "Pair across friend groups."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Class points affect standing",
-   "Private points belong to individuals",
-   "Exam conditions vary",
-   "Students live on campus",
-   "A class decision has consequences",
-   "An announced deadline matters"
-  ],
-  "canon_characters": [
-   "Ayanokoji",
-   "Horikita",
-   "Kushida",
-   "Ryuen",
-   "Sakayanagi",
-   "Ichinose",
-   "Karuizawa",
-   "Hirata",
-   "Sudo",
-   "Koenji",
-   "Chabashira",
-   "Nagumo"
-  ],
-  "signature_moves": [
-   "White Room",
-   "Black Room",
-   "Dragon Boy",
-   "Masterpiece of the White Room",
-   "Island Exam Map",
-   "Class Vote Test"
-  ],
-  "signature_combos": [
-   "detached genius hides skills",
-   "isolated black-haired honor student"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

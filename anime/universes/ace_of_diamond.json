@@ -1,624 +1,723 @@
 {
- "id": "ace_of_diamond",
- "title": "Ace of Diamond",
- "aliases": [
-  "Ace of the Diamond"
- ],
- "subgenres": [
-  "sports"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Ace of Diamond · kodansha.us",
-   "kind": "official",
-   "url": "https://kodansha.us/series/ace-of-the-diamond/",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "ace_of_diamond",
+  "title": "Ace of Diamond",
+  "aliases": [
+    "Ace of the Diamond"
+  ],
+  "subgenres": [
+    "sports"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Ace of Diamond · kodansha.us",
+      "kind": "official",
+      "url": "https://kodansha.us/series/ace-of-the-diamond/",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "High school baseball: pitching arsenals, batteries and the summer tournament",
+    "system_kind": "technique",
+    "source": "Arm, grip, control and the trust between a pitcher and his catcher.",
+    "acquisition": "A country kid gets scouted to a powerhouse boarding school and fights a hundred players for the ace number.",
+    "awakening_age": null,
+    "visible_signature": "A pitcher's ball leaves a trail showing its movement: a sharp break, a late hop or a lazy drop.",
+    "categories": [
+      {
+        "id": "power_pitcher",
+        "name": "Power pitcher",
+        "description": "Overpowers batters with fastball velocity.",
+        "everyday_use": "A farm boy throws a hay bale up into the loft.",
+        "combat_use": "High heat that blows hitters away.",
+        "visual": "A white streak and a mitt that pops.",
+        "color": "red",
+        "counters": [
+          "contact"
+        ]
+      },
+      {
+        "id": "moving_ball",
+        "name": "Moving-ball pitcher",
+        "description": "Throws fastballs that dart late and unpredictably.",
+        "everyday_use": "A kid skips stones that curve around rocks.",
+        "combat_use": "Late movement that jams hitters.",
+        "visual": "Ball wobbling right before the plate.",
+        "color": "cyan",
+        "counters": [
+          "slugger"
+        ]
+      },
+      {
+        "id": "catcher",
+        "name": "Catcher",
+        "description": "Calls pitches and reads batters from behind the plate.",
+        "everyday_use": "A girl reads her teacher's mood and plans the whole class day.",
+        "combat_use": "Pitch sequences, framing, throwing out runners.",
+        "visual": "Glove set like a target, finger signs flashing.",
+        "color": "blue",
+        "counters": [
+          "speedster"
+        ]
+      },
+      {
+        "id": "slugger",
+        "name": "Cleanup slugger",
+        "description": "Hits for power from the fourth slot.",
+        "everyday_use": "A woodcutter splits logs in one swing.",
+        "combat_use": "Home runs and deep doubles.",
+        "visual": "Ball rocketing into the sky.",
+        "color": "orange",
+        "counters": [
+          "power_pitcher"
+        ]
+      },
+      {
+        "id": "contact",
+        "name": "Contact hitter",
+        "description": "Fouls off pitches until he gets one he likes.",
+        "everyday_use": "A kid who never misses a falling leaf.",
+        "combat_use": "Bunts, slaps, ten-pitch at-bats.",
+        "visual": "Many small bat flicks.",
+        "color": "green",
+        "counters": [
+          "moving_ball"
+        ]
+      },
+      {
+        "id": "speedster",
+        "name": "Base stealer",
+        "description": "Turns walks into doubles with speed.",
+        "everyday_use": "A newspaper boy beats every traffic light.",
+        "combat_use": "Steals, taking the extra base.",
+        "visual": "Dust plume at second base.",
+        "color": "yellow",
+        "counters": [
+          "catcher"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "second_string",
+        "label": "Second string",
+        "meaning": "Practices with the reserves.",
+        "order": 0
+      },
+      {
+        "id": "first_string",
+        "label": "First string",
+        "meaning": "Registered on the tournament bench.",
+        "order": 1
+      },
+      {
+        "id": "ace_number",
+        "label": "Ace",
+        "meaning": "Wears jersey number one.",
+        "order": 2
+      },
+      {
+        "id": "nationals",
+        "label": "National tournament starter",
+        "meaning": "Starts at the national stadium.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Pitch counts limit how long an arm lasts.",
+      "A new pitch takes months to control.",
+      "The yips can wreck a thrower overnight.",
+      "A wild arm walks batters and loads the bases."
+    ],
+    "combat_logic": [
+      "Pitcher and catcher must trust the same plan.",
+      "Changing speeds beats pure heat.",
+      "Runners on base change every pitch call.",
+      "One error in a late inning can end the summer."
+    ],
+    "naming_pattern": "A number plus a grip nickname: 'the Knuckle Vee', '<Shape> Ball'. Never a canon pitch name.",
+    "rules": [
+      {
+        "id": "nine_innings",
+        "text": "Games are nine innings; three outs end each half.",
+        "kind": "hard"
+      },
+      {
+        "id": "strikeout",
+        "text": "Three strikes is an out; four balls is a walk.",
+        "kind": "hard"
+      },
+      {
+        "id": "one_loss",
+        "text": "Summer tournaments are single elimination; one loss ends the season.",
+        "kind": "hard"
+      },
+      {
+        "id": "ace_number",
+        "text": "Jersey one goes to the ace pitcher, chosen by the coach.",
+        "kind": "hard"
+      },
+      {
+        "id": "bench_limit",
+        "text": "Only a limited roster may be registered for a tournament.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_return",
+        "text": "A player taken out of a game cannot come back into it.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic",
+        "text": "No supernatural pitches; movement comes from grip and spin.",
+        "kind": "hard"
+      },
+      {
+        "id": "dorm_life",
+        "text": "Powerhouse players live in dorms and share rooms with seniors.",
+        "kind": "soft"
+      },
+      {
+        "id": "third_years",
+        "text": "Third-years retire from the club after their last summer.",
+        "kind": "hard"
+      },
+      {
+        "id": "prefecture_winner",
+        "text": "Only the prefecture's tournament winner goes to the national stadium.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "battery",
+        "term": "battery",
+        "meaning": "The pitcher and catcher pair.",
+        "usage": "we're a battery now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "moving",
+        "term": "moving fastball",
+        "meaning": "A fastball that shifts late.",
+        "usage": "my moving fastball broke his bat",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "changeup",
+        "term": "changeup",
+        "meaning": "A slow pitch thrown with a fastball arm.",
+        "usage": "he swung way early on the changeup",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "slider",
+        "term": "slider",
+        "meaning": "A pitch that breaks sideways.",
+        "usage": "a slider off the plate",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bunt",
+        "term": "bunt",
+        "meaning": "Tapping the ball softly into play.",
+        "usage": "sacrifice bunt, again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cleanup",
+        "term": "cleanup",
+        "meaning": "The fourth batter, usually the strongest.",
+        "usage": "their cleanup's a monster",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mound",
+        "term": "mound",
+        "meaning": "The pitcher's raised dirt circle.",
+        "usage": "I finally stood on the mound",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bullpen",
+        "term": "bullpen",
+        "meaning": "Where pitchers warm up.",
+        "usage": "warming in the bullpen all day",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "strike_zone",
+        "term": "strike zone",
+        "meaning": "The box a pitch must cross.",
+        "usage": "right on the corner of the strike zone",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "signs",
+        "term": "signs",
+        "meaning": "Finger signals from the catcher.",
+        "usage": "I shook off his signs",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "extra",
+        "term": "extra innings",
+        "meaning": "Innings after the ninth when tied.",
+        "usage": "thirteenth inning, still zero",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "walkoff",
+        "term": "walk-off",
+        "meaning": "A hit that ends the game in the home team's favor.",
+        "usage": "a walk-off single",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "steal",
+        "term": "steal",
+        "meaning": "Running to the next base during a pitch.",
+        "usage": "he stole second on me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "no_hitter",
+        "term": "no-hitter",
+        "meaning": "A game with no hits allowed.",
+        "usage": "a no-hitter through six",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "first_string_t",
+        "term": "first string",
+        "meaning": "The top roster.",
+        "usage": "I made first string",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "koshien_t",
+        "term": "Koshien",
+        "meaning": "The national high school stadium and its tournament.",
+        "usage": "take us to Koshien",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean lines with exaggerated windups.",
+    "shading": "Bright cel shading with sweat shine.",
+    "lighting": "Summer noon glare, stadium night lights.",
+    "atmosphere": "Dusty fields, cicadas, dorm rooms full of bats and cleats.",
+    "palette": [
+      "infield brown",
+      "jersey white",
+      "outfield green",
+      "summer blue"
+    ],
+    "composition": [
+      "catcher's-eye view of a pitch",
+      "pitcher silhouetted against the sky",
+      "scoreboard close-up"
+    ],
+    "vfx_language": [
+      "ball trails showing movement",
+      "mitt pop shockwave",
+      "heat shimmer over the infield"
+    ],
+    "signature_shapes": [
+      "baseball diamond",
+      "catcher's mitt",
+      "manual scoreboard"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show jersey number and position; jersey one glows.",
+    "hero_power_colors": [
+      "cyan",
+      "red",
+      "green",
+      "yellow",
+      "orange"
+    ],
+    "crowd_color": "white",
+    "threat_color": "blue",
+    "moods": [
+      "warm",
+      "pastel",
+      "cool"
+    ],
+    "backdrops": [
+      "schoolyard",
+      "hills",
+      "city"
+    ],
+    "floors": [
+      "dirt",
+      "grass"
+    ],
+    "walls": [
+      "green",
+      "white",
+      "navy"
+    ],
+    "cast_style": "beam",
+    "power_style": "sparks",
+    "camera_bias": [
+      "insert",
+      "low",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "loud country pitcher mid-windup",
+      "calm catcher crouched behind the plate",
+      "big slugger resting the bat on a shoulder"
+    ],
+    "wardrobe": [
+      {
+        "id": "uniform",
+        "who": "Players in games",
+        "description": "Pinstriped jersey, cap, high socks.",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "practice",
+        "who": "Practice",
+        "description": "Dirty undershirt and practice pants.",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "catcher_gear",
+        "who": "Catchers",
+        "description": "Mask, chest protector, shin guards.",
+        "renderer_outfit": "striped",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "school",
+        "who": "Students",
+        "description": "School uniform.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      }
+    ],
+    "hair_face": [
+      "buzz cuts",
+      "sunburned cheeks",
+      "grin with a chipped tooth"
+    ],
+    "gear": [
+      {
+        "id": "glove",
+        "name": "baseball glove",
+        "looks_like": "a brown leather glove",
+        "sculpt_hint": "curved palm shell, five finger lobes, web"
+      },
+      {
+        "id": "bat",
+        "name": "metal bat",
+        "looks_like": "a silver bat",
+        "sculpt_hint": "long tapered cylinder, knob"
+      },
+      {
+        "id": "ball",
+        "name": "baseball",
+        "looks_like": "a white ball with red stitches",
+        "sculpt_hint": "sphere, two curved seam strips"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "school name across jersey",
+      "cap logo"
+    ],
+    "oc_rules": [
+      "No loud country southpaw with a moving fastball.",
+      "No glasses-wearing catcher with a sly smile.",
+      "OC schools are invented.",
+      "OC pitches are named by grips, never canon names."
+    ]
+  },
+  "world": {
+    "regions": [
+      "countryside villages",
+      "Tokyo powerhouse school",
+      "national stadium"
+    ],
+    "institutions": [
+      "baseball clubs",
+      "prefectural tournament",
+      "national tournament"
+    ],
+    "factions": [
+      "powerhouse schools",
+      "public schools",
+      "scouts"
+    ],
+    "hierarchy": [
+      "coach",
+      "captain",
+      "first string",
+      "second string",
+      "first-years"
+    ],
+    "everyday_life": [
+      "A village kid throws at a tire hung from a tree.",
+      "Old men listen to the radio broadcast at the barber.",
+      "A dorm room smells of liniment and wet cleats.",
+      "Moms make rice balls for the whole team.",
+      "A brass band practises the fight song.",
+      "Townsfolk chalk the score on the bakery window.",
+      "Kids play catch with sponge balls in the alley."
+    ],
+    "environments": [
+      {
+        "id": "practice_field",
+        "name": "Practice Field",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "green",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Dusty field with nets and a pitching machine",
+        "architecture": "Backstop, dugout",
+        "lighting": "Noon sun",
+        "key_objects": [
+          "pitching_machine",
+          "backstop",
+          "dugout"
+        ],
+        "landmark_hint": "a tall backstop net"
+      },
+      {
+        "id": "bullpen",
+        "name": "Bullpen",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "white",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Two mounds side by side",
+        "architecture": "Fence, tin roof",
+        "lighting": "Evening",
+        "key_objects": [
+          "mound",
+          "mitt",
+          "bucket"
+        ],
+        "landmark_hint": "a bucket of balls"
+      },
+      {
+        "id": "dorm",
+        "name": "Team Dorm",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Tiny room with bunk beds and bats",
+        "architecture": "Bunk beds",
+        "lighting": "Desk lamp",
+        "key_objects": [
+          "bunk",
+          "bat",
+          "desk"
+        ],
+        "landmark_hint": "a rack of bats"
+      },
+      {
+        "id": "stadium",
+        "name": "Prefectural Stadium",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Night game with a packed stand",
+        "architecture": "Light towers",
+        "lighting": "Floodlights",
+        "key_objects": [
+          "scoreboard",
+          "dugout",
+          "mound"
+        ],
+        "landmark_hint": "a manual scoreboard"
+      },
+      {
+        "id": "village",
+        "name": "Country Village",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "wood",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Rice fields and a tiny ballfield",
+        "architecture": "Farmhouses",
+        "lighting": "Dusk",
+        "key_objects": [
+          "tire_swing",
+          "fence",
+          "bike"
+        ],
+        "landmark_hint": "a tire hung from a tree"
+      },
+      {
+        "id": "batting_cage",
+        "name": "Batting Cage",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Netted cages with machines",
+        "architecture": "Nets, steel frame",
+        "lighting": "Tubes",
+        "key_objects": [
+          "net",
+          "machine",
+          "bat"
+        ],
+        "landmark_hint": "a pitching machine"
+      },
+      {
+        "id": "bus",
+        "name": "Team Bus",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Silent ride after a loss",
+        "architecture": "Seats",
+        "lighting": "Dusk",
+        "key_objects": [
+          "seat",
+          "bag",
+          "window"
+        ],
+        "landmark_hint": "a cap left on a seat"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Loud, sincere grind for the ace number.",
+    "stakes": "The third-years' last summer.",
+    "humor": "Dorm pranks, a loud rookie.",
+    "pacing": "Inning-by-inning tension.",
+    "themes": [
+      "earning the number",
+      "trusting the catcher",
+      "seniors' last summer"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A wild pitcher's strange ball.",
+      "world_hook": "In this town, only one kid gets to wear number one."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Two pitchers fighting for the mound.",
+      "world_hook": "In this town, two pitchers share one bullpen and one dream."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A catcher who believes first.",
+      "world_hook": "In this town, the catcher decides who becomes the ace."
+    }
+  ],
+  "threats": [
+    {
+      "id": "slugger_t",
+      "kind": "monster slugger",
+      "signature": "Hits anything over the fence.",
+      "beats_normal_powers_by": "Fastballs get crushed.",
+      "counter_hint": "A pitch with late movement."
+    },
+    {
+      "id": "ace_t",
+      "kind": "rival ace",
+      "signature": "A perfect game into the ninth.",
+      "beats_normal_powers_by": "Hitters can't touch him.",
+      "counter_hint": "Bunts and patience."
+    },
+    {
+      "id": "yips",
+      "kind": "yips",
+      "signature": "Can't throw straight.",
+      "beats_normal_powers_by": "Skill vanishes.",
+      "counter_hint": "A catcher's trust."
+    },
+    {
+      "id": "heat",
+      "kind": "heat and pitch count",
+      "signature": "Arm dies in the eighth.",
+      "beats_normal_powers_by": "The ace is spent.",
+      "counter_hint": "A reliever's one pitch."
+    },
+    {
+      "id": "error",
+      "kind": "costly error",
+      "signature": "A dropped ball scores two.",
+      "beats_normal_powers_by": "Momentum swings.",
+      "counter_hint": "Calm leadership."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No supernatural pitches.",
+      "No canon players.",
+      "Do not name the anime in narration.",
+      "Baseball rules apply.",
+      "No canon pitch names.",
+      "No graphic injuries."
+    ],
+    "canon_characters": [
+      "Eijun",
+      "Sawamura",
+      "Eijun Sawamura",
+      "Furuya",
+      "Satoru Furuya",
+      "Miyuki",
+      "Kazuya Miyuki",
+      "Kuramochi",
+      "Haruichi",
+      "Ryosuke",
+      "Yuki",
+      "Tetsuya Yuki",
+      "Chris",
+      "Kataoka",
+      "Narumiya",
+      "Okumura"
+    ],
+    "signature_moves": [
+      "Cut Ball Sawamura",
+      "Numbers",
+      "Seido",
+      "Inashiro",
+      "Moving Fastball Kai",
+      "Vanishing Changeup"
+    ],
+    "signature_combos": [
+      "A loud southpaw with a moving fastball and a sly glasses catcher",
+      "A silent fireballer from the far north"
+    ],
+    "famous_lines": [
+      "Take me to Koshien"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid second-season finals.",
+    "content_limits": [
+      "No hazing shown as harmful.",
+      "No real schools."
+    ]
   }
- ],
- "power_system": {
-  "name": "pitching styles",
-  "system_kind": "technique",
-  "source": "Battery trust",
-  "acquisition": "Earn a roster spot at baseball practice.",
-  "visible_signature": "ball leaves mound",
-  "categories": [
-   {
-    "id": "pitcher",
-    "name": "Pitcher",
-    "description": "Starts each play.",
-    "everyday_use": "Play catch at dawn.",
-    "combat_use": "Meet halfway.",
-    "visual": "ball leaves mound",
-    "color": "gold"
-   },
-   {
-    "id": "catcher",
-    "name": "Catcher",
-    "description": "Calls the rhythm.",
-    "everyday_use": "Sort practice balls.",
-    "combat_use": "Repeat the signal.",
-    "visual": "mitt closes",
-    "color": "blue"
-   },
-   {
-    "id": "runner",
-    "name": "Runner",
-    "description": "Advances on bases.",
-    "everyday_use": "Race the school bus.",
-    "combat_use": "Rehearse the next choice.",
-    "visual": "dust cloud",
-    "color": "green"
-   },
-   {
-    "id": "fielder",
-    "name": "Fielder",
-    "description": "Covers open grass.",
-    "everyday_use": "Collect stray hats.",
-    "combat_use": "Call for cover.",
-    "visual": "glove silhouette",
-    "color": "white"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "reserve",
-    "label": "reserve",
-    "meaning": "Earn a roster spot at baseball practice.",
-    "order": 0
-   },
-   {
-    "id": "regular",
-    "label": "regular",
-    "meaning": "Runners visit bases in order",
-    "order": 1
-   },
-   {
-    "id": "ace",
-    "label": "ace",
-    "meaning": "A caught fly records an out",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Three outs end a half inning",
-   "Runners visit bases in order",
-   "A walk awards first base",
-   "A team fields nine"
-  ],
-  "combat_logic": [
-   "The pair disagrees.",
-   "The infield hesitates.",
-   "Momentum stops.",
-   "Two fielders converge."
-  ],
-  "naming_pattern": "Invent a short pitching styles nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Three outs end a half inning.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Runners visit bases in order.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "A walk awards first base.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A team fields nine.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "A caught fly records an out.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "A run needs home plate.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Give reserves a voice.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Avoid instant perfection.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "battery",
-    "term": "battery",
-    "meaning": "pitcher and catcher",
-    "usage": "battery — pitcher and catcher",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "mound",
-    "term": "mound",
-    "meaning": "pitching area",
-    "usage": "mound — pitching area",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "dugout",
-    "term": "dugout",
-    "meaning": "team bench",
-    "usage": "dugout — team bench",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "walk",
-    "term": "walk",
-    "meaning": "four balls",
-    "usage": "walk — four balls",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "strike",
-    "term": "strike",
-    "meaning": "count against batter",
-    "usage": "strike — count against batter",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "inning",
-    "term": "inning",
-    "meaning": "play division",
-    "usage": "inning — play division",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "ace",
-    "term": "ace",
-    "meaning": "lead pitcher",
-    "usage": "ace — lead pitcher",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "base",
-    "term": "base",
-    "meaning": "runner station",
-    "usage": "base — runner station",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "run",
-    "term": "run",
-    "meaning": "score",
-    "usage": "run — score",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "relay",
-    "term": "relay",
-    "meaning": "linked throws",
-    "usage": "relay — linked throws",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "out",
-    "term": "out",
-    "meaning": "retired player",
-    "usage": "out — retired player",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "mitt",
-    "term": "mitt",
-    "meaning": "catching glove",
-    "usage": "mitt — catching glove",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "pitcher",
-    "term": "Pitcher",
-    "meaning": "Starts each play.",
-    "usage": "Our pitcher has a plan."
-   },
-   {
-    "id": "catcher",
-    "term": "Catcher",
-    "meaning": "Calls the rhythm.",
-    "usage": "Our catcher has a plan."
-   },
-   {
-    "id": "runner",
-    "term": "Runner",
-    "meaning": "Advances on bases.",
-    "usage": "Our runner has a plan."
-   },
-   {
-    "id": "fielder",
-    "term": "Fielder",
-    "meaning": "Covers open grass.",
-    "usage": "Our fielder has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Angular movement cuts around double seam",
-  "shading": "Two tones under the mound",
-  "lighting": "Sidelights across the bag",
-  "atmosphere": "Dust and pressure between friends",
-  "palette": [
-   "gold",
-   "blue",
-   "green",
-   "white"
-  ],
-  "composition": [
-   "low past ball",
-   "overhead at Cage",
-   "tight on cap"
-  ],
-  "vfx_language": [
-   "ball leaves mound",
-   "mitt closes",
-   "dust cloud",
-   "glove silhouette"
-  ],
-  "signature_shapes": [
-   "stitched sphere",
-   "arched brim",
-   "padded fan"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for battery trust",
-  "hero_power_colors": [
-   "gold",
-   "blue",
-   "green",
-   "white"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "cool",
-   "pastel"
-  ],
-  "backdrops": [
-   "schoolyard",
-   "none",
-   "yard",
-   "city",
-   "plaza",
-   "trees",
-   "houses"
-  ],
-  "floors": [
-   "dirt",
-   "wood",
-   "concrete",
-   "street",
-   "stone"
-  ],
-  "walls": [
-   "brown",
-   "teal",
-   "gray",
-   "cream"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "follow",
-   "low",
-   "two"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "gold cropped jacket with double seam trim",
-   "blue loose overshirt with double seam trim",
-   "green rolled cuffs with double seam trim",
-   "white layered vest with double seam trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "pitcher",
-    "who": "pitcher",
-    "description": "gold cropped jacket with double seam trim",
-    "renderer_outfit": "varsity"
-   },
-   {
-    "id": "catcher",
-    "who": "catcher",
-    "description": "blue loose overshirt with double seam trim",
-    "renderer_outfit": "hoodie"
-   },
-   {
-    "id": "runner",
-    "who": "runner",
-    "description": "green rolled cuffs with double seam trim",
-    "renderer_outfit": "striped"
-   },
-   {
-    "id": "manager",
-    "who": "manager",
-    "description": "white layered vest with double seam trim",
-    "renderer_outfit": "satchel"
-   }
-  ],
-  "gear": [
-   {
-    "id": "ball",
-    "name": "ball",
-    "looks_like": "stitched sphere",
-    "sculpt_hint": "Block the ball silhouette, split the stitched sphere into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "cap",
-    "name": "cap",
-    "looks_like": "arched brim",
-    "sculpt_hint": "Block the cap silhouette, split the arched brim into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "mitt",
-    "name": "mitt",
-    "looks_like": "padded fan",
-    "sculpt_hint": "Block the mitt silhouette, split the padded fan into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with double seam",
-   "short uneven fringe",
-   "an expressive brow beneath a green band"
-  ],
-  "oc_rules": [
-   "Invent a local pitcher outside the central cast.",
-   "Use double seam as an original motif.",
-   "Leave insignia blank.",
-   "Never combine left hand rural ace and glasses catcher."
-  ]
- },
- "world": {
-  "regions": [
-   "Tokyo",
-   "Nagano",
-   "training grounds"
-  ],
-  "institutions": [
-   "baseball club",
-   "school dorm",
-   "event committee"
-  ],
-  "factions": [
-   "first string",
-   "reserves",
-   "alumni"
-  ],
-  "hierarchy": [
-   "reserve",
-   "regular",
-   "ace"
-  ],
-  "everyday_life": [
-   "Play catch at dawn.",
-   "Sort practice balls.",
-   "Race the school bus.",
-   "Collect stray hats.",
-   "A pitcher checks the ball before leaving Diamond.",
-   "A catcher checks the cap before leaving Dorm.",
-   "A runner checks the mitt before leaving Cage."
-  ],
-  "environments": [
-   {
-    "id": "diamond",
-    "name": "Diamond",
-    "kind": "exterior",
-    "floor": "dirt",
-    "walls": "brown",
-    "backdrop": "schoolyard",
-    "mood": "warm",
-    "visual_brief": "Diamond, mound framed by stands with chalk in the foreground.",
-    "architecture": "Stands along the dirt approach to the mound",
-    "lighting": "Sunshine across the chalk",
-    "key_objects": [
-     "mound",
-     "chalk"
-    ],
-    "landmark_hint": "Oversize mound in silhouette above the chalk"
-   },
-   {
-    "id": "dorm",
-    "name": "Dorm",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Dorm, bunk framed by cubbies with bag in the foreground.",
-    "architecture": "Cubbies along the wood approach to the bunk",
-    "lighting": "Sidelights across the bag",
-    "key_objects": [
-     "bunk",
-     "bag"
-    ],
-    "landmark_hint": "Oversize bunk in silhouette above the bag"
-   },
-   {
-    "id": "cage",
-    "name": "Cage",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "teal",
-    "backdrop": "yard",
-    "mood": "cool",
-    "visual_brief": "Cage, net framed by fences with bucket in the foreground.",
-    "architecture": "Fences along the concrete approach to the net",
-    "lighting": "Floodlights across the bucket",
-    "key_objects": [
-     "net",
-     "bucket"
-    ],
-    "landmark_hint": "Oversize net in silhouette above the bucket"
-   },
-   {
-    "id": "station",
-    "name": "Station",
-    "kind": "exterior",
-    "floor": "street",
-    "walls": "gray",
-    "backdrop": "city",
-    "mood": "cool",
-    "visual_brief": "Station, bus framed by steps with cap in the foreground.",
-    "architecture": "Steps along the street approach to the bus",
-    "lighting": "Headlights across the cap",
-    "key_objects": [
-     "bus",
-     "cap"
-    ],
-    "landmark_hint": "Oversize bus in silhouette above the cap"
-   },
-   {
-    "id": "plate",
-    "name": "Plate",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Plate, screen framed by bleachers with mitt in the foreground.",
-    "architecture": "Bleachers along the wood approach to the screen",
-    "lighting": "Skylights across the mitt",
-    "key_objects": [
-     "screen",
-     "mitt"
-    ],
-    "landmark_hint": "Oversize screen in silhouette above the mitt"
-   },
-   {
-    "id": "finals_gate",
-    "name": "Finals gate",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "cream",
-    "backdrop": "plaza",
-    "mood": "pastel",
-    "visual_brief": "Finals gate, banner framed by balconies with turnstile in the foreground.",
-    "architecture": "Balconies along the stone approach to the banner",
-    "lighting": "Daylight across the turnstile",
-    "key_objects": [
-     "banner",
-     "turnstile"
-    ],
-    "landmark_hint": "Oversize banner in silhouette above the turnstile"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Dust and pressure between friends",
-  "stakes": "A signal gets missed.",
-  "humor": "Sort practice balls.",
-  "pacing": "Pause at a chant masks a call. before the choice.",
-  "themes": [
-   "Battery trust",
-   "reserve,regular,ace",
-   "Rain delay"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "tournament_upset",
-   "fit": "Starts each play. Meet halfway.",
-   "world_hook": "In this town, only one pitcher gets number one."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Calls the rhythm. Repeat the signal.",
-   "world_hook": "In this town, three outs end a half inning."
-  },
-  {
-   "id": "mentor_debt",
-   "fit": "Advances on bases. Rehearse the next choice.",
-   "world_hook": "In this town, runners visit bases in order."
-  }
- ],
- "threats": [
-  {
-   "id": "nerves",
-   "kind": "Nerves",
-   "signature": "A signal gets missed.",
-   "beats_normal_powers_by": "The pair disagrees.",
-   "counter_hint": "Meet halfway."
-  },
-  {
-   "id": "crowd",
-   "kind": "Crowd",
-   "signature": "A chant masks a call.",
-   "beats_normal_powers_by": "The infield hesitates.",
-   "counter_hint": "Repeat the signal."
-  },
-  {
-   "id": "rain_delay",
-   "kind": "Rain delay",
-   "signature": "A tarp rolls out.",
-   "beats_normal_powers_by": "Momentum stops.",
-   "counter_hint": "Rehearse the next choice."
-  },
-  {
-   "id": "sun_glare",
-   "kind": "Sun glare",
-   "signature": "White dot disappears.",
-   "beats_normal_powers_by": "Two fielders converge.",
-   "counter_hint": "Call for cover."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Three outs end a half inning",
-   "Runners visit bases in order",
-   "A walk awards first base",
-   "A team fields nine",
-   "A caught fly records an out",
-   "A run needs home plate"
-  ],
-  "canon_characters": [
-   "Sawamura",
-   "Furuya",
-   "Miyuki",
-   "Kominato",
-   "Kuramochi",
-   "Yuki",
-   "Isashiki",
-   "Masuko",
-   "Tanba",
-   "Chris",
-   "Kataoka",
-   "Narumiya"
-  ],
-  "signature_moves": [
-   "Moving Fastball",
-   "Numbers Pitch",
-   "Seido Ace",
-   "Blue Roar",
-   "Cannon Arm",
-   "Raichi Thunder"
-  ],
-  "signature_combos": [
-   "left hand rural ace and glasses catcher",
-   "cold prodigy with blazing speed"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

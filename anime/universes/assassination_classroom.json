@@ -1,620 +1,722 @@
 {
- "id": "assassination_classroom",
- "title": "Assassination Classroom",
- "aliases": [
-  "Ansatsu Kyoshitsu"
- ],
- "subgenres": [
-  "psychological"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Assassination Classroom · www.viz.com",
-   "kind": "official",
-   "url": "https://www.viz.com/assassination-classroom",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "assassination_classroom",
+  "title": "Assassination Classroom",
+  "aliases": [
+    "Ansatsu Kyoshitsu"
+  ],
+  "subgenres": [
+    "psychological"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Assassination Classroom · www.viz.com",
+      "kind": "official",
+      "url": "https://www.viz.com/assassination-classroom",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Misfit class training under an impossible teacher",
+    "system_kind": "social",
+    "source": "A class of rejected students trains skills under a super-fast creature teacher, building confidence and academic rank.",
+    "acquisition": "Students land in the lowest class of an elite school and learn tricks, teamwork and study habits.",
+    "awakening_age": null,
+    "visible_signature": "Students' grades flash above them; the teacher's face changes color with his mood.",
+    "categories": [
+      {
+        "id": "stealth",
+        "name": "Stealth",
+        "description": "Moves quietly and goes unnoticed.",
+        "everyday_use": "A boy grabs the last bread roll before anyone notices.",
+        "combat_use": "Sneaking during class games.",
+        "visual": "A soft shimmer as they vanish.",
+        "color": "cyan",
+        "counters": [
+          "athlete"
+        ]
+      },
+      {
+        "id": "strategy",
+        "name": "Strategist",
+        "description": "Plans class tactics.",
+        "everyday_use": "A girl organizes the class trip in one hour.",
+        "combat_use": "Clever traps for games.",
+        "visual": "Glowing plan lines.",
+        "color": "blue",
+        "counters": [
+          "athlete"
+        ]
+      },
+      {
+        "id": "athlete",
+        "name": "Athlete",
+        "description": "Fast and strong.",
+        "everyday_use": "A boy races the bus home.",
+        "combat_use": "Obstacle courses.",
+        "visual": "Speed streaks.",
+        "color": "green",
+        "counters": [
+          "sniper"
+        ]
+      },
+      {
+        "id": "sniper",
+        "name": "Sharpshooter",
+        "description": "Perfect aim with toy pellets.",
+        "everyday_use": "A girl tosses paper balls into the bin across the room.",
+        "combat_use": "Precision shots in drills.",
+        "visual": "Target reticle.",
+        "color": "red",
+        "counters": [
+          "stealth"
+        ]
+      },
+      {
+        "id": "scholar",
+        "name": "Scholar",
+        "description": "Top grades in a subject.",
+        "everyday_use": "A boy tutors the whole class in math.",
+        "combat_use": "Winning midterms.",
+        "visual": "Floating numbers.",
+        "color": "gold",
+        "counters": [
+          "strategy"
+        ]
+      },
+      {
+        "id": "tech",
+        "name": "Tech expert",
+        "description": "Builds gadgets.",
+        "everyday_use": "A kid fixes the class TV.",
+        "combat_use": "Drones, traps.",
+        "visual": "Sparks.",
+        "color": "yellow",
+        "counters": [
+          "stealth"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "end_class",
+        "label": "Lowest class",
+        "meaning": "The school's rejects.",
+        "order": 0
+      },
+      {
+        "id": "improving",
+        "label": "Rising student",
+        "meaning": "Grades and skills improving.",
+        "order": 1
+      },
+      {
+        "id": "top_fifty",
+        "label": "Top fifty",
+        "meaning": "In the top fifty in exams.",
+        "order": 2
+      },
+      {
+        "id": "top_one",
+        "label": "Top student",
+        "meaning": "Best in the school.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "The teacher is too fast for anyone to catch.",
+      "Failing exams keeps the class at the bottom.",
+      "Teamwork breaks if anyone gives up.",
+      "Real weapons are never used; only toy pellets and rubber knives."
+    ],
+    "combat_logic": [
+      "Many small attempts beat one big one.",
+      "Knowing the teacher's weaknesses helps.",
+      "Studying is part of training.",
+      "The whole class must work together."
+    ],
+    "naming_pattern": "Class plans named after school subjects: '<Subject> Operation'. Never canon plans.",
+    "rules": [
+      {
+        "id": "teacher_fast",
+        "text": "The teacher can move at incredible speeds.",
+        "kind": "hard"
+      },
+      {
+        "id": "toy_only",
+        "text": "Students use only harmless toy pellets and rubber knives in class games.",
+        "kind": "hard"
+      },
+      {
+        "id": "end_class",
+        "text": "The lowest class is separated from the main school building.",
+        "kind": "hard"
+      },
+      {
+        "id": "exams",
+        "text": "Midterms and finals decide class rank and respect.",
+        "kind": "hard"
+      },
+      {
+        "id": "teacher_rules",
+        "text": "The teacher never harms his students.",
+        "kind": "hard"
+      },
+      {
+        "id": "one_year",
+        "text": "The class has one school year to reach its goals.",
+        "kind": "hard"
+      },
+      {
+        "id": "secret",
+        "text": "The class's situation is kept secret from the public.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic",
+        "text": "Students have no powers; only skill and teamwork.",
+        "kind": "hard"
+      },
+      {
+        "id": "academic",
+        "text": "OC stories focus on school challenges, not real violence.",
+        "kind": "hard"
+      },
+      {
+        "id": "bond",
+        "text": "The misfits grow to love their teacher.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "end_class_t",
+        "term": "end class",
+        "meaning": "The rejected class.",
+        "usage": "welcome to the end class",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "main_campus",
+        "term": "main campus",
+        "meaning": "The elite building.",
+        "usage": "the main campus laughed at us",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "toy_knife",
+        "term": "rubber knife",
+        "meaning": "A harmless training knife.",
+        "usage": "I swung the rubber knife",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pellet",
+        "term": "pellet",
+        "meaning": "Harmless BB pellet.",
+        "usage": "pellets everywhere",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "midterm",
+        "term": "midterm",
+        "meaning": "A big exam.",
+        "usage": "midterms are next week",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "top_fifty_t",
+        "term": "top fifty",
+        "meaning": "The best fifty students.",
+        "usage": "I made the top fifty",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "field_trip",
+        "term": "field trip",
+        "meaning": "A school trip.",
+        "usage": "the field trip to Kyoto",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pe",
+        "term": "PE class",
+        "meaning": "Physical training.",
+        "usage": "PE was obstacle courses",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "homeroom",
+        "term": "homeroom",
+        "meaning": "The class's main teacher time.",
+        "usage": "homeroom was chaos",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mountain_school",
+        "term": "mountain classroom",
+        "meaning": "The old building in the hills.",
+        "usage": "the mountain classroom leaks",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "teamwork",
+        "term": "teamwork",
+        "meaning": "Working together.",
+        "usage": "teamwork won it",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tutoring",
+        "term": "tutoring",
+        "meaning": "Extra lessons.",
+        "usage": "tutoring at superspeed",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "festival",
+        "term": "school festival",
+        "meaning": "Event with booths.",
+        "usage": "our festival booth sold out",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sports_day",
+        "term": "sports day",
+        "meaning": "Athletic competition.",
+        "usage": "we won sports day",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "report_card",
+        "term": "report card",
+        "meaning": "Grades sheet.",
+        "usage": "my report card glowed",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "principal",
+        "term": "principal",
+        "meaning": "The strict school head.",
+        "usage": "the principal hates us",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Bright, rounded lines.",
+    "shading": "Simple, warm cel shading.",
+    "lighting": "Sunny mountain classroom, warm afternoons.",
+    "atmosphere": "Wooden schoolhouse on a hill, laughing misfits.",
+    "palette": [
+      "chalkboard green",
+      "sunny yellow",
+      "uniform navy",
+      "forest green"
+    ],
+    "composition": [
+      "whole class aiming at the board",
+      "teacher blur across the room",
+      "rooftop sunset"
+    ],
+    "vfx_language": [
+      "motion blur afterimages",
+      "color-changing face",
+      "pellets freezing in air"
+    ],
+    "signature_shapes": [
+      "wooden schoolhouse",
+      "rubber knife",
+      "chalkboard"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show class rank and exam score.",
+    "hero_power_colors": [
+      "cyan",
+      "blue",
+      "green",
+      "gold",
+      "yellow"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "moods": [
+      "warm",
+      "pastel",
+      "cool"
+    ],
+    "backdrops": [
+      "trees",
+      "hills",
+      "schoolyard"
+    ],
+    "floors": [
+      "wood",
+      "grass",
+      "dirt"
+    ],
+    "walls": [
+      "wood",
+      "cream",
+      "green"
+    ],
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "follow"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "small kid in a too-big uniform",
+      "delinquent with dyed hair",
+      "tall teacher figure in a robe"
+    ],
+    "wardrobe": [
+      {
+        "id": "uniform",
+        "who": "Students",
+        "description": "Navy blazer uniform.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "gym",
+        "who": "PE",
+        "description": "Gym tracksuit.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "teacher",
+        "who": "Teachers",
+        "description": "Suit or robe.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "main",
+        "who": "Main campus",
+        "description": "Crisp elite blazer.",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "determined smiles",
+      "messy hair",
+      "sly grins"
+    ],
+    "gear": [
+      {
+        "id": "knife",
+        "name": "rubber knife",
+        "looks_like": "a green rubber knife",
+        "sculpt_hint": "flat blade, handle"
+      },
+      {
+        "id": "pellet_gun",
+        "name": "toy pellet gun",
+        "looks_like": "a plastic toy",
+        "sculpt_hint": "box body, short tube"
+      },
+      {
+        "id": "book",
+        "name": "textbook",
+        "looks_like": "a thick textbook",
+        "sculpt_hint": "box, page block"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "class badges",
+      "school crest"
+    ],
+    "oc_rules": [
+      "No yellow tentacled teacher.",
+      "No blue-haired small student with hidden talent.",
+      "OC teachers are new, never creatures from canon.",
+      "OC stories stay academic."
+    ]
+  },
+  "world": {
+    "regions": [
+      "mountain classroom",
+      "main campus",
+      "town"
+    ],
+    "institutions": [
+      "the elite school",
+      "the government",
+      "families"
+    ],
+    "factions": [
+      "end class",
+      "main campus",
+      "teachers"
+    ],
+    "hierarchy": [
+      "principal",
+      "main campus",
+      "end class"
+    ],
+    "everyday_life": [
+      "Students hike up a mountain path to class.",
+      "Kids eat lunch on the grass outside.",
+      "A teacher fixes the old roof with a hammer.",
+      "Main-campus students mock the hill class.",
+      "Friends study on the rooftop.",
+      "The class plants a garden.",
+      "A girl organizes a study group in the woods."
+    ],
+    "environments": [
+      {
+        "id": "schoolhouse",
+        "name": "Mountain Schoolhouse",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Old wooden classroom",
+        "architecture": "Wood walls",
+        "lighting": "Sunny",
+        "key_objects": [
+          "desk",
+          "board",
+          "window"
+        ],
+        "landmark_hint": "a chalkboard"
+      },
+      {
+        "id": "field",
+        "name": "Mountain Field",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Grass field for PE",
+        "architecture": "Trees",
+        "lighting": "Sun",
+        "key_objects": [
+          "tree",
+          "rope",
+          "bench"
+        ],
+        "landmark_hint": "a big tree"
+      },
+      {
+        "id": "main_hall",
+        "name": "Main Campus Hall",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Polished elite hall",
+        "architecture": "Columns",
+        "lighting": "Bright",
+        "key_objects": [
+          "pillar",
+          "stage",
+          "seat"
+        ],
+        "landmark_hint": "a podium"
+      },
+      {
+        "id": "path",
+        "name": "Mountain Path",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Trail up the hill",
+        "architecture": "Steps",
+        "lighting": "Morning",
+        "key_objects": [
+          "rock",
+          "sign",
+          "fence"
+        ],
+        "landmark_hint": "a trail sign"
+      },
+      {
+        "id": "pool",
+        "name": "Creek Pool",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "teal",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Pool built in a creek",
+        "architecture": "Rocks",
+        "lighting": "Shade",
+        "key_objects": [
+          "rock",
+          "water",
+          "rope"
+        ],
+        "landmark_hint": "a stone dam"
+      },
+      {
+        "id": "gym",
+        "name": "Gym",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Assembly hall",
+        "architecture": "Stage",
+        "lighting": "Overhead",
+        "key_objects": [
+          "stage",
+          "chair",
+          "banner"
+        ],
+        "landmark_hint": "a banner"
+      },
+      {
+        "id": "town",
+        "name": "Town Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "orange",
+        "backdrop": "city",
+        "mood": "warm",
+        "visual_brief": "Shops below the hill",
+        "architecture": "Shops",
+        "lighting": "Sunset",
+        "key_objects": [
+          "shop",
+          "sign",
+          "bike"
+        ],
+        "landmark_hint": "a café sign"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Funny, heartfelt misfit classroom with a crazy teacher.",
+    "stakes": "Class respect and growing up.",
+    "humor": "Teacher antics, class pranks.",
+    "pacing": "Lesson, scheme, test, growth.",
+    "themes": [
+      "misfits finding worth",
+      "great teachers",
+      "teamwork"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "The weakest student's hidden skill.",
+      "world_hook": "In this town, the worst students study in a shack on the mountain."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "Midterms to prove the class.",
+      "world_hook": "In this town, the end class has never made the top fifty."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A teacher who believes in rejects.",
+      "world_hook": "In this town, one teacher volunteered for the class nobody wanted."
+    }
+  ],
+  "threats": [
+    {
+      "id": "main_campus",
+      "kind": "elite rival class",
+      "signature": "Mocks and blocks.",
+      "beats_normal_powers_by": "Grades and bullying crush confidence.",
+      "counter_hint": "Winning in the exam."
+    },
+    {
+      "id": "principal",
+      "kind": "strict principal",
+      "signature": "Rigs rules.",
+      "beats_normal_powers_by": "Systems favor the elite.",
+      "counter_hint": "Playing the rules perfectly."
+    },
+    {
+      "id": "exam",
+      "kind": "impossible exam",
+      "signature": "Questions above the class level.",
+      "beats_normal_powers_by": "Studying alone fails.",
+      "counter_hint": "Group study."
+    },
+    {
+      "id": "doubt",
+      "kind": "self-doubt",
+      "signature": "A student gives up.",
+      "beats_normal_powers_by": "Skill means nothing without will.",
+      "counter_hint": "A friend's support."
+    },
+    {
+      "id": "rival_teacher",
+      "kind": "harsh substitute",
+      "signature": "Bans fun.",
+      "beats_normal_powers_by": "Students lose spirit.",
+      "counter_hint": "Class unity."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Only toy weapons.",
+      "No canon students or teachers.",
+      "Do not name the anime in narration.",
+      "No real violence.",
+      "No canon creature teachers.",
+      "Academic stories only."
+    ],
+    "canon_characters": [
+      "Koro-sensei",
+      "Nagisa",
+      "Nagisa Shiota",
+      "Karma",
+      "Karma Akabane",
+      "Kayano",
+      "Karasuma",
+      "Irina",
+      "Irina Jelavic",
+      "Asano",
+      "Gakuho Asano",
+      "Terasaka",
+      "Isogai",
+      "Kanzaki",
+      "Okuda",
+      "Ritsu"
+    ],
+    "signature_moves": [
+      "Koro-sensei",
+      "Class 3-E",
+      "Kunugigaoka",
+      "Mach 20",
+      "Nurufufu",
+      "Clap Stunner"
+    ],
+    "signature_combos": [
+      "A tentacled yellow teacher with a moon-destroying threat",
+      "A small blue-haired student with a hidden assassin talent"
+    ],
+    "famous_lines": [
+      "Nurufufufu"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the teacher's past.",
+    "content_limits": [
+      "No real weapons.",
+      "No violence."
+    ]
   }
- ],
- "power_system": {
-  "name": "class E, assassination training",
-  "system_kind": "social",
-  "source": "A neglected classroom proves itself",
-  "acquisition": "Join a stigmatized class at a remote school building.",
-  "visible_signature": "chalk circles",
-  "categories": [
-   {
-    "id": "tutor",
-    "name": "Tutor",
-    "description": "Explains difficult lessons.",
-    "everyday_use": "Review a worksheet.",
-    "combat_use": "Start with a familiar question.",
-    "visual": "chalk circles",
-    "color": "yellow"
-   },
-   {
-    "id": "runner",
-    "name": "Runner",
-    "description": "Connects two campuses.",
-    "everyday_use": "Deliver a library book.",
-    "combat_use": "Ask staff for a safe pickup.",
-    "visual": "muddy shoes",
-    "color": "green"
-   },
-   {
-    "id": "artist",
-    "name": "Artist",
-    "description": "Makes lessons visual.",
-    "everyday_use": "Hang festival posters.",
-    "combat_use": "Display work anonymously.",
-    "visual": "colored grid",
-    "color": "blue"
-   },
-   {
-    "id": "representative",
-    "name": "Representative",
-    "description": "Speaks for peers.",
-    "everyday_use": "Read the class list.",
-    "combat_use": "Divide the presentation.",
-    "visual": "paper held high",
-    "color": "white"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "new_student",
-    "label": "new student",
-    "meaning": "Join a stigmatized class at a remote school building.",
-    "order": 0
-   },
-   {
-    "id": "study_partner",
-    "label": "study partner",
-    "meaning": "Grades affect status",
-    "order": 1
-   },
-   {
-    "id": "representative",
-    "label": "representative",
-    "meaning": "A teacher can offer personal feedback",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "The remedial class studies uphill",
-   "Grades affect status",
-   "The main campus holds resources",
-   "A student must learn through effort"
-  ],
-  "combat_logic": [
-   "The clock distracts.",
-   "The route closes.",
-   "The school expects failure.",
-   "The group splits."
-  ],
-  "naming_pattern": "Invent a short class E nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "The remedial class studies uphill.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Grades affect status.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "The main campus holds resources.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A student must learn through effort.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "A teacher can offer personal feedback.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "Ordinary students remain human.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Show shared strengths.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Keep the lesson playful.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "class_e",
-    "term": "Class E",
-    "meaning": "stigmatized class",
-    "usage": "Class E — stigmatized class",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "main_campus",
-    "term": "main campus",
-    "meaning": "central school",
-    "usage": "main campus — central school",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "annex",
-    "term": "annex",
-    "meaning": "remote building",
-    "usage": "annex — remote building",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "midterm",
-    "term": "midterm",
-    "meaning": "scheduled exam",
-    "usage": "midterm — scheduled exam",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rank",
-    "term": "rank",
-    "meaning": "academic standing",
-    "usage": "rank — academic standing",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "homeroom",
-    "term": "homeroom",
-    "meaning": "class meeting",
-    "usage": "homeroom — class meeting",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "lesson",
-    "term": "lesson",
-    "meaning": "guided study",
-    "usage": "lesson — guided study",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "club",
-    "term": "club",
-    "meaning": "student group",
-    "usage": "club — student group",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "festival",
-    "term": "festival",
-    "meaning": "school event",
-    "usage": "festival — school event",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "tutor",
-    "term": "tutor",
-    "meaning": "study helper",
-    "usage": "tutor — study helper",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "principal",
-    "term": "principal",
-    "meaning": "school head",
-    "usage": "principal — school head",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "grade",
-    "term": "grade",
-    "meaning": "assessment result",
-    "usage": "grade — assessment result",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "runner",
-    "term": "Runner",
-    "meaning": "Connects two campuses.",
-    "usage": "Our runner has a plan."
-   },
-   {
-    "id": "artist",
-    "term": "Artist",
-    "meaning": "Makes lessons visual.",
-    "usage": "Our artist has a plan."
-   },
-   {
-    "id": "representative",
-    "term": "Representative",
-    "meaning": "Speaks for peers.",
-    "usage": "Our representative has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against chalk stars",
-  "shading": "Two tones under the steps",
-  "lighting": "Sidelights across the eraser",
-  "atmosphere": "A noisy classroom finding dignity",
-  "palette": [
-   "yellow",
-   "green",
-   "blue",
-   "white"
-  ],
-  "composition": [
-   "low past eraser",
-   "overhead at Main hall",
-   "tight on poster"
-  ],
-  "vfx_language": [
-   "chalk circles",
-   "muddy shoes",
-   "colored grid",
-   "paper held high"
-  ],
-  "signature_shapes": [
-   "felt block",
-   "rolled sheet",
-   "layered pages"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for a neglected classroom proves itself",
-  "hero_power_colors": [
-   "yellow",
-   "green",
-   "blue",
-   "white"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "pastel",
-   "warm",
-   "cool",
-   "gloomy"
-  ],
-  "backdrops": [
-   "hills",
-   "none",
-   "schoolyard",
-   "forest_mist",
-   "plaza",
-   "trees",
-   "houses"
-  ],
-  "floors": [
-   "grass",
-   "wood",
-   "tile",
-   "dirt",
-   "stone"
-  ],
-  "walls": [
-   "green",
-   "brown",
-   "gray",
-   "wood",
-   "cream"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "yellow cropped jacket with chalk stars trim",
-   "green loose overshirt with chalk stars trim",
-   "blue rolled cuffs with chalk stars trim",
-   "white layered vest with chalk stars trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "runner",
-    "who": "runner",
-    "description": "yellow cropped jacket with chalk stars trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "tutor",
-    "who": "tutor",
-    "description": "green loose overshirt with chalk stars trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "artist",
-    "who": "artist",
-    "description": "blue rolled cuffs with chalk stars trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "teacher",
-    "who": "teacher",
-    "description": "white layered vest with chalk stars trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "eraser",
-    "name": "eraser",
-    "looks_like": "felt block",
-    "sculpt_hint": "Block the eraser silhouette, split the felt block into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "poster",
-    "name": "poster",
-    "looks_like": "rolled sheet",
-    "sculpt_hint": "Block the poster silhouette, split the rolled sheet into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "book",
-    "name": "book",
-    "looks_like": "layered pages",
-    "sculpt_hint": "Block the book silhouette, split the layered pages into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with chalk stars",
-   "short uneven fringe",
-   "an expressive brow beneath a blue band"
-  ],
-  "oc_rules": [
-   "Invent a local runner outside the central cast.",
-   "Use chalk stars as an original motif.",
-   "Leave insignia blank.",
-   "Never combine yellow tentacled teacher."
-  ]
- },
- "world": {
-  "regions": [
-   "mountain campus",
-   "main campus",
-   "school town"
-  ],
-  "institutions": [
-   "faculty",
-   "student council",
-   "study club"
-  ],
-  "factions": [
-   "annex students",
-   "main class",
-   "teachers"
-  ],
-  "hierarchy": [
-   "new student",
-   "study partner",
-   "representative"
-  ],
-  "everyday_life": [
-   "Review a worksheet.",
-   "Deliver a library book.",
-   "Hang festival posters.",
-   "Read the class list.",
-   "A runner checks the eraser before leaving Hill path.",
-   "A tutor checks the poster before leaving Annex.",
-   "A artist checks the book before leaving Main hall."
-  ],
-  "environments": [
-   {
-    "id": "hill_path",
-    "name": "Hill path",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "hills",
-    "mood": "pastel",
-    "visual_brief": "Hill path, steps framed by terraces with bag in the foreground.",
-    "architecture": "Terraces along the grass approach to the steps",
-    "lighting": "Dawn across the bag",
-    "key_objects": [
-     "steps",
-     "bag"
-    ],
-    "landmark_hint": "Oversize steps in silhouette above the bag"
-   },
-   {
-    "id": "annex",
-    "name": "Annex",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Annex, board framed by cubbies with eraser in the foreground.",
-    "architecture": "Cubbies along the wood approach to the board",
-    "lighting": "Sidelights across the eraser",
-    "key_objects": [
-     "board",
-     "eraser"
-    ],
-    "landmark_hint": "Oversize board in silhouette above the eraser"
-   },
-   {
-    "id": "main_hall",
-    "name": "Main hall",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Main hall, display framed by partitions with badge in the foreground.",
-    "architecture": "Partitions along the tile approach to the display",
-    "lighting": "Fluorescents across the badge",
-    "key_objects": [
-     "display",
-     "badge"
-    ],
-    "landmark_hint": "Oversize display in silhouette above the badge"
-   },
-   {
-    "id": "field",
-    "name": "Field",
-    "kind": "exterior",
-    "floor": "dirt",
-    "walls": "brown",
-    "backdrop": "schoolyard",
-    "mood": "warm",
-    "visual_brief": "Field, cone framed by stands with flag in the foreground.",
-    "architecture": "Stands along the dirt approach to the cone",
-    "lighting": "Sunshine across the flag",
-    "key_objects": [
-     "cone",
-     "flag"
-    ],
-    "landmark_hint": "Oversize cone in silhouette above the flag"
-   },
-   {
-    "id": "woods",
-    "name": "Woods",
-    "kind": "exterior",
-    "floor": "dirt",
-    "walls": "wood",
-    "backdrop": "forest_mist",
-    "mood": "gloomy",
-    "visual_brief": "Woods, stump framed by trunks with leaf in the foreground.",
-    "architecture": "Trunks along the dirt approach to the stump",
-    "lighting": "Moonlight across the leaf",
-    "key_objects": [
-     "stump",
-     "leaf"
-    ],
-    "landmark_hint": "Oversize stump in silhouette above the leaf"
-   },
-   {
-    "id": "festival",
-    "name": "Festival",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "cream",
-    "backdrop": "plaza",
-    "mood": "pastel",
-    "visual_brief": "Festival, booth framed by balconies with poster in the foreground.",
-    "architecture": "Balconies along the stone approach to the booth",
-    "lighting": "Daylight across the poster",
-    "key_objects": [
-     "booth",
-     "poster"
-    ],
-    "landmark_hint": "Oversize booth in silhouette above the poster"
-   }
-  ]
- },
- "tone": {
-  "vibe": "A noisy classroom finding dignity",
-  "stakes": "A page stays blank.",
-  "humor": "Deliver a library book.",
-  "pacing": "Pause at a trail floods. before the choice.",
-  "themes": [
-   "A neglected classroom proves itself",
-   "new student,study partner,representative",
-   "Prejudice"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Explains difficult lessons. Start with a familiar question.",
-   "world_hook": "In this school, the lowest class has to climb a mountain."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Connects two campuses. Ask staff for a safe pickup.",
-   "world_hook": "In this town, the remedial class studies uphill."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Makes lessons visual. Display work anonymously.",
-   "world_hook": "In this town, grades affect status."
-  }
- ],
- "threats": [
-  {
-   "id": "exam_anxiety",
-   "kind": "Exam anxiety",
-   "signature": "A page stays blank.",
-   "beats_normal_powers_by": "The clock distracts.",
-   "counter_hint": "Start with a familiar question."
-  },
-  {
-   "id": "rain",
-   "kind": "Rain",
-   "signature": "A trail floods.",
-   "beats_normal_powers_by": "The route closes.",
-   "counter_hint": "Ask staff for a safe pickup."
-  },
-  {
-   "id": "prejudice",
-   "kind": "Prejudice",
-   "signature": "A poster is ignored.",
-   "beats_normal_powers_by": "The school expects failure.",
-   "counter_hint": "Display work anonymously."
-  },
-  {
-   "id": "rule_change",
-   "kind": "Rule change",
-   "signature": "A deadline moves.",
-   "beats_normal_powers_by": "The group splits.",
-   "counter_hint": "Divide the presentation."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "The remedial class studies uphill",
-   "Grades affect status",
-   "The main campus holds resources",
-   "A student must learn through effort",
-   "A teacher can offer personal feedback",
-   "Ordinary students remain human"
-  ],
-  "canon_characters": [
-   "Nagisa",
-   "Karma",
-   "Kaede",
-   "Korosensei",
-   "Karasuma",
-   "Irina",
-   "Asano",
-   "Isogai",
-   "Okuda",
-   "Terasaka",
-   "Sugino",
-   "Kayano"
-  ],
-  "signature_moves": [
-   "Mach 20",
-   "Class 3-E",
-   "Anti Sensei",
-   "Yellow Octopus",
-   "Koro Sensei",
-   "Kunugigaoka"
-  ],
-  "signature_combos": [
-   "yellow tentacled teacher",
-   "blue-haired observer and red-haired rival"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

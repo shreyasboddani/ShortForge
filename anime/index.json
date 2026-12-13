@@ -24,10 +24,10 @@
       "sports"
     ],
     "system_kind": "technique",
-    "system_name": "pitching styles",
+    "system_name": "High school baseball: pitching arsenals, batteries and the summer tournament",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "ee50306408defbfdf3eabbddac4aa73885d88fd5d9527b98fbdb30096d349b18"
+    "depth_score": 90,
+    "file_sha": "120e5e833835139a8598aa2cd98bd0ca530e1c03d2666dac8e6675b9213e08d3"
   },
   {
     "id": "akira",
@@ -69,10 +69,10 @@
       "psychological"
     ],
     "system_kind": "social",
-    "system_name": "class E, assassination training",
+    "system_name": "Misfit class training under an impossible teacher",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "639a0221518b3a40d6ed5800586772fbfb0e08c75a469b9824c3166f0fe8c91a"
+    "depth_score": 90,
+    "file_sha": "bb86cb72d1d72c8e9a8d0df6de5178609dbf4efda53fe98efd0d1f49f01daa54"
   },
   {
     "id": "attack_on_titan",
@@ -197,10 +197,10 @@
       "psychological"
     ],
     "system_kind": "social",
-    "system_name": "class points, special exams",
+    "system_name": "Point-based school society: class points, private points and special exams",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "fca8fe511f271869890f0f9a8f76027149730ab637262b0c76386bba6c53c0f7"
+    "depth_score": 90,
+    "file_sha": "744e371f5c0d7372aab030aaece2c0b0618fffcdcbe0bd2a84f4ebb8cb13f850"
   },
   {
     "id": "code_geass",
@@ -415,10 +415,10 @@
       "sports"
     ],
     "system_kind": "social",
-    "system_name": "shokugeki duels, elite ten",
+    "system_name": "Elite culinary academy: cooking duels, specialties and judges",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "6c7913d9d24d596e6f8685e42a89f8fed7fac33e12fea2561c6f7616b7c4ed31"
+    "depth_score": 90,
+    "file_sha": "60bc1fb4bed0e8f731275c725d92fa1004622fac4932d53680b943c670d279e9"
   },
   {
     "id": "frieren",
@@ -445,10 +445,10 @@
       "psychological"
     ],
     "system_kind": "supernatural",
-    "system_name": "diaries that predict",
+    "system_name": "Phone diaries that predict their owner's future",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "07402e17449aa151bc19eb5dbfc49171a610fd8202719ab4a6db9ce001aedece"
+    "depth_score": 90,
+    "file_sha": "a422cfd806ae9f46a3c19090fdd49900a9252a2c3704dd81929954a142ec2fd4"
   },
   {
     "id": "ghost_in_the_shell",
@@ -651,10 +651,10 @@
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "gear boxing",
+    "system_name": "Gear-assisted boxing in a walled future city",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "30388386b8e2f31a093de7538baf2ad7aa61eb1d7ce66e6c607fe5f216877472"
+    "depth_score": 90,
+    "file_sha": "46da7f6e30008908cec7ff2ac226974bd7a83d5ade1a2ac51f8e3db6bc07c373"
   },
   {
     "id": "mob_psycho_100",
@@ -993,10 +993,10 @@
       "dark_fantasy"
     ],
     "system_kind": "social",
-    "system_name": "farm escape, demons",
+    "system_name": "Orphanage-farm escape: intelligence, test scores and the pact",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "ddbf9f8792acc751b6d7e9aba3ea79caab3f5f608c19426bba092b142c582835"
+    "depth_score": 90,
+    "file_sha": "107c68600e2dcf3f426e4c91492f2a52f3390ce03f8c4b9cce9b3bfb894833ae"
   },
   {
     "id": "seven_deadly_sins",
@@ -1023,10 +1023,10 @@
       "psychological"
     ],
     "system_kind": "social",
-    "system_name": "debt games",
+    "system_name": "Friendship trust games run by a masked game master",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "d38a39b678dbb8b5ef8dc2cf77b8dbb6b25928d91f482a41b00ffa8dc8e5d4fa"
+    "depth_score": 90,
+    "file_sha": "aabaf29bd9b1a81cb8bff88130568518fb3e9dd0e7f8c4bc2f410f2dc88f8dd1"
   },
   {
     "id": "undead_unluck",
@@ -1053,10 +1053,10 @@
       "sports"
     ],
     "system_kind": "technique",
-    "system_name": "climber/sprinter roles",
+    "system_name": "High school road racing: climbers, sprinters and team roles",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "251865716ccf16d72aa9e104a1dd713574dcae309503bc1ec1456e333409578e"
+    "depth_score": 90,
+    "file_sha": "47b726e511285363a8ef99e074c1b7c0574f55f5198a054f8aa94a0399c37fff"
   },
   {
     "id": "yu_yu_hakusho",
