@@ -1,0 +1,618 @@
+{
+ "id": "promised_neverland",
+ "title": "The Promised Neverland",
+ "aliases": [
+  "Yakusoku no Neverland"
+ ],
+ "subgenres": [
+  "psychological",
+  "dark_fantasy"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "The Promised Neverland · www.viz.com",
+   "kind": "official",
+   "url": "https://www.viz.com/the-promised-neverland",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "farm escape, demons",
+  "system_kind": "social",
+  "source": "Protecting the youngest",
+  "acquisition": "Learn the daily routines of an isolated children's home.",
+  "visible_signature": "ear by doorway",
+  "categories": [
+   {
+    "id": "listener",
+    "name": "Listener",
+    "description": "Knows each voice.",
+    "everyday_use": "Recognize a lullaby.",
+    "combat_use": "Hum the missing bar.",
+    "visual": "ear by doorway",
+    "color": "green"
+   },
+   {
+    "id": "caretaker",
+    "name": "Caretaker",
+    "description": "Keeps children calm.",
+    "everyday_use": "Pair tiny socks.",
+    "combat_use": "Count by bedtime pairs.",
+    "visual": "joined hands",
+    "color": "white"
+   },
+   {
+    "id": "scholar",
+    "name": "Scholar",
+    "description": "Sees patterns.",
+    "everyday_use": "Check test sheets.",
+    "combat_use": "Recall a birthday.",
+    "visual": "pencil dots",
+    "color": "gold"
+   },
+   {
+    "id": "artist",
+    "name": "Artist",
+    "description": "Draws remembered rooms.",
+    "everyday_use": "Make a picture book.",
+    "combat_use": "Leave a drawing.",
+    "visual": "chalk outlines",
+    "color": "cyan"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "new_arrival",
+    "label": "new arrival",
+    "meaning": "Learn the daily routines of an isolated children's home.",
+    "order": 0
+   },
+   {
+    "id": "helper",
+    "label": "helper",
+    "meaning": "Children share meals",
+    "order": 1
+   },
+   {
+    "id": "older_sibling",
+    "label": "older sibling",
+    "meaning": "The caretaker controls information",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "The home schedules tests",
+   "Children share meals",
+   "Departures need adult permission",
+   "The outer boundary is restricted"
+  ],
+  "combat_logic": [
+   "Everyone fears speaking.",
+   "Children scatter.",
+   "The schedule breaks.",
+   "A promise gets forgotten."
+  ],
+  "naming_pattern": "Invent a short farm escape nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "The home schedules tests.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Children share meals.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Departures need adult permission.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "The outer boundary is restricted.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "The caretaker controls information.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A younger child needs support.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Keep horror implied.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Reveal clues through chores.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "home",
+    "term": "home",
+    "meaning": "sheltered residence",
+    "usage": "home — sheltered residence",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "test",
+    "term": "test",
+    "meaning": "daily assessment",
+    "usage": "test — daily assessment",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "gate",
+    "term": "gate",
+    "meaning": "forbidden boundary",
+    "usage": "gate — forbidden boundary",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "number",
+    "term": "number",
+    "meaning": "identifier",
+    "usage": "number — identifier",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "dormitory",
+    "term": "dormitory",
+    "meaning": "shared bedroom",
+    "usage": "dormitory — shared bedroom",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "caretaker",
+    "term": "caretaker",
+    "meaning": "house authority",
+    "usage": "caretaker — house authority",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "adoption",
+    "term": "adoption",
+    "meaning": "promised departure",
+    "usage": "adoption — promised departure",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "forest",
+    "term": "forest",
+    "meaning": "play area",
+    "usage": "forest — play area",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "score",
+    "term": "score",
+    "meaning": "test result",
+    "usage": "score — test result",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "sibling",
+    "term": "sibling",
+    "meaning": "housemate",
+    "usage": "sibling — housemate",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "farm",
+    "term": "farm",
+    "meaning": "hidden purpose",
+    "usage": "farm — hidden purpose",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "curfew",
+    "term": "curfew",
+    "meaning": "return time",
+    "usage": "curfew — return time",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "listener",
+    "term": "Listener",
+    "meaning": "Knows each voice.",
+    "usage": "Our listener has a plan."
+   },
+   {
+    "id": "scholar",
+    "term": "Scholar",
+    "meaning": "Sees patterns.",
+    "usage": "Our scholar has a plan."
+   },
+   {
+    "id": "artist",
+    "term": "Artist",
+    "meaning": "Draws remembered rooms.",
+    "usage": "Our artist has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against stitched numbers",
+  "shading": "Two tones under the table",
+  "lighting": "Sunbeams across the ball",
+  "atmosphere": "Bright meals under quiet dread",
+  "palette": [
+   "green",
+   "white",
+   "gold",
+   "cyan"
+  ],
+  "composition": [
+   "low past chair",
+   "overhead at Classroom",
+   "tight on calendar"
+  ],
+  "vfx_language": [
+   "ear by doorway",
+   "joined hands",
+   "pencil dots",
+   "chalk outlines"
+  ],
+  "signature_shapes": [
+   "low wooden seat",
+   "paper grid",
+   "cloth figure"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for protecting the youngest",
+  "hero_power_colors": [
+   "green",
+   "white",
+   "gold",
+   "cyan"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "gloomy",
+   "cool"
+  ],
+  "backdrops": [
+   "none",
+   "trees",
+   "forest_mist",
+   "houses",
+   "plaza"
+  ],
+  "floors": [
+   "wood",
+   "grass",
+   "dirt",
+   "stone"
+  ],
+  "walls": [
+   "cream",
+   "green",
+   "brown",
+   "wood",
+   "black",
+   "gray"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "green cropped jacket with stitched numbers trim",
+   "white loose overshirt with stitched numbers trim",
+   "gold rolled cuffs with stitched numbers trim",
+   "cyan layered vest with stitched numbers trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "helper",
+    "who": "helper",
+    "description": "green cropped jacket with stitched numbers trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "student",
+    "who": "student",
+    "description": "white loose overshirt with stitched numbers trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "gardener",
+    "who": "gardener",
+    "description": "gold rolled cuffs with stitched numbers trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "caretaker",
+    "who": "caretaker",
+    "description": "cyan layered vest with stitched numbers trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "chair",
+    "name": "chair",
+    "looks_like": "low wooden seat",
+    "sculpt_hint": "Block the chair silhouette, split the low wooden seat into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "calendar",
+    "name": "calendar",
+    "looks_like": "paper grid",
+    "sculpt_hint": "Block the calendar silhouette, split the paper grid into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "doll",
+    "name": "doll",
+    "looks_like": "cloth figure",
+    "sculpt_hint": "Block the doll silhouette, split the cloth figure into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with stitched numbers",
+   "short uneven fringe",
+   "an expressive brow beneath a gold band"
+  ],
+  "oc_rules": [
+   "Invent a local helper outside the central cast.",
+   "Use stitched numbers as an original motif.",
+   "Leave insignia blank.",
+   "Never combine orange-haired orphan leads escape."
+  ]
+ },
+ "world": {
+  "regions": [
+   "house grounds",
+   "woodland",
+   "outer district"
+  ],
+  "institutions": [
+   "nursery",
+   "residential school",
+   "farm office"
+  ],
+  "factions": [
+   "caregivers",
+   "older children",
+   "toddlers"
+  ],
+  "hierarchy": [
+   "new arrival",
+   "helper",
+   "older sibling"
+  ],
+  "everyday_life": [
+   "Recognize a lullaby.",
+   "Pair tiny socks.",
+   "Check test sheets.",
+   "Make a picture book.",
+   "A helper checks the chair before leaving Dining room.",
+   "A student checks the calendar before leaving Play yard.",
+   "A gardener checks the doll before leaving Classroom."
+  ],
+  "environments": [
+   {
+    "id": "dining_room",
+    "name": "Dining room",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Dining room, table framed by lintels with plate in the foreground.",
+    "architecture": "Lintels along the wood approach to the table",
+    "lighting": "Candles across the plate",
+    "key_objects": [
+     "table",
+     "plate"
+    ],
+    "landmark_hint": "Oversize table in silhouette above the plate"
+   },
+   {
+    "id": "play_yard",
+    "name": "Play yard",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Play yard, swing framed by canopies with ball in the foreground.",
+    "architecture": "Canopies along the grass approach to the swing",
+    "lighting": "Sunbeams across the ball",
+    "key_objects": [
+     "swing",
+     "ball"
+    ],
+    "landmark_hint": "Oversize swing in silhouette above the ball"
+   },
+   {
+    "id": "classroom",
+    "name": "Classroom",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Classroom, desk framed by cubbies with pencil in the foreground.",
+    "architecture": "Cubbies along the wood approach to the desk",
+    "lighting": "Sidelights across the pencil",
+    "key_objects": [
+     "desk",
+     "pencil"
+    ],
+    "landmark_hint": "Oversize desk in silhouette above the pencil"
+   },
+   {
+    "id": "fence",
+    "name": "Fence",
+    "kind": "exterior",
+    "floor": "dirt",
+    "walls": "wood",
+    "backdrop": "forest_mist",
+    "mood": "gloomy",
+    "visual_brief": "Fence, gate framed by trunks with leaf in the foreground.",
+    "architecture": "Trunks along the dirt approach to the gate",
+    "lighting": "Moonlight across the leaf",
+    "key_objects": [
+     "gate",
+     "leaf"
+    ],
+    "landmark_hint": "Oversize gate in silhouette above the leaf"
+   },
+   {
+    "id": "nursery",
+    "name": "Nursery",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Nursery, crib framed by lintels with toy in the foreground.",
+    "architecture": "Lintels along the wood approach to the crib",
+    "lighting": "Candles across the toy",
+    "key_objects": [
+     "crib",
+     "toy"
+    ],
+    "landmark_hint": "Oversize crib in silhouette above the toy"
+   },
+   {
+    "id": "storage",
+    "name": "Storage",
+    "kind": "interior",
+    "floor": "stone",
+    "walls": "black",
+    "backdrop": "none",
+    "mood": "gloomy",
+    "visual_brief": "Storage, crate framed by columns with blanket in the foreground.",
+    "architecture": "Columns along the stone approach to the crate",
+    "lighting": "Lanterns across the blanket",
+    "key_objects": [
+     "crate",
+     "blanket"
+    ],
+    "landmark_hint": "Oversize crate in silhouette above the blanket"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Bright meals under quiet dread",
+  "stakes": "A song stops.",
+  "humor": "Pair tiny socks.",
+  "pacing": "Pause at a chair sits empty. before the choice.",
+  "themes": [
+   "Protecting the youngest",
+   "new arrival,helper,older sibling",
+   "Missing date"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Knows each voice. Hum the missing bar.",
+   "world_hook": "In this house, every birthday takes another chair away."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Keeps children calm. Count by bedtime pairs.",
+   "world_hook": "In this town, the home schedules tests."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Sees patterns. Recall a birthday.",
+   "world_hook": "In this town, children share meals."
+  }
+ ],
+ "threats": [
+  {
+   "id": "silent_supper",
+   "kind": "Silent supper",
+   "signature": "A song stops.",
+   "beats_normal_powers_by": "Everyone fears speaking.",
+   "counter_hint": "Hum the missing bar."
+  },
+  {
+   "id": "head_count",
+   "kind": "Head count",
+   "signature": "A chair sits empty.",
+   "beats_normal_powers_by": "Children scatter.",
+   "counter_hint": "Count by bedtime pairs."
+  },
+  {
+   "id": "missing_date",
+   "kind": "Missing date",
+   "signature": "Two calendars disagree.",
+   "beats_normal_powers_by": "The schedule breaks.",
+   "counter_hint": "Recall a birthday."
+  },
+  {
+   "id": "moving_day",
+   "kind": "Moving day",
+   "signature": "A suitcase shuts.",
+   "beats_normal_powers_by": "A promise gets forgotten.",
+   "counter_hint": "Leave a drawing."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "The home schedules tests",
+   "Children share meals",
+   "Departures need adult permission",
+   "The outer boundary is restricted",
+   "The caretaker controls information",
+   "A younger child needs support"
+  ],
+  "canon_characters": [
+   "Emma",
+   "Norman",
+   "Ray",
+   "Isabella",
+   "Krone",
+   "Don",
+   "Gilda",
+   "Phil",
+   "Conny",
+   "Anna",
+   "Thomas",
+   "Lannion"
+  ],
+  "signature_moves": [
+   "Grace Field House",
+   "Little Bunny",
+   "Minerva Pen",
+   "Promised Pen",
+   "Grandma Sarah",
+   "Goldy Pond"
+  ],
+  "signature_combos": [
+   "orange-haired orphan leads escape",
+   "stuffed rabbit at gate"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

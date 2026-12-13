@@ -1,0 +1,622 @@
+{
+ "id": "prince_of_tennis",
+ "title": "The Prince of Tennis",
+ "aliases": [
+  "Tenipuri"
+ ],
+ "subgenres": [
+  "sports"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "The Prince of Tennis · www.viz.com",
+   "kind": "official",
+   "url": "https://www.viz.com/prince-of-tennis.html",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "signature shots",
+  "system_kind": "technique",
+  "source": "School tennis ladder",
+  "acquisition": "Try out for a school tennis roster.",
+  "visible_signature": "high toss",
+  "categories": [
+   {
+    "id": "server",
+    "name": "Server",
+    "description": "Starts a point.",
+    "everyday_use": "Toss a cap upward.",
+    "combat_use": "Reset the routine.",
+    "visual": "high toss",
+    "color": "green"
+   },
+   {
+    "id": "net_player",
+    "name": "Net player",
+    "description": "Protects short space.",
+    "everyday_use": "Collect balls near net.",
+    "combat_use": "Leave a partner deep.",
+    "visual": "white tape flash",
+    "color": "blue"
+   },
+   {
+    "id": "baseline_player",
+    "name": "Baseline player",
+    "description": "Sustains rallies.",
+    "everyday_use": "Sweep the chalk line.",
+    "combat_use": "Call the change.",
+    "visual": "long shadow",
+    "color": "yellow"
+   },
+   {
+    "id": "doubles_partner",
+    "name": "Doubles partner",
+    "description": "Shares coverage.",
+    "everyday_use": "Sort paired towels.",
+    "combat_use": "Call first.",
+    "visual": "matching steps",
+    "color": "white"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "reserve",
+    "label": "reserve",
+    "meaning": "Try out for a school tennis roster.",
+    "order": 0
+   },
+   {
+    "id": "regular",
+    "label": "regular",
+    "meaning": "Doubles partners share one side",
+    "order": 1
+   },
+   {
+    "id": "captain",
+    "label": "captain",
+    "meaning": "Lines count in",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "Two faults lose the point",
+   "Doubles partners share one side",
+   "Singles sidelines are narrower",
+   "A second bounce ends the rally"
+  ],
+  "combat_logic": [
+   "A fixed toss misses.",
+   "Both partners rush forward.",
+   "Deep coverage falls short.",
+   "Neither claims the middle."
+  ],
+  "naming_pattern": "Invent a short signature shots nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "Two faults lose the point.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Doubles partners share one side.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Singles sidelines are narrower.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "A second bounce ends the rally.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "Lines count in.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A serve starts diagonally.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Use named shots sparingly.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Show practice first.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "deuce",
+    "term": "deuce",
+    "meaning": "equal at forty",
+    "usage": "deuce — equal at forty",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "love",
+    "term": "love",
+    "meaning": "zero",
+    "usage": "love — zero",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "ace",
+    "term": "ace",
+    "meaning": "untouched valid serve",
+    "usage": "ace — untouched valid serve",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "fault",
+    "term": "fault",
+    "meaning": "invalid serve",
+    "usage": "fault — invalid serve",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "rally",
+    "term": "rally",
+    "meaning": "exchange",
+    "usage": "rally — exchange",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "lob",
+    "term": "lob",
+    "meaning": "high return",
+    "usage": "lob — high return",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "volley",
+    "term": "volley",
+    "meaning": "before bounce",
+    "usage": "volley — before bounce",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "baseline",
+    "term": "baseline",
+    "meaning": "rear line",
+    "usage": "baseline — rear line",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "doubles",
+    "term": "doubles",
+    "meaning": "paired play",
+    "usage": "doubles — paired play",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "singles",
+    "term": "singles",
+    "meaning": "solo play",
+    "usage": "singles — solo play",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "net",
+    "term": "net",
+    "meaning": "divider",
+    "usage": "net — divider",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "break",
+    "term": "break",
+    "meaning": "win return game",
+    "usage": "break — win return game",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "server",
+    "term": "Server",
+    "meaning": "Starts a point.",
+    "usage": "Our server has a plan."
+   },
+   {
+    "id": "net_player",
+    "term": "Net player",
+    "meaning": "Protects short space.",
+    "usage": "Our net player has a plan."
+   },
+   {
+    "id": "baseline_player",
+    "term": "Baseline player",
+    "meaning": "Sustains rallies.",
+    "usage": "Our baseline player has a plan."
+   },
+   {
+    "id": "doubles_partner",
+    "term": "Doubles partner",
+    "meaning": "Shares coverage.",
+    "usage": "Our doubles partner has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Angular movement cuts around pinstripe",
+  "shading": "Two tones under the net",
+  "lighting": "Sidelights across the bag",
+  "atmosphere": "Elegant rivalries and exaggerated ball trails",
+  "palette": [
+   "green",
+   "blue",
+   "yellow",
+   "white"
+  ],
+  "composition": [
+   "low past racket",
+   "overhead at Gate",
+   "tight on ball"
+  ],
+  "vfx_language": [
+   "high toss",
+   "white tape flash",
+   "long shadow",
+   "matching steps"
+  ],
+  "signature_shapes": [
+   "oval frame",
+   "fuzzy sphere",
+   "curved brim"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for school tennis ladder",
+  "hero_power_colors": [
+   "green",
+   "blue",
+   "yellow",
+   "white"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "cool",
+   "warm",
+   "pastel"
+  ],
+  "backdrops": [
+   "yard",
+   "none",
+   "houses",
+   "trees",
+   "plaza"
+  ],
+  "floors": [
+   "concrete",
+   "wood",
+   "stone",
+   "grass"
+  ],
+  "walls": [
+   "teal",
+   "brown",
+   "cream",
+   "green",
+   "gray"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "follow",
+   "low",
+   "two"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "green cropped jacket with pinstripe trim",
+   "blue loose overshirt with pinstripe trim",
+   "yellow rolled cuffs with pinstripe trim",
+   "white layered vest with pinstripe trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "server",
+    "who": "server",
+    "description": "green cropped jacket with pinstripe trim",
+    "renderer_outfit": "varsity"
+   },
+   {
+    "id": "partner",
+    "who": "partner",
+    "description": "blue loose overshirt with pinstripe trim",
+    "renderer_outfit": "hoodie"
+   },
+   {
+    "id": "manager",
+    "who": "manager",
+    "description": "yellow rolled cuffs with pinstripe trim",
+    "renderer_outfit": "striped"
+   },
+   {
+    "id": "coach",
+    "who": "coach",
+    "description": "white layered vest with pinstripe trim",
+    "renderer_outfit": "satchel"
+   }
+  ],
+  "gear": [
+   {
+    "id": "racket",
+    "name": "racket",
+    "looks_like": "oval frame",
+    "sculpt_hint": "Block the racket silhouette, split the oval frame into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "ball",
+    "name": "ball",
+    "looks_like": "fuzzy sphere",
+    "sculpt_hint": "Block the ball silhouette, split the fuzzy sphere into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "visor",
+    "name": "visor",
+    "looks_like": "curved brim",
+    "sculpt_hint": "Block the visor silhouette, split the curved brim into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with pinstripe",
+   "short uneven fringe",
+   "an expressive brow beneath a yellow band"
+  ],
+  "oc_rules": [
+   "Invent a local server outside the central cast.",
+   "Use pinstripe as an original motif.",
+   "Leave insignia blank.",
+   "Never combine cap-wearing returning prodigy."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Tokyo",
+   "district campus",
+   "city park"
+  ],
+  "institutions": [
+   "tennis club",
+   "school board",
+   "junior league"
+  ],
+  "factions": [
+   "doubles pair",
+   "singles squad",
+   "reserves"
+  ],
+  "hierarchy": [
+   "reserve",
+   "regular",
+   "captain"
+  ],
+  "everyday_life": [
+   "Toss a cap upward.",
+   "Collect balls near net.",
+   "Sweep the chalk line.",
+   "Sort paired towels.",
+   "A server checks the racket before leaving Main court.",
+   "A partner checks the ball before leaving Club shelf.",
+   "A manager checks the visor before leaving Gate."
+  ],
+  "environments": [
+   {
+    "id": "main_court",
+    "name": "Main court",
+    "kind": "exterior",
+    "floor": "concrete",
+    "walls": "teal",
+    "backdrop": "yard",
+    "mood": "cool",
+    "visual_brief": "Main court, net framed by fences with post in the foreground.",
+    "architecture": "Fences along the concrete approach to the net",
+    "lighting": "Floodlights across the post",
+    "key_objects": [
+     "net",
+     "post"
+    ],
+    "landmark_hint": "Oversize net in silhouette above the post"
+   },
+   {
+    "id": "club_shelf",
+    "name": "Club shelf",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Club shelf, racket framed by cubbies with bag in the foreground.",
+    "architecture": "Cubbies along the wood approach to the racket",
+    "lighting": "Sidelights across the bag",
+    "key_objects": [
+     "racket",
+     "bag"
+    ],
+    "landmark_hint": "Oversize racket in silhouette above the bag"
+   },
+   {
+    "id": "gate",
+    "name": "Gate",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "brown",
+    "backdrop": "houses",
+    "mood": "warm",
+    "visual_brief": "Gate, sign framed by porticos with cap in the foreground.",
+    "architecture": "Porticos along the stone approach to the sign",
+    "lighting": "Sunset across the cap",
+    "key_objects": [
+     "sign",
+     "cap"
+    ],
+    "landmark_hint": "Oversize sign in silhouette above the cap"
+   },
+   {
+    "id": "indoor_court",
+    "name": "Indoor court",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Indoor court, ball cart framed by bleachers with towel in the foreground.",
+    "architecture": "Bleachers along the wood approach to the ball cart",
+    "lighting": "Skylights across the towel",
+    "key_objects": [
+     "ball cart",
+     "towel"
+    ],
+    "landmark_hint": "Oversize ball cart in silhouette above the towel"
+   },
+   {
+    "id": "path",
+    "name": "Path",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Path, bench framed by canopies with bottle in the foreground.",
+    "architecture": "Canopies along the grass approach to the bench",
+    "lighting": "Sunbeams across the bottle",
+    "key_objects": [
+     "bench",
+     "bottle"
+    ],
+    "landmark_hint": "Oversize bench in silhouette above the bottle"
+   },
+   {
+    "id": "qualifier_plaza",
+    "name": "Qualifier plaza",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "cream",
+    "backdrop": "plaza",
+    "mood": "pastel",
+    "visual_brief": "Qualifier plaza, board framed by balconies with flag in the foreground.",
+    "architecture": "Balconies along the stone approach to the board",
+    "lighting": "Daylight across the flag",
+    "key_objects": [
+     "board",
+     "flag"
+    ],
+    "landmark_hint": "Oversize board in silhouette above the flag"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Elegant rivalries and exaggerated ball trails",
+  "stakes": "Ball drifts left.",
+  "humor": "Collect balls near net.",
+  "pacing": "Pause at a dot climbs overhead. before the choice.",
+  "themes": [
+   "School tennis ladder",
+   "reserve,regular,captain",
+   "Short ball"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "tournament_upset",
+   "fit": "Starts a point. Reset the routine.",
+   "world_hook": "In this town, one doubles point can save five matches."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Protects short space. Leave a partner deep.",
+   "world_hook": "In this town, two faults lose the point."
+  },
+  {
+   "id": "mentor_debt",
+   "fit": "Sustains rallies. Call the change.",
+   "world_hook": "In this town, doubles partners share one side."
+  }
+ ],
+ "threats": [
+  {
+   "id": "crosswind",
+   "kind": "Crosswind",
+   "signature": "Ball drifts left.",
+   "beats_normal_powers_by": "A fixed toss misses.",
+   "counter_hint": "Reset the routine."
+  },
+  {
+   "id": "lob",
+   "kind": "Lob",
+   "signature": "A dot climbs overhead.",
+   "beats_normal_powers_by": "Both partners rush forward.",
+   "counter_hint": "Leave a partner deep."
+  },
+  {
+   "id": "short_ball",
+   "kind": "Short ball",
+   "signature": "Bounce dies near tape.",
+   "beats_normal_powers_by": "Deep coverage falls short.",
+   "counter_hint": "Call the change."
+  },
+  {
+   "id": "silence",
+   "kind": "Silence",
+   "signature": "Two rackets stop.",
+   "beats_normal_powers_by": "Neither claims the middle.",
+   "counter_hint": "Call first."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "Two faults lose the point",
+   "Doubles partners share one side",
+   "Singles sidelines are narrower",
+   "A second bounce ends the rally",
+   "Lines count in",
+   "A serve starts diagonally"
+  ],
+  "canon_characters": [
+   "Ryoma",
+   "Echizen",
+   "Tezuka",
+   "Fuji",
+   "Kikumaru",
+   "Oishi",
+   "Kaido",
+   "Momoshiro",
+   "Inui",
+   "Kawamura",
+   "Atobe",
+   "Yukimura"
+  ],
+  "signature_moves": [
+   "Twist Serve",
+   "Tezuka Zone",
+   "Drive B",
+   "Tsubame Gaeshi",
+   "Hadokyu",
+   "Snake Shot"
+  ],
+  "signature_combos": [
+   "cap-wearing returning prodigy",
+   "mountain captain with perfect control"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

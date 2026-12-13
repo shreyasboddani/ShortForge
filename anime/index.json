@@ -1,5 +1,35 @@
 [
   {
+    "id": "ace_of_diamond",
+    "title": "Ace of Diamond",
+    "aliases": [
+      "Ace of the Diamond"
+    ],
+    "subgenres": [
+      "sports"
+    ],
+    "system_kind": "technique",
+    "system_name": "pitching styles",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "ee50306408defbfdf3eabbddac4aa73885d88fd5d9527b98fbdb30096d349b18"
+  },
+  {
+    "id": "assassination_classroom",
+    "title": "Assassination Classroom",
+    "aliases": [
+      "Ansatsu Kyoshitsu"
+    ],
+    "subgenres": [
+      "psychological"
+    ],
+    "system_kind": "social",
+    "system_name": "class E, assassination training",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "639a0221518b3a40d6ed5800586772fbfb0e08c75a469b9824c3166f0fe8c91a"
+  },
+  {
     "id": "attack_on_titan",
     "title": "Attack on Titan",
     "aliases": [
@@ -49,6 +79,37 @@
     "file_sha": "5737897f489efbf07952e81620f5abd89aa30a576c1fa23af37ac562c808a1f8"
   },
   {
+    "id": "blue_lock",
+    "title": "Blue Lock",
+    "aliases": [
+      "Bluelock"
+    ],
+    "subgenres": [
+      "sports",
+      "psychological"
+    ],
+    "system_kind": "social",
+    "system_name": "ego rankings, weapons",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "2e360061a9876115b254d524cab9eee9dcf770bcaa216bf84f796a3b76cf4770"
+  },
+  {
+    "id": "classroom_elite",
+    "title": "Classroom of the Elite",
+    "aliases": [
+      "Youkoso Jitsuryoku"
+    ],
+    "subgenres": [
+      "psychological"
+    ],
+    "system_kind": "social",
+    "system_name": "class points, special exams",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "fca8fe511f271869890f0f9a8f76027149730ab637262b0c76386bba6c53c0f7"
+  },
+  {
     "id": "demon_slayer",
     "title": "Demon Slayer: Kimetsu no Yaiba",
     "aliases": [
@@ -65,6 +126,68 @@
     "status": "reviewed",
     "depth_score": 96,
     "file_sha": "d14580efe13832cff72fc89da66938a5fa63c2c0972a6594f8d02de93d8037be"
+  },
+  {
+    "id": "food_wars",
+    "title": "Food Wars!",
+    "aliases": [
+      "Shokugeki no Soma"
+    ],
+    "subgenres": [
+      "sports"
+    ],
+    "system_kind": "social",
+    "system_name": "shokugeki duels, elite ten",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "6c7913d9d24d596e6f8685e42a89f8fed7fac33e12fea2561c6f7616b7c4ed31"
+  },
+  {
+    "id": "future_diary",
+    "title": "Future Diary",
+    "aliases": [
+      "Mirai Nikki"
+    ],
+    "subgenres": [
+      "psychological"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "diaries that predict",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "07402e17449aa151bc19eb5dbfc49171a610fd8202719ab4a6db9ce001aedece"
+  },
+  {
+    "id": "haikyuu",
+    "title": "Haikyu!!",
+    "aliases": [
+      "Haikyu",
+      "Haikyuu"
+    ],
+    "subgenres": [
+      "sports"
+    ],
+    "system_kind": "technique",
+    "system_name": "positions, quicks, rotations",
+    "status": "draft",
+    "depth_score": 75,
+    "file_sha": "d824992cebea757da1a96943ea4a0e9b86148c7752171d648ea4a876d6aeb6a9"
+  },
+  {
+    "id": "hajime_no_ippo",
+    "title": "Hajime no Ippo",
+    "aliases": [
+      "Fighting Spirit"
+    ],
+    "subgenres": [
+      "sports",
+      "martial_arts"
+    ],
+    "system_kind": "technique",
+    "system_name": "boxing styles, weight classes",
+    "status": "draft",
+    "depth_score": 76,
+    "file_sha": "6ecd58420dc6c700478dec6a3b66adcebbc750c94d6562b1bc1e45f49e35a156"
   },
   {
     "id": "hunter_x_hunter",
@@ -99,6 +222,37 @@
     "status": "draft",
     "depth_score": 86,
     "file_sha": "6bf32724b8c183b8b45ce1962e23b3a73534fe24b87df2e032a2f1e53ea26500"
+  },
+  {
+    "id": "kuroko",
+    "title": "Kuroko's Basketball",
+    "aliases": [
+      "Kuroko no Basket"
+    ],
+    "subgenres": [
+      "sports"
+    ],
+    "system_kind": "technique",
+    "system_name": "zone, signature plays",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "383a2f97e28cde443f8bfdcde7dcbf15f59bf4f40aed9af910b7ab461a6949e4"
+  },
+  {
+    "id": "megalo_box",
+    "title": "Megalo Box",
+    "aliases": [
+      "Megalobox"
+    ],
+    "subgenres": [
+      "sports",
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "gear boxing",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "30388386b8e2f31a093de7538baf2ad7aa61eb1d7ce66e6c607fe5f216877472"
   },
   {
     "id": "my_hero_academia",
@@ -151,6 +305,21 @@
     "file_sha": "14b4d7128cd371df9ec5b90f7eed2b2aadc9ac20519899be4dc4177b16cf893d"
   },
   {
+    "id": "slam_dunk",
+    "title": "Slam Dunk",
+    "aliases": [
+      "SlamDunk"
+    ],
+    "subgenres": [
+      "sports"
+    ],
+    "system_kind": "technique",
+    "system_name": "rebounding, positions",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "e340af2a7b89117ad235e5b1b46e588837124fd7ba1246f5358ef8d469def95e"
+  },
+  {
     "id": "solo_leveling",
     "title": "Solo Leveling",
     "aliases": [
@@ -165,5 +334,66 @@
     "status": "draft",
     "depth_score": 87,
     "file_sha": "db2aa2840a7a0c30f559d3ad31460a174139075c08b8c3f6acdccc9672d0405b"
+  },
+  {
+    "id": "prince_of_tennis",
+    "title": "The Prince of Tennis",
+    "aliases": [
+      "Tenipuri"
+    ],
+    "subgenres": [
+      "sports"
+    ],
+    "system_kind": "technique",
+    "system_name": "signature shots",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "93bd790fe9702249f3f655e1676c0b5e4d3dd1374a92ef0c3a05e5b0f889ed0b"
+  },
+  {
+    "id": "promised_neverland",
+    "title": "The Promised Neverland",
+    "aliases": [
+      "Yakusoku no Neverland"
+    ],
+    "subgenres": [
+      "psychological",
+      "dark_fantasy"
+    ],
+    "system_kind": "social",
+    "system_name": "farm escape, demons",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "ddbf9f8792acc751b6d7e9aba3ea79caab3f5f608c19426bba092b142c582835"
+  },
+  {
+    "id": "tomodachi_game",
+    "title": "Tomodachi Game",
+    "aliases": [
+      "Friends Game"
+    ],
+    "subgenres": [
+      "psychological"
+    ],
+    "system_kind": "social",
+    "system_name": "debt games",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "d38a39b678dbb8b5ef8dc2cf77b8dbb6b25928d91f482a41b00ffa8dc8e5d4fa"
+  },
+  {
+    "id": "yowamushi_pedal",
+    "title": "Yowamushi Pedal",
+    "aliases": [
+      "Yowapeda"
+    ],
+    "subgenres": [
+      "sports"
+    ],
+    "system_kind": "technique",
+    "system_name": "climber/sprinter roles",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "251865716ccf16d72aa9e104a1dd713574dcae309503bc1ec1456e333409578e"
   }
 ]

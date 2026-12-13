@@ -1,0 +1,628 @@
+{
+ "id": "future_diary",
+ "title": "Future Diary",
+ "aliases": [
+  "Mirai Nikki"
+ ],
+ "subgenres": [
+  "psychological"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Future Diary · www.crunchyroll.com",
+   "kind": "official",
+   "url": "https://www.crunchyroll.com/series/GYGGXPQ2Y/the-future-diary",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "diaries that predict",
+  "system_kind": "supernatural",
+  "source": "Prediction has a blind spot",
+  "acquisition": "An original diary holder receives forecasts in an established personal format.",
+  "visible_signature": "digits jump",
+  "categories": [
+   {
+    "id": "recorder",
+    "name": "Recorder",
+    "description": "Logs train arrivals.",
+    "everyday_use": "Check a timetable.",
+    "combat_use": "Look at the present crowd.",
+    "visual": "digits jump",
+    "color": "violet"
+   },
+   {
+    "id": "watcher",
+    "name": "Watcher",
+    "description": "Tracks weather.",
+    "everyday_use": "Fold an umbrella.",
+    "combat_use": "Follow the shelter lights.",
+    "visual": "cloud icon blinks",
+    "color": "cyan"
+   },
+   {
+    "id": "reporter",
+    "name": "Reporter",
+    "description": "Notes public events.",
+    "everyday_use": "Deliver a bulletin.",
+    "combat_use": "Ask the organizer.",
+    "visual": "headline changes",
+    "color": "white"
+   },
+   {
+    "id": "keeper",
+    "name": "Keeper",
+    "description": "Protects a record.",
+    "everyday_use": "Wrap a diary.",
+    "combat_use": "Trust a friend.",
+    "visual": "book snaps shut",
+    "color": "gold"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "reader",
+    "label": "reader",
+    "meaning": "An original diary holder receives forecasts in an established personal format.",
+    "order": 0
+   },
+   {
+    "id": "observer",
+    "label": "observer",
+    "meaning": "The future can change",
+    "order": 1
+   },
+   {
+    "id": "protector",
+    "label": "protector",
+    "meaning": "A changed choice can revise entries",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "A diary follows its habitual scope",
+   "The future can change",
+   "Predictions omit details",
+   "The holder depends on the diary"
+  ],
+  "combat_logic": [
+   "The future shifts.",
+   "A forecast loses context.",
+   "Old plans mislead.",
+   "The diary never covered it."
+  ],
+  "naming_pattern": "Invent a short diaries that predict nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "A diary follows its habitual scope.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "The future can change.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Predictions omit details.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "The holder depends on the diary.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "A changed choice can revise entries.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A forecast is not mind reading.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Use a visible refresh.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Protect bystanders.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "diary",
+    "term": "diary",
+    "meaning": "forecast medium",
+    "usage": "diary — forecast medium",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "entry",
+    "term": "entry",
+    "meaning": "single record",
+    "usage": "entry — single record",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "holder",
+    "term": "holder",
+    "meaning": "linked reader",
+    "usage": "holder — linked reader",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "prediction",
+    "term": "prediction",
+    "meaning": "future event",
+    "usage": "prediction — future event",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "blind_spot",
+    "term": "blind spot",
+    "meaning": "missing scope",
+    "usage": "blind spot — missing scope",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "update",
+    "term": "update",
+    "meaning": "revised future",
+    "usage": "update — revised future",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "deadline",
+    "term": "deadline",
+    "meaning": "time limit",
+    "usage": "deadline — time limit",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "warning",
+    "term": "warning",
+    "meaning": "danger notice",
+    "usage": "warning — danger notice",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "signal",
+    "term": "signal",
+    "meaning": "change cue",
+    "usage": "signal — change cue",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "observer",
+    "term": "observer",
+    "meaning": "witness",
+    "usage": "observer — witness",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "record",
+    "term": "record",
+    "meaning": "written account",
+    "usage": "record — written account",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "future",
+    "term": "future",
+    "meaning": "possible outcome",
+    "usage": "future — possible outcome",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "recorder",
+    "term": "Recorder",
+    "meaning": "Logs train arrivals.",
+    "usage": "Our recorder has a plan."
+   },
+   {
+    "id": "watcher",
+    "term": "Watcher",
+    "meaning": "Tracks weather.",
+    "usage": "Our watcher has a plan."
+   },
+   {
+    "id": "reporter",
+    "term": "Reporter",
+    "meaning": "Notes public events.",
+    "usage": "Our reporter has a plan."
+   },
+   {
+    "id": "keeper",
+    "term": "Keeper",
+    "meaning": "Protects a record.",
+    "usage": "Our keeper has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against pixel dots",
+  "shading": "Two tones under the clock",
+  "lighting": "Candles across the phone",
+  "atmosphere": "Ordinary errands interrupted by impossible updates",
+  "palette": [
+   "violet",
+   "cyan",
+   "white",
+   "gold"
+  ],
+  "composition": [
+   "low past diary",
+   "overhead at Roof",
+   "tight on phone"
+  ],
+  "vfx_language": [
+   "digits jump",
+   "cloud icon blinks",
+   "headline changes",
+   "book snaps shut"
+  ],
+  "signature_shapes": [
+   "creased cover",
+   "dark glass tile",
+   "folded cloth cone"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for prediction has a blind spot",
+  "hero_power_colors": [
+   "violet",
+   "cyan",
+   "white",
+   "gold"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "cool",
+   "warm",
+   "neon",
+   "pastel"
+  ],
+  "backdrops": [
+   "city",
+   "none",
+   "yard",
+   "neon",
+   "hills",
+   "trees",
+   "houses",
+   "plaza"
+  ],
+  "floors": [
+   "street",
+   "wood",
+   "concrete",
+   "tile",
+   "grass",
+   "stone"
+  ],
+  "walls": [
+   "gray",
+   "cream",
+   "teal",
+   "navy",
+   "green"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "violet cropped jacket with pixel dots trim",
+   "cyan loose overshirt with pixel dots trim",
+   "white rolled cuffs with pixel dots trim",
+   "gold layered vest with pixel dots trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "reader",
+    "who": "reader",
+    "description": "violet cropped jacket with pixel dots trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "observer",
+    "who": "observer",
+    "description": "cyan loose overshirt with pixel dots trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "reporter",
+    "who": "reporter",
+    "description": "white rolled cuffs with pixel dots trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "keeper",
+    "who": "keeper",
+    "description": "gold layered vest with pixel dots trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "diary",
+    "name": "diary",
+    "looks_like": "creased cover",
+    "sculpt_hint": "Block the diary silhouette, split the creased cover into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "phone",
+    "name": "phone",
+    "looks_like": "dark glass tile",
+    "sculpt_hint": "Block the phone silhouette, split the dark glass tile into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "umbrella",
+    "name": "umbrella",
+    "looks_like": "folded cloth cone",
+    "sculpt_hint": "Block the umbrella silhouette, split the folded cloth cone into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with pixel dots",
+   "short uneven fringe",
+   "an expressive brow beneath a white band"
+  ],
+  "oc_rules": [
+   "Invent a local reader outside the central cast.",
+   "Use pixel dots as an original motif.",
+   "Leave insignia blank.",
+   "Never combine obsessive pink-haired watcher."
+  ]
+ },
+ "world": {
+  "regions": [
+   "city center",
+   "residential ward",
+   "station district"
+  ],
+  "institutions": [
+   "school",
+   "rail office",
+   "news club"
+  ],
+  "factions": [
+   "holders",
+   "witnesses",
+   "classmates"
+  ],
+  "hierarchy": [
+   "reader",
+   "observer",
+   "protector"
+  ],
+  "everyday_life": [
+   "Check a timetable.",
+   "Fold an umbrella.",
+   "Deliver a bulletin.",
+   "Wrap a diary.",
+   "A reader checks the diary before leaving Platform.",
+   "A observer checks the phone before leaving Apartment.",
+   "A reporter checks the umbrella before leaving Roof."
+  ],
+  "environments": [
+   {
+    "id": "platform",
+    "name": "Platform",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "gray",
+    "backdrop": "city",
+    "mood": "cool",
+    "visual_brief": "Platform, clock framed by steps with bench in the foreground.",
+    "architecture": "Steps along the street approach to the clock",
+    "lighting": "Headlights across the bench",
+    "key_objects": [
+     "clock",
+     "bench"
+    ],
+    "landmark_hint": "Oversize clock in silhouette above the bench"
+   },
+   {
+    "id": "apartment",
+    "name": "Apartment",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Apartment, desk framed by lintels with phone in the foreground.",
+    "architecture": "Lintels along the wood approach to the desk",
+    "lighting": "Candles across the phone",
+    "key_objects": [
+     "desk",
+     "phone"
+    ],
+    "landmark_hint": "Oversize desk in silhouette above the phone"
+   },
+   {
+    "id": "roof",
+    "name": "Roof",
+    "kind": "exterior",
+    "floor": "concrete",
+    "walls": "teal",
+    "backdrop": "yard",
+    "mood": "cool",
+    "visual_brief": "Roof, fence framed by fences with umbrella in the foreground.",
+    "architecture": "Fences along the concrete approach to the fence",
+    "lighting": "Floodlights across the umbrella",
+    "key_objects": [
+     "fence",
+     "umbrella"
+    ],
+    "landmark_hint": "Oversize fence in silhouette above the umbrella"
+   },
+   {
+    "id": "lobby",
+    "name": "Lobby",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "cool",
+    "visual_brief": "Lobby, screen framed by partitions with poster in the foreground.",
+    "architecture": "Partitions along the tile approach to the screen",
+    "lighting": "Fluorescents across the poster",
+    "key_objects": [
+     "screen",
+     "poster"
+    ],
+    "landmark_hint": "Oversize screen in silhouette above the poster"
+   },
+   {
+    "id": "arcade",
+    "name": "Arcade",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "navy",
+    "backdrop": "neon",
+    "mood": "neon",
+    "visual_brief": "Arcade, sign framed by billboards with token in the foreground.",
+    "architecture": "Billboards along the street approach to the sign",
+    "lighting": "Reflections across the token",
+    "key_objects": [
+     "sign",
+     "token"
+    ],
+    "landmark_hint": "Oversize sign in silhouette above the token"
+   },
+   {
+    "id": "riverbank",
+    "name": "Riverbank",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "hills",
+    "mood": "pastel",
+    "visual_brief": "Riverbank, path framed by terraces with bicycle in the foreground.",
+    "architecture": "Terraces along the grass approach to the path",
+    "lighting": "Dawn across the bicycle",
+    "key_objects": [
+     "path",
+     "bicycle"
+    ],
+    "landmark_hint": "Oversize path in silhouette above the bicycle"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Ordinary errands interrupted by impossible updates",
+  "stakes": "A platform empties.",
+  "humor": "Fold an umbrella.",
+  "pacing": "Pause at a paper map runs. before the choice.",
+  "themes": [
+   "Prediction has a blind spot",
+   "reader,observer,protector",
+   "Cancellation"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Logs train arrivals. Look at the present crowd.",
+   "world_hook": "In this town, my diary predicts everyone’s delay except mine."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Tracks weather. Follow the shelter lights.",
+   "world_hook": "In this town, a diary follows its habitual scope."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Notes public events. Ask the organizer.",
+   "world_hook": "In this town, the future can change."
+  }
+ ],
+ "threats": [
+  {
+   "id": "delay",
+   "kind": "Delay",
+   "signature": "A platform empties.",
+   "beats_normal_powers_by": "The future shifts.",
+   "counter_hint": "Look at the present crowd."
+  },
+  {
+   "id": "unexpected_rain",
+   "kind": "Unexpected rain",
+   "signature": "A paper map runs.",
+   "beats_normal_powers_by": "A forecast loses context.",
+   "counter_hint": "Follow the shelter lights."
+  },
+  {
+   "id": "cancellation",
+   "kind": "Cancellation",
+   "signature": "A poster peels away.",
+   "beats_normal_powers_by": "Old plans mislead.",
+   "counter_hint": "Ask the organizer."
+  },
+  {
+   "id": "blank_hour",
+   "kind": "Blank hour",
+   "signature": "A page stays empty.",
+   "beats_normal_powers_by": "The diary never covered it.",
+   "counter_hint": "Trust a friend."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "A diary follows its habitual scope",
+   "The future can change",
+   "Predictions omit details",
+   "The holder depends on the diary",
+   "A changed choice can revise entries",
+   "A forecast is not mind reading"
+  ],
+  "canon_characters": [
+   "Yukiteru",
+   "Yuno",
+   "Amano",
+   "Gasai",
+   "Minene",
+   "Aru",
+   "Akise",
+   "Keigo",
+   "Reisuke",
+   "Tsubaki",
+   "MurMur",
+   "Deus"
+  ],
+  "signature_moves": [
+   "Random Diary",
+   "Yukiteru Diary",
+   "Escape Diary",
+   "Justice Diary",
+   "Clairvoyance Diary",
+   "Double Diary"
+  ],
+  "signature_combos": [
+   "obsessive pink-haired watcher",
+   "loner with random diary"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

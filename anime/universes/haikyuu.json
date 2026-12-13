@@ -1,0 +1,608 @@
+{
+ "id": "haikyuu",
+ "title": "Haikyu!!",
+ "aliases": [
+  "Haikyu",
+  "Haikyuu"
+ ],
+ "subgenres": [
+  "sports"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Haikyu!! · www.viz.com",
+   "kind": "official",
+   "url": "https://www.viz.com/haikyu",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "positions, quicks, rotations",
+  "system_kind": "technique",
+  "source": "Trust across three contacts",
+  "acquisition": "Train in a school volleyball club.",
+  "visible_signature": "hands under a high arc",
+  "categories": [
+   {
+    "id": "setter",
+    "name": "Setter",
+    "description": "Directs second contact.",
+    "everyday_use": "Toss folded towels into a cart.",
+    "combat_use": "Set behind the runner.",
+    "visual": "hands under a high arc",
+    "color": "orange"
+   },
+   {
+    "id": "libero",
+    "name": "Libero",
+    "description": "Keeps rallies alive.",
+    "everyday_use": "Catch a rolling bottle.",
+    "combat_use": "Claim the seam aloud.",
+    "visual": "contrasting shirt dives",
+    "color": "cyan"
+   },
+   {
+    "id": "middle",
+    "name": "Middle",
+    "description": "Times quick attacks.",
+    "everyday_use": "Jump for a stuck blind.",
+    "combat_use": "Reset before jumping.",
+    "visual": "feet rising together",
+    "color": "green"
+   },
+   {
+    "id": "wing",
+    "name": "Wing",
+    "description": "Covers a wide approach.",
+    "everyday_use": "Carry mats through narrow doors.",
+    "combat_use": "Leave one defender deep.",
+    "visual": "diagonal shoe squeak",
+    "color": "blue"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "reserve",
+    "label": "reserve",
+    "meaning": "Train in a school volleyball club.",
+    "order": 0
+   },
+   {
+    "id": "regular",
+    "label": "regular",
+    "meaning": "A rally awards one point",
+    "order": 1
+   },
+   {
+    "id": "captain",
+    "label": "captain",
+    "meaning": "A libero cannot block",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "Each team has six on court",
+   "A rally awards one point",
+   "A block touch leaves three contacts",
+   "Serve rotates after winning service"
+  ],
+  "combat_logic": [
+   "A predictable set crowds the net.",
+   "Both wait for a call.",
+   "The first jump is wasted.",
+   "Everyone crowds forward."
+  ],
+  "naming_pattern": "Invent a short positions nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "Each team has six on court.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "A rally awards one point.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "A block touch leaves three contacts.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "Serve rotates after winning service.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "A libero cannot block.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "An untouched serve landing in scores.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Use a two point margin.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Show the bench calling coverage.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "rotation",
+    "term": "rotation",
+    "meaning": "service order change",
+    "usage": "rotation — service order change",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "set",
+    "term": "set",
+    "meaning": "delivery to hitter",
+    "usage": "set — delivery to hitter",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "dig",
+    "term": "dig",
+    "meaning": "defensive save",
+    "usage": "dig — defensive save",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "block",
+    "term": "block",
+    "meaning": "net interception",
+    "usage": "block — net interception",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "quick",
+    "term": "quick",
+    "meaning": "fast middle play",
+    "usage": "quick — fast middle play",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "ace",
+    "term": "ace",
+    "meaning": "unreturned scoring serve",
+    "usage": "ace — unreturned scoring serve",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "libero",
+    "term": "libero",
+    "meaning": "back row specialist",
+    "usage": "libero — back row specialist",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "rally",
+    "term": "rally",
+    "meaning": "continuous exchange",
+    "usage": "rally — continuous exchange",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "receive",
+    "term": "receive",
+    "meaning": "first pass",
+    "usage": "receive — first pass",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "wing",
+    "term": "wing",
+    "meaning": "outside hitter",
+    "usage": "wing — outside hitter",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "setter",
+    "term": "setter",
+    "meaning": "pass distributor",
+    "usage": "setter — pass distributor",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "match_point",
+    "term": "match point",
+    "meaning": "possible final rally",
+    "usage": "match point — possible final rally",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "middle",
+    "term": "Middle",
+    "meaning": "Times quick attacks.",
+    "usage": "Our middle has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Angular movement cuts around diagonal tape",
+  "shading": "Two tones under the net",
+  "lighting": "Headlights across the duffel",
+  "atmosphere": "Sunrise nerves and noisy teamwork",
+  "palette": [
+   "orange",
+   "cyan",
+   "green",
+   "blue"
+  ],
+  "composition": [
+   "low past volleyball",
+   "overhead at Equipment room",
+   "tight on score tile"
+  ],
+  "vfx_language": [
+   "hands under a high arc",
+   "contrasting shirt dives",
+   "feet rising together",
+   "diagonal shoe squeak"
+  ],
+  "signature_shapes": [
+   "banded sphere",
+   "hinged numeral",
+   "blue mouthpiece on ribbon"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for trust across three contacts",
+  "hero_power_colors": [
+   "orange",
+   "cyan",
+   "green",
+   "blue"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "cool",
+   "pastel",
+   "neon"
+  ],
+  "backdrops": [
+   "none",
+   "city",
+   "hills",
+   "trees",
+   "houses",
+   "plaza"
+  ],
+  "floors": [
+   "wood",
+   "street",
+   "grass",
+   "carpet",
+   "stone"
+  ],
+  "walls": [
+   "cream",
+   "gray",
+   "brown",
+   "green",
+   "navy"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "follow",
+   "low",
+   "two"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "orange cropped jacket with diagonal tape trim",
+   "cyan loose overshirt with diagonal tape trim",
+   "green rolled cuffs with diagonal tape trim",
+   "blue layered vest with diagonal tape trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "setter",
+    "who": "setter",
+    "description": "orange cropped jacket with diagonal tape trim",
+    "renderer_outfit": "varsity"
+   },
+   {
+    "id": "libero",
+    "who": "libero",
+    "description": "cyan loose overshirt with diagonal tape trim",
+    "renderer_outfit": "hoodie"
+   },
+   {
+    "id": "coach",
+    "who": "coach",
+    "description": "green rolled cuffs with diagonal tape trim",
+    "renderer_outfit": "striped"
+   },
+   {
+    "id": "manager",
+    "who": "manager",
+    "description": "blue layered vest with diagonal tape trim",
+    "renderer_outfit": "satchel"
+   }
+  ],
+  "gear": [
+   {
+    "id": "volleyball",
+    "name": "volleyball",
+    "looks_like": "banded sphere",
+    "sculpt_hint": "Block the volleyball silhouette, split the banded sphere into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "score_tile",
+    "name": "score tile",
+    "looks_like": "hinged numeral",
+    "sculpt_hint": "Block the score tile silhouette, split the hinged numeral into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "whistle",
+    "name": "whistle",
+    "looks_like": "blue mouthpiece on ribbon",
+    "sculpt_hint": "Block the whistle silhouette, split the blue mouthpiece on ribbon into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with diagonal tape",
+   "short uneven fringe",
+   "an expressive brow beneath a green band"
+  ],
+  "oc_rules": [
+   "Invent a local setter outside the central cast.",
+   "Use diagonal tape as an original motif.",
+   "Leave insignia blank.",
+   "Never combine orange-haired decoy with prodigy setter."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Miyagi",
+   "Tokyo",
+   "coastal district"
+  ],
+  "institutions": [
+   "volleyball club",
+   "school league",
+   "event office"
+  ],
+  "factions": [
+   "visitors",
+   "home squad",
+   "bench"
+  ],
+  "hierarchy": [
+   "reserve",
+   "regular",
+   "captain"
+  ],
+  "everyday_life": [
+   "Toss folded towels into a cart.",
+   "Catch a rolling bottle.",
+   "Jump for a stuck blind.",
+   "Carry mats through narrow doors.",
+   "A setter checks the volleyball before leaving Practice hall.",
+   "A libero checks the score tile before leaving Bus stop.",
+   "A coach checks the whistle before leaving Equipment room."
+  ],
+  "environments": [
+   {
+    "id": "practice_hall",
+    "name": "Practice hall",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Practice hall, net framed by bleachers with ladder in the foreground.",
+    "architecture": "Bleachers along the wood approach to the net",
+    "lighting": "Skylights across the ladder",
+    "key_objects": [
+     "net",
+     "ladder"
+    ],
+    "landmark_hint": "Oversize net in silhouette above the ladder"
+   },
+   {
+    "id": "bus_stop",
+    "name": "Bus stop",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "gray",
+    "backdrop": "city",
+    "mood": "cool",
+    "visual_brief": "Bus stop, timetable framed by steps with duffel in the foreground.",
+    "architecture": "Steps along the street approach to the timetable",
+    "lighting": "Headlights across the duffel",
+    "key_objects": [
+     "timetable",
+     "duffel"
+    ],
+    "landmark_hint": "Oversize timetable in silhouette above the duffel"
+   },
+   {
+    "id": "equipment_room",
+    "name": "Equipment room",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Equipment room, cart framed by cubbies with knee pads in the foreground.",
+    "architecture": "Cubbies along the wood approach to the cart",
+    "lighting": "Sidelights across the knee pads",
+    "key_objects": [
+     "cart",
+     "knee pads"
+    ],
+    "landmark_hint": "Oversize cart in silhouette above the knee pads"
+   },
+   {
+    "id": "prefecture_court",
+    "name": "Prefecture court",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Prefecture court, scoreboard framed by bleachers with whistle in the foreground.",
+    "architecture": "Bleachers along the wood approach to the scoreboard",
+    "lighting": "Skylights across the whistle",
+    "key_objects": [
+     "scoreboard",
+     "whistle"
+    ],
+    "landmark_hint": "Oversize scoreboard in silhouette above the whistle"
+   },
+   {
+    "id": "school_path",
+    "name": "School path",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "hills",
+    "mood": "pastel",
+    "visual_brief": "School path, steps framed by terraces with bicycle in the foreground.",
+    "architecture": "Terraces along the grass approach to the steps",
+    "lighting": "Dawn across the bicycle",
+    "key_objects": [
+     "steps",
+     "bicycle"
+    ],
+    "landmark_hint": "Oversize steps in silhouette above the bicycle"
+   },
+   {
+    "id": "final_arena",
+    "name": "Final arena",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "Final arena, banner framed by curtains with bench in the foreground.",
+    "architecture": "Curtains along the carpet approach to the banner",
+    "lighting": "Spotlights across the bench",
+    "key_objects": [
+     "banner",
+     "bench"
+    ],
+    "landmark_hint": "Oversize banner in silhouette above the bench"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Sunrise nerves and noisy teamwork",
+  "stakes": "Two shadows seal the middle.",
+  "humor": "Catch a rolling bottle.",
+  "pacing": "Pause at ball splits two receivers. before the choice.",
+  "themes": [
+   "Trust across three contacts",
+   "reserve,regular,captain",
+   "Late pass"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "tournament_upset",
+   "fit": "Directs second contact. Set behind the runner.",
+   "world_hook": "In this town, your third touch has to cross the net."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Keeps rallies alive. Claim the seam aloud.",
+   "world_hook": "In this town, each team has six on court."
+  },
+  {
+   "id": "mentor_debt",
+   "fit": "Times quick attacks. Reset before jumping.",
+   "world_hook": "In this town, a rally awards one point."
+  }
+ ],
+ "threats": [
+  {
+   "id": "double_block",
+   "kind": "Double block",
+   "signature": "Two shadows seal the middle.",
+   "beats_normal_powers_by": "A predictable set crowds the net.",
+   "counter_hint": "Set behind the runner."
+  },
+  {
+   "id": "seam_serve",
+   "kind": "Seam serve",
+   "signature": "Ball splits two receivers.",
+   "beats_normal_powers_by": "Both wait for a call.",
+   "counter_hint": "Claim the seam aloud."
+  },
+  {
+   "id": "late_pass",
+   "kind": "Late pass",
+   "signature": "Set floats beyond the tape.",
+   "beats_normal_powers_by": "The first jump is wasted.",
+   "counter_hint": "Reset before jumping."
+  },
+  {
+   "id": "deep_corner",
+   "kind": "Deep corner",
+   "signature": "Ball lands behind the line of defenders.",
+   "beats_normal_powers_by": "Everyone crowds forward.",
+   "counter_hint": "Leave one defender deep."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "Each team has six on court",
+   "A rally awards one point",
+   "A block touch leaves three contacts",
+   "Serve rotates after winning service",
+   "A libero cannot block",
+   "An untouched serve landing in scores"
+  ],
+  "canon_characters": [
+   "Hinata",
+   "Kageyama",
+   "Tsukishima",
+   "Nishinoya",
+   "Tanaka",
+   "Oikawa",
+   "Ushijima",
+   "Kenma",
+   "Kuroo",
+   "Daichi",
+   "Asahi",
+   "Sugawara"
+  ],
+  "signature_moves": [
+   "Little Giant",
+   "Freak Quick",
+   "Rolling Thunder",
+   "Minus Tempo",
+   "King of the Court",
+   "Guardian Deity"
+  ],
+  "signature_combos": [
+   "orange-haired decoy with prodigy setter",
+   "flightless crow team"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

@@ -1,0 +1,621 @@
+{
+ "id": "food_wars",
+ "title": "Food Wars!",
+ "aliases": [
+  "Shokugeki no Soma"
+ ],
+ "subgenres": [
+  "sports"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Food Wars! · www.viz.com",
+   "kind": "official",
+   "url": "https://www.viz.com/food-wars",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "shokugeki duels, elite ten",
+  "system_kind": "social",
+  "source": "A dish has to convince judges",
+  "acquisition": "Enter a demanding culinary academy.",
+  "visible_signature": "bread rises",
+  "categories": [
+   {
+    "id": "baker",
+    "name": "Baker",
+    "description": "Controls texture.",
+    "everyday_use": "Wrap a morning roll.",
+    "combat_use": "Use the soft texture.",
+    "visual": "bread rises",
+    "color": "orange"
+   },
+   {
+    "id": "planner",
+    "name": "Planner",
+    "description": "Coordinates the station.",
+    "everyday_use": "Check deliveries.",
+    "combat_use": "Feature a pantry staple.",
+    "visual": "timer ticks",
+    "color": "white"
+   },
+   {
+    "id": "taster",
+    "name": "Taster",
+    "description": "Notices balance.",
+    "everyday_use": "Compare orchard fruit.",
+    "combat_use": "Choose a lighter pairing.",
+    "visual": "spoon pauses",
+    "color": "pink"
+   },
+   {
+    "id": "plater",
+    "name": "Plater",
+    "description": "Directs the first bite.",
+    "everyday_use": "Arrange lunch trays.",
+    "combat_use": "Cut the decoration.",
+    "visual": "bright garnish",
+    "color": "gold"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "student",
+    "label": "student",
+    "meaning": "Enter a demanding culinary academy.",
+    "order": 0
+   },
+   {
+    "id": "club_lead",
+    "label": "club lead",
+    "meaning": "Judges decide on food",
+    "order": 1
+   },
+   {
+    "id": "council_member",
+    "label": "council member",
+    "meaning": "A rival may outscore the lead",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "The contest has a theme",
+   "Judges decide on food",
+   "Contest terms are declared first",
+   "An ingredient needs preparation time"
+  ],
+  "combat_logic": [
+   "Crisp garnish collapses.",
+   "The menu lacks its center.",
+   "Richness hides nuance.",
+   "Slow plating loses warmth."
+  ],
+  "naming_pattern": "Invent a short shokugeki duels nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "The contest has a theme.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Judges decide on food.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Contest terms are declared first.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "An ingredient needs preparation time.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "A rival may outscore the lead.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "Taste metaphors stay symbolic.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Use modest reactions.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Respect kitchen teams.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "shokugeki",
+    "term": "shokugeki",
+    "meaning": "cooking duel",
+    "usage": "shokugeki — cooking duel",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "judge",
+    "term": "judge",
+    "meaning": "taster",
+    "usage": "judge — taster",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "theme",
+    "term": "theme",
+    "meaning": "assigned brief",
+    "usage": "theme — assigned brief",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "station",
+    "term": "station",
+    "meaning": "work space",
+    "usage": "station — work space",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "pantry",
+    "term": "pantry",
+    "meaning": "food storage",
+    "usage": "pantry — food storage",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "course",
+    "term": "course",
+    "meaning": "part of meal",
+    "usage": "course — part of meal",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "service",
+    "term": "service",
+    "meaning": "serving period",
+    "usage": "service — serving period",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "texture",
+    "term": "texture",
+    "meaning": "mouthfeel",
+    "usage": "texture — mouthfeel",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "aroma",
+    "term": "aroma",
+    "meaning": "food scent",
+    "usage": "aroma — food scent",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "plating",
+    "term": "plating",
+    "meaning": "arrangement",
+    "usage": "plating — arrangement",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "dorm",
+    "term": "dorm",
+    "meaning": "student house",
+    "usage": "dorm — student house",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "club",
+    "term": "club",
+    "meaning": "student society",
+    "usage": "club — student society",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "baker",
+    "term": "Baker",
+    "meaning": "Controls texture.",
+    "usage": "Our baker has a plan."
+   },
+   {
+    "id": "planner",
+    "term": "Planner",
+    "meaning": "Coordinates the station.",
+    "usage": "Our planner has a plan."
+   },
+   {
+    "id": "taster",
+    "term": "Taster",
+    "meaning": "Notices balance.",
+    "usage": "Our taster has a plan."
+   },
+   {
+    "id": "plater",
+    "term": "Plater",
+    "meaning": "Directs the first bite.",
+    "usage": "Our plater has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Angular movement cuts around gingham",
+  "shading": "Two tones under the counter",
+  "lighting": "Daylight across the crate",
+  "atmosphere": "Bright food closeups and fair judging",
+  "palette": [
+   "orange",
+   "white",
+   "pink",
+   "gold"
+  ],
+  "composition": [
+   "low past plate",
+   "overhead at Dining hall",
+   "tight on timer"
+  ],
+  "vfx_language": [
+   "bread rises",
+   "timer ticks",
+   "spoon pauses",
+   "bright garnish"
+  ],
+  "signature_shapes": [
+   "shallow oval",
+   "pale dial",
+   "glazed cup"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for a dish has to convince judges",
+  "hero_power_colors": [
+   "orange",
+   "white",
+   "pink",
+   "gold"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "cool",
+   "pastel",
+   "warm",
+   "neon"
+  ],
+  "backdrops": [
+   "none",
+   "plaza",
+   "trees",
+   "houses"
+  ],
+  "floors": [
+   "tile",
+   "stone",
+   "wood",
+   "carpet"
+  ],
+  "walls": [
+   "gray",
+   "cream",
+   "white",
+   "navy"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "follow",
+   "low",
+   "two"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "orange cropped jacket with gingham trim",
+   "white loose overshirt with gingham trim",
+   "pink rolled cuffs with gingham trim",
+   "gold layered vest with gingham trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "baker",
+    "who": "baker",
+    "description": "orange cropped jacket with gingham trim",
+    "renderer_outfit": "varsity"
+   },
+   {
+    "id": "judge",
+    "who": "judge",
+    "description": "white loose overshirt with gingham trim",
+    "renderer_outfit": "hoodie"
+   },
+   {
+    "id": "vendor",
+    "who": "vendor",
+    "description": "pink rolled cuffs with gingham trim",
+    "renderer_outfit": "striped"
+   },
+   {
+    "id": "server",
+    "who": "server",
+    "description": "gold layered vest with gingham trim",
+    "renderer_outfit": "satchel"
+   }
+  ],
+  "gear": [
+   {
+    "id": "plate",
+    "name": "plate",
+    "looks_like": "shallow oval",
+    "sculpt_hint": "Block the plate silhouette, split the shallow oval into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "timer",
+    "name": "timer",
+    "looks_like": "pale dial",
+    "sculpt_hint": "Block the timer silhouette, split the pale dial into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "bowl",
+    "name": "bowl",
+    "looks_like": "glazed cup",
+    "sculpt_hint": "Block the bowl silhouette, split the glazed cup into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with gingham",
+   "short uneven fringe",
+   "an expressive brow beneath a pink band"
+  ],
+  "oc_rules": [
+   "Invent a local baker outside the central cast.",
+   "Use gingham as an original motif.",
+   "Leave insignia blank.",
+   "Never combine diner heir with headband."
+  ]
+ },
+ "world": {
+  "regions": [
+   "academy campus",
+   "market street",
+   "dorm district"
+  ],
+  "institutions": [
+   "culinary school",
+   "student council",
+   "research society"
+  ],
+  "factions": [
+   "judges",
+   "students",
+   "producers"
+  ],
+  "hierarchy": [
+   "student",
+   "club lead",
+   "council member"
+  ],
+  "everyday_life": [
+   "Wrap a morning roll.",
+   "Check deliveries.",
+   "Compare orchard fruit.",
+   "Arrange lunch trays.",
+   "A baker checks the plate before leaving Training kitchen.",
+   "A judge checks the timer before leaving Market.",
+   "A vendor checks the bowl before leaving Dining hall."
+  ],
+  "environments": [
+   {
+    "id": "training_kitchen",
+    "name": "Training kitchen",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "cool",
+    "visual_brief": "Training kitchen, counter framed by partitions with timer in the foreground.",
+    "architecture": "Partitions along the tile approach to the counter",
+    "lighting": "Fluorescents across the timer",
+    "key_objects": [
+     "counter",
+     "timer"
+    ],
+    "landmark_hint": "Oversize counter in silhouette above the timer"
+   },
+   {
+    "id": "market",
+    "name": "Market",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "cream",
+    "backdrop": "plaza",
+    "mood": "pastel",
+    "visual_brief": "Market, stall framed by balconies with crate in the foreground.",
+    "architecture": "Balconies along the stone approach to the stall",
+    "lighting": "Daylight across the crate",
+    "key_objects": [
+     "stall",
+     "crate"
+    ],
+    "landmark_hint": "Oversize stall in silhouette above the crate"
+   },
+   {
+    "id": "dining_hall",
+    "name": "Dining hall",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Dining hall, tray framed by bleachers with menu in the foreground.",
+    "architecture": "Bleachers along the wood approach to the tray",
+    "lighting": "Skylights across the menu",
+    "key_objects": [
+     "tray",
+     "menu"
+    ],
+    "landmark_hint": "Oversize tray in silhouette above the menu"
+   },
+   {
+    "id": "pantry",
+    "name": "Pantry",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "white",
+    "backdrop": "none",
+    "mood": "pastel",
+    "visual_brief": "Pantry, shelf framed by shelves with bowl in the foreground.",
+    "architecture": "Shelves along the tile approach to the shelf",
+    "lighting": "Pendants across the bowl",
+    "key_objects": [
+     "shelf",
+     "bowl"
+    ],
+    "landmark_hint": "Oversize shelf in silhouette above the bowl"
+   },
+   {
+    "id": "dorm",
+    "name": "Dorm",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Dorm, table framed by lintels with pot in the foreground.",
+    "architecture": "Lintels along the wood approach to the table",
+    "lighting": "Candles across the pot",
+    "key_objects": [
+     "table",
+     "pot"
+    ],
+    "landmark_hint": "Oversize table in silhouette above the pot"
+   },
+   {
+    "id": "final_stage",
+    "name": "Final stage",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "Final stage, podium framed by curtains with plate in the foreground.",
+    "architecture": "Curtains along the carpet approach to the podium",
+    "lighting": "Spotlights across the plate",
+    "key_objects": [
+     "podium",
+     "plate"
+    ],
+    "landmark_hint": "Oversize podium in silhouette above the plate"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Bright food closeups and fair judging",
+  "stakes": "A crust softens.",
+  "humor": "Check deliveries.",
+  "pacing": "Pause at a shelf stays empty. before the choice.",
+  "themes": [
+   "A dish has to convince judges",
+   "student,club lead,council member",
+   "Heavy flavor"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "tournament_upset",
+   "fit": "Controls texture. Use the soft texture.",
+   "world_hook": "In this town, one plate can save a school club."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Coordinates the station. Feature a pantry staple.",
+   "world_hook": "In this town, the contest has a theme."
+  },
+  {
+   "id": "mentor_debt",
+   "fit": "Notices balance. Choose a lighter pairing.",
+   "world_hook": "In this town, judges decide on food."
+  }
+ ],
+ "threats": [
+  {
+   "id": "humidity",
+   "kind": "Humidity",
+   "signature": "A crust softens.",
+   "beats_normal_powers_by": "Crisp garnish collapses.",
+   "counter_hint": "Use the soft texture."
+  },
+  {
+   "id": "late_cart",
+   "kind": "Late cart",
+   "signature": "A shelf stays empty.",
+   "beats_normal_powers_by": "The menu lacks its center.",
+   "counter_hint": "Feature a pantry staple."
+  },
+  {
+   "id": "heavy_flavor",
+   "kind": "Heavy flavor",
+   "signature": "Judges leave half.",
+   "beats_normal_powers_by": "Richness hides nuance.",
+   "counter_hint": "Choose a lighter pairing."
+  },
+  {
+   "id": "queue",
+   "kind": "Queue",
+   "signature": "Steam fades.",
+   "beats_normal_powers_by": "Slow plating loses warmth.",
+   "counter_hint": "Cut the decoration."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "The contest has a theme",
+   "Judges decide on food",
+   "Contest terms are declared first",
+   "An ingredient needs preparation time",
+   "A rival may outscore the lead",
+   "Taste metaphors stay symbolic"
+  ],
+  "canon_characters": [
+   "Soma",
+   "Yukihira",
+   "Erina",
+   "Nakiri",
+   "Megumi",
+   "Tadokoro",
+   "Takumi",
+   "Aldini",
+   "Isshiki",
+   "Alice",
+   "Kurokiba",
+   "Hayama"
+  ],
+  "signature_moves": [
+   "God Tongue",
+   "Gotcha Pork Roast",
+   "Transforming Furikake",
+   "Foodgasm",
+   "Polar Star Dorm",
+   "Perfect Trace"
+  ],
+  "signature_combos": [
+   "diner heir with headband",
+   "divine palate heiress"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

@@ -1,0 +1,622 @@
+{
+ "id": "megalo_box",
+ "title": "Megalo Box",
+ "aliases": [
+  "Megalobox"
+ ],
+ "subgenres": [
+  "sports",
+  "scifi_mecha"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Megalo Box · megalobox.com",
+   "kind": "official",
+   "url": "https://megalobox.com/megalobox/story.html",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "gear boxing",
+  "system_kind": "technology",
+  "source": "Recognition in industrial sport",
+  "acquisition": "Earn eligibility through a regulated exhibition circuit.",
+  "visible_signature": "sweat on brow",
+  "categories": [
+   {
+    "id": "athlete",
+    "name": "Athlete",
+    "description": "Manages effort.",
+    "everyday_use": "Count gym laps.",
+    "combat_use": "Ask the coach for rest.",
+    "visual": "sweat on brow",
+    "color": "gold"
+   },
+   {
+    "id": "official",
+    "name": "Official",
+    "description": "Checks registration.",
+    "everyday_use": "Sort entry cards.",
+    "combat_use": "Bring a witness.",
+    "visual": "stamp on paper",
+    "color": "blue"
+   },
+   {
+    "id": "technician",
+    "name": "Technician",
+    "description": "Checks event readiness.",
+    "everyday_use": "Count uniforms.",
+    "combat_use": "Request inspection.",
+    "visual": "status lamp",
+    "color": "orange"
+   },
+   {
+    "id": "second",
+    "name": "Second",
+    "description": "Supports an athlete.",
+    "everyday_use": "Carry water.",
+    "combat_use": "Read the name aloud.",
+    "visual": "still towel",
+    "color": "white"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "candidate",
+    "label": "candidate",
+    "meaning": "Earn eligibility through a regulated exhibition circuit.",
+    "order": 0
+   },
+   {
+    "id": "qualifier",
+    "label": "qualifier",
+    "meaning": "Gear is visible equipment",
+    "order": 1
+   },
+   {
+    "id": "finalist",
+    "label": "finalist",
+    "meaning": "Time limits matter",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "The event controls entry",
+   "Gear is visible equipment",
+   "A coach may withdraw an athlete",
+   "Rank is earned through results"
+  ],
+  "combat_logic": [
+   "The crowd wants more.",
+   "A line forms behind.",
+   "Warmup time vanishes.",
+   "Nobody recognizes the entrant."
+  ],
+  "naming_pattern": "Invent a short gear boxing nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "The event controls entry.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Gear is visible equipment.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "A coach may withdraw an athlete.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "Rank is earned through results.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "Time limits matter.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "Officials decide outcomes.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Contrast wealth and access.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Protect athletes.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "gear",
+    "term": "Gear",
+    "meaning": "augmented sporting equipment",
+    "usage": "Gear — augmented sporting equipment",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "rank",
+    "term": "rank",
+    "meaning": "event position",
+    "usage": "rank — event position",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "arena",
+    "term": "arena",
+    "meaning": "public venue",
+    "usage": "arena — public venue",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "badge",
+    "term": "badge",
+    "meaning": "entry credential",
+    "usage": "badge — entry credential",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "corner",
+    "term": "corner",
+    "meaning": "support area",
+    "usage": "corner — support area",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "coach",
+    "term": "coach",
+    "meaning": "team adviser",
+    "usage": "coach — team adviser",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "round",
+    "term": "round",
+    "meaning": "timed contest",
+    "usage": "round — timed contest",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "bell",
+    "term": "bell",
+    "meaning": "round signal",
+    "usage": "bell — round signal",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "second",
+    "term": "second",
+    "meaning": "athlete assistant",
+    "usage": "second — athlete assistant",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "qualifier",
+    "term": "qualifier",
+    "meaning": "entry bout",
+    "usage": "qualifier — entry bout",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "sponsor",
+    "term": "sponsor",
+    "meaning": "financial backer",
+    "usage": "sponsor — financial backer",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "registration",
+    "term": "registration",
+    "meaning": "official entry",
+    "usage": "registration — official entry",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "athlete",
+    "term": "Athlete",
+    "meaning": "Manages effort.",
+    "usage": "Our athlete has a plan."
+   },
+   {
+    "id": "official",
+    "term": "Official",
+    "meaning": "Checks registration.",
+    "usage": "Our official has a plan."
+   },
+   {
+    "id": "technician",
+    "term": "Technician",
+    "meaning": "Checks event readiness.",
+    "usage": "Our technician has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Angular movement cuts around worn canvas",
+  "shading": "Two tones under the mat",
+  "lighting": "Headlights across the truck",
+  "atmosphere": "Rust against polished glass",
+  "palette": [
+   "gold",
+   "blue",
+   "orange",
+   "white"
+  ],
+  "composition": [
+   "low past pass",
+   "overhead at Intake",
+   "tight on clock"
+  ],
+  "vfx_language": [
+   "sweat on brow",
+   "stamp on paper",
+   "status lamp",
+   "still towel"
+  ],
+  "signature_shapes": [
+   "stamped card",
+   "dark dial",
+   "steel seat"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for recognition in industrial sport",
+  "hero_power_colors": [
+   "gold",
+   "blue",
+   "orange",
+   "white"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "cool",
+   "neon"
+  ],
+  "backdrops": [
+   "none",
+   "city",
+   "yard",
+   "harbor",
+   "trees",
+   "houses",
+   "plaza"
+  ],
+  "floors": [
+   "wood",
+   "street",
+   "tile",
+   "carpet",
+   "concrete",
+   "stone"
+  ],
+  "walls": [
+   "brown",
+   "gray",
+   "navy",
+   "teal",
+   "blue",
+   "cream"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "follow",
+   "low",
+   "two"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "gold cropped jacket with worn canvas trim",
+   "blue loose overshirt with worn canvas trim",
+   "orange rolled cuffs with worn canvas trim",
+   "white layered vest with worn canvas trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "second",
+    "who": "second",
+    "description": "gold cropped jacket with worn canvas trim",
+    "renderer_outfit": "varsity"
+   },
+   {
+    "id": "trainer",
+    "who": "trainer",
+    "description": "blue loose overshirt with worn canvas trim",
+    "renderer_outfit": "hoodie"
+   },
+   {
+    "id": "entrant",
+    "who": "entrant",
+    "description": "orange rolled cuffs with worn canvas trim",
+    "renderer_outfit": "striped"
+   },
+   {
+    "id": "official",
+    "who": "official",
+    "description": "white layered vest with worn canvas trim",
+    "renderer_outfit": "satchel"
+   }
+  ],
+  "gear": [
+   {
+    "id": "pass",
+    "name": "pass",
+    "looks_like": "stamped card",
+    "sculpt_hint": "Block the pass silhouette, split the stamped card into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "clock",
+    "name": "clock",
+    "looks_like": "dark dial",
+    "sculpt_hint": "Block the clock silhouette, split the dark dial into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "stool",
+    "name": "stool",
+    "looks_like": "steel seat",
+    "sculpt_hint": "Block the stool silhouette, split the steel seat into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with worn canvas",
+   "short uneven fringe",
+   "an expressive brow beneath a orange band"
+  ],
+  "oc_rules": [
+   "Invent a local second outside the central cast.",
+   "Use worn canvas as an original motif.",
+   "Leave insignia blank.",
+   "Never combine nameless gearless challenger."
+  ]
+ },
+ "world": {
+  "regions": [
+   "outskirts",
+   "licensed district",
+   "docks"
+  ],
+  "institutions": [
+   "gym",
+   "league office",
+   "arena clinic"
+  ],
+  "factions": [
+   "entrants",
+   "staff",
+   "sponsors"
+  ],
+  "hierarchy": [
+   "candidate",
+   "qualifier",
+   "finalist"
+  ],
+  "everyday_life": [
+   "Count gym laps.",
+   "Sort entry cards.",
+   "Count uniforms.",
+   "Carry water.",
+   "A second checks the pass before leaving Training shed.",
+   "A trainer checks the clock before leaving Overpass.",
+   "A entrant checks the stool before leaving Intake."
+  ],
+  "environments": [
+   {
+    "id": "training_shed",
+    "name": "Training shed",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Training shed, mat framed by cubbies with water in the foreground.",
+    "architecture": "Cubbies along the wood approach to the mat",
+    "lighting": "Sidelights across the water",
+    "key_objects": [
+     "mat",
+     "water"
+    ],
+    "landmark_hint": "Oversize mat in silhouette above the water"
+   },
+   {
+    "id": "overpass",
+    "name": "Overpass",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "gray",
+    "backdrop": "city",
+    "mood": "cool",
+    "visual_brief": "Overpass, sign framed by steps with truck in the foreground.",
+    "architecture": "Steps along the street approach to the sign",
+    "lighting": "Headlights across the truck",
+    "key_objects": [
+     "sign",
+     "truck"
+    ],
+    "landmark_hint": "Oversize sign in silhouette above the truck"
+   },
+   {
+    "id": "intake",
+    "name": "Intake",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "cool",
+    "visual_brief": "Intake, scanner framed by partitions with card in the foreground.",
+    "architecture": "Partitions along the tile approach to the scanner",
+    "lighting": "Fluorescents across the card",
+    "key_objects": [
+     "scanner",
+     "card"
+    ],
+    "landmark_hint": "Oversize scanner in silhouette above the card"
+   },
+   {
+    "id": "ring",
+    "name": "Ring",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "Ring, clock framed by curtains with rope in the foreground.",
+    "architecture": "Curtains along the carpet approach to the clock",
+    "lighting": "Spotlights across the rope",
+    "key_objects": [
+     "clock",
+     "rope"
+    ],
+    "landmark_hint": "Oversize clock in silhouette above the rope"
+   },
+   {
+    "id": "yard",
+    "name": "Yard",
+    "kind": "exterior",
+    "floor": "concrete",
+    "walls": "teal",
+    "backdrop": "yard",
+    "mood": "cool",
+    "visual_brief": "Yard, gate framed by fences with crate in the foreground.",
+    "architecture": "Fences along the concrete approach to the gate",
+    "lighting": "Floodlights across the crate",
+    "key_objects": [
+     "gate",
+     "crate"
+    ],
+    "landmark_hint": "Oversize gate in silhouette above the crate"
+   },
+   {
+    "id": "dock",
+    "name": "Dock",
+    "kind": "exterior",
+    "floor": "wood",
+    "walls": "blue",
+    "backdrop": "harbor",
+    "mood": "cool",
+    "visual_brief": "Dock, crane framed by docks with bag in the foreground.",
+    "architecture": "Docks along the wood approach to the crane",
+    "lighting": "Glints across the bag",
+    "key_objects": [
+     "crane",
+     "bag"
+    ],
+    "landmark_hint": "Oversize crane in silhouette above the bag"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Rust against polished glass",
+  "stakes": "A knee trembles.",
+  "humor": "Sort entry cards.",
+  "pacing": "Pause at a pass goes gray. before the choice.",
+  "themes": [
+   "Recognition in industrial sport",
+   "candidate,qualifier,finalist",
+   "Delay"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "tournament_upset",
+   "fit": "Manages effort. Ask the coach for rest.",
+   "world_hook": "In this town, even a champion needs a valid entry."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Checks registration. Bring a witness.",
+   "world_hook": "In this town, the event controls entry."
+  },
+  {
+   "id": "mentor_debt",
+   "fit": "Checks event readiness. Request inspection.",
+   "world_hook": "In this town, gear is visible equipment."
+  }
+ ],
+ "threats": [
+  {
+   "id": "fatigue",
+   "kind": "Fatigue",
+   "signature": "A knee trembles.",
+   "beats_normal_powers_by": "The crowd wants more.",
+   "counter_hint": "Ask the coach for rest."
+  },
+  {
+   "id": "name_mismatch",
+   "kind": "Name mismatch",
+   "signature": "A pass goes gray.",
+   "beats_normal_powers_by": "A line forms behind.",
+   "counter_hint": "Bring a witness."
+  },
+  {
+   "id": "delay",
+   "kind": "Delay",
+   "signature": "A lamp stays amber.",
+   "beats_normal_powers_by": "Warmup time vanishes.",
+   "counter_hint": "Request inspection."
+  },
+  {
+   "id": "sponsor_pressure",
+   "kind": "Sponsor pressure",
+   "signature": "A logo covers a name.",
+   "beats_normal_powers_by": "Nobody recognizes the entrant.",
+   "counter_hint": "Read the name aloud."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "The event controls entry",
+   "Gear is visible equipment",
+   "A coach may withdraw an athlete",
+   "Rank is earned through results",
+   "Time limits matter",
+   "Officials decide outcomes"
+  ],
+  "canon_characters": [
+   "Joe",
+   "Junk Dog",
+   "Nanbu",
+   "Sachio",
+   "Yuri",
+   "Yukiko",
+   "Aragaki",
+   "Mikio",
+   "Chief",
+   "Mac",
+   "Bonjiri",
+   "Oicho"
+  ],
+  "signature_moves": [
+   "Gearless Joe",
+   "Team Nowhere",
+   "Shirato Gear",
+   "ACE Gear",
+   "Mac Time",
+   "Nomad Joe"
+  ],
+  "signature_combos": [
+   "nameless gearless challenger",
+   "one-eyed trainer and orphan"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

@@ -13,3 +13,23 @@ bleach — Check English term choices against the selected translation, especial
 attack_on_titan — Constrain each route to one date, given changing district access. Editorial counts are not in-world magic. Training roles use an illustrative progression.
 solo_leveling — Korean novel setting. Avoid regional name mixing. Confirm translation of mana and guild terms. Individual OC abilities, jobs and gate hazards are narrative proposals.
 All four — Drafts. Official references establish the core premise and selected rules, not exhaustive verification of names or exclusion lists. Story prompts, costumes, set designs, original threats and category examples are original direction.
+
+## Wave 2 · draft profiles
+
+Draft-only. Public source entries establish the premise. Check detailed canon, English names, rank ladders and signature exclusions against the selected edition before review. Original backgrounds, event rules, role progressions and hazards are local writing options, not canonical additions. Character and technique names serve as exclusions only.
+haikyuu — Check high school libero substitutions and tournament format.
+blue_lock — Scope rankings and eliminations to a declared selection phase.
+kuroko — Keep the Zone rare and attention shifts perceptual.
+slam_dunk — Check prefectural tournament timing and bench rules.
+hajime_no_ippo — Confirm division and bout length with the chosen event.
+prince_of_tennis — Verify team tie order and format for the chosen event.
+ace_of_diamond — Check jersey allocations against tournament rules.
+yowamushi_pedal — Check Inter High points versus finish classification.
+food_wars — Verify academy council numbering by season.
+megalo_box — Keep Gear details nontechnical. No betting, illicit bouts or injury instruction.
+promised_neverland — Use a parallel home. Verify tracking rules and farm layouts.
+classroom_elite — Specify the exact special exam before assigning point conversions.
+tomodachi_game — Use a fictional nonfinancial trust exercise only. Omit debt mechanics and wagering.
+future_diary — Keep the original twelve off screen. Treat a separate forecast exercise as an OC premise.
+assassination_classroom — Academic side stories only. Avoid violent assignments, recognizable teacher imagery and canon event copies.
+Check the cited editions, rank terminology, translated move exclusions and local staging suggestions before review for haikyuu blue_lock kuroko slam_dunk hajime_no_ippo prince_of_tennis ace_of_diamond yowamushi_pedal food_wars megalo_box promised_neverland classroom_elite tomodachi_game future_diary assassination_classroom.

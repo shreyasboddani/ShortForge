@@ -1,0 +1,620 @@
+{
+ "id": "assassination_classroom",
+ "title": "Assassination Classroom",
+ "aliases": [
+  "Ansatsu Kyoshitsu"
+ ],
+ "subgenres": [
+  "psychological"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Assassination Classroom · www.viz.com",
+   "kind": "official",
+   "url": "https://www.viz.com/assassination-classroom",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "class E, assassination training",
+  "system_kind": "social",
+  "source": "A neglected classroom proves itself",
+  "acquisition": "Join a stigmatized class at a remote school building.",
+  "visible_signature": "chalk circles",
+  "categories": [
+   {
+    "id": "tutor",
+    "name": "Tutor",
+    "description": "Explains difficult lessons.",
+    "everyday_use": "Review a worksheet.",
+    "combat_use": "Start with a familiar question.",
+    "visual": "chalk circles",
+    "color": "yellow"
+   },
+   {
+    "id": "runner",
+    "name": "Runner",
+    "description": "Connects two campuses.",
+    "everyday_use": "Deliver a library book.",
+    "combat_use": "Ask staff for a safe pickup.",
+    "visual": "muddy shoes",
+    "color": "green"
+   },
+   {
+    "id": "artist",
+    "name": "Artist",
+    "description": "Makes lessons visual.",
+    "everyday_use": "Hang festival posters.",
+    "combat_use": "Display work anonymously.",
+    "visual": "colored grid",
+    "color": "blue"
+   },
+   {
+    "id": "representative",
+    "name": "Representative",
+    "description": "Speaks for peers.",
+    "everyday_use": "Read the class list.",
+    "combat_use": "Divide the presentation.",
+    "visual": "paper held high",
+    "color": "white"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "new_student",
+    "label": "new student",
+    "meaning": "Join a stigmatized class at a remote school building.",
+    "order": 0
+   },
+   {
+    "id": "study_partner",
+    "label": "study partner",
+    "meaning": "Grades affect status",
+    "order": 1
+   },
+   {
+    "id": "representative",
+    "label": "representative",
+    "meaning": "A teacher can offer personal feedback",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "The remedial class studies uphill",
+   "Grades affect status",
+   "The main campus holds resources",
+   "A student must learn through effort"
+  ],
+  "combat_logic": [
+   "The clock distracts.",
+   "The route closes.",
+   "The school expects failure.",
+   "The group splits."
+  ],
+  "naming_pattern": "Invent a short class E nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "The remedial class studies uphill.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Grades affect status.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "The main campus holds resources.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "A student must learn through effort.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "A teacher can offer personal feedback.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "Ordinary students remain human.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Show shared strengths.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Keep the lesson playful.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "class_e",
+    "term": "Class E",
+    "meaning": "stigmatized class",
+    "usage": "Class E — stigmatized class",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "main_campus",
+    "term": "main campus",
+    "meaning": "central school",
+    "usage": "main campus — central school",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "annex",
+    "term": "annex",
+    "meaning": "remote building",
+    "usage": "annex — remote building",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "midterm",
+    "term": "midterm",
+    "meaning": "scheduled exam",
+    "usage": "midterm — scheduled exam",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "rank",
+    "term": "rank",
+    "meaning": "academic standing",
+    "usage": "rank — academic standing",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "homeroom",
+    "term": "homeroom",
+    "meaning": "class meeting",
+    "usage": "homeroom — class meeting",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "lesson",
+    "term": "lesson",
+    "meaning": "guided study",
+    "usage": "lesson — guided study",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "club",
+    "term": "club",
+    "meaning": "student group",
+    "usage": "club — student group",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "festival",
+    "term": "festival",
+    "meaning": "school event",
+    "usage": "festival — school event",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "tutor",
+    "term": "tutor",
+    "meaning": "study helper",
+    "usage": "tutor — study helper",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "principal",
+    "term": "principal",
+    "meaning": "school head",
+    "usage": "principal — school head",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "grade",
+    "term": "grade",
+    "meaning": "assessment result",
+    "usage": "grade — assessment result",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "runner",
+    "term": "Runner",
+    "meaning": "Connects two campuses.",
+    "usage": "Our runner has a plan."
+   },
+   {
+    "id": "artist",
+    "term": "Artist",
+    "meaning": "Makes lessons visual.",
+    "usage": "Our artist has a plan."
+   },
+   {
+    "id": "representative",
+    "term": "Representative",
+    "meaning": "Speaks for peers.",
+    "usage": "Our representative has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against chalk stars",
+  "shading": "Two tones under the steps",
+  "lighting": "Sidelights across the eraser",
+  "atmosphere": "A noisy classroom finding dignity",
+  "palette": [
+   "yellow",
+   "green",
+   "blue",
+   "white"
+  ],
+  "composition": [
+   "low past eraser",
+   "overhead at Main hall",
+   "tight on poster"
+  ],
+  "vfx_language": [
+   "chalk circles",
+   "muddy shoes",
+   "colored grid",
+   "paper held high"
+  ],
+  "signature_shapes": [
+   "felt block",
+   "rolled sheet",
+   "layered pages"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for a neglected classroom proves itself",
+  "hero_power_colors": [
+   "yellow",
+   "green",
+   "blue",
+   "white"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "pastel",
+   "warm",
+   "cool",
+   "gloomy"
+  ],
+  "backdrops": [
+   "hills",
+   "none",
+   "schoolyard",
+   "forest_mist",
+   "plaza",
+   "trees",
+   "houses"
+  ],
+  "floors": [
+   "grass",
+   "wood",
+   "tile",
+   "dirt",
+   "stone"
+  ],
+  "walls": [
+   "green",
+   "brown",
+   "gray",
+   "wood",
+   "cream"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "yellow cropped jacket with chalk stars trim",
+   "green loose overshirt with chalk stars trim",
+   "blue rolled cuffs with chalk stars trim",
+   "white layered vest with chalk stars trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "runner",
+    "who": "runner",
+    "description": "yellow cropped jacket with chalk stars trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "tutor",
+    "who": "tutor",
+    "description": "green loose overshirt with chalk stars trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "artist",
+    "who": "artist",
+    "description": "blue rolled cuffs with chalk stars trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "teacher",
+    "who": "teacher",
+    "description": "white layered vest with chalk stars trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "eraser",
+    "name": "eraser",
+    "looks_like": "felt block",
+    "sculpt_hint": "Block the eraser silhouette, split the felt block into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "poster",
+    "name": "poster",
+    "looks_like": "rolled sheet",
+    "sculpt_hint": "Block the poster silhouette, split the rolled sheet into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "book",
+    "name": "book",
+    "looks_like": "layered pages",
+    "sculpt_hint": "Block the book silhouette, split the layered pages into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with chalk stars",
+   "short uneven fringe",
+   "an expressive brow beneath a blue band"
+  ],
+  "oc_rules": [
+   "Invent a local runner outside the central cast.",
+   "Use chalk stars as an original motif.",
+   "Leave insignia blank.",
+   "Never combine yellow tentacled teacher."
+  ]
+ },
+ "world": {
+  "regions": [
+   "mountain campus",
+   "main campus",
+   "school town"
+  ],
+  "institutions": [
+   "faculty",
+   "student council",
+   "study club"
+  ],
+  "factions": [
+   "annex students",
+   "main class",
+   "teachers"
+  ],
+  "hierarchy": [
+   "new student",
+   "study partner",
+   "representative"
+  ],
+  "everyday_life": [
+   "Review a worksheet.",
+   "Deliver a library book.",
+   "Hang festival posters.",
+   "Read the class list.",
+   "A runner checks the eraser before leaving Hill path.",
+   "A tutor checks the poster before leaving Annex.",
+   "A artist checks the book before leaving Main hall."
+  ],
+  "environments": [
+   {
+    "id": "hill_path",
+    "name": "Hill path",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "hills",
+    "mood": "pastel",
+    "visual_brief": "Hill path, steps framed by terraces with bag in the foreground.",
+    "architecture": "Terraces along the grass approach to the steps",
+    "lighting": "Dawn across the bag",
+    "key_objects": [
+     "steps",
+     "bag"
+    ],
+    "landmark_hint": "Oversize steps in silhouette above the bag"
+   },
+   {
+    "id": "annex",
+    "name": "Annex",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Annex, board framed by cubbies with eraser in the foreground.",
+    "architecture": "Cubbies along the wood approach to the board",
+    "lighting": "Sidelights across the eraser",
+    "key_objects": [
+     "board",
+     "eraser"
+    ],
+    "landmark_hint": "Oversize board in silhouette above the eraser"
+   },
+   {
+    "id": "main_hall",
+    "name": "Main hall",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "cool",
+    "visual_brief": "Main hall, display framed by partitions with badge in the foreground.",
+    "architecture": "Partitions along the tile approach to the display",
+    "lighting": "Fluorescents across the badge",
+    "key_objects": [
+     "display",
+     "badge"
+    ],
+    "landmark_hint": "Oversize display in silhouette above the badge"
+   },
+   {
+    "id": "field",
+    "name": "Field",
+    "kind": "exterior",
+    "floor": "dirt",
+    "walls": "brown",
+    "backdrop": "schoolyard",
+    "mood": "warm",
+    "visual_brief": "Field, cone framed by stands with flag in the foreground.",
+    "architecture": "Stands along the dirt approach to the cone",
+    "lighting": "Sunshine across the flag",
+    "key_objects": [
+     "cone",
+     "flag"
+    ],
+    "landmark_hint": "Oversize cone in silhouette above the flag"
+   },
+   {
+    "id": "woods",
+    "name": "Woods",
+    "kind": "exterior",
+    "floor": "dirt",
+    "walls": "wood",
+    "backdrop": "forest_mist",
+    "mood": "gloomy",
+    "visual_brief": "Woods, stump framed by trunks with leaf in the foreground.",
+    "architecture": "Trunks along the dirt approach to the stump",
+    "lighting": "Moonlight across the leaf",
+    "key_objects": [
+     "stump",
+     "leaf"
+    ],
+    "landmark_hint": "Oversize stump in silhouette above the leaf"
+   },
+   {
+    "id": "festival",
+    "name": "Festival",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "cream",
+    "backdrop": "plaza",
+    "mood": "pastel",
+    "visual_brief": "Festival, booth framed by balconies with poster in the foreground.",
+    "architecture": "Balconies along the stone approach to the booth",
+    "lighting": "Daylight across the poster",
+    "key_objects": [
+     "booth",
+     "poster"
+    ],
+    "landmark_hint": "Oversize booth in silhouette above the poster"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "A noisy classroom finding dignity",
+  "stakes": "A page stays blank.",
+  "humor": "Deliver a library book.",
+  "pacing": "Pause at a trail floods. before the choice.",
+  "themes": [
+   "A neglected classroom proves itself",
+   "new student,study partner,representative",
+   "Prejudice"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Explains difficult lessons. Start with a familiar question.",
+   "world_hook": "In this school, the lowest class has to climb a mountain."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Connects two campuses. Ask staff for a safe pickup.",
+   "world_hook": "In this town, the remedial class studies uphill."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Makes lessons visual. Display work anonymously.",
+   "world_hook": "In this town, grades affect status."
+  }
+ ],
+ "threats": [
+  {
+   "id": "exam_anxiety",
+   "kind": "Exam anxiety",
+   "signature": "A page stays blank.",
+   "beats_normal_powers_by": "The clock distracts.",
+   "counter_hint": "Start with a familiar question."
+  },
+  {
+   "id": "rain",
+   "kind": "Rain",
+   "signature": "A trail floods.",
+   "beats_normal_powers_by": "The route closes.",
+   "counter_hint": "Ask staff for a safe pickup."
+  },
+  {
+   "id": "prejudice",
+   "kind": "Prejudice",
+   "signature": "A poster is ignored.",
+   "beats_normal_powers_by": "The school expects failure.",
+   "counter_hint": "Display work anonymously."
+  },
+  {
+   "id": "rule_change",
+   "kind": "Rule change",
+   "signature": "A deadline moves.",
+   "beats_normal_powers_by": "The group splits.",
+   "counter_hint": "Divide the presentation."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "The remedial class studies uphill",
+   "Grades affect status",
+   "The main campus holds resources",
+   "A student must learn through effort",
+   "A teacher can offer personal feedback",
+   "Ordinary students remain human"
+  ],
+  "canon_characters": [
+   "Nagisa",
+   "Karma",
+   "Kaede",
+   "Korosensei",
+   "Karasuma",
+   "Irina",
+   "Asano",
+   "Isogai",
+   "Okuda",
+   "Terasaka",
+   "Sugino",
+   "Kayano"
+  ],
+  "signature_moves": [
+   "Mach 20",
+   "Class 3-E",
+   "Anti Sensei",
+   "Yellow Octopus",
+   "Koro Sensei",
+   "Kunugigaoka"
+  ],
+  "signature_combos": [
+   "yellow tentacled teacher",
+   "blue-haired observer and red-haired rival"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

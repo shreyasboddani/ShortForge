@@ -1,0 +1,625 @@
+{
+ "id": "tomodachi_game",
+ "title": "Tomodachi Game",
+ "aliases": [
+  "Friends Game"
+ ],
+ "subgenres": [
+  "psychological"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Tomodachi Game · tomodachi-anime.com",
+   "kind": "official",
+   "url": "https://tomodachi-anime.com/",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "debt games",
+  "system_kind": "social",
+  "source": "Trust under a public accusation",
+  "acquisition": "Enter a compulsory friendship exercise with public rules.",
+  "visible_signature": "fingers on a photo",
+  "categories": [
+   {
+    "id": "witness",
+    "name": "Witness",
+    "description": "Recalls a shared detail.",
+    "everyday_use": "Collect class pictures.",
+    "combat_use": "Name the absent photographer.",
+    "visual": "fingers on a photo",
+    "color": "white"
+   },
+   {
+    "id": "speaker",
+    "name": "Speaker",
+    "description": "Voices group concerns.",
+    "everyday_use": "Read announcements.",
+    "combat_use": "Repeat their words.",
+    "visual": "shaking note",
+    "color": "green"
+   },
+   {
+    "id": "mediator",
+    "name": "Mediator",
+    "description": "Makes room for dissent.",
+    "everyday_use": "Share lunch seating.",
+    "combat_use": "Restore the old circle.",
+    "visual": "chair turns inward",
+    "color": "blue"
+   },
+   {
+    "id": "recorder",
+    "name": "Recorder",
+    "description": "Checks chronology.",
+    "everyday_use": "Date club minutes.",
+    "combat_use": "Check the meeting notes.",
+    "visual": "lined cards",
+    "color": "violet"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "participant",
+    "label": "participant",
+    "meaning": "Enter a compulsory friendship exercise with public rules.",
+    "order": 0
+   },
+   {
+    "id": "spokesperson",
+    "label": "spokesperson",
+    "meaning": "A group decision changes trust",
+    "order": 1
+   },
+   {
+    "id": "mediator",
+    "label": "mediator",
+    "meaning": "An accusation needs evidence",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "A posted rule governs speech",
+   "A group decision changes trust",
+   "Private knowledge is limited",
+   "Nobody reads minds"
+  ],
+  "combat_logic": [
+   "Friends assume guilt.",
+   "A friend feels abandoned.",
+   "Friends stop listening.",
+   "Confidence masks an error."
+  ],
+  "naming_pattern": "Invent a short debt games nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "A posted rule governs speech.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "A group decision changes trust.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Private knowledge is limited.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "Nobody reads minds.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "An accusation needs evidence.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A confession has a cost.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Use a school friendship.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Resolve without money.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "trust",
+    "term": "trust",
+    "meaning": "confidence in friends",
+    "usage": "trust — confidence in friends",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "participant",
+    "term": "participant",
+    "meaning": "person under review",
+    "usage": "participant — person under review",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "host",
+    "term": "host",
+    "meaning": "rule announcer",
+    "usage": "host — rule announcer",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "round",
+    "term": "round",
+    "meaning": "one exercise",
+    "usage": "round — one exercise",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "secret",
+    "term": "secret",
+    "meaning": "private fact",
+    "usage": "secret — private fact",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "accusation",
+    "term": "accusation",
+    "meaning": "claim of fault",
+    "usage": "accusation — claim of fault",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "confession",
+    "term": "confession",
+    "meaning": "admission",
+    "usage": "confession — admission",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "promise",
+    "term": "promise",
+    "meaning": "pledge",
+    "usage": "promise — pledge",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "group",
+    "term": "group",
+    "meaning": "friend circle",
+    "usage": "group — friend circle",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "rule",
+    "term": "rule",
+    "meaning": "stated constraint",
+    "usage": "rule — stated constraint",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "record",
+    "term": "record",
+    "meaning": "shared account",
+    "usage": "record — shared account",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "doubt",
+    "term": "doubt",
+    "meaning": "uncertainty",
+    "usage": "doubt — uncertainty",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "witness",
+    "term": "Witness",
+    "meaning": "Recalls a shared detail.",
+    "usage": "Our witness has a plan."
+   },
+   {
+    "id": "speaker",
+    "term": "Speaker",
+    "meaning": "Voices group concerns.",
+    "usage": "Our speaker has a plan."
+   },
+   {
+    "id": "mediator",
+    "term": "Mediator",
+    "meaning": "Makes room for dissent.",
+    "usage": "Our mediator has a plan."
+   },
+   {
+    "id": "recorder",
+    "term": "Recorder",
+    "meaning": "Checks chronology.",
+    "usage": "Our recorder has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against split circles",
+  "shading": "Two tones under the desk",
+  "lighting": "Fluorescents across the clock",
+  "atmosphere": "Nervous pauses and earned apologies",
+  "palette": [
+   "white",
+   "green",
+   "blue",
+   "violet"
+  ],
+  "composition": [
+   "low past photo",
+   "overhead at Presentation room",
+   "tight on clock"
+  ],
+  "vfx_language": [
+   "fingers on a photo",
+   "shaking note",
+   "chair turns inward",
+   "lined cards"
+  ],
+  "signature_shapes": [
+   "paper square",
+   "steel dial",
+   "folding stool"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for trust under a public accusation",
+  "hero_power_colors": [
+   "white",
+   "green",
+   "blue",
+   "violet"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "cool",
+   "neon",
+   "gloomy"
+  ],
+  "backdrops": [
+   "none",
+   "yard",
+   "houses",
+   "trees",
+   "plaza"
+  ],
+  "floors": [
+   "wood",
+   "tile",
+   "carpet",
+   "stone",
+   "concrete"
+  ],
+  "walls": [
+   "brown",
+   "gray",
+   "navy",
+   "black",
+   "teal",
+   "cream"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "white cropped jacket with split circles trim",
+   "green loose overshirt with split circles trim",
+   "blue rolled cuffs with split circles trim",
+   "violet layered vest with split circles trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "witness",
+    "who": "witness",
+    "description": "white cropped jacket with split circles trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "student",
+    "who": "student",
+    "description": "green loose overshirt with split circles trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "clerk",
+    "who": "clerk",
+    "description": "blue rolled cuffs with split circles trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "host",
+    "who": "host",
+    "description": "violet layered vest with split circles trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "photo",
+    "name": "photo",
+    "looks_like": "paper square",
+    "sculpt_hint": "Block the photo silhouette, split the paper square into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "clock",
+    "name": "clock",
+    "looks_like": "steel dial",
+    "sculpt_hint": "Block the clock silhouette, split the steel dial into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "chair",
+    "name": "chair",
+    "looks_like": "folding stool",
+    "sculpt_hint": "Block the chair silhouette, split the folding stool into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with split circles",
+   "short uneven fringe",
+   "an expressive brow beneath a blue band"
+  ],
+  "oc_rules": [
+   "Invent a local witness outside the central cast.",
+   "Use split circles as an original motif.",
+   "Leave insignia blank.",
+   "Never combine smiling class manipulator."
+  ]
+ },
+ "world": {
+  "regions": [
+   "school",
+   "annex",
+   "assembly hall"
+  ],
+  "institutions": [
+   "homeroom",
+   "student club",
+   "event staff"
+  ],
+  "factions": [
+   "friends",
+   "moderators",
+   "observers"
+  ],
+  "hierarchy": [
+   "participant",
+   "spokesperson",
+   "mediator"
+  ],
+  "everyday_life": [
+   "Collect class pictures.",
+   "Read announcements.",
+   "Share lunch seating.",
+   "Date club minutes.",
+   "A witness checks the photo before leaving Classroom.",
+   "A student checks the clock before leaving Waiting hall.",
+   "A clerk checks the chair before leaving Presentation room."
+  ],
+  "environments": [
+   {
+    "id": "classroom",
+    "name": "Classroom",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Classroom, desk framed by cubbies with bag in the foreground.",
+    "architecture": "Cubbies along the wood approach to the desk",
+    "lighting": "Sidelights across the bag",
+    "key_objects": [
+     "desk",
+     "bag"
+    ],
+    "landmark_hint": "Oversize desk in silhouette above the bag"
+   },
+   {
+    "id": "waiting_hall",
+    "name": "Waiting hall",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "cool",
+    "visual_brief": "Waiting hall, chair framed by partitions with clock in the foreground.",
+    "architecture": "Partitions along the tile approach to the chair",
+    "lighting": "Fluorescents across the clock",
+    "key_objects": [
+     "chair",
+     "clock"
+    ],
+    "landmark_hint": "Oversize chair in silhouette above the clock"
+   },
+   {
+    "id": "presentation_room",
+    "name": "Presentation room",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "Presentation room, screen framed by curtains with mic in the foreground.",
+    "architecture": "Curtains along the carpet approach to the screen",
+    "lighting": "Spotlights across the mic",
+    "key_objects": [
+     "screen",
+     "mic"
+    ],
+    "landmark_hint": "Oversize screen in silhouette above the mic"
+   },
+   {
+    "id": "passage",
+    "name": "Passage",
+    "kind": "interior",
+    "floor": "stone",
+    "walls": "black",
+    "backdrop": "none",
+    "mood": "gloomy",
+    "visual_brief": "Passage, door framed by columns with card in the foreground.",
+    "architecture": "Columns along the stone approach to the door",
+    "lighting": "Lanterns across the card",
+    "key_objects": [
+     "door",
+     "card"
+    ],
+    "landmark_hint": "Oversize door in silhouette above the card"
+   },
+   {
+    "id": "roof",
+    "name": "Roof",
+    "kind": "exterior",
+    "floor": "concrete",
+    "walls": "teal",
+    "backdrop": "yard",
+    "mood": "cool",
+    "visual_brief": "Roof, rail framed by fences with bench in the foreground.",
+    "architecture": "Fences along the concrete approach to the rail",
+    "lighting": "Floodlights across the bench",
+    "key_objects": [
+     "rail",
+     "bench"
+    ],
+    "landmark_hint": "Oversize rail in silhouette above the bench"
+   },
+   {
+    "id": "school_gate",
+    "name": "School gate",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "brown",
+    "backdrop": "houses",
+    "mood": "warm",
+    "visual_brief": "School gate, sign framed by porticos with photo in the foreground.",
+    "architecture": "Porticos along the stone approach to the sign",
+    "lighting": "Sunset across the photo",
+    "key_objects": [
+     "sign",
+     "photo"
+    ],
+    "landmark_hint": "Oversize sign in silhouette above the photo"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Nervous pauses and earned apologies",
+  "stakes": "A portrait turns over.",
+  "humor": "Read announcements.",
+  "pacing": "Pause at one answer goes unheard. before the choice.",
+  "themes": [
+   "Trust under a public accusation",
+   "participant,spokesperson,mediator",
+   "Split group"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Recalls a shared detail. Name the absent photographer.",
+   "world_hook": "In this room, a single secret can split five friends."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Voices group concerns. Repeat their words.",
+   "world_hook": "In this town, a posted rule governs speech."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Makes room for dissent. Restore the old circle.",
+   "world_hook": "In this town, a group decision changes trust."
+  }
+ ],
+ "threats": [
+  {
+   "id": "rumor",
+   "kind": "Rumor",
+   "signature": "A portrait turns over.",
+   "beats_normal_powers_by": "Friends assume guilt.",
+   "counter_hint": "Name the absent photographer."
+  },
+  {
+   "id": "silence",
+   "kind": "Silence",
+   "signature": "One answer goes unheard.",
+   "beats_normal_powers_by": "A friend feels abandoned.",
+   "counter_hint": "Repeat their words."
+  },
+  {
+   "id": "split_group",
+   "kind": "Split group",
+   "signature": "Chairs face opposite walls.",
+   "beats_normal_powers_by": "Friends stop listening.",
+   "counter_hint": "Restore the old circle."
+  },
+  {
+   "id": "false_memory",
+   "kind": "False memory",
+   "signature": "A clock disagrees.",
+   "beats_normal_powers_by": "Confidence masks an error.",
+   "counter_hint": "Check the meeting notes."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "A posted rule governs speech",
+   "A group decision changes trust",
+   "Private knowledge is limited",
+   "Nobody reads minds",
+   "An accusation needs evidence",
+   "A confession has a cost"
+  ],
+  "canon_characters": [
+   "Yuichi",
+   "Shiho",
+   "Tenji",
+   "Yutori",
+   "Shibe",
+   "Manabu",
+   "Tsukino",
+   "Maria",
+   "Kei",
+   "Satone",
+   "Katagiri",
+   "Sawaragi"
+  ],
+  "signature_moves": [
+   "Kokkuri Game",
+   "Bad Mouth Sugoroku",
+   "Friendship Hide and Seek",
+   "Friendship Trial",
+   "Manabu Kun",
+   "Friend Murder Game"
+  ],
+  "signature_combos": [
+   "smiling class manipulator",
+   "mascot administering debt games"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

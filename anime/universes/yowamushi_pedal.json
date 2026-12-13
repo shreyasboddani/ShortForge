@@ -1,0 +1,626 @@
+{
+ "id": "yowamushi_pedal",
+ "title": "Yowamushi Pedal",
+ "aliases": [
+  "Yowapeda"
+ ],
+ "subgenres": [
+  "sports"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Yowamushi Pedal · yenpress.com",
+   "kind": "official",
+   "url": "https://yenpress.com/titles/9780316471299-yowamushi-pedal-vol-2",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "climber/sprinter roles",
+  "system_kind": "technique",
+  "source": "A road team shares fatigue",
+  "acquisition": "Join the cycling club and qualify for race day.",
+  "visible_signature": "slow rising horizon",
+  "categories": [
+   {
+    "id": "climber",
+    "name": "Climber",
+    "description": "Finds uphill rhythm.",
+    "everyday_use": "Ride home uphill.",
+    "combat_use": "Set a steady pace.",
+    "visual": "slow rising horizon",
+    "color": "yellow"
+   },
+   {
+    "id": "sprinter",
+    "name": "Sprinter",
+    "description": "Times the finish.",
+    "everyday_use": "Deliver a lunch bag.",
+    "combat_use": "Wait for the marker.",
+    "visual": "wheel shadow surges",
+    "color": "blue"
+   },
+   {
+    "id": "helper",
+    "name": "Helper",
+    "description": "Protects teammates.",
+    "everyday_use": "Hand out bottles.",
+    "combat_use": "Share the work.",
+    "visual": "matching jerseys",
+    "color": "green"
+   },
+   {
+    "id": "all_rounder",
+    "name": "All rounder",
+    "description": "Adapts to terrain.",
+    "everyday_use": "Organize spare towels.",
+    "combat_use": "Regroup where allowed.",
+    "visual": "changing cadence",
+    "color": "orange"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "novice",
+    "label": "novice",
+    "meaning": "Join the cycling club and qualify for race day.",
+    "order": 0
+   },
+   {
+    "id": "domestique",
+    "label": "domestique",
+    "meaning": "Teams share work",
+    "order": 1
+   },
+   {
+    "id": "leader",
+    "label": "leader",
+    "meaning": "Finish order follows event rules",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "The race follows a marked route",
+   "Teams share work",
+   "A climb costs energy",
+   "A sprint needs timing"
+  ],
+  "combat_logic": [
+   "Speed fades.",
+   "Energy burns away.",
+   "A leader tires alone.",
+   "The group loses sight."
+  ],
+  "naming_pattern": "Invent a short climber/sprinter roles nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "The race follows a marked route.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Teams share work.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "A climb costs energy.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "A sprint needs timing.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "Finish order follows event rules.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A rider cannot teleport ahead.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Show course markers.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Respect support riders.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "cadence",
+    "term": "cadence",
+    "meaning": "pedal rhythm",
+    "usage": "cadence — pedal rhythm",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "peloton",
+    "term": "peloton",
+    "meaning": "main bunch",
+    "usage": "peloton — main bunch",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "summit",
+    "term": "summit",
+    "meaning": "climb finish",
+    "usage": "summit — climb finish",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "stage",
+    "term": "stage",
+    "meaning": "race segment",
+    "usage": "stage — race segment",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "breakaway",
+    "term": "breakaway",
+    "meaning": "leading escape",
+    "usage": "breakaway — leading escape",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "jersey",
+    "term": "jersey",
+    "meaning": "race shirt",
+    "usage": "jersey — race shirt",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "sprint",
+    "term": "sprint",
+    "meaning": "short surge",
+    "usage": "sprint — short surge",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "climb",
+    "term": "climb",
+    "meaning": "uphill stretch",
+    "usage": "climb — uphill stretch",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "team",
+    "term": "team",
+    "meaning": "shared effort",
+    "usage": "team — shared effort",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "wheel",
+    "term": "wheel",
+    "meaning": "rolling contact",
+    "usage": "wheel — rolling contact",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "finish",
+    "term": "finish",
+    "meaning": "line at end",
+    "usage": "finish — line at end",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "route",
+    "term": "route",
+    "meaning": "marked path",
+    "usage": "route — marked path",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "climber",
+    "term": "Climber",
+    "meaning": "Finds uphill rhythm.",
+    "usage": "Our climber has a plan."
+   },
+   {
+    "id": "sprinter",
+    "term": "Sprinter",
+    "meaning": "Times the finish.",
+    "usage": "Our sprinter has a plan."
+   },
+   {
+    "id": "helper",
+    "term": "Helper",
+    "meaning": "Protects teammates.",
+    "usage": "Our helper has a plan."
+   },
+   {
+    "id": "all_rounder",
+    "term": "All rounder",
+    "meaning": "Adapts to terrain.",
+    "usage": "Our all rounder has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Angular movement cuts around road chevrons",
+  "shading": "Two tones under the sign",
+  "lighting": "Sidelights across the helmet",
+  "atmosphere": "Wind and aching friendship",
+  "palette": [
+   "yellow",
+   "blue",
+   "green",
+   "orange"
+  ],
+  "composition": [
+   "low past wheel",
+   "overhead at Seafront",
+   "tight on bottle"
+  ],
+  "vfx_language": [
+   "slow rising horizon",
+   "wheel shadow surges",
+   "matching jerseys",
+   "changing cadence"
+  ],
+  "signature_shapes": [
+   "spoked ring",
+   "tall cylinder",
+   "vented dome"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for a road team shares fatigue",
+  "hero_power_colors": [
+   "yellow",
+   "blue",
+   "green",
+   "orange"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "pastel",
+   "warm",
+   "cool"
+  ],
+  "backdrops": [
+   "hills",
+   "none",
+   "harbor",
+   "plaza",
+   "schoolyard",
+   "city",
+   "trees",
+   "houses"
+  ],
+  "floors": [
+   "grass",
+   "wood",
+   "stone",
+   "dirt",
+   "street"
+  ],
+  "walls": [
+   "green",
+   "brown",
+   "blue",
+   "cream",
+   "gray"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "follow",
+   "low",
+   "two"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "yellow cropped jacket with road chevrons trim",
+   "blue loose overshirt with road chevrons trim",
+   "green rolled cuffs with road chevrons trim",
+   "orange layered vest with road chevrons trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "climber",
+    "who": "climber",
+    "description": "yellow cropped jacket with road chevrons trim",
+    "renderer_outfit": "varsity"
+   },
+   {
+    "id": "sprinter",
+    "who": "sprinter",
+    "description": "blue loose overshirt with road chevrons trim",
+    "renderer_outfit": "hoodie"
+   },
+   {
+    "id": "helper",
+    "who": "helper",
+    "description": "green rolled cuffs with road chevrons trim",
+    "renderer_outfit": "striped"
+   },
+   {
+    "id": "coach",
+    "who": "coach",
+    "description": "orange layered vest with road chevrons trim",
+    "renderer_outfit": "satchel"
+   }
+  ],
+  "gear": [
+   {
+    "id": "wheel",
+    "name": "wheel",
+    "looks_like": "spoked ring",
+    "sculpt_hint": "Block the wheel silhouette, split the spoked ring into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "bottle",
+    "name": "bottle",
+    "looks_like": "tall cylinder",
+    "sculpt_hint": "Block the bottle silhouette, split the tall cylinder into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "helmet",
+    "name": "helmet",
+    "looks_like": "vented dome",
+    "sculpt_hint": "Block the helmet silhouette, split the vented dome into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with road chevrons",
+   "short uneven fringe",
+   "an expressive brow beneath a green band"
+  ],
+  "oc_rules": [
+   "Invent a local climber outside the central cast.",
+   "Use road chevrons as an original motif.",
+   "Leave insignia blank.",
+   "Never combine singing anime fan climbing hills."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Chiba",
+   "Hakone",
+   "mountain route"
+  ],
+  "institutions": [
+   "cycling club",
+   "event officials",
+   "school"
+  ],
+  "factions": [
+   "leaders",
+   "helpers",
+   "sprinters"
+  ],
+  "hierarchy": [
+   "novice",
+   "domestique",
+   "leader"
+  ],
+  "everyday_life": [
+   "Ride home uphill.",
+   "Deliver a lunch bag.",
+   "Hand out bottles.",
+   "Organize spare towels.",
+   "A climber checks the wheel before leaving Pass.",
+   "A sprinter checks the bottle before leaving Shed.",
+   "A helper checks the helmet before leaving Seafront."
+  ],
+  "environments": [
+   {
+    "id": "pass",
+    "name": "Pass",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "hills",
+    "mood": "pastel",
+    "visual_brief": "Pass, sign framed by terraces with flag in the foreground.",
+    "architecture": "Terraces along the grass approach to the sign",
+    "lighting": "Dawn across the flag",
+    "key_objects": [
+     "sign",
+     "flag"
+    ],
+    "landmark_hint": "Oversize sign in silhouette above the flag"
+   },
+   {
+    "id": "shed",
+    "name": "Shed",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Shed, rack framed by cubbies with helmet in the foreground.",
+    "architecture": "Cubbies along the wood approach to the rack",
+    "lighting": "Sidelights across the helmet",
+    "key_objects": [
+     "rack",
+     "helmet"
+    ],
+    "landmark_hint": "Oversize rack in silhouette above the helmet"
+   },
+   {
+    "id": "seafront",
+    "name": "Seafront",
+    "kind": "exterior",
+    "floor": "wood",
+    "walls": "blue",
+    "backdrop": "harbor",
+    "mood": "cool",
+    "visual_brief": "Seafront, banner framed by docks with bottle in the foreground.",
+    "architecture": "Docks along the wood approach to the banner",
+    "lighting": "Glints across the bottle",
+    "key_objects": [
+     "banner",
+     "bottle"
+    ],
+    "landmark_hint": "Oversize banner in silhouette above the bottle"
+   },
+   {
+    "id": "start",
+    "name": "Start",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "cream",
+    "backdrop": "plaza",
+    "mood": "pastel",
+    "visual_brief": "Start, arch framed by balconies with clock in the foreground.",
+    "architecture": "Balconies along the stone approach to the arch",
+    "lighting": "Daylight across the clock",
+    "key_objects": [
+     "arch",
+     "clock"
+    ],
+    "landmark_hint": "Oversize arch in silhouette above the clock"
+   },
+   {
+    "id": "school",
+    "name": "School",
+    "kind": "exterior",
+    "floor": "dirt",
+    "walls": "brown",
+    "backdrop": "schoolyard",
+    "mood": "warm",
+    "visual_brief": "School, gate framed by stands with bike in the foreground.",
+    "architecture": "Stands along the dirt approach to the gate",
+    "lighting": "Sunshine across the bike",
+    "key_objects": [
+     "gate",
+     "bike"
+    ],
+    "landmark_hint": "Oversize gate in silhouette above the bike"
+   },
+   {
+    "id": "town",
+    "name": "Town",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "gray",
+    "backdrop": "city",
+    "mood": "cool",
+    "visual_brief": "Town, bus framed by steps with cone in the foreground.",
+    "architecture": "Steps along the street approach to the bus",
+    "lighting": "Headlights across the cone",
+    "key_objects": [
+     "bus",
+     "cone"
+    ],
+    "landmark_hint": "Oversize bus in silhouette above the cone"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Wind and aching friendship",
+  "stakes": "The bunch stretches.",
+  "humor": "Deliver a lunch bag.",
+  "pacing": "Pause at a gap opens too soon. before the choice.",
+  "themes": [
+   "A road team shares fatigue",
+   "novice,domestique,leader",
+   "Wind"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "tournament_upset",
+   "fit": "Finds uphill rhythm. Set a steady pace.",
+   "world_hook": "In this town, the rider working hardest may finish last."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Times the finish. Wait for the marker.",
+   "world_hook": "In this town, the race follows a marked route."
+  },
+  {
+   "id": "mentor_debt",
+   "fit": "Protects teammates. Share the work.",
+   "world_hook": "In this town, teams share work."
+  }
+ ],
+ "threats": [
+  {
+   "id": "steep_grade",
+   "kind": "Steep grade",
+   "signature": "The bunch stretches.",
+   "beats_normal_powers_by": "Speed fades.",
+   "counter_hint": "Set a steady pace."
+  },
+  {
+   "id": "early_surge",
+   "kind": "Early surge",
+   "signature": "A gap opens too soon.",
+   "beats_normal_powers_by": "Energy burns away.",
+   "counter_hint": "Wait for the marker."
+  },
+  {
+   "id": "wind",
+   "kind": "Wind",
+   "signature": "Flags snap sideways.",
+   "beats_normal_powers_by": "A leader tires alone.",
+   "counter_hint": "Share the work."
+  },
+  {
+   "id": "separation",
+   "kind": "Separation",
+   "signature": "The route bends.",
+   "beats_normal_powers_by": "The group loses sight.",
+   "counter_hint": "Regroup where allowed."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "The race follows a marked route",
+   "Teams share work",
+   "A climb costs energy",
+   "A sprint needs timing",
+   "Finish order follows event rules",
+   "A rider cannot teleport ahead"
+  ],
+  "canon_characters": [
+   "Onoda",
+   "Imaizumi",
+   "Naruko",
+   "Kinjo",
+   "Makishima",
+   "Tadokoro",
+   "Manami",
+   "Toudou",
+   "Arakita",
+   "Midousuji",
+   "Fukutomi",
+   "Shinkai"
+  ],
+  "signature_moves": [
+   "Love Hime",
+   "Spider Climb",
+   "Peak Spider",
+   "Green Beans",
+   "Red Bean Cannon",
+   "Mountain God"
+  ],
+  "signature_combos": [
+   "singing anime fan climbing hills",
+   "green-haired spider climber"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}
