@@ -1,0 +1,729 @@
+{
+  "id": "fate_zero",
+  "title": "Fate/Zero",
+  "aliases": [
+    "Fate Zero",
+    "Fate/stay night"
+  ],
+  "subgenres": [
+    "supernatural",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Fate/Zero light novel and anime",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, classes and grail rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Magi circuits, summoned heroic spirits and command seals",
+    "system_kind": "supernatural",
+    "source": "Mages called masters summon legendary heroes from history and myth as servants to fight a secret war for a wish-granting cup; masters keep control through three command seals.",
+    "acquisition": "Mages inherit magic circuits through family lines; the cup chooses masters and marks them with seals.",
+    "awakening_age": null,
+    "visible_signature": "Glowing red seals on the back of a hand, a summoning circle flaring, and a legendary hero stepping out of light.",
+    "categories": [
+      {
+        "id": "saber",
+        "name": "Sword class",
+        "description": "A legendary knight summoned as a servant, strong in swordsmanship and honor.",
+        "everyday_use": "A knight in a suit drives a car too fast through the city at night.",
+        "combat_use": "A shining invisible sword and a final light beam that splits clouds.",
+        "visual": "A blonde knight in blue and silver armor holding a glowing sword.",
+        "color": "blue",
+        "counters": [
+          "lancer"
+        ]
+      },
+      {
+        "id": "archer",
+        "name": "Bow class",
+        "description": "A proud hero who fires treasures from golden portals behind him.",
+        "everyday_use": "A golden king walks the city like he owns it and drinks wine.",
+        "combat_use": "Endless weapons shooting from golden rings.",
+        "visual": "Golden portals rippling with blades.",
+        "color": "gold",
+        "counters": [
+          "saber"
+        ]
+      },
+      {
+        "id": "lancer",
+        "name": "Lance class",
+        "description": "A spear knight with cursed or magic-breaking lances.",
+        "everyday_use": "A handsome knight trains in a warehouse lot at dawn.",
+        "combat_use": "Twin spears that cancel magic and cause unhealable wounds.",
+        "visual": "Red and yellow spears whirling.",
+        "color": "green",
+        "counters": [
+          "rider"
+        ]
+      },
+      {
+        "id": "rider",
+        "name": "Rider class",
+        "description": "A conqueror king on a chariot who summons his army.",
+        "everyday_use": "A huge king buys video games and reads history books.",
+        "combat_use": "Lightning chariots and a desert full of loyal soldiers.",
+        "visual": "A giant redhead on a bull chariot crackling with lightning.",
+        "color": "red",
+        "counters": [
+          "caster"
+        ]
+      },
+      {
+        "id": "caster",
+        "name": "Caster class",
+        "description": "A sorcerer servant with summons and spellbooks.",
+        "everyday_use": "A strange man paints and prays in a ruined castle.",
+        "combat_use": "Monstrous summons from a spellbook.",
+        "visual": "A book oozing tentacles.",
+        "color": "violet",
+        "counters": [
+          "archer"
+        ]
+      },
+      {
+        "id": "mage",
+        "name": "Master mage",
+        "description": "A human mage who commands a servant with seals and family magic.",
+        "everyday_use": "A mage professor lectures students and fusses over his status.",
+        "combat_use": "Gunfire, mercury shields, gem magic and seals.",
+        "visual": "Glowing red seals and glowing circuits.",
+        "color": "white",
+        "counters": [
+          "lancer"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "apprentice",
+        "label": "Apprentice",
+        "meaning": "Learning magic.",
+        "order": 0
+      },
+      {
+        "id": "mage_t",
+        "label": "Mage",
+        "meaning": "Practicing magus.",
+        "order": 1
+      },
+      {
+        "id": "master",
+        "label": "Master",
+        "meaning": "Commands a servant.",
+        "order": 2
+      },
+      {
+        "id": "servant_t",
+        "label": "Heroic spirit",
+        "meaning": "Legend summoned from myth.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Masters only get three command seals, and each one is used up.",
+      "Servants drain their master's mana every time they fight.",
+      "Revealing a servant's true name exposes its weaknesses.",
+      "The war must stay secret, so civilians can never see it."
+    ],
+    "combat_logic": [
+      "Learn the enemy servant's true identity before you strike.",
+      "Kill the master and the servant fades away soon after.",
+      "A command seal can force a servant to do the impossible once.",
+      "Alliances between masters shift constantly, so trust nobody."
+    ],
+    "naming_pattern": "Servants are called by class names; masters use family names. Never canon names.",
+    "rules": [
+      {
+        "id": "seven",
+        "text": "Seven masters summon seven servants, each in a class like sword, bow or lance.",
+        "kind": "hard"
+      },
+      {
+        "id": "seals",
+        "text": "Each master has three command seals that force a servant to obey once each.",
+        "kind": "hard"
+      },
+      {
+        "id": "wish",
+        "text": "The last master and servant standing claim a cup said to grant any wish.",
+        "kind": "hard"
+      },
+      {
+        "id": "true_name",
+        "text": "A servant's true name reveals their legend and their weaknesses to rivals.",
+        "kind": "hard"
+      },
+      {
+        "id": "secrecy",
+        "text": "Every battle must stay hidden from ordinary people in the city.",
+        "kind": "hard"
+      },
+      {
+        "id": "mana",
+        "text": "Servants need their master's mana to stay in the world and fight.",
+        "kind": "hard"
+      },
+      {
+        "id": "phantasm",
+        "text": "Each servant carries a legendary trump card tied to their myth.",
+        "kind": "hard"
+      },
+      {
+        "id": "church",
+        "text": "A church overseer referees the war and hides its damage.",
+        "kind": "hard"
+      },
+      {
+        "id": "tragedy",
+        "text": "Idealism clashes with harsh reality again and again.",
+        "kind": "soft"
+      },
+      {
+        "id": "banter",
+        "text": "Servants debate kingship, honor and ideals over wine.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "servant_term",
+        "term": "servant",
+        "meaning": "Summoned legendary hero",
+        "usage": "my servant is a knight king",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "master_term",
+        "term": "master",
+        "meaning": "Mage who commands a servant",
+        "usage": "kill the master, not the servant",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "seal_term",
+        "term": "command seal",
+        "meaning": "Mark forcing one order",
+        "usage": "I order you with my command seal",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "grail",
+        "term": "wish cup",
+        "meaning": "Prize granting any wish",
+        "usage": "the wish cup decides everything",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "phantasm_term",
+        "term": "trump card",
+        "meaning": "Servant's legendary weapon",
+        "usage": "he revealed his trump card",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "circuit",
+        "term": "magic circuit",
+        "meaning": "Channels in a mage's body",
+        "usage": "his magic circuits are burning",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "class_t",
+        "term": "class",
+        "meaning": "Servant's category",
+        "usage": "what class is it, bow or sword",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "true_name_t",
+        "term": "true name",
+        "meaning": "Servant's real identity",
+        "usage": "we must find its true name",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "overseer",
+        "term": "overseer",
+        "meaning": "Church referee of the war",
+        "usage": "report to the overseer",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "summon",
+        "term": "summoning",
+        "meaning": "Calling a servant",
+        "usage": "the summoning starts at midnight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "catalyst",
+        "term": "catalyst",
+        "meaning": "Relic used to summon a specific hero",
+        "usage": "this sheath is the catalyst",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mage_term",
+        "term": "magus",
+        "meaning": "Magic user",
+        "usage": "he's a magus of an old family",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bounded",
+        "term": "bounded field",
+        "meaning": "Magic barrier",
+        "usage": "the hotel has a bounded field",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "familiar",
+        "term": "familiar",
+        "meaning": "Spirit or animal scout",
+        "usage": "send a familiar to watch them",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mana_t",
+        "term": "mana",
+        "meaning": "Magical energy",
+        "usage": "the servant needs more mana",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fuyuki",
+        "term": "Fuyuki",
+        "meaning": "City where the war happens",
+        "usage": "the war in Fuyuki",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sharp, cinematic lines.",
+    "shading": "Dark, moody colors with bright bursts.",
+    "lighting": "Night city battles, harbor lights, fire.",
+    "atmosphere": "Modern Japanese city secretly hosting a war of legends.",
+    "palette": [
+      "knight blue",
+      "king gold",
+      "seal red",
+      "night navy"
+    ],
+    "composition": [
+      "master and servant back to back",
+      "golden portals in the sky",
+      "chariot crossing a bridge"
+    ],
+    "vfx_language": [
+      "golden ripples",
+      "light beams",
+      "summoning circles"
+    ],
+    "signature_shapes": [
+      "command seal",
+      "sword",
+      "chariot"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show servant class names over their heads.",
+    "hero_power_colors": [
+      "blue",
+      "gold",
+      "green",
+      "red",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "gloomy",
+      "cool",
+      "neon"
+    ],
+    "backdrops": [
+      "city",
+      "harbor",
+      "houses",
+      "forest_mist"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "stone",
+      "grass"
+    ],
+    "walls": [
+      "navy",
+      "gray",
+      "gold",
+      "white"
+    ],
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "blonde knight in armor",
+      "huge king with a cloak",
+      "gold-armored king"
+    ],
+    "wardrobe": [
+      {
+        "id": "armor",
+        "who": "Knight servants",
+        "description": "Blue dress under silver armor plates",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "suit",
+        "who": "Masters",
+        "description": "Dark suits and long coats",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "king",
+        "who": "Kings",
+        "description": "Golden armor or red cloaks",
+        "renderer_outfit": "scarf",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "priest",
+        "who": "Priests",
+        "description": "Black cassock with a cross",
+        "renderer_outfit": "satchel",
+        "target_outfit": "robe_cape"
+      }
+    ],
+    "hair_face": [
+      "blonde bun",
+      "red eyes",
+      "glowing seals"
+    ],
+    "gear": [
+      {
+        "id": "sword",
+        "name": "sword",
+        "looks_like": "a sword",
+        "sculpt_hint": "long blade"
+      },
+      {
+        "id": "spear",
+        "name": "spear",
+        "looks_like": "a spear",
+        "sculpt_hint": "long pole"
+      },
+      {
+        "id": "gun",
+        "name": "pistol",
+        "looks_like": "a pistol",
+        "sculpt_hint": "small barrel"
+      }
+    ],
+    "species_traits": [
+      "servants are spirits"
+    ],
+    "faction_marks": [
+      "command seals"
+    ],
+    "oc_rules": [
+      "No blonde knight king servant.",
+      "No golden king shooting treasures.",
+      "OC servants come from new legends.",
+      "OC wars use new cities."
+    ]
+  },
+  "world": {
+    "regions": [
+      "Fuyuki city",
+      "mage association",
+      "church"
+    ],
+    "institutions": [
+      "mage families",
+      "church",
+      "mage association"
+    ],
+    "factions": [
+      "masters",
+      "servants",
+      "church"
+    ],
+    "hierarchy": [
+      "servants",
+      "masters",
+      "mages",
+      "civilians"
+    ],
+    "everyday_life": [
+      "Office workers commute through the city, unaware of the secret war.",
+      "Mages study old texts and family notes in dusty mansions.",
+      "Students attend classes at a quiet hillside school.",
+      "Priests hold services at the old church on the hill.",
+      "Families shop at a busy downtown mall on weekends.",
+      "Harbor workers unload cargo under floodlights at night.",
+      "Kids play by the river while joggers pass at sunset."
+    ],
+    "environments": [
+      {
+        "id": "harbor",
+        "name": "Night Harbor",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "harbor",
+        "mood": "gloomy",
+        "visual_brief": "Harbor warehouse where the first duel happens",
+        "architecture": "Containers, cranes, docks",
+        "lighting": "Harbor lights",
+        "key_objects": [
+          "container",
+          "crane",
+          "dock"
+        ],
+        "landmark_hint": "a crane"
+      },
+      {
+        "id": "mansion",
+        "name": "Mage Mansion",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Old mansion where a servant is summoned",
+        "architecture": "Summoning room, library",
+        "lighting": "Candlelight",
+        "key_objects": [
+          "circle",
+          "book",
+          "candle"
+        ],
+        "landmark_hint": "a summoning circle"
+      },
+      {
+        "id": "castle",
+        "name": "Forest Castle",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Castle in a forest owned by a mage family",
+        "architecture": "Halls, courtyard",
+        "lighting": "Pale light",
+        "key_objects": [
+          "pillar",
+          "fountain",
+          "door"
+        ],
+        "landmark_hint": "a fountain"
+      },
+      {
+        "id": "church",
+        "name": "Hilltop Church",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Church where the overseer watches",
+        "architecture": "Pews, altar",
+        "lighting": "Window light",
+        "key_objects": [
+          "pew",
+          "altar",
+          "cross"
+        ],
+        "landmark_hint": "an altar"
+      },
+      {
+        "id": "bridge",
+        "name": "City Bridge",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Bridge where a chariot charges",
+        "architecture": "Steel bridge, river",
+        "lighting": "City lights",
+        "key_objects": [
+          "rail",
+          "lamp",
+          "car"
+        ],
+        "landmark_hint": "a steel arch"
+      },
+      {
+        "id": "hotel",
+        "name": "Luxury Hotel",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Hotel floor fortified by a mage",
+        "architecture": "Suites, halls",
+        "lighting": "Chandeliers",
+        "key_objects": [
+          "bed",
+          "window",
+          "door"
+        ],
+        "landmark_hint": "a chandelier"
+      },
+      {
+        "id": "river",
+        "name": "River Bank",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "blue",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Riverbank where a monster rises",
+        "architecture": "Embankment, water",
+        "lighting": "Night",
+        "key_objects": [
+          "water",
+          "fog",
+          "rail"
+        ],
+        "landmark_hint": "a river"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Dark, tragic battle royale of mages and legendary heroes.",
+    "stakes": "Wishes, ideals and lives in a secret war.",
+    "humor": "Rare banter between servants and masters.",
+    "pacing": "Strategic maneuvering broken by huge battles.",
+    "themes": [
+      "ideals vs reality",
+      "sacrifice",
+      "what makes a king"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "tournament_upset",
+      "fit": "An underdog master wins.",
+      "world_hook": "In this town, seven mages summon legendary heroes to fight in secret."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Servants respect each other.",
+      "world_hook": "In this town, two rival kings share wine and argue."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "Command seals.",
+      "world_hook": "In this town, red marks appear on the hands of chosen mages."
+    }
+  ],
+  "threats": [
+    {
+      "id": "golden_king",
+      "kind": "arrogant king",
+      "signature": "A golden king fires endless weapons from glowing portals across the sky.",
+      "beats_normal_powers_by": "He owns every legendary weapon at once.",
+      "counter_hint": "Closing distance and using a command seal."
+    },
+    {
+      "id": "assassin_master",
+      "kind": "ruthless master",
+      "signature": "A mage killer uses guns and bombs to kill other masters.",
+      "beats_normal_powers_by": "He ignores honor and strikes from far away.",
+      "counter_hint": "Protecting the master at all times."
+    },
+    {
+      "id": "caster_t",
+      "kind": "mad caster",
+      "signature": "A mad servant summons a giant tentacle monster in the river.",
+      "beats_normal_powers_by": "Endless summons regenerate.",
+      "counter_hint": "Servants teaming up and a light beam."
+    },
+    {
+      "id": "priest_t",
+      "kind": "traitor priest",
+      "signature": "The church's overseer secretly schemes.",
+      "beats_normal_powers_by": "Hidden in neutrality.",
+      "counter_hint": "Uncovering his plan."
+    },
+    {
+      "id": "grail_curse",
+      "kind": "corrupted cup",
+      "signature": "The wish cup is corrupted and wants to burn the city.",
+      "beats_normal_powers_by": "Unlimited power.",
+      "counter_hint": "Destroying it with a command seal."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Masters have three seals.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon servant names.",
+      "No real religious mockery."
+    ],
+    "canon_characters": [
+      "Kiritsugu Emiya",
+      "Artoria Pendragon",
+      "Irisviel von Einzbern",
+      "Kirei Kotomine",
+      "Gilgamesh",
+      "Iskandar",
+      "Waver Velvet",
+      "Kayneth El-Melloi Archibald",
+      "Tokiomi Tohsaka",
+      "Rin Tohsaka",
+      "Sakura Matou",
+      "Kariya Matou",
+      "Diarmuid Ua Duibhne",
+      "Gilles de Rais",
+      "Ryuunosuke Uryuu",
+      "Maiya Hisau"
+    ],
+    "signature_moves": [
+      "Gate of Babylon",
+      "Excalibur",
+      "Ionioi Hetairoi",
+      "Gae Dearg",
+      "Holy Grail War",
+      "Avalon sheath"
+    ],
+    "signature_combos": [
+      "A blonde knight king and a cold mage killer",
+      "A golden king with weapon portals"
+    ],
+    "famous_lines": [
+      "Ionioi Hetairoi"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the grail's nature.",
+    "content_limits": [
+      "No gore.",
+      "No religious mockery."
+    ]
+  }
+}

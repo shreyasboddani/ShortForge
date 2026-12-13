@@ -1,0 +1,728 @@
+{
+  "id": "bungo_stray_dogs",
+  "title": "Bungo Stray Dogs",
+  "aliases": [
+    "Bungou Stray Dogs",
+    "BSD"
+  ],
+  "subgenres": [
+    "supernatural",
+    "seinen"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Bungo Stray Dogs manga, early arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, ability names and factions before review."
+    }
+  ],
+  "power_system": {
+    "name": "Literary gifts, rival agencies and port city mafia",
+    "system_kind": "supernatural",
+    "source": "Some people are born with a single supernatural gift that echoes a famous book; gifted detectives, mafia members and foreign guilds fight over a port city.",
+    "acquisition": "Gifts awaken in childhood, often uncontrolled; agencies recruit gifted people and train them to master the gift.",
+    "awakening_age": 12,
+    "visible_signature": "A glowing page of text floating around a user as a white tiger, a black fabric beast or gravity bends the street.",
+    "categories": [
+      {
+        "id": "beast",
+        "name": "Beast gift",
+        "description": "A gift that turns the user into a powerful animal or parts of one.",
+        "everyday_use": "An orphan boy jumps a tall fence by letting his legs turn into tiger legs.",
+        "combat_use": "Claws, regeneration and huge leaps powered by a white tiger.",
+        "visual": "A thin boy with tiger stripes and glowing eyes.",
+        "color": "white",
+        "counters": [
+          "fabric"
+        ]
+      },
+      {
+        "id": "nullify",
+        "name": "Nullify gift",
+        "description": "A gift that cancels any other gift on touch.",
+        "everyday_use": "A lazy detective tries to drown himself in a river and gets fished out by coworkers.",
+        "combat_use": "Touching a gift user to shut their power down.",
+        "visual": "Bandaged hand glowing as another gift fades.",
+        "color": "gold",
+        "counters": [
+          "gravity"
+        ]
+      },
+      {
+        "id": "fabric",
+        "name": "Shadow fabric",
+        "description": "A gift that turns a coat into a devouring black beast.",
+        "everyday_use": "A pale mafia member coughs and stares at the harbor.",
+        "combat_use": "Black blades of cloth that cut space itself.",
+        "visual": "A black coat transforming into jaws and spikes.",
+        "color": "black",
+        "counters": [
+          "nullify"
+        ]
+      },
+      {
+        "id": "gravity",
+        "name": "Gravity gift",
+        "description": "A gift controlling gravity on anything touched.",
+        "everyday_use": "A short man in a hat drinks expensive wine on a rooftop.",
+        "combat_use": "Crushing buildings and flying with gravity.",
+        "visual": "Red glow around a man flipping a car.",
+        "color": "red",
+        "counters": [
+          "beast"
+        ]
+      },
+      {
+        "id": "deduction",
+        "name": "Deduction",
+        "description": "A detective who claims a gift but solves cases with genius reasoning.",
+        "everyday_use": "A detective eats candy and solves a crime in seconds.",
+        "combat_use": "Spotting the culprit and the trap before anyone else.",
+        "visual": "Glasses on and a sudden flash of insight.",
+        "color": "green",
+        "counters": [
+          "guild"
+        ]
+      },
+      {
+        "id": "guild",
+        "name": "Foreign guild",
+        "description": "Wealthy gifted outsiders buying power in the city.",
+        "everyday_use": "A rich man buys a whole office building for fun.",
+        "combat_use": "Money-fueled gifts and summoned weapons.",
+        "visual": "Golden suits and floating cash.",
+        "color": "violet",
+        "counters": [
+          "gravity"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "normal",
+        "label": "Normal",
+        "meaning": "No gift.",
+        "order": 0
+      },
+      {
+        "id": "new",
+        "label": "New gift",
+        "meaning": "Uncontrolled.",
+        "order": 1
+      },
+      {
+        "id": "agent",
+        "label": "Agent",
+        "meaning": "Trained gift user.",
+        "order": 2
+      },
+      {
+        "id": "exec",
+        "label": "Executive",
+        "meaning": "Top of an organization.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Uncontrolled gifts can hurt the user or the friends standing near them.",
+      "Many gifts need a specific trigger, like a touch, a coat or a phone.",
+      "A nullify touch cancels even an ally's power in the middle of a fight.",
+      "Overusing a gift drains stamina and slowly wears down health."
+    ],
+    "combat_logic": [
+      "Learn the enemy gift's conditions before trading blows.",
+      "Pair gifts so each covers the other's blind spots.",
+      "Deduction usually wins the case before fists are needed.",
+      "Use the harbor, rooftops and alleys as part of the plan."
+    ],
+    "naming_pattern": "Gifts are named after famous book titles; users are named after authors. OC gifts use invented book-like titles. Never canon names.",
+    "rules": [
+      {
+        "id": "one_gift",
+        "text": "Each gifted person has exactly one supernatural gift tied to a famous story.",
+        "kind": "hard"
+      },
+      {
+        "id": "agency",
+        "text": "A detective agency of gifted people handles cases the police can't.",
+        "kind": "hard"
+      },
+      {
+        "id": "mafia",
+        "text": "A port mafia controls the harbor's night with gifted enforcers.",
+        "kind": "hard"
+      },
+      {
+        "id": "license",
+        "text": "Gifted organizations need a government license to operate.",
+        "kind": "hard"
+      },
+      {
+        "id": "truce",
+        "text": "The agency and mafia keep a fragile truce while guilds invade.",
+        "kind": "hard"
+      },
+      {
+        "id": "nullify_rule",
+        "text": "A nullify gift can cancel any gift on direct touch.",
+        "kind": "hard"
+      },
+      {
+        "id": "conditions",
+        "text": "Most gifts have activation conditions or limits.",
+        "kind": "hard"
+      },
+      {
+        "id": "city",
+        "text": "The port city is a battleground of three powers.",
+        "kind": "hard"
+      },
+      {
+        "id": "comedy",
+        "text": "Goofy office life alternates with deadly fights.",
+        "kind": "soft"
+      },
+      {
+        "id": "author",
+        "text": "Characters echo themes of their author namesakes.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "gift",
+        "term": "gift",
+        "meaning": "Supernatural ability one person is born with",
+        "usage": "his gift is turning into a tiger",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "agency_t",
+        "term": "detective agency",
+        "meaning": "Office of gifted detectives",
+        "usage": "the detective agency took the case",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mafia_t",
+        "term": "port mafia",
+        "meaning": "Crime family ruling the harbor",
+        "usage": "the port mafia owns the night",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guild_t",
+        "term": "guild",
+        "meaning": "Group of rich foreign gift users",
+        "usage": "the guild bought the hotel",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "license_t",
+        "term": "gift license",
+        "meaning": "Government permit for gifted groups",
+        "usage": "without a gift license, we're illegal",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bounty",
+        "term": "bounty",
+        "meaning": "Price on someone's head",
+        "usage": "there's a huge bounty on the tiger boy",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "truce_t",
+        "term": "truce",
+        "meaning": "Temporary peace",
+        "usage": "the truce ends at midnight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "exec_t",
+        "term": "executive",
+        "meaning": "High-ranking mafia member",
+        "usage": "he's a mafia executive",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "nullify_t",
+        "term": "nullify",
+        "meaning": "Canceling a gift",
+        "usage": "his touch can nullify anything",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "orphan",
+        "term": "orphanage",
+        "meaning": "Home that raised a gifted child",
+        "usage": "they kicked me out of the orphanage",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "case",
+        "term": "case",
+        "meaning": "Mystery to solve",
+        "usage": "we have a new case",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "harbor",
+        "term": "harbor",
+        "meaning": "Port district",
+        "usage": "the harbor at night",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "river_gag",
+        "term": "river habit",
+        "meaning": "Running gag of a detective drifting down rivers",
+        "usage": "he's in the river again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "special",
+        "term": "special division",
+        "meaning": "Government gift office",
+        "usage": "the special division is watching",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tea",
+        "term": "cafe downstairs",
+        "meaning": "Cafe under the agency",
+        "usage": "meet at the cafe downstairs",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "yokohama",
+        "term": "Yokohama",
+        "meaning": "Port city setting",
+        "usage": "the streets of Yokohama",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Stylish, sharp lines with long coats.",
+    "shading": "Moody city tones with bright gift effects.",
+    "lighting": "Harbor lights, sunset rivers, cafe lamps.",
+    "atmosphere": "Port city where gifted detectives and mafia fight in style.",
+    "palette": [
+      "tiger white",
+      "mafia black",
+      "gravity red",
+      "agency gold"
+    ],
+    "composition": [
+      "detectives in a cafe",
+      "mafia on a rooftop",
+      "tiger leaping over a crate"
+    ],
+    "vfx_language": [
+      "floating text pages",
+      "gravity glow",
+      "fabric blades"
+    ],
+    "signature_shapes": [
+      "bandages",
+      "long coat",
+      "tiger"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "An aura of glowing text shows a gift activating.",
+    "hero_power_colors": [
+      "white",
+      "gold",
+      "green",
+      "red",
+      "black"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "cool",
+      "warm",
+      "gloomy"
+    ],
+    "backdrops": [
+      "harbor",
+      "city",
+      "alley",
+      "houses"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "wood",
+      "tile"
+    ],
+    "walls": [
+      "navy",
+      "brown",
+      "gray",
+      "cream"
+    ],
+    "cast_style": "slash",
+    "power_style": "ring",
+    "camera_bias": [
+      "two",
+      "low",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "thin boy with uneven hair",
+      "tall man in a tan coat and bandages",
+      "short man with a hat and choker"
+    ],
+    "wardrobe": [
+      {
+        "id": "coat",
+        "who": "Detectives",
+        "description": "Long tan coat, vest and bolo tie",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "mafia_w",
+        "who": "Mafia",
+        "description": "Black coat, suit and gloves",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "casual",
+        "who": "New recruits",
+        "description": "White shirt, suspenders and boots",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "guild_w",
+        "who": "Guild",
+        "description": "Luxury suits and gold jewelry",
+        "renderer_outfit": "satchel",
+        "target_outfit": "noble_coat"
+      }
+    ],
+    "hair_face": [
+      "uneven white hair",
+      "bandaged neck",
+      "red hair under a hat"
+    ],
+    "gear": [
+      {
+        "id": "coat_g",
+        "name": "long coat",
+        "looks_like": "a coat",
+        "sculpt_hint": "long cloth"
+      },
+      {
+        "id": "hat",
+        "name": "hat",
+        "looks_like": "a fedora",
+        "sculpt_hint": "dome, brim"
+      },
+      {
+        "id": "notebook",
+        "name": "notebook",
+        "looks_like": "a notebook",
+        "sculpt_hint": "rectangle"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "agency badges",
+      "mafia pins"
+    ],
+    "oc_rules": [
+      "No orphan boy who turns into a white tiger.",
+      "No bandaged detective who nullifies gifts.",
+      "OC gifts use invented titles.",
+      "OC agencies get new names."
+    ]
+  },
+  "world": {
+    "regions": [
+      "port city",
+      "harbor district",
+      "foreign enclaves"
+    ],
+    "institutions": [
+      "detective agency",
+      "port mafia",
+      "special division"
+    ],
+    "factions": [
+      "detectives",
+      "mafia",
+      "guild"
+    ],
+    "hierarchy": [
+      "bosses",
+      "executives",
+      "agents",
+      "civilians"
+    ],
+    "everyday_life": [
+      "Detectives drink coffee at a cafe below their office every morning.",
+      "Tourists stroll the harbor promenade at sunset.",
+      "Mafia members collect protection money from shops after dark.",
+      "An orphan boy buys a cheap bowl of tea over rice for lunch.",
+      "Office workers commute past brick warehouses.",
+      "Kids buy ice cream at a seaside stand.",
+      "Police puzzle over strange cases in the old district."
+    ],
+    "environments": [
+      {
+        "id": "office",
+        "name": "Agency Office",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cluttered detective office above a cafe",
+        "architecture": "Desks, files, windows",
+        "lighting": "Warm daylight",
+        "key_objects": [
+          "desk",
+          "file",
+          "window"
+        ],
+        "landmark_hint": "a window"
+      },
+      {
+        "id": "harbor",
+        "name": "Harbor at Night",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "harbor",
+        "mood": "gloomy",
+        "visual_brief": "Harbor where the mafia rules after dark",
+        "architecture": "Containers, cranes, docks",
+        "lighting": "Harbor lights",
+        "key_objects": [
+          "container",
+          "crane",
+          "boat"
+        ],
+        "landmark_hint": "a crane"
+      },
+      {
+        "id": "cafe",
+        "name": "Cafe Downstairs",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy cafe under the agency",
+        "architecture": "Counter, booths",
+        "lighting": "Warm lamps",
+        "key_objects": [
+          "cup",
+          "counter",
+          "booth"
+        ],
+        "landmark_hint": "a booth"
+      },
+      {
+        "id": "mafia_hq",
+        "name": "Mafia Tower",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "black",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Black tower of the port mafia",
+        "architecture": "Glass, desks, view",
+        "lighting": "Cold light",
+        "key_objects": [
+          "desk",
+          "window",
+          "chair"
+        ],
+        "landmark_hint": "a big window"
+      },
+      {
+        "id": "river",
+        "name": "Riverside",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "River where a detective floats",
+        "architecture": "Banks, bridge",
+        "lighting": "Sunset",
+        "key_objects": [
+          "bridge",
+          "reed",
+          "bench"
+        ],
+        "landmark_hint": "a bridge"
+      },
+      {
+        "id": "warehouse",
+        "name": "Warehouse",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Warehouse where a tiger is hunted",
+        "architecture": "Crates, beams",
+        "lighting": "Moonlight",
+        "key_objects": [
+          "crate",
+          "beam",
+          "door"
+        ],
+        "landmark_hint": "a crate"
+      },
+      {
+        "id": "airship",
+        "name": "Guild Airship",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Luxurious flying ship of a guild",
+        "architecture": "Lounge, deck",
+        "lighting": "Golden light",
+        "key_objects": [
+          "sofa",
+          "window",
+          "rail"
+        ],
+        "landmark_hint": "a sofa"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Stylish, funny supernatural detective story in a port city.",
+    "stakes": "Protecting the city and finding a place to belong.",
+    "humor": "Office comedy and quirky detectives.",
+    "pacing": "Cases and gang wars building to city-wide battles.",
+    "themes": [
+      "belonging",
+      "redemption",
+      "finding purpose"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "An orphan's gift matters.",
+      "world_hook": "In this town, a kicked-out orphan turns into a tiger at night."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Detectives and mafia team up.",
+      "world_hook": "In this town, the detectives and the mafia must work together."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Hiding a gift.",
+      "world_hook": "In this town, a quiet girl's phone controls a deadly gift."
+    }
+  ],
+  "threats": [
+    {
+      "id": "mafia_threat",
+      "kind": "mafia assassin",
+      "signature": "A mafia member with a devouring coat hunts the tiger boy for a bounty.",
+      "beats_normal_powers_by": "His fabric blades cut through almost anything.",
+      "counter_hint": "Teamwork and a nullifying touch."
+    },
+    {
+      "id": "guild_threat",
+      "kind": "foreign guild",
+      "signature": "A rich guild tries to buy the city and crush the agency.",
+      "beats_normal_powers_by": "Money and many gifted soldiers.",
+      "counter_hint": "Alliance with the mafia."
+    },
+    {
+      "id": "mastermind",
+      "kind": "criminal mastermind",
+      "signature": "A demon-like genius plans a city-wide plague.",
+      "beats_normal_powers_by": "He's always a step ahead.",
+      "counter_hint": "Deduction and trusted allies."
+    },
+    {
+      "id": "bomb",
+      "kind": "bomb threat",
+      "signature": "A bomber holds hostages in a building.",
+      "beats_normal_powers_by": "Time is short.",
+      "counter_hint": "Calm negotiation."
+    },
+    {
+      "id": "past",
+      "kind": "dark past",
+      "signature": "A detective's mafia past returns.",
+      "beats_normal_powers_by": "Old enemies know his secrets.",
+      "counter_hint": "Facing it with friends."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "One gift per person.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No suicide depiction.",
+      "No canon gift names."
+    ],
+    "canon_characters": [
+      "Atsushi Nakajima",
+      "Osamu Dazai",
+      "Doppo Kunikida",
+      "Ranpo Edogawa",
+      "Chuuya Nakahara",
+      "Ryunosuke Akutagawa",
+      "Kyouka Izumi",
+      "Yukichi Fukuzawa",
+      "Ougai Mori",
+      "Akiko Yosano",
+      "Junichiro Tanizaki",
+      "Kenji Miyazawa",
+      "Fyodor Dostoevsky",
+      "Francis Scott Key Fitzgerald",
+      "Ichiyo Higuchi",
+      "Edgar Allan Poe"
+    ],
+    "signature_moves": [
+      "No Longer Human",
+      "Rashomon",
+      "Beast Beneath the Moonlight",
+      "For the Tainted Sorrow",
+      "Armed Detective Agency",
+      "Port Mafia"
+    ],
+    "signature_combos": [
+      "An orphan tiger boy and a bandaged detective",
+      "A gravity user with a hat"
+    ],
+    "famous_lines": [
+      "Atsushi Nakajima the tiger"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
+    "content_limits": [
+      "No gore.",
+      "No suicide depiction."
+    ]
+  }
+}

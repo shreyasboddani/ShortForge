@@ -1,0 +1,729 @@
+{
+  "id": "kill_la_kill",
+  "title": "Kill la Kill",
+  "aliases": [
+    "Kiru ra Kiru",
+    "KLK"
+  ],
+  "subgenres": [
+    "shonen",
+    "magical_girl"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Kill la Kill anime",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against an episode. Verify names, uniform ranks and rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Living fiber uniforms, star ranks and a scissor blade",
+    "system_kind": "technology",
+    "source": "Alien life fibers woven into clothing give the wearer superhuman power; an elite academy rules a city by handing out star-ranked uniforms, while a rebel girl wears a living sailor uniform that talks.",
+    "acquisition": "Students earn star uniforms by rank; a rare living uniform bonds with its wearer through blood.",
+    "awakening_age": null,
+    "visible_signature": "A schoolgirl's sailor uniform transforming into battle armor with red fibers glowing as she swings a giant half-scissor blade.",
+    "categories": [
+      {
+        "id": "living",
+        "name": "Living uniform",
+        "description": "A talking sailor uniform made entirely of life fibers that bonds with one wearer.",
+        "everyday_use": "A girl argues with her uniform about whether to eat breakfast.",
+        "combat_use": "Transforming into battle armor and absorbing fibers from defeated enemies.",
+        "visual": "A red-and-black uniform with an eye on the collar glowing.",
+        "color": "red",
+        "counters": [
+          "star"
+        ]
+      },
+      {
+        "id": "star",
+        "name": "Star uniform",
+        "description": "Academy uniforms ranked one to three stars, giving power by rank.",
+        "everyday_use": "Club captains wear star uniforms to class and bully lower students.",
+        "combat_use": "Specialized powers for each club, from boxing to tennis.",
+        "visual": "Uniforms bulking up into mecha-like armor.",
+        "color": "gold",
+        "counters": [
+          "scissor"
+        ]
+      },
+      {
+        "id": "scissor",
+        "name": "Scissor blade",
+        "description": "A giant half of a pair of scissors that cuts life fibers apart.",
+        "everyday_use": "A transfer student carries a red guitar case everywhere.",
+        "combat_use": "Cutting threads to strip enemies' uniforms of power.",
+        "visual": "A giant red blade shaped like half of scissors.",
+        "color": "white",
+        "counters": [
+          "star"
+        ]
+      },
+      {
+        "id": "elite",
+        "name": "Elite four",
+        "description": "The academy's top four students with three-star uniforms.",
+        "everyday_use": "A huge disciplinary chair shouts at late students.",
+        "combat_use": "Shields, kendo, music and data each tuned to a uniform.",
+        "visual": "Four students posing in towering armored uniforms.",
+        "color": "blue",
+        "counters": [
+          "living"
+        ]
+      },
+      {
+        "id": "rebel",
+        "name": "Rebel group",
+        "description": "An underground group fighting life fibers with special weapons.",
+        "everyday_use": "A teacher secretly runs a rebel group in his spare time.",
+        "combat_use": "Anti-fiber weapons and guerrilla attacks.",
+        "visual": "Rebels with fiber-shredding gear.",
+        "color": "green",
+        "counters": [
+          "elite"
+        ]
+      },
+      {
+        "id": "fiber",
+        "name": "Life fiber beings",
+        "description": "Beings made of life fibers who want to cover the world.",
+        "everyday_use": "A fashion company sells clothes to the whole world.",
+        "combat_use": "Fibers that control people and regenerate.",
+        "visual": "Rainbow glowing threads wrapping around everything.",
+        "color": "violet",
+        "counters": [
+          "rebel"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "no_star",
+        "label": "No-star",
+        "meaning": "Poor students.",
+        "order": 0
+      },
+      {
+        "id": "one_star",
+        "label": "One-star",
+        "meaning": "Basic uniform.",
+        "order": 1
+      },
+      {
+        "id": "two_star",
+        "label": "Two-star",
+        "meaning": "Club captain.",
+        "order": 2
+      },
+      {
+        "id": "three_star",
+        "label": "Three-star",
+        "meaning": "Elite four.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Living uniforms drink their wearer's blood to activate.",
+      "Wearing too many life fibers can overwhelm the wearer.",
+      "Losing fibers strips power and clothes.",
+      "The academy controls food and homes based on rank."
+    ],
+    "combat_logic": [
+      "Cut the fibers, not the person.",
+      "Embrace the uniform to unlock its full power.",
+      "Rank matters, but guts can beat rank.",
+      "Absorb fibers from defeated foes to grow stronger."
+    ],
+    "naming_pattern": "Uniforms are named after weapons or ideals; clubs name their uniforms after sports. Never canon names.",
+    "rules": [
+      {
+        "id": "fibers",
+        "text": "Life fibers are alien threads that give clothes power and want to cover humanity.",
+        "kind": "hard"
+      },
+      {
+        "id": "ranks",
+        "text": "The academy hands out uniforms ranked by stars, and rank decides your life in the city.",
+        "kind": "hard"
+      },
+      {
+        "id": "living_rule",
+        "text": "A living uniform activates when its wearer gives it blood.",
+        "kind": "hard"
+      },
+      {
+        "id": "scissor_rule",
+        "text": "Scissor blades cut life fibers and strip power from uniforms.",
+        "kind": "hard"
+      },
+      {
+        "id": "city",
+        "text": "The city is built in rings around the academy, with the poor on the outside.",
+        "kind": "hard"
+      },
+      {
+        "id": "absorb",
+        "text": "A living uniform can absorb fibers from defeated foes.",
+        "kind": "hard"
+      },
+      {
+        "id": "fashion",
+        "text": "A powerful fashion company spreads life fibers worldwide.",
+        "kind": "hard"
+      },
+      {
+        "id": "embrace",
+        "text": "Wearers must accept their uniform to fight at full power.",
+        "kind": "hard"
+      },
+      {
+        "id": "over_top",
+        "text": "Everything is loud, dramatic and over the top.",
+        "kind": "soft"
+      },
+      {
+        "id": "family",
+        "text": "A loud, poor family supports the hero.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "fiber_t",
+        "term": "life fiber",
+        "meaning": "Alien thread giving clothes power",
+        "usage": "that uniform is full of life fibers",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "star_t",
+        "term": "star uniform",
+        "meaning": "Ranked academy uniform",
+        "usage": "he earned a two-star uniform",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "living_t",
+        "term": "living uniform",
+        "meaning": "Talking uniform of pure fibers",
+        "usage": "my living uniform is hungry",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "scissor_t",
+        "term": "scissor blade",
+        "meaning": "Weapon that cuts fibers",
+        "usage": "swing the scissor blade",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "elite_t",
+        "term": "elite four",
+        "meaning": "Top four students",
+        "usage": "the elite four are waiting",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "no_star_t",
+        "term": "no-star",
+        "meaning": "Lowest-rank student",
+        "usage": "he's just a no-star",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "transform",
+        "term": "transformation",
+        "meaning": "Uniform turning into armor",
+        "usage": "transformation complete",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "student_council",
+        "term": "student council",
+        "meaning": "Rulers of the academy",
+        "usage": "the student council decides everything",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "club",
+        "term": "club",
+        "meaning": "Group with special uniforms",
+        "usage": "the boxing club challenges you",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "slum_t",
+        "term": "slums",
+        "meaning": "Poor outer ring of the city",
+        "usage": "we live in the slums",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "blood",
+        "term": "blood activation",
+        "meaning": "Feeding blood to a uniform",
+        "usage": "give it blood to activate",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "absorb_t",
+        "term": "absorb",
+        "meaning": "Taking fibers from a foe",
+        "usage": "absorb their fibers",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fashion_t",
+        "term": "fashion empire",
+        "meaning": "Company spreading fibers",
+        "usage": "the fashion empire is coming",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rebel_t",
+        "term": "rebel group",
+        "meaning": "Underground anti-fiber group",
+        "usage": "the rebel group has a base",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "croquette",
+        "term": "mystery croquette",
+        "meaning": "Family's suspicious food",
+        "usage": "try my mystery croquette",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "honnouji_t",
+        "term": "Honnouji",
+        "meaning": "Name of the academy",
+        "usage": "Honnouji Academy rules here",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Bold, chunky lines with wild exaggeration.",
+    "shading": "Flat, saturated colors.",
+    "lighting": "Dramatic spotlights, sunsets and glowing fibers.",
+    "atmosphere": "Over-the-top city ruled by a school where clothes are weapons.",
+    "palette": [
+      "uniform red",
+      "star gold",
+      "fiber violet",
+      "sky blue"
+    ],
+    "composition": [
+      "girl with scissor blade pose",
+      "elite four lineup",
+      "academy towering over city"
+    ],
+    "vfx_language": [
+      "glowing fibers",
+      "giant text cards",
+      "speed lines"
+    ],
+    "signature_shapes": [
+      "scissor blade",
+      "sailor collar",
+      "star badge"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Big labels show names and ranks in dramatic text.",
+    "hero_power_colors": [
+      "red",
+      "gold",
+      "white",
+      "blue",
+      "green"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "neon",
+      "warm",
+      "pastel"
+    ],
+    "backdrops": [
+      "city",
+      "schoolyard",
+      "houses",
+      "plaza"
+    ],
+    "floors": [
+      "tile",
+      "street",
+      "concrete",
+      "stone"
+    ],
+    "walls": [
+      "red",
+      "white",
+      "gold",
+      "navy"
+    ],
+    "cast_style": "slash",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "girl with a red streak and a giant blade",
+      "tall student council president with a sword",
+      "bubbly girl with a bob"
+    ],
+    "wardrobe": [
+      {
+        "id": "sailor",
+        "who": "Hero",
+        "description": "Black sailor uniform with red trim and collar",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "council",
+        "who": "Student council",
+        "description": "White council uniform with gold accents",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "student",
+        "who": "Students",
+        "description": "Plain school uniform with a star badge",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "family",
+        "who": "Poor families",
+        "description": "Patched clothes and worn-out sandals",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "red streak",
+      "thick eyebrows",
+      "bob cut"
+    ],
+    "gear": [
+      {
+        "id": "blade",
+        "name": "scissor blade",
+        "looks_like": "half scissors",
+        "sculpt_hint": "long blade"
+      },
+      {
+        "id": "sword",
+        "name": "katana",
+        "looks_like": "a katana",
+        "sculpt_hint": "curved blade"
+      },
+      {
+        "id": "case",
+        "name": "guitar case",
+        "looks_like": "a case",
+        "sculpt_hint": "box"
+      }
+    ],
+    "species_traits": [
+      "life fiber beings regenerate"
+    ],
+    "faction_marks": [
+      "star badges"
+    ],
+    "oc_rules": [
+      "No girl with half a scissor blade and a talking sailor uniform.",
+      "No towering student council president.",
+      "OC uniforms get new names.",
+      "OC academies are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "academy city",
+      "slums",
+      "fashion empire"
+    ],
+    "institutions": [
+      "academy",
+      "student council",
+      "fashion company"
+    ],
+    "factions": [
+      "academy",
+      "rebels",
+      "fiber beings"
+    ],
+    "hierarchy": [
+      "president",
+      "elite four",
+      "club captains",
+      "students"
+    ],
+    "everyday_life": [
+      "Students line up for strict inspections at the academy gates.",
+      "Poor families share mystery croquettes in a tiny slum house.",
+      "Clubs battle each other for points and better uniforms.",
+      "Shop owners bow when student council members walk by.",
+      "Kids play kickball in the narrow slum streets.",
+      "A family runs a back-alley clinic for anyone who can't pay.",
+      "Students sprint uphill to avoid being late for morning bell."
+    ],
+    "environments": [
+      {
+        "id": "academy",
+        "name": "Academy",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Giant academy towering over the city like a fortress",
+        "architecture": "Towers, a huge gate and banners",
+        "lighting": "Dramatic sunlight from above",
+        "key_objects": [
+          "gate",
+          "tower",
+          "flag"
+        ],
+        "landmark_hint": "a gate"
+      },
+      {
+        "id": "slum",
+        "name": "Slums",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "brown",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Poor outer ring of the city where no-stars live",
+        "architecture": "Shacks, narrow alleys and signs",
+        "lighting": "Warm late-afternoon light",
+        "key_objects": [
+          "shack",
+          "sign",
+          "bike"
+        ],
+        "landmark_hint": "a shack"
+      },
+      {
+        "id": "home",
+        "name": "Family Home",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Tiny home of a loud, loving family",
+        "architecture": "Low table, beds and a small TV",
+        "lighting": "Warm lamp light",
+        "key_objects": [
+          "table",
+          "plate",
+          "tv"
+        ],
+        "landmark_hint": "a table"
+      },
+      {
+        "id": "arena",
+        "name": "Battle Arena",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Arena built for uniform battles and duels",
+        "architecture": "Stands, a stage and floodlights",
+        "lighting": "Bright spotlights",
+        "key_objects": [
+          "stage",
+          "stand",
+          "light"
+        ],
+        "landmark_hint": "a stage"
+      },
+      {
+        "id": "council_room",
+        "name": "Council Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Student council's throne room high in the tower",
+        "architecture": "Throne, tall windows and banners",
+        "lighting": "Bright white light",
+        "key_objects": [
+          "throne",
+          "window",
+          "banner"
+        ],
+        "landmark_hint": "a throne"
+      },
+      {
+        "id": "base",
+        "name": "Rebel Base",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Hidden rebel base under the city",
+        "architecture": "Machines, crates and a hangar",
+        "lighting": "Dim work lights",
+        "key_objects": [
+          "machine",
+          "crate",
+          "console"
+        ],
+        "landmark_hint": "a console"
+      },
+      {
+        "id": "ship",
+        "name": "Fashion Airship",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "purple",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Airship of the fashion empire",
+        "architecture": "Runway, mirrors and halls",
+        "lighting": "Rainbow fashion lights",
+        "key_objects": [
+          "runway",
+          "mirror",
+          "chandelier"
+        ],
+        "landmark_hint": "a runway"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Loud, hyper-stylized action comedy about clothes, power and rebellion.",
+    "stakes": "Avenging a father and saving humanity from fibers.",
+    "humor": "Absurd speeches and family chaos.",
+    "pacing": "Fast escalation to ridiculous battles.",
+    "themes": [
+      "freedom",
+      "identity",
+      "family"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "tournament_upset",
+      "fit": "A transfer student beats every club.",
+      "world_hook": "In this town, a school rules the city by handing out powerful uniforms."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Rival girls team up.",
+      "world_hook": "In this town, the student council president is the hero's rival."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "A talking uniform.",
+      "world_hook": "In this town, a girl finds a uniform that talks."
+    }
+  ],
+  "threats": [
+    {
+      "id": "council",
+      "kind": "student council elite",
+      "signature": "Four elite students in three-star uniforms block every path to the president's tower.",
+      "beats_normal_powers_by": "Their uniforms are tuned to their skills and fully mastered.",
+      "counter_hint": "Fully accepting the living uniform and refusing to back down."
+    },
+    {
+      "id": "fashion",
+      "kind": "fashion empire",
+      "signature": "A glamorous fashion company plans to dress the whole world in living fibers.",
+      "beats_normal_powers_by": "It has global reach and fiber-made soldiers.",
+      "counter_hint": "Rebels and rivals joining forces to cut the fibers."
+    },
+    {
+      "id": "club_t",
+      "kind": "club captain",
+      "signature": "A sports club captain challenges the hero with a two-star uniform.",
+      "beats_normal_powers_by": "A specialized uniform built for one style of fight.",
+      "counter_hint": "Reading the uniform's design and cutting its key threads."
+    },
+    {
+      "id": "fiber_t",
+      "kind": "fiber monster",
+      "signature": "Loose life fibers take over crowds and make them obey.",
+      "beats_normal_powers_by": "The fibers regenerate and spread quickly.",
+      "counter_hint": "Cutting the source threads with the scissor blade."
+    },
+    {
+      "id": "family_t",
+      "kind": "family in danger",
+      "signature": "The hero's loud adopted family is targeted to make her surrender.",
+      "beats_normal_powers_by": "She can't fight while they're hostages.",
+      "counter_hint": "Friends sneaking them out while she fights."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Fibers give clothes power.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No fan service.",
+      "No canon uniform names."
+    ],
+    "canon_characters": [
+      "Ryuko Matoi",
+      "Satsuki Kiryuin",
+      "Mako Mankanshoku",
+      "Senketsu",
+      "Junketsu",
+      "Ragyo Kiryuin",
+      "Nui Harime",
+      "Ira Gamagori",
+      "Uzu Sanageyama",
+      "Houka Inumuta",
+      "Nonon Jakuzure",
+      "Aikuro Mikisugi",
+      "Tsumugu Kinagase",
+      "Isshin Matoi",
+      "Barazo Mankanshoku",
+      "Soroi Mitsuzo"
+    ],
+    "signature_moves": [
+      "Scissor Blade",
+      "Life Fibers",
+      "Goku Uniform",
+      "Honnouji Academy",
+      "Elite Four",
+      "Kamui Senketsu"
+    ],
+    "signature_combos": [
+      "A girl with a scissor blade and a talking sailor uniform",
+      "A towering student council president with a katana"
+    ],
+    "famous_lines": [
+      "Ryuko Matoi scissor blade"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid twist reveals.",
+    "content_limits": [
+      "No gore.",
+      "No fan service."
+    ]
+  }
+}

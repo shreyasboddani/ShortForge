@@ -1,0 +1,728 @@
+{
+  "id": "dorohedoro",
+  "title": "Dorohedoro",
+  "aliases": [
+    "Dorohedoro"
+  ],
+  "subgenres": [
+    "seinen",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Dorohedoro manga, early volumes",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and magic rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Sorcerer smoke, magic types and devil contracts",
+    "system_kind": "supernatural",
+    "source": "Sorcerers breathe out black smoke from their fingertips, each with one personal magic type; they travel through doors to a grimy human city and practice spells on its people.",
+    "acquisition": "Sorcerers are born with smoke organs; a few humans gain smoke through devil deals or odd experiments.",
+    "awakening_age": null,
+    "visible_signature": "Black smoke curling from a masked sorcerer's fingers, turning a person into a mushroom or a lizard in a puff.",
+    "categories": [
+      {
+        "id": "lizard",
+        "name": "Cursed lizard man",
+        "description": "A man with a reptile head who is immune to magic and wants his face back.",
+        "everyday_use": "A lizard-headed man eats gyoza with his friend in a tiny restaurant.",
+        "combat_use": "Biting sorcerers' heads to find the one who cursed him.",
+        "visual": "A big lizard head on a human body in a rough jacket.",
+        "color": "green",
+        "counters": [
+          "cleaner"
+        ]
+      },
+      {
+        "id": "cleaner",
+        "name": "Cleaner sorcerer",
+        "description": "Enforcers for a mafia-like sorcerer boss, killing or transforming enemies.",
+        "everyday_use": "Two partners in heart-shaped masks go shopping in the sorcerer world.",
+        "combat_use": "Disassembling magic and brutal hammer strikes.",
+        "visual": "A man in a heart mask swinging a big hammer.",
+        "color": "red",
+        "counters": [
+          "mushroom"
+        ]
+      },
+      {
+        "id": "mushroom",
+        "name": "Mushroom magic",
+        "description": "Smoke that turns people into mushrooms, used by a fashionable boss.",
+        "everyday_use": "A sorcerer boss gives mushroom-themed suits to his family.",
+        "combat_use": "Transforming crowds into mushrooms with a breath.",
+        "visual": "A man in a sharp suit with mushroom smoke.",
+        "color": "orange",
+        "counters": [
+          "lizard"
+        ]
+      },
+      {
+        "id": "healer",
+        "name": "Healing magic",
+        "description": "Rare magic that repairs anything, even the dead.",
+        "everyday_use": "A big woman with a sweet tooth mends torn clothes with smoke.",
+        "combat_use": "Fixing broken bodies mid-battle.",
+        "visual": "White smoke stitching wounds.",
+        "color": "white",
+        "counters": [
+          "cleaner"
+        ]
+      },
+      {
+        "id": "time",
+        "name": "Time magic",
+        "description": "Very rare magic that rewinds time briefly.",
+        "everyday_use": "A gyoza restaurant owner hides her smoke from everyone.",
+        "combat_use": "Turning back moments to change outcomes.",
+        "visual": "Smoke spinning like a clock.",
+        "color": "gold",
+        "counters": [
+          "mushroom"
+        ]
+      },
+      {
+        "id": "devil",
+        "name": "Devil",
+        "description": "Bizarre devils who rule sorcerers and grant power for fun.",
+        "everyday_use": "A devil throws a party with a giant cake.",
+        "combat_use": "Overwhelming power and wild transformations.",
+        "visual": "A horned giant with a strange smile.",
+        "color": "violet",
+        "counters": [
+          "healer"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "human",
+        "label": "Human",
+        "meaning": "No smoke.",
+        "order": 0
+      },
+      {
+        "id": "weak",
+        "label": "Weak sorcerer",
+        "meaning": "Little smoke.",
+        "order": 1
+      },
+      {
+        "id": "strong",
+        "label": "Strong sorcerer",
+        "meaning": "Lots of smoke.",
+        "order": 2
+      },
+      {
+        "id": "devil_t",
+        "label": "Devil",
+        "meaning": "Above sorcerers.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Smoke runs out during big fights and needs rest to refill.",
+      "Each sorcerer has only one magic type for life.",
+      "Doors between worlds are rare and only special sorcerers draw them.",
+      "Deals with devils are fun for them and dangerous for you."
+    ],
+    "combat_logic": [
+      "Find out what a sorcerer's smoke does before closing in.",
+      "Magic immunity beats any spell at close range.",
+      "Partners cover each other's weaknesses in every fight.",
+      "Break the mask to expose and rattle the user."
+    ],
+    "naming_pattern": "Sorcerers have short odd names; groups are named after bosses. Never canon names.",
+    "rules": [
+      {
+        "id": "smoke",
+        "text": "Sorcerers breathe black smoke from their fingers, and each has one magic type.",
+        "kind": "hard"
+      },
+      {
+        "id": "doors",
+        "text": "Sorcerers travel to the human city through doors drawn by rare door-makers.",
+        "kind": "hard"
+      },
+      {
+        "id": "hole",
+        "text": "The human city is a grimy slum where sorcerers practice spells on people.",
+        "kind": "hard"
+      },
+      {
+        "id": "masks",
+        "text": "Sorcerers wear masks whenever they visit the human city.",
+        "kind": "hard"
+      },
+      {
+        "id": "devils",
+        "text": "Devils rule above sorcerers and treat them like toys.",
+        "kind": "hard"
+      },
+      {
+        "id": "immunity",
+        "text": "A few people are naturally immune to all magic smoke.",
+        "kind": "hard"
+      },
+      {
+        "id": "tests",
+        "text": "Becoming a devil requires passing bizarre and dangerous tests.",
+        "kind": "hard"
+      },
+      {
+        "id": "bosses",
+        "text": "Sorcerer bosses run gang-like families with loyal enforcers.",
+        "kind": "hard"
+      },
+      {
+        "id": "food",
+        "text": "Shared meals like gyoza dinners are central to every arc.",
+        "kind": "soft"
+      },
+      {
+        "id": "absurd",
+        "text": "Gross, absurd humor mixes freely with violence and kindness.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "smoke_t",
+        "term": "smoke",
+        "meaning": "Black magic breathed out by sorcerers",
+        "usage": "his smoke turns people into frogs",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sorcerer_t",
+        "term": "sorcerer",
+        "meaning": "Magic user from the other world",
+        "usage": "a sorcerer cursed him years ago",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "door",
+        "term": "door",
+        "meaning": "Portal drawn between the two worlds",
+        "usage": "draw a door home before dawn",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mask_t",
+        "term": "mask",
+        "meaning": "Face cover sorcerers wear in the slum",
+        "usage": "take off your mask and show me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cleaner_t",
+        "term": "cleaner",
+        "meaning": "Enforcer working for a sorcerer boss",
+        "usage": "the cleaners are here for you",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "devil_term",
+        "term": "devil",
+        "meaning": "Powerful being ruling over sorcerers",
+        "usage": "the devil wants a party tonight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "curse",
+        "term": "curse",
+        "meaning": "Magic that changes someone's body",
+        "usage": "I'll find who cursed my face",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gyoza",
+        "term": "gyoza",
+        "meaning": "Dumplings served at a tiny restaurant",
+        "usage": "gyoza again tonight, my treat",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tube",
+        "term": "smoke tube",
+        "meaning": "Bottle holding captured smoke",
+        "usage": "buy a smoke tube on the black market",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "boss",
+        "term": "boss",
+        "meaning": "Head of a sorcerer gang family",
+        "usage": "the boss wants you in his office",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "slum",
+        "term": "slum city",
+        "meaning": "Grimy human city sorcerers visit",
+        "usage": "welcome to the slum city",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "immune",
+        "term": "immune",
+        "meaning": "Unaffected by any magic smoke",
+        "usage": "he's immune to smoke, bite him",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "partner",
+        "term": "partner",
+        "meaning": "Cleaner's trusted fighting partner",
+        "usage": "my partner wears a heart mask",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hospital",
+        "term": "clinic",
+        "meaning": "Back-alley clinic for cursed people",
+        "usage": "go to the clinic and get patched",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tests",
+        "term": "devil exam",
+        "meaning": "Test sorcerers take to become devils",
+        "usage": "he passed the devil exam somehow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hole",
+        "term": "Hole",
+        "meaning": "Name of the human city",
+        "usage": "back to Hole",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Gritty, scratchy lines with heavy detail.",
+    "shading": "Dirty, grimy tones.",
+    "lighting": "Dim slums, neon sorcerer world.",
+    "atmosphere": "Bizarre grimy city where sorcerers experiment on humans.",
+    "palette": [
+      "smoke black",
+      "lizard green",
+      "mask red",
+      "neon orange"
+    ],
+    "composition": [
+      "lizard man biting a head",
+      "masked sorcerers",
+      "gyoza restaurant"
+    ],
+    "vfx_language": [
+      "black smoke",
+      "puff transformations",
+      "door portals"
+    ],
+    "signature_shapes": [
+      "mask",
+      "lizard head",
+      "door"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Black smoke aura shows a sorcerer's magic.",
+    "hero_power_colors": [
+      "green",
+      "red",
+      "orange",
+      "white",
+      "gold"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "gloomy",
+      "neon",
+      "warm"
+    ],
+    "backdrops": [
+      "alley",
+      "city",
+      "ruins",
+      "neon"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "dirt",
+      "tile"
+    ],
+    "walls": [
+      "gray",
+      "brown",
+      "black",
+      "red"
+    ],
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "low",
+      "two",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "man with a lizard head",
+      "woman in an apron",
+      "man in a heart mask"
+    ],
+    "wardrobe": [
+      {
+        "id": "street",
+        "who": "Humans",
+        "description": "Rough jackets, work boots and gloves",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "suit",
+        "who": "Sorcerers",
+        "description": "Sharp tailored suits and creepy masks",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "apron",
+        "who": "Cooks",
+        "description": "Stained apron over casual work clothes",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "cleaner_w",
+        "who": "Cleaners",
+        "description": "Heart masks and heavy boiler suits",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
+      }
+    ],
+    "hair_face": [
+      "lizard head",
+      "masks",
+      "scars"
+    ],
+    "gear": [
+      {
+        "id": "hammer",
+        "name": "hammer",
+        "looks_like": "a big hammer",
+        "sculpt_hint": "block, handle"
+      },
+      {
+        "id": "mask_g",
+        "name": "mask",
+        "looks_like": "a mask",
+        "sculpt_hint": "oval"
+      },
+      {
+        "id": "knife",
+        "name": "knife",
+        "looks_like": "a knife",
+        "sculpt_hint": "blade"
+      }
+    ],
+    "species_traits": [
+      "sorcerers have smoke organs"
+    ],
+    "faction_marks": [
+      "masks",
+      "boss crests"
+    ],
+    "oc_rules": [
+      "No lizard-headed man searching for his face.",
+      "No gyoza restaurant cook partner.",
+      "OC sorcerers are new.",
+      "OC cities are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "human slum",
+      "sorcerer world",
+      "hell"
+    ],
+    "institutions": [
+      "sorcerer families",
+      "clinic",
+      "restaurant"
+    ],
+    "factions": [
+      "humans",
+      "sorcerers",
+      "devils"
+    ],
+    "hierarchy": [
+      "devils",
+      "bosses",
+      "sorcerers",
+      "humans"
+    ],
+    "everyday_life": [
+      "Humans eat gyoza at a small restaurant after a long day.",
+      "Sorcerers shop in a bright market full of strange goods.",
+      "A doctor treats cursed patients in a cramped clinic.",
+      "Cleaners take their odd pets for walks in the sorcerer city.",
+      "Kids play ball in the grimy streets of the slum.",
+      "Families of sorcerers gather for dinner in a mushroom mansion.",
+      "Sorcerers throw wild parties with cakes taller than houses."
+    ],
+    "environments": [
+      {
+        "id": "restaurant",
+        "name": "Gyoza Restaurant",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Tiny gyoza restaurant where friends eat after fights",
+        "architecture": "Counter, kitchen and stools",
+        "lighting": "Warm hanging lamps",
+        "key_objects": [
+          "counter",
+          "pan",
+          "plate"
+        ],
+        "landmark_hint": "a counter"
+      },
+      {
+        "id": "slum",
+        "name": "Slum Streets",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "alley",
+        "mood": "gloomy",
+        "visual_brief": "Grimy slum streets of the human city",
+        "architecture": "Ruins, alleys and rusted pipes",
+        "lighting": "Dim, smoky light",
+        "key_objects": [
+          "trash",
+          "pipe",
+          "sign"
+        ],
+        "landmark_hint": "a pipe"
+      },
+      {
+        "id": "mansion",
+        "name": "Mushroom Mansion",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "orange",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Mushroom-themed mansion of a sorcerer boss",
+        "architecture": "Grand halls and a dining room",
+        "lighting": "Warm chandelier glow",
+        "key_objects": [
+          "table",
+          "door",
+          "chandelier"
+        ],
+        "landmark_hint": "a table"
+      },
+      {
+        "id": "sorcerer_city",
+        "name": "Sorcerer City",
+        "kind": "exterior",
+        "floor": "tile",
+        "walls": "black",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Bright, busy city where sorcerers shop",
+        "architecture": "Twisting towers and shops",
+        "lighting": "Colorful neon light",
+        "key_objects": [
+          "shop",
+          "sign",
+          "door"
+        ],
+        "landmark_hint": "a shop"
+      },
+      {
+        "id": "clinic",
+        "name": "Clinic",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Back-alley clinic treating cursed humans",
+        "architecture": "Beds, tools and cabinets",
+        "lighting": "Flickering fluorescent",
+        "key_objects": [
+          "bed",
+          "tool",
+          "cabinet"
+        ],
+        "landmark_hint": "a bed"
+      },
+      {
+        "id": "hell",
+        "name": "Hell",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "purple",
+        "backdrop": "canyon",
+        "mood": "gloomy",
+        "visual_brief": "Strange red hell where devils play",
+        "architecture": "Rocks, caves and bones",
+        "lighting": "Red glow from below",
+        "key_objects": [
+          "rock",
+          "cave",
+          "skull"
+        ],
+        "landmark_hint": "a skull"
+      },
+      {
+        "id": "sewer",
+        "name": "Sewer",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Dripping sewer tunnels under the slum",
+        "architecture": "Pipes, ladders and dark water",
+        "lighting": "Near darkness",
+        "key_objects": [
+          "pipe",
+          "water",
+          "ladder"
+        ],
+        "landmark_hint": "a ladder"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Grimy, absurd dark fantasy mixing gore-free violence with food and friendship.",
+    "stakes": "Finding the hero's true face and surviving sorcerer gangs.",
+    "humor": "Absurd gags and friendly villains.",
+    "pacing": "Wild, unpredictable arcs.",
+    "themes": [
+      "identity",
+      "friendship",
+      "chaos"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "monster_hunt",
+      "fit": "Hunting the cursing sorcerer.",
+      "world_hook": "In this town, a lizard-headed man bites sorcerers to find who cursed him."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Enemies dine together.",
+      "world_hook": "In this town, enemies eat gyoza at the same counter."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "A hidden time magic.",
+      "world_hook": "In this town, the cook can turn back time."
+    }
+  ],
+  "threats": [
+    {
+      "id": "boss_t",
+      "kind": "mushroom boss",
+      "signature": "A stylish sorcerer boss turns a whole street of humans into mushrooms with one breath.",
+      "beats_normal_powers_by": "His smoke is huge and his family protects him.",
+      "counter_hint": "Magic immunity and a surprise bite at close range."
+    },
+    {
+      "id": "cleaners",
+      "kind": "masked cleaners",
+      "signature": "Two heart-masked cleaners hunt the lizard man through the slum at night.",
+      "beats_normal_powers_by": "They are brutal, skilled and never give up.",
+      "counter_hint": "Partners teaming up and using the slum's back alleys."
+    },
+    {
+      "id": "devil_threat",
+      "kind": "bored devil",
+      "signature": "A towering devil decides to play a deadly game with mortals for fun.",
+      "beats_normal_powers_by": "His power is far above any sorcerer.",
+      "counter_hint": "Keeping him amused long enough to escape."
+    },
+    {
+      "id": "zombie",
+      "kind": "zombie outbreak",
+      "signature": "Failed spells leave walking corpses shambling through the streets.",
+      "beats_normal_powers_by": "There are too many to fight one by one.",
+      "counter_hint": "Fire, barricades and a sorcerer who can undo it."
+    },
+    {
+      "id": "cross",
+      "kind": "smoke dealers",
+      "signature": "A gang sells stolen sorcerer smoke to humans, creating chaos.",
+      "beats_normal_powers_by": "Smoke makes ordinary thugs dangerous.",
+      "counter_hint": "Raiding their hideout and cutting off the supply."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Each sorcerer has one magic.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon names.",
+      "No drug glorification."
+    ],
+    "canon_characters": [
+      "Caiman the lizard-head",
+      "Nikaido",
+      "En the mushroom boss",
+      "Shin the heart-cutter",
+      "Noi",
+      "Ebisu the masked girl",
+      "Fujita",
+      "Kasukabe",
+      "Haru",
+      "Kawajiri",
+      "Risu",
+      "Chidaruma",
+      "Aikawa",
+      "Jonson the cockroach",
+      "Ai Coleman"
+    ],
+    "signature_moves": [
+      "Hungry Bug",
+      "En Family",
+      "Cross-Eyes gang",
+      "Chidaruma the devil",
+      "Kasukabe's clinic",
+      "Caiman's lizard head"
+    ],
+    "signature_combos": [
+      "A lizard-headed man and a gyoza cook",
+      "Heart-masked cleaner partners"
+    ],
+    "famous_lines": [
+      "Caiman wants his face back"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later reveals.",
+    "content_limits": [
+      "No gore.",
+      "No drug glorification."
+    ]
+  }
+}

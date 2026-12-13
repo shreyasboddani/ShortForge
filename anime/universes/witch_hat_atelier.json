@@ -1,0 +1,726 @@
+{
+  "id": "witch_hat_atelier",
+  "title": "Witch Hat Atelier",
+  "aliases": [
+    "Tongari Boushi no Atorie"
+  ],
+  "subgenres": [
+    "slice_fantasy",
+    "magical_girl"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Witch Hat Atelier manga, early volumes",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, glyph rules and factions before review."
+    }
+  ],
+  "power_system": {
+    "name": "Drawn glyphs, special ink and secret witch law",
+    "system_kind": "technique",
+    "source": "Magic is not inborn: it is drawn. Witches use enchanted ink to sketch precise glyphs, and the shapes, sigils and seals decide what happens; the secret is guarded so ordinary people never learn it.",
+    "acquisition": "Apprentices train in an atelier under a witch, learning to draw circles, sigils and seals by hand with rules set by an old pact.",
+    "awakening_age": null,
+    "visible_signature": "A pen drawing a glowing circle on paper that bursts into wind, light or water as the last line closes.",
+    "categories": [
+      {
+        "id": "glyph",
+        "name": "Glyph drawing",
+        "description": "Drawing a precise circle of sigils that produces a magic effect when completed.",
+        "everyday_use": "An apprentice draws a small water glyph to wash dishes at the atelier.",
+        "combat_use": "Flash-drawing shields, wind blasts and binding circles under pressure.",
+        "visual": "Silver ink lines glowing as a circle snaps shut.",
+        "color": "cyan",
+        "counters": [
+          "forbidden"
+        ]
+      },
+      {
+        "id": "stamp",
+        "name": "Glyph cloth",
+        "description": "Pre-drawn glyphs on cloth or shoes, ready to activate with a touch.",
+        "everyday_use": "A witch's shoes carry wind glyphs that let her float down stairs.",
+        "combat_use": "Instant spells without drawing, perfect for escapes.",
+        "visual": "Embroidered circles on boots glowing as they lift off.",
+        "color": "white",
+        "counters": [
+          "beast"
+        ]
+      },
+      {
+        "id": "teacher",
+        "name": "Atelier master",
+        "description": "A gentle witch who runs a school-house for apprentices and hides his own secrets.",
+        "everyday_use": "A witch with a pointed hat teaches three girls to draw circles at a long table.",
+        "combat_use": "Expert glyphs that bend light, water and gravity.",
+        "visual": "A tall man in a wide brimmed hat drawing in mid-air.",
+        "color": "gold",
+        "counters": [
+          "forbidden"
+        ]
+      },
+      {
+        "id": "forbidden",
+        "name": "Forbidden magic",
+        "description": "Magic drawn on living bodies, banned because of its terrible cost.",
+        "everyday_use": "People whisper about a cursed village where the law was broken.",
+        "combat_use": "Transforming people into stone or beasts.",
+        "visual": "Glyphs crawling over skin, turning it to stone.",
+        "color": "black",
+        "counters": [
+          "stamp"
+        ]
+      },
+      {
+        "id": "knights",
+        "name": "Moral knights",
+        "description": "Witches who police the law and erase memories of outsiders who learn the secret.",
+        "everyday_use": "A knight inspects an atelier's rulebook during a surprise visit.",
+        "combat_use": "Memory-erasure seals and strict enforcement.",
+        "visual": "White uniforms and seal-stamped capes.",
+        "color": "blue",
+        "counters": [
+          "glyph"
+        ]
+      },
+      {
+        "id": "beast",
+        "name": "Magic beast",
+        "description": "Creatures shaped by wild magic, sometimes dangerous, sometimes tame.",
+        "everyday_use": "A small dragon flies over the town market.",
+        "combat_use": "Wild charges, sharp claws and elemental breath.",
+        "visual": "A feathered dragon in the sky.",
+        "color": "green",
+        "counters": [
+          "teacher"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "commoner",
+        "label": "Commoner",
+        "meaning": "Unaware magic is drawn.",
+        "order": 0
+      },
+      {
+        "id": "apprentice",
+        "label": "Apprentice",
+        "meaning": "Learning in an atelier.",
+        "order": 1
+      },
+      {
+        "id": "witch",
+        "label": "Witch",
+        "meaning": "Licensed after tests.",
+        "order": 2
+      },
+      {
+        "id": "elder",
+        "label": "Elder witch",
+        "meaning": "Keeper of the pact.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "One wrong line ruins a glyph, so focus matters more than power.",
+      "Special ink is precious and runs out mid-fight.",
+      "Drawing on bodies is forbidden and punished harshly.",
+      "Outsiders who learn the secret may have their memories erased."
+    ],
+    "combat_logic": [
+      "Draw small and fast before drawing big and slow.",
+      "Prepared glyph cloth beats panicked drawing.",
+      "Combine glyphs creatively for effects no one expects.",
+      "Read the enemy's glyph shape to know what's coming."
+    ],
+    "naming_pattern": "Witches have flowing European-style names; ateliers are named after their masters. Never canon names.",
+    "rules": [
+      {
+        "id": "drawn",
+        "text": "Magic is drawn, not born: anyone with ink and training could do it, which is why it's secret.",
+        "kind": "hard"
+      },
+      {
+        "id": "pact",
+        "text": "An ancient pact keeps the secret of drawing magic from ordinary people.",
+        "kind": "hard"
+      },
+      {
+        "id": "bodies",
+        "text": "Drawing glyphs on living bodies is forbidden after old disasters.",
+        "kind": "hard"
+      },
+      {
+        "id": "ink",
+        "text": "Glyphs need special enchanted ink to take effect.",
+        "kind": "hard"
+      },
+      {
+        "id": "sigils",
+        "text": "Each sigil inside a circle changes the spell's element or direction.",
+        "kind": "hard"
+      },
+      {
+        "id": "tests",
+        "text": "Apprentices must pass tests before becoming full witches.",
+        "kind": "hard"
+      },
+      {
+        "id": "knights_rule",
+        "text": "Moral knights erase the memories of outsiders who discover the secret.",
+        "kind": "hard"
+      },
+      {
+        "id": "brims",
+        "text": "A rogue group of brimmed hats seeks to bring forbidden magic back.",
+        "kind": "hard"
+      },
+      {
+        "id": "wonder",
+        "text": "Magic feels full of wonder and craftsmanship.",
+        "kind": "soft"
+      },
+      {
+        "id": "school",
+        "text": "Ateliers feel like cozy schools full of friendship.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "glyph_t",
+        "term": "glyph",
+        "meaning": "Drawn circle of sigils that creates a spell",
+        "usage": "close the glyph with one smooth line",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sigil",
+        "term": "sigil",
+        "meaning": "Symbol inside a glyph setting its effect",
+        "usage": "add a wind sigil to the left side",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "seal",
+        "term": "seal",
+        "meaning": "Outer ring that holds a glyph together",
+        "usage": "your seal is broken, it won't work",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ink_t",
+        "term": "enchanted ink",
+        "meaning": "Special ink that makes glyphs work",
+        "usage": "we're almost out of enchanted ink",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "atelier_t",
+        "term": "atelier",
+        "meaning": "Workshop school where witches teach",
+        "usage": "welcome to my atelier, little one",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "apprentice_t",
+        "term": "apprentice",
+        "meaning": "Student learning witchcraft",
+        "usage": "you're my apprentice now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pact_t",
+        "term": "the pact",
+        "meaning": "Ancient law keeping magic secret",
+        "usage": "you broke the pact by showing him",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "forbidden_t",
+        "term": "forbidden magic",
+        "meaning": "Glyphs drawn on living bodies",
+        "usage": "that's forbidden magic, run",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "brim",
+        "term": "brimmed hat",
+        "meaning": "Masked rogue witch using forbidden magic",
+        "usage": "a brimmed hat is following us",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "memory",
+        "term": "memory wipe",
+        "meaning": "Erasing an outsider's knowledge",
+        "usage": "the knights will do a memory wipe",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "test",
+        "term": "witch test",
+        "meaning": "Exam to become a full witch",
+        "usage": "the second witch test is tomorrow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pen",
+        "term": "glyph pen",
+        "meaning": "Pen used to draw magic",
+        "usage": "don't drop your glyph pen",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cloth",
+        "term": "glyph cloth",
+        "meaning": "Cloth with pre-drawn spells",
+        "usage": "tap the glyph cloth on your sleeve",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hat",
+        "term": "pointed hat",
+        "meaning": "Symbol of a witch",
+        "usage": "only witches wear the pointed hat",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wind",
+        "term": "wind glyph",
+        "meaning": "Glyph creating wind",
+        "usage": "draw a wind glyph to float",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "moralis",
+        "term": "Knights Moralis",
+        "meaning": "Order enforcing witch law",
+        "usage": "the Knights Moralis arrived",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Delicate, illustrative pen work like an old storybook.",
+    "shading": "Soft watercolor tones with silver highlights.",
+    "lighting": "Warm atelier windows, sunny fields and sparkling glyphs.",
+    "atmosphere": "Storybook fantasy world where magic is a carefully hidden craft.",
+    "palette": [
+      "glyph silver",
+      "atelier gold",
+      "sky blue",
+      "meadow green"
+    ],
+    "composition": [
+      "girl drawing a circle at a table",
+      "witch floating on glyph shoes",
+      "glyph exploding in a meadow"
+    ],
+    "vfx_language": [
+      "glowing circles",
+      "ink lines",
+      "sparkles"
+    ],
+    "signature_shapes": [
+      "pointed hat",
+      "glyph circle",
+      "pen"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "trail",
+    "mark_meaning": "Trails follow the ink lines of glyphs being drawn.",
+    "hero_power_colors": [
+      "cyan",
+      "white",
+      "gold",
+      "green",
+      "blue"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "pastel",
+      "warm",
+      "cool"
+    ],
+    "backdrops": [
+      "hills",
+      "houses",
+      "forest_mist",
+      "plaza"
+    ],
+    "floors": [
+      "wood",
+      "grass",
+      "stone",
+      "tile"
+    ],
+    "walls": [
+      "cream",
+      "wood",
+      "blue",
+      "white"
+    ],
+    "cast_style": "ring",
+    "power_style": "sparks",
+    "camera_bias": [
+      "insert",
+      "two",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "girl in a pointed hat with a pen",
+      "tall witch with a wide brimmed hat",
+      "masked figure in a brimmed hat"
+    ],
+    "wardrobe": [
+      {
+        "id": "apprentice_w",
+        "who": "Apprentices",
+        "description": "Short cloak, pointed hat and a pen pouch",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "witch_w",
+        "who": "Witches",
+        "description": "Long flowing robes with wide brimmed hats",
+        "renderer_outfit": "striped",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "knight_w",
+        "who": "Knights",
+        "description": "White uniforms and seal-stamped capes",
+        "renderer_outfit": "varsity",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "town_w",
+        "who": "Townsfolk",
+        "description": "Simple dresses, aprons and work shirts",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "wavy light hair",
+      "star-shaped hairpins",
+      "calm smile"
+    ],
+    "gear": [
+      {
+        "id": "pen_g",
+        "name": "glyph pen",
+        "looks_like": "a quill pen",
+        "sculpt_hint": "thin rod, nib"
+      },
+      {
+        "id": "book",
+        "name": "glyph book",
+        "looks_like": "a thick book",
+        "sculpt_hint": "box"
+      },
+      {
+        "id": "ink",
+        "name": "ink bottle",
+        "looks_like": "a small bottle",
+        "sculpt_hint": "cylinder"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "pointed hats",
+      "brimmed masks"
+    ],
+    "oc_rules": [
+      "No village girl who learns magic is drawn and becomes an apprentice.",
+      "No masked brimmed hats stealing kids.",
+      "OC glyphs use new shapes.",
+      "OC ateliers get new names."
+    ]
+  },
+  "world": {
+    "regions": [
+      "small town",
+      "witch atelier",
+      "great library"
+    ],
+    "institutions": [
+      "ateliers",
+      "Knights Moralis",
+      "witch assembly"
+    ],
+    "factions": [
+      "witches",
+      "brimmed hats",
+      "commoners"
+    ],
+    "hierarchy": [
+      "elders",
+      "witches",
+      "apprentices",
+      "commoners"
+    ],
+    "everyday_life": [
+      "Townsfolk buy cloth and bread at a tailor's shop on the main street.",
+      "Apprentices practice drawing circles at a long table every morning.",
+      "Witches deliver magic water pumps to villages that need them.",
+      "Children watch a festival where witches float lanterns into the sky.",
+      "A tailor sews glyph cloth for a witch's new shoes.",
+      "Students study old glyph books in a giant library.",
+      "Families gather to share dinner after the harvest."
+    ],
+    "environments": [
+      {
+        "id": "atelier",
+        "name": "Witch Atelier",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy atelier where apprentices learn to draw magic",
+        "architecture": "Long table, bookshelves, ink racks",
+        "lighting": "Warm window light",
+        "key_objects": [
+          "table",
+          "book",
+          "ink"
+        ],
+        "landmark_hint": "a long drawing table"
+      },
+      {
+        "id": "town",
+        "name": "Tailor Town",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "pastel",
+        "visual_brief": "Small town with a tailor shop",
+        "architecture": "Shops, fountain, cobblestones",
+        "lighting": "Sunny",
+        "key_objects": [
+          "fountain",
+          "sign",
+          "stall"
+        ],
+        "landmark_hint": "a tailor sign"
+      },
+      {
+        "id": "meadow",
+        "name": "Rolling Meadow",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Meadow where apprentices test glyphs",
+        "architecture": "Hills, stones, wildflowers",
+        "lighting": "Bright sky",
+        "key_objects": [
+          "stone",
+          "flower",
+          "tree"
+        ],
+        "landmark_hint": "a standing stone"
+      },
+      {
+        "id": "library",
+        "name": "Great Library",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Huge library of glyph books",
+        "architecture": "Tall shelves, ladders, domes",
+        "lighting": "Soft dome light",
+        "key_objects": [
+          "shelf",
+          "ladder",
+          "desk"
+        ],
+        "landmark_hint": "a domed ceiling"
+      },
+      {
+        "id": "cliff",
+        "name": "Floating Cliffs",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "mountains",
+        "mood": "cool",
+        "visual_brief": "Cliffs witches reach by flying",
+        "architecture": "Floating rocks, bridges",
+        "lighting": "Clear sky",
+        "key_objects": [
+          "rock",
+          "bridge",
+          "cloud"
+        ],
+        "landmark_hint": "a floating rock"
+      },
+      {
+        "id": "market",
+        "name": "Night Market",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gold",
+        "backdrop": "plaza",
+        "mood": "neon",
+        "visual_brief": "Market where witches sell magic tools",
+        "architecture": "Stalls, lanterns",
+        "lighting": "Lantern glow",
+        "key_objects": [
+          "stall",
+          "lantern",
+          "pen"
+        ],
+        "landmark_hint": "a lantern"
+      },
+      {
+        "id": "ruins",
+        "name": "Forbidden Ruins",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Ruins where forbidden magic once happened",
+        "architecture": "Broken stone, statues",
+        "lighting": "Gloomy",
+        "key_objects": [
+          "statue",
+          "stone",
+          "vine"
+        ],
+        "landmark_hint": "a stone statue"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Gentle, wondrous magic-school story where creativity and rules collide.",
+    "stakes": "Protecting friends, keeping the secret and fixing a terrible mistake.",
+    "humor": "Apprentice mishaps and teasing.",
+    "pacing": "Quiet lessons broken by sudden dangers.",
+    "themes": [
+      "creativity",
+      "rules and kindness",
+      "belonging"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A commoner learns magic.",
+      "world_hook": "In this town, a girl discovers magic is drawn, not born."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "Witch test.",
+      "world_hook": "In this town, apprentices must pass tests drawn on the spot."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "Forbidden magic.",
+      "world_hook": "In this town, masked witches draw glyphs on living people."
+    }
+  ],
+  "threats": [
+    {
+      "id": "brims_t",
+      "kind": "masked witches",
+      "signature": "Masked witches tempt apprentices with forbidden glyphs and dangerous ink.",
+      "beats_normal_powers_by": "They break the law and use body magic.",
+      "counter_hint": "Creative glyphs and the atelier's teamwork."
+    },
+    {
+      "id": "stone",
+      "kind": "petrification",
+      "signature": "A forbidden spell turns a mother to stone.",
+      "beats_normal_powers_by": "Only a forbidden glyph can undo it.",
+      "counter_hint": "Studying ancient books for a lawful cure."
+    },
+    {
+      "id": "dragon",
+      "kind": "wild dragon",
+      "signature": "A wild dragon attacks a market.",
+      "beats_normal_powers_by": "Too large for simple glyphs.",
+      "counter_hint": "Combining glyphs."
+    },
+    {
+      "id": "knights_t",
+      "kind": "strict knights",
+      "signature": "Knights want to erase an apprentice's memory.",
+      "beats_normal_powers_by": "They hold the law.",
+      "counter_hint": "Proving her worth."
+    },
+    {
+      "id": "test_t",
+      "kind": "failed test",
+      "signature": "An apprentice's glyph fails during a test.",
+      "beats_normal_powers_by": "One line ruined everything.",
+      "counter_hint": "Practicing until perfect."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Magic is drawn.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon glyph names.",
+      "No body horror shown."
+    ],
+    "canon_characters": [
+      "Coco the apprentice",
+      "Qifrey",
+      "Agott",
+      "Tetia",
+      "Richeh",
+      "Olruggio",
+      "Beldaruit",
+      "Alaira",
+      "Custas",
+      "Iguin",
+      "Easthies",
+      "Nolnoa",
+      "Tartah",
+      "Euini",
+      "Ininia"
+    ],
+    "signature_moves": [
+      "Brimmed Caps",
+      "Knights Moralis",
+      "Qifrey's atelier",
+      "Day of the Pact",
+      "Brimmed hat masks",
+      "Kalhn town"
+    ],
+    "signature_combos": [
+      "A village girl drawing glyphs with a witch teacher",
+      "Masked witches in brimmed hats"
+    ],
+    "famous_lines": [
+      "Magic is drawn, Coco"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid Qifrey's secret.",
+    "content_limits": [
+      "No gore.",
+      "No body horror shown."
+    ]
+  }
+}

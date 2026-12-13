@@ -1,0 +1,729 @@
+{
+  "id": "black_butler",
+  "title": "Black Butler",
+  "aliases": [
+    "Kuroshitsuji"
+  ],
+  "subgenres": [
+    "supernatural",
+    "psychological"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Black Butler manga, early arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and contract rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Demon contracts, reaper scythes and Victorian intrigue",
+    "system_kind": "supernatural",
+    "source": "In Victorian London, a young earl forms a contract with a demon who serves as his perfect butler; reapers with special scythes collect souls, and angels hide their own plans.",
+    "acquisition": "Contracts are made in moments of despair, marked by a seal on the body; reapers are appointed after death.",
+    "awakening_age": null,
+    "visible_signature": "A glowing contract seal in a boy's eye, a butler's gloved hand catching knives, and a red-haired reaper with a chainsaw scythe.",
+    "categories": [
+      {
+        "id": "butler",
+        "name": "Demon butler",
+        "description": "A demon bound by contract to serve perfectly until the deal is complete.",
+        "everyday_use": "A butler bakes a perfect cake, polishes silver and fixes the garden in minutes.",
+        "combat_use": "Silverware thrown like knives, impossible speed and demonic strength.",
+        "visual": "A tall black-clad butler with red eyes catching cutlery mid-air.",
+        "color": "black",
+        "counters": [
+          "reaper"
+        ]
+      },
+      {
+        "id": "earl",
+        "name": "Contract master",
+        "description": "A young noble who sold his soul for revenge and commands a demon.",
+        "everyday_use": "A boy earl runs a toy company and signs business papers at his desk.",
+        "combat_use": "Orders that unleash the demon; clever schemes and investigations.",
+        "visual": "An eyepatch hiding a glowing seal.",
+        "color": "violet",
+        "counters": [
+          "angel"
+        ]
+      },
+      {
+        "id": "reaper",
+        "name": "Grim reaper",
+        "description": "Reapers who judge souls with cinematic records using special scythes.",
+        "everyday_use": "A reaper files paperwork and complains about overtime.",
+        "combat_use": "Death scythes that cut demons and souls.",
+        "visual": "Glasses and a scythe shaped like garden shears or a chainsaw.",
+        "color": "red",
+        "counters": [
+          "butler"
+        ]
+      },
+      {
+        "id": "servant",
+        "name": "Hidden servant",
+        "description": "Clumsy staff secretly trained as soldiers and assassins.",
+        "everyday_use": "A gardener crushes flowerpots while trying to water plants.",
+        "combat_use": "Sniping, superhuman strength and gunpowder.",
+        "visual": "A maid pulling two pistols from under her apron.",
+        "color": "orange",
+        "counters": [
+          "cultist"
+        ]
+      },
+      {
+        "id": "angel",
+        "name": "Angel",
+        "description": "Angels obsessed with purity who manipulate humans.",
+        "everyday_use": "A gentle maid works at a manor with a strange smile.",
+        "combat_use": "Holy light, memory erasure and purification.",
+        "visual": "White wings and blinding light.",
+        "color": "white",
+        "counters": [
+          "butler"
+        ]
+      },
+      {
+        "id": "cultist",
+        "name": "Secret society",
+        "description": "Cults and criminal rings that the earl investigates for the Queen.",
+        "everyday_use": "Nobles whisper about a mysterious club in London.",
+        "combat_use": "Rituals, poisons and hired killers.",
+        "visual": "Masked figures in candlelit halls.",
+        "color": "gold",
+        "counters": [
+          "earl"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "human",
+        "label": "Human",
+        "meaning": "Normal person.",
+        "order": 0
+      },
+      {
+        "id": "noble",
+        "label": "Noble",
+        "meaning": "Aristocrat.",
+        "order": 1
+      },
+      {
+        "id": "reaper_t",
+        "label": "Reaper",
+        "meaning": "Soul collector.",
+        "order": 2
+      },
+      {
+        "id": "demon",
+        "label": "Demon",
+        "meaning": "Contracted demon.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "A contract ends with the demon eating the master's soul.",
+      "Butlers must obey orders but can twist them.",
+      "Reapers face strict rules and paperwork.",
+      "Revealing the seal puts the master in danger."
+    ],
+    "combat_logic": [
+      "Investigate before fighting; most cases are mysteries.",
+      "Order the demon at the right moment.",
+      "Reaper scythes are the few weapons that hurt demons.",
+      "Use servants' hidden skills to defend the manor."
+    ],
+    "naming_pattern": "Nobles have English titles; demons take names given by masters. Never canon names.",
+    "rules": [
+      {
+        "id": "contract",
+        "text": "A demon contract binds a demon to a human until the human's goal is achieved, then the demon takes their soul.",
+        "kind": "hard"
+      },
+      {
+        "id": "seal",
+        "text": "The contract seal appears on the body and glows when orders are given.",
+        "kind": "hard"
+      },
+      {
+        "id": "orders",
+        "text": "The demon must obey direct orders but may interpret them freely.",
+        "kind": "hard"
+      },
+      {
+        "id": "reaper_rule",
+        "text": "Reapers collect souls and review each person's life as a film record.",
+        "kind": "hard"
+      },
+      {
+        "id": "watchdog",
+        "text": "The earl serves the Queen as her secret watchdog in the underworld.",
+        "kind": "hard"
+      },
+      {
+        "id": "scythe",
+        "text": "Only reaper scythes can seriously harm a demon.",
+        "kind": "hard"
+      },
+      {
+        "id": "victorian",
+        "text": "The story is set in Victorian England with its class divides.",
+        "kind": "hard"
+      },
+      {
+        "id": "angels",
+        "text": "Angels exist and pursue their own idea of purity.",
+        "kind": "hard"
+      },
+      {
+        "id": "one_hell",
+        "text": "The butler claims perfection is just part of the job.",
+        "kind": "soft"
+      },
+      {
+        "id": "tea",
+        "text": "Tea time and dinner parties hide dark plots.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "contract_t",
+        "term": "contract",
+        "meaning": "Deal binding a demon to a human",
+        "usage": "our contract ends when revenge is done",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "seal_t",
+        "term": "contract seal",
+        "meaning": "Glowing mark of the deal",
+        "usage": "his contract seal is under the eyepatch",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "butler_t",
+        "term": "butler",
+        "meaning": "Head servant of a noble house",
+        "usage": "a butler must be perfect",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "reaper_term",
+        "term": "reaper",
+        "meaning": "Collector of souls",
+        "usage": "the reaper came for her soul",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "scythe_t",
+        "term": "death scythe",
+        "meaning": "Reaper's soul-cutting weapon",
+        "usage": "his death scythe is a chainsaw",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "record",
+        "term": "cinematic record",
+        "meaning": "Film of a person's life",
+        "usage": "the cinematic record shows the truth",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "watchdog_t",
+        "term": "watchdog",
+        "meaning": "Queen's secret investigator",
+        "usage": "the Queen's watchdog is here",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "earl_t",
+        "term": "earl",
+        "meaning": "Noble title",
+        "usage": "the young earl wants tea",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "manor",
+        "term": "manor",
+        "meaning": "Noble family estate",
+        "usage": "return to the manor",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "soul",
+        "term": "soul",
+        "meaning": "What the demon will claim",
+        "usage": "my soul is the price",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "order",
+        "term": "order",
+        "meaning": "Command to the demon",
+        "usage": "this is an order",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "angel_t",
+        "term": "angel",
+        "meaning": "Being of light with its own plans",
+        "usage": "an angel is behind this",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "underworld",
+        "term": "underworld",
+        "meaning": "London's criminal world",
+        "usage": "the underworld fears him",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "silverware",
+        "term": "silverware",
+        "meaning": "Cutlery used as weapons",
+        "usage": "he threw the silverware",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "afternoon",
+        "term": "afternoon tea",
+        "meaning": "Tea served with cakes",
+        "usage": "afternoon tea is ready",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "phantomhive_t",
+        "term": "Phantomhive",
+        "meaning": "Family name of the earl",
+        "usage": "the Phantomhive manor",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Elegant, detailed Victorian costumes.",
+    "shading": "Rich dark tones with red accents.",
+    "lighting": "Candlelit manors, foggy streets and gaslight.",
+    "atmosphere": "Gothic Victorian London full of crime, nobles and demons.",
+    "palette": [
+      "butler black",
+      "seal violet",
+      "reaper red",
+      "manor gold"
+    ],
+    "composition": [
+      "butler bowing to a boy earl",
+      "reaper with chainsaw scythe",
+      "foggy London street"
+    ],
+    "vfx_language": [
+      "seal glow",
+      "feathers",
+      "film strips"
+    ],
+    "signature_shapes": [
+      "eyepatch",
+      "pocket watch",
+      "scythe"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A violet glow shows the contract seal when an order is given.",
+    "hero_power_colors": [
+      "black",
+      "violet",
+      "red",
+      "orange",
+      "gold"
+    ],
+    "crowd_color": "white",
+    "threat_color": "white",
+    "moods": [
+      "gloomy",
+      "warm",
+      "cool"
+    ],
+    "backdrops": [
+      "city",
+      "houses",
+      "none",
+      "walls"
+    ],
+    "floors": [
+      "carpet",
+      "stone",
+      "street",
+      "wood"
+    ],
+    "walls": [
+      "navy",
+      "gold",
+      "black",
+      "red"
+    ],
+    "cast_style": "slash",
+    "power_style": "ring",
+    "camera_bias": [
+      "two",
+      "low",
+      "insert"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "tall butler in a tailcoat",
+      "small boy earl with an eyepatch",
+      "red-haired reaper with glasses"
+    ],
+    "wardrobe": [
+      {
+        "id": "tailcoat",
+        "who": "Butlers",
+        "description": "Black tailcoat, white gloves and pocket watch",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "noble_w",
+        "who": "Nobles",
+        "description": "Victorian suit with shorts, cane and top hat",
+        "renderer_outfit": "scarf",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "maid",
+        "who": "Maids",
+        "description": "Black dress, apron and round glasses",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "reaper_w",
+        "who": "Reapers",
+        "description": "Dark suit with glasses and red coat",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "eyepatch",
+      "red eyes",
+      "round glasses"
+    ],
+    "gear": [
+      {
+        "id": "watch",
+        "name": "pocket watch",
+        "looks_like": "a pocket watch",
+        "sculpt_hint": "disc, chain"
+      },
+      {
+        "id": "cane",
+        "name": "cane",
+        "looks_like": "a cane",
+        "sculpt_hint": "thin rod"
+      },
+      {
+        "id": "scythe_g",
+        "name": "scythe",
+        "looks_like": "a scythe",
+        "sculpt_hint": "pole, blade"
+      }
+    ],
+    "species_traits": [
+      "demons have red eyes"
+    ],
+    "faction_marks": [
+      "family crest",
+      "seal"
+    ],
+    "oc_rules": [
+      "No boy earl with an eyepatch and demon butler.",
+      "No red-haired reaper with a chainsaw.",
+      "OC families get new names.",
+      "OC contracts have new terms."
+    ]
+  },
+  "world": {
+    "regions": [
+      "Victorian London",
+      "country manor",
+      "circus camp"
+    ],
+    "institutions": [
+      "royal court",
+      "Scotland Yard",
+      "reaper dispatch"
+    ],
+    "factions": [
+      "noble houses",
+      "underworld",
+      "reapers"
+    ],
+    "hierarchy": [
+      "Queen",
+      "nobles",
+      "servants",
+      "commoners"
+    ],
+    "everyday_life": [
+      "Servants polish silver and prepare elaborate dinners each evening.",
+      "Nobles attend balls and gossip about scandals in grand halls.",
+      "Children run through foggy London streets selling newspapers.",
+      "Police chase pickpockets through crowded markets.",
+      "A toy company sells sweets and dolls to wealthy families.",
+      "Workers trudge to factories under gray skies.",
+      "Ladies sip tea and discuss gossip in parlors."
+    ],
+    "environments": [
+      {
+        "id": "manor",
+        "name": "Earl's Manor",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Grand manor where a demon butler serves",
+        "architecture": "Staircase, dining hall, study",
+        "lighting": "Candlelight",
+        "key_objects": [
+          "staircase",
+          "table",
+          "candelabra"
+        ],
+        "landmark_hint": "a grand staircase"
+      },
+      {
+        "id": "street",
+        "name": "Foggy London Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Foggy street where crimes happen",
+        "architecture": "Gas lamps, cobblestones",
+        "lighting": "Gaslight in fog",
+        "key_objects": [
+          "lamp",
+          "carriage",
+          "sign"
+        ],
+        "landmark_hint": "a gas lamp"
+      },
+      {
+        "id": "ballroom",
+        "name": "Ballroom",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Glittering ballroom hiding a plot",
+        "architecture": "Chandeliers, dance floor",
+        "lighting": "Chandelier light",
+        "key_objects": [
+          "chandelier",
+          "mirror",
+          "piano"
+        ],
+        "landmark_hint": "a chandelier"
+      },
+      {
+        "id": "circus",
+        "name": "Traveling Circus",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "red",
+        "backdrop": "plaza",
+        "mood": "neon",
+        "visual_brief": "Circus with dark secrets",
+        "architecture": "Tents, stage, wagons",
+        "lighting": "Colored lights",
+        "key_objects": [
+          "tent",
+          "wagon",
+          "ring"
+        ],
+        "landmark_hint": "a big top"
+      },
+      {
+        "id": "study",
+        "name": "Study",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Earl's study for investigations",
+        "architecture": "Desk, bookshelves, chess",
+        "lighting": "Window light",
+        "key_objects": [
+          "desk",
+          "chess",
+          "book"
+        ],
+        "landmark_hint": "a chessboard"
+      },
+      {
+        "id": "church",
+        "name": "Gothic Church",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Church used by a cult",
+        "architecture": "Altar, pews, stained glass",
+        "lighting": "Candlelight",
+        "key_objects": [
+          "altar",
+          "pew",
+          "window"
+        ],
+        "landmark_hint": "stained glass"
+      },
+      {
+        "id": "ship",
+        "name": "Luxury Liner",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "cream",
+        "backdrop": "sea",
+        "mood": "cool",
+        "visual_brief": "Ocean liner where the dead rise",
+        "architecture": "Deck, halls, dining room",
+        "lighting": "Electric lamps",
+        "key_objects": [
+          "rail",
+          "table",
+          "lifeboat"
+        ],
+        "landmark_hint": "a lifeboat"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Dark, elegant Victorian mystery with a demon butler and a boy seeking revenge.",
+    "stakes": "Solving the Queen's cases and avenging the earl's family.",
+    "humor": "Clumsy servants and the butler's perfect sarcasm.",
+    "pacing": "Case arcs with twists and gothic battles.",
+    "themes": [
+      "revenge",
+      "loyalty",
+      "what is human"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "mentor_debt",
+      "fit": "A demon butler serves a boy.",
+      "world_hook": "In this town, the young earl's butler never seems to age."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Investigating a crime.",
+      "world_hook": "In this town, children keep vanishing near the circus."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "A demon contract.",
+      "world_hook": "In this town, a boy made a deal on the worst night of his life."
+    }
+  ],
+  "threats": [
+    {
+      "id": "circus_t",
+      "kind": "circus troupe",
+      "signature": "A charming circus kidnaps children across England for a secret patron.",
+      "beats_normal_powers_by": "Acrobat assassins move fast and hide among crowds.",
+      "counter_hint": "Infiltrating the troupe and the butler's silverware."
+    },
+    {
+      "id": "reaper_threat",
+      "kind": "rogue reaper",
+      "signature": "A rogue reaper helps a noble lady commit murders.",
+      "beats_normal_powers_by": "Its scythe can cut demons.",
+      "counter_hint": "The butler's speed and a clever trap."
+    },
+    {
+      "id": "angel_threat",
+      "kind": "angel",
+      "signature": "An angel erases memories to 'purify' London.",
+      "beats_normal_powers_by": "Holy light weakens demons.",
+      "counter_hint": "Exposing the plot to the Queen."
+    },
+    {
+      "id": "cult_t",
+      "kind": "secret cult",
+      "signature": "A cult performs dark rituals in a manor.",
+      "beats_normal_powers_by": "Influential members.",
+      "counter_hint": "Investigation and confrontation."
+    },
+    {
+      "id": "zombie",
+      "kind": "walking dead",
+      "signature": "Corpses rise on a luxury liner.",
+      "beats_normal_powers_by": "They don't feel pain.",
+      "counter_hint": "Destroying the device that raised them."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Contracts end with a soul.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon family names.",
+      "No child abuse depiction."
+    ],
+    "canon_characters": [
+      "Ciel Phantomhive",
+      "Sebastian Michaelis",
+      "Grell Sutcliff",
+      "Undertaker the reaper",
+      "Lau",
+      "Elizabeth Midford",
+      "Madam Red",
+      "Mey-Rin",
+      "Finnian",
+      "Baldroy",
+      "Soma Asman Kadar",
+      "Agni",
+      "William T. Spears",
+      "Ronald Knox",
+      "Claude Faustus",
+      "Alois Trancy"
+    ],
+    "signature_moves": [
+      "Phantomhive manor",
+      "Queen's watchdog",
+      "Faustian contract",
+      "Noah's Ark Circus",
+      "Weston College",
+      "Campania voyage"
+    ],
+    "signature_combos": [
+      "A boy earl with an eyepatch and a demon butler",
+      "A red-haired reaper with a chainsaw"
+    ],
+    "famous_lines": [
+      "Sebastian Michaelis one hell of a butler"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid twin reveal.",
+    "content_limits": [
+      "No gore.",
+      "No child abuse depiction."
+    ]
+  }
+}

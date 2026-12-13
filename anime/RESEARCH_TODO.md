@@ -61,3 +61,9 @@ apothecary_diaries — No real medicine, toxicology or treatment. Check court ti
 bookworm — Verify guild rules, church roles and mana access by arc. Avoid medical advice.
 spy_x_family — Check the political setting. Use a civilian mix-up, never espionage methods.
 Check the cited editions, rank terminology, translated move exclusions and local staging suggestions before review for apothecary_diaries beyblade bookworm cardcaptor_sakura danganronpa delicious_in_dungeon digimon erased frieren little_witch_academia madoka_magica pokemon sailor_moon spy_x_family yu_gi_oh.
+
+## Seed wave · 30 new draft profiles (confidence low)
+
+Written by hand from general knowledge of each work. No source was opened, so every entry has a single `primary` source with an empty url. Each one needs two checked sources before it can move past draft. Check character spellings (romanization differs by release), rank ladders, ability names and the exclusion lists. Settings, threats, everyday life and environments are original staging proposals, not canon. Canon character, move and line lists are exclusions only. Never use common English words there; see the denylist note in the vault handoff.
+chainsaw_man jojo death_note sakamoto_days re_zero tokyo_ghoul berserk vinland_saga sword_art_online rurouni_kenshin fullmetal_alchemist konosuba overlord mushoku_tensei tensura dr_stone hells_paradise parasyte made_in_abyss inuyasha gintama noragami black_butler fate_zero witch_hat_atelier world_trigger dorohedoro bungo_stray_dogs tokyo_revengers kill_la_kill
+Specific checks: sakamoto_days, witch_hat_atelier and dorohedoro have the least-certain name lists. Verify each name before review. fate_zero blocks myth names such as Gilgamesh and Excalibur only inside that universe. bungo_stray_dogs and the blocked real-author names need an owner decision. berserk, tokyo_ghoul, chainsaw_man and hells_paradise rely on content_limits to keep gore out.

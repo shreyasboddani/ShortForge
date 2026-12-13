@@ -123,6 +123,22 @@
     "file_sha": "2cf874e45a6652f068c6e2baa9b49f865e9f085ae97ef62f8ec66e6883bf8b6b"
   },
   {
+    "id": "black_butler",
+    "title": "Black Butler",
+    "aliases": [
+      "Kuroshitsuji"
+    ],
+    "subgenres": [
+      "supernatural",
+      "psychological"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Demon contracts, reaper scythes and Victorian intrigue",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "d36d105092370fab9dd8936edc275da53784c6c3298f73c423c65f54f197ee08"
+  },
+  {
     "id": "black_clover",
     "title": "Black Clover",
     "aliases": [
@@ -186,6 +202,23 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "5d3c4c9043f193cb30562f32cae744a044e05e9c156fa4d6e1d2b59e86b91406"
+  },
+  {
+    "id": "bungo_stray_dogs",
+    "title": "Bungo Stray Dogs",
+    "aliases": [
+      "Bungou Stray Dogs",
+      "BSD"
+    ],
+    "subgenres": [
+      "supernatural",
+      "seinen"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Literary gifts, rival agencies and port city mafia",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "83e41a70c422bebbc52f51abdc639d4a2700cda50be6bfefa2946974c961bc71"
   },
   {
     "id": "cardcaptor_sakura",
@@ -390,6 +423,22 @@
     "file_sha": "c39df5db59dfa6536d3b130d4c2350f39892636e898432dee6d38ce6a03547f1"
   },
   {
+    "id": "dorohedoro",
+    "title": "Dorohedoro",
+    "aliases": [
+      "Dorohedoro"
+    ],
+    "subgenres": [
+      "seinen",
+      "dark_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Sorcerer smoke, magic types and devil contracts",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "251c0e966f56ce36ee22c4857f37eefb6fe5bc20f31ed9a20b3620fce91b2eca"
+  },
+  {
     "id": "dr_stone",
     "title": "Dr. Stone",
     "aliases": [
@@ -453,6 +502,23 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "6dcc1e7e9e925a4c60bbc92b2abe8af7a17b1aae71fc7cc8554fa8b65e4eb58e"
+  },
+  {
+    "id": "fate_zero",
+    "title": "Fate/Zero",
+    "aliases": [
+      "Fate Zero",
+      "Fate/stay night"
+    ],
+    "subgenres": [
+      "supernatural",
+      "dark_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Magi circuits, summoned heroic spirits and command seals",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "c74a596f2e79caf576f46b61e4d611a13993420b89f8e0e7285b33fe95fb59fc"
   },
   {
     "id": "fire_force",
@@ -715,6 +781,23 @@
     "file_sha": "d591c87b5d51556265b4de3c92ddebecde02a93afba7a35643593f3f580336dd"
   },
   {
+    "id": "kill_la_kill",
+    "title": "Kill la Kill",
+    "aliases": [
+      "Kiru ra Kiru",
+      "KLK"
+    ],
+    "subgenres": [
+      "shonen",
+      "magical_girl"
+    ],
+    "system_kind": "technology",
+    "system_name": "Living fiber uniforms, star ranks and a scissor blade",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "4df223cdb59083b76c3b7559fc9582c54b700a05e3f3980ad934399ea7c0d3d7"
+  },
+  {
     "id": "konosuba",
     "title": "KonoSuba: God's Blessing on This Wonderful World!",
     "aliases": [
@@ -950,6 +1033,22 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "679ea7c5b2abe9afd99b14f88216f14ac911cb2d3ca248fb605fb7d40ac4824d"
+  },
+  {
+    "id": "noragami",
+    "title": "Noragami",
+    "aliases": [
+      "Stray God"
+    ],
+    "subgenres": [
+      "shonen",
+      "supernatural"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Gods, regalia spirits and phantoms from the far shore",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "dda93658fbbf5cc9fa1e805c98f9fda0c3f91541dae5843a701ccd8ad07740c9"
   },
   {
     "id": "one_piece",
@@ -1348,6 +1447,22 @@
     "file_sha": "2c30682acb4c1a912d559cdd56d7cdbeec0fd0655f6e4bed266fbe3d54a9b18b"
   },
   {
+    "id": "tokyo_revengers",
+    "title": "Tokyo Revengers",
+    "aliases": [
+      "Tokyo Ribenjazu"
+    ],
+    "subgenres": [
+      "shonen",
+      "martial_arts"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Time leaps, handshakes and delinquent gang fists",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "83b6f75d7c54f9cd86d50c536274919dfc3f93c65f8c63826574d6dfe2e73c65"
+  },
+  {
     "id": "tomodachi_game",
     "title": "Tomodachi Game",
     "aliases": [
@@ -1392,6 +1507,38 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "b1cca1cebe3e4518e14833ab1387654f74f03598061903c2d5572f83e04362c8"
+  },
+  {
+    "id": "witch_hat_atelier",
+    "title": "Witch Hat Atelier",
+    "aliases": [
+      "Tongari Boushi no Atorie"
+    ],
+    "subgenres": [
+      "slice_fantasy",
+      "magical_girl"
+    ],
+    "system_kind": "technique",
+    "system_name": "Drawn glyphs, special ink and secret witch law",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "2ae04d2ecc8b4756f109ea3634c6d7f3be1c447843a9ea447e61c58af738b8a7"
+  },
+  {
+    "id": "world_trigger",
+    "title": "World Trigger",
+    "aliases": [
+      "Warudo Toriga"
+    ],
+    "subgenres": [
+      "shonen",
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "Trion bodies, triggers and squad rank wars",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "2f2658d9582da30f1b56a686e282821af45405f8fdcc769c25b4e9f2e460241d"
   },
   {
     "id": "yowamushi_pedal",

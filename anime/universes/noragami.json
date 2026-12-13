@@ -1,0 +1,728 @@
+{
+  "id": "noragami",
+  "title": "Noragami",
+  "aliases": [
+    "Stray God"
+  ],
+  "subgenres": [
+    "shonen",
+    "supernatural"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Noragami manga, early arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, regalia rules and gods before review."
+    }
+  ],
+  "power_system": {
+    "name": "Gods, regalia spirits and phantoms from the far shore",
+    "system_kind": "supernatural",
+    "source": "Gods exist as long as people remember them; they turn the spirits of the dead into regalia, living weapons who share their thoughts. Phantoms born from human negativity attack the weak.",
+    "acquisition": "A god names a wandering spirit, binding it as a weapon; a human who brushes death can slip out of their body.",
+    "awakening_age": null,
+    "visible_signature": "A tracksuit-wearing god drawing a glowing blade that was a boy a moment ago, and a ghostly tail trailing from a sleeping girl.",
+    "categories": [
+      {
+        "id": "stray_god",
+        "name": "Minor god",
+        "description": "A forgotten god with no shrine who takes any job for five coins to earn followers.",
+        "everyday_use": "A god in a tracksuit writes his phone number on bathroom walls for customers.",
+        "combat_use": "Fast sword cuts with a regalia blade that can slice phantoms and boundaries.",
+        "visual": "A blue-eyed god spinning a glowing sword in a scarf.",
+        "color": "cyan",
+        "counters": [
+          "phantom"
+        ]
+      },
+      {
+        "id": "regalia",
+        "name": "Regalia",
+        "description": "A spirit of the dead turned into a weapon or tool, sharing the god's senses.",
+        "everyday_use": "A teen ghost begs his god for a new phone and video games.",
+        "combat_use": "Becoming a blade, gun or shield that reacts to its master's will.",
+        "visual": "A boy transforming into a shining sword mid-air.",
+        "color": "white",
+        "counters": [
+          "phantom"
+        ]
+      },
+      {
+        "id": "war_god",
+        "name": "War goddess",
+        "description": "A powerful goddess of war with many regalia in her clan.",
+        "everyday_use": "A goddess runs a mansion full of loyal regalia families.",
+        "combat_use": "Guns, whips and lions, all regalia, in large coordinated attacks.",
+        "visual": "A blonde goddess on a giant lion firing a regalia gun.",
+        "color": "gold",
+        "counters": [
+          "stray_god"
+        ]
+      },
+      {
+        "id": "halfphantom",
+        "name": "Half-phantom",
+        "description": "A human whose soul slips out of their body, letting them see gods.",
+        "everyday_use": "A schoolgirl falls asleep in class and her spirit wanders the streets.",
+        "combat_use": "Kicking phantoms and pulling allies back from danger.",
+        "visual": "A ghostly tail swaying behind a girl.",
+        "color": "pink",
+        "counters": [
+          "phantom"
+        ]
+      },
+      {
+        "id": "phantom",
+        "name": "Phantom",
+        "description": "Monster from the far shore that feeds on human sadness.",
+        "everyday_use": "A sad student feels a cold whisper urging her to jump.",
+        "combat_use": "Possessing people and swarming as shadow monsters.",
+        "visual": "Black shapes with eyes clinging to a person's back.",
+        "color": "black",
+        "counters": [
+          "halfphantom"
+        ]
+      },
+      {
+        "id": "blight",
+        "name": "Blight",
+        "description": "Corruption spreading on a god when their regalia sins.",
+        "everyday_use": "A god feels a sting on his skin when his regalia steals.",
+        "combat_use": "Weakening the god until a purification ritual is done.",
+        "visual": "Dark rot spreading on a god's skin.",
+        "color": "violet",
+        "counters": [
+          "stray_god"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "human",
+        "label": "Human",
+        "meaning": "Can't see gods.",
+        "order": 0
+      },
+      {
+        "id": "regalia_t",
+        "label": "Regalia",
+        "meaning": "Weaponized spirit.",
+        "order": 1
+      },
+      {
+        "id": "minor",
+        "label": "Minor god",
+        "meaning": "Shrineless god.",
+        "order": 2
+      },
+      {
+        "id": "major",
+        "label": "Major god",
+        "meaning": "God with many followers.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Gods slowly fade away when people stop remembering them.",
+      "A regalia's sins spread painful blight across its god's body.",
+      "Half-phantoms risk losing their human body forever.",
+      "Naming too many regalia strains a god's strength."
+    ],
+    "combat_logic": [
+      "A god is only as strong as the bond with their regalia.",
+      "Cut phantoms at their core, not at their swarming bodies.",
+      "Big gods win with numbers; small gods win with pure skill.",
+      "Always protect the human friend who can still see you."
+    ],
+    "naming_pattern": "Regalia get a name and weapon form: '<name>ki' as a weapon. Never canon regalia names.",
+    "rules": [
+      {
+        "id": "memory",
+        "text": "Gods exist only as long as people remember them, and fade when forgotten.",
+        "kind": "hard"
+      },
+      {
+        "id": "naming",
+        "text": "A god names a spirit to turn it into a regalia weapon bound to them.",
+        "kind": "hard"
+      },
+      {
+        "id": "sting",
+        "text": "When a regalia does wrong, its god feels stinging blight on their body.",
+        "kind": "hard"
+      },
+      {
+        "id": "phantoms",
+        "text": "Phantoms come from the far shore and feed on human despair.",
+        "kind": "hard"
+      },
+      {
+        "id": "forget",
+        "text": "Humans forget gods soon after meeting them unless they're bound.",
+        "kind": "hard"
+      },
+      {
+        "id": "wish",
+        "text": "Gods grant wishes for small offerings, like five-yen coins.",
+        "kind": "hard"
+      },
+      {
+        "id": "heaven",
+        "text": "Gods meet in a heavenly realm and gather for an annual council.",
+        "kind": "hard"
+      },
+      {
+        "id": "half",
+        "text": "Humans near death can become half-phantoms and leave their bodies.",
+        "kind": "hard"
+      },
+      {
+        "id": "comedy",
+        "text": "Comedy comes from the god's broke, goofy life.",
+        "kind": "soft"
+      },
+      {
+        "id": "bonds",
+        "text": "Bonds between god, regalia and human drive the story.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "regalia_term",
+        "term": "regalia",
+        "meaning": "Spirit of the dead turned into a weapon",
+        "usage": "he's my regalia, my sword",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "phantom_t",
+        "term": "phantom",
+        "meaning": "Monster feeding on human sadness",
+        "usage": "there's a phantom on her shoulder",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "far_shore",
+        "term": "far shore",
+        "meaning": "Realm of the dead and phantoms",
+        "usage": "he came from the far shore",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "near_shore",
+        "term": "near shore",
+        "meaning": "World of the living",
+        "usage": "back to the near shore",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "blight_t",
+        "term": "blight",
+        "meaning": "Corruption from a regalia's sins",
+        "usage": "the blight is spreading on his neck",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ablution",
+        "term": "purification",
+        "meaning": "Ritual cleansing a blighted god",
+        "usage": "we need a purification now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shrine",
+        "term": "shrine",
+        "meaning": "Home of a god's worship",
+        "usage": "I'll build you a shrine",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "five_yen",
+        "term": "five-yen coin",
+        "meaning": "Offering for a wish",
+        "usage": "he works for five-yen coins",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tail",
+        "term": "spirit tail",
+        "meaning": "Cord linking a half-phantom to her body",
+        "usage": "don't let anyone cut your spirit tail",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "name_t",
+        "term": "true name",
+        "meaning": "Name that binds a regalia",
+        "usage": "I name you with this true name",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "boundary",
+        "term": "boundary line",
+        "meaning": "Barrier drawn by a god",
+        "usage": "stay inside the boundary line",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "heaven_t",
+        "term": "heavenly realm",
+        "meaning": "Where gods gather",
+        "usage": "the gods meet in the heavenly realm",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guide",
+        "term": "guide regalia",
+        "meaning": "Regalia that advises a god",
+        "usage": "my guide regalia says no",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "stray",
+        "term": "stray",
+        "meaning": "Regalia serving many gods",
+        "usage": "she's a stray, don't trust her",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wish_t",
+        "term": "wish",
+        "meaning": "Request made to a god",
+        "usage": "I'll grant your wish",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "takamagahara_t",
+        "term": "Takamagahara",
+        "meaning": "Heavenly realm of gods",
+        "usage": "news from Takamagahara",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, stylish lines with flowing scarves.",
+    "shading": "Cool city tones with glowing spirit effects.",
+    "lighting": "Night streets, shrine lanterns and eerie phantom glow.",
+    "atmosphere": "Modern Tokyo where gods and phantoms hide in plain sight.",
+    "palette": [
+      "god cyan",
+      "regalia white",
+      "phantom black",
+      "shrine red"
+    ],
+    "composition": [
+      "god in tracksuit holding a blade",
+      "girl with spirit tail on a rooftop",
+      "phantoms swarming a sad person"
+    ],
+    "vfx_language": [
+      "blade glow",
+      "boundary lines",
+      "phantom smoke"
+    ],
+    "signature_shapes": [
+      "scarf",
+      "spirit tail",
+      "shrine gate"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "trail",
+    "mark_meaning": "Trails show regalia blades and spirit tails.",
+    "hero_power_colors": [
+      "cyan",
+      "white",
+      "gold",
+      "pink",
+      "violet"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "cool",
+      "neon",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "houses",
+      "neon",
+      "alley"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "wood",
+      "stone"
+    ],
+    "walls": [
+      "navy",
+      "red",
+      "gray",
+      "cream"
+    ],
+    "cast_style": "slash",
+    "power_style": "ring",
+    "camera_bias": [
+      "low",
+      "follow",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "god in a tracksuit and scarf",
+      "schoolgirl with a spirit tail",
+      "teen boy with a hoodie"
+    ],
+    "wardrobe": [
+      {
+        "id": "tracksuit",
+        "who": "Minor gods",
+        "description": "Tracksuit with a long scarf and sneakers",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "school",
+        "who": "Students",
+        "description": "Blazer, ribbon and pleated skirt",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "goddess",
+        "who": "Major gods",
+        "description": "Elegant robes and armor pieces",
+        "renderer_outfit": "striped",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "casual",
+        "who": "Regalia",
+        "description": "Hoodies, jeans and sneakers",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "blue eyes",
+      "messy black hair",
+      "spirit tail"
+    ],
+    "gear": [
+      {
+        "id": "sword",
+        "name": "regalia blade",
+        "looks_like": "a sword",
+        "sculpt_hint": "long blade"
+      },
+      {
+        "id": "coin",
+        "name": "five-yen coin",
+        "looks_like": "a coin with a hole",
+        "sculpt_hint": "disc, hole"
+      },
+      {
+        "id": "phone",
+        "name": "phone",
+        "looks_like": "a phone",
+        "sculpt_hint": "thin rectangle"
+      }
+    ],
+    "species_traits": [
+      "gods fade when forgotten"
+    ],
+    "faction_marks": [
+      "regalia name marks"
+    ],
+    "oc_rules": [
+      "No tracksuit god working for five-yen coins.",
+      "No schoolgirl with a spirit tail.",
+      "OC gods get new names.",
+      "OC regalia are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "Tokyo streets",
+      "heavenly realm",
+      "far shore"
+    ],
+    "institutions": [
+      "shrines",
+      "god council",
+      "regalia clans"
+    ],
+    "factions": [
+      "gods",
+      "regalia",
+      "phantoms"
+    ],
+    "hierarchy": [
+      "major gods",
+      "minor gods",
+      "regalia",
+      "humans"
+    ],
+    "everyday_life": [
+      "Students study at a cram school and forget strange encounters by morning.",
+      "A shrine priest sweeps leaves while visitors toss coins for wishes.",
+      "Office workers rush to trains, unaware of phantoms following them.",
+      "A minor god takes odd jobs like finding lost cats for coins.",
+      "Regalia gossip in a convenience store at midnight.",
+      "Families visit shrines for New Year's prayers.",
+      "A goddess's mansion bustles with regalia preparing dinner."
+    ],
+    "environments": [
+      {
+        "id": "shrine",
+        "name": "Small Shrine",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "trees",
+        "mood": "warm",
+        "visual_brief": "Tiny roadside shrine the god dreams of owning",
+        "architecture": "Red gate, offering box, stone path",
+        "lighting": "Lantern glow at dusk",
+        "key_objects": [
+          "gate",
+          "box",
+          "lantern"
+        ],
+        "landmark_hint": "a red gate"
+      },
+      {
+        "id": "rooftop",
+        "name": "City Rooftop",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Rooftop where gods fight phantoms at night",
+        "architecture": "Railing, water tanks, antennas",
+        "lighting": "City neon",
+        "key_objects": [
+          "rail",
+          "tank",
+          "antenna"
+        ],
+        "landmark_hint": "a water tank"
+      },
+      {
+        "id": "school",
+        "name": "School",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "School where a girl's spirit slips out in class",
+        "architecture": "Desks, windows, hallway",
+        "lighting": "Daylight",
+        "key_objects": [
+          "desk",
+          "window",
+          "board"
+        ],
+        "landmark_hint": "a window seat"
+      },
+      {
+        "id": "mansion",
+        "name": "Goddess Mansion",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Mansion full of a war goddess's regalia",
+        "architecture": "Halls, garden, dining room",
+        "lighting": "Warm chandeliers",
+        "key_objects": [
+          "table",
+          "chandelier",
+          "door"
+        ],
+        "landmark_hint": "a chandelier"
+      },
+      {
+        "id": "far_shore_e",
+        "name": "Far Shore",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "black",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Dark realm of the dead and phantoms",
+        "architecture": "Barren land, fog",
+        "lighting": "Gloomy dark",
+        "key_objects": [
+          "fog",
+          "rock",
+          "shadow"
+        ],
+        "landmark_hint": "a black river"
+      },
+      {
+        "id": "heaven",
+        "name": "Heavenly Realm",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "mountains",
+        "mood": "pastel",
+        "visual_brief": "Floating palace where gods meet",
+        "architecture": "Palaces, clouds, bridges",
+        "lighting": "Golden light",
+        "key_objects": [
+          "palace",
+          "bridge",
+          "cloud"
+        ],
+        "landmark_hint": "a cloud bridge"
+      },
+      {
+        "id": "store",
+        "name": "Convenience Store",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Late-night store where regalia hang out",
+        "architecture": "Shelves, counter",
+        "lighting": "Fluorescent",
+        "key_objects": [
+          "shelf",
+          "counter",
+          "fridge"
+        ],
+        "landmark_hint": "a fridge"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Funny, heartfelt urban fantasy about a broke god, his weapon and a girl who can see them.",
+    "stakes": "Being remembered, protecting loved ones and atoning for a dark past.",
+    "humor": "A broke god's antics and regalia squabbles.",
+    "pacing": "Short jobs and fights building to god-clan wars.",
+    "themes": [
+      "being remembered",
+      "bonds",
+      "second chances"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A god protects a half-phantom.",
+      "world_hook": "In this town, a girl's spirit slips out every time she falls asleep."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Feuding gods team up.",
+      "world_hook": "In this town, a war goddess wants the stray god dead."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "A regalia's sins.",
+      "world_hook": "In this town, a boy turned into a sword keeps stealing."
+    }
+  ],
+  "threats": [
+    {
+      "id": "phantom_threat",
+      "kind": "giant phantom",
+      "signature": "A huge phantom swallows a whole school floor and feeds on students' despair.",
+      "beats_normal_powers_by": "It grows with every sad thought nearby.",
+      "counter_hint": "Lifting the students' spirits and cutting its core."
+    },
+    {
+      "id": "blight_t",
+      "kind": "regalia blight",
+      "signature": "A regalia's lies spread rot across his god's body until he can barely stand.",
+      "beats_normal_powers_by": "The god can't fight it with swords.",
+      "counter_hint": "A painful purification and honest confession."
+    },
+    {
+      "id": "war_threat",
+      "kind": "vengeful goddess",
+      "signature": "A war goddess hunts the stray god for an old crime.",
+      "beats_normal_powers_by": "Her clan of regalia outnumbers him.",
+      "counter_hint": "Revealing the truth about the past."
+    },
+    {
+      "id": "sorcerer",
+      "kind": "rogue sorcerer",
+      "signature": "A mysterious sorcerer controls phantoms and steals regalia.",
+      "beats_normal_powers_by": "He hides behind a mask and spells.",
+      "counter_hint": "Teamwork of many gods."
+    },
+    {
+      "id": "forgotten",
+      "kind": "being forgotten",
+      "signature": "The girl starts forgetting the god she met.",
+      "beats_normal_powers_by": "Memory fades naturally.",
+      "counter_hint": "A bond strong enough to remember."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Gods fade when forgotten.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon god names.",
+      "No suicide depiction."
+    ],
+    "canon_characters": [
+      "Yato the stray god",
+      "Hiyori Iki",
+      "Yukine",
+      "Bishamon",
+      "Kazuma the guide",
+      "Kofuku",
+      "Daikoku",
+      "Tenjin",
+      "Nora the Hiiro",
+      "Rabo",
+      "Ebisu",
+      "Kugaha",
+      "Takemikazuchi",
+      "Kiun",
+      "Mayu",
+      "Kouto Fujisaki"
+    ],
+    "signature_moves": [
+      "Yato's Sekki",
+      "Takamagahara",
+      "Bishamon clan",
+      "Nora Hiiro",
+      "Ebisu's brush",
+      "Tenjin's plums"
+    ],
+    "signature_combos": [
+      "A tracksuit god with a teen regalia sword",
+      "A schoolgirl with a spirit tail"
+    ],
+    "famous_lines": [
+      "Yato the delivery god"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
+    "content_limits": [
+      "No gore.",
+      "No suicide depiction."
+    ]
+  }
+}

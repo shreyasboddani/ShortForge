@@ -1,0 +1,727 @@
+{
+  "id": "tokyo_revengers",
+  "title": "Tokyo Revengers",
+  "aliases": [
+    "Tokyo Ribenjazu"
+  ],
+  "subgenres": [
+    "shonen",
+    "martial_arts"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Tokyo Revengers manga, first arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, gangs and time-leap rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Time leaps, handshakes and delinquent gang fists",
+    "system_kind": "supernatural",
+    "source": "A down-on-his-luck adult leaps twelve years back into his middle-school body by shaking hands with a specific person; everything else is street fighting, loyalty and gang politics.",
+    "acquisition": "Only the hero can leap, triggered by a handshake with his partner; fighting skill comes from brawls and stubborn grit.",
+    "awakening_age": null,
+    "visible_signature": "A handshake glowing with light as the world blurs, then a delinquent in a long embroidered gang coat taking a punch and standing back up.",
+    "categories": [
+      {
+        "id": "leaper",
+        "name": "Time leaper",
+        "description": "A weak but stubborn hero who travels to the past to change a terrible future.",
+        "everyday_use": "A tired part-time worker shakes a detective's hand and wakes up as a teen in class.",
+        "combat_use": "Never staying down, absorbing hits until rivals respect him.",
+        "visual": "A blond boy with a bloody nose rising again.",
+        "color": "cyan",
+        "counters": [
+          "leader"
+        ]
+      },
+      {
+        "id": "leader",
+        "name": "Gang leader",
+        "description": "A small, calm leader with a legendary kick and huge charisma.",
+        "everyday_use": "A short boy eats dorayaki and naps on a bench.",
+        "combat_use": "One kick that knocks out the strongest fighters.",
+        "visual": "A blond boy in a white gang coat with hands in pockets.",
+        "color": "gold",
+        "counters": [
+          "brute"
+        ]
+      },
+      {
+        "id": "vice",
+        "name": "Vice commander",
+        "description": "A tall, tattooed second-in-command who keeps the leader grounded.",
+        "everyday_use": "A tall boy with a dragon tattoo babysits his leader.",
+        "combat_use": "Heavy punches and calm strategy.",
+        "visual": "A braided tall boy with a dragon tattoo on his temple.",
+        "color": "red",
+        "counters": [
+          "schemer"
+        ]
+      },
+      {
+        "id": "schemer",
+        "name": "Schemer",
+        "description": "A cold mastermind who manipulates gangs from the shadows.",
+        "everyday_use": "A boy with glasses studies at the library and plans.",
+        "combat_use": "Pitting gangs against each other.",
+        "visual": "Glasses, slick hair and a cruel smile.",
+        "color": "black",
+        "counters": [
+          "leaper"
+        ]
+      },
+      {
+        "id": "brute",
+        "name": "Rival gang brute",
+        "description": "A huge rival fighter in another gang's coat.",
+        "everyday_use": "A tough boy picks fights outside the arcade.",
+        "combat_use": "Crushing punches and gang backup.",
+        "visual": "A big guy in a black jacket with a skull emblem.",
+        "color": "violet",
+        "counters": [
+          "vice"
+        ]
+      },
+      {
+        "id": "loyal",
+        "name": "Loyal friend",
+        "description": "A friend who stays loyal through every fight.",
+        "everyday_use": "A friend shares cup noodles at midnight.",
+        "combat_use": "Backing up the hero against overwhelming odds.",
+        "visual": "Friends side by side in matching jackets.",
+        "color": "green",
+        "counters": [
+          "schemer"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "member",
+        "label": "Member",
+        "meaning": "Regular gang member.",
+        "order": 0
+      },
+      {
+        "id": "captain",
+        "label": "Division captain",
+        "meaning": "Leads a division.",
+        "order": 1
+      },
+      {
+        "id": "vice_t",
+        "label": "Vice commander",
+        "meaning": "Second-in-command.",
+        "order": 2
+      },
+      {
+        "id": "leader_t",
+        "label": "Gang leader",
+        "meaning": "Top of the gang.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "The hero can only leap by shaking one specific person's hand.",
+      "Every change to the past creates a new and often worse future.",
+      "The hero is physically weak and gets beaten in almost every fight.",
+      "Saving one person in the past can doom someone else."
+    ],
+    "combat_logic": [
+      "Refuse to stay down, because guts earn more respect than wins.",
+      "Win the leader's trust to change the whole gang's path.",
+      "Hunt for the schemer behind every big gang fight.",
+      "Fight for your friends, never for power or territory."
+    ],
+    "naming_pattern": "Gangs have flashy names with numbers or myths; nicknames are short. Never canon names.",
+    "rules": [
+      {
+        "id": "leap",
+        "text": "The hero leaps exactly twelve years back by shaking a particular person's hand.",
+        "kind": "hard"
+      },
+      {
+        "id": "return",
+        "text": "Shaking hands again sends him back to the present to see the new future.",
+        "kind": "hard"
+      },
+      {
+        "id": "changes",
+        "text": "Changes in the past ripple into the future in unexpected ways.",
+        "kind": "hard"
+      },
+      {
+        "id": "gangs",
+        "text": "Delinquent gangs rule the streets with divisions and coats.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_weapons",
+        "text": "Gang fights are mostly fists; weapons are seen as cowardly.",
+        "kind": "hard"
+      },
+      {
+        "id": "respect",
+        "text": "Respect is earned through courage, not strength alone.",
+        "kind": "hard"
+      },
+      {
+        "id": "schemer_rule",
+        "text": "A hidden schemer keeps steering the gang toward a dark future.",
+        "kind": "hard"
+      },
+      {
+        "id": "memory",
+        "text": "Only the hero remembers the other timelines.",
+        "kind": "hard"
+      },
+      {
+        "id": "crying",
+        "text": "The hero cries often but never gives up.",
+        "kind": "soft"
+      },
+      {
+        "id": "bikes",
+        "text": "Motorcycles and gang meetings are iconic.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "leap_t",
+        "term": "time leap",
+        "meaning": "Jump twelve years back into the past",
+        "usage": "I'll time leap tonight and fix this",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "trigger",
+        "term": "handshake",
+        "meaning": "Handshake that starts the time leap",
+        "usage": "shake my hand and send me back",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gang_t",
+        "term": "gang",
+        "meaning": "Group of delinquent teens with rules",
+        "usage": "join our gang, we protect our own",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "coat",
+        "term": "gang coat",
+        "meaning": "Long embroidered coat showing gang pride",
+        "usage": "he wears the gang coat even in summer",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "division",
+        "term": "division",
+        "meaning": "Numbered unit inside a big gang",
+        "usage": "I'm captain of the first division",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "captain_t",
+        "term": "captain",
+        "meaning": "Leader of a single division",
+        "usage": "the captain wants to see you now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "vice_term",
+        "term": "vice commander",
+        "meaning": "Second-in-command of the whole gang",
+        "usage": "the vice commander stepped in to stop it",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "meeting",
+        "term": "gang meeting",
+        "meaning": "Gathering of every member at night",
+        "usage": "there's a gang meeting at the shrine",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bike",
+        "term": "motorcycle",
+        "meaning": "Motorcycle that every member rides",
+        "usage": "get on the motorcycle, we're late",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "future",
+        "term": "future",
+        "meaning": "The present, twelve years later",
+        "usage": "I'm going back to the future to check",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "timeline",
+        "term": "timeline",
+        "meaning": "One version of how events turned out",
+        "usage": "this timeline is even worse",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "respect_t",
+        "term": "guts",
+        "meaning": "Courage to keep standing up when beaten",
+        "usage": "he's got guts, I'll give him that",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "crybaby",
+        "term": "crybaby hero",
+        "meaning": "Teasing nickname for the hero",
+        "usage": "the crybaby hero is crying again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "merger",
+        "term": "merger",
+        "meaning": "Two gangs joining into one",
+        "usage": "the merger was a trap all along",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shrine",
+        "term": "shrine",
+        "meaning": "Place where gangs gather at night",
+        "usage": "meet at the shrine after dark",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "toman_t",
+        "term": "Toman",
+        "meaning": "Short name of the main gang",
+        "usage": "Toman is my family",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sharp, gritty lines with strong poses.",
+    "shading": "Bright street colors and night scenes.",
+    "lighting": "Neon nights, sunset shrines, rainy streets.",
+    "atmosphere": "Tokyo streets where delinquent gangs clash and time can be rewritten.",
+    "palette": [
+      "gang coat black",
+      "leader gold",
+      "blood red",
+      "leap cyan"
+    ],
+    "composition": [
+      "gang lineup in coats",
+      "handshake glowing",
+      "fight under rain"
+    ],
+    "vfx_language": [
+      "time blur",
+      "impact lines",
+      "rain"
+    ],
+    "signature_shapes": [
+      "gang coat",
+      "motorcycle",
+      "shrine gate"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "trail",
+    "mark_meaning": "Trails show timeline changes and kicks.",
+    "hero_power_colors": [
+      "cyan",
+      "gold",
+      "red",
+      "green",
+      "violet"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "neon",
+      "gloomy",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "alley",
+      "houses",
+      "neon"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "stone",
+      "tile"
+    ],
+    "walls": [
+      "gray",
+      "black",
+      "red",
+      "cream"
+    ],
+    "cast_style": "slash",
+    "power_style": "sparks",
+    "camera_bias": [
+      "low",
+      "follow",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "blond teen with a bandage",
+      "short blond leader in a gang coat",
+      "tall braided boy with a tattoo"
+    ],
+    "wardrobe": [
+      {
+        "id": "coat_w",
+        "who": "Gang members",
+        "description": "Long black gang coat with embroidery",
+        "renderer_outfit": "scarf",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "school",
+        "who": "Students",
+        "description": "School uniform with loose tie",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "adult",
+        "who": "Adults",
+        "description": "Work uniforms and casual jackets",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "rival",
+        "who": "Rival gangs",
+        "description": "White or skull-decorated jackets",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "bleached hair",
+      "dragon tattoo",
+      "bandage on nose"
+    ],
+    "gear": [
+      {
+        "id": "bike_g",
+        "name": "motorcycle",
+        "looks_like": "a motorcycle",
+        "sculpt_hint": "wheels, frame"
+      },
+      {
+        "id": "coat_g",
+        "name": "gang coat",
+        "looks_like": "a long coat",
+        "sculpt_hint": "long cloth"
+      },
+      {
+        "id": "phone",
+        "name": "flip phone",
+        "looks_like": "a phone",
+        "sculpt_hint": "small box"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "gang emblems",
+      "division numbers"
+    ],
+    "oc_rules": [
+      "No crybaby time leaper saving his ex-girlfriend.",
+      "No short blond gang leader with a legendary kick.",
+      "OC gangs get new names.",
+      "OC leaps use different rules."
+    ]
+  },
+  "world": {
+    "regions": [
+      "Tokyo neighborhoods",
+      "shrines",
+      "future city"
+    ],
+    "institutions": [
+      "gangs",
+      "police",
+      "schools"
+    ],
+    "factions": [
+      "main gang",
+      "rival gangs",
+      "schemer's allies"
+    ],
+    "hierarchy": [
+      "leader",
+      "vice",
+      "captains",
+      "members"
+    ],
+    "everyday_life": [
+      "Teens hang out at arcades and convenience stores after school.",
+      "Gangs meet at a shrine under the full moon.",
+      "Friends ride motorcycles through the city at night.",
+      "A girlfriend waits at the train station.",
+      "Adults work long shifts at video stores.",
+      "Kids play baseball in the park.",
+      "Families have dinner while the news reports gang fights."
+    ],
+    "environments": [
+      {
+        "id": "shrine",
+        "name": "Shrine Steps",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "trees",
+        "mood": "warm",
+        "visual_brief": "Shrine where gangs hold meetings",
+        "architecture": "Stone steps, red gate",
+        "lighting": "Sunset",
+        "key_objects": [
+          "gate",
+          "step",
+          "lantern"
+        ],
+        "landmark_hint": "a red gate"
+      },
+      {
+        "id": "street",
+        "name": "Night Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Neon street where gangs ride",
+        "architecture": "Shops, signs",
+        "lighting": "Neon",
+        "key_objects": [
+          "bike",
+          "sign",
+          "lamp"
+        ],
+        "landmark_hint": "a neon sign"
+      },
+      {
+        "id": "school",
+        "name": "Middle School",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "School where delinquents rule halls",
+        "architecture": "Classrooms, roof",
+        "lighting": "Daylight",
+        "key_objects": [
+          "desk",
+          "window",
+          "door"
+        ],
+        "landmark_hint": "a rooftop"
+      },
+      {
+        "id": "junkyard",
+        "name": "Junkyard",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Junkyard where a huge gang fight happens",
+        "architecture": "Piles of cars",
+        "lighting": "Gray",
+        "key_objects": [
+          "car",
+          "tire",
+          "pile"
+        ],
+        "landmark_hint": "a car pile"
+      },
+      {
+        "id": "apartment",
+        "name": "Small Apartment",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Hero's cramped apartment",
+        "architecture": "Bed, kitchen",
+        "lighting": "Lamp",
+        "key_objects": [
+          "bed",
+          "table",
+          "tv"
+        ],
+        "landmark_hint": "a tv"
+      },
+      {
+        "id": "station",
+        "name": "Train Station",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Station where the hero dies and leaps",
+        "architecture": "Platform, tracks",
+        "lighting": "Fluorescent",
+        "key_objects": [
+          "bench",
+          "sign",
+          "track"
+        ],
+        "landmark_hint": "a platform"
+      },
+      {
+        "id": "arcade",
+        "name": "Arcade",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Arcade full of teens",
+        "architecture": "Machines, lights",
+        "lighting": "Neon",
+        "key_objects": [
+          "machine",
+          "stool",
+          "prize"
+        ],
+        "landmark_hint": "a crane game"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Emotional delinquent drama where a weak hero fights fate with guts.",
+    "stakes": "Saving friends and a girlfriend from a doomed future.",
+    "humor": "Crybaby hero moments and gang banter.",
+    "pacing": "Fast gang arcs with timeline twists.",
+    "themes": [
+      "regret",
+      "loyalty",
+      "courage"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A weak boy changes a gang.",
+      "world_hook": "In this town, a tired adult wakes up as his middle-school self."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Rival gangs unite.",
+      "world_hook": "In this town, two gangs fight every summer."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Protecting a friend.",
+      "world_hook": "In this town, one handshake sends you back twelve years."
+    }
+  ],
+  "threats": [
+    {
+      "id": "schemer_t",
+      "kind": "hidden schemer",
+      "signature": "A cold boy manipulates gangs to take over and doom the future.",
+      "beats_normal_powers_by": "He plans every move from the shadows.",
+      "counter_hint": "Exposing him in front of the gang."
+    },
+    {
+      "id": "rival_gang",
+      "kind": "rival gang",
+      "signature": "A rival gang ambushes the leader at a festival.",
+      "beats_normal_powers_by": "Huge numbers and weapons.",
+      "counter_hint": "Loyal friends and guts."
+    },
+    {
+      "id": "betrayal",
+      "kind": "betrayal",
+      "signature": "A friend joins a rival gang.",
+      "beats_normal_powers_by": "Emotional pain.",
+      "counter_hint": "Reaching his heart."
+    },
+    {
+      "id": "future_t",
+      "kind": "dark future",
+      "signature": "Every change leads to a worse future.",
+      "beats_normal_powers_by": "Fate itself fights back.",
+      "counter_hint": "Never giving up."
+    },
+    {
+      "id": "leader_dark",
+      "kind": "leader's darkness",
+      "signature": "The leader's dark impulses grow.",
+      "beats_normal_powers_by": "He's the strongest.",
+      "counter_hint": "Friendship."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Leaps need a handshake.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No real gang symbols.",
+      "No weapon glorification."
+    ],
+    "canon_characters": [
+      "Takemichi Hanagaki",
+      "Manjiro Sano",
+      "Ken Ryuguji",
+      "Hinata Tachibana",
+      "Naoto Tachibana",
+      "Chifuyu Matsuno",
+      "Keisuke Baji",
+      "Kazutora Hanemiya",
+      "Tetta Kisaki",
+      "Shuji Hanma",
+      "Takashi Mitsuya",
+      "Haruchiyo Sanzu",
+      "Hakkai Shiba",
+      "Taiju Shiba",
+      "Emma Sano",
+      "Atsushi Sendo"
+    ],
+    "signature_moves": [
+      "Tokyo Manji Gang",
+      "Valhalla gang",
+      "Black Dragons",
+      "Mikey's kick",
+      "Bloody Halloween",
+      "Toman"
+    ],
+    "signature_combos": [
+      "A crybaby time leaper and a short blond gang leader",
+      "A tall tattooed vice commander"
+    ],
+    "famous_lines": [
+      "Takemichi never gives up"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
+    "content_limits": [
+      "No gore.",
+      "No real gang symbols."
+    ]
+  }
+}

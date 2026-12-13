@@ -1,0 +1,726 @@
+{
+  "id": "world_trigger",
+  "title": "World Trigger",
+  "aliases": [
+    "Warudo Toriga"
+  ],
+  "subgenres": [
+    "shonen",
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "World Trigger manga, early and rank war arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, trigger types and squad rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Trion bodies, triggers and squad rank wars",
+    "system_kind": "technology",
+    "source": "Every person has trion, an energy organ; agents use devices called triggers to form a trion battle body and weapons, so real injuries happen only to the shell. Invaders from other worlds attack through gates.",
+    "acquisition": "Recruits join a defense agency, receive triggers, train, then climb ranks through simulated squad battles.",
+    "awakening_age": null,
+    "visible_signature": "A trion body cracking with leaking light, glowing blades and bullet cubes splitting into dozens of shots.",
+    "categories": [
+      {
+        "id": "attacker",
+        "name": "Attacker",
+        "description": "Close-range fighter with blades or a spear made of trion.",
+        "everyday_use": "A white-haired boy eats curry at a branch office between missions.",
+        "combat_use": "Fast blade combos and teleport-like grasshopper jumps.",
+        "visual": "A glowing blade slicing through a building.",
+        "color": "red",
+        "counters": [
+          "shooter"
+        ]
+      },
+      {
+        "id": "shooter",
+        "name": "Shooter",
+        "description": "Mid-range fighter who splits trion cubes into many bullets.",
+        "everyday_use": "A shy boy studies tactics late at night in his room.",
+        "combat_use": "Splitting bullets, homing shots and traps.",
+        "visual": "A glowing cube splitting into dozens of bullets.",
+        "color": "cyan",
+        "counters": [
+          "sniper"
+        ]
+      },
+      {
+        "id": "sniper",
+        "name": "Sniper",
+        "description": "Long-range shooter with huge trion output.",
+        "everyday_use": "A small girl practices shots at the agency's indoor range.",
+        "combat_use": "Huge blasts that blow holes in buildings.",
+        "visual": "A giant beam tearing through a city block.",
+        "color": "gold",
+        "counters": [
+          "attacker"
+        ]
+      },
+      {
+        "id": "operator",
+        "name": "Operator",
+        "description": "Support member guiding the squad with maps and data.",
+        "everyday_use": "An operator snacks while reviewing replays.",
+        "combat_use": "Live maps, enemy tracking and coordination.",
+        "visual": "A girl at a console with headset.",
+        "color": "green",
+        "counters": [
+          "neighbor"
+        ]
+      },
+      {
+        "id": "neighbor",
+        "name": "Neighbor invader",
+        "description": "Invaders from other worlds who use trion soldiers and black triggers.",
+        "everyday_use": "City residents hear sirens when a gate opens.",
+        "combat_use": "Giant trion soldiers and elite fighters.",
+        "visual": "White trion monsters with one eye.",
+        "color": "black",
+        "counters": [
+          "operator"
+        ]
+      },
+      {
+        "id": "black",
+        "name": "Black trigger",
+        "description": "A trigger made from a person's life, unique and overwhelming.",
+        "everyday_use": "A boy wears a ring his father gave him.",
+        "combat_use": "Abilities like copying enemy skills.",
+        "visual": "Black armor with glowing seals.",
+        "color": "violet",
+        "counters": [
+          "attacker"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "c_rank",
+        "label": "C-rank",
+        "meaning": "Trainee.",
+        "order": 0
+      },
+      {
+        "id": "b_rank",
+        "label": "B-rank",
+        "meaning": "Regular agent.",
+        "order": 1
+      },
+      {
+        "id": "a_rank",
+        "label": "A-rank",
+        "meaning": "Elite squad.",
+        "order": 2
+      },
+      {
+        "id": "s_rank",
+        "label": "S-rank",
+        "meaning": "Black trigger user.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Trion is limited, and a cracked battle body forces a bail-out.",
+      "Agents with small trion must rely on clever tactics to win.",
+      "Black triggers only work for the few users they accept.",
+      "Losing a rank war costs the squad precious points."
+    ],
+    "combat_logic": [
+      "Teamwork and positioning beat raw trion power every time.",
+      "Study each rival squad's style before the rank war starts.",
+      "Snipers need attackers in front to keep enemies off them.",
+      "Use the map, because terrain decides most fights."
+    ],
+    "naming_pattern": "Squads are named after their captains; triggers have short names. Never canon names.",
+    "rules": [
+      {
+        "id": "trion_rule",
+        "text": "Everyone has trion, but only some have enough to fight well.",
+        "kind": "hard"
+      },
+      {
+        "id": "battle_body",
+        "text": "Triggers replace the body with a trion shell that takes damage instead of the agent.",
+        "kind": "hard"
+      },
+      {
+        "id": "bailout",
+        "text": "A damaged battle body bails the agent out back to base.",
+        "kind": "hard"
+      },
+      {
+        "id": "gates",
+        "text": "Invaders come through gates from other worlds.",
+        "kind": "hard"
+      },
+      {
+        "id": "rank_wars",
+        "text": "Squads compete in simulated rank wars for points and promotion.",
+        "kind": "hard"
+      },
+      {
+        "id": "black_rule",
+        "text": "Black triggers are made from someone's life and choose users.",
+        "kind": "hard"
+      },
+      {
+        "id": "agency",
+        "text": "A defense agency protects the city and controls triggers.",
+        "kind": "hard"
+      },
+      {
+        "id": "side_effects",
+        "text": "Some people have side effects like seeing the future.",
+        "kind": "hard"
+      },
+      {
+        "id": "tactics",
+        "text": "Fights are about strategy and teamwork.",
+        "kind": "soft"
+      },
+      {
+        "id": "underdog",
+        "text": "Weak protagonists win by planning.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "trion_t",
+        "term": "trion",
+        "meaning": "Energy every person has inside",
+        "usage": "his trion is huge, off the charts",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "trigger_t",
+        "term": "trigger",
+        "meaning": "Device that creates weapons and battle bodies",
+        "usage": "activate your trigger now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "body",
+        "term": "battle body",
+        "meaning": "Trion shell protecting the real body",
+        "usage": "my battle body is cracking",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bailout_t",
+        "term": "bail out",
+        "meaning": "Emergency return when the shell breaks",
+        "usage": "he bailed out back to base",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gate",
+        "term": "gate",
+        "meaning": "Portal invaders come through",
+        "usage": "a gate opened downtown",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "neighbor_t",
+        "term": "neighbor",
+        "meaning": "Invader from another world",
+        "usage": "neighbors are attacking",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rank_war",
+        "term": "rank war",
+        "meaning": "Simulated squad battles",
+        "usage": "our first rank war is Saturday",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "squad",
+        "term": "squad",
+        "meaning": "Team of agents",
+        "usage": "join my squad",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "black_t",
+        "term": "black trigger",
+        "meaning": "Trigger made from a life",
+        "usage": "that's a black trigger, careful",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "operator_t",
+        "term": "operator",
+        "meaning": "Support agent at a console",
+        "usage": "our operator sees everything",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "side",
+        "term": "side effect",
+        "meaning": "Special trion-related ability",
+        "usage": "his side effect lets him sense attacks",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "split",
+        "term": "split shot",
+        "meaning": "Bullet cube split into many",
+        "usage": "use a split shot",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "grasshopper",
+        "term": "jump pad",
+        "meaning": "Trigger making jump platforms",
+        "usage": "use a jump pad to escape",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "branch",
+        "term": "branch office",
+        "meaning": "Smaller agency base",
+        "usage": "we're from the river branch",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "points",
+        "term": "points",
+        "meaning": "Score for rank",
+        "usage": "we need more points",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "border",
+        "term": "Border",
+        "meaning": "Defense agency name",
+        "usage": "Border protects this city",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, simple lines with clear action.",
+    "shading": "Flat colors with glowing trion effects.",
+    "lighting": "City daylight, simulation grids and gate glows.",
+    "atmosphere": "Modern city defended by a tactical agency against interdimensional invaders.",
+    "palette": [
+      "trion cyan",
+      "blade red",
+      "sniper gold",
+      "gate black"
+    ],
+    "composition": [
+      "squad on a rooftop",
+      "bullet cubes splitting",
+      "giant beam across city"
+    ],
+    "vfx_language": [
+      "trion cracks",
+      "bullet cubes",
+      "gate portals"
+    ],
+    "signature_shapes": [
+      "trigger holder",
+      "trion cube",
+      "gate"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show squad names and trion levels.",
+    "hero_power_colors": [
+      "red",
+      "cyan",
+      "gold",
+      "green",
+      "violet"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "cool",
+      "warm",
+      "neon"
+    ],
+    "backdrops": [
+      "city",
+      "suburban",
+      "schoolyard",
+      "ruins"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "tile",
+      "grass"
+    ],
+    "walls": [
+      "white",
+      "navy",
+      "gray",
+      "blue"
+    ],
+    "cast_style": "beam",
+    "power_style": "sparks",
+    "camera_bias": [
+      "overhead",
+      "wide",
+      "low"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "boy with glasses",
+      "short white-haired boy",
+      "small girl with a sniper rifle"
+    ],
+    "wardrobe": [
+      {
+        "id": "squad_w",
+        "who": "Agents",
+        "description": "Squad jacket with matching color and emblem",
+        "renderer_outfit": "varsity",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "school",
+        "who": "Students",
+        "description": "School uniform and backpacks",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "operator_w",
+        "who": "Operators",
+        "description": "Casual clothes and headsets",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "neighbor_w",
+        "who": "Invaders",
+        "description": "Strange armor with horns",
+        "renderer_outfit": "striped",
+        "target_outfit": "armor_light"
+      }
+    ],
+    "hair_face": [
+      "glasses",
+      "white hair",
+      "short black hair"
+    ],
+    "gear": [
+      {
+        "id": "holder",
+        "name": "trigger holder",
+        "looks_like": "a small device",
+        "sculpt_hint": "rectangle"
+      },
+      {
+        "id": "rifle",
+        "name": "rifle",
+        "looks_like": "a sniper rifle",
+        "sculpt_hint": "long barrel"
+      },
+      {
+        "id": "blade",
+        "name": "blade",
+        "looks_like": "a light blade",
+        "sculpt_hint": "thin blade"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "squad emblems"
+    ],
+    "oc_rules": [
+      "No weak glasses boy leading a squad.",
+      "No white-haired boy with a black trigger ring.",
+      "OC squads get new names.",
+      "OC triggers are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "defended city",
+      "agency HQ",
+      "other worlds"
+    ],
+    "institutions": [
+      "defense agency",
+      "branches",
+      "schools"
+    ],
+    "factions": [
+      "agents",
+      "invaders",
+      "civilians"
+    ],
+    "hierarchy": [
+      "commander",
+      "A-rank",
+      "B-rank",
+      "C-rank"
+    ],
+    "everyday_life": [
+      "Students go to school near the restricted zone around the agency.",
+      "Agents train in simulation rooms after class each day.",
+      "Families shop downtown while sirens warn of gates.",
+      "Operators review match footage over snacks.",
+      "Kids collect agent trading cards.",
+      "A branch office cooks curry for its small squad.",
+      "Citizens watch rank wars on screens."
+    ],
+    "environments": [
+      {
+        "id": "hq",
+        "name": "Agency HQ",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Giant headquarters with training rooms",
+        "architecture": "Halls, consoles, booths",
+        "lighting": "Clean light",
+        "key_objects": [
+          "console",
+          "booth",
+          "screen"
+        ],
+        "landmark_hint": "a big screen"
+      },
+      {
+        "id": "city",
+        "name": "Restricted Zone",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Abandoned zone where gates open",
+        "architecture": "Empty houses, ruins",
+        "lighting": "Gray daylight",
+        "key_objects": [
+          "house",
+          "rubble",
+          "pole"
+        ],
+        "landmark_hint": "rubble"
+      },
+      {
+        "id": "sim",
+        "name": "Simulation Map",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "blue",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Simulated city for rank wars",
+        "architecture": "Buildings, streets",
+        "lighting": "Bright",
+        "key_objects": [
+          "building",
+          "street",
+          "tree"
+        ],
+        "landmark_hint": "a tall building"
+      },
+      {
+        "id": "branch",
+        "name": "Branch Office",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy branch where a small squad lives",
+        "architecture": "Living room, kitchen",
+        "lighting": "Warm",
+        "key_objects": [
+          "table",
+          "sofa",
+          "pot"
+        ],
+        "landmark_hint": "a curry pot"
+      },
+      {
+        "id": "school",
+        "name": "High School",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "School near the agency",
+        "architecture": "Classrooms, halls",
+        "lighting": "Daylight",
+        "key_objects": [
+          "desk",
+          "window",
+          "board"
+        ],
+        "landmark_hint": "a window"
+      },
+      {
+        "id": "river",
+        "name": "Riverside",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "suburban",
+        "mood": "warm",
+        "visual_brief": "Riverbank near the branch",
+        "architecture": "Embankment, bridge",
+        "lighting": "Sunset",
+        "key_objects": [
+          "bridge",
+          "bench",
+          "river"
+        ],
+        "landmark_hint": "a bridge"
+      },
+      {
+        "id": "ship",
+        "name": "Invader Ship",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Invader ship from another world",
+        "architecture": "Strange halls",
+        "lighting": "Dark glow",
+        "key_objects": [
+          "console",
+          "door",
+          "pod"
+        ],
+        "landmark_hint": "a pod"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Smart, tactical sci-fi action about teamwork and strategy.",
+    "stakes": "Protecting the city and climbing ranks to rescue a friend.",
+    "humor": "Deadpan characters and squad banter.",
+    "pacing": "Tactical battles explained step by step.",
+    "themes": [
+      "strategy",
+      "teamwork",
+      "doing your best"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "tournament_upset",
+      "fit": "An underdog squad climbs ranks.",
+      "world_hook": "In this town, students fight in simulated rank wars."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A weak boy leads.",
+      "world_hook": "In this town, the weakest agent makes the smartest plans."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Hiding an invader friend.",
+      "world_hook": "In this town, a new transfer student came through a gate."
+    }
+  ],
+  "threats": [
+    {
+      "id": "invasion",
+      "kind": "large invasion",
+      "signature": "Hundreds of trion soldiers pour through gates across the whole city at once.",
+      "beats_normal_powers_by": "Too many to fight one by one.",
+      "counter_hint": "Squads holding sectors and protecting civilians first."
+    },
+    {
+      "id": "black_user",
+      "kind": "black trigger invader",
+      "signature": "An elite invader with a black trigger turns everything into weapons.",
+      "beats_normal_powers_by": "His power outclasses normal triggers.",
+      "counter_hint": "Tactical retreat and teamwork."
+    },
+    {
+      "id": "rival_squad",
+      "kind": "rival squad",
+      "signature": "A top squad wins every rank war.",
+      "beats_normal_powers_by": "Perfect teamwork.",
+      "counter_hint": "Unexpected strategy."
+    },
+    {
+      "id": "kidnap",
+      "kind": "kidnappers",
+      "signature": "Invaders try to capture high-trion people.",
+      "beats_normal_powers_by": "They target the weak.",
+      "counter_hint": "Guarding them with snipers."
+    },
+    {
+      "id": "politics",
+      "kind": "agency politics",
+      "signature": "Agency factions fight over a black trigger.",
+      "beats_normal_powers_by": "Rules and orders.",
+      "counter_hint": "Negotiation."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Battle bodies take damage, not people.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon squad names.",
+      "No real military."
+    ],
+    "canon_characters": [
+      "Osamu Mikumo",
+      "Yuma Kuga",
+      "Chika Amatori",
+      "Yuichi Jin",
+      "Kei Tachikawa",
+      "Soya Kazama",
+      "Shuji Miwa",
+      "Yosuke Yoneya",
+      "Kyosuke Karasuma",
+      "Kirie Konami",
+      "Reiji Kizaki",
+      "Masataka Ninomiya",
+      "Ai Kitora",
+      "Jun Arashiyama",
+      "Hyuse",
+      "Hairein"
+    ],
+    "signature_moves": [
+      "Black Trigger",
+      "Tamakoma branch",
+      "Aftokrator",
+      "Kogetsu",
+      "Raygust",
+      "Scorpion trigger"
+    ],
+    "signature_combos": [
+      "A glasses boy, a white-haired boy and a sniper girl",
+      "A future-seeing agent with sunglasses"
+    ],
+    "famous_lines": [
+      "Osamu Mikumo does what he should"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
+    "content_limits": [
+      "No gore.",
+      "No real military."
+    ]
+  }
+}
