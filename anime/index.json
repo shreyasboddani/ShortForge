@@ -45,6 +45,21 @@
     "file_sha": "28fe7553f642677903dbf9aa59c09b295fb854281f9bf34e642b03b2048f5e8c"
   },
   {
+    "id": "bookworm",
+    "title": "Ascendance of a Bookworm",
+    "aliases": [
+      "Honzuki no Gekokujou"
+    ],
+    "subgenres": [
+      "isekai"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "mana devouring, class society",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "fd54149a8bbaedf71bb24b518eba34406786b116b6759fb18e5592d8b892f7ca"
+  },
+  {
     "id": "assassination_classroom",
     "title": "Assassination Classroom",
     "aliases": [
@@ -74,6 +89,22 @@
     "status": "draft",
     "depth_score": 86,
     "file_sha": "9a0dd34b51d38953878d928aeb59f330e042a0f1079ebfb28697155fe070dc68"
+  },
+  {
+    "id": "beyblade",
+    "title": "Beyblade",
+    "aliases": [
+      "Bakuten Shoot"
+    ],
+    "subgenres": [
+      "creature",
+      "sports"
+    ],
+    "system_kind": "technology",
+    "system_name": "bit-beasts, spinning tops",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "a7c6e80f72008faa5275c1c25bd87680bf2bfacab17eda589d7bb5d2b159b18e"
   },
   {
     "id": "black_clover",
@@ -138,6 +169,22 @@
     "status": "draft",
     "depth_score": 78,
     "file_sha": "2e360061a9876115b254d524cab9eee9dcf770bcaa216bf84f796a3b76cf4770"
+  },
+  {
+    "id": "cardcaptor_sakura",
+    "title": "Cardcaptor Sakura",
+    "aliases": [
+      "Cardcaptor",
+      "Captura de cartas"
+    ],
+    "subgenres": [
+      "magical_girl"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Clow cards",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "27271a7b3c6b50ce351b8a7233b2d0e4e6dc986f1ea73328186934f184a64eba"
   },
   {
     "id": "classroom_elite",
@@ -216,6 +263,21 @@
     "file_sha": "f4831c9778987178ac2ee967d3e9acca202f82e52bb4f9a8fda3fe78aa89e391"
   },
   {
+    "id": "danganronpa",
+    "title": "Danganronpa",
+    "aliases": [
+      "Trigger Happy Havoc"
+    ],
+    "subgenres": [
+      "psychological"
+    ],
+    "system_kind": "social",
+    "system_name": "killing game, class trials",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "02f5a357267d9fb8a92db5708482803d1106960ded3e9f37802ba823c3d2702e"
+  },
+  {
     "id": "darling_franxx",
     "title": "Darling in the Franxx",
     "aliases": [
@@ -229,6 +291,21 @@
     "status": "draft",
     "depth_score": 77,
     "file_sha": "2baf276bfdab0786e26fa7101f52a5cae99eaba624ff5611d6423f38b3d287c6"
+  },
+  {
+    "id": "delicious_in_dungeon",
+    "title": "Delicious in Dungeon",
+    "aliases": [
+      "Dungeon Meshi"
+    ],
+    "subgenres": [
+      "slice_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "dungeon ecology, magic",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "35eeab521196e0c6b29b516dc8d4679106804ed69799a86a9dd5a04f59666c57"
   },
   {
     "id": "demon_slayer",
@@ -249,6 +326,21 @@
     "file_sha": "d14580efe13832cff72fc89da66938a5fa63c2c0972a6594f8d02de93d8037be"
   },
   {
+    "id": "digimon",
+    "title": "Digimon Adventure",
+    "aliases": [
+      "Digimon Adventure 1999"
+    ],
+    "subgenres": [
+      "creature"
+    ],
+    "system_kind": "technology",
+    "system_name": "Digivolution, Digital World",
+    "status": "draft",
+    "depth_score": 79,
+    "file_sha": "625f0bb2ca50a4228939129848c4dc8f99657fb90294afb32613cb976a6a1d2c"
+  },
+  {
     "id": "dragon_ball",
     "title": "Dragon Ball",
     "aliases": [
@@ -263,6 +355,21 @@
     "status": "draft",
     "depth_score": 75,
     "file_sha": "8adc5488d333250dcd9168dfdb8671e0e7c5a67ad2bd4abf160c61556c513b72"
+  },
+  {
+    "id": "erased",
+    "title": "Erased",
+    "aliases": [
+      "Boku dake ga Inai Machi"
+    ],
+    "subgenres": [
+      "psychological"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "revival time-slip",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "d50fa0b02a8dfa08468ae702618e173c7ccf881f6fef0e4b714bce6c523f900e"
   },
   {
     "id": "fairy_tail",
@@ -308,6 +415,21 @@
     "status": "draft",
     "depth_score": 78,
     "file_sha": "6c7913d9d24d596e6f8685e42a89f8fed7fac33e12fea2561c6f7616b7c4ed31"
+  },
+  {
+    "id": "frieren",
+    "title": "Frieren: Beyond Journey's End",
+    "aliases": [
+      "Sousou no Frieren"
+    ],
+    "subgenres": [
+      "slice_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "mana, mage exams, Zoltraak-era magic",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "1762aa95204de45c63bb3addf495716b6c6193894a5335e71d77f8986a5517be"
   },
   {
     "id": "future_diary",
@@ -450,6 +572,21 @@
     "status": "draft",
     "depth_score": 77,
     "file_sha": "383a2f97e28cde443f8bfdcde7dcbf15f59bf4f40aed9af910b7ab461a6949e4"
+  },
+  {
+    "id": "little_witch_academia",
+    "title": "Little Witch Academia",
+    "aliases": [
+      "LWA"
+    ],
+    "subgenres": [
+      "magical_girl"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "witch academy, wands",
+    "status": "draft",
+    "depth_score": 79,
+    "file_sha": "99ba67635b559a88639bca87e0a908fe7d8a42de8d689c413a91c30fbabc59ca"
   },
   {
     "id": "macross",
@@ -638,6 +775,21 @@
     "file_sha": "6a308e2e1bb9e96ebae483079ae468adc096eee484af5098cf52fd3f8ce44f42"
   },
   {
+    "id": "pokemon",
+    "title": "Pokemon",
+    "aliases": [
+      "Pokémon"
+    ],
+    "subgenres": [
+      "creature"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Pokemon types, trainers, gyms",
+    "status": "draft",
+    "depth_score": 79,
+    "file_sha": "b68218e9ba28c23b3f23613ffe8003e64e01c383bb1f2941af2c7a35314827fb"
+  },
+  {
     "id": "promare",
     "title": "Promare",
     "aliases": [
@@ -667,6 +819,37 @@
     "status": "draft",
     "depth_score": 77,
     "file_sha": "f307c6a201c20df3ad95b55a694cb8248f3365ce494341e639b6aba186256d3f"
+  },
+  {
+    "id": "madoka_magica",
+    "title": "Puella Magi Madoka Magica",
+    "aliases": [
+      "Mahou Shoujo Madoka Magica"
+    ],
+    "subgenres": [
+      "magical_girl",
+      "dark_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "contracts, soul gems, witches",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "123a91af87c47173727715c50104d22c88382c520cd3f38a857f3748ffe1157c"
+  },
+  {
+    "id": "sailor_moon",
+    "title": "Sailor Moon",
+    "aliases": [
+      "Pretty Guardian Sailor Moon"
+    ],
+    "subgenres": [
+      "magical_girl"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "guardian transformations",
+    "status": "draft",
+    "depth_score": 79,
+    "file_sha": "370494e2d10a49b46b84412b6c9dff69dab6288fc3b4fcea1071a26d7321560d"
   },
   {
     "id": "shaman_king",
@@ -730,6 +913,22 @@
     "file_sha": "fd76ac84e87e9aecf489de564b97221038e9a919a4053088a618cf0ec2a24b92"
   },
   {
+    "id": "spy_x_family",
+    "title": "Spy x Family",
+    "aliases": [
+      "Spy × Family",
+      "Spy Family"
+    ],
+    "subgenres": [
+      "supernatural"
+    ],
+    "system_kind": "social",
+    "system_name": "spies, assassins, telepathy",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "534a41d502a01cf76e7c7e1111b934191a8101baa95d8f4d4dd8fb8f97fc01bd"
+  },
+  {
     "id": "steins_gate",
     "title": "Steins;Gate",
     "aliases": [
@@ -744,6 +943,21 @@
     "status": "draft",
     "depth_score": 77,
     "file_sha": "4fc440ca42faaa5c6b38f250f06ff8544ccb7412e02bec3c44059091f6bde287"
+  },
+  {
+    "id": "apothecary_diaries",
+    "title": "The Apothecary Diaries",
+    "aliases": [
+      "Kusuriya no Hitorigoto"
+    ],
+    "subgenres": [
+      "psychological"
+    ],
+    "system_kind": "none",
+    "system_name": "court mysteries, medicine",
+    "status": "draft",
+    "depth_score": 77,
+    "file_sha": "73b40313785fb6fdd3f474c2992fd73df626ec1f5a71e12e8efdd4ddadc2926a"
   },
   {
     "id": "prince_of_tennis",
@@ -850,5 +1064,21 @@
     "status": "draft",
     "depth_score": 75,
     "file_sha": "4419c26c4f76146896056ca1c976800163c67d56204428639f3f60f0198a25da"
+  },
+  {
+    "id": "yu_gi_oh",
+    "title": "Yu-Gi-Oh!",
+    "aliases": [
+      "Yu Gi Oh",
+      "Yugioh"
+    ],
+    "subgenres": [
+      "creature"
+    ],
+    "system_kind": "social",
+    "system_name": "Duel Monsters, card rules",
+    "status": "draft",
+    "depth_score": 78,
+    "file_sha": "aed57124714a9bb2c7f48ef9f1b78554db7f3bc983b592663cc8809c16f5de8f"
   }
 ]

@@ -1,0 +1,629 @@
+{
+ "id": "madoka_magica",
+ "title": "Puella Magi Madoka Magica",
+ "aliases": [
+  "Mahou Shoujo Madoka Magica"
+ ],
+ "subgenres": [
+  "magical_girl",
+  "dark_fantasy"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Puella Magi Madoka Magica · madokamagicausa.com",
+   "kind": "official",
+   "url": "https://madokamagicausa.com/",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "contracts, soul gems, witches",
+  "system_kind": "supernatural",
+  "source": "A wish carries a lasting obligation",
+  "acquisition": "A contract exchanges a wish for magical responsibilities.",
+  "visible_signature": "violet dots flicker",
+  "categories": [
+   {
+    "id": "tracker",
+    "name": "Tracker",
+    "description": "Follows magical traces.",
+    "everyday_use": "Map a bus route.",
+    "combat_use": "Mark a moving landmark.",
+    "visual": "violet dots flicker",
+    "color": "violet"
+   },
+   {
+    "id": "protector",
+    "name": "Protector",
+    "description": "Shelters commuters.",
+    "everyday_use": "Share an umbrella.",
+    "combat_use": "Group everyone near the real stairs.",
+    "visual": "pink canopy",
+    "color": "pink"
+   },
+   {
+    "id": "listener",
+    "name": "Listener",
+    "description": "Recognizes a sound cue.",
+    "everyday_use": "Tune a school piano.",
+    "combat_use": "Count the missed beat.",
+    "visual": "cyan ripples",
+    "color": "cyan"
+   },
+   {
+    "id": "guide",
+    "name": "Guide",
+    "description": "Keeps a group together.",
+    "everyday_use": "Lead a study group.",
+    "combat_use": "Accept another guide’s help.",
+    "visual": "gold thread",
+    "color": "gold"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "contractee",
+    "label": "contractee",
+    "meaning": "A contract exchanges a wish for magical responsibilities.",
+    "order": 0
+   },
+   {
+    "id": "patroller",
+    "label": "patroller",
+    "meaning": "Magic use burdens a Soul Gem",
+    "order": 1
+   },
+   {
+    "id": "mentor",
+    "label": "mentor",
+    "meaning": "An ordinary helper cannot grant wishes",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "A contract grants one wish",
+   "Magic use burdens a Soul Gem",
+   "A labyrinth can distort space",
+   "A witch has a distinct motif"
+  ],
+  "combat_logic": [
+   "Maps wrinkle inside the maze.",
+   "The shelter cannot move.",
+   "Volume feeds confusion.",
+   "More magic raises the cost."
+  ],
+  "naming_pattern": "Invent a short contracts nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "A contract grants one wish.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Magic use burdens a Soul Gem.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "A labyrinth can distort space.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "A witch has a distinct motif.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "An ordinary helper cannot grant wishes.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A new gift cannot erase the bargain.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Limit later spoilers.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Allow hope through cooperation.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "soul_gem",
+    "term": "Soul Gem",
+    "meaning": "contracted magical focus",
+    "usage": "Soul Gem — contracted magical focus",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "grief_seed",
+    "term": "Grief Seed",
+    "meaning": "purifying resource",
+    "usage": "Grief Seed — purifying resource",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "witch",
+    "term": "witch",
+    "meaning": "labyrinth threat",
+    "usage": "witch — labyrinth threat",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "labyrinth",
+    "term": "labyrinth",
+    "meaning": "distorted domain",
+    "usage": "labyrinth — distorted domain",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "familiar",
+    "term": "familiar",
+    "meaning": "witch servant",
+    "usage": "familiar — witch servant",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "contract",
+    "term": "contract",
+    "meaning": "binding exchange",
+    "usage": "contract — binding exchange",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "wish",
+    "term": "wish",
+    "meaning": "single request",
+    "usage": "wish — single request",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "magic",
+    "term": "magic",
+    "meaning": "costly power",
+    "usage": "magic — costly power",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "barrier",
+    "term": "barrier",
+    "meaning": "domain boundary",
+    "usage": "barrier — domain boundary",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "patrol",
+    "term": "patrol",
+    "meaning": "protective watch",
+    "usage": "patrol — protective watch",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "school",
+    "term": "school",
+    "meaning": "ordinary life",
+    "usage": "school — ordinary life",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "mentor",
+    "term": "mentor",
+    "meaning": "experienced guide",
+    "usage": "mentor — experienced guide",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "tracker",
+    "term": "Tracker",
+    "meaning": "Follows magical traces.",
+    "usage": "Our tracker has a plan."
+   },
+   {
+    "id": "protector",
+    "term": "Protector",
+    "meaning": "Shelters commuters.",
+    "usage": "Our protector has a plan."
+   },
+   {
+    "id": "listener",
+    "term": "Listener",
+    "meaning": "Recognizes a sound cue.",
+    "usage": "Our listener has a plan."
+   },
+   {
+    "id": "guide",
+    "term": "Guide",
+    "meaning": "Keeps a group together.",
+    "usage": "Our guide has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against paper scraps",
+  "shading": "Two tones under the clock",
+  "lighting": "Fluorescents across the notebook",
+  "atmosphere": "Glass architecture interrupted by torn collage",
+  "palette": [
+   "violet",
+   "pink",
+   "cyan",
+   "gold"
+  ],
+  "composition": [
+   "low past gem",
+   "overhead at Mall",
+   "tight on token"
+  ],
+  "vfx_language": [
+   "violet dots flicker",
+   "pink canopy",
+   "cyan ripples",
+   "gold thread"
+  ],
+  "signature_shapes": [
+   "faceted oval",
+   "brass disc",
+   "pleated cone"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "Visible cue for a wish carries a lasting obligation",
+  "hero_power_colors": [
+   "violet",
+   "pink",
+   "cyan",
+   "gold"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "cool",
+   "pastel",
+   "neon",
+   "warm"
+  ],
+  "backdrops": [
+   "city",
+   "none",
+   "yard",
+   "space",
+   "trees",
+   "houses",
+   "plaza"
+  ],
+  "floors": [
+   "street",
+   "tile",
+   "concrete",
+   "carpet",
+   "stone",
+   "wood"
+  ],
+  "walls": [
+   "gray",
+   "white",
+   "teal",
+   "navy",
+   "purple",
+   "cream"
+  ],
+  "cast_style": "ring",
+  "power_style": "flare",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "violet cropped jacket with paper scraps trim",
+   "pink loose overshirt with paper scraps trim",
+   "cyan rolled cuffs with paper scraps trim",
+   "gold layered vest with paper scraps trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "guide",
+    "who": "guide",
+    "description": "violet cropped jacket with paper scraps trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "student",
+    "who": "student",
+    "description": "pink loose overshirt with paper scraps trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "mentor",
+    "who": "mentor",
+    "description": "cyan rolled cuffs with paper scraps trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "observer",
+    "who": "observer",
+    "description": "gold layered vest with paper scraps trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "gem",
+    "name": "gem",
+    "looks_like": "faceted oval",
+    "sculpt_hint": "Block the gem silhouette, split the faceted oval into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "token",
+    "name": "token",
+    "looks_like": "brass disc",
+    "sculpt_hint": "Block the token silhouette, split the brass disc into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "umbrella",
+    "name": "umbrella",
+    "looks_like": "pleated cone",
+    "sculpt_hint": "Block the umbrella silhouette, split the pleated cone into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with paper scraps",
+   "short uneven fringe",
+   "an expressive brow beneath a cyan band"
+  ],
+  "oc_rules": [
+   "Invent a local guide outside the central cast.",
+   "Use paper scraps as an original motif.",
+   "Leave insignia blank.",
+   "Never combine time traveler saving pink-haired friend."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Mitakihara",
+   "station ward",
+   "labyrinth"
+  ],
+  "institutions": [
+   "school",
+   "rail office",
+   "music club"
+  ],
+  "factions": [
+   "contractees",
+   "commuters",
+   "familiars"
+  ],
+  "hierarchy": [
+   "contractee",
+   "patroller",
+   "mentor"
+  ],
+  "everyday_life": [
+   "Map a bus route.",
+   "Share an umbrella.",
+   "Tune a school piano.",
+   "Lead a study group.",
+   "A guide checks the gem before leaving Station.",
+   "A student checks the token before leaving Classroom.",
+   "A mentor checks the umbrella before leaving Mall."
+  ],
+  "environments": [
+   {
+    "id": "station",
+    "name": "Station",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "gray",
+    "backdrop": "city",
+    "mood": "cool",
+    "visual_brief": "Station, clock framed by steps with bench in the foreground.",
+    "architecture": "Steps along the street approach to the clock",
+    "lighting": "Headlights across the bench",
+    "key_objects": [
+     "clock",
+     "bench"
+    ],
+    "landmark_hint": "Oversize clock in silhouette above the bench"
+   },
+   {
+    "id": "classroom",
+    "name": "Classroom",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "cool",
+    "visual_brief": "Classroom, window framed by partitions with notebook in the foreground.",
+    "architecture": "Partitions along the tile approach to the window",
+    "lighting": "Fluorescents across the notebook",
+    "key_objects": [
+     "window",
+     "notebook"
+    ],
+    "landmark_hint": "Oversize window in silhouette above the notebook"
+   },
+   {
+    "id": "mall",
+    "name": "Mall",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "white",
+    "backdrop": "none",
+    "mood": "pastel",
+    "visual_brief": "Mall, display framed by shelves with bag in the foreground.",
+    "architecture": "Shelves along the tile approach to the display",
+    "lighting": "Pendants across the bag",
+    "key_objects": [
+     "display",
+     "bag"
+    ],
+    "landmark_hint": "Oversize display in silhouette above the bag"
+   },
+   {
+    "id": "roof",
+    "name": "Roof",
+    "kind": "exterior",
+    "floor": "concrete",
+    "walls": "teal",
+    "backdrop": "yard",
+    "mood": "cool",
+    "visual_brief": "Roof, fence framed by fences with chair in the foreground.",
+    "architecture": "Fences along the concrete approach to the fence",
+    "lighting": "Floodlights across the chair",
+    "key_objects": [
+     "fence",
+     "chair"
+    ],
+    "landmark_hint": "Oversize fence in silhouette above the chair"
+   },
+   {
+    "id": "theater",
+    "name": "Theater",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "Theater, curtain framed by curtains with mask in the foreground.",
+    "architecture": "Curtains along the carpet approach to the curtain",
+    "lighting": "Spotlights across the mask",
+    "key_objects": [
+     "curtain",
+     "mask"
+    ],
+    "landmark_hint": "Oversize curtain in silhouette above the mask"
+   },
+   {
+    "id": "maze",
+    "name": "Maze",
+    "kind": "exterior",
+    "floor": "concrete",
+    "walls": "purple",
+    "backdrop": "space",
+    "mood": "neon",
+    "visual_brief": "Maze, door framed by platforms with ribbon in the foreground.",
+    "architecture": "Platforms along the concrete approach to the door",
+    "lighting": "Starlight across the ribbon",
+    "key_objects": [
+     "door",
+     "ribbon"
+    ],
+    "landmark_hint": "Oversize door in silhouette above the ribbon"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Glass architecture interrupted by torn collage",
+  "stakes": "The same poster returns.",
+  "humor": "Share an umbrella.",
+  "pacing": "Pause at a door opens onto fabric. before the choice.",
+  "themes": [
+   "A wish carries a lasting obligation",
+   "contractee,patroller,mentor",
+   "Echo chorus"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Follows magical traces. Mark a moving landmark.",
+   "world_hook": "In this town, one wish can cost every free evening."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Shelters commuters. Group everyone near the real stairs.",
+   "world_hook": "In this town, a contract grants one wish."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Recognizes a sound cue. Count the missed beat.",
+   "world_hook": "In this town, magic use burdens a Soul Gem."
+  }
+ ],
+ "threats": [
+  {
+   "id": "looping_corridor",
+   "kind": "Looping corridor",
+   "signature": "The same poster returns.",
+   "beats_normal_powers_by": "Maps wrinkle inside the maze.",
+   "counter_hint": "Mark a moving landmark."
+  },
+  {
+   "id": "false_exit",
+   "kind": "False exit",
+   "signature": "A door opens onto fabric.",
+   "beats_normal_powers_by": "The shelter cannot move.",
+   "counter_hint": "Group everyone near the real stairs."
+  },
+  {
+   "id": "echo_chorus",
+   "kind": "Echo chorus",
+   "signature": "Voices copy each other.",
+   "beats_normal_powers_by": "Volume feeds confusion.",
+   "counter_hint": "Count the missed beat."
+  },
+  {
+   "id": "fading_glow",
+   "kind": "Fading glow",
+   "signature": "A gem grows cloudy.",
+   "beats_normal_powers_by": "More magic raises the cost.",
+   "counter_hint": "Accept another guide’s help."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "A contract grants one wish",
+   "Magic use burdens a Soul Gem",
+   "A labyrinth can distort space",
+   "A witch has a distinct motif",
+   "An ordinary helper cannot grant wishes",
+   "A new gift cannot erase the bargain"
+  ],
+  "canon_characters": [
+   "Madoka",
+   "Kaname",
+   "Homura",
+   "Akemi",
+   "Sayaka",
+   "Miki",
+   "Mami",
+   "Tomoe",
+   "Kyoko",
+   "Sakura",
+   "Kyubey",
+   "Nagisa"
+  ],
+  "signature_moves": [
+   "Tiro Finale",
+   "Walpurgisnacht",
+   "Law of Cycles",
+   "Ultimate Madoka",
+   "Bebe",
+   "Clara Dolls"
+  ],
+  "signature_combos": [
+   "time traveler saving pink-haired friend",
+   "white mascot with red eyes"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

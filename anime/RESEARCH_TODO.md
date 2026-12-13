@@ -41,3 +41,23 @@ Check the cited editions, rank terminology, translated move exclusions and local
 ## Wave 4 · draft profiles
 
 Check the cited editions, rank terminology, translated move exclusions and local staging suggestions before review for akira code_geass cowboy_bebop cyberpunk_edgerunners darling_franxx eighty_six evangelion ghost_in_the_shell gundam_uc gundam_witch gurren_lagann macross promare psycho_pass steins_gate.
+
+## Wave 5 · draft profiles
+
+Draft-only. Public source entries establish the premise. Check detailed canon, English names, rank ladders and signature exclusions against the selected edition before review. Original backgrounds, event rules, role progressions and hazards are local writing options, not canonical additions. Character and technique names serve as exclusions only.
+danganronpa — Use a nonviolent mock class trial. Verify which game localization supplies talent names.
+erased — Revival is protagonist-linked. Use an adjacent witness and a single unexplained loop rather than a new formal lineage.
+sailor_moon — Check guardian naming by continuity. Keep the Solar System cast absent.
+cardcaptor_sakura — Do not create a second canonical card owner or replace the sealed deck.
+madoka_magica — Early TV premise only. Avoid late revelations and depictions of self-harm.
+little_witch_academia — Verify exact energy source and school terminology for TV continuity.
+pokemon — Avoid named species and designs. Check gym and league rules for the chosen region.
+digimon — Use a parallel group. Verify dubbed level names, devices and evolution triggers.
+yu_gi_oh — Use fictional free exhibitions with no stakes. Verify timeline-specific phases and card effects.
+beyblade — Original series only. Verify tournament scoring before writing an official match.
+frieren — Check exam jurisdiction and spell translations. No instant time reversal.
+delicious_in_dungeon — Keep all food fictional. Verify island-specific magic, resurrection limits and ecology.
+apothecary_diaries — No real medicine, toxicology or treatment. Check court titles against the selected translation.
+bookworm — Verify guild rules, church roles and mana access by arc. Avoid medical advice.
+spy_x_family — Check the political setting. Use a civilian mix-up, never espionage methods.
+Check the cited editions, rank terminology, translated move exclusions and local staging suggestions before review for apothecary_diaries beyblade bookworm cardcaptor_sakura danganronpa delicious_in_dungeon digimon erased frieren little_witch_academia madoka_magica pokemon sailor_moon spy_x_family yu_gi_oh.

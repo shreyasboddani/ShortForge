@@ -1,0 +1,623 @@
+{
+ "id": "danganronpa",
+ "title": "Danganronpa",
+ "aliases": [
+  "Trigger Happy Havoc"
+ ],
+ "subgenres": [
+  "psychological"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Danganronpa · store.steampowered.com",
+   "kind": "official",
+   "url": "https://store.steampowered.com/app/413410/",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "killing game, class trials",
+  "system_kind": "social",
+  "source": "Consensus must survive contradiction",
+  "acquisition": "Enter a sealed campus with an exceptional talent.",
+  "visible_signature": "cards slide together",
+  "categories": [
+   {
+    "id": "archivist",
+    "name": "Archivist",
+    "description": "Orders testimony.",
+    "everyday_use": "Sort library slips.",
+    "combat_use": "Compare a dated notice.",
+    "visual": "cards slide together",
+    "color": "pink"
+   },
+   {
+    "id": "illustrator",
+    "name": "Illustrator",
+    "description": "Draws a reconstruction.",
+    "everyday_use": "Sketch school halls.",
+    "combat_use": "Show the blind spot.",
+    "visual": "pen traces doorway",
+    "color": "violet"
+   },
+   {
+    "id": "debater",
+    "name": "Debater",
+    "description": "Tests a claim.",
+    "everyday_use": "Rehearse speeches.",
+    "combat_use": "Read the dissent.",
+    "visual": "word tiles collide",
+    "color": "cyan"
+   },
+   {
+    "id": "custodian",
+    "name": "Custodian",
+    "description": "Knows room layouts.",
+    "everyday_use": "Fold spare chairs.",
+    "combat_use": "Restore the seating chart.",
+    "visual": "keys sway",
+    "color": "white"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "newcomer",
+    "label": "newcomer",
+    "meaning": "Enter a sealed campus with an exceptional talent.",
+    "order": 0
+   },
+   {
+    "id": "investigator",
+    "label": "investigator",
+    "meaning": "A trial tests testimony",
+    "order": 1
+   },
+   {
+    "id": "spokesperson",
+    "label": "spokesperson",
+    "meaning": "Knowledge is limited by observation",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "Each student has a talent",
+   "A trial tests testimony",
+   "Evidence can contradict claims",
+   "A vote resolves the accusation"
+  ],
+  "combat_logic": [
+   "Statements rely on the wrong hour.",
+   "A witness guessed.",
+   "The last doubt goes unheard.",
+   "Memory no longer fits."
+  ],
+  "naming_pattern": "Invent a short killing game nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "Each student has a talent.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "A trial tests testimony.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Evidence can contradict claims.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "A vote resolves the accusation.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "Knowledge is limited by observation.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "The host sets rules.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Use a mock dispute.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Make contradictions visible.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "ultimate",
+    "term": "Ultimate",
+    "meaning": "recognized talent",
+    "usage": "Ultimate — recognized talent",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "class_trial",
+    "term": "class trial",
+    "meaning": "group inquiry",
+    "usage": "class trial — group inquiry",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "evidence",
+    "term": "evidence",
+    "meaning": "recorded clue",
+    "usage": "evidence — recorded clue",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "testimony",
+    "term": "testimony",
+    "meaning": "witness account",
+    "usage": "testimony — witness account",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "contradiction",
+    "term": "contradiction",
+    "meaning": "incompatible facts",
+    "usage": "contradiction — incompatible facts",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "verdict",
+    "term": "verdict",
+    "meaning": "group decision",
+    "usage": "verdict — group decision",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "alibi",
+    "term": "alibi",
+    "meaning": "account of whereabouts",
+    "usage": "alibi — account of whereabouts",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "investigation",
+    "term": "investigation",
+    "meaning": "clue gathering",
+    "usage": "investigation — clue gathering",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "academy",
+    "term": "academy",
+    "meaning": "school",
+    "usage": "academy — school",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "vote",
+    "term": "vote",
+    "meaning": "decision mechanism",
+    "usage": "vote — decision mechanism",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "dorm",
+    "term": "dorm",
+    "meaning": "student housing",
+    "usage": "dorm — student housing",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "rule",
+    "term": "rule",
+    "meaning": "announced condition",
+    "usage": "rule — announced condition",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "archivist",
+    "term": "Archivist",
+    "meaning": "Orders testimony.",
+    "usage": "Our archivist has a plan."
+   },
+   {
+    "id": "illustrator",
+    "term": "Illustrator",
+    "meaning": "Draws a reconstruction.",
+    "usage": "Our illustrator has a plan."
+   },
+   {
+    "id": "debater",
+    "term": "Debater",
+    "meaning": "Tests a claim.",
+    "usage": "Our debater has a plan."
+   },
+   {
+    "id": "custodian",
+    "term": "Custodian",
+    "meaning": "Knows room layouts.",
+    "usage": "Our custodian has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against broken checker",
+  "shading": "Two tones under the stage",
+  "lighting": "Candles across the clock",
+  "atmosphere": "Bright absurdity and careful reasoning",
+  "palette": [
+   "pink",
+   "violet",
+   "cyan",
+   "white"
+  ],
+  "composition": [
+   "low past card",
+   "overhead at Archive",
+   "tight on clock"
+  ],
+  "vfx_language": [
+   "cards slide together",
+   "pen traces doorway",
+   "word tiles collide",
+   "keys sway"
+  ],
+  "signature_shapes": [
+   "creased rectangle",
+   "split dial",
+   "spiral pad"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for consensus must survive contradiction",
+  "hero_power_colors": [
+   "pink",
+   "violet",
+   "cyan",
+   "white"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "cool",
+   "neon"
+  ],
+  "backdrops": [
+   "none",
+   "yard",
+   "trees",
+   "houses",
+   "plaza"
+  ],
+  "floors": [
+   "wood",
+   "tile",
+   "concrete",
+   "carpet",
+   "stone"
+  ],
+  "walls": [
+   "cream",
+   "brown",
+   "gray",
+   "teal",
+   "navy"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "pink cropped jacket with broken checker trim",
+   "violet loose overshirt with broken checker trim",
+   "cyan rolled cuffs with broken checker trim",
+   "white layered vest with broken checker trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "archivist",
+    "who": "archivist",
+    "description": "pink cropped jacket with broken checker trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "artist",
+    "who": "artist",
+    "description": "violet loose overshirt with broken checker trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "debater",
+    "who": "debater",
+    "description": "cyan rolled cuffs with broken checker trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "custodian",
+    "who": "custodian",
+    "description": "white layered vest with broken checker trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "card",
+    "name": "card",
+    "looks_like": "creased rectangle",
+    "sculpt_hint": "Block the card silhouette, split the creased rectangle into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "clock",
+    "name": "clock",
+    "looks_like": "split dial",
+    "sculpt_hint": "Block the clock silhouette, split the split dial into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "notebook",
+    "name": "notebook",
+    "looks_like": "spiral pad",
+    "sculpt_hint": "Block the notebook silhouette, split the spiral pad into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with broken checker",
+   "short uneven fringe",
+   "an expressive brow beneath a cyan band"
+  ],
+  "oc_rules": [
+   "Invent a local archivist outside the central cast.",
+   "Use broken checker as an original motif.",
+   "Leave insignia blank.",
+   "Never combine black and white bear host."
+  ]
+ },
+ "world": {
+  "regions": [
+   "dorm floor",
+   "academy wing",
+   "trial level"
+  ],
+  "institutions": [
+   "academy",
+   "library committee",
+   "student council"
+  ],
+  "factions": [
+   "students",
+   "investigators",
+   "moderators"
+  ],
+  "hierarchy": [
+   "newcomer",
+   "investigator",
+   "spokesperson"
+  ],
+  "everyday_life": [
+   "Sort library slips.",
+   "Sketch school halls.",
+   "Rehearse speeches.",
+   "Fold spare chairs.",
+   "A archivist checks the card before leaving Assembly gym.",
+   "A artist checks the clock before leaving Dorm.",
+   "A debater checks the notebook before leaving Archive."
+  ],
+  "environments": [
+   {
+    "id": "assembly_gym",
+    "name": "Assembly gym",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Assembly gym, stage framed by bleachers with chair in the foreground.",
+    "architecture": "Bleachers along the wood approach to the stage",
+    "lighting": "Skylights across the chair",
+    "key_objects": [
+     "stage",
+     "chair"
+    ],
+    "landmark_hint": "Oversize stage in silhouette above the chair"
+   },
+   {
+    "id": "dorm",
+    "name": "Dorm",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Dorm, desk framed by lintels with clock in the foreground.",
+    "architecture": "Lintels along the wood approach to the desk",
+    "lighting": "Candles across the clock",
+    "key_objects": [
+     "desk",
+     "clock"
+    ],
+    "landmark_hint": "Oversize desk in silhouette above the clock"
+   },
+   {
+    "id": "archive",
+    "name": "Archive",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Archive, shelf framed by cubbies with file in the foreground.",
+    "architecture": "Cubbies along the wood approach to the shelf",
+    "lighting": "Sidelights across the file",
+    "key_objects": [
+     "shelf",
+     "file"
+    ],
+    "landmark_hint": "Oversize shelf in silhouette above the file"
+   },
+   {
+    "id": "lab",
+    "name": "Lab",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "cool",
+    "visual_brief": "Lab, screen framed by partitions with calendar in the foreground.",
+    "architecture": "Partitions along the tile approach to the screen",
+    "lighting": "Fluorescents across the calendar",
+    "key_objects": [
+     "screen",
+     "calendar"
+    ],
+    "landmark_hint": "Oversize screen in silhouette above the calendar"
+   },
+   {
+    "id": "courtyard",
+    "name": "Courtyard",
+    "kind": "exterior",
+    "floor": "concrete",
+    "walls": "teal",
+    "backdrop": "yard",
+    "mood": "cool",
+    "visual_brief": "Courtyard, bench framed by fences with fence in the foreground.",
+    "architecture": "Fences along the concrete approach to the bench",
+    "lighting": "Floodlights across the fence",
+    "key_objects": [
+     "bench",
+     "fence"
+    ],
+    "landmark_hint": "Oversize bench in silhouette above the fence"
+   },
+   {
+    "id": "trial_hall",
+    "name": "Trial hall",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "Trial hall, podium framed by curtains with tile in the foreground.",
+    "architecture": "Curtains along the carpet approach to the podium",
+    "lighting": "Spotlights across the tile",
+    "key_objects": [
+     "podium",
+     "tile"
+    ],
+    "landmark_hint": "Oversize podium in silhouette above the tile"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Bright absurdity and careful reasoning",
+  "stakes": "Two clocks disagree.",
+  "humor": "Sketch school halls.",
+  "pacing": "Pause at a pillar hides the desk. before the choice.",
+  "themes": [
+   "Consensus must survive contradiction",
+   "newcomer,investigator,spokesperson",
+   "Consensus"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Orders testimony. Compare a dated notice.",
+   "world_hook": "In this school, our class has to agree on one truth."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Draws a reconstruction. Show the blind spot.",
+   "world_hook": "In this town, each student has a talent."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Tests a claim. Read the dissent.",
+   "world_hook": "In this town, a trial tests testimony."
+  }
+ ],
+ "threats": [
+  {
+   "id": "false_timeline",
+   "kind": "False timeline",
+   "signature": "Two clocks disagree.",
+   "beats_normal_powers_by": "Statements rely on the wrong hour.",
+   "counter_hint": "Compare a dated notice."
+  },
+  {
+   "id": "missing_angle",
+   "kind": "Missing angle",
+   "signature": "A pillar hides the desk.",
+   "beats_normal_powers_by": "A witness guessed.",
+   "counter_hint": "Show the blind spot."
+  },
+  {
+   "id": "consensus",
+   "kind": "Consensus",
+   "signature": "Every hand rises.",
+   "beats_normal_powers_by": "The last doubt goes unheard.",
+   "counter_hint": "Read the dissent."
+  },
+  {
+   "id": "changed_room",
+   "kind": "Changed room",
+   "signature": "A chair sits backward.",
+   "beats_normal_powers_by": "Memory no longer fits.",
+   "counter_hint": "Restore the seating chart."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "Each student has a talent",
+   "A trial tests testimony",
+   "Evidence can contradict claims",
+   "A vote resolves the accusation",
+   "Knowledge is limited by observation",
+   "The host sets rules"
+  ],
+  "canon_characters": [
+   "Makoto",
+   "Naegi",
+   "Kyoko",
+   "Kirigiri",
+   "Byakuya",
+   "Togami",
+   "Aoi",
+   "Asahina",
+   "Toko",
+   "Fukawa",
+   "Junko",
+   "Monokuma"
+  ],
+  "signature_moves": [
+   "Truth Bullet",
+   "Nonstop Debate",
+   "Closing Argument",
+   "Hope’s Peak Academy",
+   "Ultimate Despair",
+   "Monokuma File"
+  ],
+  "signature_combos": [
+   "black and white bear host",
+   "lucky student and detective"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

@@ -1,0 +1,635 @@
+{
+ "id": "digimon",
+ "title": "Digimon Adventure",
+ "aliases": [
+  "Digimon Adventure 1999"
+ ],
+ "subgenres": [
+  "creature"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Digimon Adventure · lineup.toei-anim.co.jp",
+   "kind": "official",
+   "url": "https://lineup.toei-anim.co.jp/ja/tv/dejimon/story/",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "Digivolution, Digital World",
+  "system_kind": "technology",
+  "source": "Courage links two worlds",
+  "acquisition": "An original child meets a digital partner during a network disturbance.",
+  "visible_signature": "cyan grid",
+  "categories": [
+   {
+    "id": "scout",
+    "name": "Scout",
+    "description": "Surveys changing terrain.",
+    "everyday_use": "Map the schoolyard.",
+    "combat_use": "Watch the repeating edge.",
+    "visual": "cyan grid",
+    "color": "cyan"
+   },
+   {
+    "id": "carrier",
+    "name": "Carrier",
+    "description": "Supports small partners.",
+    "everyday_use": "Share a lunch pack.",
+    "combat_use": "Pause and share supplies.",
+    "visual": "orange pulse",
+    "color": "orange"
+   },
+   {
+    "id": "translator",
+    "name": "Translator",
+    "description": "Reads fragmented data.",
+    "everyday_use": "Sort puzzle pieces.",
+    "combat_use": "Compare a second fragment.",
+    "visual": "purple glyphs",
+    "color": "violet"
+   },
+   {
+    "id": "guardian",
+    "name": "Guardian",
+    "description": "Protects the group.",
+    "everyday_use": "Lead a crossing.",
+    "combat_use": "Trust the smallest partner.",
+    "visual": "green rings",
+    "color": "green"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "new_partner",
+    "label": "new partner",
+    "meaning": "An original child meets a digital partner during a network disturbance.",
+    "order": 0
+   },
+   {
+    "id": "guide",
+    "label": "guide",
+    "meaning": "Digivolution changes form",
+    "order": 1
+   },
+   {
+    "id": "team_anchor",
+    "label": "team anchor",
+    "meaning": "The Digital World has physical consequences",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "A child has a distinct partner",
+   "Digivolution changes form",
+   "Higher forms can be temporary",
+   "Exhaustion affects transformation"
+  ],
+  "combat_logic": [
+   "Old paths disappear.",
+   "Extra effort costs food.",
+   "A partial word misleads.",
+   "A large form cannot fit."
+  ],
+  "naming_pattern": "Invent a short Digivolution nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "A child has a distinct partner.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Digivolution changes form.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Higher forms can be temporary.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "Exhaustion affects transformation.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "The Digital World has physical consequences.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "Partners make their own choices.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Keep teamwork central.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Use original digital creatures.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "digital_world",
+    "term": "Digital World",
+    "meaning": "realm of living data",
+    "usage": "Digital World — realm of living data",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "partner",
+    "term": "partner",
+    "meaning": "linked companion",
+    "usage": "partner — linked companion",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "digivolution",
+    "term": "Digivolution",
+    "meaning": "change in form",
+    "usage": "Digivolution — change in form",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "data",
+    "term": "data",
+    "meaning": "world substance",
+    "usage": "data — world substance",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "rookie",
+    "term": "Rookie",
+    "meaning": "early stage",
+    "usage": "Rookie — early stage",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "champion",
+    "term": "Champion",
+    "meaning": "advanced stage",
+    "usage": "Champion — advanced stage",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "ultimate",
+    "term": "Ultimate",
+    "meaning": "higher stage",
+    "usage": "Ultimate — higher stage",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "mega",
+    "term": "Mega",
+    "meaning": "high stage",
+    "usage": "Mega — high stage",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "signal",
+    "term": "signal",
+    "meaning": "communication pulse",
+    "usage": "signal — communication pulse",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "gate",
+    "term": "gate",
+    "meaning": "world crossing",
+    "usage": "gate — world crossing",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "device",
+    "term": "device",
+    "meaning": "connection focus",
+    "usage": "device — connection focus",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "crest",
+    "term": "crest",
+    "meaning": "personal emblem",
+    "usage": "crest — personal emblem",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "scout",
+    "term": "Scout",
+    "meaning": "Surveys changing terrain.",
+    "usage": "Our scout has a plan."
+   },
+   {
+    "id": "carrier",
+    "term": "Carrier",
+    "meaning": "Supports small partners.",
+    "usage": "Our carrier has a plan."
+   },
+   {
+    "id": "translator",
+    "term": "Translator",
+    "meaning": "Reads fragmented data.",
+    "usage": "Our translator has a plan."
+   },
+   {
+    "id": "guardian",
+    "term": "Guardian",
+    "meaning": "Protects the group.",
+    "usage": "Our guardian has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against pixel bands",
+  "shading": "Two tones under the tent",
+  "lighting": "Starlight across the orb",
+  "atmosphere": "Playful exploration with sudden digital shifts",
+  "palette": [
+   "cyan",
+   "orange",
+   "violet",
+   "green"
+  ],
+  "composition": [
+   "low past tile",
+   "overhead at Beach",
+   "tight on pack"
+  ],
+  "vfx_language": [
+   "cyan grid",
+   "orange pulse",
+   "purple glyphs",
+   "green rings"
+  ],
+  "signature_shapes": [
+   "glass hexagon",
+   "square rucksack",
+   "layered sphere"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "Visible cue for courage links two worlds",
+  "hero_power_colors": [
+   "cyan",
+   "orange",
+   "violet",
+   "green"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "pastel",
+   "neon",
+   "cool",
+   "gloomy",
+   "warm"
+  ],
+  "backdrops": [
+   "hills",
+   "space",
+   "harbor",
+   "none",
+   "forest_mist",
+   "neon",
+   "trees",
+   "houses",
+   "plaza"
+  ],
+  "floors": [
+   "grass",
+   "concrete",
+   "wood",
+   "tile",
+   "dirt",
+   "street",
+   "stone"
+  ],
+  "walls": [
+   "green",
+   "purple",
+   "blue",
+   "gray",
+   "wood",
+   "navy",
+   "cream"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "cyan cropped jacket with pixel bands trim",
+   "orange loose overshirt with pixel bands trim",
+   "violet rolled cuffs with pixel bands trim",
+   "green layered vest with pixel bands trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "child",
+    "who": "child",
+    "description": "cyan cropped jacket with pixel bands trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "guide",
+    "who": "guide",
+    "description": "orange loose overshirt with pixel bands trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "scout",
+    "who": "scout",
+    "description": "violet rolled cuffs with pixel bands trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "caretaker",
+    "who": "caretaker",
+    "description": "green layered vest with pixel bands trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "tile",
+    "name": "tile",
+    "looks_like": "glass hexagon",
+    "sculpt_hint": "Block the tile silhouette, split the glass hexagon into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "pack",
+    "name": "pack",
+    "looks_like": "square rucksack",
+    "sculpt_hint": "Block the pack silhouette, split the square rucksack into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "orb",
+    "name": "orb",
+    "looks_like": "layered sphere",
+    "sculpt_hint": "Block the orb silhouette, split the layered sphere into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with pixel bands",
+   "short uneven fringe",
+   "an expressive brow beneath a violet band"
+  ],
+  "oc_rules": [
+   "Invent a local child outside the central cast.",
+   "Use pixel bands as an original motif.",
+   "Leave insignia blank.",
+   "Never combine goggled leader and orange dinosaur."
+  ]
+ },
+ "world": {
+  "regions": [
+   "summer camp",
+   "digital island",
+   "server district"
+  ],
+  "institutions": [
+   "camp staff",
+   "relay station",
+   "partner village"
+  ],
+  "factions": [
+   "children",
+   "partners",
+   "village guides"
+  ],
+  "hierarchy": [
+   "new partner",
+   "guide",
+   "team anchor"
+  ],
+  "everyday_life": [
+   "Map the schoolyard.",
+   "Share a lunch pack.",
+   "Sort puzzle pieces.",
+   "Lead a crossing.",
+   "A child checks the tile before leaving Camp.",
+   "A guide checks the pack before leaving Data bridge.",
+   "A scout checks the orb before leaving Beach."
+  ],
+  "environments": [
+   {
+    "id": "camp",
+    "name": "Camp",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "hills",
+    "mood": "pastel",
+    "visual_brief": "Camp, tent framed by terraces with pack in the foreground.",
+    "architecture": "Terraces along the grass approach to the tent",
+    "lighting": "Dawn across the pack",
+    "key_objects": [
+     "tent",
+     "pack"
+    ],
+    "landmark_hint": "Oversize tent in silhouette above the pack"
+   },
+   {
+    "id": "data_bridge",
+    "name": "Data bridge",
+    "kind": "exterior",
+    "floor": "concrete",
+    "walls": "purple",
+    "backdrop": "space",
+    "mood": "neon",
+    "visual_brief": "Data bridge, tile framed by platforms with orb in the foreground.",
+    "architecture": "Platforms along the concrete approach to the tile",
+    "lighting": "Starlight across the orb",
+    "key_objects": [
+     "tile",
+     "orb"
+    ],
+    "landmark_hint": "Oversize tile in silhouette above the orb"
+   },
+   {
+    "id": "beach",
+    "name": "Beach",
+    "kind": "exterior",
+    "floor": "wood",
+    "walls": "blue",
+    "backdrop": "harbor",
+    "mood": "cool",
+    "visual_brief": "Beach, pier framed by docks with shell in the foreground.",
+    "architecture": "Docks along the wood approach to the pier",
+    "lighting": "Glints across the shell",
+    "key_objects": [
+     "pier",
+     "shell"
+    ],
+    "landmark_hint": "Oversize pier in silhouette above the shell"
+   },
+   {
+    "id": "relay_room",
+    "name": "Relay room",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "cool",
+    "visual_brief": "Relay room, screen framed by partitions with cable in the foreground.",
+    "architecture": "Partitions along the tile approach to the screen",
+    "lighting": "Fluorescents across the cable",
+    "key_objects": [
+     "screen",
+     "cable"
+    ],
+    "landmark_hint": "Oversize screen in silhouette above the cable"
+   },
+   {
+    "id": "circuit_forest",
+    "name": "Circuit forest",
+    "kind": "exterior",
+    "floor": "dirt",
+    "walls": "wood",
+    "backdrop": "forest_mist",
+    "mood": "gloomy",
+    "visual_brief": "Circuit forest, tree framed by trunks with cube in the foreground.",
+    "architecture": "Trunks along the dirt approach to the tree",
+    "lighting": "Moonlight across the cube",
+    "key_objects": [
+     "tree",
+     "cube"
+    ],
+    "landmark_hint": "Oversize tree in silhouette above the cube"
+   },
+   {
+    "id": "city",
+    "name": "City",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "navy",
+    "backdrop": "neon",
+    "mood": "neon",
+    "visual_brief": "City, tower framed by billboards with sign in the foreground.",
+    "architecture": "Billboards along the street approach to the tower",
+    "lighting": "Reflections across the sign",
+    "key_objects": [
+     "tower",
+     "sign"
+    ],
+    "landmark_hint": "Oversize tower in silhouette above the sign"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Playful exploration with sudden digital shifts",
+  "stakes": "Tiles change color.",
+  "humor": "Share a lunch pack.",
+  "pacing": "Pause at a larger form shrinks. before the choice.",
+  "themes": [
+   "Courage links two worlds",
+   "new partner,guide,team anchor",
+   "Broken message"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Surveys changing terrain. Watch the repeating edge.",
+   "world_hook": "In this world, my partner changes when I keep a promise."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Supports small partners. Pause and share supplies.",
+   "world_hook": "In this town, a child has a distinct partner."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Reads fragmented data. Compare a second fragment.",
+   "world_hook": "In this town, digivolution changes form."
+  }
+ ],
+ "threats": [
+  {
+   "id": "terrain_refresh",
+   "kind": "Terrain refresh",
+   "signature": "Tiles change color.",
+   "beats_normal_powers_by": "Old paths disappear.",
+   "counter_hint": "Watch the repeating edge."
+  },
+  {
+   "id": "low_energy",
+   "kind": "Low energy",
+   "signature": "A larger form shrinks.",
+   "beats_normal_powers_by": "Extra effort costs food.",
+   "counter_hint": "Pause and share supplies."
+  },
+  {
+   "id": "broken_message",
+   "kind": "Broken message",
+   "signature": "The same symbol repeats.",
+   "beats_normal_powers_by": "A partial word misleads.",
+   "counter_hint": "Compare a second fragment."
+  },
+  {
+   "id": "split_path",
+   "kind": "Split path",
+   "signature": "A bridge divides.",
+   "beats_normal_powers_by": "A large form cannot fit.",
+   "counter_hint": "Trust the smallest partner."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "A child has a distinct partner",
+   "Digivolution changes form",
+   "Higher forms can be temporary",
+   "Exhaustion affects transformation",
+   "The Digital World has physical consequences",
+   "Partners make their own choices"
+  ],
+  "canon_characters": [
+   "Tai",
+   "Taichi",
+   "Matt",
+   "Yamato",
+   "Sora",
+   "Izzy",
+   "Koushiro",
+   "Mimi",
+   "Joe",
+   "Kari",
+   "Hikari",
+   "Agumon",
+   "Gabumon",
+   "Patamon"
+  ],
+  "signature_moves": [
+   "Pepper Breath",
+   "Terra Force",
+   "Garuru Cannon",
+   "Brave Shield",
+   "Crest of Courage",
+   "Omnimon"
+  ],
+  "signature_combos": [
+   "goggled leader and orange dinosaur",
+   "blue wolf and harmonica player"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

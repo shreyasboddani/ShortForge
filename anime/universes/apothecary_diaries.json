@@ -1,0 +1,616 @@
+{
+ "id": "apothecary_diaries",
+ "title": "The Apothecary Diaries",
+ "aliases": [
+  "Kusuriya no Hitorigoto"
+ ],
+ "subgenres": [
+  "psychological"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "The Apothecary Diaries · squareenixmangaandbooks.square-enix-games.com",
+   "kind": "official",
+   "url": "https://squareenixmangaandbooks.square-enix-games.com/en-us/series/the-apothecary-diaries",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "court mysteries, medicine",
+  "system_kind": "none",
+  "source": "Evidence travels through servants",
+  "acquisition": "Learn court routines through an assigned service post.",
+  "visible_signature": "green thread",
+  "categories": [
+   {
+    "id": "laundress",
+    "name": "Laundress",
+    "description": "Reads changes in fabric.",
+    "everyday_use": "Sort robes by room.",
+    "combat_use": "Check the repaired cuff.",
+    "visual": "green thread",
+    "color": "green"
+   },
+   {
+    "id": "clerk",
+    "name": "Clerk",
+    "description": "Tracks deliveries.",
+    "everyday_use": "List tea trays.",
+    "combat_use": "Compare the dinner bell.",
+    "visual": "gold seal",
+    "color": "gold"
+   },
+   {
+    "id": "attendant",
+    "name": "Attendant",
+    "description": "Knows etiquette.",
+    "everyday_use": "Prepare guest cushions.",
+    "combat_use": "Ask about the seating.",
+    "visual": "folded white fan",
+    "color": "white"
+   },
+   {
+    "id": "florist",
+    "name": "Florist",
+    "description": "Remembers arrangements.",
+    "everyday_use": "Replace wilted flowers.",
+    "combat_use": "Find the indoor vase.",
+    "visual": "pink petals",
+    "color": "pink"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "attendant",
+    "label": "attendant",
+    "meaning": "Learn court routines through an assigned service post.",
+    "order": 0
+   },
+   {
+    "id": "senior_attendant",
+    "label": "senior attendant",
+    "meaning": "Servants have assigned duties",
+    "order": 1
+   },
+   {
+    "id": "steward",
+    "label": "steward",
+    "meaning": "A minor breach can cost employment",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "Court rank limits access",
+   "Servants have assigned duties",
+   "A rumor needs corroboration",
+   "The rear palace has restricted entry"
+  ],
+  "combat_logic": [
+   "Color alone misleads.",
+   "The ledger counts one trip twice.",
+   "A direct question embarrasses her.",
+   "The garden calendar seems wrong."
+  ],
+  "naming_pattern": "Invent a short court mysteries nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "Court rank limits access.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Servants have assigned duties.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "A rumor needs corroboration.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "The rear palace has restricted entry.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "A minor breach can cost employment.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A clerk can misrecord a date.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Keep clues domestic.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Protect witnesses.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "rear_palace",
+    "term": "rear palace",
+    "meaning": "restricted household",
+    "usage": "rear palace — restricted household",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "consort",
+    "term": "consort",
+    "meaning": "royal partner",
+    "usage": "consort — royal partner",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "attendant",
+    "term": "attendant",
+    "meaning": "household aide",
+    "usage": "attendant — household aide",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "pavilion",
+    "term": "pavilion",
+    "meaning": "residential compound",
+    "usage": "pavilion — residential compound",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "ledger",
+    "term": "ledger",
+    "meaning": "written account",
+    "usage": "ledger — written account",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "seal",
+    "term": "seal",
+    "meaning": "official impression",
+    "usage": "seal — official impression",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "steward",
+    "term": "steward",
+    "meaning": "household officer",
+    "usage": "steward — household officer",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "court",
+    "term": "court",
+    "meaning": "royal community",
+    "usage": "court — royal community",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "maid",
+    "term": "maid",
+    "meaning": "domestic worker",
+    "usage": "maid — domestic worker",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "robe",
+    "term": "robe",
+    "meaning": "ceremonial garment",
+    "usage": "robe — ceremonial garment",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "audience",
+    "term": "audience",
+    "meaning": "formal meeting",
+    "usage": "audience — formal meeting",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "etiquette",
+    "term": "etiquette",
+    "meaning": "rules of conduct",
+    "usage": "etiquette — rules of conduct",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "laundress",
+    "term": "Laundress",
+    "meaning": "Reads changes in fabric.",
+    "usage": "Our laundress has a plan."
+   },
+   {
+    "id": "clerk",
+    "term": "Clerk",
+    "meaning": "Tracks deliveries.",
+    "usage": "Our clerk has a plan."
+   },
+   {
+    "id": "florist",
+    "term": "Florist",
+    "meaning": "Remembers arrangements.",
+    "usage": "Our florist has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against plum embroidery",
+  "shading": "Two tones under the basket",
+  "lighting": "Sunbeams across the flower",
+  "atmosphere": "Dry humor beneath formal ceremony",
+  "palette": [
+   "green",
+   "gold",
+   "white",
+   "pink"
+  ],
+  "composition": [
+   "low past fan",
+   "overhead at Archive",
+   "tight on seal"
+  ],
+  "vfx_language": [
+   "green thread",
+   "gold seal",
+   "folded white fan",
+   "pink petals"
+  ],
+  "signature_shapes": [
+   "pleated paper arc",
+   "carved square block",
+   "woven oval"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for evidence travels through servants",
+  "hero_power_colors": [
+   "green",
+   "gold",
+   "white",
+   "pink"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "pastel",
+   "neon",
+   "cool"
+  ],
+  "backdrops": [
+   "none",
+   "trees",
+   "plaza",
+   "houses"
+  ],
+  "floors": [
+   "wood",
+   "grass",
+   "stone",
+   "carpet"
+  ],
+  "walls": [
+   "cream",
+   "green",
+   "brown",
+   "navy",
+   "gray"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "green cropped jacket with plum embroidery trim",
+   "gold loose overshirt with plum embroidery trim",
+   "white rolled cuffs with plum embroidery trim",
+   "pink layered vest with plum embroidery trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "attendant",
+    "who": "attendant",
+    "description": "green cropped jacket with plum embroidery trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "clerk",
+    "who": "clerk",
+    "description": "gold loose overshirt with plum embroidery trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "florist",
+    "who": "florist",
+    "description": "white rolled cuffs with plum embroidery trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "steward",
+    "who": "steward",
+    "description": "pink layered vest with plum embroidery trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "fan",
+    "name": "fan",
+    "looks_like": "pleated paper arc",
+    "sculpt_hint": "Block the fan silhouette, split the pleated paper arc into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "seal",
+    "name": "seal",
+    "looks_like": "carved square block",
+    "sculpt_hint": "Block the seal silhouette, split the carved square block into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "basket",
+    "name": "basket",
+    "looks_like": "woven oval",
+    "sculpt_hint": "Block the basket silhouette, split the woven oval into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with plum embroidery",
+   "short uneven fringe",
+   "an expressive brow beneath a white band"
+  ],
+  "oc_rules": [
+   "Invent a local attendant outside the central cast.",
+   "Use plum embroidery as an original motif.",
+   "Leave insignia blank.",
+   "Never combine freckled green-haired palace taster."
+  ]
+ },
+ "world": {
+  "regions": [
+   "rear palace",
+   "outer court",
+   "capital district"
+  ],
+  "institutions": [
+   "palace household",
+   "records office",
+   "laundry service"
+  ],
+  "factions": [
+   "maids",
+   "clerks",
+   "consorts"
+  ],
+  "hierarchy": [
+   "attendant",
+   "senior attendant",
+   "steward"
+  ],
+  "everyday_life": [
+   "Sort robes by room.",
+   "List tea trays.",
+   "Prepare guest cushions.",
+   "Replace wilted flowers.",
+   "A attendant checks the fan before leaving Laundry.",
+   "A clerk checks the seal before leaving Garden.",
+   "A florist checks the basket before leaving Archive."
+  ],
+  "environments": [
+   {
+    "id": "laundry",
+    "name": "Laundry",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Laundry, basket framed by lintels with cloth in the foreground.",
+    "architecture": "Lintels along the wood approach to the basket",
+    "lighting": "Candles across the cloth",
+    "key_objects": [
+     "basket",
+     "cloth"
+    ],
+    "landmark_hint": "Oversize basket in silhouette above the cloth"
+   },
+   {
+    "id": "garden",
+    "name": "Garden",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Garden, vase framed by canopies with flower in the foreground.",
+    "architecture": "Canopies along the grass approach to the vase",
+    "lighting": "Sunbeams across the flower",
+    "key_objects": [
+     "vase",
+     "flower"
+    ],
+    "landmark_hint": "Oversize vase in silhouette above the flower"
+   },
+   {
+    "id": "archive",
+    "name": "Archive",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Archive, ledger framed by cubbies with seal in the foreground.",
+    "architecture": "Cubbies along the wood approach to the ledger",
+    "lighting": "Sidelights across the seal",
+    "key_objects": [
+     "ledger",
+     "seal"
+    ],
+    "landmark_hint": "Oversize ledger in silhouette above the seal"
+   },
+   {
+    "id": "courtyard",
+    "name": "Courtyard",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "cream",
+    "backdrop": "plaza",
+    "mood": "pastel",
+    "visual_brief": "Courtyard, arch framed by balconies with fan in the foreground.",
+    "architecture": "Balconies along the stone approach to the arch",
+    "lighting": "Daylight across the fan",
+    "key_objects": [
+     "arch",
+     "fan"
+    ],
+    "landmark_hint": "Oversize arch in silhouette above the fan"
+   },
+   {
+    "id": "pavilion",
+    "name": "Pavilion",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "Pavilion, screen framed by curtains with cushion in the foreground.",
+    "architecture": "Curtains along the carpet approach to the screen",
+    "lighting": "Spotlights across the cushion",
+    "key_objects": [
+     "screen",
+     "cushion"
+    ],
+    "landmark_hint": "Oversize screen in silhouette above the cushion"
+   },
+   {
+    "id": "market",
+    "name": "Market",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "brown",
+    "backdrop": "houses",
+    "mood": "warm",
+    "visual_brief": "Market, stall framed by porticos with tray in the foreground.",
+    "architecture": "Porticos along the stone approach to the stall",
+    "lighting": "Sunset across the tray",
+    "key_objects": [
+     "stall",
+     "tray"
+    ],
+    "landmark_hint": "Oversize stall in silhouette above the tray"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Dry humor beneath formal ceremony",
+  "stakes": "Two sleeves match.",
+  "humor": "List tea trays.",
+  "pacing": "Pause at a page appears twice. before the choice.",
+  "themes": [
+   "Evidence travels through servants",
+   "attendant,senior attendant,steward",
+   "Rank pressure"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Reads changes in fabric. Check the repaired cuff.",
+   "world_hook": "In this palace, even the laundry knows who stayed up late."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Tracks deliveries. Compare the dinner bell.",
+   "world_hook": "In this town, court rank limits access."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Knows etiquette. Ask about the seating.",
+   "world_hook": "In this town, servants have assigned duties."
+  }
+ ],
+ "threats": [
+  {
+   "id": "mixed_baskets",
+   "kind": "Mixed baskets",
+   "signature": "Two sleeves match.",
+   "beats_normal_powers_by": "Color alone misleads.",
+   "counter_hint": "Check the repaired cuff."
+  },
+  {
+   "id": "switched_date",
+   "kind": "Switched date",
+   "signature": "A page appears twice.",
+   "beats_normal_powers_by": "The ledger counts one trip twice.",
+   "counter_hint": "Compare the dinner bell."
+  },
+  {
+   "id": "rank_pressure",
+   "kind": "Rank pressure",
+   "signature": "A guest stays silent.",
+   "beats_normal_powers_by": "A direct question embarrasses her.",
+   "counter_hint": "Ask about the seating."
+  },
+  {
+   "id": "false_season",
+   "kind": "False season",
+   "signature": "A blossom opens early.",
+   "beats_normal_powers_by": "The garden calendar seems wrong.",
+   "counter_hint": "Find the indoor vase."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "Court rank limits access",
+   "Servants have assigned duties",
+   "A rumor needs corroboration",
+   "The rear palace has restricted entry",
+   "A minor breach can cost employment",
+   "A clerk can misrecord a date"
+  ],
+  "canon_characters": [
+   "Maomao",
+   "Jinshi",
+   "Gaoshun",
+   "Gyokuyou",
+   "Lihua",
+   "Lishu",
+   "Ah-Duo",
+   "Xiaolan",
+   "Lakan",
+   "Luomen",
+   "Suirei",
+   "Shisui"
+  ],
+  "signature_moves": [
+   "Jade Pavilion",
+   "Crystal Pavilion",
+   "Garnet Pavilion",
+   "Diamond Pavilion",
+   "Verdigris House",
+   "Wood Sorrel Hairpin"
+  ],
+  "signature_combos": [
+   "freckled green-haired palace taster",
+   "beautiful court official courts apothecary"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

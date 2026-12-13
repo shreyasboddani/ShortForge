@@ -1,0 +1,622 @@
+{
+ "id": "cardcaptor_sakura",
+ "title": "Cardcaptor Sakura",
+ "aliases": [
+  "Cardcaptor",
+  "Captura de cartas"
+ ],
+ "subgenres": [
+  "magical_girl"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Cardcaptor Sakura · ccsakura-official.com",
+   "kind": "official",
+   "url": "https://ccsakura-official.com/intro/index.html",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "Clow cards",
+  "system_kind": "supernatural",
+  "source": "A spirit's behavior explains the disturbance",
+  "acquisition": "An ordinary helper discovers traces of an escaped enchantment.",
+  "visible_signature": "fabric billows",
+  "categories": [
+   {
+    "id": "observer",
+    "name": "Observer",
+    "description": "Spots repeating behavior.",
+    "everyday_use": "Air out costumes.",
+    "combat_use": "Find the missing performer.",
+    "visual": "fabric billows",
+    "color": "pink"
+   },
+   {
+    "id": "costumer",
+    "name": "Costumer",
+    "description": "Reads performance clues.",
+    "everyday_use": "Mend a cuff.",
+    "combat_use": "Finish the rehearsal.",
+    "visual": "ribbon spirals",
+    "color": "cyan"
+   },
+   {
+    "id": "archivist",
+    "name": "Archivist",
+    "description": "Recognizes a symbol.",
+    "everyday_use": "Catalog a book.",
+    "combat_use": "Trace the borrowed bookmark.",
+    "visual": "gold page glints",
+    "color": "gold"
+   },
+   {
+    "id": "caretaker",
+    "name": "Caretaker",
+    "description": "Restores calm.",
+    "everyday_use": "Water the garden.",
+    "combat_use": "Play a quiet final note.",
+    "visual": "leaves turn together",
+    "color": "green"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "witness",
+    "label": "witness",
+    "meaning": "An ordinary helper discovers traces of an escaped enchantment.",
+    "order": 0
+   },
+   {
+    "id": "assistant",
+    "label": "assistant",
+    "meaning": "An enchantment follows its nature",
+    "order": 1
+   },
+   {
+    "id": "caretaker",
+    "label": "caretaker",
+    "meaning": "A disturbance leaves physical clues",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "A card embodies a specific phenomenon",
+   "An enchantment follows its nature",
+   "A witness cannot command the deck",
+   "A guardian has duties"
+  ],
+  "combat_logic": [
+   "Closing windows changes nothing.",
+   "Chasing makes it dance.",
+   "Copies repeat the blank.",
+   "Shouting adds echoes."
+  ],
+  "naming_pattern": "Invent a short Clow cards nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "A card embodies a specific phenomenon.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "An enchantment follows its nature.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "A witness cannot command the deck.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "A guardian has duties.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "A disturbance leaves physical clues.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A costume supplies no power.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Use school errands.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Resolve with empathy.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "clow_card",
+    "term": "Clow Card",
+    "meaning": "magical card",
+    "usage": "Clow Card — magical card",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "seal",
+    "term": "seal",
+    "meaning": "containment",
+    "usage": "seal — containment",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "guardian",
+    "term": "guardian",
+    "meaning": "keeper of a duty",
+    "usage": "guardian — keeper of a duty",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "spirit",
+    "term": "spirit",
+    "meaning": "personified force",
+    "usage": "spirit — personified force",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "spell",
+    "term": "spell",
+    "meaning": "magic effect",
+    "usage": "spell — magic effect",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "costume",
+    "term": "costume",
+    "meaning": "handmade disguise",
+    "usage": "costume — handmade disguise",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "charm",
+    "term": "charm",
+    "meaning": "lucky token",
+    "usage": "charm — lucky token",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "aura",
+    "term": "aura",
+    "meaning": "magical trace",
+    "usage": "aura — magical trace",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "library",
+    "term": "library",
+    "meaning": "book collection",
+    "usage": "library — book collection",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "festival",
+    "term": "festival",
+    "meaning": "school event",
+    "usage": "festival — school event",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "rehearsal",
+    "term": "rehearsal",
+    "meaning": "practice show",
+    "usage": "rehearsal — practice show",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "capture",
+    "term": "capture",
+    "meaning": "restoring control",
+    "usage": "capture — restoring control",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "observer",
+    "term": "Observer",
+    "meaning": "Spots repeating behavior.",
+    "usage": "Our observer has a plan."
+   },
+   {
+    "id": "costumer",
+    "term": "Costumer",
+    "meaning": "Reads performance clues.",
+    "usage": "Our costumer has a plan."
+   },
+   {
+    "id": "archivist",
+    "term": "Archivist",
+    "meaning": "Recognizes a symbol.",
+    "usage": "Our archivist has a plan."
+   },
+   {
+    "id": "caretaker",
+    "term": "Caretaker",
+    "meaning": "Restores calm.",
+    "usage": "Our caretaker has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against stitched petals",
+  "shading": "Two tones under the piano",
+  "lighting": "Sidelights across the thread",
+  "atmosphere": "Gentle school mystery with playful spirits",
+  "palette": [
+   "pink",
+   "cyan",
+   "gold",
+   "green"
+  ],
+  "composition": [
+   "low past bookmark",
+   "overhead at Garden",
+   "tight on bell"
+  ],
+  "vfx_language": [
+   "fabric billows",
+   "ribbon spirals",
+   "gold page glints",
+   "leaves turn together"
+  ],
+  "signature_shapes": [
+   "tasselled strip",
+   "gold dome",
+   "pink folded bow"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "Visible cue for a spirit's behavior explains the disturbance",
+  "hero_power_colors": [
+   "pink",
+   "cyan",
+   "gold",
+   "green"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "neon",
+   "cool"
+  ],
+  "backdrops": [
+   "none",
+   "trees",
+   "houses",
+   "plaza"
+  ],
+  "floors": [
+   "wood",
+   "grass",
+   "stone",
+   "carpet"
+  ],
+  "walls": [
+   "cream",
+   "brown",
+   "green",
+   "navy",
+   "gray"
+  ],
+  "cast_style": "ring",
+  "power_style": "flare",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "pink cropped jacket with stitched petals trim",
+   "cyan loose overshirt with stitched petals trim",
+   "gold rolled cuffs with stitched petals trim",
+   "green layered vest with stitched petals trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "helper",
+    "who": "helper",
+    "description": "pink cropped jacket with stitched petals trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "costumer",
+    "who": "costumer",
+    "description": "cyan loose overshirt with stitched petals trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "librarian",
+    "who": "librarian",
+    "description": "gold rolled cuffs with stitched petals trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "student",
+    "who": "student",
+    "description": "green layered vest with stitched petals trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "bookmark",
+    "name": "bookmark",
+    "looks_like": "tasselled strip",
+    "sculpt_hint": "Block the bookmark silhouette, split the tasselled strip into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "bell",
+    "name": "bell",
+    "looks_like": "gold dome",
+    "sculpt_hint": "Block the bell silhouette, split the gold dome into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "ribbon",
+    "name": "ribbon",
+    "looks_like": "pink folded bow",
+    "sculpt_hint": "Block the ribbon silhouette, split the pink folded bow into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with stitched petals",
+   "short uneven fringe",
+   "an expressive brow beneath a gold band"
+  ],
+  "oc_rules": [
+   "Invent a local helper outside the central cast.",
+   "Use stitched petals as an original motif.",
+   "Leave insignia blank.",
+   "Never combine winged key and yellow mascot."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Tomoeda",
+   "school quarter",
+   "riverside"
+  ],
+  "institutions": [
+   "elementary school",
+   "library",
+   "drama club"
+  ],
+  "factions": [
+   "students",
+   "helpers",
+   "spirits"
+  ],
+  "hierarchy": [
+   "witness",
+   "assistant",
+   "caretaker"
+  ],
+  "everyday_life": [
+   "Air out costumes.",
+   "Mend a cuff.",
+   "Catalog a book.",
+   "Water the garden.",
+   "A helper checks the bookmark before leaving Music room.",
+   "A costumer checks the bell before leaving Workshop.",
+   "A librarian checks the ribbon before leaving Garden."
+  ],
+  "environments": [
+   {
+    "id": "music_room",
+    "name": "Music room",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Music room, piano framed by bleachers with curtain in the foreground.",
+    "architecture": "Bleachers along the wood approach to the piano",
+    "lighting": "Skylights across the curtain",
+    "key_objects": [
+     "piano",
+     "curtain"
+    ],
+    "landmark_hint": "Oversize piano in silhouette above the curtain"
+   },
+   {
+    "id": "workshop",
+    "name": "Workshop",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Workshop, mannequin framed by cubbies with thread in the foreground.",
+    "architecture": "Cubbies along the wood approach to the mannequin",
+    "lighting": "Sidelights across the thread",
+    "key_objects": [
+     "mannequin",
+     "thread"
+    ],
+    "landmark_hint": "Oversize mannequin in silhouette above the thread"
+   },
+   {
+    "id": "garden",
+    "name": "Garden",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Garden, arch framed by canopies with pot in the foreground.",
+    "architecture": "Canopies along the grass approach to the arch",
+    "lighting": "Sunbeams across the pot",
+    "key_objects": [
+     "arch",
+     "pot"
+    ],
+    "landmark_hint": "Oversize arch in silhouette above the pot"
+   },
+   {
+    "id": "library",
+    "name": "Library",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Library, shelf framed by lintels with book in the foreground.",
+    "architecture": "Lintels along the wood approach to the shelf",
+    "lighting": "Candles across the book",
+    "key_objects": [
+     "shelf",
+     "book"
+    ],
+    "landmark_hint": "Oversize shelf in silhouette above the book"
+   },
+   {
+    "id": "street",
+    "name": "Street",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "brown",
+    "backdrop": "houses",
+    "mood": "warm",
+    "visual_brief": "Street, mailbox framed by porticos with bike in the foreground.",
+    "architecture": "Porticos along the stone approach to the mailbox",
+    "lighting": "Sunset across the bike",
+    "key_objects": [
+     "mailbox",
+     "bike"
+    ],
+    "landmark_hint": "Oversize mailbox in silhouette above the bike"
+   },
+   {
+    "id": "stage",
+    "name": "Stage",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "Stage, bell framed by curtains with mask in the foreground.",
+    "architecture": "Curtains along the carpet approach to the bell",
+    "lighting": "Spotlights across the mask",
+    "key_objects": [
+     "bell",
+     "mask"
+    ],
+    "landmark_hint": "Oversize bell in silhouette above the mask"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Gentle school mystery with playful spirits",
+  "stakes": "Every curtain rises.",
+  "humor": "Mend a cuff.",
+  "pacing": "Pause at an empty sleeve waves. before the choice.",
+  "themes": [
+   "A spirit's behavior explains the disturbance",
+   "witness,assistant,caretaker",
+   "Lost inscription"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Spots repeating behavior. Find the missing performer.",
+   "world_hook": "In this town, the school curtains bow before anybody enters."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Reads performance clues. Finish the rehearsal.",
+   "world_hook": "In this town, a card embodies a specific phenomenon."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Recognizes a symbol. Trace the borrowed bookmark.",
+   "world_hook": "In this town, an enchantment follows its nature."
+  }
+ ],
+ "threats": [
+  {
+   "id": "restless_breeze",
+   "kind": "Restless breeze",
+   "signature": "Every curtain rises.",
+   "beats_normal_powers_by": "Closing windows changes nothing.",
+   "counter_hint": "Find the missing performer."
+  },
+  {
+   "id": "runaway_costume",
+   "kind": "Runaway costume",
+   "signature": "An empty sleeve waves.",
+   "beats_normal_powers_by": "Chasing makes it dance.",
+   "counter_hint": "Finish the rehearsal."
+  },
+  {
+   "id": "lost_inscription",
+   "kind": "Lost inscription",
+   "signature": "A title fades.",
+   "beats_normal_powers_by": "Copies repeat the blank.",
+   "counter_hint": "Trace the borrowed bookmark."
+  },
+  {
+   "id": "echo_spirit",
+   "kind": "Echo spirit",
+   "signature": "A bell rings twice.",
+   "beats_normal_powers_by": "Shouting adds echoes.",
+   "counter_hint": "Play a quiet final note."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "A card embodies a specific phenomenon",
+   "An enchantment follows its nature",
+   "A witness cannot command the deck",
+   "A guardian has duties",
+   "A disturbance leaves physical clues",
+   "A costume supplies no power"
+  ],
+  "canon_characters": [
+   "Sakura",
+   "Kinomoto",
+   "Syaoran",
+   "Tomoyo",
+   "Kero",
+   "Keroberos",
+   "Yue",
+   "Toya",
+   "Yukito",
+   "Eriol",
+   "Clow Reed",
+   "Meiling"
+  ],
+  "signature_moves": [
+   "Sealing Wand",
+   "Star Wand",
+   "Dream Wand",
+   "The Fly",
+   "The Windy",
+   "The Watery"
+  ],
+  "signature_combos": [
+   "winged key and yellow mascot",
+   "filmmaker friend making every outfit"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

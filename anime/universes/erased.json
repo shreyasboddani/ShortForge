@@ -1,0 +1,619 @@
+{
+ "id": "erased",
+ "title": "Erased",
+ "aliases": [
+  "Boku dake ga Inai Machi"
+ ],
+ "subgenres": [
+  "psychological"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Erased · erasedusa.com",
+   "kind": "official",
+   "url": "https://erasedusa.com/story/01/",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "revival time-slip",
+  "system_kind": "supernatural",
+  "source": "The small clue missed twice",
+  "acquisition": "A brief involuntary replay offers one chance to notice danger.",
+  "visible_signature": "clock flips back",
+  "categories": [
+   {
+    "id": "witness",
+    "name": "Witness",
+    "description": "Remembers a detail.",
+    "everyday_use": "Wait for a bus.",
+    "combat_use": "Count the seats.",
+    "visual": "clock flips back",
+    "color": "blue"
+   },
+   {
+    "id": "neighbor",
+    "name": "Neighbor",
+    "description": "Knows the block.",
+    "everyday_use": "Sweep snow.",
+    "combat_use": "Ask a trusted adult.",
+    "visual": "door opens early",
+    "color": "white"
+   },
+   {
+    "id": "friend",
+    "name": "Friend",
+    "description": "Notices silence.",
+    "everyday_use": "Save a seat.",
+    "combat_use": "Stay beside the child.",
+    "visual": "hand stops waving",
+    "color": "cyan"
+   },
+   {
+    "id": "courier",
+    "name": "Courier",
+    "description": "Knows delivery times.",
+    "everyday_use": "Deliver letters.",
+    "combat_use": "Compare postmarks.",
+    "visual": "bicycle bell repeats",
+    "color": "orange"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "witness",
+    "label": "witness",
+    "meaning": "A brief involuntary replay offers one chance to notice danger.",
+    "order": 0
+   },
+   {
+    "id": "helper",
+    "label": "helper",
+    "meaning": "A replay changes no fact by itself",
+    "order": 1
+   },
+   {
+    "id": "advocate",
+    "label": "advocate",
+    "meaning": "Help needs a concrete action",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "Revival is involuntary",
+   "A replay changes no fact by itself",
+   "Memory guides the next choice",
+   "Bystanders have limited information"
+  ],
+  "combat_logic": [
+   "Habit hides a change.",
+   "Everyone assumes a trip.",
+   "The class hurries on.",
+   "A schedule seems normal."
+  ],
+  "naming_pattern": "Invent a short revival time-slip nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "Revival is involuntary.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "A replay changes no fact by itself.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Memory guides the next choice.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "Bystanders have limited information.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "Help needs a concrete action.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "No one can demand another reset.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Keep the interval short.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Show trusted adult support.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "revival",
+    "term": "Revival",
+    "meaning": "unexpected time return",
+    "usage": "Revival — unexpected time return",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "replay",
+    "term": "replay",
+    "meaning": "repeated interval",
+    "usage": "replay — repeated interval",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "clue",
+    "term": "clue",
+    "meaning": "small discrepancy",
+    "usage": "clue — small discrepancy",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "memory",
+    "term": "memory",
+    "meaning": "recalled event",
+    "usage": "memory — recalled event",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "witness",
+    "term": "witness",
+    "meaning": "present observer",
+    "usage": "witness — present observer",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "classmate",
+    "term": "classmate",
+    "meaning": "school peer",
+    "usage": "classmate — school peer",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "homeroom",
+    "term": "homeroom",
+    "meaning": "morning meeting",
+    "usage": "homeroom — morning meeting",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "route",
+    "term": "route",
+    "meaning": "usual path",
+    "usage": "route — usual path",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "absence",
+    "term": "absence",
+    "meaning": "missing person signal",
+    "usage": "absence — missing person signal",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "snowfall",
+    "term": "snowfall",
+    "meaning": "weather marker",
+    "usage": "snowfall — weather marker",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "promise",
+    "term": "promise",
+    "meaning": "commitment",
+    "usage": "promise — commitment",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "delay",
+    "term": "delay",
+    "meaning": "lost time",
+    "usage": "delay — lost time",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "neighbor",
+    "term": "Neighbor",
+    "meaning": "Knows the block.",
+    "usage": "Our neighbor has a plan."
+   },
+   {
+    "id": "friend",
+    "term": "Friend",
+    "meaning": "Notices silence.",
+    "usage": "Our friend has a plan."
+   },
+   {
+    "id": "courier",
+    "term": "Courier",
+    "meaning": "Knows delivery times.",
+    "usage": "Our courier has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against snow flecks",
+  "shading": "Two tones under the bench",
+  "lighting": "Glare across the boot",
+  "atmosphere": "Winter quiet broken by a repeated sound",
+  "palette": [
+   "blue",
+   "white",
+   "cyan",
+   "orange"
+  ],
+  "composition": [
+   "low past scarf",
+   "overhead at Classroom",
+   "tight on letter"
+  ],
+  "vfx_language": [
+   "clock flips back",
+   "door opens early",
+   "hand stops waving",
+   "bicycle bell repeats"
+  ],
+  "signature_shapes": [
+   "looped knit",
+   "folded envelope",
+   "small square dial"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for the small clue missed twice",
+  "hero_power_colors": [
+   "blue",
+   "white",
+   "cyan",
+   "orange"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "cool",
+   "warm",
+   "pastel"
+  ],
+  "backdrops": [
+   "city",
+   "mountains",
+   "none",
+   "trees",
+   "houses",
+   "plaza"
+  ],
+  "floors": [
+   "street",
+   "snow",
+   "wood",
+   "grass",
+   "tile",
+   "stone"
+  ],
+  "walls": [
+   "gray",
+   "brown",
+   "cream",
+   "green",
+   "white"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "blue cropped jacket with snow flecks trim",
+   "white loose overshirt with snow flecks trim",
+   "cyan rolled cuffs with snow flecks trim",
+   "orange layered vest with snow flecks trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "friend",
+    "who": "friend",
+    "description": "blue cropped jacket with snow flecks trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "courier",
+    "who": "courier",
+    "description": "white loose overshirt with snow flecks trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "neighbor",
+    "who": "neighbor",
+    "description": "cyan rolled cuffs with snow flecks trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "teacher",
+    "who": "teacher",
+    "description": "orange layered vest with snow flecks trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "scarf",
+    "name": "scarf",
+    "looks_like": "looped knit",
+    "sculpt_hint": "Block the scarf silhouette, split the looped knit into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "letter",
+    "name": "letter",
+    "looks_like": "folded envelope",
+    "sculpt_hint": "Block the letter silhouette, split the folded envelope into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "clock",
+    "name": "clock",
+    "looks_like": "small square dial",
+    "sculpt_hint": "Block the clock silhouette, split the small square dial into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with snow flecks",
+   "short uneven fringe",
+   "an expressive brow beneath a cyan band"
+  ],
+  "oc_rules": [
+   "Invent a local friend outside the central cast.",
+   "Use snow flecks as an original motif.",
+   "Leave insignia blank.",
+   "Never combine adult artist in childhood body."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Hokkaido",
+   "school district",
+   "shopping lane"
+  ],
+  "institutions": [
+   "school",
+   "post office",
+   "community center"
+  ],
+  "factions": [
+   "neighbors",
+   "teachers",
+   "classmates"
+  ],
+  "hierarchy": [
+   "witness",
+   "helper",
+   "advocate"
+  ],
+  "everyday_life": [
+   "Wait for a bus.",
+   "Sweep snow.",
+   "Save a seat.",
+   "Deliver letters.",
+   "A friend checks the scarf before leaving Bus stop.",
+   "A courier checks the letter before leaving Snow lane.",
+   "A neighbor checks the clock before leaving Classroom."
+  ],
+  "environments": [
+   {
+    "id": "bus_stop",
+    "name": "Bus stop",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "gray",
+    "backdrop": "city",
+    "mood": "cool",
+    "visual_brief": "Bus stop, bench framed by steps with scarf in the foreground.",
+    "architecture": "Steps along the street approach to the bench",
+    "lighting": "Headlights across the scarf",
+    "key_objects": [
+     "bench",
+     "scarf"
+    ],
+    "landmark_hint": "Oversize bench in silhouette above the scarf"
+   },
+   {
+    "id": "snow_lane",
+    "name": "Snow lane",
+    "kind": "exterior",
+    "floor": "snow",
+    "walls": "gray",
+    "backdrop": "mountains",
+    "mood": "cool",
+    "visual_brief": "Snow lane, mailbox framed by ridges with boot in the foreground.",
+    "architecture": "Ridges along the snow approach to the mailbox",
+    "lighting": "Glare across the boot",
+    "key_objects": [
+     "mailbox",
+     "boot"
+    ],
+    "landmark_hint": "Oversize mailbox in silhouette above the boot"
+   },
+   {
+    "id": "classroom",
+    "name": "Classroom",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Classroom, desk framed by cubbies with lunch in the foreground.",
+    "architecture": "Cubbies along the wood approach to the desk",
+    "lighting": "Sidelights across the lunch",
+    "key_objects": [
+     "desk",
+     "lunch"
+    ],
+    "landmark_hint": "Oversize desk in silhouette above the lunch"
+   },
+   {
+    "id": "kitchen",
+    "name": "Kitchen",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Kitchen, bowl framed by lintels with clock in the foreground.",
+    "architecture": "Lintels along the wood approach to the bowl",
+    "lighting": "Candles across the clock",
+    "key_objects": [
+     "bowl",
+     "clock"
+    ],
+    "landmark_hint": "Oversize bowl in silhouette above the clock"
+   },
+   {
+    "id": "park",
+    "name": "Park",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Park, swing framed by canopies with bag in the foreground.",
+    "architecture": "Canopies along the grass approach to the swing",
+    "lighting": "Sunbeams across the bag",
+    "key_objects": [
+     "swing",
+     "bag"
+    ],
+    "landmark_hint": "Oversize swing in silhouette above the bag"
+   },
+   {
+    "id": "shop",
+    "name": "Shop",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "white",
+    "backdrop": "none",
+    "mood": "pastel",
+    "visual_brief": "Shop, register framed by shelves with letter in the foreground.",
+    "architecture": "Shelves along the tile approach to the register",
+    "lighting": "Pendants across the letter",
+    "key_objects": [
+     "register",
+     "letter"
+    ],
+    "landmark_hint": "Oversize register in silhouette above the letter"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Winter quiet broken by a repeated sound",
+  "stakes": "A scarf passes twice.",
+  "humor": "Sweep snow.",
+  "pacing": "Pause at a light stays dark. before the choice.",
+  "themes": [
+   "The small clue missed twice",
+   "witness,helper,advocate",
+   "Isolation"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Remembers a detail. Count the seats.",
+   "world_hook": "In this town, the same bus just came past twice."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Knows the block. Ask a trusted adult.",
+   "world_hook": "In this town, revival is involuntary."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Notices silence. Stay beside the child.",
+   "world_hook": "In this town, a replay changes no fact by itself."
+  }
+ ],
+ "threats": [
+  {
+   "id": "routine",
+   "kind": "Routine",
+   "signature": "A scarf passes twice.",
+   "beats_normal_powers_by": "Habit hides a change.",
+   "counter_hint": "Count the seats."
+  },
+  {
+   "id": "absence",
+   "kind": "Absence",
+   "signature": "A light stays dark.",
+   "beats_normal_powers_by": "Everyone assumes a trip.",
+   "counter_hint": "Ask a trusted adult."
+  },
+  {
+   "id": "isolation",
+   "kind": "Isolation",
+   "signature": "A lunch sits untouched.",
+   "beats_normal_powers_by": "The class hurries on.",
+   "counter_hint": "Stay beside the child."
+  },
+  {
+   "id": "wrong_day",
+   "kind": "Wrong day",
+   "signature": "A date repeats.",
+   "beats_normal_powers_by": "A schedule seems normal.",
+   "counter_hint": "Compare postmarks."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "Revival is involuntary",
+   "A replay changes no fact by itself",
+   "Memory guides the next choice",
+   "Bystanders have limited information",
+   "Help needs a concrete action",
+   "No one can demand another reset"
+  ],
+  "canon_characters": [
+   "Satoru",
+   "Fujinuma",
+   "Kayo",
+   "Hinazuki",
+   "Sachiko",
+   "Airi",
+   "Katagiri",
+   "Kenya",
+   "Hiromi",
+   "Yashiro",
+   "Gaku",
+   "Osamu"
+  ],
+  "signature_moves": [
+   "Blue Butterfly",
+   "Christmas Tree Promise",
+   "Revival Butterfly",
+   "Red Scarf Scene",
+   "Fox Park Scene",
+   "Satoru Revival"
+  ],
+  "signature_combos": [
+   "adult artist in childhood body",
+   "red scarf and solitary girl"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

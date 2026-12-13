@@ -1,0 +1,621 @@
+{
+ "id": "beyblade",
+ "title": "Beyblade",
+ "aliases": [
+  "Bakuten Shoot"
+ ],
+ "subgenres": [
+  "creature",
+  "sports"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Beyblade · beyblade.com",
+   "kind": "official",
+   "url": "https://beyblade.com/25thanniversary/",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "bit-beasts, spinning tops",
+  "system_kind": "technology",
+  "source": "A partner in every spinning top",
+  "acquisition": "Enter a school spinning-top exhibition with a trusted Bit-Beast.",
+  "visible_signature": "orange streak",
+  "categories": [
+   {
+    "id": "attack",
+    "name": "Attack",
+    "description": "Favors active movement.",
+    "everyday_use": "Spin through chalk rings.",
+    "combat_use": "Wait for the return.",
+    "visual": "orange streak",
+    "color": "orange"
+   },
+   {
+    "id": "defense",
+    "name": "Defense",
+    "description": "Resists displacement.",
+    "everyday_use": "Balance a tray",
+    "combat_use": "Read the curve.",
+    "visual": "blue circle",
+    "color": "blue"
+   },
+   {
+    "id": "stamina",
+    "name": "Stamina",
+    "description": "Preserves rotation.",
+    "everyday_use": "Time a practice spin.",
+    "combat_use": "Watch the final tilt.",
+    "visual": "green spiral",
+    "color": "green"
+   },
+   {
+    "id": "balance",
+    "name": "Balance",
+    "description": "Changes rhythm.",
+    "everyday_use": "Compare two practice tops.",
+    "combat_use": "Notice the seam.",
+    "visual": "violet wave",
+    "color": "violet"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "new_blader",
+    "label": "new blader",
+    "meaning": "Enter a school spinning-top exhibition with a trusted Bit-Beast.",
+    "order": 0
+   },
+   {
+    "id": "regular",
+    "label": "regular",
+    "meaning": "The stadium defines bounds",
+    "order": 1
+   },
+   {
+    "id": "team_leader",
+    "label": "team leader",
+    "meaning": "A team order matters",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "A top needs spin to remain active",
+   "The stadium defines bounds",
+   "Bit-Beasts can manifest visually",
+   "A round ends by announced rules"
+  ],
+  "combat_logic": [
+   "Wide movement wastes energy.",
+   "Staying still fails.",
+   "A wobble drains speed.",
+   "An old prediction fails."
+  ],
+  "naming_pattern": "Invent a short bit-beasts nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "A top needs spin to remain active.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "The stadium defines bounds.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Bit-Beasts can manifest visually.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "A round ends by announced rules.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "A team order matters.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A spirit cannot erase a loss.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Keep the sport supervised.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Celebrate a fair rival.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "blader",
+    "term": "blader",
+    "meaning": "competitor",
+    "usage": "blader — competitor",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "top",
+    "term": "top",
+    "meaning": "spinning toy",
+    "usage": "top — spinning toy",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "stadium",
+    "term": "stadium",
+    "meaning": "playing surface",
+    "usage": "stadium — playing surface",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "launch",
+    "term": "launch",
+    "meaning": "opening release",
+    "usage": "launch — opening release",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "spin",
+    "term": "spin",
+    "meaning": "rotation",
+    "usage": "spin — rotation",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "bit_beast",
+    "term": "Bit-Beast",
+    "meaning": "partner spirit",
+    "usage": "Bit-Beast — partner spirit",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "round",
+    "term": "round",
+    "meaning": "single contest",
+    "usage": "round — single contest",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "ring_out",
+    "term": "ring out",
+    "meaning": "exit from arena",
+    "usage": "ring out — exit from arena",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "stamina",
+    "term": "stamina",
+    "meaning": "lasting spin",
+    "usage": "stamina — lasting spin",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "team",
+    "term": "team",
+    "meaning": "group of players",
+    "usage": "team — group of players",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "judge",
+    "term": "judge",
+    "meaning": "event official",
+    "usage": "judge — event official",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "practice",
+    "term": "practice",
+    "meaning": "training session",
+    "usage": "practice — training session",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "attack",
+    "term": "Attack",
+    "meaning": "Favors active movement.",
+    "usage": "Our attack has a plan."
+   },
+   {
+    "id": "defense",
+    "term": "Defense",
+    "meaning": "Resists displacement.",
+    "usage": "Our defense has a plan."
+   },
+   {
+    "id": "balance",
+    "term": "Balance",
+    "meaning": "Changes rhythm.",
+    "usage": "Our balance has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Angular movement cuts around painted swirls",
+  "shading": "Two tones under the bowl",
+  "lighting": "Sidelights across the cloth",
+  "atmosphere": "Loud play and a quiet final wobble",
+  "palette": [
+   "orange",
+   "blue",
+   "green",
+   "violet"
+  ],
+  "composition": [
+   "low past top",
+   "overhead at Stage",
+   "tight on case"
+  ],
+  "vfx_language": [
+   "orange streak",
+   "blue circle",
+   "green spiral",
+   "violet wave"
+  ],
+  "signature_shapes": [
+   "stacked color disks",
+   "lidded box",
+   "shallow bowl"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for a partner in every spinning top",
+  "hero_power_colors": [
+   "orange",
+   "blue",
+   "green",
+   "violet"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "cool",
+   "warm",
+   "neon",
+   "pastel"
+  ],
+  "backdrops": [
+   "yard",
+   "none",
+   "trees",
+   "plaza",
+   "houses"
+  ],
+  "floors": [
+   "concrete",
+   "wood",
+   "carpet",
+   "grass",
+   "stone"
+  ],
+  "walls": [
+   "teal",
+   "brown",
+   "navy",
+   "green",
+   "cream",
+   "gray"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "follow",
+   "low",
+   "two"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "orange cropped jacket with painted swirls trim",
+   "blue loose overshirt with painted swirls trim",
+   "green rolled cuffs with painted swirls trim",
+   "violet layered vest with painted swirls trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "blader",
+    "who": "blader",
+    "description": "orange cropped jacket with painted swirls trim",
+    "renderer_outfit": "varsity"
+   },
+   {
+    "id": "coach",
+    "who": "coach",
+    "description": "blue loose overshirt with painted swirls trim",
+    "renderer_outfit": "hoodie"
+   },
+   {
+    "id": "judge",
+    "who": "judge",
+    "description": "green rolled cuffs with painted swirls trim",
+    "renderer_outfit": "striped"
+   },
+   {
+    "id": "helper",
+    "who": "helper",
+    "description": "violet layered vest with painted swirls trim",
+    "renderer_outfit": "satchel"
+   }
+  ],
+  "gear": [
+   {
+    "id": "top",
+    "name": "top",
+    "looks_like": "stacked color disks",
+    "sculpt_hint": "Block the top silhouette, split the stacked color disks into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "case",
+    "name": "case",
+    "looks_like": "lidded box",
+    "sculpt_hint": "Block the case silhouette, split the lidded box into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "arena",
+    "name": "arena",
+    "looks_like": "shallow bowl",
+    "sculpt_hint": "Block the arena silhouette, split the shallow bowl into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with painted swirls",
+   "short uneven fringe",
+   "an expressive brow beneath a green band"
+  ],
+  "oc_rules": [
+   "Invent a local blader outside the central cast.",
+   "Use painted swirls as an original motif.",
+   "Leave insignia blank.",
+   "Never combine blue dragon and backward cap."
+  ]
+ },
+ "world": {
+  "regions": [
+   "school district",
+   "park circuit",
+   "regional venue"
+  ],
+  "institutions": [
+   "blading club",
+   "event board",
+   "community hall"
+  ],
+  "factions": [
+   "bladers",
+   "partners",
+   "officials"
+  ],
+  "hierarchy": [
+   "new blader",
+   "regular",
+   "team leader"
+  ],
+  "everyday_life": [
+   "Spin through chalk rings.",
+   "Balance a tray",
+   "Time a practice spin.",
+   "Compare two practice tops.",
+   "A blader checks the top before leaving Playground.",
+   "A coach checks the case before leaving Workshop.",
+   "A judge checks the arena before leaving Stage."
+  ],
+  "environments": [
+   {
+    "id": "playground",
+    "name": "Playground",
+    "kind": "exterior",
+    "floor": "concrete",
+    "walls": "teal",
+    "backdrop": "yard",
+    "mood": "cool",
+    "visual_brief": "Playground, bowl framed by fences with bench in the foreground.",
+    "architecture": "Fences along the concrete approach to the bowl",
+    "lighting": "Floodlights across the bench",
+    "key_objects": [
+     "bowl",
+     "bench"
+    ],
+    "landmark_hint": "Oversize bowl in silhouette above the bench"
+   },
+   {
+    "id": "workshop",
+    "name": "Workshop",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Workshop, case framed by cubbies with cloth in the foreground.",
+    "architecture": "Cubbies along the wood approach to the case",
+    "lighting": "Sidelights across the cloth",
+    "key_objects": [
+     "case",
+     "cloth"
+    ],
+    "landmark_hint": "Oversize case in silhouette above the cloth"
+   },
+   {
+    "id": "stage",
+    "name": "Stage",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "Stage, platform framed by curtains with flag in the foreground.",
+    "architecture": "Curtains along the carpet approach to the platform",
+    "lighting": "Spotlights across the flag",
+    "key_objects": [
+     "platform",
+     "flag"
+    ],
+    "landmark_hint": "Oversize platform in silhouette above the flag"
+   },
+   {
+    "id": "park",
+    "name": "Park",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Park, path framed by canopies with bag in the foreground.",
+    "architecture": "Canopies along the grass approach to the path",
+    "lighting": "Sunbeams across the bag",
+    "key_objects": [
+     "path",
+     "bag"
+    ],
+    "landmark_hint": "Oversize path in silhouette above the bag"
+   },
+   {
+    "id": "stadium",
+    "name": "Stadium",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Stadium, board framed by bleachers with clock in the foreground.",
+    "architecture": "Bleachers along the wood approach to the board",
+    "lighting": "Skylights across the clock",
+    "key_objects": [
+     "board",
+     "clock"
+    ],
+    "landmark_hint": "Oversize board in silhouette above the clock"
+   },
+   {
+    "id": "hall",
+    "name": "Hall",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "cream",
+    "backdrop": "plaza",
+    "mood": "pastel",
+    "visual_brief": "Hall, arch framed by balconies with trophy in the foreground.",
+    "architecture": "Balconies along the stone approach to the arch",
+    "lighting": "Daylight across the trophy",
+    "key_objects": [
+     "arch",
+     "trophy"
+    ],
+    "landmark_hint": "Oversize arch in silhouette above the trophy"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Loud play and a quiet final wobble",
+  "stakes": "A top waits outside.",
+  "humor": "Balance a tray",
+  "pacing": "Pause at the middle shifts. before the choice.",
+  "themes": [
+   "A partner in every spinning top",
+   "new blader,regular,team leader",
+   "Long round"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "tournament_upset",
+   "fit": "Favors active movement. Wait for the return.",
+   "world_hook": "In this arena, the last top spinning wins."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Resists displacement. Read the curve.",
+   "world_hook": "In this town, a top needs spin to remain active."
+  },
+  {
+   "id": "mentor_debt",
+   "fit": "Preserves rotation. Watch the final tilt.",
+   "world_hook": "In this town, the stadium defines bounds."
+  }
+ ],
+ "threats": [
+  {
+   "id": "empty_center",
+   "kind": "Empty center",
+   "signature": "A top waits outside.",
+   "beats_normal_powers_by": "Wide movement wastes energy.",
+   "counter_hint": "Wait for the return."
+  },
+  {
+   "id": "sloped_arena",
+   "kind": "Sloped arena",
+   "signature": "The middle shifts.",
+   "beats_normal_powers_by": "Staying still fails.",
+   "counter_hint": "Read the curve."
+  },
+  {
+   "id": "long_round",
+   "kind": "Long round",
+   "signature": "The hum softens.",
+   "beats_normal_powers_by": "A wobble drains speed.",
+   "counter_hint": "Watch the final tilt."
+  },
+  {
+   "id": "unexpected_drift",
+   "kind": "Unexpected drift",
+   "signature": "Two trails cross.",
+   "beats_normal_powers_by": "An old prediction fails.",
+   "counter_hint": "Notice the seam."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "A top needs spin to remain active",
+   "The stadium defines bounds",
+   "Bit-Beasts can manifest visually",
+   "A round ends by announced rules",
+   "A team order matters",
+   "A spirit cannot erase a loss"
+  ],
+  "canon_characters": [
+   "Tyson",
+   "Takao",
+   "Kai",
+   "Ray",
+   "Rei",
+   "Max",
+   "Kenny",
+   "Daichi",
+   "Hilary",
+   "Brooklyn",
+   "Tala",
+   "Ryuga",
+   "Gingka"
+  ],
+  "signature_moves": [
+   "Dragoon",
+   "Dranzer",
+   "Driger",
+   "Draciel",
+   "Black Dranzer",
+   "Bladebreakers"
+  ],
+  "signature_combos": [
+   "blue dragon and backward cap",
+   "red phoenix and scarf"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

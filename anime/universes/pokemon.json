@@ -1,0 +1,624 @@
+{
+ "id": "pokemon",
+ "title": "Pokemon",
+ "aliases": [
+  "Pokémon"
+ ],
+ "subgenres": [
+  "creature"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Pokemon · www.pokemon.com",
+   "kind": "official",
+   "url": "https://www.pokemon.com/us/pokemon-news/say-hello-to-hoenn-on-pokemon-tv/",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "Pokemon types, trainers, gyms",
+  "system_kind": "supernatural",
+  "source": "A trainer listens to a partner",
+  "acquisition": "Train with an original companion and challenge a local gym.",
+  "visible_signature": "blue droplets",
+  "categories": [
+   {
+    "id": "water_type",
+    "name": "Water type",
+    "description": "Works around currents.",
+    "everyday_use": "Rinse market baskets.",
+    "combat_use": "Use a shallow basin.",
+    "visual": "blue droplets",
+    "color": "blue"
+   },
+   {
+    "id": "grass_type",
+    "name": "Grass type",
+    "description": "Uses plant growth.",
+    "everyday_use": "Support a sapling.",
+    "combat_use": "Make an overhead arch.",
+    "visual": "green coils",
+    "color": "green"
+   },
+   {
+    "id": "fire_type",
+    "name": "Fire type",
+    "description": "Controls heat.",
+    "everyday_use": "Warm a cold shelter.",
+    "combat_use": "Move the team under cover.",
+    "visual": "orange flicker",
+    "color": "orange"
+   },
+   {
+    "id": "electric_type",
+    "name": "Electric type",
+    "description": "Signals through sparks.",
+    "everyday_use": "Light a route sign.",
+    "combat_use": "Send one familiar rhythm.",
+    "visual": "yellow blink",
+    "color": "yellow"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "beginner",
+    "label": "beginner",
+    "meaning": "Train with an original companion and challenge a local gym.",
+    "order": 0
+   },
+   {
+    "id": "challenger",
+    "label": "challenger",
+    "meaning": "Type matchups influence battles",
+    "order": 1
+   },
+   {
+    "id": "league_entrant",
+    "label": "league entrant",
+    "meaning": "A tired partner needs rest",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "A partner has its own will",
+   "Type matchups influence battles",
+   "A referee applies gym rules",
+   "A badge requires a recognized challenge"
+  ],
+  "combat_logic": [
+   "A current cannot carry the load.",
+   "More growth narrows the road.",
+   "Open heat fades in the shower.",
+   "More pulses confuse travelers."
+  ],
+  "naming_pattern": "Invent a short Pokemon types nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "A partner has its own will.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Type matchups influence battles.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "A referee applies gym rules.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "A badge requires a recognized challenge.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "A tired partner needs rest.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "Evolution depends on the species.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Reward good care.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Use original companion silhouettes.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "trainer",
+    "term": "trainer",
+    "meaning": "partner guide",
+    "usage": "trainer — partner guide",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "type",
+    "term": "type",
+    "meaning": "elemental affinity",
+    "usage": "type — elemental affinity",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "gym",
+    "term": "gym",
+    "meaning": "challenge venue",
+    "usage": "gym — challenge venue",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "badge",
+    "term": "badge",
+    "meaning": "earned proof",
+    "usage": "badge — earned proof",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "league",
+    "term": "league",
+    "meaning": "regional competition",
+    "usage": "league — regional competition",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "partner",
+    "term": "partner",
+    "meaning": "trusted creature",
+    "usage": "partner — trusted creature",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "move",
+    "term": "move",
+    "meaning": "learned action",
+    "usage": "move — learned action",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "route",
+    "term": "route",
+    "meaning": "travel path",
+    "usage": "route — travel path",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "evolution",
+    "term": "evolution",
+    "meaning": "change of form",
+    "usage": "evolution — change of form",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "leader",
+    "term": "leader",
+    "meaning": "gym official",
+    "usage": "leader — gym official",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "battle",
+    "term": "battle",
+    "meaning": "regulated contest",
+    "usage": "battle — regulated contest",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "region",
+    "term": "region",
+    "meaning": "travel territory",
+    "usage": "region — travel territory",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "water_type",
+    "term": "Water type",
+    "meaning": "Works around currents.",
+    "usage": "Our water type has a plan."
+   },
+   {
+    "id": "grass_type",
+    "term": "Grass type",
+    "meaning": "Uses plant growth.",
+    "usage": "Our grass type has a plan."
+   },
+   {
+    "id": "fire_type",
+    "term": "Fire type",
+    "meaning": "Controls heat.",
+    "usage": "Our fire type has a plan."
+   },
+   {
+    "id": "electric_type",
+    "term": "Electric type",
+    "meaning": "Signals through sparks.",
+    "usage": "Our electric type has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against leaf stitches",
+  "shading": "Two tones under the platform",
+  "lighting": "Sunbeams across the berry",
+  "atmosphere": "Sunny travel and affectionate teamwork",
+  "palette": [
+   "blue",
+   "green",
+   "orange",
+   "yellow"
+  ],
+  "composition": [
+   "low past badge",
+   "overhead at Center",
+   "tight on berry"
+  ],
+  "vfx_language": [
+   "blue droplets",
+   "green coils",
+   "orange flicker",
+   "yellow blink"
+  ],
+  "signature_shapes": [
+   "hexagonal tile",
+   "lobed fruit",
+   "canvas pouch"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "Visible cue for a trainer listens to a partner",
+  "hero_power_colors": [
+   "blue",
+   "green",
+   "orange",
+   "yellow"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "cool",
+   "pastel"
+  ],
+  "backdrops": [
+   "none",
+   "trees",
+   "hills",
+   "harbor",
+   "plaza",
+   "houses"
+  ],
+  "floors": [
+   "wood",
+   "grass",
+   "tile",
+   "stone"
+  ],
+  "walls": [
+   "cream",
+   "green",
+   "gray",
+   "blue"
+  ],
+  "cast_style": "ring",
+  "power_style": "flare",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "blue cropped jacket with leaf stitches trim",
+   "green loose overshirt with leaf stitches trim",
+   "orange rolled cuffs with leaf stitches trim",
+   "yellow layered vest with leaf stitches trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "trainer",
+    "who": "trainer",
+    "description": "blue cropped jacket with leaf stitches trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "leader",
+    "who": "leader",
+    "description": "green loose overshirt with leaf stitches trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "caretaker",
+    "who": "caretaker",
+    "description": "orange rolled cuffs with leaf stitches trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "referee",
+    "who": "referee",
+    "description": "yellow layered vest with leaf stitches trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "badge",
+    "name": "badge",
+    "looks_like": "hexagonal tile",
+    "sculpt_hint": "Block the badge silhouette, split the hexagonal tile into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "berry",
+    "name": "berry",
+    "looks_like": "lobed fruit",
+    "sculpt_hint": "Block the berry silhouette, split the lobed fruit into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "bag",
+    "name": "bag",
+    "looks_like": "canvas pouch",
+    "sculpt_hint": "Block the bag silhouette, split the canvas pouch into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with leaf stitches",
+   "short uneven fringe",
+   "an expressive brow beneath a orange band"
+  ],
+  "oc_rules": [
+   "Invent a local trainer outside the central cast.",
+   "Use leaf stitches as an original motif.",
+   "Leave insignia blank.",
+   "Never combine red cap with yellow electric mouse."
+  ]
+ },
+ "world": {
+  "regions": [
+   "coastal route",
+   "orchard town",
+   "league district"
+  ],
+  "institutions": [
+   "gym",
+   "care center",
+   "regional league"
+  ],
+  "factions": [
+   "trainers",
+   "caretakers",
+   "leaders"
+  ],
+  "hierarchy": [
+   "beginner",
+   "challenger",
+   "league entrant"
+  ],
+  "everyday_life": [
+   "Rinse market baskets.",
+   "Support a sapling.",
+   "Warm a cold shelter.",
+   "Light a route sign.",
+   "A trainer checks the badge before leaving Gym.",
+   "A leader checks the berry before leaving Route.",
+   "A caretaker checks the bag before leaving Center."
+  ],
+  "environments": [
+   {
+    "id": "gym",
+    "name": "Gym",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Gym, platform framed by bleachers with flag in the foreground.",
+    "architecture": "Bleachers along the wood approach to the platform",
+    "lighting": "Skylights across the flag",
+    "key_objects": [
+     "platform",
+     "flag"
+    ],
+    "landmark_hint": "Oversize platform in silhouette above the flag"
+   },
+   {
+    "id": "route",
+    "name": "Route",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Route, sign framed by canopies with berry in the foreground.",
+    "architecture": "Canopies along the grass approach to the sign",
+    "lighting": "Sunbeams across the berry",
+    "key_objects": [
+     "sign",
+     "berry"
+    ],
+    "landmark_hint": "Oversize sign in silhouette above the berry"
+   },
+   {
+    "id": "center",
+    "name": "Center",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "cool",
+    "visual_brief": "Center, counter framed by partitions with bench in the foreground.",
+    "architecture": "Partitions along the tile approach to the counter",
+    "lighting": "Fluorescents across the bench",
+    "key_objects": [
+     "counter",
+     "bench"
+    ],
+    "landmark_hint": "Oversize counter in silhouette above the bench"
+   },
+   {
+    "id": "farm",
+    "name": "Farm",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "hills",
+    "mood": "pastel",
+    "visual_brief": "Farm, fence framed by terraces with basket in the foreground.",
+    "architecture": "Terraces along the grass approach to the fence",
+    "lighting": "Dawn across the basket",
+    "key_objects": [
+     "fence",
+     "basket"
+    ],
+    "landmark_hint": "Oversize fence in silhouette above the basket"
+   },
+   {
+    "id": "port",
+    "name": "Port",
+    "kind": "exterior",
+    "floor": "wood",
+    "walls": "blue",
+    "backdrop": "harbor",
+    "mood": "cool",
+    "visual_brief": "Port, boat framed by docks with crate in the foreground.",
+    "architecture": "Docks along the wood approach to the boat",
+    "lighting": "Glints across the crate",
+    "key_objects": [
+     "boat",
+     "crate"
+    ],
+    "landmark_hint": "Oversize boat in silhouette above the crate"
+   },
+   {
+    "id": "league_gate",
+    "name": "League gate",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "cream",
+    "backdrop": "plaza",
+    "mood": "pastel",
+    "visual_brief": "League gate, arch framed by balconies with badge in the foreground.",
+    "architecture": "Balconies along the stone approach to the arch",
+    "lighting": "Daylight across the badge",
+    "key_objects": [
+     "arch",
+     "badge"
+    ],
+    "landmark_hint": "Oversize arch in silhouette above the badge"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Sunny travel and affectionate teamwork",
+  "stakes": "The route turns dusty.",
+  "humor": "Support a sapling.",
+  "pacing": "Pause at vines tie two carts together. before the choice.",
+  "themes": [
+   "A trainer listens to a partner",
+   "beginner,challenger,league entrant",
+   "Heavy rain"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Works around currents. Use a shallow basin.",
+   "world_hook": "In this town, a badge means my partner trusted me."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Uses plant growth. Make an overhead arch.",
+   "world_hook": "In this town, a partner has its own will."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Controls heat. Move the team under cover.",
+   "world_hook": "In this town, type matchups influence battles."
+  }
+ ],
+ "threats": [
+  {
+   "id": "dry_channel",
+   "kind": "Dry channel",
+   "signature": "The route turns dusty.",
+   "beats_normal_powers_by": "A current cannot carry the load.",
+   "counter_hint": "Use a shallow basin."
+  },
+  {
+   "id": "tangled_path",
+   "kind": "Tangled path",
+   "signature": "Vines tie two carts together.",
+   "beats_normal_powers_by": "More growth narrows the road.",
+   "counter_hint": "Make an overhead arch."
+  },
+  {
+   "id": "heavy_rain",
+   "kind": "Heavy rain",
+   "signature": "Camp lamps dim.",
+   "beats_normal_powers_by": "Open heat fades in the shower.",
+   "counter_hint": "Move the team under cover."
+  },
+  {
+   "id": "mixed_signals",
+   "kind": "Mixed signals",
+   "signature": "Signs flash together.",
+   "beats_normal_powers_by": "More pulses confuse travelers.",
+   "counter_hint": "Send one familiar rhythm."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "A partner has its own will",
+   "Type matchups influence battles",
+   "A referee applies gym rules",
+   "A badge requires a recognized challenge",
+   "A tired partner needs rest",
+   "Evolution depends on the species"
+  ],
+  "canon_characters": [
+   "Ash",
+   "Ketchum",
+   "Misty",
+   "Brock",
+   "Pikachu",
+   "Jessie",
+   "James",
+   "Meowth",
+   "Gary",
+   "Professor Oak",
+   "Serena",
+   "Dawn",
+   "Liko",
+   "Roy"
+  ],
+  "signature_moves": [
+   "Thunderbolt",
+   "Poké Ball",
+   "Pokeball",
+   "Pokédex",
+   "Team Rocket",
+   "Volt Tackle"
+  ],
+  "signature_combos": [
+   "red cap with yellow electric mouse",
+   "talking cat and uniformed duo"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

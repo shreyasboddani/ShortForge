@@ -1,0 +1,622 @@
+{
+ "id": "little_witch_academia",
+ "title": "Little Witch Academia",
+ "aliases": [
+  "LWA"
+ ],
+ "subgenres": [
+  "magical_girl"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Little Witch Academia · yenpress.com",
+   "kind": "official",
+   "url": "https://yenpress.com/series/little-witch-academia",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "witch academy, wands",
+  "system_kind": "supernatural",
+  "source": "Learning a small spell properly",
+  "acquisition": "Study practical magic in a residential witch academy.",
+  "visible_signature": "violet wake",
+  "categories": [
+   {
+    "id": "flier",
+    "name": "Flier",
+    "description": "Balances a magical broom.",
+    "everyday_use": "Deliver a stack of towels.",
+    "combat_use": "Land before the turn.",
+    "visual": "violet wake",
+    "color": "violet"
+   },
+   {
+    "id": "botanist",
+    "name": "Botanist",
+    "description": "Knows enchanted plants.",
+    "everyday_use": "Water greenhouse pots.",
+    "combat_use": "Invite the vine toward sunlight.",
+    "visual": "green buds unfold",
+    "color": "green"
+   },
+   {
+    "id": "brewer",
+    "name": "Brewer",
+    "description": "Follows classroom recipes.",
+    "everyday_use": "Label lesson jars.",
+    "combat_use": "Compare the jar shapes.",
+    "visual": "orange bubbles",
+    "color": "orange"
+   },
+   {
+    "id": "scribe",
+    "name": "Scribe",
+    "description": "Reads old inscriptions.",
+    "everyday_use": "Repair a book index.",
+    "combat_use": "View the reflection.",
+    "visual": "cyan letters glint",
+    "color": "cyan"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "first_year",
+    "label": "first year",
+    "meaning": "Study practical magic in a residential witch academy.",
+    "order": 0
+   },
+   {
+    "id": "club_mentor",
+    "label": "club mentor",
+    "meaning": "A broom needs a trained rider",
+    "order": 1
+   },
+   {
+    "id": "instructor",
+    "label": "instructor",
+    "meaning": "An exam has a stated task",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "Magic requires practice",
+   "A broom needs a trained rider",
+   "A school spell has limits",
+   "A potion follows classroom rules"
+  ],
+  "combat_logic": [
+   "Speed scatters parcels.",
+   "Extra growth crowds the room.",
+   "More stirring spreads foam.",
+   "Reading louder repeats the error."
+  ],
+  "naming_pattern": "Invent a short witch academy nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "Magic requires practice.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "A broom needs a trained rider.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "A school spell has limits.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "A potion follows classroom rules.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "An exam has a stated task.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A nonmagical family does not forbid study.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Use school mishaps.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Keep mentors fallible.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "witch",
+    "term": "witch",
+    "meaning": "magic student or practitioner",
+    "usage": "witch — magic student or practitioner",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "academy",
+    "term": "academy",
+    "meaning": "school of magic",
+    "usage": "academy — school of magic",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "broom",
+    "term": "broom",
+    "meaning": "flight tool",
+    "usage": "broom — flight tool",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "spell",
+    "term": "spell",
+    "meaning": "learned magic",
+    "usage": "spell — learned magic",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "wand",
+    "term": "wand",
+    "meaning": "casting focus",
+    "usage": "wand — casting focus",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "potion",
+    "term": "potion",
+    "meaning": "magical mixture",
+    "usage": "potion — magical mixture",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "familiar",
+    "term": "familiar",
+    "meaning": "magical companion",
+    "usage": "familiar — magical companion",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "incantation",
+    "term": "incantation",
+    "meaning": "spoken formula",
+    "usage": "incantation — spoken formula",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "rune",
+    "term": "rune",
+    "meaning": "inscribed symbol",
+    "usage": "rune — inscribed symbol",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "dormitory",
+    "term": "dormitory",
+    "meaning": "student home",
+    "usage": "dormitory — student home",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "exam",
+    "term": "exam",
+    "meaning": "skill assessment",
+    "usage": "exam — skill assessment",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "festival",
+    "term": "festival",
+    "meaning": "school celebration",
+    "usage": "festival — school celebration",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "flier",
+    "term": "Flier",
+    "meaning": "Balances a magical broom.",
+    "usage": "Our flier has a plan."
+   },
+   {
+    "id": "botanist",
+    "term": "Botanist",
+    "meaning": "Knows enchanted plants.",
+    "usage": "Our botanist has a plan."
+   },
+   {
+    "id": "brewer",
+    "term": "Brewer",
+    "meaning": "Follows classroom recipes.",
+    "usage": "Our brewer has a plan."
+   },
+   {
+    "id": "scribe",
+    "term": "Scribe",
+    "meaning": "Reads old inscriptions.",
+    "usage": "Our scribe has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against brass stars",
+  "shading": "Two tones under the trellis",
+  "lighting": "Skylights across the broom",
+  "atmosphere": "Cheerful academic disaster and patient practice",
+  "palette": [
+   "violet",
+   "green",
+   "orange",
+   "cyan"
+  ],
+  "composition": [
+   "low past broom",
+   "overhead at Dorm",
+   "tight on scroll"
+  ],
+  "vfx_language": [
+   "violet wake",
+   "green buds unfold",
+   "orange bubbles",
+   "cyan letters glint"
+  ],
+  "signature_shapes": [
+   "bound straw fan",
+   "rolled parchment",
+   "round glass pot"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "Visible cue for learning a small spell properly",
+  "hero_power_colors": [
+   "violet",
+   "green",
+   "orange",
+   "cyan"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "cool",
+   "pastel"
+  ],
+  "backdrops": [
+   "trees",
+   "none",
+   "plaza",
+   "houses"
+  ],
+  "floors": [
+   "grass",
+   "wood",
+   "tile",
+   "stone"
+  ],
+  "walls": [
+   "green",
+   "cream",
+   "brown",
+   "gray"
+  ],
+  "cast_style": "ring",
+  "power_style": "flare",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "violet cropped jacket with brass stars trim",
+   "green loose overshirt with brass stars trim",
+   "orange rolled cuffs with brass stars trim",
+   "cyan layered vest with brass stars trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "student",
+    "who": "student",
+    "description": "violet cropped jacket with brass stars trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "scribe",
+    "who": "scribe",
+    "description": "green loose overshirt with brass stars trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "botanist",
+    "who": "botanist",
+    "description": "orange rolled cuffs with brass stars trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "instructor",
+    "who": "instructor",
+    "description": "cyan layered vest with brass stars trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "broom",
+    "name": "broom",
+    "looks_like": "bound straw fan",
+    "sculpt_hint": "Block the broom silhouette, split the bound straw fan into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "scroll",
+    "name": "scroll",
+    "looks_like": "rolled parchment",
+    "sculpt_hint": "Block the scroll silhouette, split the rolled parchment into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "jar",
+    "name": "jar",
+    "looks_like": "round glass pot",
+    "sculpt_hint": "Block the jar silhouette, split the round glass pot into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with brass stars",
+   "short uneven fringe",
+   "an expressive brow beneath a orange band"
+  ],
+  "oc_rules": [
+   "Invent a local student outside the central cast.",
+   "Use brass stars as an original motif.",
+   "Leave insignia blank.",
+   "Never combine show fan inherits idol’s artifact."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Luna Nova",
+   "nearby town",
+   "academy forest"
+  ],
+  "institutions": [
+   "academy",
+   "faculty",
+   "library"
+  ],
+  "factions": [
+   "first years",
+   "club mentors",
+   "townsfolk"
+  ],
+  "hierarchy": [
+   "first year",
+   "club mentor",
+   "instructor"
+  ],
+  "everyday_life": [
+   "Deliver a stack of towels.",
+   "Water greenhouse pots.",
+   "Label lesson jars.",
+   "Repair a book index.",
+   "A student checks the broom before leaving Greenhouse.",
+   "A scribe checks the scroll before leaving Hall.",
+   "A botanist checks the jar before leaving Dorm."
+  ],
+  "environments": [
+   {
+    "id": "greenhouse",
+    "name": "Greenhouse",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Greenhouse, trellis framed by canopies with pot in the foreground.",
+    "architecture": "Canopies along the grass approach to the trellis",
+    "lighting": "Sunbeams across the pot",
+    "key_objects": [
+     "trellis",
+     "pot"
+    ],
+    "landmark_hint": "Oversize trellis in silhouette above the pot"
+   },
+   {
+    "id": "hall",
+    "name": "Hall",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Hall, banner framed by bleachers with broom in the foreground.",
+    "architecture": "Bleachers along the wood approach to the banner",
+    "lighting": "Skylights across the broom",
+    "key_objects": [
+     "banner",
+     "broom"
+    ],
+    "landmark_hint": "Oversize banner in silhouette above the broom"
+   },
+   {
+    "id": "dorm",
+    "name": "Dorm",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Dorm, bunk framed by lintels with blanket in the foreground.",
+    "architecture": "Lintels along the wood approach to the bunk",
+    "lighting": "Candles across the blanket",
+    "key_objects": [
+     "bunk",
+     "blanket"
+    ],
+    "landmark_hint": "Oversize bunk in silhouette above the blanket"
+   },
+   {
+    "id": "library",
+    "name": "Library",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Library, shelf framed by cubbies with scroll in the foreground.",
+    "architecture": "Cubbies along the wood approach to the shelf",
+    "lighting": "Sidelights across the scroll",
+    "key_objects": [
+     "shelf",
+     "scroll"
+    ],
+    "landmark_hint": "Oversize shelf in silhouette above the scroll"
+   },
+   {
+    "id": "lab",
+    "name": "Lab",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "gray",
+    "backdrop": "none",
+    "mood": "cool",
+    "visual_brief": "Lab, jar framed by partitions with ladle in the foreground.",
+    "architecture": "Partitions along the tile approach to the jar",
+    "lighting": "Fluorescents across the ladle",
+    "key_objects": [
+     "jar",
+     "ladle"
+    ],
+    "landmark_hint": "Oversize jar in silhouette above the ladle"
+   },
+   {
+    "id": "clock_court",
+    "name": "Clock court",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "cream",
+    "backdrop": "plaza",
+    "mood": "pastel",
+    "visual_brief": "Clock court, tower framed by balconies with clock in the foreground.",
+    "architecture": "Balconies along the stone approach to the tower",
+    "lighting": "Daylight across the clock",
+    "key_objects": [
+     "tower",
+     "clock"
+    ],
+    "landmark_hint": "Oversize tower in silhouette above the clock"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Cheerful academic disaster and patient practice",
+  "stakes": "Hats fly backward.",
+  "humor": "Water greenhouse pots.",
+  "pacing": "Pause at roots lift desks. before the choice.",
+  "themes": [
+   "Learning a small spell properly",
+   "first year,club mentor,instructor",
+   "Foam spill"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Balances a magical broom. Land before the turn.",
+   "world_hook": "At our academy, even the brooms have an exam."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Knows enchanted plants. Invite the vine toward sunlight.",
+   "world_hook": "In this town, magic requires practice."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Follows classroom recipes. Compare the jar shapes.",
+   "world_hook": "In this town, a broom needs a trained rider."
+  }
+ ],
+ "threats": [
+  {
+   "id": "crossdraft",
+   "kind": "Crossdraft",
+   "signature": "Hats fly backward.",
+   "beats_normal_powers_by": "Speed scatters parcels.",
+   "counter_hint": "Land before the turn."
+  },
+  {
+   "id": "vine_rush",
+   "kind": "Vine rush",
+   "signature": "Roots lift desks.",
+   "beats_normal_powers_by": "Extra growth crowds the room.",
+   "counter_hint": "Invite the vine toward sunlight."
+  },
+  {
+   "id": "foam_spill",
+   "kind": "Foam spill",
+   "signature": "Bubbles cover labels.",
+   "beats_normal_powers_by": "More stirring spreads foam.",
+   "counter_hint": "Compare the jar shapes."
+  },
+  {
+   "id": "mistranslation",
+   "kind": "Mistranslation",
+   "signature": "A chalk word reverses.",
+   "beats_normal_powers_by": "Reading louder repeats the error.",
+   "counter_hint": "View the reflection."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "Magic requires practice",
+   "A broom needs a trained rider",
+   "A school spell has limits",
+   "A potion follows classroom rules",
+   "An exam has a stated task",
+   "A nonmagical family does not forbid study"
+  ],
+  "canon_characters": [
+   "Akko",
+   "Atsuko",
+   "Kagari",
+   "Lotte",
+   "Sucy",
+   "Diana",
+   "Cavendish",
+   "Amanda",
+   "Constanze",
+   "Jasminka",
+   "Ursula",
+   "Croix",
+   "Chariot",
+   "Andrew"
+  ],
+  "signature_moves": [
+   "Shiny Rod",
+   "Shiny Arc",
+   "Grand Triskellion",
+   "Seven Words",
+   "Shiny Chariot",
+   "Arcturus Rod"
+  ],
+  "signature_combos": [
+   "show fan inherits idol’s artifact",
+   "mushroom collector with poison hobby"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

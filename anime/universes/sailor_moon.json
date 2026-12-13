@@ -1,0 +1,628 @@
+{
+ "id": "sailor_moon",
+ "title": "Sailor Moon",
+ "aliases": [
+  "Pretty Guardian Sailor Moon"
+ ],
+ "subgenres": [
+  "magical_girl"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Sailor Moon · www.viz.com",
+   "kind": "official",
+   "url": "https://www.viz.com/sailor-moon",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "guardian transformations",
+  "system_kind": "supernatural",
+  "source": "Guardians protect everyday dreams",
+  "acquisition": "An original distant guardian awakens through a pledge.",
+  "visible_signature": "pink paper petals",
+  "categories": [
+   {
+    "id": "dream_keeper",
+    "name": "Dream keeper",
+    "description": "Protects a personal hope.",
+    "everyday_use": "Pin wishes to a board.",
+    "combat_use": "Return a forgotten wish.",
+    "visual": "pink paper petals",
+    "color": "pink"
+   },
+   {
+    "id": "star_reader",
+    "name": "Star reader",
+    "description": "Recognizes a pattern.",
+    "everyday_use": "Map the night sky.",
+    "combat_use": "Notice which star follows a person.",
+    "visual": "blue points connect",
+    "color": "blue"
+   },
+   {
+    "id": "charm_bearer",
+    "name": "Charm bearer",
+    "description": "Stores a promise.",
+    "everyday_use": "Tie festival ribbons.",
+    "combat_use": "Ask for an honest choice.",
+    "visual": "gold arc pulses",
+    "color": "gold"
+   },
+   {
+    "id": "night_watcher",
+    "name": "Night watcher",
+    "description": "Sees a hidden path.",
+    "everyday_use": "Guide friends home.",
+    "combat_use": "Follow the last lit window.",
+    "visual": "violet shadow curls",
+    "color": "violet"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "novice",
+    "label": "novice",
+    "meaning": "An original distant guardian awakens through a pledge.",
+    "order": 0
+   },
+   {
+    "id": "guardian",
+    "label": "guardian",
+    "meaning": "Transformation reveals a duty",
+    "order": 1
+   },
+   {
+    "id": "team_leader",
+    "label": "team leader",
+    "meaning": "A stolen dream belongs to its dreamer",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "A guardian has an individual motif",
+   "Transformation reveals a duty",
+   "A civilian identity matters",
+   "Friends can combine efforts"
+  ],
+  "combat_logic": [
+   "Brighter light cannot restore purpose.",
+   "The map no longer fits.",
+   "A forced vow fails.",
+   "Running repeats the loop."
+  ],
+  "naming_pattern": "Invent a short guardian transformations nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "A guardian has an individual motif.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Transformation reveals a duty.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "A civilian identity matters.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "Friends can combine efforts.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "A stolen dream belongs to its dreamer.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A pledge cannot replace consent.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Protect ordinary life.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Keep the cosmic cast offscreen.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "guardian",
+    "term": "guardian",
+    "meaning": "awakened protector",
+    "usage": "guardian — awakened protector",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "transformation",
+    "term": "transformation",
+    "meaning": "change of role",
+    "usage": "transformation — change of role",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "crystal",
+    "term": "crystal",
+    "meaning": "focus of energy",
+    "usage": "crystal — focus of energy",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "charm",
+    "term": "charm",
+    "meaning": "personal token",
+    "usage": "charm — personal token",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "star",
+    "term": "star",
+    "meaning": "celestial link",
+    "usage": "star — celestial link",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "dream",
+    "term": "dream",
+    "meaning": "cherished hope",
+    "usage": "dream — cherished hope",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "aura",
+    "term": "aura",
+    "meaning": "visible presence",
+    "usage": "aura — visible presence",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "energy",
+    "term": "energy",
+    "meaning": "magical reserve",
+    "usage": "energy — magical reserve",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "mask",
+    "term": "mask",
+    "meaning": "hidden identity",
+    "usage": "mask — hidden identity",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "constellation",
+    "term": "constellation",
+    "meaning": "star pattern",
+    "usage": "constellation — star pattern",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "moonlight",
+    "term": "moonlight",
+    "meaning": "night cue",
+    "usage": "moonlight — night cue",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "pledge",
+    "term": "pledge",
+    "meaning": "promise of duty",
+    "usage": "pledge — promise of duty",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "dream_keeper",
+    "term": "Dream keeper",
+    "meaning": "Protects a personal hope.",
+    "usage": "Our dream keeper has a plan."
+   },
+   {
+    "id": "star_reader",
+    "term": "Star reader",
+    "meaning": "Recognizes a pattern.",
+    "usage": "Our star reader has a plan."
+   },
+   {
+    "id": "charm_bearer",
+    "term": "Charm bearer",
+    "meaning": "Stores a promise.",
+    "usage": "Our charm bearer has a plan."
+   },
+   {
+    "id": "night_watcher",
+    "term": "Night watcher",
+    "meaning": "Sees a hidden path.",
+    "usage": "Our night watcher has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against pearl dots",
+  "shading": "Two tones under the sign",
+  "lighting": "Sunset across the ribbon",
+  "atmosphere": "Pastel comedy opening into cosmic responsibility",
+  "palette": [
+   "pink",
+   "blue",
+   "gold",
+   "violet"
+  ],
+  "composition": [
+   "low past charm",
+   "overhead at School",
+   "tight on ribbon"
+  ],
+  "vfx_language": [
+   "pink paper petals",
+   "blue points connect",
+   "gold arc pulses",
+   "violet shadow curls"
+  ],
+  "signature_shapes": [
+   "star disk",
+   "folded silk",
+   "rolled map"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "Visible cue for guardians protect everyday dreams",
+  "hero_power_colors": [
+   "pink",
+   "blue",
+   "gold",
+   "violet"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "neon",
+   "warm",
+   "cool"
+  ],
+  "backdrops": [
+   "neon",
+   "houses",
+   "none",
+   "trees",
+   "space",
+   "plaza"
+  ],
+  "floors": [
+   "street",
+   "stone",
+   "wood",
+   "grass",
+   "carpet",
+   "concrete"
+  ],
+  "walls": [
+   "navy",
+   "brown",
+   "green",
+   "purple",
+   "gray",
+   "cream"
+  ],
+  "cast_style": "ring",
+  "power_style": "flare",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "pink cropped jacket with pearl dots trim",
+   "blue loose overshirt with pearl dots trim",
+   "gold rolled cuffs with pearl dots trim",
+   "violet layered vest with pearl dots trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "guardian",
+    "who": "guardian",
+    "description": "pink cropped jacket with pearl dots trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "student",
+    "who": "student",
+    "description": "blue loose overshirt with pearl dots trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "reader",
+    "who": "reader",
+    "description": "gold rolled cuffs with pearl dots trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "keeper",
+    "who": "keeper",
+    "description": "violet layered vest with pearl dots trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "charm",
+    "name": "charm",
+    "looks_like": "star disk",
+    "sculpt_hint": "Block the charm silhouette, split the star disk into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "ribbon",
+    "name": "ribbon",
+    "looks_like": "folded silk",
+    "sculpt_hint": "Block the ribbon silhouette, split the folded silk into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "chart",
+    "name": "chart",
+    "looks_like": "rolled map",
+    "sculpt_hint": "Block the chart silhouette, split the rolled map into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with pearl dots",
+   "short uneven fringe",
+   "an expressive brow beneath a gold band"
+  ],
+  "oc_rules": [
+   "Invent a local guardian outside the central cast.",
+   "Use pearl dots as an original motif.",
+   "Leave insignia blank.",
+   "Never combine twin buns with crescent cat."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Tokyo",
+   "festival district",
+   "distant star"
+  ],
+  "institutions": [
+   "school",
+   "shrine",
+   "observatory"
+  ],
+  "factions": [
+   "civilians",
+   "guardians",
+   "dream thieves"
+  ],
+  "hierarchy": [
+   "novice",
+   "guardian",
+   "team leader"
+  ],
+  "everyday_life": [
+   "Pin wishes to a board.",
+   "Map the night sky.",
+   "Tie festival ribbons.",
+   "Guide friends home.",
+   "A guardian checks the charm before leaving Arcade.",
+   "A student checks the ribbon before leaving Shrine.",
+   "A reader checks the chart before leaving School."
+  ],
+  "environments": [
+   {
+    "id": "arcade",
+    "name": "Arcade",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "navy",
+    "backdrop": "neon",
+    "mood": "neon",
+    "visual_brief": "Arcade, sign framed by billboards with token in the foreground.",
+    "architecture": "Billboards along the street approach to the sign",
+    "lighting": "Reflections across the token",
+    "key_objects": [
+     "sign",
+     "token"
+    ],
+    "landmark_hint": "Oversize sign in silhouette above the token"
+   },
+   {
+    "id": "shrine",
+    "name": "Shrine",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "brown",
+    "backdrop": "houses",
+    "mood": "warm",
+    "visual_brief": "Shrine, bell framed by porticos with ribbon in the foreground.",
+    "architecture": "Porticos along the stone approach to the bell",
+    "lighting": "Sunset across the ribbon",
+    "key_objects": [
+     "bell",
+     "ribbon"
+    ],
+    "landmark_hint": "Oversize bell in silhouette above the ribbon"
+   },
+   {
+    "id": "school",
+    "name": "School",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "School, board framed by cubbies with bag in the foreground.",
+    "architecture": "Cubbies along the wood approach to the board",
+    "lighting": "Sidelights across the bag",
+    "key_objects": [
+     "board",
+     "bag"
+    ],
+    "landmark_hint": "Oversize board in silhouette above the bag"
+   },
+   {
+    "id": "garden",
+    "name": "Garden",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Garden, arch framed by canopies with flower in the foreground.",
+    "architecture": "Canopies along the grass approach to the arch",
+    "lighting": "Sunbeams across the flower",
+    "key_objects": [
+     "arch",
+     "flower"
+    ],
+    "landmark_hint": "Oversize arch in silhouette above the flower"
+   },
+   {
+    "id": "observatory",
+    "name": "Observatory",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "Observatory, lens framed by curtains with chart in the foreground.",
+    "architecture": "Curtains along the carpet approach to the lens",
+    "lighting": "Spotlights across the chart",
+    "key_objects": [
+     "lens",
+     "chart"
+    ],
+    "landmark_hint": "Oversize lens in silhouette above the chart"
+   },
+   {
+    "id": "star_bridge",
+    "name": "Star bridge",
+    "kind": "exterior",
+    "floor": "concrete",
+    "walls": "purple",
+    "backdrop": "space",
+    "mood": "neon",
+    "visual_brief": "Star bridge, platform framed by platforms with gem in the foreground.",
+    "architecture": "Platforms along the concrete approach to the platform",
+    "lighting": "Starlight across the gem",
+    "key_objects": [
+     "platform",
+     "gem"
+    ],
+    "landmark_hint": "Oversize platform in silhouette above the gem"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Pastel comedy opening into cosmic responsibility",
+  "stakes": "A bakery sign fades.",
+  "humor": "Map the night sky.",
+  "pacing": "Pause at one star drifts. before the choice.",
+  "themes": [
+   "Guardians protect everyday dreams",
+   "novice,guardian,team leader",
+   "Broken promise"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Protects a personal hope. Return a forgotten wish.",
+   "world_hook": "In this town, every stolen dream makes a shop go dark."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Recognizes a pattern. Notice which star follows a person.",
+   "world_hook": "In this town, a guardian has an individual motif."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Stores a promise. Ask for an honest choice.",
+   "world_hook": "In this town, transformation reveals a duty."
+  }
+ ],
+ "threats": [
+  {
+   "id": "dream_leak",
+   "kind": "Dream leak",
+   "signature": "A bakery sign fades.",
+   "beats_normal_powers_by": "Brighter light cannot restore purpose.",
+   "counter_hint": "Return a forgotten wish."
+  },
+  {
+   "id": "false_constellation",
+   "kind": "False constellation",
+   "signature": "One star drifts.",
+   "beats_normal_powers_by": "The map no longer fits.",
+   "counter_hint": "Notice which star follows a person."
+  },
+  {
+   "id": "broken_promise",
+   "kind": "Broken promise",
+   "signature": "A ribbon unravels.",
+   "beats_normal_powers_by": "A forced vow fails.",
+   "counter_hint": "Ask for an honest choice."
+  },
+  {
+   "id": "shadow_maze",
+   "kind": "Shadow maze",
+   "signature": "Roads double back.",
+   "beats_normal_powers_by": "Running repeats the loop.",
+   "counter_hint": "Follow the last lit window."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "A guardian has an individual motif",
+   "Transformation reveals a duty",
+   "A civilian identity matters",
+   "Friends can combine efforts",
+   "A stolen dream belongs to its dreamer",
+   "A pledge cannot replace consent"
+  ],
+  "canon_characters": [
+   "Usagi",
+   "Tsukino",
+   "Ami",
+   "Rei",
+   "Makoto",
+   "Minako",
+   "Mamoru",
+   "Chibiusa",
+   "Haruka",
+   "Michiru",
+   "Setsuna",
+   "Hotaru",
+   "Luna",
+   "Artemis"
+  ],
+  "signature_moves": [
+   "Moon Prism Power",
+   "Moon Tiara Action",
+   "Silver Crystal",
+   "Cosmic Heart Compact",
+   "Crystal Tokyo",
+   "Tuxedo Mask"
+  ],
+  "signature_combos": [
+   "twin buns with crescent cat",
+   "masked rose bearer"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

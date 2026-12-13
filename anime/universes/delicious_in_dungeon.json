@@ -1,0 +1,618 @@
+{
+ "id": "delicious_in_dungeon",
+ "title": "Delicious in Dungeon",
+ "aliases": [
+  "Dungeon Meshi"
+ ],
+ "subgenres": [
+  "slice_fantasy"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Delicious in Dungeon · yenpress.com",
+   "kind": "official",
+   "url": "https://yenpress.com/titles/9780316473064-delicious-in-dungeon-vol-1",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "dungeon ecology, magic",
+  "system_kind": "supernatural",
+  "source": "A party depends on a living ecosystem",
+  "acquisition": "Apprentice with a party that studies dungeon habitats.",
+  "visible_signature": "green tracks",
+  "categories": [
+   {
+    "id": "naturalist",
+    "name": "Naturalist",
+    "description": "Reads signs of habitat.",
+    "everyday_use": "Sketch a tiny shell.",
+    "combat_use": "Follow abandoned shells.",
+    "visual": "green tracks",
+    "color": "green"
+   },
+   {
+    "id": "cook",
+    "name": "Cook",
+    "description": "Balances party rations.",
+    "everyday_use": "Count bowls at camp.",
+    "combat_use": "Trade with another party.",
+    "visual": "orange steam",
+    "color": "orange"
+   },
+   {
+    "id": "mage",
+    "name": "Mage",
+    "description": "Senses local magic.",
+    "everyday_use": "Check a glowing pool.",
+    "combat_use": "Rest beside a safe camp.",
+    "visual": "cyan ripples",
+    "color": "cyan"
+   },
+   {
+    "id": "mapper",
+    "name": "Mapper",
+    "description": "Records the expedition.",
+    "everyday_use": "Label a stair landing.",
+    "combat_use": "Compare a stable landmark.",
+    "visual": "chalk flecks",
+    "color": "white"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "porter",
+    "label": "porter",
+    "meaning": "Apprentice with a party that studies dungeon habitats.",
+    "order": 0
+   },
+   {
+    "id": "adventurer",
+    "label": "adventurer",
+    "meaning": "Monsters occupy ecological niches",
+    "order": 1
+   },
+   {
+    "id": "expedition_leader",
+    "label": "expedition leader",
+    "meaning": "Recovery is conditional and costly",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "Supplies limit each descent",
+   "Monsters occupy ecological niches",
+   "Magic draws on limited energy",
+   "Each floor can change habitat"
+  ],
+  "combat_logic": [
+   "A familiar path has shifted.",
+   "Hunger slows the group.",
+   "Maintained magic tires the caster.",
+   "Distances on paper stop matching."
+  ],
+  "naming_pattern": "Invent a short dungeon ecology nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "Supplies limit each descent.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Monsters occupy ecological niches.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Magic draws on limited energy.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "Each floor can change habitat.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "Recovery is conditional and costly.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "A party needs sleep.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Share the meal.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Never give real foraging advice.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "dungeon",
+    "term": "dungeon",
+    "meaning": "layered magical habitat",
+    "usage": "dungeon — layered magical habitat",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "floor",
+    "term": "floor",
+    "meaning": "one level",
+    "usage": "floor — one level",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "party",
+    "term": "party",
+    "meaning": "expedition team",
+    "usage": "party — expedition team",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "monster",
+    "term": "monster",
+    "meaning": "dungeon organism",
+    "usage": "monster — dungeon organism",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "rations",
+    "term": "rations",
+    "meaning": "carried food",
+    "usage": "rations — carried food",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "mana",
+    "term": "mana",
+    "meaning": "magic reserve",
+    "usage": "mana — magic reserve",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "camp",
+    "term": "camp",
+    "meaning": "rest area",
+    "usage": "camp — rest area",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "mage",
+    "term": "mage",
+    "meaning": "spell user",
+    "usage": "mage — spell user",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "porter",
+    "term": "porter",
+    "meaning": "carrier",
+    "usage": "porter — carrier",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "guild",
+    "term": "guild",
+    "meaning": "adventurer group",
+    "usage": "guild — adventurer group",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "ruin",
+    "term": "ruin",
+    "meaning": "old structure",
+    "usage": "ruin — old structure",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "stair",
+    "term": "stair",
+    "meaning": "level connection",
+    "usage": "stair — level connection",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "naturalist",
+    "term": "Naturalist",
+    "meaning": "Reads signs of habitat.",
+    "usage": "Our naturalist has a plan."
+   },
+   {
+    "id": "cook",
+    "term": "Cook",
+    "meaning": "Balances party rations.",
+    "usage": "Our cook has a plan."
+   },
+   {
+    "id": "mapper",
+    "term": "Mapper",
+    "meaning": "Records the expedition.",
+    "usage": "Our mapper has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against mended patches",
+  "shading": "Two tones under the crate",
+  "lighting": "Sidelights across the board",
+  "atmosphere": "Comic hunger beside detailed fantasy ecology",
+  "palette": [
+   "green",
+   "orange",
+   "cyan",
+   "white"
+  ],
+  "composition": [
+   "low past pot",
+   "overhead at Stone camp",
+   "tight on map"
+  ],
+  "vfx_language": [
+   "green tracks",
+   "orange steam",
+   "cyan ripples",
+   "chalk flecks"
+  ],
+  "signature_shapes": [
+   "round black vessel",
+   "creased parchment",
+   "chipped wood cup"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "Visible cue for a party depends on a living ecosystem",
+  "hero_power_colors": [
+   "green",
+   "orange",
+   "cyan",
+   "white"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "cool",
+   "warm",
+   "gloomy"
+  ],
+  "backdrops": [
+   "harbor",
+   "none",
+   "forest_mist",
+   "ruins",
+   "trees",
+   "houses",
+   "plaza"
+  ],
+  "floors": [
+   "wood",
+   "stone",
+   "dirt"
+  ],
+  "walls": [
+   "blue",
+   "brown",
+   "black",
+   "wood",
+   "gray",
+   "cream"
+  ],
+  "cast_style": "ring",
+  "power_style": "flare",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "green cropped jacket with mended patches trim",
+   "orange loose overshirt with mended patches trim",
+   "cyan rolled cuffs with mended patches trim",
+   "white layered vest with mended patches trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "porter",
+    "who": "porter",
+    "description": "green cropped jacket with mended patches trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "cook",
+    "who": "cook",
+    "description": "orange loose overshirt with mended patches trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "mapper",
+    "who": "mapper",
+    "description": "cyan rolled cuffs with mended patches trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "mage",
+    "who": "mage",
+    "description": "white layered vest with mended patches trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "pot",
+    "name": "pot",
+    "looks_like": "round black vessel",
+    "sculpt_hint": "Block the pot silhouette, split the round black vessel into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "map",
+    "name": "map",
+    "looks_like": "creased parchment",
+    "sculpt_hint": "Block the map silhouette, split the creased parchment into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "bowl",
+    "name": "bowl",
+    "looks_like": "chipped wood cup",
+    "sculpt_hint": "Block the bowl silhouette, split the chipped wood cup into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with mended patches",
+   "short uneven fringe",
+   "an expressive brow beneath a cyan band"
+  ],
+  "oc_rules": [
+   "Invent a local porter outside the central cast.",
+   "Use mended patches as an original motif.",
+   "Leave insignia blank.",
+   "Never combine sister rescue through monster cuisine."
+  ]
+ },
+ "world": {
+  "regions": [
+   "island port",
+   "upper dungeon",
+   "deep ruins"
+  ],
+  "institutions": [
+   "guild",
+   "local inn",
+   "island office"
+  ],
+  "factions": [
+   "adventurers",
+   "merchants",
+   "rescue crews"
+  ],
+  "hierarchy": [
+   "porter",
+   "adventurer",
+   "expedition leader"
+  ],
+  "everyday_life": [
+   "Sketch a tiny shell.",
+   "Count bowls at camp.",
+   "Check a glowing pool.",
+   "Label a stair landing.",
+   "A porter checks the pot before leaving Island pier.",
+   "A cook checks the map before leaving Guild hall.",
+   "A mapper checks the bowl before leaving Stone camp."
+  ],
+  "environments": [
+   {
+    "id": "island_pier",
+    "name": "Island pier",
+    "kind": "exterior",
+    "floor": "wood",
+    "walls": "blue",
+    "backdrop": "harbor",
+    "mood": "cool",
+    "visual_brief": "Island pier, crate framed by docks with boat in the foreground.",
+    "architecture": "Docks along the wood approach to the crate",
+    "lighting": "Glints across the boat",
+    "key_objects": [
+     "crate",
+     "boat"
+    ],
+    "landmark_hint": "Oversize crate in silhouette above the boat"
+   },
+   {
+    "id": "guild_hall",
+    "name": "Guild hall",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Guild hall, map framed by cubbies with board in the foreground.",
+    "architecture": "Cubbies along the wood approach to the map",
+    "lighting": "Sidelights across the board",
+    "key_objects": [
+     "map",
+     "board"
+    ],
+    "landmark_hint": "Oversize map in silhouette above the board"
+   },
+   {
+    "id": "stone_camp",
+    "name": "Stone camp",
+    "kind": "interior",
+    "floor": "stone",
+    "walls": "black",
+    "backdrop": "none",
+    "mood": "gloomy",
+    "visual_brief": "Stone camp, pot framed by columns with bowl in the foreground.",
+    "architecture": "Columns along the stone approach to the pot",
+    "lighting": "Lanterns across the bowl",
+    "key_objects": [
+     "pot",
+     "bowl"
+    ],
+    "landmark_hint": "Oversize pot in silhouette above the bowl"
+   },
+   {
+    "id": "underground_garden",
+    "name": "Underground garden",
+    "kind": "exterior",
+    "floor": "dirt",
+    "walls": "wood",
+    "backdrop": "forest_mist",
+    "mood": "gloomy",
+    "visual_brief": "Underground garden, mushroom framed by trunks with root in the foreground.",
+    "architecture": "Trunks along the dirt approach to the mushroom",
+    "lighting": "Moonlight across the root",
+    "key_objects": [
+     "mushroom",
+     "root"
+    ],
+    "landmark_hint": "Oversize mushroom in silhouette above the root"
+   },
+   {
+    "id": "castle_yard",
+    "name": "Castle yard",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "gray",
+    "backdrop": "ruins",
+    "mood": "gloomy",
+    "visual_brief": "Castle yard, arch framed by arches with moss in the foreground.",
+    "architecture": "Arches along the stone approach to the arch",
+    "lighting": "Mist across the moss",
+    "key_objects": [
+     "arch",
+     "moss"
+    ],
+    "landmark_hint": "Oversize arch in silhouette above the moss"
+   },
+   {
+    "id": "kitchen",
+    "name": "Kitchen",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Kitchen, table framed by lintels with ladle in the foreground.",
+    "architecture": "Lintels along the wood approach to the table",
+    "lighting": "Candles across the ladle",
+    "key_objects": [
+     "table",
+     "ladle"
+    ],
+    "landmark_hint": "Oversize table in silhouette above the ladle"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Comic hunger beside detailed fantasy ecology",
+  "stakes": "The floor seems to crawl.",
+  "humor": "Count bowls at camp.",
+  "pacing": "Pause at only a crumb remains. before the choice.",
+  "themes": [
+   "A party depends on a living ecosystem",
+   "porter,adventurer,expedition leader",
+   "Mana drain"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Reads signs of habitat. Follow abandoned shells.",
+   "world_hook": "In this dungeon, skipping lunch can end an expedition."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Balances party rations. Trade with another party.",
+   "world_hook": "In this town, supplies limit each descent."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Senses local magic. Rest beside a safe camp.",
+   "world_hook": "In this town, monsters occupy ecological niches."
+  }
+ ],
+ "threats": [
+  {
+   "id": "moving_colony",
+   "kind": "Moving colony",
+   "signature": "The floor seems to crawl.",
+   "beats_normal_powers_by": "A familiar path has shifted.",
+   "counter_hint": "Follow abandoned shells."
+  },
+  {
+   "id": "empty_pantry",
+   "kind": "Empty pantry",
+   "signature": "Only a crumb remains.",
+   "beats_normal_powers_by": "Hunger slows the group.",
+   "counter_hint": "Trade with another party."
+  },
+  {
+   "id": "mana_drain",
+   "kind": "Mana drain",
+   "signature": "The glow fades.",
+   "beats_normal_powers_by": "Maintained magic tires the caster.",
+   "counter_hint": "Rest beside a safe camp."
+  },
+  {
+   "id": "shifting_hall",
+   "kind": "Shifting hall",
+   "signature": "A staircase loops.",
+   "beats_normal_powers_by": "Distances on paper stop matching.",
+   "counter_hint": "Compare a stable landmark."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "Supplies limit each descent",
+   "Monsters occupy ecological niches",
+   "Magic draws on limited energy",
+   "Each floor can change habitat",
+   "Recovery is conditional and costly",
+   "A party needs sleep"
+  ],
+  "canon_characters": [
+   "Laios",
+   "Marcille",
+   "Chilchuck",
+   "Senshi",
+   "Falin",
+   "Izutsumi",
+   "Kabru",
+   "Shuro",
+   "Namari",
+   "Thistle",
+   "Mithrun",
+   "Tansu"
+  ],
+  "signature_moves": [
+   "Walking Mushroom Hotpot",
+   "Red Dragon Meal",
+   "Winged Lion",
+   "Ancient Magic Circle",
+   "Dungeon Lord Crown",
+   "Living Armor Meal"
+  ],
+  "signature_combos": [
+   "sister rescue through monster cuisine",
+   "bearded dwarf cook and anxious elf"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

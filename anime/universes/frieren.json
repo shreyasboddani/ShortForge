@@ -1,0 +1,625 @@
+{
+ "id": "frieren",
+ "title": "Frieren: Beyond Journey's End",
+ "aliases": [
+  "Sousou no Frieren"
+ ],
+ "subgenres": [
+  "slice_fantasy"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Frieren: Beyond Journey's End · www.viz.com",
+   "kind": "official",
+   "url": "https://www.viz.com/frieren-beyond-journeys-end",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "mana, mage exams, Zoltraak-era magic",
+  "system_kind": "supernatural",
+  "source": "The cost of putting off a visit",
+  "acquisition": "Learn spells through years of practice, observation and study.",
+  "visible_signature": "cyan motes",
+  "categories": [
+   {
+    "id": "collector",
+    "name": "Collector",
+    "description": "Values odd household spells.",
+    "everyday_use": "Find a missing button.",
+    "combat_use": "Ask who used the button.",
+    "visual": "cyan motes",
+    "color": "cyan"
+   },
+   {
+    "id": "surveyor",
+    "name": "Surveyor",
+    "description": "Reads traces of mana.",
+    "everyday_use": "Inspect a village well.",
+    "combat_use": "Wait for the surface to settle.",
+    "visual": "blue lines",
+    "color": "blue"
+   },
+   {
+    "id": "gardener",
+    "name": "Gardener",
+    "description": "Tends enchanted plants.",
+    "everyday_use": "Water memorial flowers.",
+    "combat_use": "Move the pot indoors.",
+    "visual": "green buds",
+    "color": "green"
+   },
+   {
+    "id": "archivist",
+    "name": "Archivist",
+    "description": "Preserves small promises.",
+    "everyday_use": "Date a visitor book.",
+    "combat_use": "Pass the message onward.",
+    "visual": "gold script",
+    "color": "gold"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "apprentice",
+    "label": "apprentice",
+    "meaning": "Learn spells through years of practice, observation and study.",
+    "order": 0
+   },
+   {
+    "id": "mage",
+    "label": "mage",
+    "meaning": "A learned spell needs a clear image",
+    "order": 1
+   },
+   {
+    "id": "first_class_mage",
+    "label": "first class mage",
+    "meaning": "A grimoire can preserve knowledge",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "Elves outlive humans",
+   "A learned spell needs a clear image",
+   "Mana can be concealed",
+   "An exam has specific conditions"
+  ],
+  "combat_logic": [
+   "A larger spell cannot recover context.",
+   "A loud spell hides subtle residue.",
+   "Growth magic cannot replace the season.",
+   "The intended visitor has aged."
+  ],
+  "naming_pattern": "Invent a short mana nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "Elves outlive humans.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "A learned spell needs a clear image.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Mana can be concealed.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "An exam has specific conditions.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "A grimoire can preserve knowledge.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "Magic cannot undo neglected years.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Let mundane spells matter.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Allow quiet grief.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "mana",
+    "term": "mana",
+    "meaning": "magical energy",
+    "usage": "mana — magical energy",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "mage",
+    "term": "mage",
+    "meaning": "spell practitioner",
+    "usage": "mage — spell practitioner",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "grimoire",
+    "term": "grimoire",
+    "meaning": "spell book",
+    "usage": "grimoire — spell book",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "elf",
+    "term": "elf",
+    "meaning": "long lived person",
+    "usage": "elf — long lived person",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "dwarf",
+    "term": "dwarf",
+    "meaning": "long lived folk",
+    "usage": "dwarf — long lived folk",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "spell",
+    "term": "spell",
+    "meaning": "learned effect",
+    "usage": "spell — learned effect",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "barrier",
+    "term": "barrier",
+    "meaning": "protective boundary",
+    "usage": "barrier — protective boundary",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "apprentice",
+    "term": "apprentice",
+    "meaning": "student mage",
+    "usage": "apprentice — student mage",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "exam",
+    "term": "exam",
+    "meaning": "qualification test",
+    "usage": "exam — qualification test",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "first_class",
+    "term": "first class",
+    "meaning": "advanced standing",
+    "usage": "first class — advanced standing",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "demon",
+    "term": "demon",
+    "meaning": "inhuman opponent",
+    "usage": "demon — inhuman opponent",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "party",
+    "term": "party",
+    "meaning": "traveling group",
+    "usage": "party — traveling group",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "collector",
+    "term": "Collector",
+    "meaning": "Values odd household spells.",
+    "usage": "Our collector has a plan."
+   },
+   {
+    "id": "surveyor",
+    "term": "Surveyor",
+    "meaning": "Reads traces of mana.",
+    "usage": "Our surveyor has a plan."
+   },
+   {
+    "id": "gardener",
+    "term": "Gardener",
+    "meaning": "Tends enchanted plants.",
+    "usage": "Our gardener has a plan."
+   },
+   {
+    "id": "archivist",
+    "term": "Archivist",
+    "meaning": "Preserves small promises.",
+    "usage": "Our archivist has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against leaf knots",
+  "shading": "Two tones under the bucket",
+  "lighting": "Candles across the candle",
+  "atmosphere": "A village grows older between gentle cuts",
+  "palette": [
+   "cyan",
+   "blue",
+   "green",
+   "gold"
+  ],
+  "composition": [
+   "low past button",
+   "overhead at Flower path",
+   "tight on book"
+  ],
+  "vfx_language": [
+   "cyan motes",
+   "blue lines",
+   "green buds",
+   "gold script"
+  ],
+  "signature_shapes": [
+   "chipped ivory disk",
+   "green leather cover",
+   "flared clay cup"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "Visible cue for the cost of putting off a visit",
+  "hero_power_colors": [
+   "cyan",
+   "blue",
+   "green",
+   "gold"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "pastel",
+   "gloomy",
+   "cool"
+  ],
+  "backdrops": [
+   "houses",
+   "none",
+   "hills",
+   "mountains",
+   "trees",
+   "plaza"
+  ],
+  "floors": [
+   "stone",
+   "wood",
+   "grass",
+   "snow"
+  ],
+  "walls": [
+   "brown",
+   "cream",
+   "green",
+   "black",
+   "gray"
+  ],
+  "cast_style": "ring",
+  "power_style": "flare",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "cyan cropped jacket with leaf knots trim",
+   "blue loose overshirt with leaf knots trim",
+   "green rolled cuffs with leaf knots trim",
+   "gold layered vest with leaf knots trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "mage",
+    "who": "mage",
+    "description": "cyan cropped jacket with leaf knots trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "scribe",
+    "who": "scribe",
+    "description": "blue loose overshirt with leaf knots trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "gardener",
+    "who": "gardener",
+    "description": "green rolled cuffs with leaf knots trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "traveler",
+    "who": "traveler",
+    "description": "gold layered vest with leaf knots trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "button",
+    "name": "button",
+    "looks_like": "chipped ivory disk",
+    "sculpt_hint": "Block the button silhouette, split the chipped ivory disk into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "book",
+    "name": "book",
+    "looks_like": "green leather cover",
+    "sculpt_hint": "Block the book silhouette, split the green leather cover into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "flowerpot",
+    "name": "flowerpot",
+    "looks_like": "flared clay cup",
+    "sculpt_hint": "Block the flowerpot silhouette, split the flared clay cup into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with leaf knots",
+   "short uneven fringe",
+   "an expressive brow beneath a green band"
+  ],
+  "oc_rules": [
+   "Invent a local mage outside the central cast.",
+   "Use leaf knots as an original motif.",
+   "Leave insignia blank.",
+   "Never combine white-haired elf retraces hero journey."
+  ]
+ },
+ "world": {
+  "regions": [
+   "northern lands",
+   "central lands",
+   "village valley"
+  ],
+  "institutions": [
+   "magic association",
+   "town archive",
+   "local chapel"
+  ],
+  "factions": [
+   "mages",
+   "villagers",
+   "travelers"
+  ],
+  "hierarchy": [
+   "apprentice",
+   "mage",
+   "first class mage"
+  ],
+  "everyday_life": [
+   "Find a missing button.",
+   "Inspect a village well.",
+   "Water memorial flowers.",
+   "Date a visitor book.",
+   "A mage checks the button before leaving Village well.",
+   "A scribe checks the book before leaving Library.",
+   "A gardener checks the flowerpot before leaving Flower path."
+  ],
+  "environments": [
+   {
+    "id": "village_well",
+    "name": "Village well",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "brown",
+    "backdrop": "houses",
+    "mood": "warm",
+    "visual_brief": "Village well, bucket framed by porticos with rope in the foreground.",
+    "architecture": "Porticos along the stone approach to the bucket",
+    "lighting": "Sunset across the rope",
+    "key_objects": [
+     "bucket",
+     "rope"
+    ],
+    "landmark_hint": "Oversize bucket in silhouette above the rope"
+   },
+   {
+    "id": "library",
+    "name": "Library",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Library, book framed by lintels with candle in the foreground.",
+    "architecture": "Lintels along the wood approach to the book",
+    "lighting": "Candles across the candle",
+    "key_objects": [
+     "book",
+     "candle"
+    ],
+    "landmark_hint": "Oversize book in silhouette above the candle"
+   },
+   {
+    "id": "flower_path",
+    "name": "Flower path",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "hills",
+    "mood": "pastel",
+    "visual_brief": "Flower path, bench framed by terraces with pot in the foreground.",
+    "architecture": "Terraces along the grass approach to the bench",
+    "lighting": "Dawn across the pot",
+    "key_objects": [
+     "bench",
+     "pot"
+    ],
+    "landmark_hint": "Oversize bench in silhouette above the pot"
+   },
+   {
+    "id": "exam_hall",
+    "name": "Exam hall",
+    "kind": "interior",
+    "floor": "stone",
+    "walls": "black",
+    "backdrop": "none",
+    "mood": "gloomy",
+    "visual_brief": "Exam hall, pillar framed by columns with scroll in the foreground.",
+    "architecture": "Columns along the stone approach to the pillar",
+    "lighting": "Lanterns across the scroll",
+    "key_objects": [
+     "pillar",
+     "scroll"
+    ],
+    "landmark_hint": "Oversize pillar in silhouette above the scroll"
+   },
+   {
+    "id": "north_pass",
+    "name": "North pass",
+    "kind": "exterior",
+    "floor": "snow",
+    "walls": "gray",
+    "backdrop": "mountains",
+    "mood": "cool",
+    "visual_brief": "North pass, sign framed by ridges with lantern in the foreground.",
+    "architecture": "Ridges along the snow approach to the sign",
+    "lighting": "Glare across the lantern",
+    "key_objects": [
+     "sign",
+     "lantern"
+    ],
+    "landmark_hint": "Oversize sign in silhouette above the lantern"
+   },
+   {
+    "id": "lake",
+    "name": "Lake",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Lake, pier framed by canopies with reed in the foreground.",
+    "architecture": "Canopies along the grass approach to the pier",
+    "lighting": "Sunbeams across the reed",
+    "key_objects": [
+     "pier",
+     "reed"
+    ],
+    "landmark_hint": "Oversize pier in silhouette above the reed"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "A village grows older between gentle cuts",
+  "stakes": "A page crumbles.",
+  "humor": "Inspect a village well.",
+  "pacing": "Pause at the water looks still. before the choice.",
+  "themes": [
+   "The cost of putting off a visit",
+   "apprentice,mage,first class mage",
+   "Late frost"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Values odd household spells. Ask who used the button.",
+   "world_hook": "In this town, one old spell still keeps a promise."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Reads traces of mana. Wait for the surface to settle.",
+   "world_hook": "In this town, elves outlive humans."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Tends enchanted plants. Move the pot indoors.",
+   "world_hook": "In this town, a learned spell needs a clear image."
+  }
+ ],
+ "threats": [
+  {
+   "id": "lost_recipe",
+   "kind": "Lost recipe",
+   "signature": "A page crumbles.",
+   "beats_normal_powers_by": "A larger spell cannot recover context.",
+   "counter_hint": "Ask who used the button."
+  },
+  {
+   "id": "concealed_trace",
+   "kind": "Concealed trace",
+   "signature": "The water looks still.",
+   "beats_normal_powers_by": "A loud spell hides subtle residue.",
+   "counter_hint": "Wait for the surface to settle."
+  },
+  {
+   "id": "late_frost",
+   "kind": "Late frost",
+   "signature": "A stem bends.",
+   "beats_normal_powers_by": "Growth magic cannot replace the season.",
+   "counter_hint": "Move the pot indoors."
+  },
+  {
+   "id": "long_absence",
+   "kind": "Long absence",
+   "signature": "A bench sits empty.",
+   "beats_normal_powers_by": "The intended visitor has aged.",
+   "counter_hint": "Pass the message onward."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "Elves outlive humans",
+   "A learned spell needs a clear image",
+   "Mana can be concealed",
+   "An exam has specific conditions",
+   "A grimoire can preserve knowledge",
+   "Magic cannot undo neglected years"
+  ],
+  "canon_characters": [
+   "Frieren",
+   "Fern",
+   "Stark",
+   "Himmel",
+   "Heiter",
+   "Eisen",
+   "Serie",
+   "Flamme",
+   "Sein",
+   "Denken",
+   "Übel",
+   "Land",
+   "Aura"
+  ],
+  "signature_moves": [
+   "Zoltraak",
+   "Mimic Chest Trap",
+   "Flower Field Spell",
+   "Height of Magic",
+   "Black Hole Spell",
+   "Hero Sword"
+  ],
+  "signature_combos": [
+   "white-haired elf retraces hero journey",
+   "purple-haired student and red-haired warrior"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

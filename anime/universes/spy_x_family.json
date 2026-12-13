@@ -1,0 +1,624 @@
+{
+ "id": "spy_x_family",
+ "title": "Spy x Family",
+ "aliases": [
+  "Spy × Family",
+  "Spy Family"
+ ],
+ "subgenres": [
+  "supernatural"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Spy x Family · www.viz.com",
+   "kind": "official",
+   "url": "https://www.viz.com/spy-x-family",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "spies, assassins, telepathy",
+  "system_kind": "social",
+  "source": "Everyday cover stories collide",
+  "acquisition": "An ordinary family helps keep a divided city calm.",
+  "visible_signature": "green lunch bag",
+  "categories": [
+   {
+    "id": "parent",
+    "name": "Parent",
+    "description": "Keeps promises.",
+    "everyday_use": "Pack a sandwich.",
+    "combat_use": "Ask another parent to help.",
+    "visual": "green lunch bag",
+    "color": "green"
+   },
+   {
+    "id": "student",
+    "name": "Student",
+    "description": "Reads classroom moods.",
+    "everyday_use": "Practice introductions.",
+    "combat_use": "Tell a small honest truth.",
+    "visual": "pink pencil taps",
+    "color": "pink"
+   },
+   {
+    "id": "teacher",
+    "name": "Teacher",
+    "description": "Values composure.",
+    "everyday_use": "Arrange award cards.",
+    "combat_use": "Thank the helpers first.",
+    "visual": "gold star glints",
+    "color": "gold"
+   },
+   {
+    "id": "neighbor",
+    "name": "Neighbor",
+    "description": "Connects households.",
+    "everyday_use": "Return borrowed dishes.",
+    "combat_use": "Ask about a favorite snack.",
+    "visual": "blue door swings",
+    "color": "blue"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "neighbor",
+    "label": "neighbor",
+    "meaning": "An ordinary family helps keep a divided city calm.",
+    "order": 0
+   },
+   {
+    "id": "school_volunteer",
+    "label": "school volunteer",
+    "meaning": "A civilian knows only public facts",
+    "order": 1
+   },
+   {
+    "id": "community_liaison",
+    "label": "community liaison",
+    "meaning": "An ordinary child cannot read minds",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "The two countries maintain fragile peace",
+   "A civilian knows only public facts",
+   "School honors reward achievement",
+   "Discipline can threaten enrollment"
+  ],
+  "combat_logic": [
+   "One parent cannot attend both.",
+   "An excuse sounds stranger.",
+   "A rehearsed speech fails.",
+   "The wrappers match."
+  ],
+  "naming_pattern": "Invent a short spies nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "The two countries maintain fragile peace.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "A civilian knows only public facts.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "School honors reward achievement.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "Discipline can threaten enrollment.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "An ordinary child cannot read minds.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "Secrets complicate family plans.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Use domestic misunderstandings.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "End with a shared gesture.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "ostania",
+    "term": "Ostania",
+    "meaning": "eastern nation",
+    "usage": "Ostania — eastern nation",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "westalis",
+    "term": "Westalis",
+    "meaning": "western nation",
+    "usage": "Westalis — western nation",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "berlint",
+    "term": "Berlint",
+    "meaning": "capital city",
+    "usage": "Berlint — capital city",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "academy",
+    "term": "academy",
+    "meaning": "elite school",
+    "usage": "academy — elite school",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "stella_star",
+    "term": "Stella Star",
+    "meaning": "merit award",
+    "usage": "Stella Star — merit award",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "tonitrus_bolt",
+    "term": "Tonitrus Bolt",
+    "meaning": "discipline mark",
+    "usage": "Tonitrus Bolt — discipline mark",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "scholar",
+    "term": "scholar",
+    "meaning": "honored pupil",
+    "usage": "scholar — honored pupil",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "interview",
+    "term": "interview",
+    "meaning": "admission meeting",
+    "usage": "interview — admission meeting",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "uniform",
+    "term": "uniform",
+    "meaning": "school clothing",
+    "usage": "uniform — school clothing",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "cover",
+    "term": "cover",
+    "meaning": "public identity",
+    "usage": "cover — public identity",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "classmate",
+    "term": "classmate",
+    "meaning": "school peer",
+    "usage": "classmate — school peer",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "truce",
+    "term": "truce",
+    "meaning": "uneasy peace",
+    "usage": "truce — uneasy peace",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "parent",
+    "term": "Parent",
+    "meaning": "Keeps promises.",
+    "usage": "Our parent has a plan."
+   },
+   {
+    "id": "student",
+    "term": "Student",
+    "meaning": "Reads classroom moods.",
+    "usage": "Our student has a plan."
+   },
+   {
+    "id": "teacher",
+    "term": "Teacher",
+    "meaning": "Values composure.",
+    "usage": "Our teacher has a plan."
+   },
+   {
+    "id": "neighbor",
+    "term": "Neighbor",
+    "meaning": "Connects households.",
+    "usage": "Our neighbor has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against midcentury diamonds",
+  "shading": "Two tones under the table",
+  "lighting": "Sunset across the bag",
+  "atmosphere": "Retro domestic farce with a tender pause",
+  "palette": [
+   "green",
+   "pink",
+   "gold",
+   "blue"
+  ],
+  "composition": [
+   "low past lunchbox",
+   "overhead at Classroom",
+   "tight on award"
+  ],
+  "vfx_language": [
+   "green lunch bag",
+   "pink pencil taps",
+   "gold star glints",
+   "blue door swings"
+  ],
+  "signature_shapes": [
+   "green lidded tin",
+   "gold star tile",
+   "canvas tote"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "label",
+  "mark_meaning": "Editorial status for everyday cover stories collide",
+  "hero_power_colors": [
+   "green",
+   "pink",
+   "gold",
+   "blue"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "cool",
+   "neon"
+  ],
+  "backdrops": [
+   "none",
+   "houses",
+   "trees",
+   "city",
+   "plaza"
+  ],
+  "floors": [
+   "wood",
+   "stone",
+   "grass",
+   "street",
+   "carpet"
+  ],
+  "walls": [
+   "cream",
+   "brown",
+   "green",
+   "gray",
+   "navy"
+  ],
+  "cast_style": "orb",
+  "power_style": "sparks",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "green cropped jacket with midcentury diamonds trim",
+   "pink loose overshirt with midcentury diamonds trim",
+   "gold rolled cuffs with midcentury diamonds trim",
+   "blue layered vest with midcentury diamonds trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "parent",
+    "who": "parent",
+    "description": "green cropped jacket with midcentury diamonds trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "student",
+    "who": "student",
+    "description": "pink loose overshirt with midcentury diamonds trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "teacher",
+    "who": "teacher",
+    "description": "gold rolled cuffs with midcentury diamonds trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "neighbor",
+    "who": "neighbor",
+    "description": "blue layered vest with midcentury diamonds trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "lunchbox",
+    "name": "lunchbox",
+    "looks_like": "green lidded tin",
+    "sculpt_hint": "Block the lunchbox silhouette, split the green lidded tin into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "award",
+    "name": "award",
+    "looks_like": "gold star tile",
+    "sculpt_hint": "Block the award silhouette, split the gold star tile into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "bag",
+    "name": "bag",
+    "looks_like": "canvas tote",
+    "sculpt_hint": "Block the bag silhouette, split the canvas tote into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with midcentury diamonds",
+   "short uneven fringe",
+   "an expressive brow beneath a gold band"
+  ],
+  "oc_rules": [
+   "Invent a local parent outside the central cast.",
+   "Use midcentury diamonds as an original motif.",
+   "Leave insignia blank.",
+   "Never combine telepath adopted by spy and assassin."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Berlint",
+   "Ostania",
+   "Westalis"
+  ],
+  "institutions": [
+   "academy",
+   "neighborhood office",
+   "parent council"
+  ],
+  "factions": [
+   "families",
+   "teachers",
+   "pupils"
+  ],
+  "hierarchy": [
+   "neighbor",
+   "school volunteer",
+   "community liaison"
+  ],
+  "everyday_life": [
+   "Pack a sandwich.",
+   "Practice introductions.",
+   "Arrange award cards.",
+   "Return borrowed dishes.",
+   "A parent checks the lunchbox before leaving Apartment.",
+   "A student checks the award before leaving Academy gate.",
+   "A teacher checks the bag before leaving Classroom."
+  ],
+  "environments": [
+   {
+    "id": "apartment",
+    "name": "Apartment",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "cream",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Apartment, table framed by lintels with lunchbox in the foreground.",
+    "architecture": "Lintels along the wood approach to the table",
+    "lighting": "Candles across the lunchbox",
+    "key_objects": [
+     "table",
+     "lunchbox"
+    ],
+    "landmark_hint": "Oversize table in silhouette above the lunchbox"
+   },
+   {
+    "id": "academy_gate",
+    "name": "Academy gate",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "brown",
+    "backdrop": "houses",
+    "mood": "warm",
+    "visual_brief": "Academy gate, arch framed by porticos with bag in the foreground.",
+    "architecture": "Porticos along the stone approach to the arch",
+    "lighting": "Sunset across the bag",
+    "key_objects": [
+     "arch",
+     "bag"
+    ],
+    "landmark_hint": "Oversize arch in silhouette above the bag"
+   },
+   {
+    "id": "classroom",
+    "name": "Classroom",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Classroom, desk framed by cubbies with star in the foreground.",
+    "architecture": "Cubbies along the wood approach to the desk",
+    "lighting": "Sidelights across the star",
+    "key_objects": [
+     "desk",
+     "star"
+    ],
+    "landmark_hint": "Oversize desk in silhouette above the star"
+   },
+   {
+    "id": "park",
+    "name": "Park",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "trees",
+    "mood": "warm",
+    "visual_brief": "Park, bench framed by canopies with dog bowl in the foreground.",
+    "architecture": "Canopies along the grass approach to the bench",
+    "lighting": "Sunbeams across the dog bowl",
+    "key_objects": [
+     "bench",
+     "dog bowl"
+    ],
+    "landmark_hint": "Oversize bench in silhouette above the dog bowl"
+   },
+   {
+    "id": "city_street",
+    "name": "City street",
+    "kind": "exterior",
+    "floor": "street",
+    "walls": "gray",
+    "backdrop": "city",
+    "mood": "cool",
+    "visual_brief": "City street, tram framed by steps with sign in the foreground.",
+    "architecture": "Steps along the street approach to the tram",
+    "lighting": "Headlights across the sign",
+    "key_objects": [
+     "tram",
+     "sign"
+    ],
+    "landmark_hint": "Oversize tram in silhouette above the sign"
+   },
+   {
+    "id": "school_stage",
+    "name": "School stage",
+    "kind": "interior",
+    "floor": "carpet",
+    "walls": "navy",
+    "backdrop": "none",
+    "mood": "neon",
+    "visual_brief": "School stage, podium framed by curtains with curtain in the foreground.",
+    "architecture": "Curtains along the carpet approach to the podium",
+    "lighting": "Spotlights across the curtain",
+    "key_objects": [
+     "podium",
+     "curtain"
+    ],
+    "landmark_hint": "Oversize podium in silhouette above the curtain"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Retro domestic farce with a tender pause",
+  "stakes": "Two clocks appear together.",
+  "humor": "Practice introductions.",
+  "pacing": "Pause at an empty chair draws stares. before the choice.",
+  "themes": [
+   "Everyday cover stories collide",
+   "neighbor,school volunteer,community liaison",
+   "Ceremony change"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Keeps promises. Ask another parent to help.",
+   "world_hook": "In this neighborhood, my biggest secret is who packed lunch."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Reads classroom moods. Tell a small honest truth.",
+   "world_hook": "In this town, the two countries maintain fragile peace."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Values composure. Thank the helpers first.",
+   "world_hook": "In this town, a civilian knows only public facts."
+  }
+ ],
+ "threats": [
+  {
+   "id": "two_invitations",
+   "kind": "Two invitations",
+   "signature": "Two clocks appear together.",
+   "beats_normal_powers_by": "One parent cannot attend both.",
+   "counter_hint": "Ask another parent to help."
+  },
+  {
+   "id": "rumor",
+   "kind": "Rumor",
+   "signature": "An empty chair draws stares.",
+   "beats_normal_powers_by": "An excuse sounds stranger.",
+   "counter_hint": "Tell a small honest truth."
+  },
+  {
+   "id": "ceremony_change",
+   "kind": "Ceremony change",
+   "signature": "The order reverses.",
+   "beats_normal_powers_by": "A rehearsed speech fails.",
+   "counter_hint": "Thank the helpers first."
+  },
+  {
+   "id": "wrong_parcel",
+   "kind": "Wrong parcel",
+   "signature": "Two bags change hands.",
+   "beats_normal_powers_by": "The wrappers match.",
+   "counter_hint": "Ask about a favorite snack."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "The two countries maintain fragile peace",
+   "A civilian knows only public facts",
+   "School honors reward achievement",
+   "Discipline can threaten enrollment",
+   "An ordinary child cannot read minds",
+   "Secrets complicate family plans"
+  ],
+  "canon_characters": [
+   "Loid",
+   "Yor",
+   "Anya",
+   "Forger",
+   "Damian",
+   "Desmond",
+   "Becky",
+   "Franky",
+   "Fiona",
+   "Yuri",
+   "Henderson",
+   "Sylvia"
+  ],
+  "signature_moves": [
+   "Operation Strix",
+   "Thorn Princess",
+   "Agent Twilight",
+   "Agent Nightfall",
+   "Project Apple",
+   "Subject 007"
+  ],
+  "signature_combos": [
+   "telepath adopted by spy and assassin",
+   "precognitive white dog and pink-haired girl"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}

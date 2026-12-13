@@ -1,0 +1,618 @@
+{
+ "id": "bookworm",
+ "title": "Ascendance of a Bookworm",
+ "aliases": [
+  "Honzuki no Gekokujou"
+ ],
+ "subgenres": [
+  "isekai"
+ ],
+ "status": "draft",
+ "confidence": "medium",
+ "last_verified": "2026-12-13",
+ "sources": [
+  {
+   "title": "Ascendance of a Bookworm · j-novel.club",
+   "kind": "official",
+   "url": "https://j-novel.club/series/ascendance-of-a-bookworm?buy=volume-15",
+   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  }
+ ],
+ "power_system": {
+  "name": "mana devouring, class society",
+  "system_kind": "supernatural",
+  "source": "Access to written knowledge",
+  "acquisition": "Learn a trade under a master after the local baptism ceremony.",
+  "visible_signature": "gold fibers",
+  "categories": [
+   {
+    "id": "papermaker",
+    "name": "Papermaker",
+    "description": "Understands scarce materials.",
+    "everyday_use": "Stack unfinished sheets.",
+    "combat_use": "Reserve scraps for labels.",
+    "visual": "gold fibers",
+    "color": "gold"
+   },
+   {
+    "id": "merchant",
+    "name": "Merchant",
+    "description": "Negotiates trade.",
+    "everyday_use": "Count guild receipts.",
+    "combat_use": "Find the duplicate ledger.",
+    "visual": "blue ink",
+    "color": "blue"
+   },
+   {
+    "id": "scribe",
+    "name": "Scribe",
+    "description": "Reads and copies.",
+    "everyday_use": "Label storage crates.",
+    "combat_use": "Add a picture key.",
+    "visual": "green marker",
+    "color": "green"
+   },
+   {
+    "id": "temple_aide",
+    "name": "Temple aide",
+    "description": "Keeps service records.",
+    "everyday_use": "Arrange ceremonial seats.",
+    "combat_use": "Bring the message to the gate.",
+    "visual": "white cloth",
+    "color": "white"
+   }
+  ],
+  "tiers": [
+   {
+    "id": "apprentice",
+    "label": "apprentice",
+    "meaning": "Learn a trade under a master after the local baptism ceremony.",
+    "order": 0
+   },
+   {
+    "id": "journeyman",
+    "label": "journeyman",
+    "meaning": "Commoners have uneven access to literacy",
+    "order": 1
+   },
+   {
+    "id": "master",
+    "label": "master",
+    "meaning": "Mana affects social status",
+    "order": 2
+   }
+  ],
+  "costs_limits": [
+   "Books are costly",
+   "Commoners have uneven access to literacy",
+   "Apprentices answer to masters",
+   "Guild rules constrain commerce"
+  ],
+  "combat_logic": [
+   "Large orders consume the stock.",
+   "Goods cannot be released.",
+   "Writing alone excludes her.",
+   "A title opens the wrong door."
+  ],
+  "naming_pattern": "Invent a short mana devouring nickname tied to one visible effect.",
+  "rules": [
+   {
+    "id": "rule_1",
+    "text": "Books are costly.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_2",
+    "text": "Commoners have uneven access to literacy.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_3",
+    "text": "Apprentices answer to masters.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_4",
+    "text": "Guild rules constrain commerce.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_5",
+    "text": "Mana affects social status.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_6",
+    "text": "The Devouring is dangerous.",
+    "kind": "hard"
+   },
+   {
+    "id": "rule_7",
+    "text": "Show patient craft.",
+    "kind": "soft"
+   },
+   {
+    "id": "rule_8",
+    "text": "Keep economic consequences visible.",
+    "kind": "soft"
+   }
+  ],
+  "terminology": [
+   {
+    "id": "mana",
+    "term": "mana",
+    "meaning": "magical energy",
+    "usage": "mana — magical energy",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "devouring",
+    "term": "Devouring",
+    "meaning": "mana affliction",
+    "usage": "Devouring — mana affliction",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "guild",
+    "term": "guild",
+    "meaning": "trade association",
+    "usage": "guild — trade association",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "temple",
+    "term": "temple",
+    "meaning": "religious institution",
+    "usage": "temple — religious institution",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "baptism",
+    "term": "baptism",
+    "meaning": "childhood ceremony",
+    "usage": "baptism — childhood ceremony",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "apprentice",
+    "term": "apprentice",
+    "meaning": "trade learner",
+    "usage": "apprentice — trade learner",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "master",
+    "term": "master",
+    "meaning": "workshop head",
+    "usage": "master — workshop head",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "parchment",
+    "term": "parchment",
+    "meaning": "writing surface",
+    "usage": "parchment — writing surface",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "merchant",
+    "term": "merchant",
+    "meaning": "trader",
+    "usage": "merchant — trader",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "lower_city",
+    "term": "lower city",
+    "meaning": "common district",
+    "usage": "lower city — common district",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "workshop",
+    "term": "workshop",
+    "meaning": "production room",
+    "usage": "workshop — production room",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "ledger",
+    "term": "ledger",
+    "meaning": "account book",
+    "usage": "ledger — account book",
+    "canon_proper_noun": false
+   },
+   {
+    "id": "papermaker",
+    "term": "Papermaker",
+    "meaning": "Understands scarce materials.",
+    "usage": "Our papermaker has a plan."
+   },
+   {
+    "id": "scribe",
+    "term": "Scribe",
+    "meaning": "Reads and copies.",
+    "usage": "Our scribe has a plan."
+   },
+   {
+    "id": "temple_aide",
+    "term": "Temple aide",
+    "meaning": "Keeps service records.",
+    "usage": "Our temple aide has a plan."
+   }
+  ]
+ },
+ "visual_dna": {
+  "linework": "Contour silhouettes against linen bands",
+  "shading": "Two tones under the cart",
+  "lighting": "Sidelights across the paper",
+  "atmosphere": "Patient work and the joy of a readable page",
+  "palette": [
+   "gold",
+   "blue",
+   "green",
+   "white"
+  ],
+  "composition": [
+   "low past slate",
+   "overhead at Guild",
+   "tight on ledger"
+  ],
+  "vfx_language": [
+   "gold fibers",
+   "blue ink",
+   "green marker",
+   "white cloth"
+  ],
+  "signature_shapes": [
+   "framed gray tile",
+   "bound paper stack",
+   "brass stamp"
+  ]
+ },
+ "render_map": {
+  "mark_kind": "aura",
+  "mark_meaning": "Visible cue for access to written knowledge",
+  "hero_power_colors": [
+   "gold",
+   "blue",
+   "green",
+   "white"
+  ],
+  "crowd_color": "white",
+  "threat_color": "red",
+  "moods": [
+   "warm",
+   "pastel",
+   "gloomy",
+   "cool"
+  ],
+  "backdrops": [
+   "houses",
+   "none",
+   "plaza",
+   "hills",
+   "trees"
+  ],
+  "floors": [
+   "stone",
+   "wood",
+   "tile",
+   "grass"
+  ],
+  "walls": [
+   "brown",
+   "white",
+   "black",
+   "cream",
+   "green",
+   "gray"
+  ],
+  "cast_style": "ring",
+  "power_style": "flare",
+  "camera_bias": [
+   "shoulder",
+   "insert",
+   "wide"
+  ]
+ },
+ "character_design": {
+  "silhouettes": [
+   "gold cropped jacket with linen bands trim",
+   "blue loose overshirt with linen bands trim",
+   "green rolled cuffs with linen bands trim",
+   "white layered vest with linen bands trim"
+  ],
+  "wardrobe": [
+   {
+    "id": "scribe",
+    "who": "scribe",
+    "description": "gold cropped jacket with linen bands trim",
+    "renderer_outfit": "scarf"
+   },
+   {
+    "id": "merchant",
+    "who": "merchant",
+    "description": "blue loose overshirt with linen bands trim",
+    "renderer_outfit": "satchel"
+   },
+   {
+    "id": "worker",
+    "who": "worker",
+    "description": "green rolled cuffs with linen bands trim",
+    "renderer_outfit": "overalls"
+   },
+   {
+    "id": "aide",
+    "who": "aide",
+    "description": "white layered vest with linen bands trim",
+    "renderer_outfit": "hoodie"
+   }
+  ],
+  "gear": [
+   {
+    "id": "slate",
+    "name": "slate",
+    "looks_like": "framed gray tile",
+    "sculpt_hint": "Block the slate silhouette, split the framed gray tile into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "ledger",
+    "name": "ledger",
+    "looks_like": "bound paper stack",
+    "sculpt_hint": "Block the ledger silhouette, split the bound paper stack into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   },
+   {
+    "id": "seal",
+    "name": "seal",
+    "looks_like": "brass stamp",
+    "sculpt_hint": "Block the seal silhouette, split the brass stamp into distinct volumes, add its inset, rim and two asymmetrical wear marks."
+   }
+  ],
+  "hair_face": [
+   "tied back with linen bands",
+   "short uneven fringe",
+   "an expressive brow beneath a green band"
+  ],
+  "oc_rules": [
+   "Invent a local scribe outside the central cast.",
+   "Use linen bands as an original motif.",
+   "Leave insignia blank.",
+   "Never combine reincarnated librarian in frail child body."
+  ]
+ },
+ "world": {
+  "regions": [
+   "Ehrenfest",
+   "lower city",
+   "noble district"
+  ],
+  "institutions": [
+   "merchant guild",
+   "temple",
+   "craft workshop"
+  ],
+  "factions": [
+   "masters",
+   "apprentices",
+   "temple attendants"
+  ],
+  "hierarchy": [
+   "apprentice",
+   "journeyman",
+   "master"
+  ],
+  "everyday_life": [
+   "Stack unfinished sheets.",
+   "Count guild receipts.",
+   "Label storage crates.",
+   "Arrange ceremonial seats.",
+   "A scribe checks the slate before leaving Lower street.",
+   "A merchant checks the ledger before leaving Workshop.",
+   "A worker checks the seal before leaving Guild."
+  ],
+  "environments": [
+   {
+    "id": "lower_street",
+    "name": "Lower street",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "brown",
+    "backdrop": "houses",
+    "mood": "warm",
+    "visual_brief": "Lower street, cart framed by porticos with basket in the foreground.",
+    "architecture": "Porticos along the stone approach to the cart",
+    "lighting": "Sunset across the basket",
+    "key_objects": [
+     "cart",
+     "basket"
+    ],
+    "landmark_hint": "Oversize cart in silhouette above the basket"
+   },
+   {
+    "id": "workshop",
+    "name": "Workshop",
+    "kind": "interior",
+    "floor": "wood",
+    "walls": "brown",
+    "backdrop": "none",
+    "mood": "warm",
+    "visual_brief": "Workshop, rack framed by cubbies with paper in the foreground.",
+    "architecture": "Cubbies along the wood approach to the rack",
+    "lighting": "Sidelights across the paper",
+    "key_objects": [
+     "rack",
+     "paper"
+    ],
+    "landmark_hint": "Oversize rack in silhouette above the paper"
+   },
+   {
+    "id": "guild",
+    "name": "Guild",
+    "kind": "interior",
+    "floor": "tile",
+    "walls": "white",
+    "backdrop": "none",
+    "mood": "pastel",
+    "visual_brief": "Guild, counter framed by shelves with seal in the foreground.",
+    "architecture": "Shelves along the tile approach to the counter",
+    "lighting": "Pendants across the seal",
+    "key_objects": [
+     "counter",
+     "seal"
+    ],
+    "landmark_hint": "Oversize counter in silhouette above the seal"
+   },
+   {
+    "id": "temple",
+    "name": "Temple",
+    "kind": "interior",
+    "floor": "stone",
+    "walls": "black",
+    "backdrop": "none",
+    "mood": "gloomy",
+    "visual_brief": "Temple, pillar framed by columns with cloth in the foreground.",
+    "architecture": "Columns along the stone approach to the pillar",
+    "lighting": "Lanterns across the cloth",
+    "key_objects": [
+     "pillar",
+     "cloth"
+    ],
+    "landmark_hint": "Oversize pillar in silhouette above the cloth"
+   },
+   {
+    "id": "market",
+    "name": "Market",
+    "kind": "exterior",
+    "floor": "stone",
+    "walls": "cream",
+    "backdrop": "plaza",
+    "mood": "pastel",
+    "visual_brief": "Market, booth framed by balconies with slate in the foreground.",
+    "architecture": "Balconies along the stone approach to the booth",
+    "lighting": "Daylight across the slate",
+    "key_objects": [
+     "booth",
+     "slate"
+    ],
+    "landmark_hint": "Oversize booth in silhouette above the slate"
+   },
+   {
+    "id": "riverside",
+    "name": "Riverside",
+    "kind": "exterior",
+    "floor": "grass",
+    "walls": "green",
+    "backdrop": "hills",
+    "mood": "pastel",
+    "visual_brief": "Riverside, bridge framed by terraces with bucket in the foreground.",
+    "architecture": "Terraces along the grass approach to the bridge",
+    "lighting": "Dawn across the bucket",
+    "key_objects": [
+     "bridge",
+     "bucket"
+    ],
+    "landmark_hint": "Oversize bridge in silhouette above the bucket"
+   }
+  ]
+ },
+ "tone": {
+  "vibe": "Patient work and the joy of a readable page",
+  "stakes": "A rack stands empty.",
+  "humor": "Count guild receipts.",
+  "pacing": "Pause at a seal is missing. before the choice.",
+  "themes": [
+   "Access to written knowledge",
+   "apprentice,journeyman,master",
+   "Illiteracy"
+  ]
+ },
+ "story_shapes": [
+  {
+   "id": "protector_secret",
+   "fit": "Understands scarce materials. Reserve scraps for labels.",
+   "world_hook": "In this city, a single book costs more than our workshop earns."
+  },
+  {
+   "id": "rival_to_ally",
+   "fit": "Negotiates trade. Find the duplicate ledger.",
+   "world_hook": "In this town, books are costly."
+  },
+  {
+   "id": "underdog_reveal",
+   "fit": "Reads and copies. Add a picture key.",
+   "world_hook": "In this town, commoners have uneven access to literacy."
+  }
+ ],
+ "threats": [
+  {
+   "id": "short_supply",
+   "kind": "Short supply",
+   "signature": "A rack stands empty.",
+   "beats_normal_powers_by": "Large orders consume the stock.",
+   "counter_hint": "Reserve scraps for labels."
+  },
+  {
+   "id": "missed_order",
+   "kind": "Missed order",
+   "signature": "A seal is missing.",
+   "beats_normal_powers_by": "Goods cannot be released.",
+   "counter_hint": "Find the duplicate ledger."
+  },
+  {
+   "id": "illiteracy",
+   "kind": "Illiteracy",
+   "signature": "A customer turns the page upside down.",
+   "beats_normal_powers_by": "Writing alone excludes her.",
+   "counter_hint": "Add a picture key."
+  },
+  {
+   "id": "status_divide",
+   "kind": "Status divide",
+   "signature": "One family waits outside.",
+   "beats_normal_powers_by": "A title opens the wrong door.",
+   "counter_hint": "Bring the message to the gate."
+  }
+ ],
+ "guardrails": {
+  "never_break": [
+   "Books are costly",
+   "Commoners have uneven access to literacy",
+   "Apprentices answer to masters",
+   "Guild rules constrain commerce",
+   "Mana affects social status",
+   "The Devouring is dangerous"
+  ],
+  "canon_characters": [
+   "Myne",
+   "Rozemyne",
+   "Ferdinand",
+   "Lutz",
+   "Benno",
+   "Tuuli",
+   "Gunther",
+   "Effa",
+   "Corinna",
+   "Otto",
+   "Mark",
+   "Sylvester"
+  ],
+  "signature_moves": [
+   "Gutenberg Group",
+   "Myne Workshop",
+   "Rozemyne Workshop",
+   "High Bishop Bible",
+   "Lessy",
+   "Pandabus"
+  ],
+  "signature_combos": [
+   "reincarnated librarian in frail child body",
+   "blue-haired book inventor and temple mentor"
+  ],
+  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
+  "content_limits": [
+   "No graphic harm or sexualized scenes.",
+   "No recognizable franchise designs, mascots or logos."
+  ]
+ }
+}
