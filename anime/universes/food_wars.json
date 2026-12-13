@@ -30,10 +30,10 @@
       {
         "id": "diner",
         "name": "Diner improviser",
-        "description": "Makes cheap ingredients sing with clever tricks.",
-        "everyday_use": "A boy turns leftover rice and an egg into something his whole street lines up for.",
-        "combat_use": "Surprise twists on a set theme.",
-        "visual": "Steam swirling into a smiling face.",
+        "description": "Cook who improvises with cheap ingredients and family-diner tricks.",
+        "everyday_use": "A teen feeds his whole shopping street on leftovers and makes it taste rich.",
+        "combat_use": "Twisting a humble dish into something judges have never tasted.",
+        "visual": "Steam rising from a simple bowl, a towel around the head.",
         "color": "orange",
         "counters": [
           "classical"
@@ -42,10 +42,10 @@
       {
         "id": "classical",
         "name": "Classical French",
-        "description": "Precise technique and sauces.",
-        "everyday_use": "A girl folds napkins and plates breakfast like a hotel.",
-        "combat_use": "Flawless execution.",
-        "visual": "Golden light over a silver dome.",
+        "description": "Chef trained in precise classical French technique.",
+        "everyday_use": "A hotel cook plates a breakfast like a fine dinner.",
+        "combat_use": "Perfect sauces and textbook execution that never cracks.",
+        "visual": "A gleaming copper pan and spotless whites.",
         "color": "gold",
         "counters": [
           "molecular"
@@ -54,10 +54,10 @@
       {
         "id": "spice",
         "name": "Spice specialist",
-        "description": "Builds dishes around spice blends.",
-        "everyday_use": "A grandma's curry makes the whole building hungry.",
-        "combat_use": "Layered aromas that overwhelm judges.",
-        "visual": "Colored spice clouds.",
+        "description": "Specialist who blends spices into complex flavor.",
+        "everyday_use": "A girl's curry smells good from two blocks away.",
+        "combat_use": "Aromas that hit the judges before they take a bite.",
+        "visual": "Swirling colored powders.",
         "color": "red",
         "counters": [
           "classical"
@@ -66,10 +66,10 @@
       {
         "id": "molecular",
         "name": "Molecular gastronomy",
-        "description": "Uses science, foams and gels.",
-        "everyday_use": "A kid makes jelly marbles in the school lab.",
-        "combat_use": "Textures nobody expects.",
-        "visual": "Floating spheres and liquid nitrogen fog.",
+        "description": "Chef who uses science to change texture and form.",
+        "everyday_use": "A boy turns fruit juice into tiny pearls for his little sister.",
+        "combat_use": "Foams, gels and surprising forms.",
+        "visual": "Lab tools and glowing beakers.",
         "color": "cyan",
         "counters": [
           "diner"
@@ -78,10 +78,10 @@
       {
         "id": "meat",
         "name": "Meat master",
-        "description": "Specializes in cuts and grilling.",
-        "everyday_use": "A butcher's daughter knows the cut by touch.",
-        "combat_use": "Perfect sear and juicy center.",
-        "visual": "Sizzling fat and flame bursts.",
+        "description": "Chef who masters meat cuts, aging and fire.",
+        "everyday_use": "A butcher's daughter knows a steak's age by its smell.",
+        "combat_use": "Bold, rich dishes centered on perfect meat.",
+        "visual": "Sizzling sear and juices.",
         "color": "pink",
         "counters": [
           "spice"
@@ -90,10 +90,10 @@
       {
         "id": "sea",
         "name": "Seafood and smoking",
-        "description": "Fish, smoke and preservation.",
-        "everyday_use": "A fisherman smokes his catch over cherry wood.",
-        "combat_use": "Smoked aromas trapped under glass.",
-        "visual": "Smoke curling like waves.",
+        "description": "Chef who handles fish and smoking techniques.",
+        "everyday_use": "A fisherman's son fillets fish in seconds at the pier.",
+        "combat_use": "Delicate seafood and deep smoked flavors.",
+        "visual": "Smoke curls and glistening fish.",
         "color": "blue",
         "counters": [
           "meat"
@@ -488,9 +488,9 @@
         "walls": "white",
         "backdrop": "none",
         "mood": "neon",
-        "visual_brief": "Two stations under spotlights, crowd above",
-        "architecture": "Stadium seats",
-        "lighting": "Spotlights",
+        "visual_brief": "Duel arena kitchen with judges and a roaring crowd",
+        "architecture": "Two cooking stations, a judges' table, stands",
+        "lighting": "Bright stage spotlights",
         "key_objects": [
           "stove",
           "judge_table",
@@ -506,9 +506,9 @@
         "walls": "wood",
         "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Small diner counter with regulars",
-        "architecture": "Counter, stools",
-        "lighting": "Warm",
+        "visual_brief": "Family diner on a quiet shopping street",
+        "architecture": "Counter seats, a small kitchen, a menu board",
+        "lighting": "Warm homey light",
         "key_objects": [
           "counter",
           "stove",
@@ -524,9 +524,9 @@
         "walls": "cream",
         "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Crowded kitchen with mismatched pots",
-        "architecture": "Old wood",
-        "lighting": "Lamp",
+        "visual_brief": "Old dormitory kitchen where misfit cooks experiment",
+        "architecture": "Worn stoves, long table, shelves of jars",
+        "lighting": "Warm evening light",
         "key_objects": [
           "pot",
           "table",
@@ -542,9 +542,9 @@
         "walls": "gold",
         "backdrop": "trees",
         "mood": "pastel",
-        "visual_brief": "Grand campus lawns",
-        "architecture": "Stately buildings",
-        "lighting": "Noon",
+        "visual_brief": "Academy gardens where ingredients are grown",
+        "architecture": "Greenhouses, vegetable plots, paths",
+        "lighting": "Bright daylight",
         "key_objects": [
           "fountain",
           "bench",
@@ -560,9 +560,9 @@
         "walls": "orange",
         "backdrop": "city",
         "mood": "warm",
-        "visual_brief": "Stalls with produce",
-        "architecture": "Covered arcade",
-        "lighting": "Afternoon",
+        "visual_brief": "Shopping street market where stalls compete",
+        "architecture": "Stalls, banners, crowds",
+        "lighting": "Busy daylight and paper lanterns",
         "key_objects": [
           "stall",
           "crate",
@@ -578,9 +578,9 @@
         "walls": "gray",
         "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Huge steel kitchen",
-        "architecture": "Rows of stations",
-        "lighting": "Bright",
+        "visual_brief": "Resort hotel kitchen during the training camp",
+        "architecture": "Rows of stations, a pass counter, chefs",
+        "lighting": "Hard white kitchen light",
         "key_objects": [
           "stove",
           "pass",
@@ -596,9 +596,9 @@
         "walls": "blue",
         "backdrop": "harbor",
         "mood": "cool",
-        "visual_brief": "Fresh catch on ice",
-        "architecture": "Pier",
-        "lighting": "Dawn",
+        "visual_brief": "Fishing pier where cooks buy the morning catch",
+        "architecture": "Boats, crates, nets",
+        "lighting": "Early sunrise over the sea",
         "key_objects": [
           "crate",
           "boat",
@@ -640,37 +640,37 @@
     {
       "id": "god_tongue",
       "kind": "perfect-taste judge",
-      "signature": "Rejects anything less than perfect.",
-      "beats_normal_powers_by": "Good dishes get thrown away.",
-      "counter_hint": "A dish with emotion, not just technique."
+      "signature": "A judge who can taste every flaw and spits out anything imperfect.",
+      "beats_normal_powers_by": "Even good dishes get crushed under her verdict.",
+      "counter_hint": "A dish that surprises her with a memory, not just technique."
     },
     {
       "id": "heir",
       "kind": "elite heir",
-      "signature": "Flawless classical technique.",
-      "beats_normal_powers_by": "Basics lose to perfection.",
-      "counter_hint": "A creative twist."
+      "signature": "A prodigy from a famous cooking family who never loses.",
+      "beats_normal_powers_by": "Wealth, training and perfect skill.",
+      "counter_hint": "An unexpected twist on a humble dish."
     },
     {
       "id": "regime",
       "kind": "strict new director",
-      "signature": "Bans creativity.",
-      "beats_normal_powers_by": "Rules shut down experiments.",
-      "counter_hint": "Winning inside the rules."
+      "signature": "A director bans every style except elite cooking.",
+      "beats_normal_powers_by": "Clubs are shut down and students expelled.",
+      "counter_hint": "A team of rebels who win duels one by one."
     },
     {
       "id": "sabotage",
       "kind": "sabotaged ingredients",
-      "signature": "Your theme ingredient is ruined.",
-      "beats_normal_powers_by": "The plan dies.",
-      "counter_hint": "Improvising with scraps."
+      "signature": "Key ingredients are spoiled before the duel.",
+      "beats_normal_powers_by": "The planned dish can't be made.",
+      "counter_hint": "Improvising a new dish with what's left."
     },
     {
       "id": "time_crunch",
       "kind": "time crunch",
-      "signature": "Half the time.",
-      "beats_normal_powers_by": "Slow techniques fail.",
-      "counter_hint": "A quick diner trick."
+      "signature": "A dish that normally takes hours must be finished in one.",
+      "beats_normal_powers_by": "No time for slow techniques.",
+      "counter_hint": "A diner trick that cuts the time in half."
     }
   ],
   "guardrails": {

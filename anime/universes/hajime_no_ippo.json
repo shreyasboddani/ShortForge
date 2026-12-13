@@ -31,10 +31,10 @@
       {
         "id": "infighter",
         "name": "In-fighter",
-        "description": "Charges inside to throw hooks and body blows.",
-        "everyday_use": "A fish-shop boy hauls two crates of ice at a jog.",
-        "combat_use": "Body shots, uppercuts, pressure.",
-        "visual": "Shoulders bobbing, fists tight to the face.",
+        "description": "Boxer who ducks inside the opponent's reach and fights chest to chest.",
+        "everyday_use": "A fisherman's son hauls crates all day and never steps back from anything.",
+        "combat_use": "Body shots, short hooks and pressure until the other man wilts.",
+        "visual": "Head bobbing low, gloves tight to the cheeks.",
         "color": "red",
         "counters": [
           "outboxer"
@@ -43,10 +43,10 @@
       {
         "id": "outboxer",
         "name": "Out-boxer",
-        "description": "Keeps distance with the jab and footwork.",
-        "everyday_use": "A girl dodges puddles across the street without slowing.",
-        "combat_use": "Jabs, angles, counters at range.",
-        "visual": "Long straight lines of jabs.",
+        "description": "Boxer who controls distance with a long jab and quick feet.",
+        "everyday_use": "A delivery kid weaves through crowds without ever bumping anyone.",
+        "combat_use": "Jabs from outside reach, pivots away from every rush.",
+        "visual": "Light feet circling and a snapping jab.",
         "color": "blue",
         "counters": [
           "slugger"
@@ -55,10 +55,10 @@
       {
         "id": "counter",
         "name": "Counter-puncher",
-        "description": "Waits for a mistake and punishes it.",
-        "everyday_use": "A ping-pong uncle returns every smash.",
-        "combat_use": "Cross counters, slip-and-hit.",
-        "visual": "A head slipping as a glove snaps past.",
+        "description": "Boxer who waits for the opponent to commit and punishes the opening.",
+        "everyday_use": "A shopkeeper who always knows what a customer will ask before they ask.",
+        "combat_use": "Timed counters that turn the opponent's power against him.",
+        "visual": "A punch crossing over a thrown punch.",
         "color": "cyan",
         "counters": [
           "infighter"
@@ -67,10 +67,10 @@
       {
         "id": "slugger",
         "name": "Slugger",
-        "description": "One-punch knockout power, often wild.",
-        "everyday_use": "A carpenter drives a nail in one swing.",
-        "combat_use": "Haymakers, overhand rights.",
-        "visual": "A huge looping arc and a thunderclap.",
+        "description": "Heavy hitter who trades accuracy for knockout power.",
+        "everyday_use": "A construction worker drives fence posts in one swing.",
+        "combat_use": "Wild hooks and uppercuts that end a fight in one blow.",
+        "visual": "A huge wind-up and a shockwave of sweat.",
         "color": "orange",
         "counters": [
           "infighter"
@@ -79,10 +79,10 @@
       {
         "id": "swarmer",
         "name": "Speed swarmer",
-        "description": "Overwhelms with combinations.",
-        "everyday_use": "A typist who never misses a key.",
-        "combat_use": "Five-punch combos.",
-        "visual": "A flurry of blurred gloves.",
+        "description": "Fast boxer who throws endless combinations.",
+        "everyday_use": "A girl at the arcade sets the high score on the punching machine.",
+        "combat_use": "Flurries that bury the opponent under volume.",
+        "visual": "Blurred fists and speed lines.",
         "color": "yellow",
         "counters": [
           "counter"
@@ -91,10 +91,10 @@
       {
         "id": "defensive",
         "name": "Defensive wizard",
-        "description": "Rarely gets hit; frustrates opponents.",
-        "everyday_use": "A kid who never gets tagged in playground games.",
-        "combat_use": "Weaving, shoulder rolls.",
-        "visual": "Upper body swaying like a reed.",
+        "description": "Boxer whose guard and head movement make him nearly untouchable.",
+        "everyday_use": "A dodgeball champion nobody in school can hit.",
+        "combat_use": "Slipping, rolling and smothering punches until the opponent tires.",
+        "visual": "A tight shell and a sway just out of range.",
         "color": "green",
         "counters": [
           "slugger"
@@ -693,11 +693,12 @@
       "Takeshi Sendo",
       "Aoki",
       "Kimura",
-      "Date",
       "Eiji Date",
       "Mashiba",
       "Volg",
-      "Ricardo Martinez"
+      "Ricardo Martinez",
+      "Kumi",
+      "Itagaki"
     ],
     "signature_moves": [
       "Dempsey Roll",

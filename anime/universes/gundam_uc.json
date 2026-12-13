@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,593 +20,706 @@
     }
   ],
   "power_system": {
-    "name": "mobile suits, Newtypes",
+    "name": "Mobile suits, Minovsky particles and Newtype intuition",
     "system_kind": "technology",
-    "source": "Many people live in space colonies",
-    "acquisition": "Study colony operations as a civilian apprentice.",
-    "visible_signature": "Yellow board flips",
+    "source": "Mobile suits are piloted war machines; Minovsky particles jam radar, forcing close combat; Newtypes sense others across space.",
+    "acquisition": "Military pilot training; Newtype ability awakens in a rare few born or living in space.",
+    "awakening_age": null,
+    "visible_signature": "Mono-eye sensors glow on suits; a Newtype's awareness is shown as a flash of light lines.",
     "categories": [
       {
-        "id": "transit",
-        "name": "Transit",
-        "description": "Transit in Transit ring — Check shuttle tickets",
-        "everyday_use": "Check shuttle tickets",
-        "combat_use": "Recognize the delayed family",
-        "visual": "Yellow board flips",
-        "color": "blue"
+        "id": "newtype",
+        "name": "Newtype",
+        "description": "A rare pilot who senses other people's intent and emotion across open space.",
+        "everyday_use": "A colony kid knows the shuttle is late before the board updates.",
+        "combat_use": "Dodging shots a heartbeat before they fire, feeling where an ambush waits.",
+        "visual": "White light lines linking minds across the dark.",
+        "color": "white",
+        "counters": [
+          "sniper"
+        ]
       },
       {
-        "id": "agriculture",
-        "name": "Agriculture",
-        "description": "Agriculture in Green cylinder — Rotate seed beds",
-        "everyday_use": "Rotate seed beds",
-        "combat_use": "Share seedlings between homes",
-        "visual": "Green leaves bend sideways",
-        "color": "white"
+        "id": "ace",
+        "name": "Ace pilot",
+        "description": "A veteran pilot with a personal custom suit and a reputation.",
+        "everyday_use": "A cargo pilot docks at the colony port without touching the guide rails.",
+        "combat_use": "Beam saber duels and thruster feints at close range.",
+        "visual": "Colored thruster trails curling around enemy suits.",
+        "color": "red",
+        "counters": [
+          "grunt"
+        ]
       },
       {
-        "id": "dispatch",
-        "name": "Dispatch",
-        "description": "Dispatch in Housing bureau — Call apartment numbers",
-        "everyday_use": "Call apartment numbers",
-        "combat_use": "Compare handwritten street maps",
-        "visual": "Number tiles blink",
-        "color": "orange"
+        "id": "grunt",
+        "name": "Mass-production pilot",
+        "description": "Soldier in a mass-produced suit who fights in tight formations.",
+        "everyday_use": "Construction workers in loader suits weld colony panels on shift.",
+        "combat_use": "Covering fire, flanking runs and holding lines in numbers.",
+        "visual": "Rows of identical suits with glowing mono-eyes.",
+        "color": "green",
+        "counters": [
+          "sniper"
+        ]
       },
       {
-        "id": "hosting",
-        "name": "Hosting",
-        "description": "Hosting in Passenger berth — Offer travelers warm soup",
-        "everyday_use": "Offer travelers warm soup",
-        "combat_use": "Count untouched cups",
-        "visual": "Steam curls in a sphere",
-        "color": "gold"
+        "id": "sniper",
+        "name": "Long-range gunner",
+        "description": "Pilot who specializes in long beam rifles and patience.",
+        "everyday_use": "A hunter on a farm colony tags pests from the far end of the field.",
+        "combat_use": "Picking off suits through debris fields before they close.",
+        "visual": "Long pink beams lancing across the dark.",
+        "color": "pink",
+        "counters": [
+          "ace"
+        ]
+      },
+      {
+        "id": "funnel",
+        "name": "Remote weapon user",
+        "description": "A Newtype-level pilot who steers floating weapon pods with thought.",
+        "everyday_use": "A boy flies four toy drones in perfect sync at the colony fair.",
+        "combat_use": "Surrounding a target with pods that fire from every angle.",
+        "visual": "Small pods darting in arcs, leaving pink needles of light.",
+        "color": "violet",
+        "counters": [
+          "ace"
+        ]
+      },
+      {
+        "id": "engineer",
+        "name": "Mechanic",
+        "description": "Mechanic who builds, patches and rearms suits.",
+        "everyday_use": "A girl rebuilds junked loader suits in her family's garage.",
+        "combat_use": "Swapping arms and reloading suits mid-battle on the carrier.",
+        "visual": "Welding sparks on a half-armored frame.",
+        "color": "yellow",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the transit scene. Story duty only, not a canon power level."
+        "id": "civilian",
+        "label": "Civilian",
+        "meaning": "Colonist.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the agriculture scene. Story duty only, not a canon power level."
+        "id": "pilot",
+        "label": "Pilot",
+        "meaning": "Military pilot.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the dispatch scene. Story duty only, not a canon power level."
+        "id": "ace_t",
+        "label": "Ace",
+        "meaning": "Five kills.",
+        "order": 2
+      },
+      {
+        "id": "commander",
+        "label": "Commander",
+        "meaning": "Leads fleet.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Board lists old times",
-      "Sun lamps go dark",
-      "Two apartment blocks have matching numbers",
-      "Workers skipped dinner"
+      "Minovsky particles block radar, so fights are close.",
+      "Suits need fuel and repairs.",
+      "Newtype power strains minds.",
+      "War kills civilians."
     ],
     "combat_logic": [
-      "Recognize the delayed family",
-      "Share seedlings between homes",
-      "Compare handwritten street maps",
-      "Count untouched cups"
+      "Close combat with beam sabers.",
+      "Colonies are fragile.",
+      "Newtypes dodge but tire.",
+      "Numbers beat aces eventually."
     ],
-    "naming_pattern": "Use a plain nickname based on yellow board flips. No named canon ability.",
+    "naming_pattern": "Suits: 'RGM-type' style codes with invented names: '<Letters>-<Number> <Name>'. Never canon suits.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "Many people live in space colonies."
+        "id": "minovsky",
+        "text": "Minovsky particles jam radar.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "The setting uses Universal Century years."
+        "id": "suits",
+        "text": "Mobile suits are humanoid war machines.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "Zeon fights the Earth Federation in UC 0079."
+        "id": "colonies",
+        "text": "Humanity lives in space colonies.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "A space habitat needs life support."
+        "id": "federation",
+        "text": "Earth's federation fights colonial independence.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Mobile suits are machines."
+        "id": "newtype_rare",
+        "text": "Newtypes are rare.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "Newtype sensitivity is unusual."
+        "id": "beam",
+        "text": "Beam weapons need suit power.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Human travelers need protection in vacuum."
+        "id": "no_magic",
+        "text": "No magic.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "Travel between colonies takes time."
+        "id": "war_cost",
+        "text": "War costs lives on all sides.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "Civilians cannot stroll outside in ordinary clothing."
+        "id": "civilian_pilot",
+        "text": "Civilians sometimes end up piloting.",
+        "kind": "soft"
+      },
+      {
+        "id": "gravity",
+        "text": "Earth gravity limits suits.",
+        "kind": "hard"
       }
     ],
     "terminology": [
       {
-        "id": "universal_century",
-        "term": "Universal Century",
-        "meaning": "the calendar here",
-        "usage": "Universal Century? That's the calendar here.",
+        "id": "mobile_suit",
+        "term": "mobile suit",
+        "meaning": "War robot.",
+        "usage": "a mobile suit",
         "canon_proper_noun": false
       },
       {
-        "id": "space_colony",
-        "term": "space colony",
-        "meaning": "a human habitat",
-        "usage": "space colony? That's a human habitat.",
+        "id": "newtype_t",
+        "term": "Newtype",
+        "meaning": "Psychic pilot.",
+        "usage": "a Newtype",
         "canon_proper_noun": false
       },
       {
-        "id": "side",
-        "term": "Side",
-        "meaning": "a colony group",
-        "usage": "Side? That's a colony group.",
+        "id": "colony",
+        "term": "colony",
+        "meaning": "Space home.",
+        "usage": "our colony",
         "canon_proper_noun": false
       },
       {
-        "id": "side_7",
-        "term": "Side 7",
-        "meaning": "a colony site",
-        "usage": "Side 7? That's a colony site.",
+        "id": "beam_saber",
+        "term": "beam saber",
+        "meaning": "Energy sword.",
+        "usage": "beam saber out",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "beam_rifle",
+        "term": "beam rifle",
+        "meaning": "Energy gun.",
+        "usage": "beam rifle",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mono_eye",
+        "term": "mono-eye",
+        "meaning": "Sensor.",
+        "usage": "a red mono-eye",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "minovsky_t",
+        "term": "Minovsky particles",
+        "meaning": "Radar jammer.",
+        "usage": "Minovsky density high",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "funnel_t",
+        "term": "funnel",
+        "meaning": "Remote weapon.",
+        "usage": "funnels everywhere",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cockpit",
+        "term": "cockpit",
+        "meaning": "Seat.",
+        "usage": "in the cockpit",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "thruster",
+        "term": "thruster",
+        "meaning": "Engine.",
+        "usage": "thrusters max",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ace_t2",
+        "term": "ace",
+        "meaning": "Top pilot.",
+        "usage": "an ace",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "carrier",
+        "term": "carrier",
+        "meaning": "Mothership.",
+        "usage": "back to the carrier",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "earthnoid",
+        "term": "Earthnoid",
+        "meaning": "Earth person.",
+        "usage": "an Earthnoid",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spacenoid",
+        "term": "Spacenoid",
+        "meaning": "Colony person.",
+        "usage": "a Spacenoid",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "federation_t",
+        "term": "Earth Federation",
+        "meaning": "Government.",
+        "usage": "the Federation",
         "canon_proper_noun": true
       },
       {
         "id": "zeon",
         "term": "Zeon",
-        "meaning": "a wartime power",
-        "usage": "Zeon? That's a wartime power.",
+        "meaning": "Colonial nation.",
+        "usage": "Zeon forces",
         "canon_proper_noun": true
-      },
-      {
-        "id": "earth_federation",
-        "term": "Earth Federation",
-        "meaning": "a government",
-        "usage": "Earth Federation? That's a government.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "mobile_suit",
-        "term": "mobile suit",
-        "meaning": "a piloted machine",
-        "usage": "mobile suit? That's a piloted machine.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "newtype",
-        "term": "Newtype",
-        "meaning": "a sensitive human",
-        "usage": "Newtype? That's a sensitive human.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "normal_suit",
-        "term": "normal suit",
-        "meaning": "space clothing",
-        "usage": "normal suit? That's space clothing.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "luna_ii",
-        "term": "Luna II",
-        "meaning": "a space base",
-        "usage": "Luna II? That's a space base.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "shuttle",
-        "term": "shuttle",
-        "meaning": "a short haul craft",
-        "usage": "shuttle? That's a short haul craft.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "spacenoid",
-        "term": "spacenoid",
-        "meaning": "a person born or living in space",
-        "usage": "spacenoid? That's a person born or living in space.",
-        "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "broad panel lines",
-    "shading": "Split values with blue in the shadow",
-    "lighting": "silver rim against lamp pools",
-    "atmosphere": "Homesick orbital realism",
+    "linework": "Classic mechanical lines.",
+    "shading": "Painted space.",
+    "lighting": "Starlight, explosions.",
+    "atmosphere": "Cylinder colonies, space battles.",
     "palette": [
-      "blue",
-      "white",
-      "orange",
-      "gold"
+      "federation white",
+      "zeon green",
+      "beam pink",
+      "space black"
     ],
     "composition": [
-      "Open wide on Transit ring",
-      "Isolate block model",
-      "Close on Family kitchen"
+      "suit vs suit in space",
+      "colony interior",
+      "cockpit view"
     ],
     "vfx_language": [
-      "Yellow board flips",
-      "Green leaves bend sideways",
-      "Number tiles blink",
-      "Steam curls in a sphere"
+      "beam lines",
+      "explosion rings",
+      "Newtype flashes"
     ],
     "signature_shapes": [
-      "broad panel lines",
-      "offset circles",
-      "folded fins"
+      "V-fin head",
+      "mono-eye",
+      "colony cylinder"
     ]
   },
   "render_map": {
-    "mark_kind": "label",
-    "mark_meaning": "Visible cue for Transit. Editorial overlay only, no new powers.",
+    "mark_kind": "aura",
+    "mark_meaning": "Pilots glow by suit faction; Newtypes flash white.",
     "hero_power_colors": [
-      "blue",
       "white",
-      "orange",
-      "gold"
+      "red",
+      "pink",
+      "violet",
+      "yellow"
     ],
-    "crowd_color": "gold",
-    "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
+    "crowd_color": "blue",
+    "threat_color": "green",
+    "moods": [
+      "cool",
+      "gloomy",
+      "neon"
+    ],
+    "backdrops": [
+      "space",
+      "orbit",
+      "city",
+      "moon"
     ],
     "floors": [
       "tile",
-      "grass",
-      "carpet",
       "concrete",
-      "wood"
+      "street",
+      "grass"
     ],
     "walls": [
       "white",
-      "green",
       "gray",
       "navy",
-      "black",
-      "cream"
+      "red"
     ],
-    "moods": [
-      "cool",
-      "pastel",
-      "neon",
-      "warm"
-    ],
-    "backdrops": [
-      "orbit",
-      "trees",
-      "city",
-      "space",
-      "moon",
-      "houses"
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "wide",
+      "low",
+      "insert"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "broad panel lines silhouette",
-      "offset circles silhouette",
-      "folded fins silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "teen in a flight suit",
+      "masked officer",
+      "suit towering"
     ],
     "wardrobe": [
       {
-        "id": "transit",
-        "who": "Transit specialist",
-        "description": "blue satchel with broad panel lines on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "flight",
+        "who": "Pilots",
+        "description": "Flight suit.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "combat_suit"
       },
       {
-        "id": "agriculture",
-        "who": "Agriculture specialist",
-        "description": "white varsity with offset circles on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "uniform",
+        "who": "Officers",
+        "description": "Uniform.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "noble_coat"
       },
       {
-        "id": "dispatch",
-        "who": "Dispatch specialist",
-        "description": "orange overalls with folded fins on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "colonist",
+        "who": "Colonists",
+        "description": "Casual.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
       },
       {
-        "id": "hosting",
-        "who": "Hosting specialist",
-        "description": "gold scarf with broad panel lines on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "mechanic_w",
+        "who": "Mechanics",
+        "description": "Overalls.",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
       }
+    ],
+    "hair_face": [
+      "masks",
+      "short hair",
+      "determined eyes"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "transit ring pass",
-        "looks_like": "blue pass bearing a sketch of flip board",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "helmet",
+        "name": "pilot helmet",
+        "looks_like": "a round helmet",
+        "sculpt_hint": "dome, visor"
       },
       {
-        "id": "parcel",
-        "name": "green cylinder parcel",
-        "looks_like": "white parcel bearing a sketch of seed rack",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "robot",
+        "name": "ball robot",
+        "looks_like": "a round robot",
+        "sculpt_hint": "sphere, flaps"
       },
       {
-        "id": "journal",
-        "name": "housing bureau journal",
-        "looks_like": "orange journal bearing a sketch of block model",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "saber",
+        "name": "beam saber hilt",
+        "looks_like": "a hilt",
+        "sculpt_hint": "cylinder"
       }
     ],
+    "species_traits": [],
+    "faction_marks": [
+      "faction emblems",
+      "suit codes"
+    ],
     "oc_rules": [
-      "No red ace and face mask",
-      "Create a worker from Side 7",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No masked red ace.",
+      "No teen mechanic kid piloting a white prototype.",
+      "OC suits new.",
+      "OC factions new."
     ]
   },
   "world": {
     "regions": [
-      "Side 7",
       "Earth",
-      "Luna II"
+      "colonies",
+      "the moon"
     ],
     "institutions": [
-      "Earth Federation",
-      "Zeon",
-      "colony government"
+      "federation",
+      "colonial governments",
+      "militaries"
     ],
     "factions": [
-      "evacuees",
-      "dock workers",
-      "transport crews"
+      "federation",
+      "independence movements",
+      "civilians"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "admirals",
+      "commanders",
+      "pilots",
+      "civilians"
     ],
     "everyday_life": [
-      "Check shuttle tickets",
-      "Rotate seed beds",
-      "Call apartment numbers",
-      "Offer travelers warm soup",
-      "Inventory floating case",
-      "Sketch soup dispenser",
-      "Run errands between Transit ring and Green cylinder"
+      "Colonists farm inside cylinders.",
+      "Kids watch shuttles.",
+      "Workers build in space.",
+      "Families eat under artificial sky.",
+      "A mechanic fixes junk suits.",
+      "Radios announce war.",
+      "Refugees board ships."
     ],
     "environments": [
       {
-        "id": "transit_ring",
-        "name": "Transit ring",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "white",
-        "backdrop": "orbit",
-        "mood": "cool",
-        "visual_brief": "Transit ring — flip board against round airlocks, blue accents.",
-        "architecture": "round airlocks",
-        "lighting": "silver rim",
-        "key_objects": [
-          "flip board",
-          "folding seat"
-        ],
-        "landmark_hint": "flip board framed by round airlocks"
-      },
-      {
-        "id": "green_cylinder",
-        "name": "Green cylinder",
+        "id": "colony",
+        "name": "Colony Interior",
         "kind": "exterior",
         "floor": "grass",
-        "walls": "green",
-        "backdrop": "trees",
+        "walls": "white",
+        "backdrop": "houses",
         "mood": "pastel",
-        "visual_brief": "Green cylinder — seed rack against garden terraces, white accents.",
-        "architecture": "garden terraces",
-        "lighting": "leaf dapple",
+        "visual_brief": "Inside a spinning cylinder colony where houses curve up into the sky",
+        "architecture": "Farmland, towns and roads wrapping overhead",
+        "lighting": "Soft daylight from long mirror panels",
         "key_objects": [
-          "seed rack",
-          "garden bench"
+          "house",
+          "tree",
+          "road"
         ],
-        "landmark_hint": "seed rack framed by garden terraces"
+        "landmark_hint": "a mirror"
       },
       {
-        "id": "housing_bureau",
-        "name": "Housing bureau",
-        "kind": "interior",
-        "floor": "carpet",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "cool",
-        "visual_brief": "Housing bureau — block model against straight office grids, orange accents.",
-        "architecture": "straight office grids",
-        "lighting": "flat panels",
-        "key_objects": [
-          "block model",
-          "swivel chair"
-        ],
-        "landmark_hint": "block model framed by straight office grids"
-      },
-      {
-        "id": "passenger_berth",
-        "name": "Passenger berth",
-        "kind": "interior",
-        "floor": "concrete",
-        "walls": "navy",
-        "backdrop": "space",
-        "mood": "neon",
-        "visual_brief": "Passenger berth — folding cot against riveted pressure ribs, gold accents.",
-        "architecture": "riveted pressure ribs",
-        "lighting": "blue panel bounce",
-        "key_objects": [
-          "folding cot",
-          "flight bench"
-        ],
-        "landmark_hint": "folding cot framed by riveted pressure ribs"
-      },
-      {
-        "id": "moon_apron",
-        "name": "Moon apron",
+        "id": "space",
+        "name": "Open Space",
         "kind": "exterior",
         "floor": "concrete",
         "walls": "black",
-        "backdrop": "moon",
-        "mood": "neon",
-        "visual_brief": "Moon apron — floating case against stepped domes, blue accents.",
-        "architecture": "stepped domes",
-        "lighting": "black sky rim",
+        "backdrop": "space",
+        "mood": "cool",
+        "visual_brief": "Open space battle among wrecked ships and drifting rocks",
+        "architecture": "Battleships, debris fields, a colony far off",
+        "lighting": "Starlight broken by beam flashes",
         "key_objects": [
-          "floating case",
-          "marker post"
+          "debris",
+          "ship",
+          "beam"
         ],
-        "landmark_hint": "floating case framed by stepped domes"
+        "landmark_hint": "a ship"
       },
       {
-        "id": "family_kitchen",
-        "name": "Family kitchen",
+        "id": "hangar",
+        "name": "Carrier Hangar",
         "kind": "interior",
-        "floor": "wood",
-        "walls": "cream",
-        "backdrop": "houses",
-        "mood": "warm",
-        "visual_brief": "Family kitchen — soup dispenser against narrow alcoves, white accents.",
-        "architecture": "narrow alcoves",
-        "lighting": "lamp pools",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Carrier hangar with suits locked into launch racks",
+        "architecture": "Catwalks, cranes, launch catapults",
+        "lighting": "Cold white floodlights and amber warning strobes",
         "key_objects": [
-          "soup dispenser",
-          "folding stool"
+          "suit",
+          "crane",
+          "console"
         ],
-        "landmark_hint": "soup dispenser framed by narrow alcoves"
+        "landmark_hint": "a suit"
+      },
+      {
+        "id": "bridge",
+        "name": "Ship Bridge",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Warship bridge where the captain watches the battle on screens",
+        "architecture": "Raised captain's chair over operator consoles",
+        "lighting": "Blue screen glow and red alert flashes",
+        "key_objects": [
+          "console",
+          "chair",
+          "screen"
+        ],
+        "landmark_hint": "a chair"
+      },
+      {
+        "id": "moon",
+        "name": "Lunar Base",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "moon",
+        "mood": "cool",
+        "visual_brief": "Domed base on the moon's gray surface",
+        "architecture": "Pressure domes, landing pads, rovers",
+        "lighting": "Harsh white sun and black shadows",
+        "key_objects": [
+          "dome",
+          "rover",
+          "antenna"
+        ],
+        "landmark_hint": "a dome"
+      },
+      {
+        "id": "earth",
+        "name": "Earth Desert",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "yellow",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Desert on Earth where suits sink into sand under gravity",
+        "architecture": "Dunes, wrecked suits, a nomad tent",
+        "lighting": "Hot yellow sun and heat haze",
+        "key_objects": [
+          "rock",
+          "wreck",
+          "tent"
+        ],
+        "landmark_hint": "a wreck"
+      },
+      {
+        "id": "workshop",
+        "name": "Junk Workshop",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "orange",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Junk workshop in a colony back street",
+        "architecture": "Parts shelves, a workbench, a half-built suit",
+        "lighting": "Warm hanging lamps and welding glow",
+        "key_objects": [
+          "tools",
+          "part",
+          "bench"
+        ],
+        "landmark_hint": "a bench"
       }
     ]
   },
   "tone": {
-    "vibe": "Homesick orbital realism",
-    "stakes": "A family loses its evacuation berth",
-    "humor": "A harmless mix-up involving seed rack",
-    "pacing": "Quick demonstrations, a held reaction at Moon apron, then quiet proof.",
+    "vibe": "Serious war drama.",
+    "stakes": "Lives, freedom.",
+    "humor": "Little.",
+    "pacing": "Build, battle, loss.",
     "themes": [
-      "duty",
-      "trust",
-      "Transit"
+      "war's cost",
+      "understanding",
+      "growing up"
     ]
   },
   "story_shapes": [
     {
-      "id": "protector_secret",
-      "fit": "A family loses its evacuation berth",
-      "world_hook": "In our colony, even sunset runs on a schedule."
+      "id": "underdog_reveal",
+      "fit": "A colony kid pilots.",
+      "world_hook": "In this colony, the sky is a mirror and the war is outside."
     },
     {
       "id": "rival_to_ally",
-      "fit": "Share seedlings between homes",
-      "world_hook": "In our colony, the last garden gets the first sunlight."
+      "fit": "Enemy aces.",
+      "world_hook": "In this colony, kids on both sides learn to fly the same machines."
     },
     {
-      "id": "mentor_debt",
-      "fit": "Count untouched cups",
-      "world_hook": "In our colony, even a kid can read the sky clock."
+      "id": "forbidden_power",
+      "fit": "Newtype awakening.",
+      "world_hook": "In this colony, some kids feel things across space."
     }
   ],
   "threats": [
     {
-      "id": "missed_shuttle",
-      "kind": "Missed shuttle",
-      "signature": "Missed shuttle at Housing bureau — block model in foreground.",
-      "beats_normal_powers_by": "Board lists old times",
-      "counter_hint": "Recognize the delayed family"
+      "id": "ace_threat",
+      "kind": "enemy ace in a red custom suit",
+      "signature": "Moves three times faster than anyone and cuts through squads.",
+      "beats_normal_powers_by": "Even veteran pilots can't keep him in their sights.",
+      "counter_hint": "A Newtype who senses his move before he makes it."
     },
     {
-      "id": "crop_blackout",
-      "kind": "Crop blackout",
-      "signature": "Crop blackout at Passenger berth — folding cot in foreground.",
-      "beats_normal_powers_by": "Sun lamps go dark",
-      "counter_hint": "Share seedlings between homes"
+      "id": "funnel_threat",
+      "kind": "remote weapon pilot",
+      "signature": "Floating pods surround a suit and fire from every side.",
+      "beats_normal_powers_by": "There is no safe angle to hide behind.",
+      "counter_hint": "Another Newtype who feels where each pod is aiming."
     },
     {
-      "id": "double_booking",
-      "kind": "Double booking",
-      "signature": "Double booking at Moon apron — floating case in foreground.",
-      "beats_normal_powers_by": "Two apartment blocks have matching numbers",
-      "counter_hint": "Compare handwritten street maps"
+      "id": "colony_drop",
+      "kind": "falling colony",
+      "signature": "A whole cylinder is pushed toward the planet below.",
+      "beats_normal_powers_by": "No single suit can stop millions of tons.",
+      "counter_hint": "Every pilot from both sides pushing together."
     },
     {
-      "id": "empty_table",
-      "kind": "Empty table",
-      "signature": "Empty table at Family kitchen — soup dispenser in foreground.",
-      "beats_normal_powers_by": "Workers skipped dinner",
-      "counter_hint": "Count untouched cups"
+      "id": "fleet",
+      "kind": "enemy fleet",
+      "signature": "Dozens of warships and hundreds of suits in formation.",
+      "beats_normal_powers_by": "The heroes are hopelessly outgunned.",
+      "counter_hint": "An ambush inside a thick particle cloud that blinds their radar."
+    },
+    {
+      "id": "gravity_t",
+      "kind": "Earth gravity",
+      "signature": "A space-trained suit drops planetside and can barely move.",
+      "beats_normal_powers_by": "Thrusters and joints are built for zero-g.",
+      "counter_hint": "A mechanic who rebuilds the suit's legs overnight."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Many people live in space colonies",
-      "The setting uses Universal Century years",
-      "Zeon fights the Earth Federation in UC 0079",
-      "A space habitat needs life support",
-      "Mobile suits are machines",
-      "No red ace and face mask"
+      "No magic.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon suits.",
+      "War shown with respect."
     ],
     "canon_characters": [
-      "Amuro Ray",
       "Amuro",
-      "Char Aznable",
+      "Amuro Ray",
       "Char",
-      "Sayla Mass",
-      "Sayla",
+      "Char Aznable",
       "Bright Noa",
-      "Mirai Yashima",
-      "Fraw Bow",
-      "Kai Shiden",
-      "Hayato Kobayashi",
-      "Lalah Sune",
-      "Garma Zabi",
-      "Dozle Zabi",
-      "Gihren Zabi",
-      "Ramba Ral"
+      "Hayato",
+      "Sayla",
+      "Lalah",
+      "Kamille",
+      "Judau",
+      "Banagher",
+      "Haro",
+      "Ramba Ral",
+      "Gihren",
+      "Garma",
+      "Quattro"
     ],
     "signature_moves": [
       "RX-78-2",
+      "Zaku",
+      "Nu Gundam",
+      "Sazabi",
+      "Unicorn Gundam",
       "White Base",
-      "Red Comet",
-      "Core Fighter",
-      "Zaku II",
-      "Guncannon"
+      "Red Comet"
     ],
     "signature_combos": [
-      "No red ace and face mask",
-      "Do not combine RX-78-2 with White Base"
+      "A civilian teen mechanic in a white prototype",
+      "A masked red ace"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "Amuro, ikimasu"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid later timelines.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore.",
+      "No real nations."
     ]
   }
 }

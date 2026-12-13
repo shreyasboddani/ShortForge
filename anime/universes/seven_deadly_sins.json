@@ -8,9 +8,9 @@
     "shonen"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "The Seven Deadly Sins · publisher or series page",
@@ -20,593 +20,728 @@
     }
   ],
   "power_system": {
-    "name": "Personal magic of Britannia",
+    "name": "Innate magic, power levels and the clans of Britannia",
     "system_kind": "supernatural",
-    "source": "Personal magic varies with its bearer",
-    "acquisition": "Practice develops control",
-    "visible_signature": "Golden bands",
+    "source": "Most beings carry one innate magic tied to their nature, backed by strength, spirit and physical power that together give a power level.",
+    "acquisition": "Innate magic awakens naturally, often in childhood or under stress; knights train it and fairies, giants and goddesses are born strong.",
+    "awakening_age": null,
+    "visible_signature": "A knight's magic flares as a colored glow around the body; holy knights wear heavy armor and carry sacred weapons.",
     "categories": [
       {
-        "id": "magic",
-        "name": "Magic",
-        "description": "Individual magical gift",
-        "everyday_use": "I colour festival ribbons.",
-        "visual": "Golden bands",
-        "color": "white",
-        "combat_use": "Use knots instead"
+        "id": "reflect",
+        "name": "Reflection magic",
+        "description": "Returns magical attacks to their sender, stronger than they came.",
+        "everyday_use": "A tavern keeper bounces a thrown mug straight back at a rowdy drunk.",
+        "combat_use": "Turning a knight's strongest spell into his own defeat.",
+        "visual": "A ring of light flashing as the attack reverses.",
+        "color": "violet",
+        "counters": [
+          "elemental"
+        ]
       },
       {
-        "id": "strength",
-        "name": "Strength",
-        "description": "Physical capacity",
-        "everyday_use": "I roll a cheese barrel.",
-        "visual": "Deep wheel marks",
+        "id": "elemental",
+        "name": "Elemental magic",
+        "description": "Fire, ice, wind or lightning shaped by a mage's will.",
+        "everyday_use": "A village girl lights every hearth on the street with a snap.",
+        "combat_use": "Fireballs, ice walls, lightning spears.",
+        "visual": "Bright swirls of element around the hands.",
+        "color": "orange",
+        "counters": [
+          "giant_earth"
+        ]
+      },
+      {
+        "id": "giant_earth",
+        "name": "Earth creation",
+        "description": "Shapes rock and soil; strongest in the giant clan.",
+        "everyday_use": "A giant raises a stone bridge across the river for a festival.",
+        "combat_use": "Earth spikes, stone armor, walls rising from the field.",
+        "visual": "Brown earth cracking upward in jagged pillars.",
+        "color": "yellow",
+        "counters": [
+          "fairy_will"
+        ]
+      },
+      {
+        "id": "fairy_will",
+        "name": "Disaster will",
+        "description": "Moves objects with the mind; born to fairy-kin.",
+        "everyday_use": "A fairy boy floats a whole picnic out to the meadow.",
+        "combat_use": "Flying lances and shields of thought.",
+        "visual": "A glowing spear drifting beside the wielder.",
+        "color": "green",
+        "counters": [
+          "snatch"
+        ]
+      },
+      {
+        "id": "snatch",
+        "name": "Snatch",
+        "description": "Steals objects or strength from others with a grabbing hand.",
+        "everyday_use": "A bandit pockets a coin from across the market square.",
+        "combat_use": "Stealing an enemy's speed or weapon mid-fight.",
+        "visual": "A pale hand closing on a glowing stolen spark.",
+        "color": "red",
+        "counters": [
+          "reflect"
+        ]
+      },
+      {
+        "id": "holy",
+        "name": "Holy light",
+        "description": "Light-based magic of knights blessed by the goddess clan.",
+        "everyday_use": "A temple acolyte heals a farmer's sprained wrist.",
+        "combat_use": "Purifying beams and healing shields.",
+        "visual": "Golden wings of light opening behind the caster.",
         "color": "gold",
-        "combat_use": "Spread the load"
+        "counters": [
+          "dark"
+        ]
       },
       {
-        "id": "spirit",
-        "name": "Spirit",
-        "description": "Resolve and composure",
-        "everyday_use": "I sing through a storm.",
-        "visual": "Steady pulse",
-        "color": "cyan",
-        "combat_use": "Answer the smallest voice"
-      },
-      {
-        "id": "healing_magic",
-        "name": "Healing magic",
-        "description": "Restore injured allies",
-        "everyday_use": "Our healer helps a tired horse.",
-        "visual": "Green arcs",
-        "color": "blue",
-        "combat_use": "Shorten the route"
+        "id": "dark",
+        "name": "Darkness",
+        "description": "Black magic of the demon clan that devours light.",
+        "everyday_use": "Villagers bar their doors when black mist creeps in.",
+        "combat_use": "Shadow tendrils, cursed marks, life drain.",
+        "visual": "Black flames crawling across the ground.",
+        "color": "black",
+        "counters": [
+          "elemental"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "squire",
-        "label": "Squire",
-        "order": 0,
-        "meaning": "training"
+        "id": "apprentice",
+        "label": "Apprentice knight",
+        "meaning": "Training squire.",
+        "order": 0
       },
       {
         "id": "holy_knight",
         "label": "Holy Knight",
-        "order": 1,
-        "meaning": "sworn service"
+        "meaning": "Sworn knight with real magic.",
+        "order": 1
       },
       {
-        "id": "great_holy_knight",
+        "id": "great_holy",
         "label": "Great Holy Knight",
-        "order": 2,
-        "meaning": "senior authority"
+        "meaning": "Leader of the kingdom's knights.",
+        "order": 2
+      },
+      {
+        "id": "legend",
+        "label": "Legendary order",
+        "meaning": "A famed band of the realm's strongest.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Knighthood is an office",
-      "Power readings combine several attributes",
-      "A giant’s traits are not human defaults",
-      "Fairy abilities differ by individual"
+      "Using magic burns energy; overuse leaves you drained.",
+      "Power levels measure strength, not cleverness.",
+      "Each person's magic is one type; it can't be swapped.",
+      "Sacred weapons answer only their bonded owners."
     ],
     "combat_logic": [
-      "Use knots instead",
-      "Spread the load",
-      "Answer the smallest voice",
-      "Shorten the route"
+      "A low power level can win with the right counter.",
+      "Reflection beats casters, not fists.",
+      "Clans have natural strengths and weaknesses.",
+      "Knights fight in teams around one shield."
     ],
-    "naming_pattern": "<Trait> <image>",
+    "naming_pattern": "Spells and techniques: '<Nature> <Verb>' like 'Tide Wall' or 'Wheat Snare'. Never canon spell names.",
     "rules": [
       {
-        "id": "law1",
-        "text": "Personal magic varies with its bearer.",
+        "id": "one_magic",
+        "text": "Each person has one innate magic type.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Practice develops control.",
+        "id": "power_level",
+        "text": "Power level sums magic, strength and spirit; it can be read by special tools.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Knighthood is an office.",
+        "id": "clans",
+        "text": "Humans, giants, fairies, goddesses and demons are separate clans with their own gifts.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Power readings combine several attributes.",
+        "id": "sacred",
+        "text": "Sacred treasures bond to one owner.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "A giant’s traits are not human defaults.",
+        "id": "holy_knights",
+        "text": "Holy Knights serve the kingdom and outrank common soldiers.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "Fairy abilities differ by individual.",
+        "id": "demon_seal",
+        "text": "The demon clan was sealed away long ago.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Magical endurance runs out.",
+        "id": "fairy_forest",
+        "text": "The fairy king's forest guards a magical spring.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "A high reading does not guarantee victory.",
+        "id": "no_raise",
+        "text": "Ordinary magic cannot raise the dead.",
+        "kind": "hard"
+      },
+      {
+        "id": "taverns",
+        "text": "Taverns are where adventurers trade news.",
+        "kind": "soft"
+      },
+      {
+        "id": "knight_oath",
+        "text": "Knights swear oaths to their king that bind their honor.",
         "kind": "hard"
       }
     ],
     "terminology": [
       {
-        "id": "holy_knight",
+        "id": "holy_knight_t",
         "term": "Holy Knight",
-        "meaning": "kingdom protector",
-        "usage": "I ask about Holy Knight.",
+        "meaning": "A magical royal knight.",
+        "usage": "I wanted to be a Holy Knight",
         "canon_proper_noun": false
       },
       {
-        "id": "britannia",
-        "term": "Britannia",
-        "meaning": "continent",
-        "usage": "My friend explains Britannia.",
+        "id": "power_level_t",
+        "term": "power level",
+        "meaning": "A number measuring strength.",
+        "usage": "my power level is a joke",
         "canon_proper_noun": false
       },
       {
-        "id": "fairy",
-        "term": "fairy",
-        "meaning": "forest race",
-        "usage": "We call it fairy.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "giant",
-        "term": "giant",
-        "meaning": "large race",
-        "usage": "I finally get what they mean by giant.",
+        "id": "sacred_t",
+        "term": "sacred treasure",
+        "meaning": "A bonded magic weapon.",
+        "usage": "my sacred treasure answered",
         "canon_proper_noun": false
       },
       {
         "id": "clan",
         "term": "clan",
-        "meaning": "people",
-        "usage": "I ask about clan.",
+        "meaning": "A race of beings.",
+        "usage": "the giant clan",
         "canon_proper_noun": false
       },
       {
-        "id": "power_level",
-        "term": "power level",
-        "meaning": "strength estimate",
-        "usage": "I finally get what they mean by power level.",
+        "id": "tavern",
+        "term": "tavern",
+        "meaning": "Inn and bar.",
+        "usage": "meet me at the tavern",
         "canon_proper_noun": false
       },
       {
-        "id": "squire",
-        "term": "squire",
-        "meaning": "trainee",
-        "usage": "That’s what they call squire.",
+        "id": "fairy",
+        "term": "fairy",
+        "meaning": "Forest-born being.",
+        "usage": "a fairy saved me",
         "canon_proper_noun": false
       },
       {
-        "id": "kingdom",
-        "term": "kingdom",
-        "meaning": "realm",
-        "usage": "I finally get what they mean by kingdom.",
+        "id": "giant",
+        "term": "giant",
+        "meaning": "Huge earth clan.",
+        "usage": "the giant sat on our roof",
         "canon_proper_noun": false
       },
       {
-        "id": "magic",
-        "term": "Magic",
-        "meaning": "Individual magical gift",
-        "usage": "I colour festival ribbons.",
+        "id": "goddess",
+        "term": "goddess",
+        "meaning": "Light clan.",
+        "usage": "goddess wings",
         "canon_proper_noun": false
       },
       {
-        "id": "strength",
-        "term": "Strength",
-        "meaning": "Physical capacity",
-        "usage": "I roll a cheese barrel.",
+        "id": "demon",
+        "term": "demon",
+        "meaning": "Dark clan.",
+        "usage": "a demon broke the seal",
         "canon_proper_noun": false
       },
       {
-        "id": "spirit",
-        "term": "Spirit",
-        "meaning": "Resolve and composure",
-        "usage": "I sing through a storm.",
+        "id": "seal",
+        "term": "seal",
+        "meaning": "Magic lock.",
+        "usage": "the seal cracked",
         "canon_proper_noun": false
       },
       {
-        "id": "healing_magic",
-        "term": "Healing magic",
-        "meaning": "Restore injured allies",
-        "usage": "Our healer helps a tired horse.",
+        "id": "knight_oath_t",
+        "term": "knight's oath",
+        "meaning": "Vow to serve.",
+        "usage": "I broke my knight's oath",
         "canon_proper_noun": false
+      },
+      {
+        "id": "apprentice_t",
+        "term": "apprentice",
+        "meaning": "Trainee knight.",
+        "usage": "just an apprentice",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "scouter",
+        "term": "power reader",
+        "meaning": "Device to read power levels.",
+        "usage": "the reader showed fifty",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spring",
+        "term": "fountain of youth",
+        "meaning": "Fairy spring.",
+        "usage": "the fountain of youth",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "britannia",
+        "term": "Britannia",
+        "meaning": "The kingdom continent.",
+        "usage": "all of Britannia",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "liones",
+        "term": "Liones",
+        "meaning": "The main kingdom.",
+        "usage": "the castle of Liones",
+        "canon_proper_noun": true
       }
     ]
   },
   "visual_dna": {
-    "linework": "Thick sweeping forms",
-    "shading": "moss shadow planes with brown trim",
-    "lighting": "Dappled sun",
-    "atmosphere": "Rustic quest",
+    "linework": "Bright, round fantasy lines.",
+    "shading": "Soft cel shading, sunny highlights.",
+    "lighting": "Pastoral sunshine, castle torchlight.",
+    "atmosphere": "Rolling green hills, taverns, castles, fairy forests.",
     "palette": [
-      "moss",
-      "honey",
-      "pearl",
-      "brown"
+      "meadow green",
+      "castle stone",
+      "royal blue",
+      "ale amber"
     ],
     "composition": [
-      "low view at Coaching Inn",
-      "overhead view at Stable",
-      "insert view at Court Stair",
-      "two view at Fair Tents"
+      "tavern sign close-up",
+      "knight on a hill",
+      "giant in the background"
     ],
     "vfx_language": [
-      "Golden bands",
-      "Deep wheel marks",
-      "Steady pulse",
-      "Green arcs"
+      "color auras",
+      "glowing runes",
+      "dark tendrils"
     ],
     "signature_shapes": [
-      "barrel rack",
-      "stone dais",
-      "tilted cart"
+      "tavern on a moving creature",
+      "knight's helm",
+      "sacred weapon"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Personal magic of Britannia status",
+    "mark_meaning": "Each knight glows in their magic's color; brighter means higher power level.",
     "hero_power_colors": [
-      "white",
-      "gold",
-      "cyan",
-      "blue"
+      "violet",
+      "green",
+      "yellow",
+      "orange",
+      "gold"
     ],
-    "crowd_color": "violet",
-    "threat_color": "orange",
-    "cast_style": "orb",
-    "power_style": "flare",
-    "camera_bias": [
-      "low",
-      "overhead",
-      "insert",
-      "two"
-    ],
-    "floors": [
-      "wood",
-      "stone",
-      "tile",
-      "grass"
-    ],
-    "walls": [
-      "wood",
-      "teal",
-      "cream"
-    ],
-    "backdrops": [
-      "houses",
-      "hills",
-      "walls",
-      "plaza",
-      "trees",
-      "forest_mist"
-    ],
+    "crowd_color": "cyan",
+    "threat_color": "black",
     "moods": [
       "warm",
-      "cool",
-      "neon",
+      "pastel",
       "gloomy"
+    ],
+    "backdrops": [
+      "hills",
+      "trees",
+      "ruins",
+      "mountains",
+      "forest_mist"
+    ],
+    "floors": [
+      "grass",
+      "stone",
+      "wood",
+      "dirt"
+    ],
+    "walls": [
+      "gray",
+      "wood",
+      "blue",
+      "cream"
+    ],
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "wide",
+      "low",
+      "insert"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "moss quilted jacket",
-      "honey linen vest",
-      "pearl riding cloak",
-      "brown hooded tunic"
+      "young knight in a vest with a short sword",
+      "towering giant girl with a hammer",
+      "fairy boy floating with a pillow"
     ],
     "wardrobe": [
       {
-        "id": "squire",
-        "who": "squire",
-        "description": "moss quilted jacket",
-        "renderer_outfit": "satchel",
-        "target_outfit": ""
+        "id": "knight",
+        "who": "Holy Knights",
+        "description": "Plate armor and cape.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "armor_light"
       },
       {
-        "id": "host",
-        "who": "host",
-        "description": "honey linen vest",
+        "id": "tavern",
+        "who": "Tavern staff",
+        "description": "Vest, apron.",
         "renderer_outfit": "overalls",
         "target_outfit": ""
       },
       {
-        "id": "messenger",
-        "who": "messenger",
-        "description": "pearl riding cloak",
-        "renderer_outfit": "scarf",
+        "id": "villager",
+        "who": "Villagers",
+        "description": "Linen tunics.",
+        "renderer_outfit": "striped",
         "target_outfit": ""
       },
       {
-        "id": "healer",
-        "who": "healer",
-        "description": "brown hooded tunic",
-        "renderer_outfit": "satchel",
-        "target_outfit": ""
+        "id": "noble",
+        "who": "Royalty",
+        "description": "Fine robes.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "noble_coat"
       }
     ],
     "hair_face": [
-      "Low bun and laugh lines",
-      "Black plait with copper bands",
-      "Cloud of brown curls"
+      "bright hair colors",
+      "cheeky grins",
+      "stern helmets"
     ],
     "gear": [
       {
-        "id": "ribbon",
-        "name": "ribbon",
-        "looks_like": "moss ribbon with a honey edge",
-        "sculpt_hint": "Shape the ribbon silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "sword",
+        "name": "knight's sword",
+        "looks_like": "a straight sword",
+        "sculpt_hint": "long box blade, cross guard, handle"
       },
       {
-        "id": "brush",
-        "name": "brush",
-        "looks_like": "honey brush with a pearl edge",
-        "sculpt_hint": "Shape the brush silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "mug",
+        "name": "ale mug",
+        "looks_like": "a wooden tankard",
+        "sculpt_hint": "cylinder, handle loop"
       },
       {
-        "id": "seal",
-        "name": "seal",
-        "looks_like": "pearl seal with a brown edge",
-        "sculpt_hint": "Shape the seal silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "helm",
+        "name": "knight's helm",
+        "looks_like": "a visored helmet",
+        "sculpt_hint": "dome, slit visor box"
       }
     ],
+    "species_traits": [
+      "giants are huge",
+      "fairies fly",
+      "demons have dark marks"
+    ],
+    "faction_marks": [
+      "kingdom crest",
+      "clan marks"
+    ],
     "oc_rules": [
-      "Keep the squire distinct from Meliodas",
-      "Give the host a unique profile",
-      "Borrow the pearl from Court Stair for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No blond short captain with a broken sword.",
+      "No princess with silver hair and a pig companion.",
+      "OC knights belong to new orders.",
+      "OC sacred treasures are invented."
     ]
   },
   "world": {
     "regions": [
-      "Liones",
-      "Camelot",
-      "Fairy King’s Forest"
+      "the human kingdom",
+      "fairy forest",
+      "giant mountains",
+      "demon realm"
     ],
     "institutions": [
-      "Royal court",
       "Holy Knights",
-      "Village council"
+      "the royal court",
+      "taverns"
     ],
     "factions": [
-      "squire",
-      "host",
-      "messenger",
-      "healer"
+      "humans",
+      "giants",
+      "fairies",
+      "goddesses",
+      "demons"
     ],
     "hierarchy": [
-      "Squire",
-      "Holy Knight",
-      "Great Holy Knight"
+      "king",
+      "Great Holy Knights",
+      "Holy Knights",
+      "apprentices",
+      "commoners"
     ],
     "everyday_life": [
-      "I colour festival ribbons.",
-      "I roll a cheese barrel.",
-      "I sing through a storm.",
-      "Our healer helps a tired horse.",
-      "A squire returns the ribbon to Coaching Inn.",
-      "A host returns the brush to Stable.",
-      "A messenger returns the seal to Court Stair."
+      "A farmer's giant neighbor lifts his barn roof for repairs.",
+      "Kids race fairy lights in the meadow.",
+      "A tavern rolls through town on a giant pig.",
+      "A miller uses wind magic for flour.",
+      "Knights parade through the market.",
+      "A healer lights candles with holy light.",
+      "A shepherd uses earth magic to make fences."
     ],
     "environments": [
       {
-        "id": "coaching_inn",
-        "name": "Coaching Inn",
+        "id": "tavern",
+        "name": "Traveling Tavern",
         "kind": "interior",
         "floor": "wood",
         "walls": "wood",
-        "backdrop": "houses",
+        "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Ribbon beside the barrel rack, moss against honey",
-        "architecture": "timber-framed aisles",
-        "lighting": "Dappled sun across the barrel rack",
+        "visual_brief": "Traveling tavern carried on the back of a giant beast",
+        "architecture": "Wooden bar, barrels, a crooked sign",
+        "lighting": "Warm lantern light and fireplace glow",
         "key_objects": [
-          "ribbon",
-          "barrel rack"
+          "barrel",
+          "bar",
+          "stool"
         ],
-        "landmark_hint": "Offset barrel rack against the timber-framed aisles"
+        "landmark_hint": "a hanging sign"
       },
       {
-        "id": "stable",
-        "name": "Stable",
+        "id": "castle",
+        "name": "Royal Castle",
         "kind": "interior",
         "floor": "stone",
-        "walls": "teal",
-        "backdrop": "hills",
+        "walls": "blue",
+        "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Brush beside the hay loft, honey against pearl",
-        "architecture": "stepped aisles",
-        "lighting": "Dappled sun across the hay loft",
+        "visual_brief": "Royal castle where Holy Knights guard the throne",
+        "architecture": "Stone towers, banners, a great hall",
+        "lighting": "Bright daylight through tall windows",
         "key_objects": [
-          "brush",
-          "hay loft"
+          "throne",
+          "banner",
+          "pillar"
         ],
-        "landmark_hint": "Nest hay loft against the stepped aisles"
+        "landmark_hint": "a throne"
       },
       {
-        "id": "court_stair",
-        "name": "Court Stair",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "cream",
-        "backdrop": "walls",
-        "mood": "neon",
-        "visual_brief": "Seal beside the stone dais, pearl against brown",
-        "architecture": "open-sided alcoves",
-        "lighting": "Dappled sun across the stone dais",
-        "key_objects": [
-          "seal",
-          "stone dais"
-        ],
-        "landmark_hint": "Nest stone dais against the open-sided alcoves"
-      },
-      {
-        "id": "fair_tents",
-        "name": "Fair Tents",
-        "kind": "exterior",
-        "floor": "stone",
-        "walls": "wood",
-        "backdrop": "plaza",
-        "mood": "neon",
-        "visual_brief": "Cup beside the striped pavilion, brown against moss",
-        "architecture": "timber-framed arcade",
-        "lighting": "Dappled sun across the striped pavilion",
-        "key_objects": [
-          "cup",
-          "striped pavilion"
-        ],
-        "landmark_hint": "Stack striped pavilion against the timber-framed arcade"
-      },
-      {
-        "id": "rutted_path",
-        "name": "Rutted Path",
+        "id": "meadow",
+        "name": "Rolling Meadow",
         "kind": "exterior",
         "floor": "grass",
-        "walls": "wood",
-        "backdrop": "trees",
-        "mood": "neon",
-        "visual_brief": "Wheel beside the tilted cart, moss against honey",
-        "architecture": "open-sided canopy",
-        "lighting": "Dappled sun across the tilted cart",
+        "walls": "green",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Rolling green meadow between villages",
+        "architecture": "Hills, wildflowers, a dirt road",
+        "lighting": "Soft afternoon sun",
         "key_objects": [
-          "wheel",
-          "tilted cart"
+          "fence",
+          "tree",
+          "rock"
         ],
-        "landmark_hint": "Cluster tilted cart against the open-sided canopy"
+        "landmark_hint": "a lone oak"
       },
       {
-        "id": "standing_stones",
-        "name": "Standing Stones",
+        "id": "forest",
+        "name": "Fairy Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "pastel",
+        "visual_brief": "Glowing fairy forest around a giant tree",
+        "architecture": "Huge roots, mossy paths, floating lights",
+        "lighting": "Green and gold light through leaves",
+        "key_objects": [
+          "tree",
+          "mushroom",
+          "spring"
+        ],
+        "landmark_hint": "a giant tree"
+      },
+      {
+        "id": "ruins",
+        "name": "Ancient Ruins",
         "kind": "exterior",
         "floor": "stone",
-        "walls": "cream",
-        "backdrop": "forest_mist",
+        "walls": "gray",
+        "backdrop": "ruins",
         "mood": "gloomy",
-        "visual_brief": "Charm beside the stone arch, honey against pearl",
-        "architecture": "paneled arcade",
-        "lighting": "Dappled sun across the stone arch",
+        "visual_brief": "Ancient ruins from an old war between clans",
+        "architecture": "Broken columns, carved stones, vines",
+        "lighting": "Gray misty light",
         "key_objects": [
-          "charm",
-          "stone arch"
+          "pillar",
+          "altar",
+          "rubble"
         ],
-        "landmark_hint": "Stack stone arch against the paneled arcade"
+        "landmark_hint": "a broken altar"
+      },
+      {
+        "id": "mountain",
+        "name": "Giant Mountain",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "brown",
+        "backdrop": "mountains",
+        "mood": "cool",
+        "visual_brief": "Rocky mountain home of the giant clan",
+        "architecture": "Cliffs, stone huts, giant steps",
+        "lighting": "Cold bright mountain air",
+        "key_objects": [
+          "rock",
+          "cave",
+          "cliff"
+        ],
+        "landmark_hint": "a cave mouth"
+      },
+      {
+        "id": "village",
+        "name": "Village Square",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Village square on festival day",
+        "architecture": "Well, market stalls, a bell tower",
+        "lighting": "Warm festival lanterns",
+        "key_objects": [
+          "stall",
+          "well",
+          "cart"
+        ],
+        "landmark_hint": "a well"
       }
     ]
   },
   "tone": {
-    "vibe": "Rustic quest",
-    "stakes": "Finish a rescue relay",
-    "humor": "A stubborn cart horse",
-    "pacing": "Build pressure with progressively shorter shots",
+    "vibe": "Bright fantasy adventure with goofy friends and big battles.",
+    "stakes": "Kingdom, friends, a promise.",
+    "humor": "Tavern antics and perverted jokes avoided; just pranks.",
+    "pacing": "Fun, sudden fight, heartfelt reveal.",
     "themes": [
-      "Finish a rescue relay",
-      "Rustic quest",
-      "Trust between squire and host"
+      "redemption",
+      "friendship",
+      "love across clans"
     ]
   },
   "story_shapes": [
     {
       "id": "underdog_reveal",
-      "fit": "colour thief tests whether the squire can use knots instead",
-      "world_hook": "In our village, knights are judged by what they save."
+      "fit": "A low power level hides a rare magic.",
+      "world_hook": "In this kingdom, a reader tells everyone your power level at the gate."
     },
     {
-      "id": "mentor_debt",
-      "fit": "mud field tests whether the host can spread the load",
-      "world_hook": "I roll a cheese barrel."
+      "id": "monster_hunt",
+      "fit": "A demon escapes the seal.",
+      "world_hook": "In this kingdom, the black mist means a demon is waking up."
     },
     {
       "id": "rival_to_ally",
-      "fit": "doubt mist tests whether the messenger can answer the smallest voice",
-      "world_hook": "I sing through a storm."
-    },
-    {
-      "id": "protector_secret",
-      "fit": "endless trail tests whether the healer can shorten the route",
-      "world_hook": "Our healer helps a tired horse."
+      "fit": "A knight and an outlaw.",
+      "world_hook": "In this kingdom, outlaws and Holy Knights never drink in the same tavern."
     }
   ],
   "threats": [
     {
-      "id": "colour_thief",
-      "kind": "colour thief",
-      "signature": "Fabric turns grey",
-      "beats_normal_powers_by": "Fabric turns grey, teams lose their signs",
-      "counter_hint": "Use knots instead"
+      "id": "demon",
+      "kind": "escaped demon",
+      "signature": "A demon breaks out of an old seal and spreads black mist.",
+      "beats_normal_powers_by": "Ordinary magic is swallowed by its darkness.",
+      "counter_hint": "Holy light or a reflected blow aimed at its heart."
     },
     {
-      "id": "mud_field",
-      "kind": "mud field",
-      "signature": "Heavy steps sink",
-      "beats_normal_powers_by": "Heavy steps sink, carts stall",
-      "counter_hint": "Spread the load"
+      "id": "corrupt",
+      "kind": "corrupt Holy Knight",
+      "signature": "A knight uses the crown's power to bully a village.",
+      "beats_normal_powers_by": "He has the law and an army on his side.",
+      "counter_hint": "A wanted outlaw who protects the village anyway."
     },
     {
-      "id": "doubt_mist",
-      "kind": "doubt mist",
-      "signature": "Voices fade",
-      "beats_normal_powers_by": "Voices fade, the crowd separates",
-      "counter_hint": "Answer the smallest voice"
+      "id": "giant_rage",
+      "kind": "rampaging giant",
+      "signature": "A giant smashes through walls in a blind rage.",
+      "beats_normal_powers_by": "No human weapon slows them down.",
+      "counter_hint": "A friend who calls them by name."
     },
     {
-      "id": "endless_trail",
-      "kind": "endless trail",
-      "signature": "Fatigue returns",
-      "beats_normal_powers_by": "Fatigue returns, nobody reaches shelter",
-      "counter_hint": "Shorten the route"
+      "id": "curse",
+      "kind": "ancient curse",
+      "signature": "A curse spreads through a village, turning people to stone.",
+      "beats_normal_powers_by": "No sword can cut a curse.",
+      "counter_hint": "Finding the cursed object and breaking it."
+    },
+    {
+      "id": "war",
+      "kind": "war between kingdoms",
+      "signature": "Armies of knights march on the same field.",
+      "beats_normal_powers_by": "Too many enemies for one hero.",
+      "counter_hint": "The whole tavern crew fighting together."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Knighthood is an office",
-      "Power readings combine several attributes",
-      "A giant’s traits are not human defaults",
-      "Fairy abilities differ by individual",
-      "Magical endurance runs out",
-      "A high reading does not guarantee victory"
+      "One magic per person.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No resurrection.",
+      "No canon spell names.",
+      "No sexual humor."
     ],
     "canon_characters": [
       "Meliodas",
-      "Elizabeth Liones",
-      "Ban",
+      "Elizabeth",
       "Diane",
-      "King Harlequin",
       "Gowther",
       "Merlin",
       "Escanor",
-      "Hawk",
-      "Zeldris",
       "Gilthunder",
+      "Howzer",
+      "Zeldris",
+      "Estarossa",
+      "Arthur",
       "Hendrickson",
-      "Elaine"
+      "Dreyfus",
+      "Harlequin",
+      "Fox Sin Ban",
+      "Hawk the pig"
     ],
     "signature_moves": [
       "Full Counter",
-      "Snatch",
-      "Sunshine",
-      "Disaster",
-      "Invasion",
-      "Perfect Cube"
+      "Snatch Ban",
+      "Cruel Sun",
+      "Lostvayne",
+      "Chastiefol",
+      "Divine Axe Rhitta"
     ],
     "signature_combos": [
-      "Blond innkeeper reflects magic",
-      "Prideful noon giant who shrinks at night"
+      "A short blond tavern owner who reflects spells with a broken sword",
+      "A pig that runs a tavern on its back"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "Who decided that?"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid commandment arcs and sequel.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No sexual jokes.",
+      "No gore."
     ]
   }
 }

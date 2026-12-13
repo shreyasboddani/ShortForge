@@ -30,10 +30,10 @@
       {
         "id": "random",
         "name": "Random diary",
-        "description": "Predicts everything around the owner, nothing about the owner.",
-        "everyday_use": "A boy knows exactly when the bus will splash the sidewalk.",
-        "combat_use": "Spotting dangers around him.",
-        "visual": "Scrolling text in white.",
+        "description": "Diary that predicts everything around the holder, but not the holder.",
+        "everyday_use": "A boy writes down everything he sees in a small notebook.",
+        "combat_use": "Knowing where enemies will be in the next ten minutes.",
+        "visual": "Glowing pages scrolling on a phone.",
         "color": "white",
         "counters": [
           "stalker"
@@ -42,10 +42,10 @@
       {
         "id": "stalker",
         "name": "Stalker diary",
-        "description": "Predicts someone else's movements every ten minutes.",
-        "everyday_use": "A girl always knows where her crush is eating lunch.",
-        "combat_use": "Intercepting the person she follows.",
-        "visual": "Pink text with heart marks.",
+        "description": "Diary that predicts everything about one person.",
+        "everyday_use": "A girl knows exactly what her crush eats for lunch.",
+        "combat_use": "Guarding or tracking one target.",
+        "visual": "A heart icon on a screen.",
         "color": "pink",
         "counters": [
           "escape"
@@ -54,10 +54,10 @@
       {
         "id": "escape",
         "name": "Escape diary",
-        "description": "Shows the safest route away from danger.",
-        "everyday_use": "A boy always finds the shortest checkout line.",
-        "combat_use": "Running out of traps.",
-        "visual": "Arrows across a map.",
+        "description": "Diary that shows the safest escape route.",
+        "everyday_use": "A boy always finds the shortcut out of the mall.",
+        "combat_use": "Escaping traps and ambushes.",
+        "visual": "Arrows lighting up a path.",
         "color": "green",
         "counters": [
           "killer"
@@ -66,10 +66,10 @@
       {
         "id": "killer",
         "name": "Hunter diary",
-        "description": "Shows where targets will be.",
-        "everyday_use": "A cat that always knows when food is coming.",
-        "combat_use": "Ambushes.",
-        "visual": "Red crosshairs.",
+        "description": "Diary that predicts the holder's own attacks.",
+        "everyday_use": "A gamer who always wins online fights.",
+        "combat_use": "Knowing exactly how the next attack lands.",
+        "visual": "Red text flashing.",
         "color": "red",
         "counters": [
           "random"
@@ -78,10 +78,10 @@
       {
         "id": "detective",
         "name": "Investigation diary",
-        "description": "Predicts case clues.",
-        "everyday_use": "A cop who always finds lost keys.",
-        "combat_use": "Deducing other owners.",
-        "visual": "Blue case files.",
+        "description": "Diary that solves crimes before they're reported.",
+        "everyday_use": "A cop who always finds lost items.",
+        "combat_use": "Revealing who did what and when.",
+        "visual": "Case files glowing.",
         "color": "blue",
         "counters": [
           "stalker"
@@ -90,10 +90,10 @@
       {
         "id": "oracle",
         "name": "Oracle diary",
-        "description": "Predicts others' futures through prophecy.",
-        "everyday_use": "A fortune teller whose fortunes come true.",
-        "combat_use": "Steering followers.",
-        "visual": "Gold glowing verses.",
+        "description": "Diary written by someone others obey.",
+        "everyday_use": "A cult leader whose fans believe every word.",
+        "combat_use": "Guiding followers into ambushes.",
+        "visual": "A glowing eye.",
         "color": "gold",
         "counters": [
           "escape"
@@ -487,9 +487,9 @@
         "walls": "navy",
         "backdrop": "none",
         "mood": "gloomy",
-        "visual_brief": "Phone glowing on a bed",
-        "architecture": "Small room",
-        "lighting": "Phone glow",
+        "visual_brief": "Dark bedroom where a boy hides from the world",
+        "architecture": "Bed, desk, a glowing phone",
+        "lighting": "Blue phone glow in the dark",
         "key_objects": [
           "bed",
           "phone",
@@ -505,9 +505,9 @@
         "walls": "white",
         "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Empty corridor",
-        "architecture": "Lockers",
-        "lighting": "Fluorescent",
+        "visual_brief": "School hallway where a holder could be anyone",
+        "architecture": "Lockers, classroom doors, windows",
+        "lighting": "Flat afternoon light",
         "key_objects": [
           "locker",
           "window",
@@ -523,9 +523,9 @@
         "walls": "gray",
         "backdrop": "city",
         "mood": "gloomy",
-        "visual_brief": "Rooftop at dusk",
-        "architecture": "Fence",
-        "lighting": "Dusk",
+        "visual_brief": "School rooftop where secrets are confessed",
+        "architecture": "Fence, benches, a water tank",
+        "lighting": "Windy sunset",
         "key_objects": [
           "fence",
           "door",
@@ -541,9 +541,9 @@
         "walls": "black",
         "backdrop": "alley",
         "mood": "neon",
-        "visual_brief": "Alley with neon",
-        "architecture": "Shops",
-        "lighting": "Neon",
+        "visual_brief": "Night street where an attack is predicted",
+        "architecture": "Streetlights, shops, an empty crosswalk",
+        "lighting": "Yellow streetlight",
         "key_objects": [
           "streetlamp",
           "sign",
@@ -559,9 +559,9 @@
         "walls": "red",
         "backdrop": "trees",
         "mood": "cool",
-        "visual_brief": "Shrine with fortune slips",
-        "architecture": "Gate",
-        "lighting": "Dawn",
+        "visual_brief": "Fortune shrine run by a mysterious cult",
+        "architecture": "Torii gate, stone stairs, offering box",
+        "lighting": "Misty morning light",
         "key_objects": [
           "gate",
           "fortune_rack",
@@ -577,9 +577,9 @@
         "walls": "gray",
         "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Desks covered in files",
-        "architecture": "Desks",
-        "lighting": "Office",
+        "visual_brief": "Police office where a holder investigates others",
+        "architecture": "Desks, files, a whiteboard",
+        "lighting": "Cold office light",
         "key_objects": [
           "desk",
           "file",
@@ -595,9 +595,9 @@
         "walls": "pink",
         "backdrop": "city",
         "mood": "pastel",
-        "visual_brief": "Ferris wheel and rides",
-        "architecture": "Rides",
-        "lighting": "Sunset",
+        "visual_brief": "Amusement park where a date becomes a trap",
+        "architecture": "Ferris wheel, rides, stalls",
+        "lighting": "Bright colorful lights",
         "key_objects": [
           "ferris_wheel",
           "bench",
@@ -639,37 +639,37 @@
     {
       "id": "hunter",
       "kind": "hunter holder",
-      "signature": "Ambushes every move.",
-      "beats_normal_powers_by": "Escape routes get blocked.",
-      "counter_hint": "Acting against your own diary."
+      "signature": "A holder who sees exactly how to strike next.",
+      "beats_normal_powers_by": "Every escape is predicted.",
+      "counter_hint": "Two diaries working together."
     },
     {
       "id": "cult",
       "kind": "cult leader holder",
-      "signature": "Followers do his bidding.",
-      "beats_normal_powers_by": "Numbers overwhelm.",
-      "counter_hint": "Breaking his prophecy."
+      "signature": "A leader who sends followers after rivals.",
+      "beats_normal_powers_by": "Too many attackers to hold off.",
+      "counter_hint": "Finding the leader behind the followers."
     },
     {
       "id": "dead_end_threat",
       "kind": "dead end",
-      "signature": "A countdown to death.",
-      "beats_normal_powers_by": "Prediction becomes fate.",
-      "counter_hint": "Changing one small action."
+      "signature": "The diary suddenly shows the holder's death.",
+      "beats_normal_powers_by": "The future looks locked.",
+      "counter_hint": "Changing one small action to break the prediction."
     },
     {
       "id": "detective_t",
       "kind": "detective holder",
-      "signature": "Deduces identity.",
-      "beats_normal_powers_by": "Hiding fails.",
-      "counter_hint": "Faking your diary type."
+      "signature": "A holder who investigates every other holder.",
+      "beats_normal_powers_by": "Secrets come out fast.",
+      "counter_hint": "Feeding him false clues."
     },
     {
       "id": "obsessive",
       "kind": "obsessive ally",
-      "signature": "Protects too hard.",
-      "beats_normal_powers_by": "Allies become threats.",
-      "counter_hint": "Honesty."
+      "signature": "An ally who protects the holder a little too much.",
+      "beats_normal_powers_by": "Their help is scary.",
+      "counter_hint": "Setting clear boundaries."
     }
   ],
   "guardrails": {
@@ -687,7 +687,6 @@
       "Yuno",
       "Yuno Gasai",
       "Deus",
-      "Murmur",
       "Akise",
       "Aru Akise",
       "Minene",
@@ -697,7 +696,8 @@
       "Kurosaki",
       "Hinata",
       "Reisuke",
-      "Ouji"
+      "Ouji",
+      "Murmur the servant"
     ],
     "signature_moves": [
       "Random Diary",

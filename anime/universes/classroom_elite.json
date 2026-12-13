@@ -30,10 +30,10 @@
       {
         "id": "schemer",
         "name": "Schemer",
-        "description": "Wins exams through hidden plans and manipulation.",
-        "everyday_use": "A boy gets a whole class to clean the room by letting them think it was their idea.",
-        "combat_use": "Traps, double agents, fake alliances.",
-        "visual": "Chess pieces and strings over the room.",
+        "description": "Quiet student who wins by manipulating others from the shadows.",
+        "everyday_use": "A boy always ends up with the best lunch seat without asking.",
+        "combat_use": "Turning classmates against each other in exams.",
+        "visual": "A thin smile and a shadowed face.",
         "color": "violet",
         "counters": [
           "leader"
@@ -42,10 +42,10 @@
       {
         "id": "leader",
         "name": "Charismatic leader",
-        "description": "Unites a class through trust.",
-        "everyday_use": "A girl ends a lunchroom argument with one smile.",
-        "combat_use": "Votes, team exams.",
-        "visual": "Warm light spreading across a crowd.",
+        "description": "Charismatic student everyone follows.",
+        "everyday_use": "A girl organizes the whole class trip in one afternoon.",
+        "combat_use": "Rallying classmates for group exams.",
+        "visual": "A warm glow around a raised hand.",
         "color": "gold",
         "counters": [
           "bully"
@@ -54,10 +54,10 @@
       {
         "id": "scholar",
         "name": "Scholar",
-        "description": "Top test scores; carries written exams.",
-        "everyday_use": "A girl explains a math problem to the whole bus.",
-        "combat_use": "Written exams, tutoring weak classmates.",
-        "visual": "Equations floating.",
+        "description": "Top student who aces every written test.",
+        "everyday_use": "A boy explains the homework to the whole class at lunch.",
+        "combat_use": "Winning paper exams and finding rule loopholes.",
+        "visual": "Books and glowing notes.",
         "color": "blue",
         "counters": [
           "athlete"
@@ -66,10 +66,10 @@
       {
         "id": "athlete",
         "name": "Athlete",
-        "description": "Wins physical events.",
-        "everyday_use": "A boy carries the class's water jugs up four floors.",
-        "combat_use": "Sports festival, island survival.",
-        "visual": "Running streaks.",
+        "description": "Student who dominates physical tests.",
+        "everyday_use": "A girl wins every race on sports day.",
+        "combat_use": "Carrying the class in physical challenges.",
+        "visual": "Sweat and speed lines.",
         "color": "green",
         "counters": [
           "schemer"
@@ -78,10 +78,10 @@
       {
         "id": "bully",
         "name": "Intimidator",
-        "description": "Rules through fear.",
-        "everyday_use": "A senior who gets the best table every day.",
-        "combat_use": "Threats, forcing deals.",
-        "visual": "Red shadow behind the eyes.",
+        "description": "Student who rules through fear.",
+        "everyday_use": "A boy everyone avoids in the hallway.",
+        "combat_use": "Pressuring rivals into mistakes.",
+        "visual": "Looming shadow and cracked knuckles.",
         "color": "red",
         "counters": [
           "scholar"
@@ -90,10 +90,10 @@
       {
         "id": "info",
         "name": "Information broker",
-        "description": "Knows everyone's secrets.",
-        "everyday_use": "A girl knows every dating rumor before lunch.",
-        "combat_use": "Blackmail, intel trades.",
-        "visual": "Glowing phone screens.",
+        "description": "Student who trades secrets for points.",
+        "everyday_use": "A girl knows every rumor before it spreads.",
+        "combat_use": "Selling information about rival classes.",
+        "visual": "Floating notes and whispers.",
         "color": "cyan",
         "counters": [
           "schemer"
@@ -490,9 +490,9 @@
         "walls": "white",
         "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Bright classroom with a camera in the corner",
-        "architecture": "Desks",
-        "lighting": "Daylight",
+        "visual_brief": "Elite classroom where every student is ranked",
+        "architecture": "Neat desks, a score screen, a teacher's podium",
+        "lighting": "Bright, sterile morning light",
         "key_objects": [
           "desk",
           "camera",
@@ -508,9 +508,9 @@
         "walls": "green",
         "backdrop": "sea",
         "mood": "warm",
-        "visual_brief": "Beach with a tent camp",
-        "architecture": "Tents",
-        "lighting": "Hot sun",
+        "visual_brief": "Survival island where classes compete for points",
+        "architecture": "Beach camp, jungle paths, supply tents",
+        "lighting": "Hot tropical sun",
         "key_objects": [
           "tent",
           "fire_pit",
@@ -526,9 +526,9 @@
         "walls": "cream",
         "backdrop": "none",
         "mood": "pastel",
-        "visual_brief": "Quiet tables for deals",
-        "architecture": "Counter",
-        "lighting": "Soft",
+        "visual_brief": "Campus café where classes spy on each other",
+        "architecture": "Round tables, a counter, glass walls",
+        "lighting": "Soft daylight",
         "key_objects": [
           "table",
           "cup",
@@ -544,9 +544,9 @@
         "walls": "gray",
         "backdrop": "city",
         "mood": "gloomy",
-        "visual_brief": "Secret meetings by the fence",
-        "architecture": "Fence",
-        "lighting": "Dusk",
+        "visual_brief": "Rooftop where secret deals are made",
+        "architecture": "Fence, benches, water tank",
+        "lighting": "Wind and afternoon sun",
         "key_objects": [
           "fence",
           "door",
@@ -562,9 +562,9 @@
         "walls": "white",
         "backdrop": "sea",
         "mood": "warm",
-        "visual_brief": "Luxury ship deck",
-        "architecture": "Rails",
-        "lighting": "Sun",
+        "visual_brief": "Cruise ship deck during a special exam",
+        "architecture": "Pool, deck chairs, railings",
+        "lighting": "Bright sea light",
         "key_objects": [
           "rail",
           "chair",
@@ -580,9 +580,9 @@
         "walls": "red",
         "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Formal room with a long desk",
-        "architecture": "Long desk",
-        "lighting": "Cold",
+        "visual_brief": "Student council room where the school's rules are decided",
+        "architecture": "Long table, files, a gavel",
+        "lighting": "Cool formal light",
         "key_objects": [
           "desk",
           "chair",
@@ -598,9 +598,9 @@
         "walls": "teal",
         "backdrop": "none",
         "mood": "pastel",
-        "visual_brief": "Shelves and a free-items bin",
-        "architecture": "Shelves",
-        "lighting": "Bright",
+        "visual_brief": "Campus store where points buy everything",
+        "architecture": "Shelves, a register, a points screen",
+        "lighting": "Flat store light",
         "key_objects": [
           "shelf",
           "bin",
@@ -642,37 +642,37 @@
     {
       "id": "tyrant",
       "kind": "tyrant class leader",
-      "signature": "Uses fear and betrayal.",
-      "beats_normal_powers_by": "Honest leaders get crushed.",
-      "counter_hint": "A trap he walks into."
+      "signature": "A violent rival who rules his class through fear.",
+      "beats_normal_powers_by": "He breaks rules and dares anyone to stop him.",
+      "counter_hint": "A trap that makes him break a rule in front of witnesses."
     },
     {
       "id": "vote",
       "kind": "expulsion vote",
-      "signature": "Class must expel one student.",
-      "beats_normal_powers_by": "Kindness can't save everyone.",
-      "counter_hint": "Points that buy protection."
+      "signature": "The class must vote to expel one of its own.",
+      "beats_normal_powers_by": "Friends turn on each other to survive.",
+      "counter_hint": "Swaying votes quietly before the count."
     },
     {
       "id": "spy",
       "kind": "inside spy",
-      "signature": "Leaks plans.",
-      "beats_normal_powers_by": "Every plan is known.",
-      "counter_hint": "Feed the spy a false plan."
+      "signature": "Someone in the class is leaking plans to a rival.",
+      "beats_normal_powers_by": "Every strategy is countered in advance.",
+      "counter_hint": "Planting a false plan to expose them."
     },
     {
       "id": "hidden_rule",
       "kind": "hidden exam rule",
-      "signature": "A rule nobody noticed.",
-      "beats_normal_powers_by": "Scores don't matter.",
-      "counter_hint": "An observer who reads the fine print."
+      "signature": "An exam has a secret rule the school didn't explain.",
+      "beats_normal_powers_by": "Hard work alone loses.",
+      "counter_hint": "Reading the exam's fine print first."
     },
     {
       "id": "genius",
       "kind": "genius rival",
-      "signature": "Perfect in every subject.",
-      "beats_normal_powers_by": "Outscores everyone.",
-      "counter_hint": "Win in a different game."
+      "signature": "A student raised to be perfect at everything.",
+      "beats_normal_powers_by": "He outscores and outplans everyone.",
+      "counter_hint": "A move he never expected from a nobody."
     }
   ],
   "guardrails": {

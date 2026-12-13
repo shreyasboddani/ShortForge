@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,591 +20,719 @@
     }
   ],
   "power_system": {
-    "name": "Franxx pairs, klaxosaurs",
+    "name": "Paired pilots, Franxx and klaxosaurs in moving fortress cities",
     "system_kind": "technology",
-    "source": "Plantations move",
-    "acquisition": "Qualify through supervised team training in a mobile city.",
-    "visible_signature": "Hands meet",
+    "source": "Giant robots called Franxx need a boy and girl pilot linked by mental sync; the plantations run on magma energy.",
+    "acquisition": "Children raised in a garden are trained as parasites and paired for compatibility.",
+    "awakening_age": null,
+    "visible_signature": "A Franxx moves only when its pilots' sync ratio is high; pilots' suits glow with matching color lines.",
     "categories": [
       {
-        "id": "timing",
-        "name": "Timing",
-        "description": "Timing in Practice floor — Lead a clapping drill",
-        "everyday_use": "Lead a clapping drill",
-        "combat_use": "Copy a visible hand sign",
-        "visual": "Hands meet",
-        "color": "white"
+        "id": "lancer",
+        "name": "Lancer Franxx",
+        "description": "Front-line robot built for spear charges.",
+        "everyday_use": "A boy carries water jugs for the whole dorm every morning.",
+        "combat_use": "Spear charges straight into a monster's core.",
+        "visual": "A long glowing spear held low.",
+        "color": "blue",
+        "counters": [
+          "klaxo_small"
+        ]
       },
       {
-        "id": "garden_care",
-        "name": "Garden care",
-        "description": "Garden care in Indoor garden — Water paired pots",
-        "everyday_use": "Water paired pots",
-        "combat_use": "Split the planters",
-        "visual": "Leaves uncurl",
-        "color": "blue"
+        "id": "sniper",
+        "name": "Sniper Franxx",
+        "description": "Robot built for long-range shots.",
+        "everyday_use": "A girl knocks a can off the fence with a pebble from across the yard.",
+        "combat_use": "Picking off targets from behind the squad.",
+        "visual": "A long thin beam across the battlefield.",
+        "color": "green",
+        "counters": [
+          "klaxo_flyer"
+        ]
       },
       {
-        "id": "memory",
-        "name": "Memory",
-        "description": "Memory in Record class — Remember nicknames",
-        "everyday_use": "Remember nicknames",
-        "combat_use": "Recall each nickname",
-        "visual": "Names fill a page",
-        "color": "green"
+        "id": "shield",
+        "name": "Shield Franxx",
+        "description": "Heavy defensive robot that holds the line.",
+        "everyday_use": "A big boy shields the little kids from rain with a board.",
+        "combat_use": "Blocking charges and covering retreats.",
+        "visual": "A glowing wall of light.",
+        "color": "yellow",
+        "counters": [
+          "klaxo_big"
+        ]
       },
       {
-        "id": "portraits",
-        "name": "Portraits",
-        "description": "Portraits in Squad lounge — Arrange seats",
-        "everyday_use": "Arrange seats",
-        "combat_use": "Use a reflection",
-        "visual": "Chairs slide",
-        "color": "gold"
+        "id": "twin",
+        "name": "Twin-blade Franxx",
+        "description": "Fast robot with two blades.",
+        "everyday_use": "Twins race each other to breakfast every morning.",
+        "combat_use": "Quick slashes and flanking runs.",
+        "visual": "Crossed blade arcs.",
+        "color": "pink",
+        "counters": [
+          "klaxo_small"
+        ]
+      },
+      {
+        "id": "klaxo_small",
+        "name": "Small klaxosaur swarm",
+        "description": "Swarm of small monsters that come in waves.",
+        "everyday_use": "Kids hear stories of swarms that blot out the sky.",
+        "combat_use": "Overwhelming the squad by numbers.",
+        "visual": "Blue blobs pouring over hills.",
+        "color": "cyan",
+        "counters": [
+          "sniper"
+        ]
+      },
+      {
+        "id": "klaxo_big",
+        "name": "Giant klaxosaur",
+        "description": "Huge monster that marches on the moving cities.",
+        "everyday_use": "Shadows on the horizon make the adults lock the gates.",
+        "combat_use": "Smashing walls and crushing robots.",
+        "visual": "A blue crystal beast towering over the city.",
+        "color": "violet",
+        "counters": [
+          "lancer"
+        ]
+      },
+      {
+        "id": "klaxo_flyer",
+        "name": "Flying klaxosaur",
+        "description": "Flying monster that dives from the clouds.",
+        "everyday_use": "Birds flee when its shadow passes over.",
+        "combat_use": "Dive attacks on the squad from above.",
+        "visual": "A winged shape blotting out the sun.",
+        "color": "white",
+        "counters": [
+          "shield"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the timing scene. Story duty only, not a canon power level."
+        "id": "garden_kid",
+        "label": "Garden child",
+        "meaning": "In training.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the garden care scene. Story duty only, not a canon power level."
+        "id": "parasite",
+        "label": "Parasite",
+        "meaning": "Paired pilot.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the memory scene. Story duty only, not a canon power level."
+        "id": "squad_ace",
+        "label": "Squad ace",
+        "meaning": "Top-performing pair.",
+        "order": 2
+      },
+      {
+        "id": "elite",
+        "label": "Elite unit",
+        "meaning": "Special assignment.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "No one hears the last beat",
-      "One plant needs shade",
-      "Records show numbers",
-      "Photographer stands outside the frame"
+      "Low sync means the Franxx won't move.",
+      "Mismatched partners can hurt each other.",
+      "Pilots are kept away from adult life.",
+      "Magma fuel is limited."
     ],
     "combat_logic": [
-      "Copy a visible hand sign",
-      "Split the planters",
-      "Recall each nickname",
-      "Use a reflection"
+      "Pairs must sync to fight.",
+      "Squads cover each other.",
+      "Cores are klaxosaur weak points.",
+      "Teamwork beats single aces."
     ],
-    "naming_pattern": "Use a plain nickname based on hands meet. No named canon ability.",
+    "naming_pattern": "Franxx named after flowers or birds: '<Bloom or Bird>'. Never canon unit names.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "Plantations move."
+        "id": "pairs",
+        "text": "Each Franxx needs one pair of pilots.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "Trainees use codes."
+        "id": "sync",
+        "text": "Sync ratio decides Franxx performance.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "Children live separately from adults."
+        "id": "code",
+        "text": "Children are called by code numbers.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "Franxx normally require partners."
+        "id": "plantation",
+        "text": "Humans live in mobile fortress cities.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Compatibility matters."
+        "id": "magma",
+        "text": "Magma energy powers everything.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "Klaxosaurs threaten the cities."
+        "id": "adults",
+        "text": "Adults live inside the cities and rarely see children.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Adult privileges are restricted."
+        "id": "core",
+        "text": "Klaxosaurs die when their core is broken.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "A nickname does not change a code."
+        "id": "squad",
+        "text": "Pilots live together in squads.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "Trainees live in assigned groups."
+        "id": "no_magic",
+        "text": "No magic; only tech and bond.",
+        "kind": "hard"
+      },
+      {
+        "id": "love",
+        "text": "Pairs often fall in love.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "plantation",
-        "term": "Plantation",
-        "meaning": "a mobile city",
-        "usage": "Plantation? That's a mobile city.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "parasite",
-        "term": "parasite",
-        "meaning": "a trainee pilot",
-        "usage": "parasite? That's a trainee pilot.",
-        "canon_proper_noun": false
-      },
-      {
         "id": "franxx",
         "term": "Franxx",
-        "meaning": "a paired machine",
-        "usage": "Franxx? That's a paired machine.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "klaxosaur",
-        "term": "klaxosaur",
-        "meaning": "a huge threat",
-        "usage": "klaxosaur? That's a huge threat.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "code",
-        "term": "code",
-        "meaning": "a personal number",
-        "usage": "code? That's a personal number.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "ape",
-        "term": "APE",
-        "meaning": "the ruling body",
-        "usage": "APE? That's the ruling body.",
+        "meaning": "Giant robot.",
+        "usage": "our Franxx won't move",
         "canon_proper_noun": true
       },
       {
-        "id": "garden",
-        "term": "Garden",
-        "meaning": "a training site",
-        "usage": "Garden? That's a training site.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "mistilteinn",
-        "term": "Mistilteinn",
-        "meaning": "a residence",
-        "usage": "Mistilteinn? That's a residence.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "squad",
-        "term": "squad",
-        "meaning": "a working group",
-        "usage": "squad? That's a working group.",
+        "id": "parasite_t",
+        "term": "parasite",
+        "meaning": "Pilot.",
+        "usage": "I'm a parasite",
         "canon_proper_noun": false
       },
       {
         "id": "stamen",
         "term": "stamen",
-        "meaning": "a pilot role",
-        "usage": "stamen? That's a pilot role.",
+        "meaning": "Boy pilot role.",
+        "usage": "the stamen controls",
         "canon_proper_noun": false
       },
       {
         "id": "pistil",
         "term": "pistil",
-        "meaning": "a partner role",
-        "usage": "pistil? That's a partner role.",
+        "meaning": "Girl pilot role.",
+        "usage": "the pistil leads",
         "canon_proper_noun": false
       },
       {
-        "id": "magma_energy",
+        "id": "sync_t",
+        "term": "sync ratio",
+        "meaning": "Link strength.",
+        "usage": "sync ratio dropping",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "klaxo",
+        "term": "klaxosaur",
+        "meaning": "Giant enemy.",
+        "usage": "a klaxosaur breached",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "code_t",
+        "term": "code",
+        "meaning": "Child number.",
+        "usage": "my code is 210",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "garden",
+        "term": "garden",
+        "meaning": "Child training facility.",
+        "usage": "back in the garden",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "plantation_t",
+        "term": "plantation",
+        "meaning": "Mobile city.",
+        "usage": "plantation thirteen",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "core_t",
+        "term": "core",
+        "meaning": "Weak point.",
+        "usage": "hit the core",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mistilteinn",
+        "term": "birdcage",
+        "meaning": "Pilot dorm.",
+        "usage": "our birdcage dorm",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "magma_t",
         "term": "magma energy",
-        "meaning": "a city resource",
-        "usage": "magma energy? That's a city resource.",
+        "meaning": "Fuel.",
+        "usage": "magma fuel",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "darling_t",
+        "term": "darling",
+        "meaning": "Partner.",
+        "usage": "my darling",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "squad_t",
+        "term": "squad",
+        "meaning": "Team.",
+        "usage": "our squad",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "papa",
+        "term": "Papa",
+        "meaning": "Leader of adults.",
+        "usage": "Papa's orders",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "connection",
+        "term": "connection",
+        "meaning": "Mental link.",
+        "usage": "connection failed",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "soft curves",
-    "shading": "Split values with white in the shadow",
-    "lighting": "opal glow against blue panel bounce",
-    "atmosphere": "Sterile halls and fragile friendship",
+    "linework": "Sleek, organic mech designs.",
+    "shading": "Glossy, bright.",
+    "lighting": "Bright skies, dark cockpits.",
+    "atmosphere": "Dome cities, wastelands, idyllic dorm.",
     "palette": [
-      "white",
-      "blue",
-      "green",
-      "gold"
+      "pilot red",
+      "sky blue",
+      "klaxo blue",
+      "wasteland tan"
     ],
     "composition": [
-      "Open wide on Practice floor",
-      "Isolate number board",
-      "Close on Observation deck"
+      "pilot pair in cockpit",
+      "Franxx against sky",
+      "dorm meal table"
     ],
     "vfx_language": [
-      "Hands meet",
-      "Leaves uncurl",
-      "Names fill a page",
-      "Chairs slide"
+      "blue klaxo blood",
+      "sync lines",
+      "beam blasts"
     ],
     "signature_shapes": [
-      "soft curves",
-      "paired seats",
-      "petal windows"
+      "horns",
+      "cockpit pod",
+      "dome city"
     ]
   },
   "render_map": {
-    "mark_kind": "label",
-    "mark_meaning": "Visible cue for Timing. Editorial overlay only, no new powers.",
+    "mark_kind": "aura",
+    "mark_meaning": "Paired pilots glow with matching colors; brighter means higher sync.",
     "hero_power_colors": [
-      "white",
       "blue",
       "green",
-      "gold"
+      "yellow",
+      "pink",
+      "white"
     ],
     "crowd_color": "gold",
-    "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
+    "threat_color": "cyan",
+    "moods": [
+      "cool",
+      "warm",
+      "pastel"
+    ],
+    "backdrops": [
+      "desert",
+      "city",
+      "hills",
+      "ruins"
     ],
     "floors": [
+      "sand",
       "tile",
       "grass",
-      "wood",
       "concrete"
     ],
     "walls": [
-      "teal",
-      "green",
-      "cream",
       "white",
-      "navy"
+      "red",
+      "blue",
+      "cream"
     ],
-    "moods": [
-      "pastel",
-      "warm",
-      "cool",
-      "neon"
-    ],
-    "backdrops": [
-      "plaza",
-      "trees",
-      "schoolyard",
-      "houses",
-      "yard",
-      "space"
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "insert"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "soft curves silhouette",
-      "paired seats silhouette",
-      "petal windows silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "girl with horns in a red suit",
+      "boy pilot in a white suit",
+      "mech towering"
     ],
     "wardrobe": [
       {
-        "id": "timing",
-        "who": "Timing specialist",
-        "description": "white satchel with soft curves on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "pilot_suit",
+        "who": "Pilots",
+        "description": "Tight pilot suit.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "combat_suit"
       },
       {
-        "id": "garden_care",
-        "who": "Garden care specialist",
-        "description": "blue varsity with paired seats on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "uniform",
+        "who": "Off-duty",
+        "description": "Military uniform.",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
       },
       {
-        "id": "memory",
-        "who": "Memory specialist",
-        "description": "green overalls with petal windows on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "adult",
+        "who": "Adults",
+        "description": "Robes.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
       },
       {
-        "id": "portraits",
-        "who": "Portraits specialist",
-        "description": "gold scarf with soft curves on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "casual",
+        "who": "Dorm",
+        "description": "Casual clothes.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
       }
+    ],
+    "hair_face": [
+      "bright hair",
+      "small horns",
+      "code tattoos"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "practice floor pass",
-        "looks_like": "white pass bearing a sketch of paired mats",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "helmet",
+        "name": "pilot helmet",
+        "looks_like": "a helmet",
+        "sculpt_hint": "dome, visor"
       },
       {
-        "id": "parcel",
-        "name": "indoor garden parcel",
-        "looks_like": "blue parcel bearing a sketch of flower trough",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "pod",
+        "name": "cockpit pod",
+        "looks_like": "a pod",
+        "sculpt_hint": "capsule, seat"
       },
       {
-        "id": "journal",
-        "name": "record class journal",
-        "looks_like": "green journal bearing a sketch of number board",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "spear",
+        "name": "mech spear",
+        "looks_like": "a spear",
+        "sculpt_hint": "long cylinder, cone tip"
       }
     ],
+    "species_traits": [
+      "some have horns"
+    ],
+    "faction_marks": [
+      "code numbers",
+      "squad badges"
+    ],
     "oc_rules": [
-      "No horned recruit paired with a failed prodigy",
-      "Create a worker from Plantation",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No pink-haired horned girl who eats honey.",
+      "No boy named after a code who lost his ability.",
+      "OC Franxx are new.",
+      "OC codes are new."
     ]
   },
   "world": {
     "regions": [
-      "Plantation",
-      "Garden",
-      "Mistilteinn"
+      "plantations",
+      "wastelands",
+      "gardens"
     ],
     "institutions": [
-      "APE",
-      "Garden",
-      "squad residence"
+      "adults",
+      "Papa",
+      "APE"
     ],
     "factions": [
+      "children",
       "adults",
-      "trainees",
-      "caretakers"
+      "klaxosaurs"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "Papa",
+      "adults",
+      "squad leaders",
+      "parasites"
     ],
     "everyday_life": [
-      "Lead a clapping drill",
-      "Water paired pots",
-      "Remember nicknames",
-      "Arrange seats",
-      "Inventory silver window",
-      "Sketch twin seats",
-      "Run errands between Practice floor and Indoor garden"
+      "Kids eat together in the dorm.",
+      "Pilots run drills.",
+      "Plantations crawl across the waste.",
+      "Adults never visit.",
+      "A girl reads picture books in the library.",
+      "Kids play by the pond.",
+      "Pairs practice sync."
     ],
     "environments": [
       {
-        "id": "practice_floor",
-        "name": "Practice floor",
+        "id": "cockpit",
+        "name": "Cockpit",
         "kind": "interior",
         "floor": "tile",
-        "walls": "teal",
-        "backdrop": "plaza",
-        "mood": "pastel",
-        "visual_brief": "Practice floor — paired mats against slim beams, white accents.",
-        "architecture": "slim beams",
-        "lighting": "opal glow",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Two-seat cockpit where both pilots must stay in sync",
+        "architecture": "Front and back seats, handles, screens",
+        "lighting": "Pink screen glow",
         "key_objects": [
-          "paired mats",
-          "perforated bench"
+          "seat",
+          "screen",
+          "handle"
         ],
-        "landmark_hint": "paired mats framed by slim beams"
+        "landmark_hint": "handles"
       },
       {
-        "id": "indoor_garden",
-        "name": "Indoor garden",
+        "id": "dorm",
+        "name": "Dorm House",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Shared house where the pilot kids live together",
+        "architecture": "Long dining table, couches, bunk rooms",
+        "lighting": "Warm lamplight at dinner",
+        "key_objects": [
+          "table",
+          "couch",
+          "window"
+        ],
+        "landmark_hint": "a big table"
+      },
+      {
+        "id": "wasteland",
+        "name": "Wasteland",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "yellow",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Endless wasteland the moving cities crawl across",
+        "architecture": "Craters, ruins, dry rocks",
+        "lighting": "Harsh yellow sun",
+        "key_objects": [
+          "rock",
+          "crater",
+          "ruin"
+        ],
+        "landmark_hint": "a crater"
+      },
+      {
+        "id": "dome",
+        "name": "Dome City",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Sterile dome city where the adults live",
+        "architecture": "Towers, glass walkways, screens",
+        "lighting": "Bright artificial light",
+        "key_objects": [
+          "tower",
+          "walkway",
+          "screen"
+        ],
+        "landmark_hint": "a tower"
+      },
+      {
+        "id": "forest",
+        "name": "Garden Forest",
         "kind": "exterior",
         "floor": "grass",
         "walls": "green",
         "backdrop": "trees",
         "mood": "pastel",
-        "visual_brief": "Indoor garden — flower trough against garden terraces, blue accents.",
-        "architecture": "garden terraces",
-        "lighting": "leaf dapple",
+        "visual_brief": "Little forest near the dorm where the kids play",
+        "architecture": "Trees, a pond, a bench",
+        "lighting": "Soft dappled sunlight",
         "key_objects": [
-          "flower trough",
-          "garden bench"
+          "tree",
+          "pond",
+          "bench"
         ],
-        "landmark_hint": "flower trough framed by garden terraces"
+        "landmark_hint": "a pond"
       },
       {
-        "id": "record_class",
-        "name": "Record class",
+        "id": "hangar",
+        "name": "Franxx Hangar",
         "kind": "interior",
-        "floor": "wood",
-        "walls": "cream",
-        "backdrop": "schoolyard",
-        "mood": "warm",
-        "visual_brief": "Record class — number board against wide classroom windows, green accents.",
-        "architecture": "wide classroom windows",
-        "lighting": "late sun",
-        "key_objects": [
-          "number board",
-          "desk"
-        ],
-        "landmark_hint": "number board framed by wide classroom windows"
-      },
-      {
-        "id": "squad_lounge",
-        "name": "Squad lounge",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "cream",
-        "backdrop": "houses",
-        "mood": "warm",
-        "visual_brief": "Squad lounge — portrait frame against narrow alcoves, gold accents.",
-        "architecture": "narrow alcoves",
-        "lighting": "lamp pools",
-        "key_objects": [
-          "portrait frame",
-          "folding stool"
-        ],
-        "landmark_hint": "portrait frame framed by narrow alcoves"
-      },
-      {
-        "id": "residence_step",
-        "name": "Residence step",
-        "kind": "exterior",
         "floor": "concrete",
-        "walls": "white",
-        "backdrop": "yard",
+        "walls": "gray",
+        "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Residence step — silver window against prefab work bays, white accents.",
-        "architecture": "prefab work bays",
-        "lighting": "sloping daylight",
+        "visual_brief": "Robot hangar where the squad's machines are serviced",
+        "architecture": "Gantries, cables, maintenance crews",
+        "lighting": "Cold white lights",
         "key_objects": [
-          "silver window",
-          "service cart"
+          "Franxx",
+          "crane",
+          "console"
         ],
-        "landmark_hint": "silver window framed by prefab work bays"
+        "landmark_hint": "a mech"
       },
       {
-        "id": "observation_deck",
-        "name": "Observation deck",
-        "kind": "interior",
-        "floor": "concrete",
-        "walls": "navy",
-        "backdrop": "space",
-        "mood": "neon",
-        "visual_brief": "Observation deck — twin seats against riveted pressure ribs, blue accents.",
-        "architecture": "riveted pressure ribs",
-        "lighting": "blue panel bounce",
+        "id": "beach",
+        "name": "Beach",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "blue",
+        "backdrop": "sea",
+        "mood": "pastel",
+        "visual_brief": "Beach the kids visit on a rare day off",
+        "architecture": "Sand, rocks, an umbrella",
+        "lighting": "Bright summer sun",
         "key_objects": [
-          "twin seats",
-          "flight bench"
+          "shell",
+          "rock",
+          "umbrella"
         ],
-        "landmark_hint": "twin seats framed by riveted pressure ribs"
+        "landmark_hint": "an umbrella"
       }
     ]
   },
   "tone": {
-    "vibe": "Sterile halls and fragile friendship",
-    "stakes": "A recruit is left out of the partner photo",
-    "humor": "A harmless mix-up involving flower trough",
-    "pacing": "Quick demonstrations, a held reaction at Residence step, then quiet proof.",
+    "vibe": "Bittersweet teen mecha romance.",
+    "stakes": "Partners, the future.",
+    "humor": "Dorm comedy.",
+    "pacing": "Bonding, battle, heartbreak.",
     "themes": [
-      "duty",
-      "trust",
-      "Timing"
+      "love",
+      "growing up",
+      "freedom"
     ]
   },
   "story_shapes": [
     {
-      "id": "protector_secret",
-      "fit": "A recruit is left out of the partner photo",
-      "world_hook": "In our city, every recruit gets a number before a name."
+      "id": "underdog_reveal",
+      "fit": "A failed pilot finds a partner.",
+      "world_hook": "In this town, every pilot needs a partner, and nobody picks me."
     },
     {
       "id": "rival_to_ally",
-      "fit": "Split the planters",
-      "world_hook": "In our squad, rivals share a practice mat."
+      "fit": "Two pilots who hate each other.",
+      "world_hook": "In this town, robots only move if two kids trust each other."
     },
     {
-      "id": "mentor_debt",
-      "fit": "Use a reflection",
-      "world_hook": "In our city, the caretaker keeps every class photo."
+      "id": "forbidden_power",
+      "fit": "A pilot partner who drains others.",
+      "world_hook": "In this town, the girl with horns has worn out every partner."
     }
   ],
   "threats": [
     {
-      "id": "broken_rhythm",
-      "kind": "Broken rhythm",
-      "signature": "Broken rhythm at Record class — number board in foreground.",
-      "beats_normal_powers_by": "No one hears the last beat",
-      "counter_hint": "Copy a visible hand sign"
+      "id": "giant",
+      "kind": "giant monster",
+      "signature": "A huge monster smashes through the city wall.",
+      "beats_normal_powers_by": "The whole squad is too small to stop it alone.",
+      "counter_hint": "A lancer spear driven straight into its core."
     },
     {
-      "id": "wilted_pair",
-      "kind": "Wilted pair",
-      "signature": "Wilted pair at Squad lounge — portrait frame in foreground.",
-      "beats_normal_powers_by": "One plant needs shade",
-      "counter_hint": "Split the planters"
+      "id": "swarm",
+      "kind": "monster swarm",
+      "signature": "Hundreds of small monsters pour over the hills.",
+      "beats_normal_powers_by": "Lancers get surrounded and cut off.",
+      "counter_hint": "A sniper picking them off from the back."
     },
     {
-      "id": "blank_roster",
-      "kind": "Blank roster",
-      "signature": "Blank roster at Residence step — silver window in foreground.",
-      "beats_normal_powers_by": "Records show numbers",
-      "counter_hint": "Recall each nickname"
+      "id": "low_sync",
+      "kind": "broken sync",
+      "signature": "Two pilots fight and their robot won't move.",
+      "beats_normal_powers_by": "No power at all when it matters most.",
+      "counter_hint": "An honest talk before the next battle."
     },
     {
-      "id": "missing_face",
-      "kind": "Missing face",
-      "signature": "Missing face at Observation deck — twin seats in foreground.",
-      "beats_normal_powers_by": "Photographer stands outside the frame",
-      "counter_hint": "Use a reflection"
+      "id": "adults_t",
+      "kind": "adults orders",
+      "signature": "Adults reassign a pilot pair against their will.",
+      "beats_normal_powers_by": "Partners who trust each other are split.",
+      "counter_hint": "The whole squad standing up for them."
+    },
+    {
+      "id": "flyer",
+      "kind": "flying monster",
+      "signature": "A winged monster dives on the squad from above.",
+      "beats_normal_powers_by": "Ground robots can't reach it.",
+      "counter_hint": "A shield robot that takes the hit for everyone."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Plantations move",
-      "Trainees use codes",
-      "Children live separately from adults",
-      "Franxx normally require partners",
-      "Compatibility matters",
-      "No horned recruit paired with a failed prodigy"
+      "Pairs needed.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No sexual content.",
+      "No canon Franxx names.",
+      "No gore."
     ],
     "canon_characters": [
-      "Hiro",
       "Zero Two",
+      "Hiro",
       "Ichigo",
       "Goro",
-      "Ikuno",
       "Mitsuru",
+      "Kokoro",
       "Zorome",
       "Miku",
-      "Kokoro",
       "Futoshi",
+      "Ikuno",
       "Nana",
       "Hachi",
-      "Dr Franxx",
-      "Klaxosaur Princess",
-      "Code 002",
-      "Code 016"
+      "Papa Franxx",
+      "Dr. Franxx",
+      "Strelizia",
+      "Delphinium"
     ],
     "signature_moves": [
       "Strelizia",
       "Delphinium",
       "Argentea",
-      "Chlorophytum",
       "Genista",
-      "Star Entity"
+      "Chlorophytum",
+      "Squad 13"
     ],
     "signature_combos": [
-      "No horned recruit paired with a failed prodigy",
-      "Do not combine Strelizia with Delphinium"
+      "A pink-haired horned girl and a boy who lost his piloting",
+      "A horned girl who drains her partners"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid space arc.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No sexual content.",
+      "No gore."
     ]
   }
 }

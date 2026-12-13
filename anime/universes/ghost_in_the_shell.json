@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,588 +20,708 @@
     }
   ],
   "power_system": {
-    "name": "cyberbrains, cyborgs",
+    "name": "Cyberbrains, prosthetic bodies and net warfare",
     "system_kind": "technology",
-    "source": "Cyberbrains are commonplace",
-    "acquisition": "Learn a public service role in a cyberized city.",
-    "visible_signature": "Metal flexes",
+    "source": "People replace organs and whole bodies with prosthetics; cyberbrains link minds to the net, and the 'ghost' is what keeps a person themselves.",
+    "acquisition": "Medical or government cyberization; elite agents get full prosthetic bodies.",
+    "awakening_age": null,
+    "visible_signature": "Jacks on the back of the neck; optical camouflage shimmer; eyes that zoom.",
     "categories": [
       {
-        "id": "prosthetics",
-        "name": "Prosthetics",
-        "description": "Prosthetics in Clinic mirror — Choose a new sleeve",
-        "everyday_use": "Choose a new sleeve",
-        "combat_use": "Repeat a family gesture",
-        "visual": "Metal flexes",
-        "color": "cyan"
+        "id": "full_body",
+        "name": "Full-body prosthetic",
+        "description": "Agent whose whole body is prosthetic except the brain inside it.",
+        "everyday_use": "A courier carries a refrigerator up ten flights without breathing hard.",
+        "combat_use": "Superhuman strength, armored endurance, swappable parts.",
+        "visual": "Faint seam lines on otherwise perfect skin.",
+        "color": "white",
+        "counters": [
+          "netdiver"
+        ]
       },
       {
-        "id": "translation",
-        "name": "Translation",
-        "description": "Translation in Caption desk — Caption a family video",
-        "everyday_use": "Caption a family video",
-        "combat_use": "Ask for the original sound",
-        "visual": "Subtitles glow",
-        "color": "white"
+        "id": "netdiver",
+        "name": "Net diver",
+        "description": "Specialist who dives into networks and other people's cyberbrains.",
+        "everyday_use": "An office clerk downloads a whole manual straight into memory.",
+        "combat_use": "Ghost hacking, editing memories, hijacking eyes.",
+        "visual": "Green data streams and glitching overlays.",
+        "color": "cyan",
+        "counters": [
+          "cyborg_gunner"
+        ]
       },
       {
-        "id": "archiving",
-        "name": "Archiving",
-        "description": "Archiving in Portrait flat — Sort old portraits",
-        "everyday_use": "Sort old portraits",
-        "combat_use": "Find the crooked finger pose",
-        "visual": "Faces slide",
-        "color": "blue"
+        "id": "thermoptic",
+        "name": "Optical camouflage",
+        "description": "Operative using skin-tight camouflage that bends light.",
+        "everyday_use": "A shy kid wears a cheap camo jacket to vanish at parties.",
+        "combat_use": "Invisible approaches and silent takedowns.",
+        "visual": "A rippling shimmer like heat over asphalt.",
+        "color": "blue",
+        "counters": [
+          "full_body"
+        ]
       },
       {
-        "id": "music",
-        "name": "Music",
-        "description": "Music in Piano room — Practice piano keys",
-        "everyday_use": "Practice piano keys",
-        "combat_use": "Let a relative set the tempo",
-        "visual": "Hands mirror",
-        "color": "gold"
+        "id": "cyborg_gunner",
+        "name": "Cyborg gunner",
+        "description": "Marksman whose eyes are linked to his gun's targeting.",
+        "everyday_use": "A night guard with telescope eyes reads license plates a block away.",
+        "combat_use": "Precision shots through crowds and windows.",
+        "visual": "Red zoom reticles narrowing on a target.",
+        "color": "red",
+        "counters": [
+          "thermoptic"
+        ]
+      },
+      {
+        "id": "think_tank",
+        "name": "AI tank",
+        "description": "Small four-legged AI tanks that support the squad and chatter.",
+        "everyday_use": "Delivery robots chat with kids at the crosswalk.",
+        "combat_use": "Covering fire, web-line grapples and carrying agents.",
+        "visual": "Bouncy blue pods on spider legs.",
+        "color": "green",
+        "counters": [
+          "full_body"
+        ]
+      },
+      {
+        "id": "detective",
+        "name": "Detective",
+        "description": "Old-school cop with almost no implants and a revolver.",
+        "everyday_use": "A grumpy dad who still uses a paper notebook.",
+        "combat_use": "Gut instinct and an unhackable brain.",
+        "visual": "A revolver glint under a trench coat.",
+        "color": "gold",
+        "counters": [
+          "netdiver"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the prosthetics scene. Story duty only, not a canon power level."
+        "id": "citizen",
+        "label": "Citizen",
+        "meaning": "Some implants.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the translation scene. Story duty only, not a canon power level."
+        "id": "agent",
+        "label": "Agent",
+        "meaning": "Special unit.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the archiving scene. Story duty only, not a canon power level."
+        "id": "veteran",
+        "label": "Veteran",
+        "meaning": "Full prosthetic.",
+        "order": 2
+      },
+      {
+        "id": "major",
+        "label": "Commander",
+        "meaning": "Leads.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Familiar features are gone",
-      "A pet name is missing",
-      "Only the hands remain",
-      "The player misses a chord"
+      "Hacked cyberbrains can lose memories.",
+      "Prosthetics need maintenance.",
+      "Optical camo fails in water.",
+      "A lost ghost means a lost self."
     ],
     "combat_logic": [
-      "Repeat a family gesture",
-      "Ask for the original sound",
-      "Find the crooked finger pose",
-      "Let a relative set the tempo"
+      "Barrier mazes protect brains.",
+      "Hack before you shoot.",
+      "Water ruins camo.",
+      "Old-fashioned tools resist hacking."
     ],
-    "naming_pattern": "Use a plain nickname based on metal flexes. No named canon ability.",
+    "naming_pattern": "Operations named with letters and numbers: 'Case <letter>-<two digits>'. Never canon case names.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "Cyberbrains are commonplace."
+        "id": "cyberbrain",
+        "text": "Cyberbrains connect to networks.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "Bodies may be largely prosthetic."
+        "id": "ghost",
+        "text": "A ghost is the irreplaceable self.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "Appearance does not establish identity."
+        "id": "hackable",
+        "text": "Cyberbrains can be hacked.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "Ghost refers to a sense of self."
+        "id": "camo",
+        "text": "Optical camo makes users nearly invisible.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Memories can be unreliable."
+        "id": "prosthetic",
+        "text": "Prosthetic bodies can be swapped.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "Artificial intelligence exists."
+        "id": "barrier",
+        "text": "Barrier mazes protect against hacking.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Section 9 is a public security unit."
+        "id": "section",
+        "text": "A special police section handles cyber crime.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "People differ in cyberization."
+        "id": "no_magic",
+        "text": "No magic.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "The chosen continuity is Stand Alone Complex."
+        "id": "tanks",
+        "text": "AI tanks may develop personalities.",
+        "kind": "soft"
+      },
+      {
+        "id": "jacks",
+        "text": "Neck jacks allow direct connection.",
+        "kind": "hard"
       }
     ],
     "terminology": [
       {
-        "id": "cyberbrain",
-        "term": "cyberbrain",
-        "meaning": "an enhanced brain",
-        "usage": "cyberbrain? That's an enhanced brain.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "ghost",
+        "id": "ghost_t",
         "term": "ghost",
-        "meaning": "a person's inner identity",
-        "usage": "ghost? That's a person's inner identity.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "prosthetic_body",
-        "term": "prosthetic body",
-        "meaning": "an artificial body",
-        "usage": "prosthetic body? That's an artificial body.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "cyborg",
-        "term": "cyborg",
-        "meaning": "a person with cybernetic parts",
-        "usage": "cyborg? That's a person with cybernetic parts.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "section_9",
-        "term": "Section 9",
-        "meaning": "a public security unit",
-        "usage": "Section 9? That's a public security unit.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "niihama",
-        "term": "Niihama",
-        "meaning": "a city",
-        "usage": "Niihama? That's a city.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "ai",
-        "term": "AI",
-        "meaning": "artificial intelligence",
-        "usage": "AI? That's artificial intelligence.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "network",
-        "term": "network",
-        "meaning": "a shared digital space",
-        "usage": "network? That's a shared digital space.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "optic_camouflage",
-        "term": "optic camouflage",
-        "meaning": "visual concealment",
-        "usage": "optic camouflage? That's visual concealment.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "memory",
-        "term": "memory",
-        "meaning": "a recollection",
-        "usage": "memory? That's a recollection.",
+        "meaning": "The self.",
+        "usage": "my ghost whispers",
         "canon_proper_noun": false
       },
       {
         "id": "shell",
         "term": "shell",
-        "meaning": "an outer body",
-        "usage": "shell? That's an outer body.",
+        "meaning": "The body.",
+        "usage": "a new shell",
         "canon_proper_noun": false
       },
       {
-        "id": "cyberization",
-        "term": "cyberization",
-        "meaning": "human augmentation",
-        "usage": "cyberization? That's human augmentation.",
+        "id": "cyberbrain_t",
+        "term": "cyberbrain",
+        "meaning": "Digital brain.",
+        "usage": "my cyberbrain",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ghost_hack",
+        "term": "ghost hack",
+        "meaning": "Mind hack.",
+        "usage": "a ghost hack",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "thermoptic_t",
+        "term": "thermoptic camouflage",
+        "meaning": "Invisibility.",
+        "usage": "thermoptic on",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "jack",
+        "term": "neck jack",
+        "meaning": "Port.",
+        "usage": "plug into my neck jack",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "barrier_t",
+        "term": "barrier maze",
+        "meaning": "Defense.",
+        "usage": "his barrier maze",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "net",
+        "term": "the net",
+        "meaning": "Network.",
+        "usage": "diving the net",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "section_t",
+        "term": "section",
+        "meaning": "Police unit.",
+        "usage": "the section's on it",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "prosthetic_t",
+        "term": "prosthetic",
+        "meaning": "Artificial body.",
+        "usage": "full prosthetic",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tachikoma",
+        "term": "think tank",
+        "meaning": "AI tank.",
+        "usage": "the think tank giggled",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "memory",
+        "term": "memory",
+        "meaning": "Data.",
+        "usage": "my memory got edited",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "standalone",
+        "term": "stand alone complex",
+        "meaning": "Copycat phenomenon.",
+        "usage": "a stand alone complex",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cyborg",
+        "term": "cyborg",
+        "meaning": "Augmented human.",
+        "usage": "a full cyborg",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "virus",
+        "term": "virus",
+        "meaning": "Attack code.",
+        "usage": "a virus",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "external",
+        "term": "external memory",
+        "meaning": "Storage.",
+        "usage": "external memory",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "slender seams",
-    "shading": "Split values with cyan in the shadow",
-    "lighting": "diffuse strips against glare off water",
-    "atmosphere": "Reflective near future",
+    "linework": "Precise realistic lines.",
+    "shading": "Muted realistic tones.",
+    "lighting": "Hazy rain, neon reflections.",
+    "atmosphere": "Dense harbor city, canals, wires.",
     "palette": [
-      "cyan",
-      "white",
-      "blue",
-      "gold"
+      "rain gray",
+      "neon blue",
+      "skin beige",
+      "canal green"
     ],
     "composition": [
-      "Open wide on Clinic mirror",
-      "Isolate family album",
-      "Close on Ferry porch"
+      "cyborg on rooftop",
+      "camo shimmer",
+      "water canal"
     ],
     "vfx_language": [
-      "Metal flexes",
-      "Subtitles glow",
-      "Faces slide",
-      "Hands mirror"
+      "data overlays",
+      "camo ripples",
+      "neck cables"
     ],
     "signature_shapes": [
-      "slender seams",
-      "rain beads",
-      "glass faces"
+      "neck jack",
+      "spider tank",
+      "city skyline"
     ]
   },
   "render_map": {
-    "mark_kind": "label",
-    "mark_meaning": "Visible cue for Prosthetics. Editorial overlay only, no new powers.",
+    "mark_kind": "trail",
+    "mark_meaning": "Trails show net connections; glow when hacking.",
     "hero_power_colors": [
-      "cyan",
       "white",
+      "cyan",
       "blue",
+      "green",
       "gold"
     ],
-    "crowd_color": "gold",
+    "crowd_color": "yellow",
     "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
-    ],
-    "floors": [
-      "tile",
-      "carpet",
-      "wood",
-      "stone"
-    ],
-    "walls": [
-      "gray",
-      "cream",
-      "purple",
-      "black",
-      "blue"
-    ],
     "moods": [
-      "cool",
-      "warm",
-      "neon"
+      "gloomy",
+      "neon",
+      "cool"
     ],
     "backdrops": [
       "city",
-      "houses",
+      "harbor",
       "neon",
-      "harbor"
+      "alley"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "tile"
+    ],
+    "walls": [
+      "gray",
+      "navy",
+      "teal",
+      "black"
+    ],
+    "cast_style": "beam",
+    "power_style": "ring",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "overhead"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "slender seams silhouette",
-      "rain beads silhouette",
-      "glass faces silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "agent in a jacket on a rooftop",
+      "big cyborg with eye implants",
+      "small spider tank"
     ],
     "wardrobe": [
       {
-        "id": "prosthetics",
-        "who": "Prosthetics specialist",
-        "description": "cyan satchel with slender seams on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "agent_w",
+        "who": "Agents",
+        "description": "Jacket, boots.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
       },
       {
-        "id": "translation",
-        "who": "Translation specialist",
-        "description": "white varsity with rain beads on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "suit",
+        "who": "Officials",
+        "description": "Suit.",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
       },
       {
-        "id": "archiving",
-        "who": "Archiving specialist",
-        "description": "blue overalls with glass faces on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "street",
+        "who": "Citizens",
+        "description": "Coats.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
       },
       {
-        "id": "music",
-        "who": "Music specialist",
-        "description": "gold scarf with slender seams on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "tactical",
+        "who": "Squads",
+        "description": "Tactical gear.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
       }
+    ],
+    "hair_face": [
+      "cyber eyes",
+      "calm faces",
+      "seams"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "clinic mirror pass",
-        "looks_like": "cyan pass bearing a sketch of sleeve rack",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "cable",
+        "name": "data cable",
+        "looks_like": "a cable",
+        "sculpt_hint": "thin cylinder"
       },
       {
-        "id": "parcel",
-        "name": "caption desk parcel",
-        "looks_like": "white parcel bearing a sketch of old monitor",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "pistol",
+        "name": "pistol",
+        "looks_like": "a pistol",
+        "sculpt_hint": "box, barrel"
       },
       {
-        "id": "journal",
-        "name": "portrait flat journal",
-        "looks_like": "blue journal bearing a sketch of family album",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "tank",
+        "name": "spider tank",
+        "looks_like": "a spider tank",
+        "sculpt_hint": "pod, four legs"
       }
     ],
+    "species_traits": [
+      "many cyborgs"
+    ],
+    "faction_marks": [
+      "section badges",
+      "corp logos"
+    ],
     "oc_rules": [
-      "No synthetic major with violet bob",
-      "Create a worker from Niihama",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No purple-haired female commander.",
+      "No eye-implant big guy.",
+      "OC agents are new.",
+      "OC tanks are new."
     ]
   },
   "world": {
     "regions": [
-      "Niihama",
-      "Japan",
-      "port district"
+      "harbor city",
+      "canals",
+      "towers"
     ],
     "institutions": [
-      "Section 9",
-      "Public Security",
-      "city hospital"
+      "police",
+      "government",
+      "corporations"
     ],
     "factions": [
-      "cyborg residents",
-      "care workers",
-      "officials"
+      "section",
+      "corps",
+      "hackers"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "chief",
+      "commander",
+      "agents",
+      "citizens"
     ],
     "everyday_life": [
-      "Choose a new sleeve",
-      "Caption a family video",
-      "Sort old portraits",
-      "Practice piano keys",
-      "Inventory puddle clock",
-      "Sketch glass railing",
-      "Run errands between Clinic mirror and Caption desk"
+      "Commuters download news to cyberbrains.",
+      "Fishermen with robot arms on canals.",
+      "Kids play with AI tanks.",
+      "Shops advertise new eyes.",
+      "A grandma refuses implants.",
+      "Rain on the canals.",
+      "A noodle bar under the bridge."
     ],
     "environments": [
       {
-        "id": "clinic_mirror",
-        "name": "Clinic mirror",
+        "id": "rooftop",
+        "name": "Rooftop",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Rain-soaked rooftop above a dense harbor city",
+        "architecture": "Vents, antennas, water tanks, a ledge",
+        "lighting": "Neon glow from the streets far below",
+        "key_objects": [
+          "vent",
+          "antenna",
+          "rail"
+        ],
+        "landmark_hint": "an antenna"
+      },
+      {
+        "id": "hq",
+        "name": "Section HQ",
         "kind": "interior",
         "floor": "tile",
-        "walls": "gray",
-        "backdrop": "city",
+        "walls": "navy",
+        "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Clinic mirror — sleeve rack against glazed dividers, cyan accents.",
-        "architecture": "glazed dividers",
-        "lighting": "diffuse strips",
+        "visual_brief": "Special section office where agents brief on new cases",
+        "architecture": "Desks around a wall of case screens",
+        "lighting": "Cool screen light in a dim room",
         "key_objects": [
-          "sleeve rack",
-          "rolling stool"
+          "screen",
+          "desk",
+          "chair"
         ],
-        "landmark_hint": "sleeve rack framed by glazed dividers"
+        "landmark_hint": "screens"
       },
       {
-        "id": "caption_desk",
-        "name": "Caption desk",
-        "kind": "interior",
-        "floor": "carpet",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "cool",
-        "visual_brief": "Caption desk — old monitor against straight office grids, white accents.",
-        "architecture": "straight office grids",
-        "lighting": "flat panels",
-        "key_objects": [
-          "old monitor",
-          "swivel chair"
-        ],
-        "landmark_hint": "old monitor framed by straight office grids"
-      },
-      {
-        "id": "portrait_flat",
-        "name": "Portrait flat",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "cream",
-        "backdrop": "houses",
-        "mood": "warm",
-        "visual_brief": "Portrait flat — family album against narrow alcoves, blue accents.",
-        "architecture": "narrow alcoves",
-        "lighting": "lamp pools",
-        "key_objects": [
-          "family album",
-          "folding stool"
-        ],
-        "landmark_hint": "family album framed by narrow alcoves"
-      },
-      {
-        "id": "piano_room",
-        "name": "Piano room",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "purple",
-        "backdrop": "neon",
-        "mood": "neon",
-        "visual_brief": "Piano room — pedal stool against stepped seating, gold accents.",
-        "architecture": "stepped seating",
-        "lighting": "colored spots",
-        "key_objects": [
-          "pedal stool",
-          "platform"
-        ],
-        "landmark_hint": "pedal stool framed by stepped seating"
-      },
-      {
-        "id": "canal_overpass",
-        "name": "Canal overpass",
+        "id": "canal",
+        "name": "Canal Market",
         "kind": "exterior",
-        "floor": "stone",
-        "walls": "black",
-        "backdrop": "city",
-        "mood": "neon",
-        "visual_brief": "Canal overpass — puddle clock against sweeping elevated curve, cyan accents.",
-        "architecture": "sweeping elevated curve",
-        "lighting": "city shine",
-        "key_objects": [
-          "puddle clock",
-          "painted railing"
-        ],
-        "landmark_hint": "puddle clock framed by sweeping elevated curve"
-      },
-      {
-        "id": "ferry_porch",
-        "name": "Ferry porch",
-        "kind": "exterior",
-        "floor": "wood",
-        "walls": "blue",
+        "floor": "street",
+        "walls": "teal",
         "backdrop": "harbor",
-        "mood": "warm",
-        "visual_brief": "Ferry porch — glass railing against timber steps, white accents.",
-        "architecture": "timber steps",
-        "lighting": "glare off water",
+        "mood": "neon",
+        "visual_brief": "Floating market on a canal crowded with boats",
+        "architecture": "Bridges, stalls, tangled overhead wires",
+        "lighting": "Neon signs reflecting off black water",
         "key_objects": [
-          "glass railing",
-          "broad cleat"
+          "boat",
+          "stall",
+          "bridge"
         ],
-        "landmark_hint": "glass railing framed by timber steps"
+        "landmark_hint": "a bridge"
+      },
+      {
+        "id": "lab",
+        "name": "Prosthetic Lab",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Prosthetics lab with spare limbs on steel tables",
+        "architecture": "Surgery tables, racks of arms, scanners",
+        "lighting": "Cold surgical white light",
+        "key_objects": [
+          "table",
+          "arm",
+          "screen"
+        ],
+        "landmark_hint": "an arm"
+      },
+      {
+        "id": "alley",
+        "name": "Alley",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "black",
+        "backdrop": "alley",
+        "mood": "gloomy",
+        "visual_brief": "Narrow wet alley where a chase ends",
+        "architecture": "Pipes, cables, stacked crates",
+        "lighting": "A single flickering sign",
+        "key_objects": [
+          "pipe",
+          "sign",
+          "box"
+        ],
+        "landmark_hint": "a pipe"
+      },
+      {
+        "id": "bar",
+        "name": "Bar",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Quiet bar where agents meet informants",
+        "architecture": "Long wooden counter, booths, a jukebox",
+        "lighting": "Warm amber light and cigarette haze",
+        "key_objects": [
+          "bar",
+          "stool",
+          "glass"
+        ],
+        "landmark_hint": "a counter"
+      },
+      {
+        "id": "garage",
+        "name": "Tank Garage",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Garage where the AI tanks park and gossip",
+        "architecture": "Charging bays, tool walls, a lift",
+        "lighting": "Blue strip lights along the floor",
+        "key_objects": [
+          "tank",
+          "tools",
+          "lift"
+        ],
+        "landmark_hint": "a tank"
       }
     ]
   },
   "tone": {
-    "vibe": "Reflective near future",
-    "stakes": "A grandparent cannot recognize a loved one",
-    "humor": "A harmless mix-up involving old monitor",
-    "pacing": "Quick demonstrations, a held reaction at Canal overpass, then quiet proof.",
+    "vibe": "Cool, philosophical cyber-cop thriller.",
+    "stakes": "Identity and a case.",
+    "humor": "AI tanks' banter.",
+    "pacing": "Investigation then strike.",
     "themes": [
-      "duty",
-      "trust",
-      "Prosthetics"
+      "what makes us human",
+      "memory",
+      "identity"
     ]
   },
   "story_shapes": [
     {
+      "id": "monster_hunt",
+      "fit": "Hunt a ghost hacker.",
+      "world_hook": "In this city, someone can hack your memories."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "An unaugmented cop saves the case.",
+      "world_hook": "In this city, the only cop without implants can't be hacked."
+    },
+    {
       "id": "protector_secret",
-      "fit": "A grandparent cannot recognize a loved one",
-      "world_hook": "On my street, a person can come home with a different face."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "Ask for the original sound",
-      "world_hook": "In this ward, two patients remember the same song."
-    },
-    {
-      "id": "mentor_debt",
-      "fit": "Let a relative set the tempo",
-      "world_hook": "In my family, our piano teacher knows us by touch."
+      "fit": "Hiding an AI tank's personality.",
+      "world_hook": "In this city, the spider tanks aren't supposed to have feelings."
     }
   ],
   "threats": [
     {
-      "id": "changed_appearance",
-      "kind": "Changed appearance",
-      "signature": "Changed appearance at Portrait flat — family album in foreground.",
-      "beats_normal_powers_by": "Familiar features are gone",
-      "counter_hint": "Repeat a family gesture"
+      "id": "hacker_t",
+      "kind": "ghost hacker",
+      "signature": "Rewrites people's memories and sees through their eyes.",
+      "beats_normal_powers_by": "Every cyborg on the team can be turned against the others.",
+      "counter_hint": "The unaugmented detective, whose brain can't be hacked."
     },
     {
-      "id": "translation_error",
-      "kind": "Translation error",
-      "signature": "Translation error at Piano room — pedal stool in foreground.",
-      "beats_normal_powers_by": "A pet name is missing",
-      "counter_hint": "Ask for the original sound"
+      "id": "heavy",
+      "kind": "heavy combat cyborg",
+      "signature": "Armored body that shrugs off pistols and grenades.",
+      "beats_normal_powers_by": "Normal guns just ping off the plating.",
+      "counter_hint": "Camouflaged agents who hit his joints from behind."
     },
     {
-      "id": "damaged_photo",
-      "kind": "Damaged photo",
-      "signature": "Damaged photo at Canal overpass — puddle clock in foreground.",
-      "beats_normal_powers_by": "Only the hands remain",
-      "counter_hint": "Find the crooked finger pose"
+      "id": "virus_t",
+      "kind": "spreading virus",
+      "signature": "Code that jumps from brain to brain through the net.",
+      "beats_normal_powers_by": "Anyone connected is already infected.",
+      "counter_hint": "Going fully offline and fighting old-school."
     },
     {
-      "id": "new_touch",
-      "kind": "New touch",
-      "signature": "New touch at Ferry porch — glass railing in foreground.",
-      "beats_normal_powers_by": "The player misses a chord",
-      "counter_hint": "Let a relative set the tempo"
+      "id": "corp",
+      "kind": "corporate conspiracy",
+      "signature": "Executives bury a crime and wipe the evidence.",
+      "beats_normal_powers_by": "Records, cameras and witnesses' memories are all edited.",
+      "counter_hint": "A backup kept on external memory nobody can reach."
+    },
+    {
+      "id": "camo_t",
+      "kind": "camouflaged assassin",
+      "signature": "An invisible killer stalks a witness through a crowd.",
+      "beats_normal_powers_by": "Nobody can aim at what they can't see.",
+      "counter_hint": "Water or rain that outlines the camouflage."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Cyberbrains are commonplace",
-      "Bodies may be largely prosthetic",
-      "Appearance does not establish identity",
-      "Ghost refers to a sense of self",
-      "Memories can be unreliable",
-      "No synthetic major with violet bob"
+      "Hacking has limits.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon names.",
+      "No nudity."
     ],
     "canon_characters": [
-      "Motoko Kusanagi",
       "Motoko",
-      "Kusanagi",
+      "Motoko Kusanagi",
       "Batou",
       "Togusa",
-      "Daisuke Aramaki",
       "Aramaki",
       "Ishikawa",
       "Saito",
-      "Borma",
       "Paz",
-      "Aoi",
-      "Hideo Kuze",
+      "Borma",
+      "Laughing Man",
       "Kuze",
-      "Gouda",
+      "Puppet Master",
+      "Tachikoma",
+      "Major Kusanagi",
+      "Daisuke Aramaki",
       "Proto"
     ],
     "signature_moves": [
-      "Laughing Man",
-      "Individual Eleven",
-      "Tachikoma",
-      "Project 2501",
+      "Section 9",
       "Puppet Master",
-      "Fuchikoma"
+      "Laughing Man",
+      "Tachikoma",
+      "Fuchikoma",
+      "Individual Eleven"
     ],
     "signature_combos": [
-      "No synthetic major with violet bob",
-      "Do not combine Laughing Man with Individual Eleven"
+      "A purple-haired full-cyborg commander",
+      "Blue AI spider tanks"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "the net is vast"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid puppet master.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No nudity.",
+      "No gore."
     ]
   }
 }

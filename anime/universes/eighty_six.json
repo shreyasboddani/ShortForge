@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,590 +20,704 @@
     }
   ],
   "power_system": {
-    "name": "Juggernauts, Legion",
+    "name": "Drone-war deception: spider tanks, handlers and the Legion",
     "system_kind": "technology",
-    "source": "The Republic recognizes eighty-five districts",
-    "acquisition": "Assign a civilian support job in an isolated district.",
-    "visible_signature": "Ink soaks paper",
+    "source": "A republic claims its war is fought by drones, but its spider-legged tanks are piloted by people it erased from citizenship.",
+    "acquisition": "Children of the stripped minority are drafted into the spider tanks; handlers in the capital direct them by a neural link.",
+    "awakening_age": null,
+    "visible_signature": "Pilots and handlers hear each other through a neural link; tanks carry squad emblems painted on armor.",
     "categories": [
       {
-        "id": "clerical_work",
-        "name": "Clerical work",
-        "description": "Clerical work in Records floor — Copy real names",
-        "everyday_use": "Copy real names",
-        "combat_use": "Compare signed drawings",
-        "visual": "Ink soaks paper",
-        "color": "white"
+        "id": "vanguard",
+        "name": "Vanguard pilot",
+        "description": "Close-range spider tank pilot who fights at the front.",
+        "everyday_use": "A boy jumps fences faster than anyone in the camp.",
+        "combat_use": "Charging enemy drones with blades and close shots.",
+        "visual": "Tank legs scuttling forward through grass.",
+        "color": "red",
+        "counters": [
+          "artillery"
+        ]
       },
       {
-        "id": "kitchen_duty",
-        "name": "Kitchen duty",
-        "description": "Kitchen duty in Mess room — Portion stew",
-        "everyday_use": "Portion stew",
-        "combat_use": "Ask who prepared each bowl",
-        "visual": "Steam rises",
-        "color": "blue"
+        "id": "sniper",
+        "name": "Sniper pilot",
+        "description": "Long-range spider tank gunner.",
+        "everyday_use": "A girl knocks crows off a wire with stones.",
+        "combat_use": "Precision shots on enemy commanders.",
+        "visual": "A long tracer across the field.",
+        "color": "cyan",
+        "counters": [
+          "scout"
+        ]
       },
       {
-        "id": "gardening",
-        "name": "Gardening",
-        "description": "Gardening in Memorial strip — Plant memorial flowers",
-        "everyday_use": "Plant memorial flowers",
-        "combat_use": "Press a flower in a notebook",
-        "visual": "White petals open",
-        "color": "gold"
+        "id": "scout",
+        "name": "Scout pilot",
+        "description": "Fast recon pilot who finds the enemy first.",
+        "everyday_use": "A kid always finds the shortest path home.",
+        "combat_use": "Spotting ambushes and guiding the squad.",
+        "visual": "Radar pings spreading outward.",
+        "color": "green",
+        "counters": [
+          "vanguard"
+        ]
       },
       {
-        "id": "listening",
-        "name": "Listening",
-        "description": "Listening in Listening room — Remember a friend's voice",
-        "everyday_use": "Remember a friend's voice",
-        "combat_use": "Recall a shared greeting",
-        "visual": "Waveform flickers",
-        "color": "green"
+        "id": "handler",
+        "name": "Handler",
+        "description": "Remote commander linked to the pilots by a neural link.",
+        "everyday_use": "A girl coordinates her family's chores over the phone.",
+        "combat_use": "Giving the squad tactics from far away.",
+        "visual": "Glowing link lines reaching into the field.",
+        "color": "white",
+        "counters": [
+          "artillery"
+        ]
+      },
+      {
+        "id": "artillery",
+        "name": "Legion artillery",
+        "description": "Enemy long-range drones that shell from far away.",
+        "everyday_use": "Distant booms roll over the fields at night.",
+        "combat_use": "Bombarding squads before they can move.",
+        "visual": "Arcing shells and smoke columns.",
+        "color": "orange",
+        "counters": [
+          "sniper"
+        ]
+      },
+      {
+        "id": "psych",
+        "name": "Echo sense",
+        "description": "A pilot who hears the voices of the dead inside enemy machines.",
+        "everyday_use": "A boy hears his brother's voice in the radio static.",
+        "combat_use": "Detecting the enemy before radar does.",
+        "visual": "Ghostly whispers and pale light.",
+        "color": "violet",
+        "counters": [
+          "scout"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the clerical work scene. Story duty only, not a canon power level."
+        "id": "recruit",
+        "label": "Recruit",
+        "meaning": "New pilot.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the kitchen duty scene. Story duty only, not a canon power level."
+        "id": "veteran",
+        "label": "Veteran",
+        "meaning": "Survived a year.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the gardening scene. Story duty only, not a canon power level."
+        "id": "named",
+        "label": "Named pilot",
+        "meaning": "Has a personal name for the tank.",
+        "order": 2
+      },
+      {
+        "id": "squad_leader",
+        "label": "Squad leader",
+        "meaning": "Leads the squad.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "A report counts machines only",
-      "The roster no longer matches",
-      "Nobody can visit",
-      "A familiar voice is missing"
+      "Spider tanks are flimsy and barely armored.",
+      "The link can overload.",
+      "Pilots aren't counted as casualties.",
+      "Supplies are scarce."
     ],
     "combat_logic": [
-      "Compare signed drawings",
-      "Ask who prepared each bowl",
-      "Press a flower in a notebook",
-      "Recall a shared greeting"
+      "Terrain helps spider tanks.",
+      "Handlers multiply squad survival.",
+      "Legion learns from the dead.",
+      "Stay mobile."
     ],
-    "naming_pattern": "Use a plain nickname based on ink soaks paper. No named canon ability.",
+    "naming_pattern": "Pilot call signs are names of mythic beasts: '<Beast>'. Never canon call signs.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "The Republic recognizes eighty-five districts."
+        "id": "drafted",
+        "text": "Members of the erased minority are drafted to pilot tanks.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "The Eighty-Six are excluded."
+        "id": "link",
+        "text": "A neural link connects pilots and handlers.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "The Republic promotes a false casualty narrative."
+        "id": "legion",
+        "text": "Legion drones fight autonomously.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "Processors are people."
+        "id": "wall",
+        "text": "The republic hides behind a wall.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Handlers work remotely."
+        "id": "not_counted",
+        "text": "Pilots' deaths are not counted officially.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "Para-RAID carries sensory communication."
+        "id": "emblems",
+        "text": "Squads paint emblems on tanks.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "The Legion is automated."
+        "id": "no_magic",
+        "text": "No magic; tech and grit.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "Alba hold privileged status in the Republic."
+        "id": "five_years",
+        "text": "Pilots serve for years, few survive.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "Official reports may conceal suffering."
+        "id": "memory",
+        "text": "Squads carve fallen names on metal.",
+        "kind": "soft"
+      },
+      {
+        "id": "handler_rule",
+        "text": "Handlers are citizens of the capital.",
+        "kind": "hard"
       }
     ],
     "terminology": [
       {
-        "id": "republic_of_san_magnolia",
-        "term": "Republic of San Magnolia",
-        "meaning": "a discriminatory state",
-        "usage": "Republic of San Magnolia? That's a discriminatory state.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "alba",
-        "term": "Alba",
-        "meaning": "a privileged population",
-        "usage": "Alba? That's a privileged population.",
+        "id": "juggernaut",
+        "term": "spider tank",
+        "meaning": "Four-legged tank.",
+        "usage": "my spider tank's legs",
         "canon_proper_noun": false
       },
       {
-        "id": "colorata",
-        "term": "Colorata",
-        "meaning": "a diverse population",
-        "usage": "Colorata? That's a diverse population.",
+        "id": "legion_t",
+        "term": "Legion",
+        "meaning": "Enemy drones.",
+        "usage": "the Legion is coming",
         "canon_proper_noun": false
       },
       {
-        "id": "processor",
-        "term": "Processor",
-        "meaning": "a human operator",
-        "usage": "Processor? That's a human operator.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "handler",
-        "term": "Handler",
-        "meaning": "a remote coordinator",
-        "usage": "Handler? That's a remote coordinator.",
+        "id": "handler_t",
+        "term": "handler",
+        "meaning": "Remote commander.",
+        "usage": "our new handler",
         "canon_proper_noun": false
       },
       {
         "id": "para_raid",
-        "term": "Para-RAID",
-        "meaning": "a sensory link",
-        "usage": "Para-RAID? That's a sensory link.",
+        "term": "neural link",
+        "meaning": "Mind-to-mind radio.",
+        "usage": "the link went quiet",
         "canon_proper_noun": false
       },
       {
-        "id": "legion",
-        "term": "Legion",
-        "meaning": "automated forces",
-        "usage": "Legion? That's automated forces.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "eighty_six",
+        "id": "eighty_six_t",
         "term": "Eighty-Six",
-        "meaning": "excluded people",
-        "usage": "Eighty-Six? That's excluded people.",
+        "meaning": "Erased minority.",
+        "usage": "they call us Eighty-Six",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "sector",
+        "term": "sector",
+        "meaning": "Front zone.",
+        "usage": "the sector's quiet",
         "canon_proper_noun": false
       },
       {
-        "id": "juggernaut",
-        "term": "Juggernaut",
-        "meaning": "a piloted machine",
-        "usage": "Juggernaut? That's a piloted machine.",
+        "id": "call_sign",
+        "term": "call sign",
+        "meaning": "Code name.",
+        "usage": "my call sign",
         "canon_proper_noun": false
       },
       {
-        "id": "district",
-        "term": "district",
-        "meaning": "a residential division",
-        "usage": "district? That's a residential division.",
+        "id": "wall_t",
+        "term": "the wall",
+        "meaning": "Republic's barrier.",
+        "usage": "beyond the wall",
         "canon_proper_noun": false
       },
       {
-        "id": "personal_name",
-        "term": "Personal Name",
-        "meaning": "a chosen identifier",
-        "usage": "Personal Name? That's a chosen identifier.",
+        "id": "emblem",
+        "term": "emblem",
+        "meaning": "Squad mark.",
+        "usage": "our emblem",
         "canon_proper_noun": false
       },
       {
-        "id": "squadron",
-        "term": "squadron",
-        "meaning": "a unit",
-        "usage": "squadron? That's a unit.",
+        "id": "recon",
+        "term": "recon",
+        "meaning": "Scouting.",
+        "usage": "recon at dawn",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shepherd",
+        "term": "shepherd",
+        "meaning": "Legion leader unit.",
+        "usage": "a shepherd is commanding",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "barracks",
+        "term": "barracks",
+        "meaning": "Squad home.",
+        "usage": "our barracks",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "capital",
+        "term": "capital",
+        "meaning": "Republic city.",
+        "usage": "the capital never sees war",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "stripes",
+        "term": "rank",
+        "meaning": "Pilot rank.",
+        "usage": "my rank",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "field",
+        "term": "battlefield",
+        "meaning": "Combat area.",
+        "usage": "the battlefield",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "special_recon",
+        "term": "special recon",
+        "meaning": "Suicide mission.",
+        "usage": "special recon orders",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "thin edges",
-    "shading": "Split values with white in the shadow",
-    "lighting": "flat panels against leaf dapple",
-    "atmosphere": "Pastoral grief and official silence",
+    "linework": "Clean, detailed mechanical art.",
+    "shading": "Soft, painterly.",
+    "lighting": "Golden fields, gray battlefields.",
+    "atmosphere": "Beautiful countryside hiding war.",
     "palette": [
-      "white",
-      "blue",
-      "gold",
-      "green"
+      "field gold",
+      "tank gray",
+      "Legion silver",
+      "wildflower red"
     ],
     "composition": [
-      "Open wide on Records floor",
-      "Isolate flower bed",
-      "Close on Old schoolyard"
+      "tank silhouettes",
+      "pilot sitting on a tank",
+      "handler at desk"
     ],
     "vfx_language": [
-      "Ink soaks paper",
-      "Steam rises",
-      "White petals open",
-      "Waveform flickers"
+      "tracers",
+      "explosions",
+      "link glow"
     ],
     "signature_shapes": [
-      "thin edges",
-      "pale flowers",
-      "empty rectangles"
+      "spider tank",
+      "Legion drone",
+      "squad emblem"
     ]
   },
   "render_map": {
     "mark_kind": "label",
-    "mark_meaning": "Visible cue for Clerical work. Editorial overlay only, no new powers.",
+    "mark_meaning": "Labels show call sign and squad; they glow on link.",
     "hero_power_colors": [
+      "red",
+      "cyan",
+      "green",
       "white",
-      "blue",
-      "gold",
-      "green"
+      "violet"
     ],
-    "crowd_color": "green",
-    "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
+    "crowd_color": "gold",
+    "threat_color": "orange",
+    "moods": [
+      "warm",
+      "gloomy",
+      "cool"
+    ],
+    "backdrops": [
+      "hills",
+      "ruins",
+      "city",
+      "trees"
     ],
     "floors": [
-      "carpet",
-      "wood",
       "grass",
+      "dirt",
       "tile",
       "concrete"
     ],
     "walls": [
       "gray",
-      "cream",
-      "brown",
+      "green",
       "white",
-      "green"
+      "brown"
     ],
-    "moods": [
-      "cool",
-      "warm",
-      "pastel"
-    ],
-    "backdrops": [
-      "city",
-      "houses",
-      "hills",
-      "yard",
-      "trees"
+    "cast_style": "beam",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "low",
+      "insert"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "thin edges silhouette",
-      "pale flowers silhouette",
-      "empty rectangles silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "boy pilot with scarf",
+      "girl handler in uniform",
+      "spider tank"
     ],
     "wardrobe": [
       {
-        "id": "clerical_work",
-        "who": "Clerical work specialist",
-        "description": "white satchel with thin edges on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "pilot_w",
+        "who": "Pilots",
+        "description": "Field jacket.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
       },
       {
-        "id": "kitchen_duty",
-        "who": "Kitchen duty specialist",
-        "description": "blue varsity with pale flowers on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "handler_w",
+        "who": "Handlers",
+        "description": "Republic uniform.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "noble_coat"
       },
       {
-        "id": "gardening",
-        "who": "Gardening specialist",
-        "description": "gold overalls with empty rectangles on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "casual",
+        "who": "Off-duty",
+        "description": "T-shirt.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
       },
       {
-        "id": "listening",
-        "who": "Listening specialist",
-        "description": "green scarf with thin edges on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "citizen",
+        "who": "Citizens",
+        "description": "Formal clothes.",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
       }
+    ],
+    "hair_face": [
+      "red eyes",
+      "silver hair",
+      "scarred necks"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "records floor pass",
-        "looks_like": "white pass bearing a sketch of empty ledger",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "tank",
+        "name": "spider tank",
+        "looks_like": "a four-legged tank",
+        "sculpt_hint": "box body, four thin legs, cannon"
       },
       {
-        "id": "parcel",
-        "name": "mess room parcel",
-        "looks_like": "blue parcel bearing a sketch of ladle stand",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "headset",
+        "name": "link headset",
+        "looks_like": "a headset",
+        "sculpt_hint": "arc, two disks"
       },
       {
-        "id": "journal",
-        "name": "memorial strip journal",
-        "looks_like": "gold journal bearing a sketch of flower bed",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "tag",
+        "name": "name plate",
+        "looks_like": "a metal plate",
+        "sculpt_hint": "thin box"
       }
     ],
+    "species_traits": [],
+    "faction_marks": [
+      "emblems",
+      "republic badge"
+    ],
     "oc_rules": [
-      "No privileged handler paired with a listener of the dead",
-      "Create a worker from Republic of San Magnolia",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No headless-reaper squad leader.",
+      "No silver-haired handler who wears a queen moniker.",
+      "OC call signs are new.",
+      "OC squads are invented."
     ]
   },
   "world": {
     "regions": [
-      "Republic of San Magnolia",
-      "Eighty-Sixth Sector",
-      "first district"
+      "republic capital",
+      "front sectors",
+      "neighboring federacy"
     ],
     "institutions": [
-      "Republic command",
-      "school",
-      "local depot"
+      "republic military",
+      "handlers",
+      "neighboring federacy"
     ],
     "factions": [
-      "Alba",
-      "Colorata",
-      "Processors"
+      "citizens",
+      "Eighty-Six",
+      "Legion"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "officers",
+      "handlers",
+      "pilots"
     ],
     "everyday_life": [
-      "Copy real names",
-      "Portion stew",
-      "Plant memorial flowers",
-      "Remember a friend's voice",
-      "Inventory painted crate",
-      "Sketch name board",
-      "Run errands between Records floor and Mess room"
+      "Capital citizens dance at a festival.",
+      "Pilots cook in barracks.",
+      "A kid plays guitar in a hangar.",
+      "Handlers sip coffee before missions.",
+      "Pilots paint emblems.",
+      "Fields bloom in summer.",
+      "A pilot carves names into metal."
     ],
     "environments": [
       {
-        "id": "records_floor",
-        "name": "Records floor",
-        "kind": "interior",
-        "floor": "carpet",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "cool",
-        "visual_brief": "Records floor — empty ledger against straight office grids, white accents.",
-        "architecture": "straight office grids",
-        "lighting": "flat panels",
-        "key_objects": [
-          "empty ledger",
-          "swivel chair"
-        ],
-        "landmark_hint": "empty ledger framed by straight office grids"
-      },
-      {
-        "id": "mess_room",
-        "name": "Mess room",
+        "id": "barracks",
+        "name": "Barracks",
         "kind": "interior",
         "floor": "wood",
-        "walls": "cream",
-        "backdrop": "houses",
-        "mood": "warm",
-        "visual_brief": "Mess room — ladle stand against narrow alcoves, blue accents.",
-        "architecture": "narrow alcoves",
-        "lighting": "lamp pools",
-        "key_objects": [
-          "ladle stand",
-          "folding stool"
-        ],
-        "landmark_hint": "ladle stand framed by narrow alcoves"
-      },
-      {
-        "id": "memorial_strip",
-        "name": "Memorial strip",
-        "kind": "exterior",
-        "floor": "grass",
         "walls": "brown",
-        "backdrop": "hills",
+        "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Memorial strip — flower bed against low terraces, gold accents.",
-        "architecture": "low terraces",
-        "lighting": "honey rim",
+        "visual_brief": "Shabby front-line barracks where the squad lives",
+        "architecture": "Bunks, a long table, a radio",
+        "lighting": "Warm lamp light",
         "key_objects": [
-          "flower bed",
-          "stile"
+          "bunk",
+          "table",
+          "radio"
         ],
-        "landmark_hint": "flower bed framed by low terraces"
+        "landmark_hint": "a radio"
       },
       {
-        "id": "listening_room",
-        "name": "Listening room",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "cool",
-        "visual_brief": "Listening room — voice panel against glazed dividers, green accents.",
-        "architecture": "glazed dividers",
-        "lighting": "diffuse strips",
-        "key_objects": [
-          "voice panel",
-          "rolling stool"
-        ],
-        "landmark_hint": "voice panel framed by glazed dividers"
-      },
-      {
-        "id": "supply_porch",
-        "name": "Supply porch",
-        "kind": "exterior",
-        "floor": "concrete",
-        "walls": "white",
-        "backdrop": "yard",
-        "mood": "cool",
-        "visual_brief": "Supply porch — painted crate against prefab work bays, white accents.",
-        "architecture": "prefab work bays",
-        "lighting": "sloping daylight",
-        "key_objects": [
-          "painted crate",
-          "service cart"
-        ],
-        "landmark_hint": "painted crate framed by prefab work bays"
-      },
-      {
-        "id": "old_schoolyard",
-        "name": "Old schoolyard",
+        "id": "field",
+        "name": "Battlefield Field",
         "kind": "exterior",
         "floor": "grass",
         "walls": "green",
-        "backdrop": "trees",
-        "mood": "pastel",
-        "visual_brief": "Old schoolyard — name board against garden terraces, blue accents.",
-        "architecture": "garden terraces",
-        "lighting": "leaf dapple",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Flower field where the war is fought",
+        "architecture": "Rolling hills, wrecked tanks, wildflowers",
+        "lighting": "Golden late-afternoon sun",
         "key_objects": [
-          "name board",
-          "garden bench"
+          "tank",
+          "flower",
+          "ruin"
         ],
-        "landmark_hint": "name board framed by garden terraces"
+        "landmark_hint": "a tank wreck"
+      },
+      {
+        "id": "capital",
+        "name": "Republic Capital",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Shiny capital city that pretends there is no war",
+        "architecture": "Columns, fountains, flags",
+        "lighting": "Bright pleasant daylight",
+        "key_objects": [
+          "fountain",
+          "flag",
+          "lamp"
+        ],
+        "landmark_hint": "a flag"
+      },
+      {
+        "id": "control",
+        "name": "Handler Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Handler's room in the capital",
+        "architecture": "Desk, headset, a wall screen",
+        "lighting": "Cold screen glow",
+        "key_objects": [
+          "desk",
+          "screen",
+          "headset"
+        ],
+        "landmark_hint": "a screen"
+      },
+      {
+        "id": "ruins",
+        "name": "Ruined Town",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Bombed-out town near the front",
+        "architecture": "Rubble, a broken church, burnt cars",
+        "lighting": "Gray overcast light",
+        "key_objects": [
+          "rubble",
+          "church",
+          "car"
+        ],
+        "landmark_hint": "a church"
+      },
+      {
+        "id": "hangar",
+        "name": "Hangar",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Tank hangar where mechanics patch the squad's machines",
+        "architecture": "Bays, tool racks, a crane",
+        "lighting": "Cold work lights",
+        "key_objects": [
+          "tank",
+          "tools",
+          "crane"
+        ],
+        "landmark_hint": "a tank"
+      },
+      {
+        "id": "forest",
+        "name": "Forest Edge",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Dark forest edge where the enemy waits",
+        "architecture": "Pines, a broken fence, rocks",
+        "lighting": "Misty dim light",
+        "key_objects": [
+          "tree",
+          "rock",
+          "fence"
+        ],
+        "landmark_hint": "a fence"
       }
     ]
   },
   "tone": {
-    "vibe": "Pastoral grief and official silence",
-    "stakes": "A friend is missing from an official record",
-    "humor": "A harmless mix-up involving ladle stand",
-    "pacing": "Quick demonstrations, a held reaction at Supply porch, then quiet proof.",
+    "vibe": "Somber, beautiful war drama.",
+    "stakes": "Squad survival and dignity.",
+    "humor": "Small barracks moments.",
+    "pacing": "Quiet, battle, grief.",
     "themes": [
-      "duty",
-      "trust",
-      "Clerical work"
+      "dignity",
+      "memory",
+      "prejudice"
     ]
   },
   "story_shapes": [
     {
       "id": "protector_secret",
-      "fit": "A friend is missing from an official record",
-      "world_hook": "In my district, official reports say nobody lives here."
+      "fit": "A handler secretly helps pilots.",
+      "world_hook": "In this city, the war is fought by drones, or so they say."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A rookie's hidden sense.",
+      "world_hook": "In this city, the kids on the front don't count as people."
     },
     {
       "id": "rival_to_ally",
-      "fit": "Ask who prepared each bowl",
-      "world_hook": "In this kitchen, two cooks count different numbers."
-    },
-    {
-      "id": "mentor_debt",
-      "fit": "Recall a shared greeting",
-      "world_hook": "At our depot, the oldest clerk keeps a second list."
+      "fit": "Handler and pilot.",
+      "world_hook": "In this city, handlers never see the faces of their pilots."
     }
   ],
   "threats": [
     {
-      "id": "erased_names",
-      "kind": "Erased names",
-      "signature": "Erased names at Memorial strip — flower bed in foreground.",
-      "beats_normal_powers_by": "A report counts machines only",
-      "counter_hint": "Compare signed drawings"
+      "id": "shepherd_t",
+      "kind": "shepherd drone",
+      "signature": "A commander drone leads the enemy with human cunning.",
+      "beats_normal_powers_by": "It predicts the squad's tactics.",
+      "counter_hint": "A pilot who hears it and knows where it hides."
     },
     {
-      "id": "empty_chairs",
-      "kind": "Empty chairs",
-      "signature": "Empty chairs at Listening room — voice panel in foreground.",
-      "beats_normal_powers_by": "The roster no longer matches",
-      "counter_hint": "Ask who prepared each bowl"
+      "id": "artillery_t",
+      "kind": "artillery barrage",
+      "signature": "Shells fall on the squad from miles away.",
+      "beats_normal_powers_by": "No cover lasts long enough.",
+      "counter_hint": "A sniper who takes out the spotter."
     },
     {
-      "id": "wilted_garden",
-      "kind": "Wilted garden",
-      "signature": "Wilted garden at Supply porch — painted crate in foreground.",
-      "beats_normal_powers_by": "Nobody can visit",
-      "counter_hint": "Press a flower in a notebook"
+      "id": "swarm",
+      "kind": "drone swarm",
+      "signature": "Hundreds of enemy drones push across the field.",
+      "beats_normal_powers_by": "The squad is outnumbered fifty to one.",
+      "counter_hint": "A handler's plan that splits the swarm."
     },
     {
-      "id": "silence",
-      "kind": "Silence",
-      "signature": "Silence at Old schoolyard — name board in foreground.",
-      "beats_normal_powers_by": "A familiar voice is missing",
-      "counter_hint": "Recall a shared greeting"
+      "id": "republic",
+      "kind": "suicide order",
+      "signature": "The capital sends the squad on a mission meant to kill them.",
+      "beats_normal_powers_by": "Orders can't be fought with guns.",
+      "counter_hint": "Choosing to defy the order together."
+    },
+    {
+      "id": "supply",
+      "kind": "supply shortage",
+      "signature": "Ammo and parts stop arriving.",
+      "beats_normal_powers_by": "Tanks run empty in the middle of battle.",
+      "counter_hint": "Scavenging wrecks after every fight."
     }
   ],
   "guardrails": {
     "never_break": [
-      "The Republic recognizes eighty-five districts",
-      "The Eighty-Six are excluded",
-      "The Republic promotes a false casualty narrative",
-      "Processors are people",
-      "Handlers work remotely",
-      "No privileged handler paired with a listener of the dead"
+      "No magic.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon call signs.",
+      "No real nations."
     ],
     "canon_characters": [
-      "Shinei Nouzen",
       "Shin",
-      "Vladilena Milizé",
+      "Shinei Nouzen",
       "Lena",
-      "Raiden Shuga",
+      "Vladilena Milize",
       "Raiden",
-      "Anju Emma",
-      "Anju",
-      "Theoto Rikka",
       "Theo",
-      "Kurena Kukumila",
       "Kurena",
-      "Kaie Taniya",
-      "Daiya Irma",
+      "Anju",
+      "Frederica",
+      "Kaie",
+      "Daiya",
+      "Fido",
       "Annette",
-      "Frederica"
+      "Grethe",
+      "Ernst",
+      "Rei"
     ],
     "signature_moves": [
       "Undertaker",
-      "Werewolf",
-      "Laughing Fox",
-      "Snow Witch",
-      "Gunslinger",
-      "Spearhead Squadron"
+      "Bloody Reina",
+      "Spearhead",
+      "Juggernaut tank",
+      "Reginleif",
+      "Para-RAID"
     ],
     "signature_combos": [
-      "No privileged handler paired with a listener of the dead",
-      "Do not combine Undertaker with Werewolf"
+      "A headless-reaper squad leader who hears the dead",
+      "A silver-haired handler queen"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid federacy arcs.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore.",
+      "No real nations."
     ]
   }
 }

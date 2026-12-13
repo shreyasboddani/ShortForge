@@ -8,9 +8,9 @@
     "shonen"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Undead Unluck · publisher or series page",
@@ -20,596 +20,705 @@
     }
   ],
   "power_system": {
-    "name": "Negation of rules",
+    "name": "Negators: abilities that deny a law of reality",
     "system_kind": "supernatural",
-    "source": "Negators negate a specific rule",
-    "acquisition": "Abilities can manifest unexpectedly",
-    "visible_signature": "Rigid fabric",
+    "source": "A Negator's ability negates one rule of the world, like dying or getting hurt, and it often began with a tragedy.",
+    "acquisition": "An ability awakens suddenly, often harming the person or those around them before they understand it.",
+    "awakening_age": null,
+    "visible_signature": "When a negation fires, reality warps: a crack, a glitch, a flash of the negated word.",
     "categories": [
       {
-        "id": "self_targeting",
-        "name": "Self targeting",
-        "description": "Rule applies to user",
-        "everyday_use": "My uniform never creases on me.",
-        "visual": "Rigid fabric",
-        "color": "orange",
-        "combat_use": "Pass the jacket separately"
-      },
-      {
-        "id": "external_targeting",
-        "name": "External targeting",
-        "description": "Effect on others",
-        "everyday_use": "I keep our chalk from fading.",
-        "visual": "Persistent writing",
+        "id": "self",
+        "name": "Self-negation",
+        "description": "A negation that rewrites something about the user's own body.",
+        "everyday_use": "A man who cannot die still gets bored waiting in line at the bank.",
+        "combat_use": "Recovering from any wound, turning flesh into a weapon.",
+        "visual": "Healing tissue pulling back together.",
         "color": "white",
-        "combat_use": "Use fresh paper"
+        "counters": [
+          "touch"
+        ]
       },
       {
-        "id": "compulsory_activation",
-        "name": "Compulsory activation",
-        "description": "Triggers automatically",
-        "everyday_use": "My reflection disappears whenever I smile.",
-        "visual": "Blank mirror",
+        "id": "touch",
+        "name": "Touch-trigger",
+        "description": "A negation that triggers when the user touches someone.",
+        "everyday_use": "A girl wears gloves to every handshake to keep people safe.",
+        "combat_use": "Unleashing disaster through one touch.",
+        "visual": "A spark jumping from fingertip to target.",
         "color": "yellow",
-        "combat_use": "Use a second observer"
+        "counters": [
+          "word"
+        ]
       },
       {
-        "id": "voluntary_activation",
-        "name": "Voluntary activation",
-        "description": "Chosen within limits",
-        "everyday_use": "I stop a flag from curling.",
-        "visual": "Flat bright panel",
-        "color": "pink",
-        "combat_use": "Read the clouds"
+        "id": "word",
+        "name": "Word negation",
+        "description": "A negation that changes what spoken words mean or do.",
+        "everyday_use": "A boy who can't lie no matter how hard he tries.",
+        "combat_use": "Forcing truths or turning words into weapons.",
+        "visual": "Glowing letters hanging in the air.",
+        "color": "violet",
+        "counters": [
+          "self"
+        ]
+      },
+      {
+        "id": "motion",
+        "name": "Motion negation",
+        "description": "A negation that stops movement or speed.",
+        "everyday_use": "A clerk freezes a falling vase mid-air.",
+        "combat_use": "Halting enemies or speeding up allies.",
+        "visual": "Streaks of frozen motion lines.",
+        "color": "cyan",
+        "counters": [
+          "touch"
+        ]
+      },
+      {
+        "id": "area",
+        "name": "Area negation",
+        "description": "A negation that affects a zone around the user.",
+        "everyday_use": "A man whose apartment is always strangely silent.",
+        "combat_use": "Rewriting rules inside a circle.",
+        "visual": "A shimmering dome around the user.",
+        "color": "green",
+        "counters": [
+          "motion"
+        ]
+      },
+      {
+        "id": "artifact",
+        "name": "Artifact user",
+        "description": "A fighter who uses relics left by past rule-breaking battles.",
+        "everyday_use": "A collector keeps a strange watch that never runs out of battery.",
+        "combat_use": "Relics that cut, shield or warp time.",
+        "visual": "A relic glowing in a gloved hand.",
+        "color": "gold",
+        "counters": [
+          "area"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "recruit",
-        "label": "Recruit",
-        "order": 0,
-        "meaning": "first briefing"
+        "id": "unaware",
+        "label": "Unaware Negator",
+        "meaning": "Doesn't understand the power.",
+        "order": 0
       },
       {
-        "id": "partner",
-        "label": "Partner",
-        "order": 1,
-        "meaning": "paired missions"
+        "id": "controlled",
+        "label": "Controlled Negator",
+        "meaning": "Can activate on purpose.",
+        "order": 1
       },
       {
-        "id": "coordinator",
-        "label": "Coordinator",
-        "order": 2,
-        "meaning": "assignments"
+        "id": "member",
+        "label": "Organization member",
+        "meaning": "Joined the secret group.",
+        "order": 2
+      },
+      {
+        "id": "round_table",
+        "label": "Round table seat",
+        "meaning": "One of the top members.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Interpretation affects application",
-      "Activation conditions matter",
-      "Self targeting differs from external targeting",
-      "Compulsory negation is not freely optional"
+      "Many negations hurt the user or others.",
+      "An ability has strict trigger conditions.",
+      "Abilities can't be turned off if they're passive.",
+      "Negation affects only its one rule."
     ],
     "combat_logic": [
-      "Pass the jacket separately",
-      "Use fresh paper",
-      "Use a second observer",
-      "Read the clouds"
+      "Learn the opponent's trigger condition.",
+      "Combine two negations.",
+      "Passive negations can be used creatively.",
+      "Rules have loopholes."
     ],
-    "naming_pattern": "Un<negated concept>",
+    "naming_pattern": "Ability names are 'Un' plus a word: 'Unsleep', 'Unheard'. Avoid canon names.",
     "rules": [
       {
-        "id": "law1",
-        "text": "Negators negate a specific rule.",
+        "id": "one_rule",
+        "text": "Each Negator negates one rule of the world.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Abilities can manifest unexpectedly.",
+        "id": "trigger",
+        "text": "Each ability has a specific trigger.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Interpretation affects application.",
+        "id": "cost",
+        "text": "Abilities often bring misfortune or pain.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Activation conditions matter.",
+        "id": "org",
+        "text": "A secret organization hunts and recruits Negators.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "Self targeting differs from external targeting.",
+        "id": "artifact_rule",
+        "text": "Relics are rare and held by the organization.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "Compulsory negation is not freely optional.",
+        "id": "quests",
+        "text": "The world gives tasks that must be completed.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "UMAs embody rules.",
+        "id": "no_two",
+        "text": "Nobody has two negations.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "Quests may impose penalties.",
+        "id": "no_magic",
+        "text": "No spells; only negations and relics.",
         "kind": "hard"
+      },
+      {
+        "id": "secret_world",
+        "text": "Normal people don't know Negators exist.",
+        "kind": "hard"
+      },
+      {
+        "id": "bond",
+        "text": "Negators who team up cover each other's weaknesses.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
         "id": "negator",
         "term": "Negator",
-        "meaning": "rule exception",
-        "usage": "I finally get what they mean by Negator.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "rule",
-        "term": "rule",
-        "meaning": "world property",
-        "usage": "I ask about rule.",
+        "meaning": "Someone who negates a rule.",
+        "usage": "I'm a Negator, I think",
         "canon_proper_noun": false
       },
       {
         "id": "negation",
         "term": "negation",
-        "meaning": "inverted effect",
-        "usage": "We call it negation.",
+        "meaning": "The power.",
+        "usage": "my negation triggered",
         "canon_proper_noun": false
       },
       {
-        "id": "uma",
-        "term": "UMA",
-        "meaning": "embodied rule",
-        "usage": "That’s what they call UMA.",
+        "id": "trigger_t",
+        "term": "trigger",
+        "meaning": "What starts the power.",
+        "usage": "my trigger is skin contact",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "artifact_t",
+        "term": "artifact",
+        "meaning": "A relic with power.",
+        "usage": "the artifact hummed",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "org_t",
+        "term": "the organization",
+        "meaning": "The secret group.",
+        "usage": "the organization found me",
         "canon_proper_noun": false
       },
       {
         "id": "quest",
         "term": "quest",
-        "meaning": "assigned task",
-        "usage": "That’s what they call quest.",
+        "meaning": "Task from the world's rules.",
+        "usage": "a new quest dropped",
         "canon_proper_noun": false
       },
       {
         "id": "penalty",
         "term": "penalty",
-        "meaning": "failed task consequence",
-        "usage": "I finally get what they mean by penalty.",
+        "meaning": "Punishment for failing a quest.",
+        "usage": "the penalty was huge",
         "canon_proper_noun": false
       },
       {
-        "id": "artifact",
-        "term": "Artifact",
-        "meaning": "special object",
-        "usage": "My friend explains Artifact.",
+        "id": "seat",
+        "term": "seat",
+        "meaning": "A position at the round table.",
+        "usage": "she took the fourth seat",
         "canon_proper_noun": false
       },
       {
-        "id": "union",
-        "term": "Union",
-        "meaning": "organization of Negators",
-        "usage": "My friend explains Union.",
+        "id": "misfortune",
+        "term": "misfortune",
+        "meaning": "Bad luck caused by a power.",
+        "usage": "misfortune follows me",
         "canon_proper_noun": false
       },
       {
-        "id": "self_targeting",
-        "term": "Self targeting",
-        "meaning": "Rule applies to user",
-        "usage": "My uniform never creases on me.",
+        "id": "regeneration",
+        "term": "regeneration",
+        "meaning": "Healing.",
+        "usage": "his regeneration is crazy",
         "canon_proper_noun": false
       },
       {
-        "id": "external_targeting",
-        "term": "External targeting",
-        "meaning": "Effect on others",
-        "usage": "I keep our chalk from fading.",
+        "id": "passive",
+        "term": "passive",
+        "meaning": "Always-on ability.",
+        "usage": "my power's passive",
         "canon_proper_noun": false
       },
       {
-        "id": "compulsory_activation",
-        "term": "Compulsory activation",
-        "meaning": "Triggers automatically",
-        "usage": "My reflection disappears whenever I smile.",
+        "id": "active",
+        "term": "active",
+        "meaning": "Chosen ability.",
+        "usage": "active only",
         "canon_proper_noun": false
       },
       {
-        "id": "voluntary_activation",
-        "term": "Voluntary activation",
-        "meaning": "Chosen within limits",
-        "usage": "I stop a flag from curling.",
+        "id": "rule",
+        "term": "rule",
+        "meaning": "A law of the world.",
+        "usage": "the world added a new rule",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "glitch",
+        "term": "glitch",
+        "meaning": "Visual sign of negation.",
+        "usage": "the air glitched",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ufo",
+        "term": "UMA",
+        "meaning": "Strange creature of the world's rules.",
+        "usage": "a UMA attacked",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "round_table_t",
+        "term": "round table",
+        "meaning": "The organization's leaders.",
+        "usage": "the round table voted",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Bold typography",
-    "shading": "crimson shadow planes with sky trim",
-    "lighting": "Edge flashes",
-    "atmosphere": "Chaotic puzzle",
+    "linework": "Dynamic, chaotic lines.",
+    "shading": "Strong contrast, glitch effects.",
+    "lighting": "City night neon, explosive flashes.",
+    "atmosphere": "Modern cities with hidden chaos.",
     "palette": [
-      "crimson",
-      "pearl",
-      "black",
-      "sky"
+      "glitch violet",
+      "city gray",
+      "flash yellow",
+      "red danger"
     ],
     "composition": [
-      "insert view at Rule Room",
-      "shoulder view at Arrival Lounge",
-      "follow view at Archive",
-      "overhead view at Wind Lane"
+      "character mid-leap",
+      "glitchy close-up",
+      "giant monster silhouette"
     ],
     "vfx_language": [
-      "Rigid fabric",
-      "Persistent writing",
-      "Blank mirror",
-      "Flat bright panel"
+      "reality cracks",
+      "words appearing in air",
+      "glitching outlines"
     ],
     "signature_shapes": [
-      "blackboard",
-      "mirror wall",
-      "awning"
+      "gloves",
+      "round table",
+      "cracked sky"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Negation of rules status",
+    "mark_meaning": "A Negator's aura shows their negation type; it glitches when active.",
     "hero_power_colors": [
-      "orange",
       "white",
       "yellow",
-      "pink"
+      "violet",
+      "cyan",
+      "green"
     ],
     "crowd_color": "gold",
-    "threat_color": "cyan",
-    "cast_style": "beam",
-    "power_style": "flare",
-    "camera_bias": [
-      "insert",
-      "shoulder",
-      "follow",
-      "overhead"
-    ],
-    "floors": [
-      "stone",
-      "tile",
-      "street"
-    ],
-    "walls": [
-      "brown",
-      "cream",
-      "teal",
-      "white",
-      "gray"
+    "threat_color": "red",
+    "moods": [
+      "neon",
+      "gloomy",
+      "cool"
     ],
     "backdrops": [
-      "walls",
       "city",
-      "plaza",
-      "harbor",
-      "yard"
-    ],
-    "moods": [
-      "cool",
-      "pastel",
-      "warm",
       "neon",
-      "gloomy"
+      "alley",
+      "ruins"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "tile"
+    ],
+    "walls": [
+      "gray",
+      "black",
+      "purple",
+      "white"
+    ],
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "insert",
+      "follow"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "crimson glass visor",
-      "pearl cuffed pants",
-      "black double vest",
-      "sky high scarf"
+      "gloved girl with a hat",
+      "wild boy grinning",
+      "suited organization agent"
     ],
     "wardrobe": [
       {
-        "id": "observer",
-        "who": "observer",
-        "description": "crimson glass visor",
+        "id": "casual",
+        "who": "Negators",
+        "description": "Hoodie, cap, gloves.",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
-        "id": "runner",
-        "who": "runner",
-        "description": "pearl cuffed pants",
+        "id": "agent",
+        "who": "Agents",
+        "description": "Suit and badge.",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
-        "id": "clerk",
-        "who": "clerk",
-        "description": "black double vest",
-        "renderer_outfit": "hoodie",
-        "target_outfit": ""
+        "id": "combat",
+        "who": "Fighters",
+        "description": "Tactical vest.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
       },
       {
-        "id": "partner",
-        "who": "partner",
-        "description": "sky high scarf",
-        "renderer_outfit": "overalls",
+        "id": "civilian",
+        "who": "Civilians",
+        "description": "Normal clothes.",
+        "renderer_outfit": "striped",
         "target_outfit": ""
       }
     ],
     "hair_face": [
-      "Rounded nose and dark lips",
-      "Cloud of brown curls",
-      "Cropped temple curls"
+      "wild grins",
+      "nervous glances",
+      "calm masks"
     ],
     "gear": [
       {
-        "id": "chalk",
-        "name": "chalk",
-        "looks_like": "crimson chalk with a pearl edge",
-        "sculpt_hint": "Shape the chalk silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "gloves",
+        "name": "gloves",
+        "looks_like": "thick gloves",
+        "sculpt_hint": "two mitt shapes"
       },
       {
-        "id": "pass",
-        "name": "pass",
-        "looks_like": "pearl pass with a black edge",
-        "sculpt_hint": "Shape the pass silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "relic",
+        "name": "relic",
+        "looks_like": "a strange metal object",
+        "sculpt_hint": "cylinder, rings, sphere"
       },
       {
-        "id": "folder",
-        "name": "folder",
-        "looks_like": "black folder with a sky edge",
-        "sculpt_hint": "Shape the folder silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "card",
+        "name": "member card",
+        "looks_like": "an ID card",
+        "sculpt_hint": "thin box"
       }
     ],
+    "species_traits": [],
+    "faction_marks": [
+      "organization badge",
+      "seat number"
+    ],
     "oc_rules": [
-      "Keep the observer distinct from Andy",
-      "Give the runner a unique profile",
-      "Borrow the black from Archive for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No girl whose touch causes bad luck.",
+      "No immortal man who wants to die.",
+      "OC negations are new.",
+      "OC orgs are invented."
     ]
   },
   "world": {
     "regions": [
-      "Japan",
-      "New York",
-      "Brazil"
+      "cities",
+      "secret base",
+      "strange zones"
     ],
     "institutions": [
-      "Union",
-      "Roundtable",
-      "Research team"
+      "the organization",
+      "police",
+      "hospitals"
     ],
     "factions": [
-      "observer",
-      "runner",
-      "clerk",
-      "partner"
+      "organization",
+      "rogue Negators",
+      "civilians"
     ],
     "hierarchy": [
-      "Recruit",
-      "Partner",
-      "Coordinator"
+      "round table",
+      "members",
+      "recruits",
+      "unaware"
     ],
     "everyday_life": [
-      "My uniform never creases on me.",
-      "I keep our chalk from fading.",
-      "My reflection disappears whenever I smile.",
-      "I stop a flag from curling.",
-      "A observer returns the chalk to Rule Room.",
-      "A runner returns the pass to Arrival Lounge.",
-      "A clerk returns the folder to Archive."
+      "A girl wears gloves to keep from touching anyone.",
+      "A boy who can't get hurt does stunts for tips.",
+      "A café plays weird radio rumors.",
+      "Commuters gossip about strange events.",
+      "Kids dare each other to touch strangers.",
+      "An old man sells odd relics at a flea market.",
+      "Police shrug at unexplained accidents."
     ],
     "environments": [
       {
-        "id": "rule_room",
-        "name": "Rule Room",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "brown",
-        "backdrop": "walls",
-        "mood": "cool",
-        "visual_brief": "Chalk beside the blackboard, crimson against pearl",
-        "architecture": "sunken alcoves",
-        "lighting": "Edge flashes across the blackboard",
-        "key_objects": [
-          "chalk",
-          "blackboard"
-        ],
-        "landmark_hint": "Stagger blackboard against the sunken alcoves"
-      },
-      {
-        "id": "arrival_lounge",
-        "name": "Arrival Lounge",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "cream",
-        "backdrop": "city",
-        "mood": "pastel",
-        "visual_brief": "Pass beside the armchair, pearl against black",
-        "architecture": "paneled loft",
-        "lighting": "Edge flashes across the armchair",
-        "key_objects": [
-          "pass",
-          "armchair"
-        ],
-        "landmark_hint": "Cluster armchair against the paneled loft"
-      },
-      {
-        "id": "archive",
-        "name": "Archive",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "teal",
-        "backdrop": "walls",
-        "mood": "warm",
-        "visual_brief": "Folder beside the mirror wall, black against sky",
-        "architecture": "vaulted aisles",
-        "lighting": "Edge flashes across the mirror wall",
-        "key_objects": [
-          "folder",
-          "mirror wall"
-        ],
-        "landmark_hint": "Cluster mirror wall against the vaulted aisles"
-      },
-      {
-        "id": "wind_lane",
-        "name": "Wind Lane",
-        "kind": "exterior",
-        "floor": "stone",
-        "walls": "white",
-        "backdrop": "plaza",
-        "mood": "neon",
-        "visual_brief": "Flag beside the display pole, sky against crimson",
-        "architecture": "open-sided stairs",
-        "lighting": "Edge flashes across the display pole",
-        "key_objects": [
-          "flag",
-          "display pole"
-        ],
-        "landmark_hint": "Cluster display pole against the open-sided stairs"
-      },
-      {
-        "id": "port_queue",
-        "name": "Port Queue",
-        "kind": "exterior",
-        "floor": "stone",
-        "walls": "gray",
-        "backdrop": "harbor",
-        "mood": "cool",
-        "visual_brief": "Case beside the awning, crimson against pearl",
-        "architecture": "stepped awnings",
-        "lighting": "Edge flashes across the awning",
-        "key_objects": [
-          "case",
-          "awning"
-        ],
-        "landmark_hint": "Stagger awning against the stepped awnings"
-      },
-      {
-        "id": "rain_test",
-        "name": "Rain Test",
+        "id": "city",
+        "name": "Night City",
         "kind": "exterior",
         "floor": "street",
-        "walls": "teal",
-        "backdrop": "yard",
-        "mood": "gloomy",
-        "visual_brief": "Hat beside the rotating door, pearl against black",
-        "architecture": "open-sided canopy",
-        "lighting": "Edge flashes across the rotating door",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "City at night where strange rule-creatures appear",
+        "architecture": "Skyscrapers, crosswalks, flashing billboards",
+        "lighting": "Neon signs and car headlights",
         "key_objects": [
-          "hat",
-          "rotating door"
+          "sign",
+          "car",
+          "pole"
         ],
-        "landmark_hint": "Offset rotating door against the open-sided canopy"
+        "landmark_hint": "a billboard"
+      },
+      {
+        "id": "base",
+        "name": "Secret Base",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Hidden headquarters of a secret organization",
+        "architecture": "Round meeting table, screens, a vault",
+        "lighting": "Cool blue overhead light",
+        "key_objects": [
+          "table",
+          "chair",
+          "screen"
+        ],
+        "landmark_hint": "a round table"
+      },
+      {
+        "id": "alley",
+        "name": "Alley",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "black",
+        "backdrop": "alley",
+        "mood": "gloomy",
+        "visual_brief": "Back alley where an ability user is cornered",
+        "architecture": "Fire escapes, trash bins, graffiti",
+        "lighting": "A single flickering lamp",
+        "key_objects": [
+          "dumpster",
+          "pipe",
+          "door"
+        ],
+        "landmark_hint": "a pipe"
+      },
+      {
+        "id": "bridge",
+        "name": "River Bridge",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "blue",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "River bridge where a fight spills into the water",
+        "architecture": "Steel arches, railings, the river below",
+        "lighting": "Sunset glare on the water",
+        "key_objects": [
+          "rail",
+          "lamp",
+          "car"
+        ],
+        "landmark_hint": "steel arch"
+      },
+      {
+        "id": "cafe",
+        "name": "Café",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Small café where two misfits plan their next mission",
+        "architecture": "Counter, booth seats, menu board",
+        "lighting": "Warm cozy light",
+        "key_objects": [
+          "counter",
+          "cup",
+          "table"
+        ],
+        "landmark_hint": "a coffee machine"
+      },
+      {
+        "id": "ruins",
+        "name": "Glitched Ruins",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "purple",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Ruins glitching after a rule was broken",
+        "architecture": "Buildings half-erased, floating debris",
+        "lighting": "Strange flickering light",
+        "key_objects": [
+          "rubble",
+          "sign",
+          "car"
+        ],
+        "landmark_hint": "a twisted sign"
+      },
+      {
+        "id": "hospital",
+        "name": "Hospital Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Hospital room where a patient recovers too fast",
+        "architecture": "Bed, monitors, curtains",
+        "lighting": "Pale morning light",
+        "key_objects": [
+          "bed",
+          "window",
+          "monitor"
+        ],
+        "landmark_hint": "a heart monitor"
       }
     ]
   },
   "tone": {
-    "vibe": "Chaotic puzzle",
-    "stakes": "Escape a cruel condition",
-    "humor": "A useless uniform perk",
-    "pacing": "Quick first tests and a long decision",
+    "vibe": "Chaotic, funny, sincere battle romance.",
+    "stakes": "Surviving rules and saving friends.",
+    "humor": "Absurd dialogue.",
+    "pacing": "Explosive.",
     "themes": [
-      "Escape a cruel condition",
-      "Chaotic puzzle",
-      "Trust between observer and runner"
+      "finding purpose",
+      "living with curses",
+      "partnership"
     ]
   },
   "story_shapes": [
     {
       "id": "underdog_reveal",
-      "fit": "folding doorway tests whether the observer can pass the jacket separately",
-      "world_hook": "In our crew, each power cancels one rule, even when we wish it wouldn't."
+      "fit": "A useless negation saves the day.",
+      "world_hook": "In this town, some people can't do one normal thing, ever."
     },
     {
-      "id": "mentor_debt",
-      "fit": "chalk storm tests whether the runner can use fresh paper",
-      "world_hook": "I keep our chalk from fading."
+      "id": "forbidden_power",
+      "fit": "A Negator who must never touch anyone.",
+      "world_hook": "In this town, if you touch the girl with the gloves, something terrible happens."
     },
     {
       "id": "rival_to_ally",
-      "fit": "mirror quest tests whether the clerk can use a second observer",
-      "world_hook": "My reflection disappears whenever I smile."
-    },
-    {
-      "id": "protector_secret",
-      "fit": "weather UMA tests whether the partner can read the clouds",
-      "world_hook": "I stop a flag from curling."
+      "fit": "Two Negators must combine.",
+      "world_hook": "In this town, the organization pairs Negators who hate each other."
     }
   ],
   "threats": [
     {
-      "id": "folding_doorway",
-      "kind": "folding doorway",
-      "signature": "Flat surfaces bend",
-      "beats_normal_powers_by": "Flat surfaces bend, my collar jams",
-      "counter_hint": "Pass the jacket separately"
+      "id": "uma",
+      "kind": "rule creature",
+      "signature": "A creature appears and changes one rule of the world.",
+      "beats_normal_powers_by": "Normal powers break when the rules change.",
+      "counter_hint": "Finding the creature's weakness and negating it back."
     },
     {
-      "id": "chalk_storm",
-      "kind": "chalk storm",
-      "signature": "Signs overlap",
-      "beats_normal_powers_by": "Signs overlap, the board fills",
-      "counter_hint": "Use fresh paper"
+      "id": "rogue",
+      "kind": "rogue negator",
+      "signature": "An ability user who uses their power to hurt others.",
+      "beats_normal_powers_by": "Their power ignores normal defenses.",
+      "counter_hint": "Combining two negations that cancel theirs."
     },
     {
-      "id": "mirror_quest",
-      "kind": "mirror quest",
-      "signature": "Glass expects a grin",
-      "beats_normal_powers_by": "Glass expects a grin, the image vanishes",
-      "counter_hint": "Use a second observer"
+      "id": "penalty_t",
+      "kind": "quest penalty",
+      "signature": "Failing a mission adds a new curse to the world.",
+      "beats_normal_powers_by": "No fight can undo a lost quest.",
+      "counter_hint": "Completing the quest by any means."
     },
     {
-      "id": "weather_uma",
-      "kind": "weather UMA",
-      "signature": "Flags snap back",
-      "beats_normal_powers_by": "Flags snap back, wind changes rapidly",
-      "counter_hint": "Read the clouds"
+      "id": "agent",
+      "kind": "hunter agent",
+      "signature": "A trained agent tracks down ability users.",
+      "beats_normal_powers_by": "They know every trick and weakness.",
+      "counter_hint": "Unpredictable bad luck that ruins their plan."
+    },
+    {
+      "id": "misfortune_t",
+      "kind": "chain of bad luck",
+      "signature": "Accidents pile up around the cursed girl.",
+      "beats_normal_powers_by": "Nothing can be planned around disaster.",
+      "counter_hint": "A partner who can't be hurt by the bad luck."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Interpretation affects application",
-      "Activation conditions matter",
-      "Self targeting differs from external targeting",
-      "Compulsory negation is not freely optional",
-      "UMAs embody rules",
-      "Quests may impose penalties"
+      "One negation per person.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon ability names.",
+      "Negations have costs."
     ],
     "canon_characters": [
       "Andy",
       "Fuuko",
-      "Izumo",
-      "Shen",
-      "Mui",
+      "Fuuko Izumo",
       "Juiz",
-      "Billy",
-      "Rip Tristan",
+      "Shen",
       "Tatiana",
-      "Chikara",
-      "Gina Chamber",
-      "Nico Vorgeil",
+      "Billy",
       "Victor",
-      "Latla"
+      "Latla",
+      "Ichico",
+      "Chikara",
+      "Mui",
+      "Sean",
+      "Ruin of Unrest",
+      "Andy Undead",
+      "Fuuko Unluck"
     ],
     "signature_moves": [
-      "Undead",
       "Unluck",
+      "Undead",
+      "Unchange",
       "Untruth",
-      "Unfair",
-      "Unmove",
-      "Untouchable",
-      "Unchange"
+      "Unrepair",
+      "Unjustice",
+      "Unmove"
     ],
     "signature_combos": [
-      "Immortal seeking fatal luck",
-      "Touch causes misfortune based on affection"
+      "An immortal man and a girl whose touch causes bad luck",
+      "A round table organization of negators"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid loop reveals.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No gore.",
+      "No suicide content."
     ]
   }
 }

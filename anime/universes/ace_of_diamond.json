@@ -486,9 +486,9 @@
         "walls": "green",
         "backdrop": "schoolyard",
         "mood": "warm",
-        "visual_brief": "Dusty field with nets and a pitching machine",
-        "architecture": "Backstop, dugout",
-        "lighting": "Noon sun",
+        "visual_brief": "Main practice diamond where dozens of players drill at once",
+        "architecture": "Dirt infield, nets, a scoreboard and bench",
+        "lighting": "Hot afternoon sun turning to orange dusk",
         "key_objects": [
           "pitching_machine",
           "backstop",
@@ -504,9 +504,9 @@
         "walls": "white",
         "backdrop": "trees",
         "mood": "pastel",
-        "visual_brief": "Two mounds side by side",
-        "architecture": "Fence, tin roof",
-        "lighting": "Evening",
+        "visual_brief": "Bullpen where pitchers throw to catchers one after another",
+        "architecture": "Pitching mounds side by side, a fence, a bench",
+        "lighting": "Bright flat daylight",
         "key_objects": [
           "mound",
           "mitt",
@@ -522,9 +522,9 @@
         "walls": "cream",
         "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Tiny room with bunk beds and bats",
-        "architecture": "Bunk beds",
-        "lighting": "Desk lamp",
+        "visual_brief": "Team dorm full of homesick first-years",
+        "architecture": "Bunk rooms, a shared hall, shoe racks",
+        "lighting": "Warm lamplight after practice",
         "key_objects": [
           "bunk",
           "bat",
@@ -540,9 +540,9 @@
         "walls": "navy",
         "backdrop": "city",
         "mood": "neon",
-        "visual_brief": "Night game with a packed stand",
-        "architecture": "Light towers",
-        "lighting": "Floodlights",
+        "visual_brief": "Prefectural stadium packed for a tournament game",
+        "architecture": "Stands, a brass band section, a scoreboard",
+        "lighting": "Blazing summer sun",
         "key_objects": [
           "scoreboard",
           "dugout",
@@ -558,9 +558,9 @@
         "walls": "wood",
         "backdrop": "hills",
         "mood": "pastel",
-        "visual_brief": "Rice fields and a tiny ballfield",
-        "architecture": "Farmhouses",
-        "lighting": "Dusk",
+        "visual_brief": "Country village where the pitcher grew up",
+        "architecture": "Rice fields, a dirt field, a bus stop",
+        "lighting": "Gentle golden evening light",
         "key_objects": [
           "tire_swing",
           "fence",
@@ -576,9 +576,9 @@
         "walls": "gray",
         "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Netted cages with machines",
-        "architecture": "Nets, steel frame",
-        "lighting": "Tubes",
+        "visual_brief": "Batting cage where sluggers swing late into the night",
+        "architecture": "Nets, a pitching machine, a bucket of balls",
+        "lighting": "Buzzing overhead floodlights",
         "key_objects": [
           "net",
           "machine",
@@ -594,9 +594,9 @@
         "walls": "blue",
         "backdrop": "none",
         "mood": "gloomy",
-        "visual_brief": "Silent ride after a loss",
-        "architecture": "Seats",
-        "lighting": "Dusk",
+        "visual_brief": "Team bus on the way to a big game",
+        "architecture": "Rows of seats, luggage racks, windows",
+        "lighting": "Morning light through the windows",
         "key_objects": [
           "seat",
           "bag",
@@ -638,37 +638,37 @@
     {
       "id": "slugger_t",
       "kind": "monster slugger",
-      "signature": "Hits anything over the fence.",
-      "beats_normal_powers_by": "Fastballs get crushed.",
-      "counter_hint": "A pitch with late movement."
+      "signature": "A cleanup hitter who sends anything over the plate into the stands.",
+      "beats_normal_powers_by": "Fastballs only feed his power.",
+      "counter_hint": "A moving ball that breaks late into his hands."
     },
     {
       "id": "ace_t",
       "kind": "rival ace",
-      "signature": "A perfect game into the ninth.",
-      "beats_normal_powers_by": "Hitters can't touch him.",
-      "counter_hint": "Bunts and patience."
+      "signature": "A rival pitcher whose fastball silences the whole lineup.",
+      "beats_normal_powers_by": "The team can't score a single run.",
+      "counter_hint": "Small hits, bunts and steals to manufacture one run."
     },
     {
       "id": "yips",
-      "kind": "yips",
-      "signature": "Can't throw straight.",
-      "beats_normal_powers_by": "Skill vanishes.",
-      "counter_hint": "A catcher's trust."
+      "kind": "pitching yips",
+      "signature": "A pitcher suddenly can't throw strikes after hitting a batter.",
+      "beats_normal_powers_by": "Fear takes over his arm.",
+      "counter_hint": "A catcher who calls for trust over safety."
     },
     {
       "id": "heat",
       "kind": "heat and pitch count",
-      "signature": "Arm dies in the eighth.",
-      "beats_normal_powers_by": "The ace is spent.",
-      "counter_hint": "A reliever's one pitch."
+      "signature": "The ace is tiring in the late innings of a summer game.",
+      "beats_normal_powers_by": "His fastball loses speed with every pitch.",
+      "counter_hint": "A relief pitcher ready in the bullpen."
     },
     {
       "id": "error",
       "kind": "costly error",
-      "signature": "A dropped ball scores two.",
-      "beats_normal_powers_by": "Momentum swings.",
-      "counter_hint": "Calm leadership."
+      "signature": "A dropped ball lets the winning runs score.",
+      "beats_normal_powers_by": "One mistake undoes the whole game.",
+      "counter_hint": "Teammates who back each other up."
     }
   ],
   "guardrails": {

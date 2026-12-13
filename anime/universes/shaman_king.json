@@ -8,9 +8,9 @@
     "shonen"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Shaman King · publisher or series page",
@@ -20,596 +20,708 @@
     }
   ],
   "power_system": {
-    "name": "Spirit partners and furyoku",
+    "name": "Shamans, guardian ghosts and over soul",
     "system_kind": "supernatural",
-    "source": "Shamans communicate with spirits",
-    "acquisition": "Training develops spiritual capacity",
-    "visible_signature": "Twin silhouettes",
+    "source": "Shamans see spirits and partner with a guardian ghost, pouring furyoku into a medium to give the spirit a fighting form.",
+    "acquisition": "Born with spirit sight, then trained to bond with a ghost and shape over soul.",
+    "awakening_age": null,
+    "visible_signature": "A shaman's ghost floats behind them; in battle the ghost merges into an object and becomes a glowing weapon shape.",
     "categories": [
       {
-        "id": "integration",
-        "name": "Integration",
-        "description": "Share a spirit’s skill",
-        "everyday_use": "I dance with a theater ghost.",
-        "visual": "Twin silhouettes",
-        "color": "white",
-        "combat_use": "Let the spirit lead"
+        "id": "warrior_spirit",
+        "name": "Warrior ghost",
+        "description": "A dead fighter whose skills flow through the shaman who carries them.",
+        "everyday_use": "A shy kid suddenly fences perfectly in gym class.",
+        "combat_use": "Sword styles, spear thrusts and old fighting tricks.",
+        "visual": "A ghostly samurai merging into the shaman's body.",
+        "color": "blue",
+        "counters": [
+          "animal_spirit"
+        ]
       },
       {
-        "id": "over_soul",
-        "name": "Over Soul",
-        "description": "Externalize a spirit",
-        "everyday_use": "Our pot glows with a baker’s memory.",
-        "visual": "Amber shell",
-        "color": "pink",
-        "combat_use": "Find a meaningful substitute medium"
-      },
-      {
-        "id": "spirit_sight",
-        "name": "Spirit sight",
-        "description": "Notice unseen visitors",
-        "everyday_use": "I find a lost station ghost.",
-        "visual": "Air ripples",
-        "color": "cyan",
-        "combat_use": "Wait at the empty stall"
-      },
-      {
-        "id": "mediumship",
-        "name": "Mediumship",
-        "description": "Convey a spirit message",
-        "everyday_use": "I finish a grandparent’s song.",
-        "visual": "Floating notes",
+        "id": "animal_spirit",
+        "name": "Animal spirit",
+        "description": "A beast or nature spirit partner that lends its instincts.",
+        "everyday_use": "A kid always finds lost pets because a fox spirit leads him.",
+        "combat_use": "Claws, speed and keen senses in battle.",
+        "visual": "A glowing animal shape wrapping the shaman.",
         "color": "green",
-        "combat_use": "Listen for a forgotten rest"
+        "counters": [
+          "artisan"
+        ]
+      },
+      {
+        "id": "artisan",
+        "name": "Craft spirit",
+        "description": "Spirit of an artist, smith or musician whose craft becomes a weapon.",
+        "everyday_use": "A girl's sketches come to life with an old painter's help.",
+        "combat_use": "Weapons forged mid-fight, musical shockwaves.",
+        "visual": "Brushstrokes or sparks spinning in the air.",
+        "color": "gold",
+        "counters": [
+          "elemental_s"
+        ]
+      },
+      {
+        "id": "elemental_s",
+        "name": "Elemental spirit",
+        "description": "Rare spirits of fire, earth, wind or water.",
+        "everyday_use": "A boy keeps his family's stove lit through winter without fuel.",
+        "combat_use": "Elemental blasts and massive over souls.",
+        "visual": "A huge burning or storming figure.",
+        "color": "red",
+        "counters": [
+          "warrior_spirit"
+        ]
+      },
+      {
+        "id": "shikigami",
+        "name": "Shikigami",
+        "description": "Spirits summoned by onmyoji rituals and paper charms.",
+        "everyday_use": "A girl sends paper birds to deliver notes to classmates.",
+        "combat_use": "Summoning servant spirits to fight or guard.",
+        "visual": "Paper charms folding into glowing beasts.",
+        "color": "white",
+        "counters": [
+          "warrior_spirit"
+        ]
+      },
+      {
+        "id": "healer",
+        "name": "Healing spirit",
+        "description": "Spirits that mend bodies and calm troubled souls.",
+        "everyday_use": "A nurse whose patients always sleep peacefully.",
+        "combat_use": "Healing allies mid-fight, cleansing curses.",
+        "visual": "Soft green light flowing over wounds.",
+        "color": "pink",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "beginner",
-        "label": "Beginner",
-        "order": 0,
-        "meaning": "meets partner"
+        "id": "apprentice",
+        "label": "Apprentice shaman",
+        "meaning": "Can see spirits.",
+        "order": 0
       },
       {
-        "id": "contestant",
-        "label": "Contestant",
-        "order": 1,
-        "meaning": "enters trials"
+        "id": "oversoul",
+        "label": "Over soul user",
+        "meaning": "Can merge spirit into a medium.",
+        "order": 1
       },
       {
-        "id": "finalist",
-        "label": "Finalist",
-        "order": 2,
-        "meaning": "advanced rounds"
+        "id": "fighter",
+        "label": "Tournament fighter",
+        "meaning": "Entered the shaman fight.",
+        "order": 2
+      },
+      {
+        "id": "king",
+        "label": "King candidate",
+        "meaning": "Strong enough to aim for the throne.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "A spirit has its own personality",
-      "An Over Soul needs a medium",
-      "Furyoku sustains manifestations",
-      "Losing an Over Soul costs resources"
+      "Over soul burns furyoku; running out ends the form.",
+      "A medium is needed to hold the spirit.",
+      "If a spirit is destroyed, the bond breaks.",
+      "Weak furyoku means small over souls."
     ],
     "combat_logic": [
-      "Let the spirit lead",
-      "Find a meaningful substitute medium",
-      "Wait at the empty stall",
-      "Listen for a forgotten rest"
+      "Destroy the opponent's over soul to win.",
+      "Bigger furyoku makes stronger forms.",
+      "Partner trust matters more than size.",
+      "Choose the right medium."
     ],
-    "naming_pattern": "Over Soul: <medium image>",
+    "naming_pattern": "Over souls named '<Spirit> <Medium> Form' like 'Crane Umbrella Form'. Never canon names.",
     "rules": [
       {
-        "id": "law1",
-        "text": "Shamans communicate with spirits.",
+        "id": "see_spirits",
+        "text": "Only shamans can see and talk to ghosts.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Training develops spiritual capacity.",
+        "id": "one_partner",
+        "text": "Most shamans bond with one main guardian ghost.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "A spirit has its own personality.",
+        "id": "medium",
+        "text": "Over soul needs a physical medium to hold the spirit.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "An Over Soul needs a medium.",
+        "id": "furyoku",
+        "text": "Furyoku is the shaman's spiritual energy and can run out.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "Furyoku sustains manifestations.",
+        "id": "fight",
+        "text": "A tournament of shamans decides who becomes king.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "Losing an Over Soul costs resources.",
+        "id": "no_raise",
+        "text": "Shamans can't bring the dead back to life.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "The Patch oversee the Shaman Fight.",
+        "id": "ghost_will",
+        "text": "A ghost must agree to partner.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "An ordinary ghost does not grant endless power.",
+        "id": "oracle",
+        "text": "Fight orders come through an oracle device.",
+        "kind": "soft"
+      },
+      {
+        "id": "lose_bond",
+        "text": "If over soul breaks, the shaman is defenseless.",
         "kind": "hard"
+      },
+      {
+        "id": "respect",
+        "text": "Respecting spirits makes bonds stronger.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
         "id": "shaman",
         "term": "shaman",
-        "meaning": "spirit mediator",
-        "usage": "My friend explains shaman.",
+        "meaning": "Someone who links ghosts and the living.",
+        "usage": "I'm a shaman, kind of",
         "canon_proper_noun": false
       },
       {
-        "id": "spirit",
-        "term": "spirit",
-        "meaning": "departed being",
-        "usage": "We call it spirit.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "guardian_ghost",
+        "id": "ghost",
         "term": "guardian ghost",
-        "meaning": "partner",
-        "usage": "I ask about guardian ghost.",
+        "meaning": "A spirit partner.",
+        "usage": "my guardian ghost was a fisherman",
         "canon_proper_noun": false
       },
       {
-        "id": "medium",
-        "term": "medium",
-        "meaning": "physical vessel",
-        "usage": "My friend explains medium.",
+        "id": "oversoul_t",
+        "term": "over soul",
+        "meaning": "Spirit merged into a medium.",
+        "usage": "over soul, now",
         "canon_proper_noun": false
       },
       {
-        "id": "furyoku",
+        "id": "furyoku_t",
         "term": "furyoku",
-        "meaning": "spiritual capacity",
-        "usage": "We call it furyoku.",
+        "meaning": "Spiritual power.",
+        "usage": "my furyoku's empty",
         "canon_proper_noun": false
       },
       {
-        "id": "patch",
-        "term": "Patch",
-        "meaning": "tournament officials",
-        "usage": "I ask about Patch.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "shaman_fight",
-        "term": "Shaman Fight",
-        "meaning": "competition",
-        "usage": "That’s what they call Shaman Fight.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "great_spirit",
-        "term": "Great Spirit",
-        "meaning": "vast collective",
-        "usage": "My friend explains Great Spirit.",
+        "id": "medium_t",
+        "term": "medium",
+        "meaning": "The object holding the spirit.",
+        "usage": "my medium is an umbrella",
         "canon_proper_noun": false
       },
       {
         "id": "integration",
-        "term": "Integration",
-        "meaning": "Share a spirit’s skill",
-        "usage": "I dance with a theater ghost.",
+        "term": "spirit integration",
+        "meaning": "Spirit entering the shaman's body.",
+        "usage": "he took over my body",
         "canon_proper_noun": false
       },
       {
-        "id": "over_soul",
-        "term": "Over Soul",
-        "meaning": "Externalize a spirit",
-        "usage": "Our pot glows with a baker’s memory.",
+        "id": "oracle_t",
+        "term": "oracle bell",
+        "meaning": "Device announcing fights.",
+        "usage": "my oracle bell rang",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shikigami_t",
+        "term": "shikigami",
+        "meaning": "Summoned spirit.",
+        "usage": "a shikigami appeared",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "itako",
+        "term": "itako",
+        "meaning": "Spirit medium priestess.",
+        "usage": "the itako called him back",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "graveyard",
+        "term": "graveyard",
+        "meaning": "Where ghosts linger.",
+        "usage": "we met in a graveyard",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fight_t",
+        "term": "shaman fight",
+        "meaning": "The tournament.",
+        "usage": "the shaman fight starts",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "great_spirit",
+        "term": "great spirit",
+        "meaning": "The source of all souls.",
+        "usage": "the great spirit chooses",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "onmyoji",
+        "term": "onmyoji",
+        "meaning": "Ritual spirit user.",
+        "usage": "an onmyoji family",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "team",
+        "term": "team",
+        "meaning": "Three shamans who fight together.",
+        "usage": "we formed a team",
         "canon_proper_noun": false
       },
       {
         "id": "spirit_sight",
-        "term": "Spirit sight",
-        "meaning": "Notice unseen visitors",
-        "usage": "I find a lost station ghost.",
+        "term": "spirit sight",
+        "meaning": "Ability to see ghosts.",
+        "usage": "my spirit sight woke up",
         "canon_proper_noun": false
       },
       {
-        "id": "mediumship",
-        "term": "Mediumship",
-        "meaning": "Convey a spirit message",
-        "usage": "I finish a grandparent’s song.",
-        "canon_proper_noun": false
+        "id": "funbari",
+        "term": "Funbari Hill",
+        "meaning": "Town with a famous graveyard.",
+        "usage": "up on Funbari Hill",
+        "canon_proper_noun": true
       }
     ]
   },
   "visual_dna": {
-    "linework": "Loose rounded ink",
-    "shading": "indigo shadow planes with cream trim",
-    "lighting": "Firefly backlight",
-    "atmosphere": "Warm ancestral adventure",
+    "linework": "Bold 90s lines, flowing spirit shapes.",
+    "shading": "Clean cel shading with ghost glow.",
+    "lighting": "Moonlit graveyards, sunny towns.",
+    "atmosphere": "Small Japanese towns, graveyards, desert tournament sites.",
     "palette": [
-      "indigo",
-      "ochre",
-      "coral",
-      "cream"
+      "spirit blue",
+      "sunset orange",
+      "graveyard gray",
+      "furyoku gold"
     ],
     "composition": [
-      "shoulder view at Memory Kitchen",
-      "low view at Dance Studio",
-      "wide view at Rail Hall",
-      "insert view at Spirit Grove"
+      "ghost floating behind the hero",
+      "giant over soul against the sky",
+      "graveyard at night"
     ],
     "vfx_language": [
-      "Twin silhouettes",
-      "Amber shell",
-      "Air ripples",
-      "Floating notes"
+      "spirit flames",
+      "weapon shapes made of light",
+      "ghost trails"
     ],
     "signature_shapes": [
-      "stone hearth",
-      "ticket booth",
-      "lantern float"
+      "wooden sword",
+      "headphones",
+      "oracle bell"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Spirit partners and furyoku status",
+    "mark_meaning": "The aura shows the guardian ghost's color around the shaman; it flares in over soul.",
     "hero_power_colors": [
-      "white",
+      "blue",
+      "green",
+      "gold",
       "pink",
-      "cyan",
-      "green"
-    ],
-    "crowd_color": "violet",
-    "threat_color": "orange",
-    "cast_style": "beam",
-    "power_style": "flare",
-    "camera_bias": [
-      "shoulder",
-      "low",
-      "wide",
-      "insert"
-    ],
-    "floors": [
-      "concrete",
-      "wood",
-      "dirt",
-      "street",
-      "sand"
-    ],
-    "walls": [
-      "brown",
-      "wood",
-      "navy",
-      "teal",
       "white"
+    ],
+    "crowd_color": "cyan",
+    "threat_color": "red",
+    "moods": [
+      "cool",
+      "warm",
+      "gloomy"
     ],
     "backdrops": [
       "houses",
-      "walls",
-      "city",
-      "forest_mist",
-      "plaza",
-      "canyon"
+      "trees",
+      "desert",
+      "hills"
     ],
-    "moods": [
-      "pastel",
-      "gloomy",
-      "neon",
-      "cool"
+    "floors": [
+      "grass",
+      "stone",
+      "sand",
+      "wood"
+    ],
+    "walls": [
+      "wood",
+      "gray",
+      "cream",
+      "brown"
+    ],
+    "cast_style": "slash",
+    "power_style": "ring",
+    "camera_bias": [
+      "low",
+      "wide",
+      "insert"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "indigo indigo tunic",
-      "ochre canvas bag",
-      "coral short apron",
-      "cream woven shawl"
+      "relaxed boy in headphones with a ghost",
+      "girl with prayer beads",
+      "tall rival with a spiky over soul"
     ],
     "wardrobe": [
       {
-        "id": "singer",
-        "who": "singer",
-        "description": "indigo indigo tunic",
+        "id": "casual",
+        "who": "Shamans",
+        "description": "Open shirt, beads, sandals.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "itako_w",
+        "who": "Itako",
+        "description": "Bandana, dress, prayer beads.",
         "renderer_outfit": "scarf",
-        "target_outfit": ""
+        "target_outfit": "kimono"
       },
       {
-        "id": "traveler",
-        "who": "traveler",
-        "description": "ochre canvas bag",
-        "renderer_outfit": "hoodie",
-        "target_outfit": ""
-      },
-      {
-        "id": "attendant",
-        "who": "attendant",
-        "description": "coral short apron",
+        "id": "student",
+        "who": "Students",
+        "description": "Gakuran.",
         "renderer_outfit": "satchel",
-        "target_outfit": ""
+        "target_outfit": "gakuran"
       },
       {
-        "id": "judge",
-        "who": "judge",
-        "description": "cream woven shawl",
-        "renderer_outfit": "hoodie",
-        "target_outfit": ""
+        "id": "robes",
+        "who": "Priests",
+        "description": "Robes.",
+        "renderer_outfit": "striped",
+        "target_outfit": "robe_cape"
       }
     ],
     "hair_face": [
-      "Wide cheeks and a blunt fringe",
-      "Low bun and laugh lines",
-      "Uneven bob"
+      "relaxed smiles",
+      "headbands",
+      "wild hair"
     ],
     "gear": [
       {
-        "id": "pot",
-        "name": "pot",
-        "looks_like": "indigo pot with a ochre edge",
-        "sculpt_hint": "Shape the pot silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "bokken",
+        "name": "wooden sword",
+        "looks_like": "a wooden training sword",
+        "sculpt_hint": "long thin box, handle"
       },
       {
-        "id": "fan",
-        "name": "fan",
-        "looks_like": "ochre fan with a coral edge",
-        "sculpt_hint": "Shape the fan silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "bell",
+        "name": "oracle bell",
+        "looks_like": "a small device on a strap",
+        "sculpt_hint": "flat box, strap"
       },
       {
-        "id": "pass",
-        "name": "pass",
-        "looks_like": "coral pass with a cream edge",
-        "sculpt_hint": "Shape the pass silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "beads",
+        "name": "prayer beads",
+        "looks_like": "a bead necklace",
+        "sculpt_hint": "ring of spheres"
       }
     ],
+    "species_traits": [
+      "ghosts float and glow"
+    ],
+    "faction_marks": [
+      "team names",
+      "shaman family crests"
+    ],
     "oc_rules": [
-      "Keep the singer distinct from Yoh Asakura",
-      "Give the traveler a unique profile",
-      "Borrow the coral from Rail Hall for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No relaxed headphone boy with a samurai ghost.",
+      "No itako fiancée with blue bandana.",
+      "OC ghosts are new historical figures.",
+      "OC mediums are original objects."
     ]
   },
   "world": {
     "regions": [
-      "Japan",
-      "America",
-      "Patch Village"
+      "small Japanese towns",
+      "graveyards",
+      "desert tournament village"
     ],
     "institutions": [
-      "Patch Tribe",
-      "Shaman Fight",
-      "Local shrine"
+      "shaman families",
+      "tournament officials",
+      "priest clans"
     ],
     "factions": [
-      "singer",
-      "traveler",
-      "attendant",
-      "judge"
+      "shamans",
+      "ghosts",
+      "priests",
+      "rival teams"
     ],
     "hierarchy": [
-      "Beginner",
-      "Contestant",
-      "Finalist"
+      "king",
+      "candidates",
+      "fighters",
+      "apprentices"
     ],
     "everyday_life": [
-      "I dance with a theater ghost.",
-      "Our pot glows with a baker’s memory.",
-      "I find a lost station ghost.",
-      "I finish a grandparent’s song.",
-      "A singer returns the pot to Memory Kitchen.",
-      "A traveler returns the fan to Dance Studio.",
-      "A attendant returns the pass to Rail Hall."
+      "A boy chats with a grandpa ghost at the bus stop.",
+      "A fisherman's ghost helps his son with nets.",
+      "Shrine kids leave snacks for spirits.",
+      "A girl's ghost guards her bike.",
+      "Old women burn incense at graves.",
+      "A café owner sees ghosts but ignores them.",
+      "Kids dare each other to visit the graveyard."
     ],
     "environments": [
       {
-        "id": "memory_kitchen",
-        "name": "Memory Kitchen",
-        "kind": "interior",
-        "floor": "concrete",
-        "walls": "brown",
-        "backdrop": "houses",
-        "mood": "pastel",
-        "visual_brief": "Pot beside the stone hearth, indigo against ochre",
-        "architecture": "paneled entry",
-        "lighting": "Firefly backlight across the stone hearth",
+        "id": "graveyard",
+        "name": "Hilltop Graveyard",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "trees",
+        "mood": "gloomy",
+        "visual_brief": "Hilltop graveyard where shamans meet their spirits",
+        "architecture": "Rows of stones, a crooked tree, stairs",
+        "lighting": "Moonlight and drifting mist",
         "key_objects": [
-          "pot",
-          "stone hearth"
+          "gravestone",
+          "lantern",
+          "tree"
         ],
-        "landmark_hint": "Offset stone hearth against the paneled entry"
+        "landmark_hint": "a big stone grave"
       },
       {
-        "id": "dance_studio",
-        "name": "Dance Studio",
-        "kind": "interior",
-        "floor": "concrete",
-        "walls": "wood",
-        "backdrop": "walls",
-        "mood": "pastel",
-        "visual_brief": "Fan beside the practice rail, ochre against coral",
-        "architecture": "arched aisles",
-        "lighting": "Firefly backlight across the practice rail",
-        "key_objects": [
-          "fan",
-          "practice rail"
-        ],
-        "landmark_hint": "Stack practice rail against the arched aisles"
-      },
-      {
-        "id": "rail_hall",
-        "name": "Rail Hall",
+        "id": "inn",
+        "name": "Old Inn",
         "kind": "interior",
         "floor": "wood",
-        "walls": "navy",
-        "backdrop": "city",
-        "mood": "gloomy",
-        "visual_brief": "Pass beside the ticket booth, coral against cream",
-        "architecture": "split walkway",
-        "lighting": "Firefly backlight across the ticket booth",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Old inn turned home for a shaman and friends",
+        "architecture": "Tatami rooms, sliding doors, a garden",
+        "lighting": "Warm lamplight on paper screens",
         "key_objects": [
-          "pass",
-          "ticket booth"
+          "table",
+          "futon",
+          "door"
         ],
-        "landmark_hint": "Frame ticket booth against the split walkway"
+        "landmark_hint": "a sliding door"
       },
       {
-        "id": "spirit_grove",
-        "name": "Spirit Grove",
-        "kind": "exterior",
-        "floor": "dirt",
-        "walls": "teal",
-        "backdrop": "forest_mist",
-        "mood": "neon",
-        "visual_brief": "Chime beside the cedar stump, cream against indigo",
-        "architecture": "narrow arcade",
-        "lighting": "Firefly backlight across the cedar stump",
-        "key_objects": [
-          "chime",
-          "cedar stump"
-        ],
-        "landmark_hint": "Frame cedar stump against the narrow arcade"
-      },
-      {
-        "id": "festival_lane",
-        "name": "Festival Lane",
+        "id": "street",
+        "name": "Town Street",
         "kind": "exterior",
         "floor": "street",
-        "walls": "white",
-        "backdrop": "plaza",
-        "mood": "cool",
-        "visual_brief": "Mask beside the lantern float, indigo against ochre",
-        "architecture": "stepped stairs",
-        "lighting": "Firefly backlight across the lantern float",
+        "walls": "orange",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Ordinary town street where ghosts walk unseen",
+        "architecture": "Shops, vending machines, a crosswalk",
+        "lighting": "Bright daytime light",
         "key_objects": [
-          "mask",
-          "lantern float"
+          "pole",
+          "shop",
+          "bike"
         ],
-        "landmark_hint": "Cluster lantern float against the stepped stairs"
+        "landmark_hint": "a power pole"
       },
       {
-        "id": "trial_bluff",
-        "name": "Trial Bluff",
+        "id": "desert",
+        "name": "Desert Village",
         "kind": "exterior",
         "floor": "sand",
-        "walls": "teal",
-        "backdrop": "canyon",
-        "mood": "neon",
-        "visual_brief": "Cloth beside the wind arch, ochre against coral",
-        "architecture": "tilted awnings",
-        "lighting": "Firefly backlight across the wind arch",
+        "walls": "yellow",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Desert village hosting part of the tournament",
+        "architecture": "Adobe homes, cacti, a sandy path",
+        "lighting": "Blazing sun and heat haze",
         "key_objects": [
-          "cloth",
-          "wind arch"
+          "hut",
+          "well",
+          "totem"
         ],
-        "landmark_hint": "Stack wind arch against the tilted awnings"
+        "landmark_hint": "a totem"
+      },
+      {
+        "id": "shrine",
+        "name": "Mountain Shrine",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "mountains",
+        "mood": "cool",
+        "visual_brief": "Mountain shrine where shamans train",
+        "architecture": "Torii gates, stone steps, a waterfall",
+        "lighting": "Misty cool morning light",
+        "key_objects": [
+          "torii",
+          "lantern",
+          "stairs"
+        ],
+        "landmark_hint": "a torii"
+      },
+      {
+        "id": "school",
+        "name": "School Grounds",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "white",
+        "backdrop": "schoolyard",
+        "mood": "pastel",
+        "visual_brief": "School grounds where shamans hide their abilities",
+        "architecture": "Classrooms, a rooftop, a track",
+        "lighting": "Bright afternoon light",
+        "key_objects": [
+          "fence",
+          "gate",
+          "tree"
+        ],
+        "landmark_hint": "school gate"
+      },
+      {
+        "id": "arena",
+        "name": "Fight Arena",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "canyon",
+        "mood": "warm",
+        "visual_brief": "Open arena where shaman duels are judged",
+        "architecture": "Stone ring, stands, spirit banners",
+        "lighting": "Bright sky and dust in the air",
+        "key_objects": [
+          "stand",
+          "pillar",
+          "flag"
+        ],
+        "landmark_hint": "a stone pillar"
       }
     ]
   },
   "tone": {
-    "vibe": "Warm ancestral adventure",
-    "stakes": "Honor a forgotten promise",
-    "humor": "Ghost learns new slang",
-    "pacing": "Build pressure with progressively shorter shots",
+    "vibe": "Laid-back, heartfelt supernatural battle tournament.",
+    "stakes": "Friends, spirits, the future.",
+    "humor": "Lazy hero, nagging fiancée.",
+    "pacing": "Chill days, sudden fights.",
     "themes": [
-      "Honor a forgotten promise",
-      "Warm ancestral adventure",
-      "Trust between singer and traveler"
+      "it'll work out",
+      "respect for the dead",
+      "friendship"
     ]
   },
   "story_shapes": [
     {
       "id": "underdog_reveal",
-      "fit": "rhythm thief tests whether the singer can let the spirit lead",
-      "world_hook": "In our family, a spirit chooses its own partner."
+      "fit": "A weak ghost is the best partner.",
+      "world_hook": "In this town, some kids can see the dead, and the dead can see them."
+    },
+    {
+      "id": "tournament_upset",
+      "fit": "A rookie in the shaman fight.",
+      "world_hook": "In this town, every five hundred years a fight decides the king of spirits."
     },
     {
       "id": "mentor_debt",
-      "fit": "cracked vessel tests whether the traveler can find a meaningful substitute medium",
-      "world_hook": "Our pot glows with a baker’s memory."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "festival crowd tests whether the attendant can wait at the empty stall",
-      "world_hook": "I find a lost station ghost."
-    },
-    {
-      "id": "protector_secret",
-      "fit": "false chorus tests whether the judge can listen for a forgotten rest",
-      "world_hook": "I finish a grandparent’s song."
+      "fit": "A ghost teacher's unfinished business.",
+      "world_hook": "In this town, the ghosts in the graveyard all have unfinished work."
     }
   ],
   "threats": [
     {
-      "id": "rhythm_thief",
-      "kind": "rhythm thief",
-      "signature": "Two tempos clash",
-      "beats_normal_powers_by": "Two tempos clash, our feet slip",
-      "counter_hint": "Let the spirit lead"
+      "id": "big_oversoul",
+      "kind": "giant over soul",
+      "signature": "A rival's spirit swells into a towering form.",
+      "beats_normal_powers_by": "Smaller over souls are swatted away.",
+      "counter_hint": "Precise strikes at the medium holding the form together."
     },
     {
-      "id": "cracked_vessel",
-      "kind": "cracked vessel",
-      "signature": "Light leaks",
-      "beats_normal_powers_by": "Light leaks, the form weakens",
-      "counter_hint": "Find a meaningful substitute medium"
+      "id": "spirit_eater",
+      "kind": "spirit eater",
+      "signature": "A shaman who devours other spirits to grow stronger.",
+      "beats_normal_powers_by": "Losing the spirit means losing the power.",
+      "counter_hint": "Protecting the bond between shaman and spirit."
     },
     {
-      "id": "festival_crowd",
-      "kind": "festival crowd",
-      "signature": "Lanterns hide silhouettes",
-      "beats_normal_powers_by": "Lanterns hide silhouettes, everyone moves",
-      "counter_hint": "Wait at the empty stall"
+      "id": "onmyoji_t",
+      "kind": "onmyoji summoner",
+      "signature": "A rival summons an army of paper shikigami.",
+      "beats_normal_powers_by": "One shaman is surrounded on all sides.",
+      "counter_hint": "Fire or wind that burns the paper charms."
     },
     {
-      "id": "false_chorus",
-      "kind": "false chorus",
-      "signature": "Voices copy the melody",
-      "beats_normal_powers_by": "Voices copy the melody, the message repeats",
-      "counter_hint": "Listen for a forgotten rest"
+      "id": "curse",
+      "kind": "curse spirit",
+      "signature": "A vengeful ghost possesses someone in town.",
+      "beats_normal_powers_by": "Fighting means hurting the victim.",
+      "counter_hint": "Talking to the ghost and easing its grudge."
+    },
+    {
+      "id": "team",
+      "kind": "rival tournament team",
+      "signature": "Three shamans attack together in a team fight.",
+      "beats_normal_powers_by": "Too much combined power for one fighter.",
+      "counter_hint": "Friends who join and fight as a team."
     }
   ],
   "guardrails": {
     "never_break": [
-      "A spirit has its own personality",
-      "An Over Soul needs a medium",
-      "Furyoku sustains manifestations",
-      "Losing an Over Soul costs resources",
-      "The Patch oversee the Shaman Fight",
-      "An ordinary ghost does not grant endless power"
+      "No resurrection.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "Over soul needs a medium.",
+      "No canon over soul names.",
+      "No gore."
     ],
     "canon_characters": [
+      "Yoh",
       "Yoh Asakura",
-      "Hao",
+      "Amidamaru",
+      "Anna",
       "Anna Kyoyama",
       "Manta",
-      "Amidamaru",
-      "Tao Ren",
-      "HoroHoro",
-      "Faust VIII",
-      "Lyserg",
-      "Chocolove",
+      "Ren",
+      "Ren Tao",
+      "Horohoro",
       "Ryu",
-      "Tamao",
-      "Matamune"
+      "Faust",
+      "Lyserg",
+      "Hao",
+      "Hao Asakura",
+      "Bason",
+      "Silva"
     ],
     "signature_moves": [
       "Spirit of Fire",
-      "Spirit of Earth",
-      "Spirit of Rain",
-      "Spirit of Wind",
-      "Spirit of Thunder",
-      "Byakko"
+      "Harusame",
+      "Futsu no Mitama",
+      "Amidaryu",
+      "Kororo",
+      "Hyper Over Soul"
     ],
     "signature_combos": [
-      "Headphone boy with samurai ghost",
-      "Reincarnated twin seeking the throne"
+      "A headphone-wearing relaxed boy with a samurai ghost",
+      "A fire spirit with a long-haired villain"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "It'll work out somehow"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid the final tournament outcome.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No gore.",
+      "No real religion mocked."
     ]
   }
 }

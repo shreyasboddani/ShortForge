@@ -9,10 +9,10 @@
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "Juggernauts, Legion",
+    "system_name": "Drone-war deception: spider tanks, handlers and the Legion",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "77fc4e4198b74e1fd848465d40f71f05f7a319c63a3dee6111d88c432ce122bf"
+    "depth_score": 90,
+    "file_sha": "98d44f7ca76c43a49ae1f79525c9943d4465ded90895fcdb660038d0b1efb8e6"
   },
   {
     "id": "ace_of_diamond",
@@ -27,7 +27,7 @@
     "system_name": "High school baseball: pitching arsenals, batteries and the summer tournament",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "120e5e833835139a8598aa2cd98bd0ca530e1c03d2666dac8e6675b9213e08d3"
+    "file_sha": "3c525bfe9513c3039274ce39a36adbbab1378944f9d17950713e554d6276251f"
   },
   {
     "id": "akira",
@@ -39,10 +39,10 @@
       "scifi_mecha"
     ],
     "system_kind": "supernatural",
-    "system_name": "psychic powers, Neo-Tokyo",
+    "system_name": "Psychic awakening in a rebuilt megacity under military secrecy",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "28fe7553f642677903dbf9aa59c09b295fb854281f9bf34e642b03b2048f5e8c"
+    "depth_score": 90,
+    "file_sha": "65f7257529d4262bb1e08336a0efd7126b06e97e1cec7ee1b97e1c57686fa038"
   },
   {
     "id": "bookworm",
@@ -72,7 +72,7 @@
     "system_name": "Misfit class training under an impossible teacher",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "bb86cb72d1d72c8e9a8d0df6de5178609dbf4efda53fe98efd0d1f49f01daa54"
+    "file_sha": "88de1f049b44330a9c9a29acfea23a6e4b20eb1d5fed17eed6122793793094f3"
   },
   {
     "id": "attack_on_titan",
@@ -169,7 +169,7 @@
     "system_name": "Egoist striker training: weapons, rankings and elimination",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "2d662251b8a657ef241e420773a4c94ec13341cd96ebd27cf50f0749b1506d94"
+    "file_sha": "5d3c4c9043f193cb30562f32cae744a044e05e9c156fa4d6e1d2b59e86b91406"
   },
   {
     "id": "cardcaptor_sakura",
@@ -200,7 +200,7 @@
     "system_name": "Point-based school society: class points, private points and special exams",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "744e371f5c0d7372aab030aaece2c0b0618fffcdcbe0bd2a84f4ebb8cb13f850"
+    "file_sha": "942b79fbf119687083c1167f7cfd6b763235ac7ff6b094fdc52e94b4fde3939e"
   },
   {
     "id": "code_geass",
@@ -212,10 +212,10 @@
       "scifi_mecha"
     ],
     "system_kind": "supernatural",
-    "system_name": "Geass, Knightmare Frames",
+    "system_name": "Geass contracts and Knightmare Frame warfare under an occupying empire",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "025d8203a09274fcb39fec31bcd3f323ccb630c173987579ce94401a98d706db"
+    "depth_score": 90,
+    "file_sha": "2e9e1370a08c73277ddfd63bb2a64accfd38e0abaf74ae5268900610e8d8bf15"
   },
   {
     "id": "cowboy_bebop",
@@ -227,10 +227,10 @@
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "bounty hunting, gates",
+    "system_name": "Bounty hunting across a colonized solar system",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "6d1f24c2960b135474f54a1f0ed22e34de09d5b516e227c02700c012bbe92d71"
+    "depth_score": 90,
+    "file_sha": "ee8f0dad72103ef6681adcf16e03ba7ae981c3173b69e87c0c274dcb7ca15c63"
   },
   {
     "id": "cyberpunk_edgerunners",
@@ -242,10 +242,10 @@
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "cyberware, cyberpsychosis",
+    "system_name": "Cyberware, netrunning and the edge of cyberpsychosis",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "1b632a00a64259f17c333e99d191adf69e62df9698160fc41a7385104b153c82"
+    "depth_score": 90,
+    "file_sha": "696304110e46203028da4c5418ee54e2fdea15068798566b113cc43ac9498e5c"
   },
   {
     "id": "dandadan",
@@ -288,10 +288,10 @@
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "Franxx pairs, klaxosaurs",
+    "system_name": "Paired pilots, Franxx and klaxosaurs in moving fortress cities",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "2baf276bfdab0786e26fa7101f52a5cae99eaba624ff5611d6423f38b3d287c6"
+    "depth_score": 90,
+    "file_sha": "ce7504da8a069575c0aa482fca4b9d4af029e1e1f3fe1b0ae5b0e39458e17818"
   },
   {
     "id": "delicious_in_dungeon",
@@ -418,7 +418,7 @@
     "system_name": "Elite culinary academy: cooking duels, specialties and judges",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "60bc1fb4bed0e8f731275c725d92fa1004622fac4932d53680b943c670d279e9"
+    "file_sha": "a0b18f99a05adc2320f7645014dc6d5bec21d49577caa4d52c01117e086f997d"
   },
   {
     "id": "frieren",
@@ -448,7 +448,7 @@
     "system_name": "Phone diaries that predict their owner's future",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "a422cfd806ae9f46a3c19090fdd49900a9252a2c3704dd81929954a142ec2fd4"
+    "file_sha": "277b63446e397f536fdd2d475161af9c09fabb882ff4ad2c66a15ee1952d887b"
   },
   {
     "id": "ghost_in_the_shell",
@@ -460,10 +460,10 @@
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "cyberbrains, cyborgs",
+    "system_name": "Cyberbrains, prosthetic bodies and net warfare",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "6f3a36235e950de65704b196c62417ac0c825fd1578f84abc6d31dfe570edb5b"
+    "depth_score": 90,
+    "file_sha": "7cc6d0dfd49fd9d86f13ad827c42b26a7516c0d73b1ea9597363be21986d6061"
   },
   {
     "id": "gurren_lagann",
@@ -475,10 +475,10 @@
       "scifi_mecha"
     ],
     "system_kind": "supernatural",
-    "system_name": "spiral power, Gunmen",
+    "system_name": "Spiral energy and combining Gunmen",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "d8e21dfb6021d3298f4205c2a988cc5d9da23f2443339d801d628380bc16239b"
+    "depth_score": 90,
+    "file_sha": "916e92ac11f461546243c968e689d12fe08bdaf791aa3e5ac804ac8943ba5853"
   },
   {
     "id": "haikyuu",
@@ -510,7 +510,7 @@
     "system_name": "Professional boxing: styles, weight classes and fighting spirit",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "6133d66096c49f55cb4c04e8808c2420e52218a45bdbf4820c34b5b7ea7b1bfd"
+    "file_sha": "ca0a12ad51d308a6379ab4c48449ad2646da1ae0c02ff1260944a857a8026694"
   },
   {
     "id": "hunter_x_hunter",
@@ -603,10 +603,10 @@
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "Valkyries, song culture",
+    "system_name": "Transforming Valkyrie fighters and the power of song",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "fc2564acaa1c713f72e6984b4c68b98aacc4e9d4f194afe2afe30e9b4a094d5f"
+    "depth_score": 90,
+    "file_sha": "38245abf6c310c68d1cb93e7ba1bdf2006ea94afee1cb8afee3f1156139fe534"
   },
   {
     "id": "magi",
@@ -654,7 +654,7 @@
     "system_name": "Gear-assisted boxing in a walled future city",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "46da7f6e30008908cec7ff2ac226974bd7a83d5ade1a2ac51f8e3db6bc07c373"
+    "file_sha": "feb5b09a9ebe55ebf847e3c58901c8c3e268338ccea441ad21ae8cffe1094516"
   },
   {
     "id": "mob_psycho_100",
@@ -682,10 +682,10 @@
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "mobile suits, Newtypes",
+    "system_name": "Mobile suits, Minovsky particles and Newtype intuition",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "db010920ebc85072784ec149628dea4201274a127cc9c7442a0688d825a12a1f"
+    "depth_score": 90,
+    "file_sha": "9418637c060c953462e6d8de3a2dbe33421e5263d47fca330b7a23a10cf8544c"
   },
   {
     "id": "gundam_witch",
@@ -697,10 +697,10 @@
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "Permet, school duels",
+    "system_name": "Corporate academy duels, Permet links and banned GUND tech",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "fedfad0acf6b8f5f98d7cfc725f0bd02e714125a1a28f5b498424370be9b55ea"
+    "depth_score": 90,
+    "file_sha": "9bea77a4be06562dc98b5ac781e9a07fb4b921edeeb4ffd9bf6b15cb86a9f18e"
   },
   {
     "id": "my_hero_academia",
@@ -746,10 +746,10 @@
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "Evas, Angels, sync ratio",
+    "system_name": "Synchronized bio-mechs, AT fields and the Angels",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "d260172fc533252e1366b76f47d92c3902a4ecbdf44367d1affd3105c888c634"
+    "depth_score": 90,
+    "file_sha": "0ead09ff8dd244c5077bca9c22b4c180e72dc08017db336505ad7a4288db4c26"
   },
   {
     "id": "one_piece",
@@ -870,10 +870,10 @@
       "shonen"
     ],
     "system_kind": "supernatural",
-    "system_name": "Spirit partners and furyoku",
+    "system_name": "Shamans, guardian ghosts and over soul",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "93c9adcdbda4c1959fa138649dc8c7bc7467251571353b9ad69d05436bc9520a"
+    "depth_score": 90,
+    "file_sha": "9b82ec16ff0e9f0be4244ee78604b4a2206d8b55b65b597d4daadba6a593fd54"
   },
   {
     "id": "slam_dunk",
@@ -980,7 +980,7 @@
     "system_name": "Middle school tennis with signature shots that bend physics",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "f5f7c51a250e3c565126ab41bc1468c037a3669da430d9a5b10f0ce0820e1f77"
+    "file_sha": "84db00744e3f070a84b8184ad79bbd039b2e1e6258e75bd1ae51b78bfd97c8e2"
   },
   {
     "id": "promised_neverland",
@@ -996,7 +996,7 @@
     "system_name": "Orphanage-farm escape: intelligence, test scores and the pact",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "107c68600e2dcf3f426e4c91492f2a52f3390ce03f8c4b9cce9b3bfb894833ae"
+    "file_sha": "3503adea822f6eadae566b75cf366adbe0e031af7021b1cddd654d84efcd9849"
   },
   {
     "id": "seven_deadly_sins",
@@ -1008,10 +1008,10 @@
       "shonen"
     ],
     "system_kind": "supernatural",
-    "system_name": "Personal magic of Britannia",
+    "system_name": "Innate magic, power levels and the clans of Britannia",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "544490c325ae0fd1e323315510810350f6859130701cf3e29f62cbb5fa551f42"
+    "depth_score": 90,
+    "file_sha": "1216666f65bea5f5012820b9bf15f92f421a750747ca8d908918b82fca596c15"
   },
   {
     "id": "tomodachi_game",
@@ -1026,7 +1026,7 @@
     "system_name": "Friendship trust games run by a masked game master",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "aabaf29bd9b1a81cb8bff88130568518fb3e9dd0e7f8c4bc2f410f2dc88f8dd1"
+    "file_sha": "70bb3fcc660522a3b20aeeeee3048783a85cab1e78090bc742f7d90f7d61a608"
   },
   {
     "id": "undead_unluck",
@@ -1038,10 +1038,10 @@
       "shonen"
     ],
     "system_kind": "supernatural",
-    "system_name": "Negation of rules",
+    "system_name": "Negators: abilities that deny a law of reality",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "c1a8ed21e49f87c2b9f2cebca536003bbbf83de8122e394185aa91fda3be0bd4"
+    "depth_score": 90,
+    "file_sha": "8b58f8c81a116855e2689dc0d53de63a965c809f6e99aa36355095146ee65792"
   },
   {
     "id": "yowamushi_pedal",
@@ -1056,7 +1056,7 @@
     "system_name": "High school road racing: climbers, sprinters and team roles",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "47b726e511285363a8ef99e074c1b7c0574f55f5198a054f8aa94a0399c37fff"
+    "file_sha": "f08c74dd2aeb6c60b8c5eaf339d0556673e811d3a9483e468d6b37782d97d71c"
   },
   {
     "id": "yu_yu_hakusho",

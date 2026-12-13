@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,591 +20,706 @@
     }
   ],
   "power_system": {
-    "name": "Valkyries, song culture",
+    "name": "Transforming Valkyrie fighters and the power of song",
     "system_kind": "technology",
-    "source": "A civilian city travels aboard the ship",
-    "acquisition": "Join the civilian community aboard the displaced fortress.",
-    "visible_signature": "Notes bounce",
+    "source": "Variable fighters change between jet, walker and robot modes; songs can stop alien armies who never knew music.",
+    "acquisition": "Pilots train in military academies; idols train to sing.",
+    "awakening_age": null,
+    "visible_signature": "A Valkyrie flips between jet and robot mid-air; idols glow on stage with streaming lights.",
     "categories": [
       {
-        "id": "performance",
-        "name": "Performance",
-        "description": "Performance in Dance arcade — Sing the lunch special",
-        "everyday_use": "Sing the lunch special",
-        "combat_use": "Sing from a kitchen window",
-        "visual": "Notes bounce",
-        "color": "pink"
+        "id": "jet",
+        "name": "Fighter mode ace",
+        "description": "Variable fighter flown in its plane form for raw speed and missile volleys.",
+        "everyday_use": "A crop-duster pilot on a colony ship skims the wheat dome every morning.",
+        "combat_use": "Missile swarms fired in a corkscrew, then a hard break away.",
+        "visual": "White contrails twisting into a spiral of smoke.",
+        "color": "blue",
+        "counters": [
+          "walker"
+        ]
       },
       {
-        "id": "catering",
-        "name": "Catering",
-        "description": "Catering in Corner diner — Serve a full queue",
-        "everyday_use": "Serve a full queue",
-        "combat_use": "Share portable meals",
-        "visual": "Trays tilt",
-        "color": "cyan"
+        "id": "walker",
+        "name": "Gerwalk pilot",
+        "description": "Half-plane, half-legs hover mode for low strafing and landing in tight spots.",
+        "everyday_use": "A firefighter hovers over a burning apartment and drops foam from the intake.",
+        "combat_use": "Strafing runs a meter above the deck, then a sudden plant of the feet.",
+        "visual": "Bird-like legs swinging down under the wings.",
+        "color": "green",
+        "counters": [
+          "robot"
+        ]
       },
       {
-        "id": "wayfinding",
-        "name": "Wayfinding",
-        "description": "Wayfinding in Moving block — Draw a street sign",
-        "everyday_use": "Draw a street sign",
-        "combat_use": "Follow the restaurant smell",
-        "visual": "Arrows turn",
-        "color": "blue"
+        "id": "robot",
+        "name": "Battroid pilot",
+        "description": "Full humanoid mode for grappling, cover fire and boarding enemy ships.",
+        "everyday_use": "A construction pilot sets steel beams on the new district by hand.",
+        "combat_use": "Gun-pod bursts from behind cover, punches into a pod's armor.",
+        "visual": "A fighter unfolding into a standing robot with a rifle.",
+        "color": "red",
+        "counters": [
+          "jet"
+        ]
       },
       {
-        "id": "broadcasting",
-        "name": "Broadcasting",
-        "description": "Broadcasting in Station booth — Announce a reunion",
-        "everyday_use": "Announce a reunion",
-        "combat_use": "Teach a simple clap",
-        "visual": "Microphone glows",
-        "color": "white"
+        "id": "idol",
+        "name": "Idol singer",
+        "description": "A singer whose live voice reaches soldiers who have never heard music.",
+        "everyday_use": "A dumpling-shop girl sings while serving and the whole street goes quiet.",
+        "combat_use": "Broadcast concerts that make enemy pilots stop firing and listen.",
+        "visual": "Pink stage beams and floating music notes rippling outward.",
+        "color": "pink",
+        "counters": [
+          "alien"
+        ]
+      },
+      {
+        "id": "alien",
+        "name": "Alien giants",
+        "description": "Towering warrior clones bred only for battle and taught nothing else.",
+        "everyday_use": "Kids trade scary stories about giants who never laugh.",
+        "combat_use": "Huge armadas of pods and battleships that swarm a target.",
+        "visual": "Violet armor, enormous helmets, ships the size of towns.",
+        "color": "violet",
+        "counters": [
+          "jet"
+        ]
+      },
+      {
+        "id": "engineer",
+        "name": "Engineer",
+        "description": "Technicians who keep fold engines, fighters and city systems alive.",
+        "everyday_use": "A kid repairs the neighbor's broken radio for a bowl of noodles.",
+        "combat_use": "Patching a damaged fighter between sorties, rerouting the ship's power.",
+        "visual": "Welding sparks under hangar floodlights.",
+        "color": "yellow",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the performance scene. Story duty only, not a canon power level."
+        "id": "cadet",
+        "label": "Cadet",
+        "meaning": "Training.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the catering scene. Story duty only, not a canon power level."
+        "id": "pilot",
+        "label": "Pilot",
+        "meaning": "Squadron.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the wayfinding scene. Story duty only, not a canon power level."
+        "id": "ace",
+        "label": "Ace",
+        "meaning": "Top.",
+        "order": 2
+      },
+      {
+        "id": "idol_star",
+        "label": "Star idol",
+        "meaning": "Famous singer.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "The plaza moved",
-      "The floor lurches",
-      "Old arrows disagree",
-      "No shared language"
+      "Transforming takes timing.",
+      "Songs need an audience.",
+      "Fold jumps can go wrong.",
+      "Missiles run out."
     ],
     "combat_logic": [
-      "Sing from a kitchen window",
-      "Share portable meals",
-      "Follow the restaurant smell",
-      "Teach a simple clap"
+      "Transform for the situation.",
+      "Songs can stop wars.",
+      "Missile swarms overwhelm.",
+      "Teams protect idols."
     ],
-    "naming_pattern": "Use a plain nickname based on notes bounce. No named canon ability.",
+    "naming_pattern": "Squadrons named after animals: '<Animal> Squadron'. Never canon squadron names.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "A civilian city travels aboard the ship."
+        "id": "transform",
+        "text": "Variable fighters transform among three modes.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "Zentradi are giant aliens."
+        "id": "song",
+        "text": "Songs can affect aliens.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "Human culture can surprise Zentradi."
+        "id": "fold",
+        "text": "Fold drives jump through space.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "Songs are not mind control."
+        "id": "ship_city",
+        "text": "Giant ships carry cities.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Ship transformations affect civilians."
+        "id": "micronize",
+        "text": "Giants can shrink to human size.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "Space travel separates families."
+        "id": "love_triangle",
+        "text": "Stories feature love triangles.",
+        "kind": "soft"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Variable fighters are machines."
+        "id": "no_magic",
+        "text": "No magic.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "Culture shock takes time."
+        "id": "missiles",
+        "text": "Missiles are the main weapon.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "The setting follows the original television series."
+        "id": "idols",
+        "text": "Idols are famous across the fleet.",
+        "kind": "hard"
+      },
+      {
+        "id": "military",
+        "text": "The military runs the fleet.",
+        "kind": "hard"
       }
     ],
     "terminology": [
       {
+        "id": "valkyrie",
+        "term": "Valkyrie",
+        "meaning": "Transforming fighter.",
+        "usage": "my Valkyrie",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "battroid",
+        "term": "Battroid",
+        "meaning": "Robot mode.",
+        "usage": "Battroid mode",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gerwalk",
+        "term": "Gerwalk",
+        "meaning": "Hybrid mode.",
+        "usage": "Gerwalk",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fold_t",
+        "term": "fold",
+        "meaning": "Space jump.",
+        "usage": "fold now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "idol_t",
+        "term": "idol",
+        "meaning": "Pop star.",
+        "usage": "an idol",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "culture",
+        "term": "culture",
+        "meaning": "What aliens lack.",
+        "usage": "culture",
+        "canon_proper_noun": false
+      },
+      {
         "id": "zentradi",
         "term": "Zentradi",
-        "meaning": "a giant alien people",
-        "usage": "Zentradi? That's a giant alien people.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "u_n_spacy",
-        "term": "U.N. Spacy",
-        "meaning": "a service branch",
-        "usage": "U.N. Spacy? That's a service branch.",
+        "meaning": "Giant aliens.",
+        "usage": "a Zentradi fleet",
         "canon_proper_noun": true
       },
       {
-        "id": "fold",
-        "term": "fold",
-        "meaning": "a space jump",
-        "usage": "fold? That's a space jump.",
+        "id": "micronian",
+        "term": "Micronian",
+        "meaning": "Human-sized.",
+        "usage": "Micronians",
         "canon_proper_noun": false
       },
       {
-        "id": "south_ataria_island",
-        "term": "South Ataria Island",
-        "meaning": "an island on Earth",
-        "usage": "South Ataria Island? That's an island on Earth.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "miclone",
-        "term": "miclone",
-        "meaning": "a human sized being",
-        "usage": "miclone? That's a human sized being.",
+        "id": "missile_t",
+        "term": "missile massacre",
+        "meaning": "Swarm attack.",
+        "usage": "missiles everywhere",
         "canon_proper_noun": false
       },
       {
-        "id": "protoculture",
-        "term": "Protoculture",
-        "meaning": "an ancient civilization",
-        "usage": "Protoculture? That's an ancient civilization.",
+        "id": "fleet",
+        "term": "fleet",
+        "meaning": "Group of ships.",
+        "usage": "the fleet",
         "canon_proper_noun": false
       },
       {
-        "id": "idol",
-        "term": "idol",
-        "meaning": "a popular performer",
-        "usage": "idol? That's a popular performer.",
+        "id": "stage",
+        "term": "stage",
+        "meaning": "Concert.",
+        "usage": "the stage",
         "canon_proper_noun": false
       },
       {
-        "id": "civilian",
-        "term": "civilian",
-        "meaning": "a nonmilitary resident",
-        "usage": "civilian? That's a nonmilitary resident.",
+        "id": "squad",
+        "term": "squadron",
+        "meaning": "Pilot group.",
+        "usage": "our squadron",
         "canon_proper_noun": false
       },
       {
-        "id": "fortress",
-        "term": "fortress",
-        "meaning": "a huge spacecraft",
-        "usage": "fortress? That's a huge spacecraft.",
+        "id": "bridge",
+        "term": "bridge",
+        "meaning": "Ship command.",
+        "usage": "the bridge",
         "canon_proper_noun": false
       },
       {
-        "id": "broadcast",
-        "term": "broadcast",
-        "meaning": "a public transmission",
-        "usage": "broadcast? That's a public transmission.",
+        "id": "song_t",
+        "term": "song",
+        "meaning": "Weapon.",
+        "usage": "a song",
         "canon_proper_noun": false
       },
       {
-        "id": "transformation",
-        "term": "transformation",
-        "meaning": "a change of configuration",
-        "usage": "transformation? That's a change of configuration.",
+        "id": "cockpit",
+        "term": "cockpit",
+        "meaning": "Seat.",
+        "usage": "cockpit",
         "canon_proper_noun": false
       },
       {
-        "id": "earth",
-        "term": "Earth",
-        "meaning": "the home planet",
-        "usage": "Earth? That's the home planet.",
+        "id": "macross_t",
+        "term": "Macross",
+        "meaning": "Giant ship.",
+        "usage": "the Macross",
         "canon_proper_noun": true
       }
     ]
   },
   "visual_dna": {
-    "linework": "long curves",
-    "shading": "Split values with pink in the shadow",
-    "lighting": "colored spots against black sky rim",
-    "atmosphere": "Bright culture amid displacement",
+    "linework": "Retro 80s.",
+    "shading": "Glossy.",
+    "lighting": "Neon concerts, space.",
+    "atmosphere": "Ship cities, concerts.",
     "palette": [
-      "pink",
-      "cyan",
-      "blue",
-      "white"
+      "valkyrie white",
+      "idol pink",
+      "space blue",
+      "missile orange"
     ],
     "composition": [
-      "Open wide on Dance arcade",
-      "Isolate street arrows",
-      "Close on Viewing terrace"
+      "transformation sequence",
+      "idol on stage",
+      "missile swarm"
     ],
     "vfx_language": [
-      "Notes bounce",
-      "Trays tilt",
-      "Arrows turn",
-      "Microphone glows"
+      "missile trails",
+      "stage lights",
+      "notes"
     ],
     "signature_shapes": [
-      "long curves",
-      "stage circles",
-      "stacked balconies"
+      "Valkyrie",
+      "microphone",
+      "ship"
     ]
   },
   "render_map": {
-    "mark_kind": "label",
-    "mark_meaning": "Visible cue for Performance. Editorial overlay only, no new powers.",
+    "mark_kind": "trail",
+    "mark_meaning": "Pilots leave trails; idols glow pink.",
     "hero_power_colors": [
-      "pink",
-      "cyan",
       "blue",
-      "white"
+      "green",
+      "red",
+      "pink",
+      "yellow"
     ],
     "crowd_color": "white",
-    "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
+    "threat_color": "violet",
+    "moods": [
+      "neon",
+      "cool",
+      "warm"
+    ],
+    "backdrops": [
+      "space",
+      "city",
+      "orbit",
+      "neon"
     ],
     "floors": [
-      "wood",
       "tile",
+      "street",
       "concrete"
     ],
     "walls": [
-      "purple",
-      "cream",
       "white",
-      "navy",
-      "teal",
-      "black"
+      "pink",
+      "blue",
+      "navy"
     ],
-    "moods": [
-      "neon",
-      "warm",
-      "cool",
-      "pastel"
-    ],
-    "backdrops": [
-      "neon",
-      "houses",
-      "orbit",
-      "space",
-      "plaza",
-      "moon"
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "wide",
+      "low",
+      "follow"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "long curves silhouette",
-      "stage circles silhouette",
-      "stacked balconies silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "pilot in flight suit",
+      "idol with mic",
+      "giant alien"
     ],
     "wardrobe": [
       {
-        "id": "performance",
-        "who": "Performance specialist",
-        "description": "pink satchel with long curves on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "flight",
+        "who": "Pilots",
+        "description": "Flight suit.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "combat_suit"
       },
       {
-        "id": "catering",
-        "who": "Catering specialist",
-        "description": "cyan varsity with stage circles on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "idol_w",
+        "who": "Idols",
+        "description": "Stage dress.",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
       },
       {
-        "id": "wayfinding",
-        "who": "Wayfinding specialist",
-        "description": "blue overalls with stacked balconies on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "uniform",
+        "who": "Officers",
+        "description": "Uniform.",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
       },
       {
-        "id": "broadcasting",
-        "who": "Broadcasting specialist",
-        "description": "white scarf with long curves on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "civil",
+        "who": "Civilians",
+        "description": "Casual.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
       }
+    ],
+    "hair_face": [
+      "80s hair",
+      "bright eyes",
+      "headsets"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "dance arcade pass",
-        "looks_like": "pink pass bearing a sketch of mirror ball",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "mic",
+        "name": "microphone",
+        "looks_like": "a mic",
+        "sculpt_hint": "cylinder, sphere"
       },
       {
-        "id": "parcel",
-        "name": "corner diner parcel",
-        "looks_like": "cyan parcel bearing a sketch of noodle stand",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "helmet",
+        "name": "helmet",
+        "looks_like": "helmet",
+        "sculpt_hint": "dome"
       },
       {
-        "id": "journal",
-        "name": "moving block journal",
-        "looks_like": "blue journal bearing a sketch of street arrows",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "model",
+        "name": "fighter model",
+        "looks_like": "toy jet",
+        "sculpt_hint": "wedge"
       }
     ],
+    "species_traits": [
+      "giants"
+    ],
+    "faction_marks": [
+      "squad emblems",
+      "fleet logo"
+    ],
     "oc_rules": [
-      "No idol and ace pilot romantic triangle",
-      "Create a worker from South Ataria Island",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No pilot in a love triangle with a famous idol and an officer.",
+      "No green-haired Chinese café idol.",
+      "OC idols new.",
+      "OC squadrons new."
     ]
   },
   "world": {
     "regions": [
-      "South Ataria Island",
-      "Earth",
-      "shipboard city"
+      "ship city",
+      "space",
+      "planets"
     ],
     "institutions": [
-      "U.N. Spacy",
-      "civilian council",
-      "broadcast studio"
+      "fleet military",
+      "idol agencies",
+      "flight academy"
     ],
     "factions": [
-      "civilians",
-      "Zentradi",
-      "crew"
+      "fleet humans",
+      "warrior giants",
+      "defected giants"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "captain",
+      "officers",
+      "pilots",
+      "citizens"
     ],
     "everyday_life": [
-      "Sing the lunch special",
-      "Serve a full queue",
-      "Draw a street sign",
-      "Announce a reunion",
-      "Inventory empty stage",
-      "Sketch planet projection",
-      "Run errands between Dance arcade and Corner diner"
+      "Citizens shop in a ship city.",
+      "Idols sing on TV.",
+      "Kids play with jet toys.",
+      "Pilots train in simulators.",
+      "Cafés serve dumplings.",
+      "Concerts sell out.",
+      "Fans wave lights."
     ],
     "environments": [
       {
-        "id": "dance_arcade",
-        "name": "Dance arcade",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "purple",
-        "backdrop": "neon",
-        "mood": "neon",
-        "visual_brief": "Dance arcade — mirror ball against stepped seating, pink accents.",
-        "architecture": "stepped seating",
-        "lighting": "colored spots",
+        "id": "city",
+        "name": "Ship City",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "A whole town built inside a warship, its sky a painted ceiling",
+        "architecture": "Shopfronts, monorail, apartment blocks curving up the hull",
+        "lighting": "Bright fake daylight that dims on an alert",
         "key_objects": [
-          "mirror ball",
-          "platform"
+          "sign",
+          "lamp",
+          "bench"
         ],
-        "landmark_hint": "mirror ball framed by stepped seating"
+        "landmark_hint": "a sign"
       },
       {
-        "id": "corner_diner",
-        "name": "Corner diner",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "cream",
-        "backdrop": "houses",
-        "mood": "warm",
-        "visual_brief": "Corner diner — noodle stand against narrow alcoves, cyan accents.",
-        "architecture": "narrow alcoves",
-        "lighting": "lamp pools",
-        "key_objects": [
-          "noodle stand",
-          "folding stool"
-        ],
-        "landmark_hint": "noodle stand framed by narrow alcoves"
-      },
-      {
-        "id": "moving_block",
-        "name": "Moving block",
+        "id": "stage",
+        "name": "Concert Stage",
         "kind": "interior",
         "floor": "tile",
-        "walls": "white",
-        "backdrop": "orbit",
-        "mood": "cool",
-        "visual_brief": "Moving block — street arrows against round airlocks, blue accents.",
-        "architecture": "round airlocks",
-        "lighting": "silver rim",
+        "walls": "pink",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Arena stage where the fleet's idol performs for millions",
+        "architecture": "Tiered seating, giant screens, lift platforms",
+        "lighting": "Pink and gold spotlights sweeping the crowd",
         "key_objects": [
-          "street arrows",
-          "folding seat"
+          "mic",
+          "speaker",
+          "light"
         ],
-        "landmark_hint": "street arrows framed by round airlocks"
+        "landmark_hint": "a mic"
       },
       {
-        "id": "station_booth",
-        "name": "Station booth",
+        "id": "hangar",
+        "name": "Hangar",
         "kind": "interior",
         "floor": "concrete",
-        "walls": "navy",
-        "backdrop": "space",
-        "mood": "neon",
-        "visual_brief": "Station booth — round microphone against riveted pressure ribs, white accents.",
-        "architecture": "riveted pressure ribs",
-        "lighting": "blue panel bounce",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Launch bay with folded fighters lined up on catapults",
+        "architecture": "Steel catwalks, fuel lines, launch rails",
+        "lighting": "Cold white work lights and amber warnings",
         "key_objects": [
-          "round microphone",
-          "flight bench"
+          "fighter",
+          "crane",
+          "tools"
         ],
-        "landmark_hint": "round microphone framed by riveted pressure ribs"
+        "landmark_hint": "a fighter"
       },
       {
-        "id": "shop_atrium",
-        "name": "Shop atrium",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "teal",
-        "backdrop": "plaza",
-        "mood": "pastel",
-        "visual_brief": "Shop atrium — empty stage against slim beams, pink accents.",
-        "architecture": "slim beams",
-        "lighting": "opal glow",
-        "key_objects": [
-          "empty stage",
-          "perforated bench"
-        ],
-        "landmark_hint": "empty stage framed by slim beams"
-      },
-      {
-        "id": "viewing_terrace",
-        "name": "Viewing terrace",
+        "id": "space",
+        "name": "Space Battle",
         "kind": "exterior",
         "floor": "concrete",
         "walls": "black",
-        "backdrop": "moon",
+        "backdrop": "space",
         "mood": "neon",
-        "visual_brief": "Viewing terrace — planet projection against stepped domes, cyan accents.",
-        "architecture": "stepped domes",
-        "lighting": "black sky rim",
+        "visual_brief": "Open space where missile trails cross between ships",
+        "architecture": "Battleships, drifting debris, a distant planet",
+        "lighting": "Starlight broken by explosions",
         "key_objects": [
-          "planet projection",
-          "marker post"
+          "ship",
+          "missile",
+          "debris"
         ],
-        "landmark_hint": "planet projection framed by stepped domes"
+        "landmark_hint": "a ship"
+      },
+      {
+        "id": "bridge",
+        "name": "Ship Bridge",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Command deck where operators track pilots and the giants",
+        "architecture": "Curved console rows around a captain's chair",
+        "lighting": "Blue screen glow and flashing red alerts",
+        "key_objects": [
+          "console",
+          "chair",
+          "screen"
+        ],
+        "landmark_hint": "a screen"
+      },
+      {
+        "id": "cafe",
+        "name": "Dumpling Café",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cramped dumpling café where a future idol works the counter",
+        "architecture": "Wooden counter, paper menus, steam baskets",
+        "lighting": "Warm red lanterns and kitchen steam",
+        "key_objects": [
+          "counter",
+          "table",
+          "lantern"
+        ],
+        "landmark_hint": "a lantern"
+      },
+      {
+        "id": "park",
+        "name": "Ship Park",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Grassy park on the city deck where pilots and idols meet",
+        "architecture": "Trees, a pond, a bench under the fake sky",
+        "lighting": "Soft evening light from the ceiling panels",
+        "key_objects": [
+          "bench",
+          "tree",
+          "fountain"
+        ],
+        "landmark_hint": "a fountain"
       }
     ]
   },
   "tone": {
-    "vibe": "Bright culture amid displacement",
-    "stakes": "Neighbors separated during a move lose their festival",
-    "humor": "A harmless mix-up involving noodle stand",
-    "pacing": "Quick demonstrations, a held reaction at Shop atrium, then quiet proof.",
+    "vibe": "Romantic space opera with songs.",
+    "stakes": "Survival and love.",
+    "humor": "Light.",
+    "pacing": "Concerts and battles.",
     "themes": [
-      "duty",
-      "trust",
-      "Performance"
+      "culture vs war",
+      "love",
+      "music"
     ]
   },
   "story_shapes": [
     {
-      "id": "protector_secret",
-      "fit": "Neighbors separated during a move lose their festival",
-      "world_hook": "In our city, the streets move whenever the ship does."
+      "id": "underdog_reveal",
+      "fit": "A singer's song saves the fleet.",
+      "world_hook": "In this city, which flies through space, the singers are as important as the pilots."
     },
     {
       "id": "rival_to_ally",
-      "fit": "Share portable meals",
-      "world_hook": "In our city, rival cafés perform on the same stage."
+      "fit": "Pilots.",
+      "world_hook": "In this city, pilots race in the sky every Sunday."
     },
     {
-      "id": "mentor_debt",
-      "fit": "Teach a simple clap",
-      "world_hook": "On this ship, our oldest cook remembers every neighborhood."
+      "id": "protector_secret",
+      "fit": "A pilot secretly guards an idol.",
+      "world_hook": "In this city, the idol's concerts end every war."
     }
   ],
   "threats": [
     {
-      "id": "cancelled_concert",
-      "kind": "Cancelled concert",
-      "signature": "Cancelled concert at Moving block — street arrows in foreground.",
-      "beats_normal_powers_by": "The plaza moved",
-      "counter_hint": "Sing from a kitchen window"
+      "id": "armada",
+      "kind": "giant battle armada",
+      "signature": "Thousands of pods jump in at once and surround the city ship.",
+      "beats_normal_powers_by": "Every fighter is outnumbered fifty to one.",
+      "counter_hint": "A song broadcast on every channel that makes the giants freeze."
     },
     {
-      "id": "food_spill",
-      "kind": "Food spill",
-      "signature": "Food spill at Station booth — round microphone in foreground.",
-      "beats_normal_powers_by": "The floor lurches",
-      "counter_hint": "Share portable meals"
+      "id": "ace_t",
+      "kind": "enemy ace in a custom suit",
+      "signature": "Outflies every pilot and picks off the squadron's leader.",
+      "beats_normal_powers_by": "Pilots who only fly in one mode get read and cut down.",
+      "counter_hint": "A pilot who switches modes mid-maneuver at the last second."
     },
     {
-      "id": "new_street_plan",
-      "kind": "New street plan",
-      "signature": "New street plan at Shop atrium — empty stage in foreground.",
-      "beats_normal_powers_by": "Old arrows disagree",
-      "counter_hint": "Follow the restaurant smell"
+      "id": "fold_fault",
+      "kind": "fold drive accident",
+      "signature": "The ship jumps and lands at the edge of nowhere.",
+      "beats_normal_powers_by": "No amount of firepower fixes a broken fold engine.",
+      "counter_hint": "An engineer kid rebuilds the drive from city parts."
     },
     {
-      "id": "silent_audience",
-      "kind": "Silent audience",
-      "signature": "Silent audience at Viewing terrace — planet projection in foreground.",
-      "beats_normal_powers_by": "No shared language",
-      "counter_hint": "Teach a simple clap"
+      "id": "silence",
+      "kind": "broadcast blackout",
+      "signature": "Jammers cut the idol's song off the air during the battle.",
+      "beats_normal_powers_by": "The one weapon that stops the giants can't reach them.",
+      "counter_hint": "Pilots carry the song on their own radios, fighter to fighter."
+    },
+    {
+      "id": "spy",
+      "kind": "shrunken giant infiltrator",
+      "signature": "A giant shrinks to human size and walks into the city.",
+      "beats_normal_powers_by": "Nobody can tell a spy from a citizen.",
+      "counter_hint": "Someone notices he has never heard music before."
     }
   ],
   "guardrails": {
     "never_break": [
-      "A civilian city travels aboard the ship",
-      "Zentradi are giant aliens",
-      "Human culture can surprise Zentradi",
-      "Songs are not mind control",
-      "Ship transformations affect civilians",
-      "No idol and ace pilot romantic triangle"
+      "No magic.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon songs.",
+      "No real nations."
     ],
     "canon_characters": [
-      "Hikaru Ichijyo",
       "Hikaru",
-      "Lynn Minmay",
+      "Hikaru Ichijyo",
       "Minmay",
-      "Misa Hayase",
+      "Lynn Minmay",
       "Misa",
       "Roy Focker",
-      "Roy",
-      "Maximilian Jenius",
-      "Milia Jenius",
-      "Claudia LaSalle",
+      "Max",
+      "Millia",
+      "Basara",
+      "Ranka",
+      "Sheryl",
+      "Alto Saotome",
+      "Freyja",
       "Bruno Global",
-      "Exsedol",
-      "Britai",
-      "Hayao Kakizaki",
-      "Lynn Kaifun"
+      "Kamjin",
+      "Britai"
     ],
     "signature_moves": [
-      "SDF-1",
       "VF-1 Valkyrie",
-      "Skull One",
-      "Daedalus Attack",
+      "Skull Squadron",
       "Do You Remember Love",
-      "My Boyfriend Is a Pilot"
+      "Ai Oboete Imasu ka",
+      "Fire Bomber",
+      "Lion by Sheryl and Ranka"
     ],
     "signature_combos": [
-      "No idol and ace pilot romantic triangle",
-      "Do not combine SDF-1 with VF-1 Valkyrie"
+      "A pilot torn between an idol and an officer",
+      "A rock singer pilot"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "Do you remember love"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid later series.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore.",
+      "No real songs."
     ]
   }
 }

@@ -66,10 +66,10 @@
       {
         "id": "data",
         "name": "Data player",
-        "description": "Predicts shots from notebooks of data.",
-        "everyday_use": "A girl calculates when the bus will arrive to the second.",
-        "combat_use": "Counters the opponent's habits.",
-        "visual": "Floating numbers and glasses glint.",
+        "description": "Player who records every opponent's habits in a notebook and plays the odds.",
+        "everyday_use": "A student who predicts the cafeteria menu from three weeks of notes.",
+        "combat_use": "Calling the opponent's next shot before he swings.",
+        "visual": "Numbers and percentages floating over the court.",
         "color": "white",
         "counters": [
           "power"
@@ -90,10 +90,10 @@
       {
         "id": "doubles",
         "name": "Doubles pair",
-        "description": "Two players moving like one.",
-        "everyday_use": "Twins carry a sofa up the stairs without speaking.",
-        "combat_use": "Formations, poaching.",
-        "visual": "Linked silhouettes.",
+        "description": "Two players who move as one unit at the net and baseline.",
+        "everyday_use": "Two brothers who finish each other's sentences at dinner.",
+        "combat_use": "Formations, poaches and switching sides mid-rally.",
+        "visual": "Two silhouettes moving in a mirrored line.",
         "color": "pink",
         "counters": [
           "baseline"
@@ -640,37 +640,37 @@
     {
       "id": "emperor",
       "kind": "unbeatable captain",
-      "signature": "Never loses a game.",
-      "beats_normal_powers_by": "He counters every shot.",
-      "counter_hint": "A brand-new shot invented mid-match."
+      "signature": "A captain who has never dropped a set and stands unmoving at the baseline.",
+      "beats_normal_powers_by": "Every shot the hero knows has been seen and answered.",
+      "counter_hint": "A brand-new shot invented in the middle of the match."
     },
     {
       "id": "data_wall",
       "kind": "data player",
-      "signature": "Predicts your every shot.",
-      "beats_normal_powers_by": "Habits become traps.",
-      "counter_hint": "Break your own patterns."
+      "signature": "A rival with a notebook who predicts every shot before it's hit.",
+      "beats_normal_powers_by": "Habits, angles and favorite shots all get read.",
+      "counter_hint": "Playing against your own habits and breaking the pattern."
     },
     {
       "id": "smasher",
       "kind": "monster smasher",
-      "signature": "Smashes that knock rackets loose.",
-      "beats_normal_powers_by": "Volleyers get blown off the net.",
-      "counter_hint": "Slice low so he can't load."
+      "signature": "A power player whose smashes crack the court surface.",
+      "beats_normal_powers_by": "Returning his shots hurts the wrist and the racket.",
+      "counter_hint": "Soft drop shots that drag him forward."
     },
     {
       "id": "heat",
       "kind": "summer heat",
-      "signature": "Third set at noon.",
-      "beats_normal_powers_by": "Stamina dies.",
-      "counter_hint": "Short points."
+      "signature": "A long final set under a blazing sun.",
+      "beats_normal_powers_by": "Skill disappears when legs give out.",
+      "counter_hint": "A training camp that built stamina months earlier."
     },
     {
       "id": "injury",
       "kind": "wrist strain",
-      "signature": "Pain on every serve.",
-      "beats_normal_powers_by": "Signature shots hurt.",
-      "counter_hint": "Switching to the other hand."
+      "signature": "A sharp pain flares in the hero's wrist mid-match.",
+      "beats_normal_powers_by": "His best shot is suddenly off the table.",
+      "counter_hint": "Switching hands or using pure footwork."
     }
   ],
   "guardrails": {

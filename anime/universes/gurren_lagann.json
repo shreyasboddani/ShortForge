@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,584 +20,707 @@
     }
   ],
   "power_system": {
-    "name": "spiral power, Gunmen",
+    "name": "Spiral energy and combining Gunmen",
     "system_kind": "supernatural",
-    "source": "Many humans live underground early on",
-    "acquisition": "Grow up underground and learn to solve problems in a village crew.",
-    "visible_signature": "Clay spins",
+    "source": "Spiral energy grows from a living being's fighting spirit and will to evolve; it powers mechs called Gunmen.",
+    "acquisition": "Villagers dig out of underground villages, find abandoned Gunmen and feed them guts.",
+    "awakening_age": null,
+    "visible_signature": "Green spiral glow around the pilot and mech; drills burst from every surface.",
     "categories": [
       {
-        "id": "pottery",
-        "name": "Pottery",
-        "description": "Pottery in Clay pit — Turn a clay bowl",
-        "everyday_use": "Turn a clay bowl",
-        "combat_use": "Mark the path in clay",
-        "visual": "Clay spins",
-        "color": "orange"
+        "id": "drill",
+        "name": "Drill power",
+        "description": "Spiral energy pushed into drills that grow from hands, mechs and even hair ornaments.",
+        "everyday_use": "A digger kid tunnels a new room for the village in an afternoon.",
+        "combat_use": "Drills that punch through armor, rock and other machines.",
+        "visual": "Green spinning cones bursting out of every surface.",
+        "color": "green",
+        "counters": [
+          "beastman"
+        ]
       },
       {
-        "id": "farming",
-        "name": "Farming",
-        "description": "Farming in Root shed — Count root crops",
-        "everyday_use": "Count root crops",
-        "combat_use": "Recover a green sprout",
-        "visual": "Leaves shake",
-        "color": "green"
+        "id": "combiner",
+        "name": "Combining",
+        "description": "Two Gunmen docking into one bigger machine controlled by both pilots.",
+        "everyday_use": "Two brothers lift a cart neither could move alone.",
+        "combat_use": "Combined punches and drills far stronger than either alone.",
+        "visual": "A small mech jamming into a bigger one's head and locking in.",
+        "color": "red",
+        "counters": [
+          "fortress"
+        ]
       },
       {
-        "id": "singing",
-        "name": "Singing",
-        "description": "Singing in Chant cave — Teach a work chant",
-        "everyday_use": "Teach a work chant",
-        "combat_use": "Wait for the familiar rhythm",
-        "visual": "Echoes ripple",
-        "color": "blue"
+        "id": "gunner",
+        "name": "Sniper",
+        "description": "Long rifle marksman protecting mech pilots from afar.",
+        "everyday_use": "A girl from the next village shoots lizards off the canyon wall for dinner.",
+        "combat_use": "Sniping cockpits and joints from a ridge.",
+        "visual": "A long rifle crack and a bright tracer.",
+        "color": "yellow",
+        "counters": [
+          "beastman"
+        ]
       },
       {
-        "id": "mapping",
-        "name": "Mapping",
-        "description": "Mapping in Map room — Sketch a tunnel",
-        "everyday_use": "Sketch a tunnel",
-        "combat_use": "Recognize a painted bowl",
-        "visual": "Chalk loops",
-        "color": "gold"
+        "id": "beastman",
+        "name": "Beastman Gunman",
+        "description": "Half-animal soldiers who pilot face-shaped Gunmen for the surface king.",
+        "everyday_use": "Villagers hide in tunnels when the ground shakes with footsteps.",
+        "combat_use": "Raids that smash villages and hunt humans.",
+        "visual": "Mechs that are giant faces on legs.",
+        "color": "orange",
+        "counters": [
+          "drill"
+        ]
+      },
+      {
+        "id": "fortress",
+        "name": "Fortress Gunman",
+        "description": "Huge walking fortresses carrying armies of Gunmen.",
+        "everyday_use": "A gray shape on the horizon makes the surface go silent.",
+        "combat_use": "Bombardment from cannons the size of houses.",
+        "visual": "A mountain-sized face with legs and towers.",
+        "color": "violet",
+        "counters": [
+          "gunner"
+        ]
+      },
+      {
+        "id": "spirit",
+        "name": "Fighting spirit",
+        "description": "Courage that feeds spiral power when a pilot refuses to give up.",
+        "everyday_use": "A boy screams at the dark tunnel until he walks into it.",
+        "combat_use": "Power spikes when a pilot shouts their resolve.",
+        "visual": "A green flare that doubles a mech's size.",
+        "color": "cyan",
+        "counters": [
+          "fortress"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the pottery scene. Story duty only, not a canon power level."
+        "id": "digger",
+        "label": "Digger",
+        "meaning": "Underground villager.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the farming scene. Story duty only, not a canon power level."
+        "id": "pilot",
+        "label": "Gunman pilot",
+        "meaning": "Pilots a mech.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the singing scene. Story duty only, not a canon power level."
+        "id": "brigade",
+        "label": "Brigade member",
+        "meaning": "Part of the rebel band.",
+        "order": 2
+      },
+      {
+        "id": "leader",
+        "label": "Leader",
+        "meaning": "Leads.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Light scatters",
-      "Sunlight feels impossible",
-      "Shouts overlap",
-      "Maps disagree"
+      "Spiral power fades without will.",
+      "Gunmen need pilots with guts.",
+      "Combining needs trust.",
+      "Overuse may cause harm."
     ],
     "combat_logic": [
-      "Mark the path in clay",
-      "Recover a green sprout",
-      "Wait for the familiar rhythm",
-      "Recognize a painted bowl"
+      "Guts make machines stronger.",
+      "Drill through obstacles.",
+      "Combine to beat bigger foes.",
+      "Never give up."
     ],
-    "naming_pattern": "Use a plain nickname based on clay spins. No named canon ability.",
+    "naming_pattern": "Gunmen named with bold words: '<Element> <Animal> King'. Never canon names.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "Many humans live underground early on."
+        "id": "spiral",
+        "text": "Spiral energy comes from will.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "Surface settlements face Beastmen."
+        "id": "gunmen",
+        "text": "Gunmen are mechs powered by spiral energy.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "Gunmen are large machines."
+        "id": "underground",
+        "text": "Humans lived underground in villages.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "Spiral Power relates to evolution."
+        "id": "surface",
+        "text": "Beastmen rule the surface.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Determination influences Spiral expression."
+        "id": "combine",
+        "text": "Gunmen can combine.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "A machine requires a compatible operator."
+        "id": "drill_key",
+        "text": "Core drills activate machines.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Village rules can restrict travel."
+        "id": "guts",
+        "text": "Courage increases power.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "Ordinary workers tire."
+        "id": "no_other_magic",
+        "text": "No other magic.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "A drawing of the sky is not daylight."
+        "id": "bigger",
+        "text": "Battles escalate in size.",
+        "kind": "soft"
+      },
+      {
+        "id": "heads",
+        "text": "Gunmen have faces on their bodies.",
+        "kind": "hard"
       }
     ],
     "terminology": [
       {
-        "id": "gunmen",
-        "term": "Gunmen",
-        "meaning": "large mechs",
-        "usage": "Gunmen? That's large mechs.",
+        "id": "spiral_t",
+        "term": "spiral power",
+        "meaning": "Energy.",
+        "usage": "spiral power surging",
         "canon_proper_noun": false
       },
       {
-        "id": "beastmen",
-        "term": "Beastmen",
-        "meaning": "surface inhabitants",
-        "usage": "Beastmen? That's surface inhabitants.",
+        "id": "gunman_t",
+        "term": "Gunman",
+        "meaning": "Mech.",
+        "usage": "my Gunman",
         "canon_proper_noun": false
-      },
-      {
-        "id": "spiral_power",
-        "term": "Spiral Power",
-        "meaning": "energy tied to evolution",
-        "usage": "Spiral Power? That's energy tied to evolution.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "surface",
-        "term": "surface",
-        "meaning": "land above ground",
-        "usage": "surface? That's land above ground.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "underground_village",
-        "term": "underground village",
-        "meaning": "a buried settlement",
-        "usage": "underground village? That's a buried settlement.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "pilot",
-        "term": "pilot",
-        "meaning": "machine operator",
-        "usage": "pilot? That's machine operator.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "spiral_king",
-        "term": "Spiral King",
-        "meaning": "a ruler",
-        "usage": "Spiral King? That's a ruler.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "jeeha",
-        "term": "Jeeha",
-        "meaning": "a village",
-        "usage": "Jeeha? That's a village.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "littner",
-        "term": "Littner",
-        "meaning": "a settlement",
-        "usage": "Littner? That's a settlement.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "teppelin",
-        "term": "Teppelin",
-        "meaning": "a capital",
-        "usage": "Teppelin? That's a capital.",
-        "canon_proper_noun": true
       },
       {
         "id": "core_drill",
-        "term": "Core Drill",
-        "meaning": "a special artifact",
-        "usage": "Core Drill? That's a special artifact.",
+        "term": "core drill",
+        "meaning": "Key.",
+        "usage": "the core drill glowed",
         "canon_proper_noun": false
       },
       {
-        "id": "spiral_beings",
-        "term": "Spiral beings",
-        "meaning": "potential bearers of Spiral energy",
-        "usage": "Spiral beings? That's potential bearers of Spiral energy.",
+        "id": "beastman_t",
+        "term": "Beastman",
+        "meaning": "Enemy race.",
+        "usage": "a Beastman raid",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "village",
+        "term": "underground village",
+        "meaning": "Home.",
+        "usage": "our village",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "surface_t",
+        "term": "surface",
+        "meaning": "Above ground.",
+        "usage": "the surface",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "combine_t",
+        "term": "combine",
+        "meaning": "Merge.",
+        "usage": "combine now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "brigade_t",
+        "term": "brigade",
+        "meaning": "Rebel group.",
+        "usage": "our brigade",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guts_t",
+        "term": "guts",
+        "meaning": "Courage.",
+        "usage": "show some guts",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "digger_t",
+        "term": "digger",
+        "meaning": "Tunneler.",
+        "usage": "a digger",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fortress_t",
+        "term": "fortress",
+        "meaning": "Giant mech.",
+        "usage": "a fortress",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pig_mole",
+        "term": "pig-mole",
+        "meaning": "Livestock.",
+        "usage": "pig-mole steak",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "earthquake",
+        "term": "quake",
+        "meaning": "Tremor.",
+        "usage": "a quake",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sunglasses",
+        "term": "shades",
+        "meaning": "Sunglasses.",
+        "usage": "cool shades",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sky",
+        "term": "sky",
+        "meaning": "The unseen above.",
+        "usage": "the sky",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "drill_t",
+        "term": "drill",
+        "meaning": "Weapon.",
+        "usage": "my drill",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "bold wedges",
-    "shading": "Split values with orange in the shadow",
-    "lighting": "dim floor light against honey rim",
-    "atmosphere": "Dusty defiance",
+    "linework": "Wild, exaggerated.",
+    "shading": "Bold.",
+    "lighting": "Bright desert, green glows.",
+    "atmosphere": "Desert wasteland and villages.",
     "palette": [
-      "orange",
-      "green",
-      "blue",
-      "gold"
+      "spiral green",
+      "desert orange",
+      "cape red",
+      "sky blue"
     ],
     "composition": [
-      "Open wide on Clay pit",
-      "Isolate echo bowl",
-      "Close on Open hillside"
+      "pointing to the sky",
+      "drill bursting",
+      "huge scale shots"
     ],
     "vfx_language": [
-      "Clay spins",
-      "Leaves shake",
-      "Echoes ripple",
-      "Chalk loops"
+      "green spirals",
+      "speed lines",
+      "explosions"
     ],
     "signature_shapes": [
-      "bold wedges",
-      "spirals",
-      "toothy arches"
+      "drill",
+      "face mech",
+      "shades"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Visible cue for Pottery. A stylized effect.",
+    "mark_meaning": "Green spiral glow grows with courage.",
     "hero_power_colors": [
-      "orange",
       "green",
-      "blue",
-      "gold"
+      "red",
+      "yellow",
+      "cyan",
+      "white"
     ],
     "crowd_color": "gold",
-    "threat_color": "red",
+    "threat_color": "violet",
+    "moods": [
+      "warm",
+      "neon",
+      "cool"
+    ],
+    "backdrops": [
+      "desert",
+      "canyon",
+      "mountains",
+      "space"
+    ],
+    "floors": [
+      "sand",
+      "dirt",
+      "stone"
+    ],
+    "walls": [
+      "orange",
+      "brown",
+      "red",
+      "yellow"
+    ],
     "cast_style": "ring",
     "power_style": "flare",
     "camera_bias": [
+      "low",
       "wide",
-      "insert",
-      "shoulder"
-    ],
-    "floors": [
-      "stone",
-      "wood",
-      "sand",
-      "grass"
-    ],
-    "walls": [
-      "black",
-      "brown"
-    ],
-    "moods": [
-      "gloomy",
-      "warm"
-    ],
-    "backdrops": [
-      "ruins",
-      "hills",
-      "yard",
-      "canyon"
+      "insert"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "bold wedges silhouette",
-      "spirals silhouette",
-      "toothy arches silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "small boy with a drill necklace",
+      "tall man with a cape and shades",
+      "girl with a rifle"
     ],
     "wardrobe": [
       {
-        "id": "pottery",
-        "who": "Pottery specialist",
-        "description": "orange satchel with bold wedges on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "village",
+        "who": "Villagers",
+        "description": "Rough clothes.",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
       },
       {
-        "id": "farming",
-        "who": "Farming specialist",
-        "description": "green varsity with spirals on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "cape",
+        "who": "Leaders",
+        "description": "Cape and shades.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
       },
       {
-        "id": "singing",
-        "who": "Singing specialist",
-        "description": "blue overalls with toothy arches on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "pilot",
+        "who": "Pilots",
+        "description": "Jacket.",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
       },
       {
-        "id": "mapping",
-        "who": "Mapping specialist",
-        "description": "gold scarf with bold wedges on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "sniper",
+        "who": "Snipers",
+        "description": "Light gear.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
       }
+    ],
+    "hair_face": [
+      "spiky hair",
+      "shades",
+      "bandages"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "clay pit pass",
-        "looks_like": "orange pass bearing a sketch of pot wheel",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "drill_g",
+        "name": "drill",
+        "looks_like": "a small drill",
+        "sculpt_hint": "cone, ring"
       },
       {
-        "id": "parcel",
-        "name": "root shed parcel",
-        "looks_like": "green parcel bearing a sketch of bean ladder",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "rifle",
+        "name": "rifle",
+        "looks_like": "a rifle",
+        "sculpt_hint": "long cylinder, stock"
       },
       {
-        "id": "journal",
-        "name": "chant cave journal",
-        "looks_like": "blue journal bearing a sketch of echo bowl",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "shades_g",
+        "name": "shades",
+        "looks_like": "pointy shades",
+        "sculpt_hint": "two triangles, bar"
       }
     ],
+    "species_traits": [
+      "beastmen"
+    ],
+    "faction_marks": [
+      "brigade flag",
+      "skull logo"
+    ],
     "oc_rules": [
-      "No digger boy with a unique spiral key",
-      "Create a worker from underground village",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No blue-haired drill boy with a caped brother.",
+      "No shades-wearing big bro.",
+      "OC Gunmen new.",
+      "OC brigades new."
     ]
   },
   "world": {
     "regions": [
-      "underground village",
-      "surface",
-      "wasteland"
+      "underground",
+      "surface desert",
+      "space"
     ],
     "institutions": [
-      "village council",
-      "work crew",
-      "surface camp"
+      "villages",
+      "beastman army",
+      "brigade"
     ],
     "factions": [
-      "villagers",
-      "Beastmen",
-      "travelers"
+      "surface-starved humans",
+      "beastmen",
+      "the brigade"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "king",
+      "generals",
+      "pilots"
     ],
     "everyday_life": [
-      "Turn a clay bowl",
-      "Count root crops",
-      "Teach a work chant",
-      "Sketch a tunnel",
-      "Inventory green sprout",
-      "Sketch sun flag",
-      "Run errands between Clay pit and Root shed"
+      "Villagers dig tunnels.",
+      "Kids watch pig-moles.",
+      "Elders forbid surface talk.",
+      "A girl hunts lizards.",
+      "Villagers dream of sky.",
+      "Quakes shake.",
+      "Diggers race."
     ],
     "environments": [
       {
-        "id": "clay_pit",
-        "name": "Clay pit",
+        "id": "tunnel",
+        "name": "Underground Village",
         "kind": "interior",
-        "floor": "stone",
-        "walls": "black",
-        "backdrop": "ruins",
-        "mood": "gloomy",
-        "visual_brief": "Clay pit — pot wheel against jagged vaults, orange accents.",
-        "architecture": "jagged vaults",
-        "lighting": "dim floor light",
-        "key_objects": [
-          "pot wheel",
-          "ore tray"
-        ],
-        "landmark_hint": "pot wheel framed by jagged vaults"
-      },
-      {
-        "id": "root_shed",
-        "name": "Root shed",
-        "kind": "interior",
-        "floor": "wood",
+        "floor": "dirt",
         "walls": "brown",
-        "backdrop": "hills",
-        "mood": "warm",
-        "visual_brief": "Root shed — bean ladder against open timber barn, green accents.",
-        "architecture": "open timber barn",
-        "lighting": "golden slats",
-        "key_objects": [
-          "bean ladder",
-          "straw pile"
-        ],
-        "landmark_hint": "bean ladder framed by open timber barn"
-      },
-      {
-        "id": "chant_cave",
-        "name": "Chant cave",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "black",
-        "backdrop": "ruins",
+        "backdrop": "none",
         "mood": "gloomy",
-        "visual_brief": "Chant cave — echo bowl against jagged vaults, blue accents.",
-        "architecture": "jagged vaults",
-        "lighting": "dim floor light",
+        "visual_brief": "Cramped underground village of dug rooms and ladders",
+        "architecture": "Packed-dirt walls, wooden props, pig-mole pens",
+        "lighting": "Flickering torchlight and dust in the air",
         "key_objects": [
-          "echo bowl",
-          "ore tray"
+          "torch",
+          "ladder",
+          "pig-mole"
         ],
-        "landmark_hint": "echo bowl framed by jagged vaults"
+        "landmark_hint": "a ladder"
       },
       {
-        "id": "map_room",
-        "name": "Map room",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "brown",
-        "backdrop": "yard",
-        "mood": "warm",
-        "visual_brief": "Map room — chalk wheel against smoke-dark rafters, gold accents.",
-        "architecture": "smoke-dark rafters",
-        "lighting": "apricot sparks",
-        "key_objects": [
-          "chalk wheel",
-          "worktable"
-        ],
-        "landmark_hint": "chalk wheel framed by smoke-dark rafters"
-      },
-      {
-        "id": "dry_ridge",
-        "name": "Dry ridge",
+        "id": "desert",
+        "name": "Surface Desert",
         "kind": "exterior",
         "floor": "sand",
-        "walls": "brown",
-        "backdrop": "canyon",
+        "walls": "orange",
+        "backdrop": "desert",
         "mood": "warm",
-        "visual_brief": "Dry ridge — green sprout against dry arches, orange accents.",
-        "architecture": "dry arches",
-        "lighting": "white noon",
+        "visual_brief": "Endless surface wasteland under a sky the villagers never saw",
+        "architecture": "Wind-carved rocks, half-buried mech wrecks",
+        "lighting": "Blinding sun and long hard shadows",
         "key_objects": [
-          "green sprout",
-          "stone marker"
+          "rock",
+          "wreck",
+          "cactus"
         ],
-        "landmark_hint": "green sprout framed by dry arches"
+        "landmark_hint": "a wreck"
       },
       {
-        "id": "open_hillside",
-        "name": "Open hillside",
+        "id": "canyon",
+        "name": "Canyon",
         "kind": "exterior",
-        "floor": "grass",
-        "walls": "brown",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "canyon",
+        "mood": "warm",
+        "visual_brief": "Red canyon where the brigade ambushes beastman convoys",
+        "architecture": "Sheer cliffs, rope bridges, narrow passes",
+        "lighting": "Hot sunset bouncing off red stone",
+        "key_objects": [
+          "cliff",
+          "rock",
+          "bridge"
+        ],
+        "landmark_hint": "a bridge"
+      },
+      {
+        "id": "fortress",
+        "name": "Fortress Interior",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Halls inside a captured walking fortress",
+        "architecture": "Huge stone corridors, iron gates, a throne room",
+        "lighting": "Cold torchlight and a rumbling floor",
+        "key_objects": [
+          "throne",
+          "pillar",
+          "door"
+        ],
+        "landmark_hint": "a throne"
+      },
+      {
+        "id": "camp",
+        "name": "Brigade Camp",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "yellow",
         "backdrop": "hills",
         "mood": "warm",
-        "visual_brief": "Open hillside — sun flag against low terraces, green accents.",
-        "architecture": "low terraces",
-        "lighting": "honey rim",
+        "visual_brief": "Brigade camp with tents around a bonfire",
+        "architecture": "Patched tents, a skull flag, parked Gunmen",
+        "lighting": "Orange firelight against a starry night",
         "key_objects": [
-          "sun flag",
-          "stile"
+          "tent",
+          "fire",
+          "flag"
         ],
-        "landmark_hint": "sun flag framed by low terraces"
+        "landmark_hint": "a flag"
+      },
+      {
+        "id": "space",
+        "name": "Space",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "space",
+        "mood": "neon",
+        "visual_brief": "Open space where mechs grow bigger than moons",
+        "architecture": "Stars, galaxies, drifting planets",
+        "lighting": "Endless starlight and green spiral flashes",
+        "key_objects": [
+          "planet",
+          "star",
+          "debris"
+        ],
+        "landmark_hint": "a planet"
+      },
+      {
+        "id": "city",
+        "name": "New City",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Rebuilt surface city where humans live in the open",
+        "architecture": "White towers, wide roads, a big statue",
+        "lighting": "Clear daylight over new rooftops",
+        "key_objects": [
+          "tower",
+          "statue",
+          "road"
+        ],
+        "landmark_hint": "a statue"
       }
     ]
   },
   "tone": {
-    "vibe": "Dusty defiance",
-    "stakes": "A child has never seen daylight",
-    "humor": "A harmless mix-up involving bean ladder",
-    "pacing": "Quick demonstrations, a held reaction at Dry ridge, then quiet proof.",
+    "vibe": "Over-the-top hype.",
+    "stakes": "Freedom.",
+    "humor": "Brash.",
+    "pacing": "Escalating.",
     "themes": [
-      "duty",
-      "trust",
-      "Pottery"
+      "believe in yourself",
+      "evolution",
+      "brotherhood"
     ]
   },
   "story_shapes": [
     {
-      "id": "protector_secret",
-      "fit": "A child has never seen daylight",
-      "world_hook": "In my village, the sky is a rumor."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "Recover a green sprout",
-      "world_hook": "In this cave, two crews claim the same patch of sunlight."
+      "id": "underdog_reveal",
+      "fit": "A digger's drill.",
+      "world_hook": "In this town, nobody's ever seen the sky."
     },
     {
       "id": "mentor_debt",
-      "fit": "Recognize a painted bowl",
-      "world_hook": "In my village, our oldest potter draws clouds."
+      "fit": "Big bro's belief.",
+      "world_hook": "In this town, the elders say the sky is a lie."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Beastmen raid.",
+      "world_hook": "In this town, giant machines come from above."
     }
   ],
   "threats": [
     {
-      "id": "dust_cloud",
-      "kind": "Dust cloud",
-      "signature": "Dust cloud at Chant cave — echo bowl in foreground.",
-      "beats_normal_powers_by": "Light scatters",
-      "counter_hint": "Mark the path in clay"
+      "id": "beast_raid",
+      "kind": "beastman raid party",
+      "signature": "Face-mechs crash through the tunnel roof and scatter villagers.",
+      "beats_normal_powers_by": "Shovels and slingshots can't dent their armor.",
+      "counter_hint": "A small drill mech that pierces straight into their face cockpits."
     },
     {
-      "id": "crop_shortage",
-      "kind": "Crop shortage",
-      "signature": "Crop shortage at Map room — chalk wheel in foreground.",
-      "beats_normal_powers_by": "Sunlight feels impossible",
-      "counter_hint": "Recover a green sprout"
+      "id": "fortress_t",
+      "kind": "walking fortress",
+      "signature": "A fortress marches on the camp with hundreds of Gunmen.",
+      "beats_normal_powers_by": "Single machines are too small to matter.",
+      "counter_hint": "Two mechs combining and drilling into its core from below."
     },
     {
-      "id": "echo_chamber",
-      "kind": "Echo chamber",
-      "signature": "Echo chamber at Dry ridge — green sprout in foreground.",
-      "beats_normal_powers_by": "Shouts overlap",
-      "counter_hint": "Wait for the familiar rhythm"
+      "id": "despair",
+      "kind": "loss of will",
+      "signature": "A pilot grieves and his mech stops moving mid-battle.",
+      "beats_normal_powers_by": "Spiral power drops to nothing without fighting spirit.",
+      "counter_hint": "A friend's shouted belief that relights his resolve."
     },
     {
-      "id": "wrong_tunnel",
-      "kind": "Wrong tunnel",
-      "signature": "Wrong tunnel at Open hillside — sun flag in foreground.",
-      "beats_normal_powers_by": "Maps disagree",
-      "counter_hint": "Recognize a painted bowl"
+      "id": "ambush",
+      "kind": "canyon ambush",
+      "signature": "Enemies drop from the cliffs while the brigade crosses.",
+      "beats_normal_powers_by": "Mechs are trapped in a narrow pass.",
+      "counter_hint": "A sniper on the ridge clearing the cliffs first."
+    },
+    {
+      "id": "quake",
+      "kind": "tunnel collapse",
+      "signature": "The village ceiling caves in, trapping families.",
+      "beats_normal_powers_by": "Fighting machines are too clumsy to dig people out.",
+      "counter_hint": "A digger who knows which rock will hold."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Many humans live underground early on",
-      "Surface settlements face Beastmen",
-      "Gunmen are large machines",
-      "Spiral Power relates to evolution",
-      "Determination influences Spiral expression",
-      "No digger boy with a unique spiral key"
+      "Spiral needs will.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon names.",
+      "No real nations."
     ],
     "canon_characters": [
       "Simon",
       "Kamina",
-      "Yoko Littner",
       "Yoko",
-      "Nia Teppelin",
+      "Nia",
       "Viral",
-      "Leeron",
+      "Lordgenome",
       "Rossiu",
       "Kittan",
-      "Kinon",
-      "Kiyal",
-      "Kiyoh",
+      "Leeron",
+      "Boota",
       "Dayakka",
-      "Lordgenome",
-      "Adiane",
-      "Thymilph"
+      "Gimmy",
+      "Darry",
+      "Anti-Spiral",
+      "Thymilph",
+      "Adiane"
     ],
     "signature_moves": [
-      "Giga Drill Break",
-      "Core Drill",
+      "Giga Drill Breaker",
+      "Gurren Lagann",
+      "Team Dai-Gurren",
       "Lagann",
-      "Gurren",
-      "Enki",
-      "Dai-Gurren"
+      "Tengen Toppa",
+      "Row Row Fight the Power"
     ],
     "signature_combos": [
-      "No digger boy with a unique spiral key",
-      "Do not combine Giga Drill Break with Core Drill"
+      "A drill boy and caped big brother",
+      "A girl sniper with a pink-scarf"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "Who the hell do you think I am"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore.",
+      "No fan service."
     ]
   }
 }

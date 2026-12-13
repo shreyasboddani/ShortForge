@@ -30,10 +30,10 @@
       {
         "id": "liar",
         "name": "Deceiver",
-        "description": "Wins by convincing lies and masks.",
-        "everyday_use": "A boy convinces his little sister that broccoli is candy.",
-        "combat_use": "False confessions, bluffs.",
-        "visual": "A paper mask slipping.",
+        "description": "Player who wins by lying smoothly and flipping alliances.",
+        "everyday_use": "A boy talks his way out of every detention.",
+        "combat_use": "Deceiving friends to steer votes.",
+        "visual": "A smile that slips into shadow.",
         "color": "violet",
         "counters": [
           "honest"
@@ -42,10 +42,10 @@
       {
         "id": "honest",
         "name": "Honest heart",
-        "description": "Trusts everyone and is hard to doubt.",
-        "everyday_use": "A girl returns a lost wallet to the station every week.",
-        "combat_use": "Votes others believe.",
-        "visual": "Clear light around the chest.",
+        "description": "Player who refuses to betray friends.",
+        "everyday_use": "A girl returns lost wallets without opening them.",
+        "combat_use": "Holding the group together through trust.",
+        "visual": "A clear warm glow.",
         "color": "white",
         "counters": [
           "mastermind"
@@ -54,10 +54,10 @@
       {
         "id": "analyst",
         "name": "Analyst",
-        "description": "Reads micro-expressions and patterns.",
-        "everyday_use": "A boy knows who ate the last pudding from one glance.",
-        "combat_use": "Spotting liars.",
-        "visual": "Zoomed eyes and pulse lines.",
+        "description": "Player who reads faces, odds and vote patterns like a puzzle.",
+        "everyday_use": "A boy who predicts who will show up late to class every morning.",
+        "combat_use": "Spotting lies and calculating how votes will fall.",
+        "visual": "Numbers floating around a focused stare.",
         "color": "cyan",
         "counters": [
           "liar"
@@ -66,10 +66,10 @@
       {
         "id": "mastermind",
         "name": "Hidden mastermind",
-        "description": "Pretends to be weak while controlling the game.",
-        "everyday_use": "A quiet kid who always ends up class rep without running.",
-        "combat_use": "Turning the rules against the game master.",
-        "visual": "A grin in shadow.",
+        "description": "Player who planned everything before the game began.",
+        "everyday_use": "A friend who always knows a little too much.",
+        "combat_use": "Pulling strings from behind.",
+        "visual": "A chessboard in shadow.",
         "color": "black",
         "counters": [
           "analyst"
@@ -78,10 +78,10 @@
       {
         "id": "peacemaker",
         "name": "Peacemaker",
-        "description": "Holds the group together.",
-        "everyday_use": "A girl splits snacks so everyone gets equal.",
-        "combat_use": "Calming panic.",
-        "visual": "Warm glow linking friends.",
+        "description": "Player who calms fights and keeps the group from breaking.",
+        "everyday_use": "A girl settles every argument at lunch.",
+        "combat_use": "Defusing panic during votes.",
+        "visual": "Soft light and open hands.",
         "color": "pink",
         "counters": [
           "liar"
@@ -90,10 +90,10 @@
       {
         "id": "wildcard",
         "name": "Wildcard",
-        "description": "Acts on impulse and breaks plans.",
-        "everyday_use": "A boy who jumps into the river on a dare.",
-        "combat_use": "Chaos that confuses everyone.",
-        "visual": "Sparks and jittery lines.",
+        "description": "Player nobody can predict, who acts on whim instead of plan.",
+        "everyday_use": "A boy who skips class to go fishing on the day of the test.",
+        "combat_use": "Wrecking careful plans with a random vote or confession.",
+        "visual": "Spinning dice and a crooked grin.",
         "color": "orange",
         "counters": [
           "mastermind"
@@ -486,9 +486,9 @@
         "walls": "white",
         "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Empty room with five chairs and a screen",
-        "architecture": "Bare walls",
-        "lighting": "Cold",
+        "visual_brief": "Game room where friends answer questions under a timer",
+        "architecture": "Round table, buttons, a screen",
+        "lighting": "Harsh spotlights",
         "key_objects": [
           "chair",
           "screen",
@@ -504,9 +504,9 @@
         "walls": "gray",
         "backdrop": "none",
         "mood": "gloomy",
-        "visual_brief": "Five booths in a row",
-        "architecture": "Curtains",
-        "lighting": "Dim",
+        "visual_brief": "Voting booths where secret ballots decide the round",
+        "architecture": "Small booths, curtains, a ballot box",
+        "lighting": "Dim booth lamps",
         "key_objects": [
           "booth",
           "button",
@@ -522,9 +522,9 @@
         "walls": "cream",
         "backdrop": "none",
         "mood": "pastel",
-        "visual_brief": "Normal classroom",
-        "architecture": "Desks",
-        "lighting": "Daylight",
+        "visual_brief": "Ordinary classroom before the game begins",
+        "architecture": "Desks, a chalkboard, windows",
+        "lighting": "Afternoon sun",
         "key_objects": [
           "desk",
           "board",
@@ -540,9 +540,9 @@
         "walls": "orange",
         "backdrop": "suburban",
         "mood": "warm",
-        "visual_brief": "Friends walking at sunset",
-        "architecture": "Houses",
-        "lighting": "Sunset",
+        "visual_brief": "Street home where friends talk after school",
+        "architecture": "Shops, a crosswalk, vending machines",
+        "lighting": "Golden evening light",
         "key_objects": [
           "streetlamp",
           "vending_machine",
@@ -558,9 +558,9 @@
         "walls": "black",
         "backdrop": "none",
         "mood": "neon",
-        "visual_brief": "Corridors with arrows",
-        "architecture": "Doors",
-        "lighting": "Neon strips",
+        "visual_brief": "Hallway maze inside the game building",
+        "architecture": "Long corridors, doors, cameras",
+        "lighting": "Flickering fluorescent light",
         "key_objects": [
           "door",
           "arrow",
@@ -576,9 +576,9 @@
         "walls": "green",
         "backdrop": "mountains",
         "mood": "cool",
-        "visual_brief": "Outdoor round in the hills",
-        "architecture": "Cabins",
-        "lighting": "Overcast",
+        "visual_brief": "Mountain site for an outdoor game round",
+        "architecture": "Trees, a cabin, trail markers",
+        "lighting": "Cool misty light",
         "key_objects": [
           "cabin",
           "sign",
@@ -594,9 +594,9 @@
         "walls": "blue",
         "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Late-night snack run",
-        "architecture": "Aisles",
-        "lighting": "Bright",
+        "visual_brief": "Convenience store where friends hang out",
+        "architecture": "Snack shelves, a counter, a fridge",
+        "lighting": "Bright store light",
         "key_objects": [
           "shelf",
           "register",
@@ -638,37 +638,37 @@
     {
       "id": "traitor_threat",
       "kind": "hidden traitor",
-      "signature": "Steers votes.",
-      "beats_normal_powers_by": "Honest players get framed.",
-      "counter_hint": "A trap only the traitor would fall for."
+      "signature": "One of the friends is secretly sabotaging the group.",
+      "beats_normal_powers_by": "Trust breaks and votes go wrong.",
+      "counter_hint": "Questions that make the traitor reveal themselves."
     },
     {
       "id": "master",
       "kind": "game master",
-      "signature": "Rules with tricks.",
-      "beats_normal_powers_by": "Logic gets twisted.",
-      "counter_hint": "Read every word of the rules."
+      "signature": "A host who changes rules to push the friends apart.",
+      "beats_normal_powers_by": "The group can't plan around new rules.",
+      "counter_hint": "Finding the loophole in the rules."
     },
     {
       "id": "secret",
       "kind": "exposed secret",
-      "signature": "A shameful secret is revealed.",
-      "beats_normal_powers_by": "Trust collapses.",
-      "counter_hint": "Forgiveness."
+      "signature": "A friend's embarrassing secret is revealed on screen.",
+      "beats_normal_powers_by": "The group splits in anger.",
+      "counter_hint": "Admitting the truth together."
     },
     {
       "id": "panic",
       "kind": "time panic",
-      "signature": "Ten seconds to vote.",
-      "beats_normal_powers_by": "Analysts can't think.",
-      "counter_hint": "A calm peacemaker."
+      "signature": "The timer is running and the group can't agree.",
+      "beats_normal_powers_by": "Panic leads to bad choices.",
+      "counter_hint": "A calm player who takes charge."
     },
     {
       "id": "mastermind_t",
       "kind": "mastermind friend",
-      "signature": "Pretends to be weak.",
-      "beats_normal_powers_by": "Everyone trusts him.",
-      "counter_hint": "An analyst who noticed one tiny tell."
+      "signature": "A trusted friend turns out to be planning everything.",
+      "beats_normal_powers_by": "He knows every weakness of the group.",
+      "counter_hint": "Turning his own plan back on him."
     }
   ],
   "guardrails": {

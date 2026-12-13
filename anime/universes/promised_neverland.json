@@ -31,10 +31,10 @@
       {
         "id": "strategist",
         "name": "Strategist",
-        "description": "Plans escapes ten steps ahead.",
-        "everyday_use": "A girl plans the week's chores so the little ones never argue.",
-        "combat_use": "Decoys, timed routes, misdirection.",
-        "visual": "Chess pieces and route lines in the air.",
+        "description": "Child who plans escapes several moves ahead and keeps every secret.",
+        "everyday_use": "A girl wins every chess game against the older kids.",
+        "combat_use": "Escape routes, decoys and timed distractions.",
+        "visual": "Chess pieces and a glowing map in the mind.",
         "color": "blue",
         "counters": [
           "observer"
@@ -43,10 +43,10 @@
       {
         "id": "runner",
         "name": "Runner",
-        "description": "Fast, agile, the best at tag.",
-        "everyday_use": "A boy wins every game of tag in the woods.",
-        "combat_use": "Carrying messages, leading pursuers away.",
-        "visual": "A blur through trees.",
+        "description": "Fast, fearless child who scouts the forest and outruns danger.",
+        "everyday_use": "A boy wins every tag game by circling through the trees.",
+        "combat_use": "Leading pursuers away and carrying the little ones.",
+        "visual": "Streaks of motion through the trees.",
         "color": "green",
         "counters": [
           "guardian"
@@ -55,10 +55,10 @@
       {
         "id": "observer",
         "name": "Observer",
-        "description": "Notices tiny details others miss.",
-        "everyday_use": "A kid knows which floorboard creaks.",
-        "combat_use": "Finding trackers, hidden doors, lies.",
-        "visual": "Magnified details glowing.",
+        "description": "Child who notices patterns others miss.",
+        "everyday_use": "A girl knows which floorboard creaks and when the adults walk by.",
+        "combat_use": "Spotting trackers, traps and lies.",
+        "visual": "Focused eyes and highlighted details.",
         "color": "cyan",
         "counters": [
           "strategist"
@@ -67,20 +67,20 @@
       {
         "id": "caretaker",
         "name": "Caretaker",
-        "description": "Keeps the young ones calm and fed.",
-        "everyday_use": "An older girl braids five kids' hair before breakfast.",
-        "combat_use": "Moving a crowd quietly.",
-        "visual": "A warm ring around little kids.",
+        "description": "Older child who keeps the little ones calm and together.",
+        "everyday_use": "A girl braids hair and sings until the toddlers sleep.",
+        "combat_use": "Keeping groups quiet and moving during an escape.",
+        "visual": "A warm glow around a cluster of kids.",
         "color": "pink",
         "counters": []
       },
       {
         "id": "inventor",
         "name": "Inventor",
-        "description": "Builds tools from scraps.",
-        "everyday_use": "A boy makes a toy boat from laundry pins.",
-        "combat_use": "Ropes, signals, decoys.",
-        "visual": "Sparks of small gadgets.",
+        "description": "Child who builds tools from scraps and books.",
+        "everyday_use": "A boy fixes the broken music box with a spoon handle.",
+        "combat_use": "Rope ladders, decoys and simple weapons.",
+        "visual": "Blueprints and scraps snapping together.",
         "color": "yellow",
         "counters": [
           "guardian"
@@ -89,10 +89,10 @@
       {
         "id": "guardian",
         "name": "Mother figure",
-        "description": "An adult caretaker who watches everything.",
-        "everyday_use": "A caretaker always knows where every child is.",
-        "combat_use": "Tracking, anticipating plans.",
-        "visual": "Eyes in the windows.",
+        "description": "Adult caretaker who watches every child with a smile.",
+        "everyday_use": "A mother figure who always knows where every child is.",
+        "combat_use": "Tracking escapees with uncanny precision.",
+        "visual": "A calm smile and a hidden device.",
         "color": "white",
         "counters": [
           "runner"
@@ -490,9 +490,9 @@
         "walls": "cream",
         "backdrop": "none",
         "mood": "pastel",
-        "visual_brief": "Long tables full of laughing kids",
-        "architecture": "Big windows",
-        "lighting": "Warm",
+        "visual_brief": "Orphanage dining hall where the children eat together",
+        "architecture": "Long tables, high windows, a big clock",
+        "lighting": "Warm, cheerful morning light",
         "key_objects": [
           "table",
           "bell",
@@ -508,9 +508,9 @@
         "walls": "green",
         "backdrop": "forest_mist",
         "mood": "gloomy",
-        "visual_brief": "Deep woods near the wall",
-        "architecture": "Trees",
-        "lighting": "Shafts",
+        "visual_brief": "Edge of the forest the children are told never to cross",
+        "architecture": "Tall trees, roots, a narrow path",
+        "lighting": "Soft light fading into shadow",
         "key_objects": [
           "tree",
           "rock",
@@ -526,9 +526,9 @@
         "walls": "black",
         "backdrop": "trees",
         "mood": "gloomy",
-        "visual_brief": "Lit iron gate at night",
-        "architecture": "Iron gate",
-        "lighting": "Lamp",
+        "visual_brief": "Gate where children are sent away forever",
+        "architecture": "Iron gate, lamps, a long road",
+        "lighting": "Cold night lamp light",
         "key_objects": [
           "gate",
           "lamp",
@@ -544,9 +544,9 @@
         "walls": "brown",
         "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Shelves of books and a reading table",
-        "architecture": "Shelves",
-        "lighting": "Lamp",
+        "visual_brief": "Library full of books with hidden messages",
+        "architecture": "Tall shelves, ladders, reading tables",
+        "lighting": "Dusty sunbeams",
         "key_objects": [
           "bookshelf",
           "table",
@@ -562,9 +562,9 @@
         "walls": "white",
         "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Rows of beds at night",
-        "architecture": "Beds",
-        "lighting": "Moonlight",
+        "visual_brief": "Children's dormitory with rows of beds",
+        "architecture": "Beds, a window, a shared closet",
+        "lighting": "Moonlight through the window",
         "key_objects": [
           "bed",
           "window",
@@ -580,9 +580,9 @@
         "walls": "gray",
         "backdrop": "walls",
         "mood": "cool",
-        "visual_brief": "Endless stone wall",
-        "architecture": "Stone",
-        "lighting": "Dusk",
+        "visual_brief": "Wall at the forest's far side that blocks escape",
+        "architecture": "Huge stone wall, cliff, a sheer drop",
+        "lighting": "Gray overcast light",
         "key_objects": [
           "wall",
           "rope",
@@ -598,9 +598,9 @@
         "walls": "white",
         "backdrop": "hills",
         "mood": "pastel",
-        "visual_brief": "Sheets drying in the sun",
-        "architecture": "Poles",
-        "lighting": "Noon",
+        "visual_brief": "Laundry field where sheets flap in the wind",
+        "architecture": "Clotheslines, baskets, grass",
+        "lighting": "Bright afternoon sun",
         "key_objects": [
           "laundry_line",
           "basket",
@@ -642,37 +642,37 @@
     {
       "id": "mom",
       "kind": "all-seeing caretaker",
-      "signature": "Knows every plan.",
-      "beats_normal_powers_by": "Runners get tracked, plans read.",
-      "counter_hint": "A fake plan she will discover."
+      "signature": "A smiling caretaker who seems to know every plan.",
+      "beats_normal_powers_by": "She is always one step ahead.",
+      "counter_hint": "A plan hidden even from the other children."
     },
     {
       "id": "tracker_t",
       "kind": "hidden tracker",
-      "signature": "Shows where every child is.",
-      "beats_normal_powers_by": "Hiding fails.",
-      "counter_hint": "Finding and moving it."
+      "signature": "A device in every child that reports their position.",
+      "beats_normal_powers_by": "Escapees are found no matter where they run.",
+      "counter_hint": "Finding the tracker and disabling it."
     },
     {
       "id": "hunters",
       "kind": "demon hunters",
-      "signature": "Hunt in the forest.",
-      "beats_normal_powers_by": "Kids can't outrun them.",
-      "counter_hint": "Misdirection and hiding."
+      "signature": "Monsters that hunt escaped children in the forest.",
+      "beats_normal_powers_by": "Children can't fight them head-on.",
+      "counter_hint": "Hiding, decoys and silence."
     },
     {
       "id": "traitor",
       "kind": "traitor",
-      "signature": "A friend reports the plan.",
-      "beats_normal_powers_by": "Trust breaks the team.",
-      "counter_hint": "Telling each person a different part."
+      "signature": "A child is secretly reporting to the adults.",
+      "beats_normal_powers_by": "Plans leak before they can work.",
+      "counter_hint": "Feeding false plans to test who tells."
     },
     {
       "id": "deadline",
       "kind": "shipping date",
-      "signature": "A friend leaves tomorrow.",
-      "beats_normal_powers_by": "No time to plan.",
-      "counter_hint": "An instant improvised escape."
+      "signature": "A friend is scheduled to leave in two days.",
+      "beats_normal_powers_by": "Time runs out for the slow plan.",
+      "counter_hint": "Moving the escape up and improvising."
     }
   ],
   "guardrails": {
@@ -687,11 +687,9 @@
     "canon_characters": [
       "Emma",
       "Norman",
-      "Ray",
       "Isabella",
       "Krone",
       "Phil",
-      "Don",
       "Gilda",
       "Mujika",
       "Sonju",
@@ -700,7 +698,9 @@
       "Lucas",
       "Conny",
       "Grace Field",
-      "Minerva"
+      "Minerva",
+      "Ray of Grace Field",
+      "Don of Grace Field"
     ],
     "signature_moves": [
       "Grace Field",

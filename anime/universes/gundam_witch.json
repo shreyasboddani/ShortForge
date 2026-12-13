@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,590 +20,703 @@
     }
   ],
   "power_system": {
-    "name": "Permet, school duels",
+    "name": "Corporate academy duels, Permet links and banned GUND tech",
     "system_kind": "technology",
-    "source": "Corporations dominate the school",
-    "acquisition": "Study at the corporate school through a sponsoring company.",
-    "visible_signature": "Seedlings unfold",
+    "source": "Students of a corporate-run pilot academy settle disputes by mobile suit duels; GUND-format suits link to the pilot's body through Permet and are banned for their danger.",
+    "acquisition": "Corporate heirs and scholarship kids enroll at the academy in pilot, engineering or management courses.",
+    "awakening_age": null,
+    "visible_signature": "Glowing Permet lines spread across a suit's frame and the pilot's skin when the link score climbs.",
     "categories": [
       {
-        "id": "growing",
-        "name": "Growing",
-        "description": "Growing in Herb dome — Label herb pots",
-        "everyday_use": "Label herb pots",
-        "combat_use": "Ask every dorm to grow one pot",
-        "visual": "Seedlings unfold",
-        "color": "green"
+        "id": "duelist",
+        "name": "Duel pilot",
+        "description": "A pilot-course student who wins academy duels one on one.",
+        "everyday_use": "A miner's kid from a far moon drives a harvester with perfect touch.",
+        "combat_use": "Close sword exchanges aimed at the opponent's head antenna.",
+        "visual": "A beam blade flash across the holographic dueling field.",
+        "color": "red",
+        "counters": [
+          "remote"
+        ]
       },
       {
-        "id": "scheduling",
-        "name": "Scheduling",
-        "description": "Scheduling in Design class — Reserve a practice room",
-        "everyday_use": "Reserve a practice room",
-        "combat_use": "Share one presentation",
-        "visual": "Two calendars collide",
-        "color": "white"
+        "id": "remote",
+        "name": "Bit-staff user",
+        "description": "A pilot who controls a cloud of remote shield-and-beam bits.",
+        "everyday_use": "A girl flies a cluster of drones to water a greenhouse.",
+        "combat_use": "Bits forming a shield wall, then scattering to fire from every side.",
+        "visual": "Floating blade pods swirling like a school of fish.",
+        "color": "cyan",
+        "counters": [
+          "sniper_w"
+        ]
       },
       {
-        "id": "design",
-        "name": "Design",
-        "description": "Design in Test room — Build a desk model",
-        "everyday_use": "Build a desk model",
-        "combat_use": "Check the student's initials",
-        "visual": "Transparent panels slide",
-        "color": "blue"
+        "id": "sniper_w",
+        "name": "Ranged pilot",
+        "description": "Beam rifle marksman who duels from long range.",
+        "everyday_use": "A student who flicks a wrapper into the café bin from ten tables away.",
+        "combat_use": "Long shots that break an antenna before the enemy gets close.",
+        "visual": "A thin bright beam crossing the arena.",
+        "color": "green",
+        "counters": [
+          "duelist"
+        ]
       },
       {
-        "id": "finance",
-        "name": "Finance",
-        "description": "Finance in Company fair — Track lunch costs",
-        "everyday_use": "Track lunch costs",
-        "combat_use": "Price an extra seat",
-        "visual": "Blue columns shrink",
-        "color": "pink"
+        "id": "engineer",
+        "name": "Mechanic team",
+        "description": "Mechanic-course students who build and tune suits for their house.",
+        "everyday_use": "A boy patches his family's cracked air filter with tape and wire.",
+        "combat_use": "Emergency repairs between rounds and clever loadout changes.",
+        "visual": "Tool sparks and open armor panels.",
+        "color": "yellow",
+        "counters": []
+      },
+      {
+        "id": "manager",
+        "name": "Management student",
+        "description": "Management-course students who win with contracts, sponsors and leverage.",
+        "everyday_use": "A girl talks the cafeteria into cheaper lunches for her house.",
+        "combat_use": "Buying parts, forming companies, pressuring rivals' parents.",
+        "visual": "Graph lines and contract glows.",
+        "color": "gold",
+        "counters": [
+          "duelist"
+        ]
+      },
+      {
+        "id": "permet",
+        "name": "High Permet link",
+        "description": "A deep body link to banned tech that boosts control and damages the pilot.",
+        "everyday_use": "A worker's prosthetic arm moves as smoothly as a real one.",
+        "combat_use": "Reflexes and bit control far beyond normal pilots.",
+        "visual": "Glowing red veins spreading over suit and skin.",
+        "color": "violet",
+        "counters": [
+          "remote"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the growing scene. Story duty only, not a canon power level."
+        "id": "first_year",
+        "label": "First-year",
+        "meaning": "New student.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the scheduling scene. Story duty only, not a canon power level."
+        "id": "pilot",
+        "label": "Duel pilot",
+        "meaning": "Holds a duel record.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the design scene. Story duty only, not a canon power level."
+        "id": "holder",
+        "label": "Holder",
+        "meaning": "Academy duel champion.",
+        "order": 2
+      },
+      {
+        "id": "heir",
+        "label": "Corporate heir",
+        "meaning": "Group leader.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "A sponsor pulls funding",
-      "Both houses booked the exhibition",
-      "A model was mislabeled",
-      "Budget misses a commuter"
+      "GUND links strain the body and are banned.",
+      "Duel stakes are binding.",
+      "Corporate parents control funding.",
+      "Earth students have fewer resources."
     ],
     "combat_logic": [
-      "Ask every dorm to grow one pot",
-      "Share one presentation",
-      "Check the student's initials",
-      "Price an extra seat"
+      "Break the opponent's antenna to win.",
+      "Remote bits need focus.",
+      "Mechanics win between duels.",
+      "Politics beats skill off the field."
     ],
-    "naming_pattern": "Use a plain nickname based on seedlings unfold. No named canon ability.",
+    "naming_pattern": "Suits get flower or bird names: '<Flower>'. Never canon suit names.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "Corporations dominate the school."
+        "id": "duels",
+        "text": "Disputes at the academy are settled by mobile suit duels.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "Students have company ties."
+        "id": "antenna",
+        "text": "A duel ends when a suit's head antenna is broken.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "The school hosts formal duels."
+        "id": "stakes",
+        "text": "Duelists agree on stakes beforehand, and the winner collects.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "The Holder is a unique position."
+        "id": "holder",
+        "text": "The top duelist is the holder.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Earthians face prejudice."
+        "id": "gund_ban",
+        "text": "GUND-format suits are banned.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "Spacians live in space."
+        "id": "permet_t",
+        "text": "Permet link score measures pilot-suit link.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Permet is a mineral."
+        "id": "corps",
+        "text": "Corporate groups run the academy.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "GUND technology has medical roots."
+        "id": "earth_space",
+        "text": "Spacian and Earthian students face prejudice.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "GUND format machines can burden pilots."
+        "id": "no_magic",
+        "text": "No magic.",
+        "kind": "hard"
+      },
+      {
+        "id": "bride",
+        "text": "Some stakes involve arranged engagements, a soft convention.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "asticassia",
-        "term": "Asticassia",
-        "meaning": "the technology school",
-        "usage": "Asticassia? That's the technology school.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "benerit_group",
-        "term": "Benerit Group",
-        "meaning": "a corporate group",
-        "usage": "Benerit Group? That's a corporate group.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "duel",
+        "id": "duel_t",
         "term": "duel",
-        "meaning": "a formal contest",
-        "usage": "duel? That's a formal contest.",
+        "meaning": "Formal fight.",
+        "usage": "I accept the duel",
         "canon_proper_noun": false
       },
       {
-        "id": "holder",
-        "term": "Holder",
-        "meaning": "top duel position",
-        "usage": "Holder? That's top duel position.",
+        "id": "holder_t",
+        "term": "holder",
+        "meaning": "Champion.",
+        "usage": "the holder",
         "canon_proper_noun": false
       },
       {
-        "id": "permet",
+        "id": "permet_t2",
         "term": "Permet",
-        "meaning": "a valuable mineral",
-        "usage": "Permet? That's a valuable mineral.",
+        "meaning": "Link material.",
+        "usage": "Permet score three",
         "canon_proper_noun": false
       },
       {
         "id": "gund",
-        "term": "GUND",
-        "meaning": "a medical technology",
-        "usage": "GUND? That's a medical technology.",
+        "term": "GUND format",
+        "meaning": "Banned tech.",
+        "usage": "GUND format",
         "canon_proper_noun": false
       },
       {
-        "id": "earthian",
-        "term": "Earthian",
-        "meaning": "someone from Earth",
-        "usage": "Earthian? That's someone from Earth.",
+        "id": "bit",
+        "term": "bit staff",
+        "meaning": "Remote pods.",
+        "usage": "bit staff out",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "antenna_t",
+        "term": "antenna",
+        "meaning": "Suit head fin.",
+        "usage": "break the antenna",
         "canon_proper_noun": false
       },
       {
         "id": "spacian",
         "term": "Spacian",
-        "meaning": "a space resident",
-        "usage": "Spacian? That's a space resident.",
+        "meaning": "Space people.",
+        "usage": "rich Spacians",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "earthian",
+        "term": "Earthian",
+        "meaning": "Earth people.",
+        "usage": "Earthian house",
         "canon_proper_noun": false
       },
       {
         "id": "house",
         "term": "house",
-        "meaning": "a student group",
-        "usage": "house? That's a student group.",
+        "meaning": "Student dorm group.",
+        "usage": "our house",
         "canon_proper_noun": false
       },
       {
-        "id": "mobile_suit",
-        "term": "mobile suit",
-        "meaning": "a machine",
-        "usage": "mobile suit? That's a machine.",
+        "id": "company",
+        "term": "student company",
+        "meaning": "Business club.",
+        "usage": "our student company",
         "canon_proper_noun": false
       },
       {
-        "id": "ad_stella",
-        "term": "Ad Stella",
-        "meaning": "the calendar",
-        "usage": "Ad Stella? That's the calendar.",
+        "id": "benerit",
+        "term": "group",
+        "meaning": "Corporate conglomerate.",
+        "usage": "the group decides",
         "canon_proper_noun": false
       },
       {
-        "id": "dueling_committee",
-        "term": "Dueling Committee",
-        "meaning": "the duel organizers",
-        "usage": "Dueling Committee? That's the duel organizers.",
+        "id": "pilot_course",
+        "term": "pilot course",
+        "meaning": "Major.",
+        "usage": "pilot course first-year",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "greenhouse",
+        "term": "greenhouse",
+        "meaning": "School garden.",
+        "usage": "the greenhouse",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "stakes_t",
+        "term": "stakes",
+        "meaning": "Duel prize.",
+        "usage": "the stakes",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "data_storm",
+        "term": "data storm",
+        "meaning": "Link overload.",
+        "usage": "a data storm",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "asticassia",
+        "term": "Asticassia",
+        "meaning": "The academy.",
+        "usage": "at Asticassia",
         "canon_proper_noun": true
       }
     ]
   },
   "visual_dna": {
-    "linework": "faceted glass",
-    "shading": "Split values with green in the shadow",
-    "lighting": "leaf dapple against lamp pools",
-    "atmosphere": "Sharp campus friction",
+    "linework": "Clean modern lines.",
+    "shading": "Glossy.",
+    "lighting": "Bright academy, holographic fields.",
+    "atmosphere": "Corporate academy in space.",
     "palette": [
-      "green",
-      "white",
-      "blue",
-      "pink"
+      "academy white",
+      "permet red",
+      "greenhouse green",
+      "corporate blue"
     ],
     "composition": [
-      "Open wide on Herb dome",
-      "Isolate suspended cube",
-      "Close on Student kitchen"
+      "two suits face off",
+      "cockpit link lines",
+      "greenhouse"
     ],
     "vfx_language": [
-      "Seedlings unfold",
-      "Two calendars collide",
-      "Transparent panels slide",
-      "Blue columns shrink"
+      "glowing lines",
+      "holo fields",
+      "shields"
     ],
     "signature_shapes": [
-      "faceted glass",
-      "sprouts",
-      "curved panels"
+      "duel field",
+      "bit staff",
+      "greenhouse"
     ]
   },
   "render_map": {
-    "mark_kind": "label",
-    "mark_meaning": "Visible cue for Growing. Editorial overlay only, no new powers.",
+    "mark_kind": "aura",
+    "mark_meaning": "Glow shows link score.",
     "hero_power_colors": [
+      "red",
+      "cyan",
       "green",
-      "white",
-      "blue",
-      "pink"
+      "yellow",
+      "gold"
     ],
-    "crowd_color": "pink",
-    "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "cool",
+      "pastel",
+      "neon"
+    ],
+    "backdrops": [
+      "space",
+      "orbit",
+      "schoolyard",
+      "city"
     ],
     "floors": [
-      "grass",
-      "wood",
       "tile",
+      "grass",
       "concrete"
     ],
     "walls": [
+      "white",
+      "blue",
       "green",
-      "cream",
-      "gray",
-      "teal",
-      "white"
+      "gray"
     ],
-    "moods": [
-      "pastel",
-      "warm",
-      "cool"
-    ],
-    "backdrops": [
-      "trees",
-      "schoolyard",
-      "city",
-      "plaza",
-      "yard",
-      "houses"
+    "cast_style": "beam",
+    "power_style": "ring",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "low"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "faceted glass silhouette",
-      "sprouts silhouette",
-      "curved panels silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "shy red-haired pilot",
+      "confident heiress",
+      "tall rival"
     ],
     "wardrobe": [
       {
-        "id": "growing",
-        "who": "Growing specialist",
-        "description": "green satchel with faceted glass on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "uniform",
+        "who": "Students",
+        "description": "Academy uniform.",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
       },
       {
-        "id": "scheduling",
-        "who": "Scheduling specialist",
-        "description": "white varsity with sprouts on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "pilot",
+        "who": "Pilots",
+        "description": "Pilot suit.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "combat_suit"
       },
       {
-        "id": "design",
-        "who": "Design specialist",
-        "description": "blue overalls with curved panels on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "mech",
+        "who": "Mechanics",
+        "description": "Jumpsuit.",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
       },
       {
-        "id": "finance",
-        "who": "Finance specialist",
-        "description": "pink scarf with faceted glass on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "exec",
+        "who": "Executives",
+        "description": "Suits.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "noble_coat"
       }
+    ],
+    "hair_face": [
+      "bright hair",
+      "shy smiles",
+      "confident smirks"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "herb dome pass",
-        "looks_like": "green pass bearing a sketch of tiered planter",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "tablet",
+        "name": "tablet",
+        "looks_like": "a tablet",
+        "sculpt_hint": "flat box"
       },
       {
-        "id": "parcel",
-        "name": "design class parcel",
-        "looks_like": "white parcel bearing a sketch of desk model",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "tomato",
+        "name": "tomato",
+        "looks_like": "a red tomato",
+        "sculpt_hint": "sphere, leaf"
       },
       {
-        "id": "journal",
-        "name": "test room journal",
-        "looks_like": "blue journal bearing a sketch of suspended cube",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "helmet",
+        "name": "helmet",
+        "looks_like": "a helmet",
+        "sculpt_hint": "dome"
       }
     ],
+    "species_traits": [],
+    "faction_marks": [
+      "group logos",
+      "house names"
+    ],
     "oc_rules": [
-      "No redheaded transfer student with a special machine",
-      "Create a worker from Earth",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No shy red-haired Mercury girl.",
+      "No heiress bride stake.",
+      "OC suits new.",
+      "OC houses new."
     ]
   },
   "world": {
     "regions": [
+      "academy front",
       "Earth",
-      "Mercury",
-      "Asticassia"
+      "corporate stations"
     ],
     "institutions": [
-      "Benerit Group",
-      "Asticassia",
-      "Dueling Committee"
+      "academy",
+      "group",
+      "companies"
     ],
     "factions": [
-      "Earthians",
       "Spacians",
-      "house students"
+      "Earthians",
+      "companies"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "president",
+      "heirs",
+      "students"
     ],
     "everyday_life": [
-      "Label herb pots",
-      "Reserve a practice room",
-      "Build a desk model",
-      "Track lunch costs",
-      "Inventory dorm sign",
-      "Sketch stacked bowls",
-      "Run errands between Herb dome and Design class"
+      "Students grow tomatoes.",
+      "Duels streamed to campus.",
+      "Mechanics fix suits overnight.",
+      "Heirs host parties.",
+      "Earth kids sit together.",
+      "A girl practices duels in sim.",
+      "Campus café is packed."
     ],
     "environments": [
       {
-        "id": "herb_dome",
-        "name": "Herb dome",
-        "kind": "exterior",
-        "floor": "grass",
-        "walls": "green",
-        "backdrop": "trees",
-        "mood": "pastel",
-        "visual_brief": "Herb dome — tiered planter against garden terraces, green accents.",
-        "architecture": "garden terraces",
-        "lighting": "leaf dapple",
-        "key_objects": [
-          "tiered planter",
-          "garden bench"
-        ],
-        "landmark_hint": "tiered planter framed by garden terraces"
-      },
-      {
-        "id": "design_class",
-        "name": "Design class",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "cream",
-        "backdrop": "schoolyard",
-        "mood": "warm",
-        "visual_brief": "Design class — desk model against wide classroom windows, white accents.",
-        "architecture": "wide classroom windows",
-        "lighting": "late sun",
-        "key_objects": [
-          "desk model",
-          "desk"
-        ],
-        "landmark_hint": "desk model framed by wide classroom windows"
-      },
-      {
-        "id": "test_room",
-        "name": "Test room",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "cool",
-        "visual_brief": "Test room — suspended cube against glazed dividers, blue accents.",
-        "architecture": "glazed dividers",
-        "lighting": "diffuse strips",
-        "key_objects": [
-          "suspended cube",
-          "rolling stool"
-        ],
-        "landmark_hint": "suspended cube framed by glazed dividers"
-      },
-      {
-        "id": "company_fair",
-        "name": "Company fair",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "teal",
-        "backdrop": "plaza",
-        "mood": "pastel",
-        "visual_brief": "Company fair — budget display against slim beams, pink accents.",
-        "architecture": "slim beams",
-        "lighting": "opal glow",
-        "key_objects": [
-          "budget display",
-          "perforated bench"
-        ],
-        "landmark_hint": "budget display framed by slim beams"
-      },
-      {
-        "id": "house_yard",
-        "name": "House yard",
+        "id": "field",
+        "name": "Duel Field",
         "kind": "exterior",
         "floor": "concrete",
         "walls": "white",
-        "backdrop": "yard",
-        "mood": "cool",
-        "visual_brief": "House yard — dorm sign against prefab work bays, green accents.",
-        "architecture": "prefab work bays",
-        "lighting": "sloping daylight",
+        "backdrop": "space",
+        "mood": "neon",
+        "visual_brief": "Holographic dueling arena on the academy front",
+        "architecture": "Projected terrain, barrier walls, drone cameras",
+        "lighting": "Bright holo light over a dark floor",
         "key_objects": [
-          "dorm sign",
-          "service cart"
+          "barrier",
+          "marker",
+          "drone"
         ],
-        "landmark_hint": "dorm sign framed by prefab work bays"
+        "landmark_hint": "a marker"
       },
       {
-        "id": "student_kitchen",
-        "name": "Student kitchen",
+        "id": "greenhouse",
+        "name": "Greenhouse",
+        "kind": "interior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Glass greenhouse where a student grows tomatoes alone",
+        "architecture": "Glass panels, planters, a watering can",
+        "lighting": "Soft sunlight filtered through glass",
+        "key_objects": [
+          "plant",
+          "bench",
+          "can"
+        ],
+        "landmark_hint": "tomato plants"
+      },
+      {
+        "id": "hangar",
+        "name": "House Hangar",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Earth house hangar crowded with one patched suit",
+        "architecture": "Steel racks, tool carts, a hoist chain",
+        "lighting": "Flat work strips and a welding glow",
+        "key_objects": [
+          "suit",
+          "tools",
+          "crane"
+        ],
+        "landmark_hint": "a suit"
+      },
+      {
+        "id": "dorm",
+        "name": "Earth House Dorm",
         "kind": "interior",
         "floor": "wood",
-        "walls": "cream",
-        "backdrop": "houses",
+        "walls": "orange",
+        "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Student kitchen — stacked bowls against narrow alcoves, white accents.",
-        "architecture": "narrow alcoves",
-        "lighting": "lamp pools",
+        "visual_brief": "Earth-student dorm common room full of mismatched furniture",
+        "architecture": "Old couches, a shared kitchen, a cork board",
+        "lighting": "Warm lamps and evening light",
         "key_objects": [
-          "stacked bowls",
-          "folding stool"
+          "couch",
+          "table",
+          "lamp"
         ],
-        "landmark_hint": "stacked bowls framed by narrow alcoves"
+        "landmark_hint": "a couch"
+      },
+      {
+        "id": "office",
+        "name": "Corporate Office",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Corporate meeting room above the academy",
+        "architecture": "Long glass table, wall screens, city view",
+        "lighting": "Cold blue light from the screens",
+        "key_objects": [
+          "table",
+          "screen",
+          "chair"
+        ],
+        "landmark_hint": "a screen"
+      },
+      {
+        "id": "cafe",
+        "name": "Campus Café",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Campus café where houses sit apart from each other",
+        "architecture": "Counter, round tables, a tray return",
+        "lighting": "Soft pastel daylight",
+        "key_objects": [
+          "table",
+          "cup",
+          "counter"
+        ],
+        "landmark_hint": "counter"
+      },
+      {
+        "id": "plaza",
+        "name": "Academy Plaza",
+        "kind": "exterior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Central academy plaza where duel results flash on screens",
+        "architecture": "Fountain, benches, a giant screen",
+        "lighting": "Bright artificial daylight",
+        "key_objects": [
+          "bench",
+          "fountain",
+          "screen"
+        ],
+        "landmark_hint": "a fountain"
       }
     ]
   },
   "tone": {
-    "vibe": "Sharp campus friction",
-    "stakes": "The greenhouse loses its place at school",
-    "humor": "A harmless mix-up involving desk model",
-    "pacing": "Quick demonstrations, a held reaction at House yard, then quiet proof.",
+    "vibe": "School drama turning dark corporate war.",
+    "stakes": "Freedom and friends.",
+    "humor": "Awkward shy hero.",
+    "pacing": "School, duel, twist.",
     "themes": [
-      "duty",
-      "trust",
-      "Growing"
+      "running vs advancing",
+      "family control",
+      "prejudice"
     ]
   },
   "story_shapes": [
     {
-      "id": "protector_secret",
-      "fit": "The greenhouse loses its place at school",
-      "world_hook": "At my school, a duel can settle a promise."
+      "id": "underdog_reveal",
+      "fit": "A scholarship kid wins a duel.",
+      "world_hook": "In this school, you settle every argument in a giant robot."
     },
     {
       "id": "rival_to_ally",
-      "fit": "Share one presentation",
-      "world_hook": "At my school, every company wants the best booth."
+      "fit": "Duelists bond.",
+      "world_hook": "In this school, the champion gets whatever the loser bet."
     },
     {
-      "id": "mentor_debt",
-      "fit": "Price an extra seat",
-      "world_hook": "At my school, our sponsor decides which project gets a room."
+      "id": "forbidden_power",
+      "fit": "A banned link.",
+      "world_hook": "In this school, one kind of robot is banned because it hurts its pilot."
     }
   ],
   "threats": [
     {
-      "id": "greenhouse_closure",
-      "kind": "Greenhouse closure",
-      "signature": "Greenhouse closure at Test room — suspended cube in foreground.",
-      "beats_normal_powers_by": "A sponsor pulls funding",
-      "counter_hint": "Ask every dorm to grow one pot"
+      "id": "holder_t",
+      "kind": "undefeated champion",
+      "signature": "Holds the top rank and has never lost an antenna.",
+      "beats_normal_powers_by": "Every pilot is outclassed in a straight sword fight.",
+      "counter_hint": "Remote bits that strike the antenna from behind."
     },
     {
-      "id": "schedule_clash",
-      "kind": "Schedule clash",
-      "signature": "Schedule clash at Company fair — budget display in foreground.",
-      "beats_normal_powers_by": "Both houses booked the exhibition",
-      "counter_hint": "Share one presentation"
+      "id": "corp_t",
+      "kind": "corporate parent",
+      "signature": "Orders a student expelled or a house disbanded.",
+      "beats_normal_powers_by": "No duel can overturn a board decision.",
+      "counter_hint": "A student company that becomes too valuable to cut."
     },
     {
-      "id": "lost_proposal",
-      "kind": "Lost proposal",
-      "signature": "Lost proposal at House yard — dorm sign in foreground.",
-      "beats_normal_powers_by": "A model was mislabeled",
-      "counter_hint": "Check the student's initials"
+      "id": "gund_t",
+      "kind": "link overload",
+      "signature": "The banned link spikes and the pilot starts bleeding light.",
+      "beats_normal_powers_by": "The stronger the control, the more it hurts.",
+      "counter_hint": "A mechanic who throttles the link mid-duel."
     },
     {
-      "id": "unpaid_lunch",
-      "kind": "Unpaid lunch",
-      "signature": "Unpaid lunch at Student kitchen — stacked bowls in foreground.",
-      "beats_normal_powers_by": "Budget misses a commuter",
-      "counter_hint": "Price an extra seat"
+      "id": "prejudice",
+      "kind": "Spacian prejudice",
+      "signature": "Earth students get mocked, cheated and locked out.",
+      "beats_normal_powers_by": "Talent means nothing if nobody lets you duel.",
+      "counter_hint": "Winning a duel the bullies can't ignore."
+    },
+    {
+      "id": "sabotage",
+      "kind": "rigged suit",
+      "signature": "A rival tampers with a suit the night before.",
+      "beats_normal_powers_by": "The pilot is sent out with a broken machine.",
+      "counter_hint": "Mechanics who check every bolt at dawn."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Corporations dominate the school",
-      "Students have company ties",
-      "The school hosts formal duels",
-      "The Holder is a unique position",
-      "Earthians face prejudice",
-      "No redheaded transfer student with a special machine"
+      "No magic.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon suits.",
+      "No romance stakes forced."
     ],
     "canon_characters": [
-      "Suletta Mercury",
       "Suletta",
-      "Miorine Rembran",
+      "Suletta Mercury",
       "Miorine",
-      "Guel Jeturk",
+      "Miorine Rembran",
       "Guel",
-      "Elan Ceres",
-      "Shaddiq Zenelli",
-      "Nika Nanaura",
-      "Chuatury Panlunch",
+      "Guel Jeturk",
+      "Elan",
+      "Shaddiq",
       "Chuchu",
-      "Prospera Mercury",
+      "Nika",
       "Prospera",
-      "Delling Rembran",
-      "Lauda Neill",
-      "Secelia Dote"
+      "Delling",
+      "Eri",
+      "Lauda",
+      "Martin",
+      "Lilique"
     ],
     "signature_moves": [
-      "Aerial",
+      "Gundam Aerial",
       "Calibarn",
-      "Schwarzette",
-      "Pharact",
       "Darilbalde",
-      "Gundvolva"
+      "Pharact",
+      "Michaelis",
+      "Lfrith"
     ],
     "signature_combos": [
-      "No redheaded transfer student with a special machine",
-      "Do not combine Aerial with Calibarn"
+      "A shy Mercury pilot with a GUND suit and an heiress",
+      "A bride-for-the-holder rule"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "If you run, you gain one"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid second season reveals.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore.",
+      "No forced romance."
     ]
   }
 }

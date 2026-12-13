@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,553 +20,669 @@
     }
   ],
   "power_system": {
-    "name": "psychic powers, Neo-Tokyo",
+    "name": "Psychic awakening in a rebuilt megacity under military secrecy",
     "system_kind": "supernatural",
-    "source": "Neo-Tokyo follows destruction of old Tokyo",
-    "acquisition": "Keep ordinary teens outside the research program and abilities rare.",
-    "visible_signature": "Water rings widen",
+    "source": "A secret government program unlocks psychic power in test subjects; the power grows faster than any body or mind can hold.",
+    "acquisition": "Through drug-and-experiment programs or a violent accidental awakening after contact with a test subject.",
+    "awakening_age": null,
+    "visible_signature": "Air ripples, debris lifts and cracks spiderweb outward; veins on the temples throb as power builds.",
     "categories": [
-      {
-        "id": "perception",
-        "name": "Perception",
-        "description": "Perception in Evening class — Notice a rattling cup",
-        "everyday_use": "Notice a rattling cup",
-        "combat_use": "Use the water ripples",
-        "visual": "Water rings widen",
-        "color": "blue"
-      },
-      {
-        "id": "drawing",
-        "name": "Drawing",
-        "description": "Drawing in Child bedroom — Sketch a recurring dream",
-        "everyday_use": "Sketch a recurring dream",
-        "combat_use": "Compare the old drawing",
-        "visual": "Charcoal spirals",
-        "color": "white"
-      },
       {
         "id": "telekinesis",
         "name": "Telekinesis",
-        "description": "Telekinesis in Observation bay — Float a paper crane",
-        "everyday_use": "Float a paper crane",
-        "combat_use": "Return a familiar paper toy",
-        "visual": "A corner lifts",
-        "color": "pink"
+        "description": "A test subject whose mind moves, crushes and lifts matter.",
+        "everyday_use": "A kid in the ward stacks his breakfast trays without touching them.",
+        "combat_use": "Crushing tanks, ripping roads apart, deflecting bullets.",
+        "visual": "Cracking spheres of force and buckling concrete.",
+        "color": "white",
+        "counters": [
+          "firearms"
+        ]
       },
       {
-        "id": "reassurance",
-        "name": "Reassurance",
-        "description": "Reassurance in Elevated street — Read a story aloud",
-        "everyday_use": "Read a story aloud",
-        "combat_use": "Repeat a quiet story",
-        "visual": "Pages settle",
-        "color": "gold"
+        "id": "precog",
+        "name": "Precognition",
+        "description": "A subject who sees flashes of what is about to happen.",
+        "everyday_use": "A girl warns the nurse a glass will fall seconds before it does.",
+        "combat_use": "Warning allies of ambushes and collapses.",
+        "visual": "Ghostly afterimages of the next moment.",
+        "color": "cyan",
+        "counters": [
+          "ambush"
+        ]
+      },
+      {
+        "id": "telepathy",
+        "name": "Telepathy",
+        "description": "A subject who speaks into minds and feels emotions nearby.",
+        "everyday_use": "A quiet boy always knows when the guard is coming.",
+        "combat_use": "Calling for help across the city, reading attackers.",
+        "visual": "Pale ripples spreading from the forehead.",
+        "color": "violet",
+        "counters": [
+          "telekinesis"
+        ]
+      },
+      {
+        "id": "bike_gang",
+        "name": "Bike gang skill",
+        "description": "Teen biker who lives for speed and loyalty to the gang.",
+        "everyday_use": "Delinquents race each other to the noodle stand after class.",
+        "combat_use": "High-speed chases, slides and swinging pipes.",
+        "visual": "Red tail-light streaks across the highway.",
+        "color": "red",
+        "counters": [
+          "precog"
+        ]
+      },
+      {
+        "id": "firearms",
+        "name": "Military weaponry",
+        "description": "Soldier or rebel trained with guns and explosives.",
+        "everyday_use": "An old man in the slums still cleans his army rifle on Sundays.",
+        "combat_use": "Firefights in streets and ruins.",
+        "visual": "Muzzle flashes and smoke.",
+        "color": "yellow",
+        "counters": [
+          "bike_gang"
+        ]
+      },
+      {
+        "id": "ambush",
+        "name": "Resistance tactics",
+        "description": "Street fighter who uses alleys, traps and surprise.",
+        "everyday_use": "A runner who knows every shortcut through the ruins.",
+        "combat_use": "Ambushes from rooftops and sewers.",
+        "visual": "Shadows moving in a dark alley.",
+        "color": "green",
+        "counters": [
+          "firearms"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the perception scene. Story duty only, not a canon power level."
+        "id": "street",
+        "label": "Street kid",
+        "meaning": "No powers.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the drawing scene. Story duty only, not a canon power level."
+        "id": "subject",
+        "label": "Test subject",
+        "meaning": "Numbered lab psychic.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the telekinesis scene. Story duty only, not a canon power level."
+        "id": "awakened",
+        "label": "Awakened psychic",
+        "meaning": "Power beyond control.",
+        "order": 2
+      },
+      {
+        "id": "catastrophic",
+        "label": "Catastrophic level",
+        "meaning": "Can level a city.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Glass makes speech inaudible",
-      "A dream is mistaken for news",
-      "Children panic over movement",
-      "People shout over the child"
+      "Power swells past what the body can hold, causing pain and mutation.",
+      "Uncontrolled bursts destroy whatever is near.",
+      "Lab drugs keep power stable but cause dependence.",
+      "Military satellites can strike psychics from orbit."
     ],
     "combat_logic": [
-      "Use the water ripples",
-      "Compare the old drawing",
-      "Return a familiar paper toy",
-      "Repeat a quiet story"
+      "Telekinesis beats guns until the psychic tires.",
+      "Children working together can restrain one rogue.",
+      "Fear makes power erratic.",
+      "Raw power without control destroys allies too."
     ],
-    "naming_pattern": "Use a plain nickname based on water rings widen. No named canon ability.",
+    "naming_pattern": "Test subjects are numbers: 'Number <two digits>'. OCs get new numbers, never canon ones.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "Neo-Tokyo follows destruction of old Tokyo."
+        "id": "lab_secret",
+        "text": "The psychic program is a military secret.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "Psychic ability is rare."
+        "id": "numbers",
+        "text": "Lab psychics are called by number, not name.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "The city has government research subjects."
+        "id": "grows",
+        "text": "Psychic power grows and becomes harder to control.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "An esper can have a youthful body."
+        "id": "body_limit",
+        "text": "The body can break under too much power.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Uncontrolled power can disturb matter."
+        "id": "crater",
+        "text": "The city was rebuilt beside a crater from a past disaster.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "Power is not proof of emotional maturity."
+        "id": "martial",
+        "text": "The army and police control the streets with force.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Ordinary students cannot learn telekinesis in class."
+        "id": "gangs",
+        "text": "Teen bike gangs fight each other on the highways.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "Construction and unrest coexist."
+        "id": "no_magic",
+        "text": "Powers are psychic, not spells.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "Use the manga timeline consistently."
+        "id": "drugs",
+        "text": "Subjects need lab medicine to stay stable.",
+        "kind": "hard"
+      },
+      {
+        "id": "friendship",
+        "text": "Old friendships break under sudden power.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "neo_tokyo",
-        "term": "Neo-Tokyo",
-        "meaning": "the rebuilt capital",
-        "usage": "Neo-Tokyo? That's the rebuilt capital.",
-        "canon_proper_noun": true
+        "id": "subject",
+        "term": "test subject",
+        "meaning": "A lab psychic.",
+        "usage": "he was a test subject",
+        "canon_proper_noun": false
       },
       {
         "id": "esper",
         "term": "esper",
-        "meaning": "a psychic subject",
-        "usage": "esper? That's a psychic subject.",
+        "meaning": "Psychic person.",
+        "usage": "an esper broke the bridge",
         "canon_proper_noun": false
       },
       {
-        "id": "telekinesis",
-        "term": "telekinesis",
-        "meaning": "movement by mental force",
-        "usage": "telekinesis? That's movement by mental force.",
+        "id": "capsule",
+        "term": "capsules",
+        "meaning": "Street pills and lab drugs.",
+        "usage": "he needs his capsules",
         "canon_proper_noun": false
       },
       {
-        "id": "psychic_power",
-        "term": "psychic power",
-        "meaning": "an extraordinary mental ability",
-        "usage": "psychic power? That's an extraordinary mental ability.",
+        "id": "gang",
+        "term": "bike gang",
+        "meaning": "Teen motorcycle crew.",
+        "usage": "my bike gang",
         "canon_proper_noun": false
       },
       {
-        "id": "number",
-        "term": "number",
-        "meaning": "an experimental identifier",
-        "usage": "number? That's an experimental identifier.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "crater",
-        "term": "crater",
-        "meaning": "a scar from destruction",
-        "usage": "crater? That's a scar from destruction.",
+        "id": "crater_t",
+        "term": "the crater",
+        "meaning": "Ruin from the old blast.",
+        "usage": "out by the crater",
         "canon_proper_noun": false
       },
       {
         "id": "stadium",
-        "term": "stadium",
-        "meaning": "a major construction site",
-        "usage": "stadium? That's a major construction site.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "olympics",
-        "term": "Olympics",
-        "meaning": "a planned event",
-        "usage": "Olympics? That's a planned event.",
+        "term": "Olympic stadium",
+        "meaning": "Construction site over the crater.",
+        "usage": "the stadium site",
         "canon_proper_noun": false
       },
       {
         "id": "colonel",
         "term": "colonel",
-        "meaning": "a senior officer",
-        "usage": "colonel? That's a senior officer.",
+        "meaning": "Military commander.",
+        "usage": "the colonel wants him",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "satellite",
+        "term": "laser satellite",
+        "meaning": "Orbital weapon.",
+        "usage": "they fired the satellite",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "resistance",
+        "term": "resistance",
+        "meaning": "Anti-government cell.",
+        "usage": "the resistance hid me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "riot",
+        "term": "riot police",
+        "meaning": "Street troops.",
+        "usage": "riot police everywhere",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "reform",
+        "term": "reform school",
+        "meaning": "School for delinquents.",
+        "usage": "reform school sucks",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "psychic_wave",
+        "term": "psychic wave",
+        "meaning": "Power burst.",
+        "usage": "a psychic wave hit",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cult",
+        "term": "street cult",
+        "meaning": "Group worshipping a coming savior.",
+        "usage": "the street cult chanted",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "highway",
+        "term": "highway",
+        "meaning": "Elevated roads for racing.",
+        "usage": "racing on the highway",
         "canon_proper_noun": false
       },
       {
         "id": "lab",
         "term": "lab",
-        "meaning": "a research room",
-        "usage": "lab? That's a research room.",
+        "meaning": "Secret facility.",
+        "usage": "they took him to the lab",
         "canon_proper_noun": false
       },
       {
-        "id": "protest",
-        "term": "protest",
-        "meaning": "a public demonstration",
-        "usage": "protest? That's a public demonstration.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "capsule",
-        "term": "capsule",
-        "meaning": "a sealed container",
-        "usage": "capsule? That's a sealed container.",
-        "canon_proper_noun": false
+        "id": "neo_tokyo",
+        "term": "Neo-Tokyo",
+        "meaning": "The rebuilt megacity.",
+        "usage": "Neo-Tokyo at night",
+        "canon_proper_noun": true
       }
     ]
   },
   "visual_dna": {
-    "linework": "dense hatching",
-    "shading": "Split values with blue in the shadow",
-    "lighting": "late sun against leaf dapple",
-    "atmosphere": "Urban dread",
+    "linework": "Hyper-detailed hand-drawn city art.",
+    "shading": "Rich painted shadows, neon highlights.",
+    "lighting": "Neon nights, searchlights.",
+    "atmosphere": "Dense megacity, ruins, military tension.",
     "palette": [
-      "blue",
-      "white",
-      "pink",
-      "gold"
+      "bike red",
+      "neon blue",
+      "ruin gray",
+      "blast white"
     ],
     "composition": [
-      "Open wide on Evening class",
-      "Isolate paper crane",
-      "Close on Quiet garden"
+      "bike slide",
+      "giant crater wide shot",
+      "psychic in white room"
     ],
     "vfx_language": [
-      "Water rings widen",
-      "Charcoal spirals",
-      "A corner lifts",
-      "Pages settle"
+      "shockwave domes",
+      "floating debris",
+      "light trails"
     ],
     "signature_shapes": [
-      "dense hatching",
-      "orbital curves",
-      "broken towers"
+      "red motorcycle",
+      "crater",
+      "pill capsule"
     ]
   },
   "render_map": {
-    "mark_kind": "label",
-    "mark_meaning": "Visible cue for Perception. Editorial overlay only, no new powers.",
+    "mark_kind": "aura",
+    "mark_meaning": "Psychics glow by power type; gang members have red trails.",
     "hero_power_colors": [
-      "blue",
       "white",
-      "pink",
-      "gold"
+      "cyan",
+      "violet",
+      "green",
+      "yellow"
     ],
-    "crowd_color": "gold",
+    "crowd_color": "blue",
     "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
-    ],
-    "floors": [
-      "wood",
-      "tile",
-      "street",
-      "stone",
-      "grass"
-    ],
-    "walls": [
-      "cream",
-      "gray",
-      "green"
-    ],
     "moods": [
-      "warm",
-      "cool",
+      "neon",
       "gloomy",
-      "pastel"
+      "cool"
     ],
     "backdrops": [
-      "schoolyard",
-      "houses",
       "city",
+      "neon",
       "ruins",
-      "trees"
+      "alley"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "tile"
+    ],
+    "walls": [
+      "gray",
+      "black",
+      "white",
+      "red"
+    ],
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "follow",
+      "wide"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "dense hatching silhouette",
-      "orbital curves silhouette",
-      "broken towers silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "teen in a red jacket by a bike",
+      "pale child with numbered gown",
+      "soldier in a gas mask"
     ],
     "wardrobe": [
       {
-        "id": "perception",
-        "who": "Perception specialist",
-        "description": "blue satchel with dense hatching on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "gang",
+        "who": "Bike gangs",
+        "description": "Leather jacket, jeans.",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
       },
       {
-        "id": "drawing",
-        "who": "Drawing specialist",
-        "description": "white varsity with orbital curves on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "gown",
+        "who": "Subjects",
+        "description": "White gown, number.",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
       },
       {
-        "id": "telekinesis",
-        "who": "Telekinesis specialist",
-        "description": "pink overalls with broken towers on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "soldier",
+        "who": "Army",
+        "description": "Fatigues, helmet.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
       },
       {
-        "id": "reassurance",
-        "who": "Reassurance specialist",
-        "description": "gold scarf with dense hatching on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "student",
+        "who": "Reform school",
+        "description": "Uniform.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
       }
+    ],
+    "hair_face": [
+      "pale wrinkled children",
+      "shaggy teen hair",
+      "sweaty brows"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "evening class pass",
-        "looks_like": "blue pass bearing a sketch of tea glass",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "bike",
+        "name": "motorcycle",
+        "looks_like": "a low sleek bike",
+        "sculpt_hint": "two torus wheels, long box body"
       },
       {
-        "id": "parcel",
-        "name": "child bedroom parcel",
-        "looks_like": "white parcel bearing a sketch of charcoal sketch",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "capsule",
+        "name": "pill capsule",
+        "looks_like": "a two-tone capsule",
+        "sculpt_hint": "capsule shape"
       },
       {
-        "id": "journal",
-        "name": "observation bay journal",
-        "looks_like": "pink journal bearing a sketch of paper crane",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "pipe",
+        "name": "steel pipe",
+        "looks_like": "a pipe",
+        "sculpt_hint": "cylinder"
       }
     ],
+    "species_traits": [],
+    "faction_marks": [
+      "gang patches",
+      "lab numbers"
+    ],
     "oc_rules": [
-      "No red bike and unstable childhood friend",
-      "Create a worker from Neo-Tokyo",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No red-jacket leader with a red bike.",
+      "No angry friend who mutates into flesh.",
+      "OC subjects use new numbers.",
+      "OC gangs have new names."
     ]
   },
   "world": {
     "regions": [
-      "Neo-Tokyo",
-      "old Tokyo",
-      "Olympic site"
+      "megacity",
+      "crater",
+      "ruins"
     ],
     "institutions": [
-      "research program",
-      "city council",
-      "secondary school"
+      "army",
+      "lab",
+      "government"
     ],
     "factions": [
-      "students",
-      "espers",
-      "protesters"
+      "gangs",
+      "resistance",
+      "army",
+      "cults"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "colonel",
+      "lab",
+      "soldiers",
+      "civilians",
+      "gangs"
     ],
     "everyday_life": [
-      "Notice a rattling cup",
-      "Sketch a recurring dream",
-      "Float a paper crane",
-      "Read a story aloud",
-      "Inventory tilted clock",
-      "Sketch picture book",
-      "Run errands between Evening class and Child bedroom"
+      "Bike gangs race the highway at midnight.",
+      "Riot police tear-gas a protest.",
+      "A bar owner patches up a gang kid.",
+      "Kids sell capsules on the street.",
+      "Construction lights glow over the crater.",
+      "A cult chants about a savior.",
+      "Teachers lecture bored delinquents."
     ],
     "environments": [
       {
-        "id": "evening_class",
-        "name": "Evening class",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "cream",
-        "backdrop": "schoolyard",
-        "mood": "warm",
-        "visual_brief": "Evening class — tea glass against wide classroom windows, blue accents.",
-        "architecture": "wide classroom windows",
-        "lighting": "late sun",
-        "key_objects": [
-          "tea glass",
-          "desk"
-        ],
-        "landmark_hint": "tea glass framed by wide classroom windows"
-      },
-      {
-        "id": "child_bedroom",
-        "name": "Child bedroom",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "cream",
-        "backdrop": "houses",
-        "mood": "warm",
-        "visual_brief": "Child bedroom — charcoal sketch against narrow alcoves, white accents.",
-        "architecture": "narrow alcoves",
-        "lighting": "lamp pools",
-        "key_objects": [
-          "charcoal sketch",
-          "folding stool"
-        ],
-        "landmark_hint": "charcoal sketch framed by narrow alcoves"
-      },
-      {
-        "id": "observation_bay",
-        "name": "Observation bay",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "cool",
-        "visual_brief": "Observation bay — paper crane against glazed dividers, pink accents.",
-        "architecture": "glazed dividers",
-        "lighting": "diffuse strips",
-        "key_objects": [
-          "paper crane",
-          "rolling stool"
-        ],
-        "landmark_hint": "paper crane framed by glazed dividers"
-      },
-      {
-        "id": "elevated_street",
-        "name": "Elevated street",
+        "id": "highway",
+        "name": "Night Highway",
         "kind": "exterior",
         "floor": "street",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "gloomy",
-        "visual_brief": "Elevated street — construction board against tower blocks, gold accents.",
-        "architecture": "tower blocks",
-        "lighting": "wet reflections",
+        "walls": "black",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Elevated highway where biker gangs race at night",
+        "architecture": "Long overpass, guardrails, city towers beyond",
+        "lighting": "Streetlights and red tail-light streaks",
         "key_objects": [
-          "construction board",
-          "road sign"
+          "rail",
+          "lamp",
+          "sign"
         ],
-        "landmark_hint": "construction board framed by tower blocks"
+        "landmark_hint": "a highway sign"
       },
       {
-        "id": "old_district",
-        "name": "Old district",
+        "id": "lab",
+        "name": "White Lab Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Sterile white room where children are tested",
+        "architecture": "Glass walls, monitoring screens, a single bed",
+        "lighting": "Flat clinical light with no shadows",
+        "key_objects": [
+          "bed",
+          "toy",
+          "monitor"
+        ],
+        "landmark_hint": "a giant toy"
+      },
+      {
+        "id": "crater",
+        "name": "Crater Ruins",
         "kind": "exterior",
-        "floor": "stone",
+        "floor": "concrete",
         "walls": "gray",
         "backdrop": "ruins",
         "mood": "gloomy",
-        "visual_brief": "Old district — tilted clock against fractured arcade, blue accents.",
-        "architecture": "fractured arcade",
-        "lighting": "dusty rays",
+        "visual_brief": "Ruins at the edge of the old crater",
+        "architecture": "Broken towers, a vast round pit, rubble",
+        "lighting": "Gray light and drifting dust",
         "key_objects": [
-          "tilted clock",
-          "broken pillar"
+          "rubble",
+          "girder",
+          "fence"
         ],
-        "landmark_hint": "tilted clock framed by fractured arcade"
+        "landmark_hint": "a broken tower"
       },
       {
-        "id": "quiet_garden",
-        "name": "Quiet garden",
-        "kind": "exterior",
-        "floor": "grass",
-        "walls": "green",
-        "backdrop": "trees",
-        "mood": "pastel",
-        "visual_brief": "Quiet garden — picture book against garden terraces, white accents.",
-        "architecture": "garden terraces",
-        "lighting": "leaf dapple",
+        "id": "bar",
+        "name": "Gang Bar",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Smoky gang bar where bikers trade rumors",
+        "architecture": "Counter, pinball machine, bikes outside",
+        "lighting": "Neon beer signs and haze",
         "key_objects": [
-          "picture book",
-          "garden bench"
+          "jukebox",
+          "counter",
+          "stool"
         ],
-        "landmark_hint": "picture book framed by garden terraces"
+        "landmark_hint": "a jukebox"
+      },
+      {
+        "id": "school",
+        "name": "Reform School",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Run-down reform school with bored teachers",
+        "architecture": "Graffiti halls, cracked windows, a yard",
+        "lighting": "Flat afternoon light",
+        "key_objects": [
+          "desk",
+          "board",
+          "window"
+        ],
+        "landmark_hint": "a graffiti board"
+      },
+      {
+        "id": "stadium",
+        "name": "Stadium Construction",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "yellow",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Half-built stadium where the army hides its secret",
+        "architecture": "Concrete stands, scaffolding, cranes",
+        "lighting": "Floodlights over wet concrete",
+        "key_objects": [
+          "crane",
+          "fence",
+          "barrier"
+        ],
+        "landmark_hint": "a crane"
+      },
+      {
+        "id": "sewer",
+        "name": "Sewer Tunnel",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "green",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Sewer tunnels rebels use to move under the city",
+        "architecture": "Brick arches, pipes, ankle-deep water",
+        "lighting": "Flashlight beams in the dark",
+        "key_objects": [
+          "pipe",
+          "ladder",
+          "crate"
+        ],
+        "landmark_hint": "a ladder"
       }
     ]
   },
   "tone": {
-    "vibe": "Urban dread",
-    "stakes": "A frightened child is treated like a disaster",
-    "humor": "A harmless mix-up involving charcoal sketch",
-    "pacing": "Quick demonstrations, a held reaction at Old district, then quiet proof.",
+    "vibe": "Explosive, paranoid cyberpunk with teen rage.",
+    "stakes": "A friend, the city.",
+    "humor": "Teen banter.",
+    "pacing": "Chase, burst, destruction.",
     "themes": [
-      "duty",
-      "trust",
-      "Perception"
+      "power corrupts",
+      "youth vs authority",
+      "friendship breaking"
     ]
   },
   "story_shapes": [
     {
+      "id": "forbidden_power",
+      "fit": "A kid's sudden power.",
+      "world_hook": "In this city, the army takes any kid who makes a glass crack by looking."
+    },
+    {
       "id": "protector_secret",
-      "fit": "A frightened child is treated like a disaster",
-      "world_hook": "In our city, the pavement shakes when one kid has a nightmare."
+      "fit": "A friend hides a test subject.",
+      "world_hook": "In this city, the numbered kids in white never leave the lab."
     },
     {
       "id": "rival_to_ally",
-      "fit": "Compare the old drawing",
-      "world_hook": "In this class, two kids draw tomorrow differently."
-    },
-    {
-      "id": "mentor_debt",
-      "fit": "Repeat a quiet story",
-      "world_hook": "In our block, the teacher knows what every tremor means."
+      "fit": "Rival gangs unite.",
+      "world_hook": "In this city, bike gangs rule the highway after midnight."
     }
   ],
   "threats": [
     {
-      "id": "tremor",
-      "kind": "Tremor",
-      "signature": "Tremor at Observation bay — paper crane in foreground.",
-      "beats_normal_powers_by": "Glass makes speech inaudible",
-      "counter_hint": "Use the water ripples"
+      "id": "rogue",
+      "kind": "rogue psychic",
+      "signature": "A teen's power explodes out of control and levels a district.",
+      "beats_normal_powers_by": "Guns, tanks and walls are crushed like paper.",
+      "counter_hint": "Another psychic who reaches him with telepathy, not force."
     },
     {
-      "id": "false_alarm",
-      "kind": "False alarm",
-      "signature": "False alarm at Elevated street — construction board in foreground.",
-      "beats_normal_powers_by": "A dream is mistaken for news",
-      "counter_hint": "Compare the old drawing"
+      "id": "army",
+      "kind": "army squad",
+      "signature": "Soldiers sweep the streets for escaped subjects.",
+      "beats_normal_powers_by": "Gangs are outnumbered and outgunned.",
+      "counter_hint": "Ambushes through sewers and alleys."
     },
     {
-      "id": "floating_desks",
-      "kind": "Floating desks",
-      "signature": "Floating desks at Old district — tilted clock in foreground.",
-      "beats_normal_powers_by": "Children panic over movement",
-      "counter_hint": "Return a familiar paper toy"
+      "id": "satellite",
+      "kind": "orbital laser",
+      "signature": "A beam from space targets the psychic from orbit.",
+      "beats_normal_powers_by": "No shield on the ground can block it.",
+      "counter_hint": "A precog who sees where it will strike."
     },
     {
-      "id": "crowd_fear",
-      "kind": "Crowd fear",
-      "signature": "Crowd fear at Quiet garden — picture book in foreground.",
-      "beats_normal_powers_by": "People shout over the child",
-      "counter_hint": "Repeat a quiet story"
+      "id": "rival_gang",
+      "kind": "rival biker gang",
+      "signature": "A rival gang attacks on the highway at night.",
+      "beats_normal_powers_by": "Speed and pipes on both sides.",
+      "counter_hint": "A trap set at the highway exit."
+    },
+    {
+      "id": "mutation",
+      "kind": "body mutation",
+      "signature": "A psychic's body starts to warp beyond control.",
+      "beats_normal_powers_by": "Nobody can fight their own body.",
+      "counter_hint": "A friend who refuses to leave him alone."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Neo-Tokyo follows destruction of old Tokyo",
-      "Psychic ability is rare",
-      "The city has government research subjects",
-      "An esper can have a youthful body",
-      "Uncontrolled power can disturb matter",
-      "No red bike and unstable childhood friend"
+      "Powers cost the body.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon numbers.",
+      "No drug use glorified."
     ],
     "canon_characters": [
       "Kaneda",
@@ -578,31 +694,35 @@
       "Takashi",
       "Kiyoko",
       "Masaru",
-      "Lady Miyako",
-      "Colonel Shikishima",
       "Yamagata",
       "Kai",
+      "Colonel Shikishima",
+      "Doctor Onishi",
       "Ryu",
       "Nezu",
-      "Chiyoko"
+      "Lady Miyako"
     ],
     "signature_moves": [
+      "Kaneda's Bike",
+      "Akira Project",
       "Number 28",
       "Number 41",
-      "Number 25",
-      "Number 26",
-      "Number 27",
-      "Great Tokyo Empire"
+      "Kaneda Slide",
+      "Capsules Gang"
     ],
     "signature_combos": [
-      "No red bike and unstable childhood friend",
-      "Do not combine Number 28 with Number 41"
+      "A red-jacket gang leader with a red bike and his friend who gains psychic power",
+      "Wrinkled children psychics with numbers"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "Tetsuo",
+      "Kaneda"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the identity of the sealed subject.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore or body horror detail.",
+      "No drug use."
     ]
   }
 }

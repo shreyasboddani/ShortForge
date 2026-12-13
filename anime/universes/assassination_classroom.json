@@ -30,10 +30,10 @@
       {
         "id": "stealth",
         "name": "Stealth",
-        "description": "Moves quietly and goes unnoticed.",
-        "everyday_use": "A boy grabs the last bread roll before anyone notices.",
-        "combat_use": "Sneaking during class games.",
-        "visual": "A soft shimmer as they vanish.",
+        "description": "Student who sneaks up quietly and strikes from blind spots.",
+        "everyday_use": "A boy can walk through the house at midnight without waking anyone.",
+        "combat_use": "Silent approaches and surprise strikes.",
+        "visual": "A faint shadow slipping past.",
         "color": "cyan",
         "counters": [
           "athlete"
@@ -42,10 +42,10 @@
       {
         "id": "strategy",
         "name": "Strategist",
-        "description": "Plans class tactics.",
-        "everyday_use": "A girl organizes the class trip in one hour.",
-        "combat_use": "Clever traps for games.",
-        "visual": "Glowing plan lines.",
+        "description": "Student who plans team assassinations.",
+        "everyday_use": "A girl organizes the class schedule perfectly.",
+        "combat_use": "Coordinated traps with the whole class.",
+        "visual": "Glowing map lines.",
         "color": "blue",
         "counters": [
           "athlete"
@@ -54,10 +54,10 @@
       {
         "id": "athlete",
         "name": "Athlete",
-        "description": "Fast and strong.",
-        "everyday_use": "A boy races the bus home.",
-        "combat_use": "Obstacle courses.",
-        "visual": "Speed streaks.",
+        "description": "Student strong and fast enough to keep up in physical training.",
+        "everyday_use": "A boy who wins every race on sports day without trying.",
+        "combat_use": "Chasing down targets and pinning them in place.",
+        "visual": "Speed lines and flying sweat.",
         "color": "green",
         "counters": [
           "sniper"
@@ -66,10 +66,10 @@
       {
         "id": "sniper",
         "name": "Sharpshooter",
-        "description": "Perfect aim with toy pellets.",
-        "everyday_use": "A girl tosses paper balls into the bin across the room.",
-        "combat_use": "Precision shots in drills.",
-        "visual": "Target reticle.",
+        "description": "Student with perfect aim.",
+        "everyday_use": "A girl hits a can across the yard with a pebble.",
+        "combat_use": "Long shots with a training rifle.",
+        "visual": "A crosshair flash.",
         "color": "red",
         "counters": [
           "stealth"
@@ -78,10 +78,10 @@
       {
         "id": "scholar",
         "name": "Scholar",
-        "description": "Top grades in a subject.",
-        "everyday_use": "A boy tutors the whole class in math.",
-        "combat_use": "Winning midterms.",
-        "visual": "Floating numbers.",
+        "description": "Student who studies relentlessly to beat the elite main campus.",
+        "everyday_use": "A boy who explains the math homework to the whole class at lunch.",
+        "combat_use": "Top exam scores and traps built from science class.",
+        "visual": "Stacks of books and glowing notes.",
         "color": "gold",
         "counters": [
           "strategy"
@@ -90,10 +90,10 @@
       {
         "id": "tech",
         "name": "Tech expert",
-        "description": "Builds gadgets.",
-        "everyday_use": "A kid fixes the class TV.",
-        "combat_use": "Drones, traps.",
-        "visual": "Sparks.",
+        "description": "Student who builds gadgets, drones and trick devices.",
+        "everyday_use": "A girl who fixes the class's broken projector with a hairpin.",
+        "combat_use": "Spy drones, decoys and remote-triggered traps.",
+        "visual": "Circuit lines glowing across a tablet.",
         "color": "yellow",
         "counters": [
           "stealth"
@@ -485,9 +485,9 @@
         "walls": "wood",
         "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Old wooden classroom",
-        "architecture": "Wood walls",
-        "lighting": "Sunny",
+        "visual_brief": "Old mountain schoolhouse where the misfit class studies",
+        "architecture": "Wooden building, creaky floors, a small porch",
+        "lighting": "Warm sun through old windows",
         "key_objects": [
           "desk",
           "board",
@@ -503,9 +503,9 @@
         "walls": "green",
         "backdrop": "trees",
         "mood": "pastel",
-        "visual_brief": "Grass field for PE",
-        "architecture": "Trees",
-        "lighting": "Sun",
+        "visual_brief": "Mountain field where students train for assassinations",
+        "architecture": "Grass, targets, a tree line",
+        "lighting": "Bright afternoon light",
         "key_objects": [
           "tree",
           "rope",
@@ -521,9 +521,9 @@
         "walls": "white",
         "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Polished elite hall",
-        "architecture": "Columns",
-        "lighting": "Bright",
+        "visual_brief": "Main campus hall where elite students look down on the class",
+        "architecture": "Marble floors, trophy cases, banners",
+        "lighting": "Cold polished light",
         "key_objects": [
           "pillar",
           "stage",
@@ -539,9 +539,9 @@
         "walls": "brown",
         "backdrop": "hills",
         "mood": "warm",
-        "visual_brief": "Trail up the hill",
-        "architecture": "Steps",
-        "lighting": "Morning",
+        "visual_brief": "Steep mountain path to the schoolhouse",
+        "architecture": "Dirt steps, roots, a railing",
+        "lighting": "Dappled morning light",
         "key_objects": [
           "rock",
           "sign",
@@ -557,9 +557,9 @@
         "walls": "teal",
         "backdrop": "forest_mist",
         "mood": "cool",
-        "visual_brief": "Pool built in a creek",
-        "architecture": "Rocks",
-        "lighting": "Shade",
+        "visual_brief": "Creek pool the teacher made in the woods",
+        "architecture": "Rocks, a small dam, clear water",
+        "lighting": "Sparkling summer light",
         "key_objects": [
           "rock",
           "water",
@@ -575,9 +575,9 @@
         "walls": "cream",
         "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Assembly hall",
-        "architecture": "Stage",
-        "lighting": "Overhead",
+        "visual_brief": "School gym for the big assembly",
+        "architecture": "Bleachers, a stage, basketball hoops",
+        "lighting": "Flat overhead light",
         "key_objects": [
           "stage",
           "chair",
@@ -593,9 +593,9 @@
         "walls": "orange",
         "backdrop": "city",
         "mood": "warm",
-        "visual_brief": "Shops below the hill",
-        "architecture": "Shops",
-        "lighting": "Sunset",
+        "visual_brief": "Town street students visit after school",
+        "architecture": "Shops, a bus stop, cafés",
+        "lighting": "Golden evening light",
         "key_objects": [
           "shop",
           "sign",
@@ -637,37 +637,37 @@
     {
       "id": "main_campus",
       "kind": "elite rival class",
-      "signature": "Mocks and blocks.",
-      "beats_normal_powers_by": "Grades and bullying crush confidence.",
-      "counter_hint": "Winning in the exam."
+      "signature": "The main campus students mock and challenge the misfit class.",
+      "beats_normal_powers_by": "They have better grades and better resources.",
+      "counter_hint": "Winning the exam as a team."
     },
     {
       "id": "principal",
       "kind": "strict principal",
-      "signature": "Rigs rules.",
-      "beats_normal_powers_by": "Systems favor the elite.",
-      "counter_hint": "Playing the rules perfectly."
+      "signature": "A principal who keeps the misfit class at the bottom on purpose.",
+      "beats_normal_powers_by": "Rules are rigged against them.",
+      "counter_hint": "Beating him at his own game."
     },
     {
       "id": "exam",
       "kind": "impossible exam",
-      "signature": "Questions above the class level.",
-      "beats_normal_powers_by": "Studying alone fails.",
-      "counter_hint": "Group study."
+      "signature": "An exam designed so the class fails.",
+      "beats_normal_powers_by": "Questions they were never taught.",
+      "counter_hint": "Studying with the teacher's crazy methods."
     },
     {
       "id": "doubt",
       "kind": "self-doubt",
-      "signature": "A student gives up.",
-      "beats_normal_powers_by": "Skill means nothing without will.",
-      "counter_hint": "A friend's support."
+      "signature": "A student believes they're worthless.",
+      "beats_normal_powers_by": "They give up before trying.",
+      "counter_hint": "A teacher who sees their talent."
     },
     {
       "id": "rival_teacher",
       "kind": "harsh substitute",
-      "signature": "Bans fun.",
-      "beats_normal_powers_by": "Students lose spirit.",
-      "counter_hint": "Class unity."
+      "signature": "A substitute teacher who rules through fear and pain.",
+      "beats_normal_powers_by": "Students are too scared to fight back.",
+      "counter_hint": "Standing together against him."
     }
   ],
   "guardrails": {

@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,591 +20,710 @@
     }
   ],
   "power_system": {
-    "name": "bounty hunting, gates",
+    "name": "Bounty hunting across a colonized solar system",
     "system_kind": "technology",
-    "source": "The story stays in the solar system",
-    "acquisition": "Take a civilian spaceport job to pay for the next passage.",
-    "visible_signature": "Steam rises",
+    "source": "No powers: skill with guns, kung fu, small ships and hacking, plus luck.",
+    "acquisition": "Licensed bounty hunters, nicknamed cowboys, chase criminals for ISSP bounties.",
+    "awakening_age": null,
+    "visible_signature": "A hunter's style shows in their ship and weapon: a red racer, a heavy cruiser, a laptop wired to a dog collar.",
     "categories": [
       {
-        "id": "cooking",
-        "name": "Cooking",
-        "description": "Cooking in Ferry galley — Divide leftover noodles",
-        "everyday_use": "Divide leftover noodles",
-        "combat_use": "Share the last bowl",
-        "visual": "Steam rises",
-        "color": "gold"
+        "id": "martial",
+        "name": "Martial artist",
+        "description": "Bounty hunter who fights with a fluid flowing-water martial art.",
+        "everyday_use": "A dock worker blocks a falling crate with one easy sweep.",
+        "combat_use": "Close-quarters takedowns, dodges and kicks.",
+        "visual": "Loose suit flaring as a kick lands.",
+        "color": "blue",
+        "counters": [
+          "gunman"
+        ]
       },
       {
-        "id": "ticketing",
-        "name": "Ticketing",
-        "description": "Ticketing in Transit desk — Count transfer slips",
-        "everyday_use": "Count transfer slips",
-        "combat_use": "Find the station clerk",
-        "visual": "Paper curls",
-        "color": "blue"
+        "id": "gunman",
+        "name": "Gunfighter",
+        "description": "Hunter with a battered pistol and fast, lazy aim.",
+        "everyday_use": "A bored guy shoots a can off the fence to settle a bet.",
+        "combat_use": "Quick draws in bars and stairwells.",
+        "visual": "Muzzle flash and a falling shell.",
+        "color": "yellow",
+        "counters": [
+          "pilot"
+        ]
       },
       {
-        "id": "broadcasting",
-        "name": "Broadcasting",
-        "description": "Broadcasting in News booth — Read the morning bulletin",
-        "everyday_use": "Read the morning bulletin",
-        "combat_use": "Listen for a live announcement",
-        "visual": "Screen blinks",
-        "color": "orange"
+        "id": "pilot",
+        "name": "Ace pilot",
+        "description": "Hunter who flies a small personal fighter through traffic and gates.",
+        "everyday_use": "A delivery pilot races asteroid lanes to beat the clock.",
+        "combat_use": "Dogfights, chases and boarding runs.",
+        "visual": "Thruster trails weaving among ships.",
+        "color": "red",
+        "counters": [
+          "hacker"
+        ]
       },
       {
-        "id": "busking",
-        "name": "Busking",
-        "description": "Busking in Jazz walk — Play a station tune",
-        "everyday_use": "Play a station tune",
-        "combat_use": "Play a remembered lullaby",
-        "visual": "Coins bounce",
-        "color": "white"
+        "id": "hacker",
+        "name": "Hacker",
+        "description": "A hacker kid who breaks into any system with a laptop.",
+        "everyday_use": "A weird kid fixes the whole ship's TV with three keystrokes.",
+        "combat_use": "Tracking bounties and crashing enemy systems.",
+        "visual": "Green code reflected on goggles.",
+        "color": "green",
+        "counters": [
+          "con"
+        ]
+      },
+      {
+        "id": "con",
+        "name": "Con artist",
+        "description": "Gambler and con artist who lies her way into any room.",
+        "everyday_use": "A card player cleans out a casino and leaves smiling.",
+        "combat_use": "Distractions, cheats and switching sides.",
+        "visual": "Fanned cards and a wink.",
+        "color": "pink",
+        "counters": [
+          "martial"
+        ]
+      },
+      {
+        "id": "ex_cop",
+        "name": "Ex-cop",
+        "description": "Ex-cop with a metal arm and old police friends.",
+        "everyday_use": "A grumpy cook who grows bonsai and makes bad noodles.",
+        "combat_use": "Information, shotgun fire and calm sense.",
+        "visual": "Metal arm glinting under a jacket.",
+        "color": "orange",
+        "counters": [
+          "gunman"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the cooking scene. Story duty only, not a canon power level."
+        "id": "rookie",
+        "label": "Rookie cowboy",
+        "meaning": "New hunter.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the ticketing scene. Story duty only, not a canon power level."
+        "id": "cowboy",
+        "label": "Working cowboy",
+        "meaning": "Gets paid sometimes.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the broadcasting scene. Story duty only, not a canon power level."
+        "id": "veteran",
+        "label": "Veteran",
+        "meaning": "Big bounties.",
+        "order": 2
+      },
+      {
+        "id": "legend",
+        "label": "Legend",
+        "meaning": "Known across the system.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "No bounty paid",
-      "Passes expired",
-      "News repeats yesterday",
-      "No fare for home"
+      "Ships need fuel and repair money.",
+      "Bounties must be brought in alive for full pay.",
+      "Crime syndicates hunt back.",
+      "Hunters are always broke."
     ],
     "combat_logic": [
-      "Share the last bowl",
-      "Find the station clerk",
-      "Listen for a live announcement",
-      "Play a remembered lullaby"
+      "Bring the target in alive.",
+      "Information beats force.",
+      "Syndicates have endless gunmen.",
+      "A cheap ship needs smart flying."
     ],
-    "naming_pattern": "Use a plain nickname based on steam rises. No named canon ability.",
+    "naming_pattern": "Ships named for birds or jazz: '<Bird> <Number>'. Never canon ship names.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "The story stays in the solar system."
+        "id": "license",
+        "text": "Bounty hunters need a license.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "Humans live on multiple worlds."
+        "id": "alive",
+        "text": "Most bounties pay only when targets are delivered alive.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "Astral gates connect travel routes."
+        "id": "gates",
+        "text": "Hyperspace gates link planets.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "Cowboys seek bounties."
+        "id": "earth",
+        "text": "Earth is a ruin under meteor showers.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "A posted bounty is not cash in hand."
+        "id": "syndicates",
+        "text": "Crime syndicates rule the underworld.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "Ships need upkeep."
+        "id": "broke",
+        "text": "Hunters are usually broke.",
+        "kind": "soft"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Earth suffers falling debris."
+        "id": "no_powers",
+        "text": "No superpowers.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "Mars has inhabited cities."
+        "id": "tv",
+        "text": "A TV show lists bounties.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "Meals cost money."
+        "id": "ship_fuel",
+        "text": "Ships need fuel and repairs.",
+        "kind": "hard"
+      },
+      {
+        "id": "colonies",
+        "text": "People live on terraformed planets and moons.",
+        "kind": "hard"
       }
     ],
     "terminology": [
       {
-        "id": "cowboy",
+        "id": "cowboy_t",
         "term": "cowboy",
-        "meaning": "a bounty hunter",
-        "usage": "cowboy? That's a bounty hunter.",
+        "meaning": "Bounty hunter.",
+        "usage": "just another cowboy",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bounty",
+        "term": "bounty",
+        "meaning": "Reward money.",
+        "usage": "twenty million woolongs",
         "canon_proper_noun": false
       },
       {
         "id": "woolong",
         "term": "woolong",
-        "meaning": "everyday currency",
-        "usage": "woolong? That's everyday currency.",
+        "meaning": "Currency.",
+        "usage": "zero woolongs",
         "canon_proper_noun": false
       },
       {
-        "id": "hyperspace_gate",
+        "id": "gate_t",
         "term": "hyperspace gate",
-        "meaning": "a travel link",
-        "usage": "hyperspace gate? That's a travel link.",
+        "meaning": "Travel ring.",
+        "usage": "through the gate",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "syndicate",
+        "term": "syndicate",
+        "meaning": "Crime family.",
+        "usage": "the syndicate's after him",
         "canon_proper_noun": false
       },
       {
         "id": "issp",
         "term": "ISSP",
-        "meaning": "solar police",
-        "usage": "ISSP? That's solar police.",
-        "canon_proper_noun": true
+        "meaning": "Space police.",
+        "usage": "the ISSP took the credit",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mono",
+        "term": "monoracer",
+        "meaning": "Single-seat fighter.",
+        "usage": "my monoracer",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hangar",
+        "term": "hangar",
+        "meaning": "Ship garage.",
+        "usage": "in the hangar",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bell_peppers",
+        "term": "bell peppers and beef",
+        "meaning": "Cheap meal.",
+        "usage": "bell peppers and no beef",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "asteroid",
+        "term": "asteroid belt",
+        "meaning": "Rocky zone.",
+        "usage": "through the belt",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gamble",
+        "term": "casino",
+        "meaning": "Gambling hall.",
+        "usage": "the casino on the moon",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "data_dog",
+        "term": "data dog",
+        "meaning": "Smart dog.",
+        "usage": "the dog's smarter than me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "terraform",
+        "term": "terraforming",
+        "meaning": "Making planets livable.",
+        "usage": "terraformed desert",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "see_you",
+        "term": "see you",
+        "meaning": "Casual goodbye.",
+        "usage": "see you later",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wanted",
+        "term": "wanted poster",
+        "meaning": "Bounty ad.",
+        "usage": "his face was on the wanted poster",
+        "canon_proper_noun": false
       },
       {
         "id": "mars",
         "term": "Mars",
-        "meaning": "a settled planet",
-        "usage": "Mars? That's a settled planet.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "ganymede",
-        "term": "Ganymede",
-        "meaning": "an inhabited moon",
-        "usage": "Ganymede? That's an inhabited moon.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "earth",
-        "term": "Earth",
-        "meaning": "a damaged home world",
-        "usage": "Earth? That's a damaged home world.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "bounty",
-        "term": "bounty",
-        "meaning": "a posted reward",
-        "usage": "bounty? That's a posted reward.",
+        "meaning": "Busy planet.",
+        "usage": "back on Mars",
         "canon_proper_noun": false
-      },
-      {
-        "id": "spaceship",
-        "term": "spaceship",
-        "meaning": "a travel vessel",
-        "usage": "spaceship? That's a travel vessel.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "gate_fee",
-        "term": "gate fee",
-        "meaning": "a transit charge",
-        "usage": "gate fee? That's a transit charge.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "big_shot",
-        "term": "Big Shot",
-        "meaning": "a bounty program",
-        "usage": "Big Shot? That's a bounty program.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "venus",
-        "term": "Venus",
-        "meaning": "a settled planet",
-        "usage": "Venus? That's a settled planet.",
-        "canon_proper_noun": true
       }
     ]
   },
   "visual_dna": {
-    "linework": "thick silhouettes",
-    "shading": "Split values with gold in the shadow",
-    "lighting": "silver rim against lamp pools",
-    "atmosphere": "Jazz and threadbare hope",
+    "linework": "Sleek, mature designs.",
+    "shading": "Moody jazz lighting.",
+    "lighting": "Smoky bars, neon, desert suns.",
+    "atmosphere": "Retro-futurist space, jazz, noir.",
     "palette": [
-      "gold",
-      "blue",
-      "orange",
-      "white"
+      "jazz blue",
+      "desert orange",
+      "neon pink",
+      "smoke gray"
     ],
     "composition": [
-      "Open wide on Ferry galley",
-      "Isolate tiny television",
-      "Close on Crew cabin"
+      "silhouette against a window",
+      "ship drifting",
+      "cigarette-free bar close-up"
     ],
     "vfx_language": [
-      "Steam rises",
-      "Paper curls",
-      "Screen blinks",
-      "Coins bounce"
+      "engine trails",
+      "muzzle flashes",
+      "rain on neon"
     ],
     "signature_shapes": [
-      "thick silhouettes",
-      "scuffed circles",
-      "window slats"
+      "small fighter craft",
+      "hyperspace gate ring",
+      "wanted poster"
     ]
   },
   "render_map": {
     "mark_kind": "label",
-    "mark_meaning": "Visible cue for Cooking. Editorial overlay only, no new powers.",
+    "mark_meaning": "Labels show bounty values; they rise when a target is spotted.",
     "hero_power_colors": [
-      "gold",
       "blue",
-      "orange",
-      "white"
+      "yellow",
+      "green",
+      "pink",
+      "orange"
     ],
     "crowd_color": "white",
     "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
-    ],
-    "floors": [
-      "tile",
-      "concrete",
-      "carpet",
-      "street",
-      "wood"
-    ],
-    "walls": [
-      "white",
-      "navy",
-      "gray",
-      "black",
-      "cream"
-    ],
     "moods": [
-      "cool",
       "neon",
+      "gloomy",
       "warm"
     ],
     "backdrops": [
-      "orbit",
+      "mars",
       "space",
       "city",
-      "alley",
-      "moon",
-      "houses"
+      "desert",
+      "neon"
+    ],
+    "floors": [
+      "concrete",
+      "street",
+      "sand",
+      "tile"
+    ],
+    "walls": [
+      "navy",
+      "gray",
+      "orange",
+      "black"
+    ],
+    "cast_style": "beam",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "low",
+      "shoulder"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "thick silhouettes silhouette",
-      "scuffed circles silhouette",
-      "window slats silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "lanky man in a blue suit",
+      "burly bald man in a vest",
+      "girl in goggles"
     ],
     "wardrobe": [
       {
-        "id": "cooking",
-        "who": "Cooking specialist",
-        "description": "gold satchel with thick silhouettes on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "suit",
+        "who": "Hunters",
+        "description": "Loose suit, tie.",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
       },
       {
-        "id": "ticketing",
-        "who": "Ticketing specialist",
-        "description": "blue varsity with scuffed circles on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "vest",
+        "who": "Veterans",
+        "description": "Vest, rolled sleeves.",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
       },
       {
-        "id": "broadcasting",
-        "who": "Broadcasting specialist",
-        "description": "orange overalls with window slats on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "glam",
+        "who": "Gamblers",
+        "description": "Bright outfits.",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
       },
       {
-        "id": "busking",
-        "who": "Busking specialist",
-        "description": "white scarf with thick silhouettes on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "street",
+        "who": "Kids",
+        "description": "Shorts, goggles.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
       }
+    ],
+    "hair_face": [
+      "messy hair",
+      "calm eyes",
+      "mechanical arm"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "ferry galley pass",
-        "looks_like": "gold pass bearing a sketch of noodle boiler",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "pistol",
+        "name": "pistol",
+        "looks_like": "a revolver",
+        "sculpt_hint": "box grip, cylinder barrel"
       },
       {
-        "id": "parcel",
-        "name": "transit desk parcel",
-        "looks_like": "blue parcel bearing a sketch of ticket reel",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "laptop",
+        "name": "laptop",
+        "looks_like": "a chunky laptop",
+        "sculpt_hint": "two thin boxes"
       },
       {
-        "id": "journal",
-        "name": "news booth journal",
-        "looks_like": "orange journal bearing a sketch of tiny television",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "poster",
+        "name": "wanted poster",
+        "looks_like": "paper with a photo",
+        "sculpt_hint": "flat box"
       }
     ],
+    "species_traits": [],
+    "faction_marks": [
+      "syndicate tattoos",
+      "ISSP badges"
+    ],
     "oc_rules": [
-      "No lanky blue suited cowboy with a lost love",
-      "Create a worker from Mars",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No lanky blue-suited kung fu hunter.",
+      "No goggled hacker kid with a corgi.",
+      "OC ships are new.",
+      "OC syndicates are invented."
     ]
   },
   "world": {
     "regions": [
       "Mars",
       "Ganymede",
-      "Earth"
+      "Venus",
+      "asteroid colonies",
+      "ruined Earth"
     ],
     "institutions": [
       "ISSP",
-      "gate authority",
-      "spaceport office"
+      "syndicates",
+      "bounty TV"
     ],
     "factions": [
-      "cowboys",
-      "porters",
-      "passengers"
+      "hunters",
+      "syndicates",
+      "police"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "syndicate elders",
+      "cops",
+      "hunters",
+      "citizens"
     ],
     "everyday_life": [
-      "Divide leftover noodles",
-      "Count transfer slips",
-      "Read the morning bulletin",
-      "Play a station tune",
-      "Inventory battered suitcase",
-      "Sketch empty cupboards",
-      "Run errands between Ferry galley and Transit desk"
+      "A ramen stand serves the whole ship crew.",
+      "Kids chase bounties on TV.",
+      "A mechanic fixes ships for food.",
+      "Jazz plays in every bar.",
+      "A dog sleeps in the hangar.",
+      "Old men fish on terraformed lakes.",
+      "A girl hacks cable for her neighbors."
     ],
     "environments": [
       {
-        "id": "ferry_galley",
-        "name": "Ferry galley",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "white",
-        "backdrop": "orbit",
-        "mood": "cool",
-        "visual_brief": "Ferry galley — noodle boiler against round airlocks, gold accents.",
-        "architecture": "round airlocks",
-        "lighting": "silver rim",
-        "key_objects": [
-          "noodle boiler",
-          "folding seat"
-        ],
-        "landmark_hint": "noodle boiler framed by round airlocks"
-      },
-      {
-        "id": "transit_desk",
-        "name": "Transit desk",
-        "kind": "interior",
-        "floor": "concrete",
-        "walls": "navy",
-        "backdrop": "space",
-        "mood": "neon",
-        "visual_brief": "Transit desk — ticket reel against riveted pressure ribs, blue accents.",
-        "architecture": "riveted pressure ribs",
-        "lighting": "blue panel bounce",
-        "key_objects": [
-          "ticket reel",
-          "flight bench"
-        ],
-        "landmark_hint": "ticket reel framed by riveted pressure ribs"
-      },
-      {
-        "id": "news_booth",
-        "name": "News booth",
-        "kind": "interior",
-        "floor": "carpet",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "cool",
-        "visual_brief": "News booth — tiny television against straight office grids, orange accents.",
-        "architecture": "straight office grids",
-        "lighting": "flat panels",
-        "key_objects": [
-          "tiny television",
-          "swivel chair"
-        ],
-        "landmark_hint": "tiny television framed by straight office grids"
-      },
-      {
-        "id": "jazz_walk",
-        "name": "Jazz walk",
-        "kind": "exterior",
-        "floor": "street",
-        "walls": "black",
-        "backdrop": "alley",
-        "mood": "neon",
-        "visual_brief": "Jazz walk — piano bench against crowded balconies, white accents.",
-        "architecture": "crowded balconies",
-        "lighting": "lit signs",
-        "key_objects": [
-          "piano bench",
-          "bench"
-        ],
-        "landmark_hint": "piano bench framed by crowded balconies"
-      },
-      {
-        "id": "outbound_pier",
-        "name": "Outbound pier",
-        "kind": "exterior",
-        "floor": "concrete",
-        "walls": "black",
-        "backdrop": "moon",
-        "mood": "neon",
-        "visual_brief": "Outbound pier — battered suitcase against stepped domes, gold accents.",
-        "architecture": "stepped domes",
-        "lighting": "black sky rim",
-        "key_objects": [
-          "battered suitcase",
-          "marker post"
-        ],
-        "landmark_hint": "battered suitcase framed by stepped domes"
-      },
-      {
-        "id": "crew_cabin",
-        "name": "Crew cabin",
+        "id": "ship",
+        "name": "Old Ship Lounge",
         "kind": "interior",
         "floor": "wood",
-        "walls": "cream",
-        "backdrop": "houses",
+        "walls": "orange",
+        "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Crew cabin — empty cupboards against narrow alcoves, blue accents.",
-        "architecture": "narrow alcoves",
-        "lighting": "lamp pools",
+        "visual_brief": "Lounge of an old fishing boat turned bounty ship",
+        "architecture": "Worn couch, kitchen, bonsai, a TV",
+        "lighting": "Yellow cabin light and cigarette smoke",
         "key_objects": [
-          "empty cupboards",
-          "folding stool"
+          "couch",
+          "tv",
+          "table"
         ],
-        "landmark_hint": "empty cupboards framed by narrow alcoves"
+        "landmark_hint": "a TV"
+      },
+      {
+        "id": "bar",
+        "name": "Jazz Bar",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Jazz bar where hunters trade tips",
+        "architecture": "Small stage, counter, round tables",
+        "lighting": "Low blue light and saxophone smoke",
+        "key_objects": [
+          "piano",
+          "bar",
+          "stool"
+        ],
+        "landmark_hint": "a piano"
+      },
+      {
+        "id": "mars_city",
+        "name": "Mars City",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "mars",
+        "mood": "gloomy",
+        "visual_brief": "Busy city on a terraformed planet",
+        "architecture": "Crowded streets, canals, old towers",
+        "lighting": "Dusty orange sunset",
+        "key_objects": [
+          "sign",
+          "car",
+          "lamp"
+        ],
+        "landmark_hint": "a neon sign"
+      },
+      {
+        "id": "desert",
+        "name": "Desert Town",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "orange",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Dusty frontier town on a barely settled moon",
+        "architecture": "Saloon, gas station, desert road",
+        "lighting": "Harsh noon sun",
+        "key_objects": [
+          "shack",
+          "sign",
+          "truck"
+        ],
+        "landmark_hint": "a windmill"
+      },
+      {
+        "id": "hangar",
+        "name": "Hangar",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Ship hangar where hunters patch their fighters",
+        "architecture": "Fighter bays, fuel lines, tool carts",
+        "lighting": "Cold work lights",
+        "key_objects": [
+          "ship",
+          "tools",
+          "crane"
+        ],
+        "landmark_hint": "a fighter"
+      },
+      {
+        "id": "gate",
+        "name": "Gate Station",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "white",
+        "backdrop": "space",
+        "mood": "cool",
+        "visual_brief": "Hyperspace gate station with a toll booth",
+        "architecture": "Gate ring, ships queueing, a control station",
+        "lighting": "Blue glow from the gate",
+        "key_objects": [
+          "ring",
+          "beacon",
+          "ship"
+        ],
+        "landmark_hint": "a gate ring"
+      },
+      {
+        "id": "church",
+        "name": "Old Cathedral",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Old cathedral where gangsters meet",
+        "architecture": "Stained glass, long pews, a high altar",
+        "lighting": "Colored light through broken windows",
+        "key_objects": [
+          "pew",
+          "window",
+          "altar"
+        ],
+        "landmark_hint": "stained glass"
       }
     ]
   },
   "tone": {
-    "vibe": "Jazz and threadbare hope",
-    "stakes": "A crew must choose between fare money and a reunion",
-    "humor": "A harmless mix-up involving ticket reel",
-    "pacing": "Quick demonstrations, a held reaction at Outbound pier, then quiet proof.",
+    "vibe": "Cool, melancholic jazz noir.",
+    "stakes": "Bounties and the past.",
+    "humor": "Broke crew bickering.",
+    "pacing": "Laid-back, then sudden action.",
     "themes": [
-      "duty",
-      "trust",
-      "Cooking"
+      "the past haunts",
+      "found family",
+      "freedom"
     ]
   },
   "story_shapes": [
     {
+      "id": "monster_hunt",
+      "fit": "A bounty chase.",
+      "world_hook": "In this city, criminals are listed on TV with prices."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A rookie cowboy's odd skill.",
+      "world_hook": "In this city, the cowboys who catch the most still can't afford beef."
+    },
+    {
       "id": "protector_secret",
-      "fit": "A crew must choose between fare money and a reunion",
-      "world_hook": "At our station, a bounty pays for breakfast or nothing."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "Find the station clerk",
-      "world_hook": "On this moon, even our musicians race for gate money."
-    },
-    {
-      "id": "mentor_debt",
-      "fit": "Play a remembered lullaby",
-      "world_hook": "In this diner, the cook saves a meal for everyone."
+      "fit": "A hunter protects a bounty.",
+      "world_hook": "In this city, the bounty on the girl is twice what the ship is worth."
     }
   ],
   "threats": [
     {
-      "id": "empty_galley",
-      "kind": "Empty galley",
-      "signature": "Empty galley at News booth — tiny television in foreground.",
-      "beats_normal_powers_by": "No bounty paid",
-      "counter_hint": "Share the last bowl"
+      "id": "syndicate",
+      "kind": "syndicate hitman",
+      "signature": "A silent killer from the crew's old life comes to collect.",
+      "beats_normal_powers_by": "He knows every move the hunter learned.",
+      "counter_hint": "A partner who shows up when no one asked them to."
     },
     {
-      "id": "late_arrival",
-      "kind": "Late arrival",
-      "signature": "Late arrival at Jazz walk — piano bench in foreground.",
-      "beats_normal_powers_by": "Passes expired",
-      "counter_hint": "Find the station clerk"
+      "id": "hacker_t",
+      "kind": "rogue hacker",
+      "signature": "Someone takes over traffic, ships and the bounty board.",
+      "beats_normal_powers_by": "Guns can't shoot a signal.",
+      "counter_hint": "The ship's hacker kid in a duel of keyboards."
     },
     {
-      "id": "old_bulletin",
-      "kind": "Old bulletin",
-      "signature": "Old bulletin at Outbound pier — battered suitcase in foreground.",
-      "beats_normal_powers_by": "News repeats yesterday",
-      "counter_hint": "Listen for a live announcement"
+      "id": "cult",
+      "kind": "space cult",
+      "signature": "A cult spreads a strange belief across the colonies.",
+      "beats_normal_powers_by": "Its followers don't fear anything.",
+      "counter_hint": "An ex-cop who's seen cults before."
     },
     {
-      "id": "lost_traveler",
-      "kind": "Lost traveler",
-      "signature": "Lost traveler at Crew cabin — empty cupboards in foreground.",
-      "beats_normal_powers_by": "No fare for home",
-      "counter_hint": "Play a remembered lullaby"
+      "id": "debt",
+      "kind": "crushing debt",
+      "signature": "No money, no food, and the ship needs repairs.",
+      "beats_normal_powers_by": "Hunger beats every fighting style.",
+      "counter_hint": "A lucky bounty nobody else wanted."
+    },
+    {
+      "id": "rival_hunter",
+      "kind": "rival bounty hunter",
+      "signature": "A hunter steals the crew's target right from under them.",
+      "beats_normal_powers_by": "He's faster and better funded.",
+      "counter_hint": "A con that sends him chasing the wrong guy."
     }
   ],
   "guardrails": {
     "never_break": [
-      "The story stays in the solar system",
-      "Humans live on multiple worlds",
-      "Astral gates connect travel routes",
-      "Cowboys seek bounties",
-      "A posted bounty is not cash in hand",
-      "No lanky blue suited cowboy with a lost love"
+      "No superpowers.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon ships.",
+      "No smoking glamorized."
     ],
     "canon_characters": [
       "Spike Spiegel",
-      "Spike",
       "Jet Black",
-      "Faye Valentine",
       "Faye",
-      "Edward Wong",
-      "Ed Wong",
+      "Faye Valentine",
+      "Radical Edward",
       "Ein",
       "Vicious",
       "Julia",
+      "Judy",
       "Gren",
       "Annie",
+      "Laughing Bull",
+      "Mao Yenrai",
       "Lin",
       "Shin",
-      "Vincent Volaju",
-      "Elektra Ovirowa"
+      "Andy von de Oniyate"
     ],
     "signature_moves": [
       "Swordfish II",
+      "Bebop",
       "Red Tail",
       "Hammerhead",
-      "Bebop",
-      "Red Dragon Syndicate",
-      "Big Shot"
+      "Red Dragon",
+      "Jeet Kune Do"
     ],
     "signature_combos": [
-      "No lanky blue suited cowboy with a lost love",
-      "Do not combine Swordfish II with Red Tail"
+      "A lanky kung fu hunter with a red fighter",
+      "A hacker kid and a data dog"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "See you space cowboy"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid finale.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore.",
+      "No smoking."
     ]
   }
 }

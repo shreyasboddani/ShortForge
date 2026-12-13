@@ -490,9 +490,9 @@
         "walls": "black",
         "backdrop": "none",
         "mood": "gloomy",
-        "visual_brief": "Chain cage under hanging bulbs",
-        "architecture": "Fence cage, bleachers",
-        "lighting": "Dim bulbs",
+        "visual_brief": "Underground cage where fights are rigged for gamblers",
+        "architecture": "Chain-link ring, scaffold stands, bare bulbs",
+        "lighting": "Harsh light cutting through cigarette smoke",
         "key_objects": [
           "cage_fence",
           "bulb",
@@ -508,9 +508,9 @@
         "walls": "brown",
         "backdrop": "desert",
         "mood": "warm",
-        "visual_brief": "Piles of scrap and a workbench",
-        "architecture": "Tin shack",
-        "lighting": "Dusty sun",
+        "visual_brief": "Junkyard workshop where gear is rebuilt from scrap",
+        "architecture": "Piles of metal, a workbench, a sparking welder",
+        "lighting": "Orange welding glow",
         "key_objects": [
           "workbench",
           "scrap_pile",
@@ -526,9 +526,9 @@
         "walls": "navy",
         "backdrop": "none",
         "mood": "neon",
-        "visual_brief": "Gleaming ring with screens",
-        "architecture": "Seats",
-        "lighting": "Floodlights",
+        "visual_brief": "Gleaming tournament arena for the elite league",
+        "architecture": "Huge ring, giant screens, packed seats",
+        "lighting": "Bright white spotlights",
         "key_objects": [
           "ring",
           "screen",
@@ -544,9 +544,9 @@
         "walls": "orange",
         "backdrop": "neon",
         "mood": "neon",
-        "visual_brief": "Crowded street with signs",
-        "architecture": "Shacks",
-        "lighting": "Neon",
+        "visual_brief": "Slum street outside the city's wall",
+        "architecture": "Shacks, tarps, a dirt road",
+        "lighting": "Dusty gray light",
         "key_objects": [
           "stall",
           "sign",
@@ -562,9 +562,9 @@
         "walls": "yellow",
         "backdrop": "desert",
         "mood": "warm",
-        "visual_brief": "Empty road, a bike and dust",
-        "architecture": "Power poles",
-        "lighting": "Sunset",
+        "visual_brief": "Desert road between fights",
+        "architecture": "Empty highway, a broken sign, dunes",
+        "lighting": "Hot sun and heat shimmer",
         "key_objects": [
           "pole",
           "motorcycle",
@@ -580,9 +580,9 @@
         "walls": "white",
         "backdrop": "city",
         "mood": "cool",
-        "visual_brief": "Glass office above the city",
-        "architecture": "Glass walls",
-        "lighting": "Cold",
+        "visual_brief": "Corporate tower office overlooking the city",
+        "architecture": "Glass walls, a long desk, city view",
+        "lighting": "Cold blue light",
         "key_objects": [
           "desk",
           "window",
@@ -598,9 +598,9 @@
         "walls": "gray",
         "backdrop": "city",
         "mood": "pastel",
-        "visual_brief": "Bag hanging from a water tower",
-        "architecture": "Rooftop",
-        "lighting": "Dawn",
+        "visual_brief": "Makeshift rooftop gym with a hanging bag",
+        "architecture": "Heavy bag, tires, a rope",
+        "lighting": "Sunset over rooftops",
         "key_objects": [
           "heavy_bag",
           "tower",
@@ -642,37 +642,37 @@
     {
       "id": "champ",
       "kind": "corporate champion",
-      "signature": "Perfect heavy Gear.",
-      "beats_normal_powers_by": "Scrap Gear shatters.",
-      "counter_hint": "Speed and a cross counter."
+      "signature": "A champion with the best gear money can buy and a perfect record.",
+      "beats_normal_powers_by": "Every punch is stronger and faster than the hero's.",
+      "counter_hint": "Fighting without gear so he reads the opponent's body, not the machine."
     },
     {
       "id": "ai",
-      "kind": "AI Gear boxer",
-      "signature": "Predicts every punch.",
-      "beats_normal_powers_by": "Normal combos are read.",
-      "counter_hint": "Gearless, unpredictable rhythm."
+      "kind": "AI-assisted boxer",
+      "signature": "Gear that predicts and counters every move with a computer.",
+      "beats_normal_powers_by": "Planned combos are seen before they're thrown.",
+      "counter_hint": "Instinct and unpredictable rhythm."
     },
     {
       "id": "boss",
       "kind": "fight boss",
-      "signature": "Demands you throw fights.",
-      "beats_normal_powers_by": "Winning gets your friends hurt.",
-      "counter_hint": "A public bout he can't fix."
+      "signature": "The man who runs the rigged fights wants his money back.",
+      "beats_normal_powers_by": "He controls the hero's papers and future.",
+      "counter_hint": "Winning bigger than the boss's threat."
     },
     {
       "id": "id_check",
       "kind": "ID check",
-      "signature": "No papers, no fight.",
-      "beats_normal_powers_by": "Skill doesn't matter.",
-      "counter_hint": "An honest sponsor."
+      "signature": "The hero has no papers to enter the tournament.",
+      "beats_normal_powers_by": "The rules shut him out.",
+      "counter_hint": "A fake ID built by friends."
     },
     {
       "id": "broken_gear",
-      "kind": "broken Gear",
-      "signature": "Frame snaps mid-fight.",
-      "beats_normal_powers_by": "Power disappears.",
-      "counter_hint": "Fighting on with bare arms."
+      "kind": "broken gear",
+      "signature": "Scrap gear breaks in the middle of a fight.",
+      "beats_normal_powers_by": "The hero loses his machine's help.",
+      "counter_hint": "Fighting gearless and trusting his body."
     }
   ],
   "guardrails": {
@@ -695,12 +695,12 @@
       "Shirato",
       "Fujimaki",
       "Aragaki",
-      "Mac",
-      "Chief",
       "Mio",
       "Liu",
       "Ryuji",
-      "Joe Gearless"
+      "Joe Gearless",
+      "Gansaku",
+      "Yuri Gear"
     ],
     "signature_moves": [
       "Gearless Joe",

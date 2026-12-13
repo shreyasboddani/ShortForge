@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,589 +20,707 @@
     }
   ],
   "power_system": {
-    "name": "Evas, Angels, sync ratio",
+    "name": "Synchronized bio-mechs, AT fields and the Angels",
     "system_kind": "technology",
-    "source": "Second Impact reshaped the world",
-    "acquisition": "Work in a city shelter under trained adult staff.",
-    "visible_signature": "Empty chair swings",
+    "source": "Giant bio-machines are piloted by teenagers through a neural link; the pilot's mind and the machine's soul must align.",
+    "acquisition": "Chosen children are recruited by a secret agency, given plug suits and placed inside an entry plug filled with breathable fluid.",
+    "awakening_age": 14,
+    "visible_signature": "A pilot's sync ratio appears on monitors; an AT field flashes as an orange octagon when a barrier blocks an attack.",
     "categories": [
       {
-        "id": "attendance",
-        "name": "Attendance",
-        "description": "Attendance in Empty class — Call roll",
-        "everyday_use": "Call roll",
-        "combat_use": "Ask for the attendance song",
-        "visual": "Empty chair swings",
-        "color": "orange"
+        "id": "sync_high",
+        "name": "High-sync pilot",
+        "description": "Pilot whose mind aligns so closely with the bio-mech that it moves like their body.",
+        "everyday_use": "A boy plays cello so well his neighbors stop on the stairs to listen.",
+        "combat_use": "Fast, precise melee with a vibrating knife.",
+        "visual": "The unit's eyes glowing as it moves fluidly.",
+        "color": "violet",
+        "counters": [
+          "ranged_angel"
+        ]
       },
       {
-        "id": "hospitality",
-        "name": "Hospitality",
-        "description": "Hospitality in Lunch room — Share rice trays",
-        "everyday_use": "Share rice trays",
-        "combat_use": "Repeat a familiar rhythm",
-        "visual": "Chopsticks tap",
-        "color": "blue"
+        "id": "sniper_unit",
+        "name": "Long-range unit",
+        "description": "Pilot assigned to long-range rifles that drain whole power grids.",
+        "everyday_use": "A girl wins every prize at the fair's shooting booth.",
+        "combat_use": "One charged shot across a valley at a hovering Angel.",
+        "visual": "A long beam splitting the night sky.",
+        "color": "orange",
+        "counters": [
+          "shield_angel"
+        ]
       },
       {
-        "id": "transport",
-        "name": "Transport",
-        "description": "Transport in School stop — Wheel school supplies",
-        "everyday_use": "Wheel school supplies",
-        "combat_use": "Carry the class project together",
-        "visual": "Cart rattles",
-        "color": "white"
+        "id": "at_field",
+        "name": "AT field control",
+        "description": "Pilot who can spread or tear open the hexagonal barriers.",
+        "everyday_use": "A kid who keeps everyone at arm's length at school.",
+        "combat_use": "Neutralizing an Angel's barrier so weapons can hit.",
+        "visual": "Orange hexagon ripples in the air.",
+        "color": "yellow",
+        "counters": [
+          "shield_angel"
+        ]
       },
       {
-        "id": "projection",
-        "name": "Projection",
-        "description": "Projection in Retracting block — Read a wall diagram",
-        "everyday_use": "Read a wall diagram",
-        "combat_use": "Recognize a teacher's mural",
-        "visual": "Block icons sink",
-        "color": "green"
+        "id": "berserk",
+        "name": "Berserk mode",
+        "description": "The unit acting on its own when the pilot passes out or loses control.",
+        "everyday_use": "Rumors spread of a machine that moved with nobody inside.",
+        "combat_use": "Savage tearing attacks nobody can steer.",
+        "visual": "The jaw breaking open, eyes blazing red.",
+        "color": "red",
+        "counters": [
+          "sync_high"
+        ]
+      },
+      {
+        "id": "ranged_angel",
+        "name": "Beam Angel",
+        "description": "Angels that fire beams from far outside the city.",
+        "everyday_use": "Citizens run to shelters as soon as the sirens begin.",
+        "combat_use": "Melting armor and buildings at long range.",
+        "visual": "White beams cutting straight lines through hills.",
+        "color": "white",
+        "counters": [
+          "sniper_unit"
+        ]
+      },
+      {
+        "id": "shield_angel",
+        "name": "Fortress Angel",
+        "description": "Angels protected by layered barriers and geometric shells.",
+        "everyday_use": "Kids watch a crystal shape hover over the lake from the hill.",
+        "combat_use": "Absorbing attacks and drilling toward the base.",
+        "visual": "A floating blue crystal turning slowly.",
+        "color": "cyan",
+        "counters": [
+          "berserk"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the attendance scene. Story duty only, not a canon power level."
+        "id": "candidate",
+        "label": "Candidate",
+        "meaning": "Selected child.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the hospitality scene. Story duty only, not a canon power level."
+        "id": "pilot",
+        "label": "Designated pilot",
+        "meaning": "Assigned a unit.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the transport scene. Story duty only, not a canon power level."
+        "id": "ace",
+        "label": "Ace pilot",
+        "meaning": "Top sync ratio.",
+        "order": 2
+      },
+      {
+        "id": "commander",
+        "label": "Operations chief",
+        "meaning": "Directs battles.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Everyone changed rooms",
-      "Children are scared",
-      "The cart cannot turn",
-      "The diagram is outdated"
+      "Units run on an umbilical cable; battery mode lasts minutes.",
+      "Damage to the unit is felt by the pilot.",
+      "Low sync means the unit barely moves.",
+      "Pilots carry psychological strain."
     ],
     "combat_logic": [
-      "Ask for the attendance song",
-      "Repeat a familiar rhythm",
-      "Carry the class project together",
-      "Recognize a teacher's mural"
+      "Neutralize the AT field before attacking.",
+      "Keep the umbilical cable intact.",
+      "Angel cores are the weak point.",
+      "Coordinated pilots beat lone heroes."
     ],
-    "naming_pattern": "Use a plain nickname based on empty chair swings. No named canon ability.",
+    "naming_pattern": "OC units named 'Unit <number>' with new numbers; Angels given invented angel-like names. Never canon unit numbers or Angel names.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "Second Impact reshaped the world."
+        "id": "teen_pilots",
+        "text": "Only specially selected teens can pilot the units.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "Tokyo-3 has retractable buildings."
+        "id": "entry_plug",
+        "text": "Pilots sit in an entry plug filled with breathable liquid.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "Angels threaten the city."
+        "id": "sync",
+        "text": "Sync ratio determines unit performance.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "NERV operates Evas."
+        "id": "cable",
+        "text": "Units need an umbilical cable or limited battery.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Evas require compatible pilots."
+        "id": "at",
+        "text": "AT fields block conventional weapons.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "Synchronization varies."
+        "id": "core",
+        "text": "Angels are destroyed by striking their core.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "The GeoFront is underground."
+        "id": "feedback",
+        "text": "Pilots feel damage done to their unit.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "School attendance confers no piloting rights."
+        "id": "city",
+        "text": "The fortress city retracts buildings underground during attacks.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "An Angel is no ordinary visitor."
+        "id": "no_magic",
+        "text": "No magic; mysterious tech and biology.",
+        "kind": "hard"
+      },
+      {
+        "id": "isolation",
+        "text": "Pilots struggle with loneliness.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "tokyo_3",
-        "term": "Tokyo-3",
-        "meaning": "the fortified city",
-        "usage": "Tokyo-3? That's the fortified city.",
+        "id": "eva_t",
+        "term": "Eva",
+        "meaning": "Giant bio-mech.",
+        "usage": "get in the Eva",
         "canon_proper_noun": true
       },
       {
         "id": "angel",
         "term": "Angel",
-        "meaning": "an extraordinary threat",
-        "usage": "Angel? That's an extraordinary threat.",
+        "meaning": "Mysterious giant enemy.",
+        "usage": "an Angel is approaching",
         "canon_proper_noun": false
       },
       {
-        "id": "eva",
-        "term": "Eva",
-        "meaning": "a giant piloted being",
-        "usage": "Eva? That's a giant piloted being.",
+        "id": "at_t",
+        "term": "AT field",
+        "meaning": "Barrier.",
+        "usage": "its AT field is too strong",
         "canon_proper_noun": false
       },
       {
-        "id": "nerv",
-        "term": "NERV",
-        "meaning": "the operating agency",
-        "usage": "NERV? That's the operating agency.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "synchronization",
-        "term": "synchronization",
-        "meaning": "pilot compatibility",
-        "usage": "synchronization? That's pilot compatibility.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "geofront",
-        "term": "GeoFront",
-        "meaning": "an underground space",
-        "usage": "GeoFront? That's an underground space.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "second_impact",
-        "term": "Second Impact",
-        "meaning": "a past catastrophe",
-        "usage": "Second Impact? That's a past catastrophe.",
+        "id": "entry_t",
+        "term": "entry plug",
+        "meaning": "Cockpit capsule.",
+        "usage": "the entry plug filled",
         "canon_proper_noun": false
       },
       {
         "id": "lcl",
         "term": "LCL",
-        "meaning": "pilot fluid",
-        "usage": "LCL? That's pilot fluid.",
+        "meaning": "Breathable fluid.",
+        "usage": "LCL tastes like blood",
         "canon_proper_noun": false
       },
       {
-        "id": "seele",
-        "term": "SEELE",
-        "meaning": "a secret council",
-        "usage": "SEELE? That's a secret council.",
+        "id": "plugsuit",
+        "term": "plug suit",
+        "meaning": "Pilot suit.",
+        "usage": "my plug suit",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sync_t",
+        "term": "sync ratio",
+        "meaning": "Link strength.",
+        "usage": "sync ratio rising",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "umbilical",
+        "term": "umbilical cable",
+        "meaning": "Power cable.",
+        "usage": "the cable's cut",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "core_t",
+        "term": "core",
+        "meaning": "Angel weak point.",
+        "usage": "hit the core",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "nerv",
+        "term": "NERV",
+        "meaning": "Secret agency.",
+        "usage": "NERV headquarters",
         "canon_proper_noun": true
       },
       {
-        "id": "a_t_field",
-        "term": "A.T. Field",
-        "meaning": "a special barrier",
-        "usage": "A.T. Field? That's a special barrier.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "magi",
-        "term": "MAGI",
-        "meaning": "computer system",
-        "usage": "MAGI? That's computer system.",
+        "id": "geofront",
+        "term": "GeoFront",
+        "meaning": "Underground city base.",
+        "usage": "down in the GeoFront",
         "canon_proper_noun": true
       },
       {
-        "id": "entry_plug",
-        "term": "entry plug",
-        "meaning": "a pilot capsule",
-        "usage": "entry plug? That's a pilot capsule.",
+        "id": "shelter",
+        "term": "shelter",
+        "meaning": "Civilian bunker.",
+        "usage": "go to the shelter",
         "canon_proper_noun": false
+      },
+      {
+        "id": "berserk_t",
+        "term": "berserk",
+        "meaning": "Unit going wild.",
+        "usage": "it went berserk",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "positron",
+        "term": "positron rifle",
+        "meaning": "Big gun.",
+        "usage": "the positron rifle",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "progressive",
+        "term": "progressive knife",
+        "meaning": "Vibrating blade.",
+        "usage": "my progressive knife",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "impact",
+        "term": "Second Impact",
+        "meaning": "Past catastrophe.",
+        "usage": "since Second Impact",
+        "canon_proper_noun": true
       }
     ]
   },
   "visual_dna": {
-    "linework": "clean contours",
-    "shading": "Split values with orange in the shadow",
-    "lighting": "late sun against diffuse strips",
-    "atmosphere": "Stillness under public alarms",
+    "linework": "Precise mechanical lines.",
+    "shading": "Stark contrast, flat colors.",
+    "lighting": "Hazy sunsets, cold labs.",
+    "atmosphere": "Lonely city, cicadas, telephone poles.",
     "palette": [
-      "orange",
-      "blue",
-      "white",
-      "green"
+      "unit purple",
+      "plug suit red",
+      "angel white",
+      "sunset orange"
     ],
     "composition": [
-      "Open wide on Empty class",
-      "Isolate bus map",
-      "Close on Shelter lobby"
+      "unit standing against sunset",
+      "pilot in dark cockpit",
+      "still empty train"
     ],
     "vfx_language": [
-      "Empty chair swings",
-      "Chopsticks tap",
-      "Cart rattles",
-      "Block icons sink"
+      "octagon barriers",
+      "cross-shaped explosions",
+      "glowing eyes"
     ],
     "signature_shapes": [
-      "clean contours",
-      "hexagons",
-      "elevator shafts"
+      "horned mech head",
+      "entry plug",
+      "telephone poles"
     ]
   },
   "render_map": {
-    "mark_kind": "label",
-    "mark_meaning": "Visible cue for Attendance. Editorial overlay only, no new powers.",
+    "mark_kind": "aura",
+    "mark_meaning": "Pilots glow with their unit's color; it flares with sync ratio.",
     "hero_power_colors": [
+      "violet",
       "orange",
-      "blue",
-      "white",
-      "green"
+      "yellow",
+      "green",
+      "blue"
     ],
-    "crowd_color": "green",
-    "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
-    ],
-    "floors": [
-      "wood",
-      "concrete",
-      "street",
-      "tile"
-    ],
-    "walls": [
-      "cream",
-      "navy",
-      "gray",
-      "teal"
-    ],
+    "crowd_color": "gold",
+    "threat_color": "white",
     "moods": [
-      "warm",
-      "cool",
       "gloomy",
-      "pastel"
+      "warm",
+      "cool"
     ],
     "backdrops": [
-      "schoolyard",
-      "houses",
-      "suburban",
       "city",
-      "plaza"
+      "hills",
+      "ruins",
+      "mountains"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "tile",
+      "grass"
+    ],
+    "walls": [
+      "purple",
+      "red",
+      "white",
+      "gray"
+    ],
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "insert"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "clean contours silhouette",
-      "hexagons silhouette",
-      "elevator shafts silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "thin boy in a white plug suit",
+      "fiery girl in red",
+      "pale quiet girl in white"
     ],
     "wardrobe": [
       {
-        "id": "attendance",
-        "who": "Attendance specialist",
-        "description": "orange satchel with clean contours on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "plug",
+        "who": "Pilots",
+        "description": "Tight plug suit.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "combat_suit"
       },
       {
-        "id": "hospitality",
-        "who": "Hospitality specialist",
-        "description": "blue varsity with hexagons on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "school",
+        "who": "Students",
+        "description": "School uniform.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
       },
       {
-        "id": "transport",
-        "who": "Transport specialist",
-        "description": "white overalls with elevator shafts on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "agency",
+        "who": "Agency staff",
+        "description": "Uniform jacket.",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
       },
       {
-        "id": "projection",
-        "who": "Projection specialist",
-        "description": "green scarf with clean contours on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "civilian",
+        "who": "Civilians",
+        "description": "Summer clothes.",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
       }
+    ],
+    "hair_face": [
+      "headset clips",
+      "tired eyes",
+      "bandages"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "empty class pass",
-        "looks_like": "orange pass bearing a sketch of roll book",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "sdat",
+        "name": "music player",
+        "looks_like": "a cassette player",
+        "sculpt_hint": "box, earphone wire"
       },
       {
-        "id": "parcel",
-        "name": "lunch room parcel",
-        "looks_like": "blue parcel bearing a sketch of rice cooker",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "knife",
+        "name": "vibrating knife",
+        "looks_like": "a big knife",
+        "sculpt_hint": "long blade, grip"
       },
       {
-        "id": "journal",
-        "name": "school stop journal",
-        "looks_like": "white journal bearing a sketch of bus map",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "plug",
+        "name": "entry plug",
+        "looks_like": "a cylinder capsule",
+        "sculpt_hint": "capsule, seat"
       }
     ],
+    "species_traits": [],
+    "faction_marks": [
+      "agency logo",
+      "unit numbers"
+    ],
     "oc_rules": [
-      "No chosen pilot with purple giant",
-      "Create a worker from Tokyo-3",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No purple unit with a lonely boy.",
+      "No red unit with a German-raised girl.",
+      "OC unit numbers are new.",
+      "OC Angels are new."
     ]
   },
   "world": {
     "regions": [
-      "Tokyo-3",
+      "fortress city",
       "GeoFront",
-      "Tokyo-2"
+      "lake town"
     ],
     "institutions": [
-      "NERV",
-      "SEELE",
-      "city office"
+      "agency",
+      "government",
+      "school"
     ],
     "factions": [
-      "students",
-      "operators",
-      "evacuees"
+      "agency",
+      "government",
+      "secret council"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "commander",
+      "officers",
+      "pilots",
+      "civilians"
     ],
     "everyday_life": [
-      "Call roll",
-      "Share rice trays",
-      "Wheel school supplies",
-      "Read a wall diagram",
-      "Inventory class mural",
-      "Sketch paper crane",
-      "Run errands between Empty class and Lunch room"
+      "Buildings sink into the ground at sirens.",
+      "Kids watch units from the hill.",
+      "A man waters a watermelon garden.",
+      "Students eat lunch on the roof.",
+      "Cicadas buzz all year.",
+      "A girl walks her penguin.",
+      "Commuters ride an empty train."
     ],
     "environments": [
       {
-        "id": "empty_class",
-        "name": "Empty class",
+        "id": "cockpit",
+        "name": "Entry Plug",
         "kind": "interior",
-        "floor": "wood",
-        "walls": "cream",
-        "backdrop": "schoolyard",
-        "mood": "warm",
-        "visual_brief": "Empty class — roll book against wide classroom windows, orange accents.",
-        "architecture": "wide classroom windows",
-        "lighting": "late sun",
+        "floor": "tile",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Cramped cockpit capsule filled with orange breathing fluid",
+        "architecture": "A single seat, two control grips, curved screens",
+        "lighting": "Dim orange glow through the liquid",
         "key_objects": [
-          "roll book",
-          "desk"
+          "seat",
+          "handle",
+          "screen"
         ],
-        "landmark_hint": "roll book framed by wide classroom windows"
+        "landmark_hint": "handles"
       },
       {
-        "id": "lunch_room",
-        "name": "Lunch room",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "cream",
-        "backdrop": "houses",
-        "mood": "warm",
-        "visual_brief": "Lunch room — rice cooker against narrow alcoves, blue accents.",
-        "architecture": "narrow alcoves",
-        "lighting": "lamp pools",
-        "key_objects": [
-          "rice cooker",
-          "folding stool"
-        ],
-        "landmark_hint": "rice cooker framed by narrow alcoves"
-      },
-      {
-        "id": "school_stop",
-        "name": "School stop",
-        "kind": "exterior",
-        "floor": "concrete",
-        "walls": "navy",
-        "backdrop": "suburban",
-        "mood": "cool",
-        "visual_brief": "School stop — bus map against covered walkway, white accents.",
-        "architecture": "covered walkway",
-        "lighting": "morning haze",
-        "key_objects": [
-          "bus map",
-          "timetable"
-        ],
-        "landmark_hint": "bus map framed by covered walkway"
-      },
-      {
-        "id": "retracting_block",
-        "name": "Retracting block",
+        "id": "city",
+        "name": "Fortress City",
         "kind": "exterior",
         "floor": "street",
         "walls": "gray",
         "backdrop": "city",
-        "mood": "gloomy",
-        "visual_brief": "Retracting block — street clock against tower blocks, green accents.",
-        "architecture": "tower blocks",
-        "lighting": "wet reflections",
+        "mood": "warm",
+        "visual_brief": "Fortress city whose towers sink underground at alerts",
+        "architecture": "Towers, telephone poles, elevated rails",
+        "lighting": "Hazy sunset over silent streets",
         "key_objects": [
-          "street clock",
-          "road sign"
+          "pole",
+          "sign",
+          "rail"
         ],
-        "landmark_hint": "street clock framed by tower blocks"
+        "landmark_hint": "a telephone pole"
       },
       {
-        "id": "lower_concourse",
-        "name": "Lower concourse",
+        "id": "hq",
+        "name": "Command Bridge",
         "kind": "interior",
         "floor": "tile",
-        "walls": "teal",
-        "backdrop": "plaza",
-        "mood": "pastel",
-        "visual_brief": "Lower concourse — class mural against slim beams, orange accents.",
-        "architecture": "slim beams",
-        "lighting": "opal glow",
-        "key_objects": [
-          "class mural",
-          "perforated bench"
-        ],
-        "landmark_hint": "class mural framed by slim beams"
-      },
-      {
-        "id": "shelter_lobby",
-        "name": "Shelter lobby",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "gray",
-        "backdrop": "city",
+        "walls": "navy",
+        "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Shelter lobby — paper crane against glazed dividers, blue accents.",
-        "architecture": "glazed dividers",
-        "lighting": "diffuse strips",
+        "visual_brief": "Command deck where operators track every unit and Angel",
+        "architecture": "Tiered desks under a giant wall screen",
+        "lighting": "Blue screen glow and red alarms",
         "key_objects": [
-          "paper crane",
-          "rolling stool"
+          "screen",
+          "desk",
+          "map"
         ],
-        "landmark_hint": "paper crane framed by glazed dividers"
+        "landmark_hint": "a giant screen"
+      },
+      {
+        "id": "school",
+        "name": "School",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Half-empty classroom where pilots try to be normal",
+        "architecture": "Rows of desks, a chalkboard, open windows",
+        "lighting": "Bright summer daylight and cicada noise",
+        "key_objects": [
+          "desk",
+          "window",
+          "board"
+        ],
+        "landmark_hint": "a window"
+      },
+      {
+        "id": "apartment",
+        "name": "Apartment",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Messy apartment shared by a pilot and his guardian",
+        "architecture": "Small kitchen, low table, beer-filled fridge",
+        "lighting": "Warm evening light through blinds",
+        "key_objects": [
+          "fridge",
+          "table",
+          "tv"
+        ],
+        "landmark_hint": "a fridge"
+      },
+      {
+        "id": "lake",
+        "name": "Lake Hill",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Hill overlooking the lake and the city",
+        "architecture": "Railing, a bench, a few trees",
+        "lighting": "Orange sunset reflecting on the water",
+        "key_objects": [
+          "tree",
+          "bench",
+          "rail"
+        ],
+        "landmark_hint": "a bench"
+      },
+      {
+        "id": "ruins",
+        "name": "Ruined Shore",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "red",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Broken shoreline after a battle",
+        "architecture": "Twisted towers, rubble, a crooked pole",
+        "lighting": "Red sky and long shadows",
+        "key_objects": [
+          "rubble",
+          "pole",
+          "rock"
+        ],
+        "landmark_hint": "a broken tower"
       }
     ]
   },
   "tone": {
-    "vibe": "Stillness under public alarms",
-    "stakes": "One classroom goes missing from a census",
-    "humor": "A harmless mix-up involving rice cooker",
-    "pacing": "Quick demonstrations, a held reaction at Lower concourse, then quiet proof.",
+    "vibe": "Lonely, tense, mysterious mecha drama.",
+    "stakes": "The city and the pilot's heart.",
+    "humor": "Awkward roommate comedy.",
+    "pacing": "Quiet, attack, trauma.",
     "themes": [
-      "duty",
-      "trust",
-      "Attendance"
+      "loneliness",
+      "connection",
+      "father issues"
     ]
   },
   "story_shapes": [
     {
+      "id": "underdog_reveal",
+      "fit": "A low-sync pilot's breakthrough.",
+      "world_hook": "In this city, buildings sink into the ground when the sirens ring."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "A unit goes berserk.",
+      "world_hook": "In this city, only kids can pilot the machines."
+    },
+    {
       "id": "protector_secret",
-      "fit": "One classroom goes missing from a census",
-      "world_hook": "In this city, buildings go underground before we do."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "Repeat a familiar rhythm",
-      "world_hook": "In this city, two classes share one shelter."
-    },
-    {
-      "id": "mentor_debt",
-      "fit": "Recognize a teacher's mural",
-      "world_hook": "In our shelter, the teacher always counts twice."
+      "fit": "A pilot protects a classmate.",
+      "world_hook": "In this city, the new kid is a pilot nobody can know about."
     }
   ],
   "threats": [
     {
-      "id": "empty_classroom",
-      "kind": "Empty classroom",
-      "signature": "Empty classroom at School stop — bus map in foreground.",
-      "beats_normal_powers_by": "Everyone changed rooms",
-      "counter_hint": "Ask for the attendance song"
+      "id": "beam",
+      "kind": "long-range beam Angel",
+      "signature": "Hovers over the city and melts anything that rises to meet it.",
+      "beats_normal_powers_by": "Units that try to get close are burned before they arrive.",
+      "counter_hint": "A long-range rifle shot using the whole city's power grid."
     },
     {
-      "id": "silent_lunch",
-      "kind": "Silent lunch",
-      "signature": "Silent lunch at Retracting block — street clock in foreground.",
-      "beats_normal_powers_by": "Children are scared",
-      "counter_hint": "Repeat a familiar rhythm"
+      "id": "fortress",
+      "kind": "shielded Angel",
+      "signature": "Layered barriers absorb every weapon thrown at it.",
+      "beats_normal_powers_by": "Nothing can touch the core.",
+      "counter_hint": "Two units neutralizing the barrier together."
     },
     {
-      "id": "blocked_hallway",
-      "kind": "Blocked hallway",
-      "signature": "Blocked hallway at Lower concourse — class mural in foreground.",
-      "beats_normal_powers_by": "The cart cannot turn",
-      "counter_hint": "Carry the class project together"
+      "id": "infect",
+      "kind": "infecting Angel",
+      "signature": "Spreads into a unit's systems and takes control.",
+      "beats_normal_powers_by": "Friendly units turn on each other.",
+      "counter_hint": "Cutting the power cable before it spreads further."
     },
     {
-      "id": "wrong_floor",
-      "kind": "Wrong floor",
-      "signature": "Wrong floor at Shelter lobby — paper crane in foreground.",
-      "beats_normal_powers_by": "The diagram is outdated",
-      "counter_hint": "Recognize a teacher's mural"
+      "id": "power_cut",
+      "kind": "power failure",
+      "signature": "The umbilical cable is cut and the battery timer starts.",
+      "beats_normal_powers_by": "The unit has only minutes left to fight.",
+      "counter_hint": "Teammates covering while one unit sprints to a new cable."
+    },
+    {
+      "id": "fear",
+      "kind": "pilot freeze",
+      "signature": "A pilot panics and refuses to move.",
+      "beats_normal_powers_by": "Sync drops and the unit goes still.",
+      "counter_hint": "A friend's voice over the radio that pulls them back."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Second Impact reshaped the world",
-      "Tokyo-3 has retractable buildings",
-      "Angels threaten the city",
-      "NERV operates Evas",
-      "Evas require compatible pilots",
-      "No chosen pilot with purple giant"
+      "Teens pilot.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon units.",
+      "No religious mockery."
     ],
     "canon_characters": [
-      "Shinji Ikari",
       "Shinji",
-      "Rei Ayanami",
-      "Asuka Langley",
+      "Shinji Ikari",
       "Asuka",
-      "Misato Katsuragi",
+      "Rei",
+      "Rei Ayanami",
       "Misato",
-      "Gendo Ikari",
       "Gendo",
-      "Kaworu Nagisa",
       "Kaworu",
-      "Ritsuko Akagi",
-      "Kaji",
-      "Toji Suzuhara",
-      "Maya Ibuki",
-      "Yui Ikari"
+      "Ritsuko",
+      "Toji",
+      "Kensuke",
+      "Hikari",
+      "Fuyutsuki",
+      "Maya",
+      "Mari",
+      "Pen Pen"
     ],
     "signature_moves": [
       "Unit-01",
-      "Unit-00",
       "Unit-02",
+      "Unit-00",
+      "Lance of Longinus",
       "Human Instrumentality",
-      "Third Impact",
-      "Dummy Plug"
+      "Sachiel"
     ],
     "signature_combos": [
-      "No chosen pilot with purple giant",
-      "Do not combine Unit-01 with Unit-00"
+      "A lonely boy in a purple unit",
+      "A pale girl with red eyes in a blue unit"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "get in the robot"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid instrumentality.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore.",
+      "No religious mockery."
     ]
   }
 }
