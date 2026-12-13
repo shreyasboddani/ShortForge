@@ -1,628 +1,729 @@
 {
- "id": "blue_lock",
- "title": "Blue Lock",
- "aliases": [
-  "Bluelock"
- ],
- "subgenres": [
-  "sports",
-  "psychological"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Blue Lock · kodansha.us",
-   "kind": "official",
-   "url": "https://kodansha.us/essays/blue-lock-the-best-selling-soccer-sensation-scoring-goals-around-the-globe/",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "blue_lock",
+  "title": "Blue Lock",
+  "aliases": [
+    "Bluelock"
+  ],
+  "subgenres": [
+    "sports",
+    "psychological"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Blue Lock · kodansha.us",
+      "kind": "official",
+      "url": "https://kodansha.us/essays/blue-lock-the-best-selling-soccer-sensation-scoring-goals-around-the-globe/",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Egoist striker training: weapons, rankings and elimination",
+    "system_kind": "social",
+    "source": "A national program locks hundreds of young forwards in a facility and ranks them until one selfish genius striker remains.",
+    "acquisition": "Invited strikers enter the facility, survive selection rounds and evolve one personal goal-scoring weapon.",
+    "awakening_age": null,
+    "visible_signature": "Every player wears a ranking number; when a player's ego awakens, the screen shows a predator image or a puzzle snapping together.",
+    "categories": [
+      {
+        "id": "spatial",
+        "name": "Spatial awareness",
+        "description": "Reads the field like a map and finds the one empty spot.",
+        "everyday_use": "A girl spots the only open seat on a packed train before the doors open.",
+        "combat_use": "Off-the-ball runs into blind spots.",
+        "visual": "Glowing grid lines over the pitch.",
+        "color": "cyan",
+        "counters": [
+          "speed"
+        ]
+      },
+      {
+        "id": "speed",
+        "name": "Raw speed",
+        "description": "Wins races to the ball and leaves defenders behind.",
+        "everyday_use": "A delivery boy beats the crossing light every morning.",
+        "combat_use": "Breakaways down the wing.",
+        "visual": "Wind trails off the heels.",
+        "color": "yellow",
+        "counters": [
+          "physical"
+        ]
+      },
+      {
+        "id": "dribble",
+        "name": "Dribble artist",
+        "description": "Beats players one-on-one with close control.",
+        "everyday_use": "A kid juggles a tangerine on his foot while waiting for the bus.",
+        "combat_use": "Nutmegs, feints, flip-flaps.",
+        "visual": "Ball glued to the boot with spinning afterimages.",
+        "color": "pink",
+        "counters": [
+          "physical"
+        ]
+      },
+      {
+        "id": "physical",
+        "name": "Physical power",
+        "description": "Strength in duels and headers.",
+        "everyday_use": "A mover shoulders a vending machine off a truck.",
+        "combat_use": "Holding off defenders, towering headers.",
+        "visual": "Shockwave when bodies collide.",
+        "color": "red",
+        "counters": [
+          "spatial"
+        ]
+      },
+      {
+        "id": "shooting",
+        "name": "Shooting weapon",
+        "description": "A single perfected shot, like a volley or a long-range curl.",
+        "everyday_use": "A boy kicks a can into a recycling bin from across the street.",
+        "combat_use": "First-time finishes from one favorite zone.",
+        "visual": "A blazing streak into the top corner.",
+        "color": "blue",
+        "counters": [
+          "dribble"
+        ]
+      },
+      {
+        "id": "vision",
+        "name": "Field vision",
+        "description": "Sees passes three moves ahead and uses teammates as tools.",
+        "everyday_use": "A girl directs traffic around a stalled bus with a few gestures.",
+        "combat_use": "Killer through balls, decoy plays.",
+        "visual": "Chess-piece overlays and lines between players.",
+        "color": "green",
+        "counters": [
+          "speed"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "unranked",
+        "label": "Low-ranked entrant",
+        "meaning": "A bottom number, one loss from going home.",
+        "order": 0
+      },
+      {
+        "id": "survivor",
+        "label": "Selection survivor",
+        "meaning": "Made it through a round.",
+        "order": 1
+      },
+      {
+        "id": "top_ranked",
+        "label": "Top-ranked striker",
+        "meaning": "Near the top of the internal ranking.",
+        "order": 2
+      },
+      {
+        "id": "national",
+        "label": "National squad pick",
+        "meaning": "Chosen to play for the country.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Losing a selection round means leaving for good.",
+      "A player who passes too much never ranks up.",
+      "A weapon works only in its zone; outside it the player is ordinary.",
+      "Overthinking kills instinct in front of goal."
+    ],
+    "combat_logic": [
+      "Scoring is all that counts for ranking.",
+      "Use a teammate's run as a decoy for your own goal.",
+      "Copying a rival's weapon is how players evolve.",
+      "Formations collapse when every striker wants the ball."
+    ],
+    "naming_pattern": "A metaphor plus the skill: '<Animal or Object> <Shot|Turn|Run>', e.g. 'Heron Volley'. No canon weapon names.",
+    "rules": [
+      {
+        "id": "strikers_only",
+        "text": "Every entrant is a forward; nobody is there to defend.",
+        "kind": "hard"
+      },
+      {
+        "id": "ranking",
+        "text": "Each player has a ranking number that changes after every match.",
+        "kind": "hard"
+      },
+      {
+        "id": "elimination",
+        "text": "Losers of a selection round are eliminated and banned from the national team.",
+        "kind": "hard"
+      },
+      {
+        "id": "goals_count",
+        "text": "Goals, not assists, move a player up the ranking.",
+        "kind": "hard"
+      },
+      {
+        "id": "facility",
+        "text": "Players live inside the facility and cannot leave during selection.",
+        "kind": "hard"
+      },
+      {
+        "id": "football_rules",
+        "text": "Standard football rules apply in matches: offside, fouls, no hands.",
+        "kind": "hard"
+      },
+      {
+        "id": "one_weapon",
+        "text": "A player enters with at most one real weapon and must build the rest.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_super",
+        "text": "No supernatural powers; metaphors on screen are how a mind feels, not real magic.",
+        "kind": "hard"
+      },
+      {
+        "id": "steal_team",
+        "text": "Winners can take a player from the losing team.",
+        "kind": "soft"
+      },
+      {
+        "id": "monitor",
+        "text": "A director watches every match on screens and speaks over speakers.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "ego",
+        "term": "ego",
+        "meaning": "The selfish drive to be the one who scores.",
+        "usage": "my ego finally woke up",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "weapon",
+        "term": "weapon",
+        "meaning": "A player's one scoring skill.",
+        "usage": "my weapon is the volley",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "egoist",
+        "term": "egoist",
+        "meaning": "A striker who plays for his own goal.",
+        "usage": "be an egoist, he said",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rank",
+        "term": "ranking",
+        "meaning": "Your number among all entrants.",
+        "usage": "my ranking dropped to two-ninety",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "selection",
+        "term": "selection",
+        "meaning": "A stage of matches that eliminates losers.",
+        "usage": "second selection starts tomorrow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "flow",
+        "term": "flow",
+        "meaning": "A trance where everything clicks.",
+        "usage": "I entered flow and the noise vanished",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "direct_shot",
+        "term": "direct shot",
+        "meaning": "Shooting first time without trapping.",
+        "usage": "a direct shot, no thinking",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "blind_spot",
+        "term": "blind spot",
+        "meaning": "Where a defender can't see you.",
+        "usage": "I lived in his blind spot",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "devour",
+        "term": "devour",
+        "meaning": "Using a rival's move to evolve past him.",
+        "usage": "I'm going to devour you",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "striker",
+        "term": "striker",
+        "meaning": "A forward whose job is goals.",
+        "usage": "there's no room for two strikers",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "volley",
+        "term": "volley",
+        "meaning": "Kicking the ball before it lands.",
+        "usage": "left-foot volley, top corner",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "trap",
+        "term": "first touch",
+        "meaning": "Controlling an incoming ball.",
+        "usage": "my first touch killed it dead",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "offside",
+        "term": "offside",
+        "meaning": "Being past the last defender when the pass is played.",
+        "usage": "flag up, offside",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "chemistry",
+        "term": "chemical reaction",
+        "meaning": "Two egos accidentally combining into a goal.",
+        "usage": "a chemical reaction, nobody planned it",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dorm",
+        "term": "team building",
+        "meaning": "Your locked dormitory block of players.",
+        "usage": "our building's bottom ranked",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "project",
+        "term": "Blue Lock",
+        "meaning": "The facility and program itself.",
+        "usage": "they invited me to Blue Lock",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sharp, intense outlines with wild eyes.",
+    "shading": "High-contrast shading, glowing pupils.",
+    "lighting": "Cold blue facility light, stadium floodlights.",
+    "atmosphere": "Sterile training prison with giant screens and metal doors.",
+    "palette": [
+      "facility blue",
+      "floodlight white",
+      "number red",
+      "turf green"
+    ],
+    "composition": [
+      "extreme close-up of eyes",
+      "overhead pitch diagram",
+      "striker framed alone against the goal"
+    ],
+    "vfx_language": [
+      "predator animals behind a player",
+      "puzzle pieces clicking into place",
+      "chains breaking"
+    ],
+    "signature_shapes": [
+      "ranking number on chest",
+      "steel sliding doors",
+      "huge wall screens"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show each player's ranking number; it flips up or down after goals.",
+    "hero_power_colors": [
+      "cyan",
+      "blue",
+      "pink",
+      "green",
+      "yellow"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "moods": [
+      "cool",
+      "neon",
+      "gloomy"
+    ],
+    "backdrops": [
+      "walls",
+      "city",
+      "none"
+    ],
+    "floors": [
+      "grass",
+      "concrete",
+      "tile"
+    ],
+    "walls": [
+      "blue",
+      "navy",
+      "white",
+      "black"
+    ],
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "insert",
+      "overhead",
+      "low"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "lean forward mid-strike, one leg cocked",
+      "broad brawler striker shoulder-checking",
+      "calm genius with hands in pockets"
+    ],
+    "wardrobe": [
+      {
+        "id": "bodysuit",
+        "who": "Facility entrants",
+        "description": "Tight blue training bodysuit with a big ranking number.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "bib",
+        "who": "Match teams",
+        "description": "Colored bib over the suit.",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "school",
+        "who": "Players before entering",
+        "description": "School uniform and boots bag.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "staff",
+        "who": "Program staff",
+        "description": "Dark suit, glasses, clipboard.",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "intense eyes with glowing pupils",
+      "messy bangs",
+      "smirks after scoring"
+    ],
+    "gear": [
+      {
+        "id": "ball",
+        "name": "football",
+        "looks_like": "a black and white football",
+        "sculpt_hint": "sphere with pentagon patches"
+      },
+      {
+        "id": "boots",
+        "name": "football boots",
+        "looks_like": "studded boots",
+        "sculpt_hint": "two low shoe shapes with small studs"
+      },
+      {
+        "id": "screen",
+        "name": "ranking screen",
+        "looks_like": "a wall monitor listing numbers",
+        "sculpt_hint": "flat box, thin frame, stacked bars"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "ranking number on chest",
+      "team building letter"
+    ],
+    "oc_rules": [
+      "No dark-blue-haired spatial genius with a direct-shot weapon.",
+      "No red-haired ex-friend with a dragon-themed kick.",
+      "OC weapons are invented metaphors.",
+      "OC numbers and names are original."
+    ]
+  },
+  "world": {
+    "regions": [
+      "the facility",
+      "home high schools",
+      "national stadium"
+    ],
+    "institutions": [
+      "the national football union",
+      "the striker program",
+      "high school clubs"
+    ],
+    "factions": [
+      "program director",
+      "union officials",
+      "entrants",
+      "national team veterans"
+    ],
+    "hierarchy": [
+      "director",
+      "national team",
+      "top-ranked",
+      "mid-ranked",
+      "bottom-ranked"
+    ],
+    "everyday_life": [
+      "Kids in the park shout their own rankings after every goal.",
+      "A café shows the program's matches on a TV over the counter.",
+      "A dad kicks a ball against the garage door after work.",
+      "Schoolboys copy famous goal celebrations in the hallway.",
+      "A grandma knits a scarf in her grandson's ranking number.",
+      "Commuters argue about strikers on the train.",
+      "A girl practises volleys off the school wall at dusk."
+    ],
+    "environments": [
+      {
+        "id": "field",
+        "name": "Indoor Training Pitch",
+        "kind": "interior",
+        "floor": "grass",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Turf pitch inside a steel hall",
+        "architecture": "Metal walls, roof lights",
+        "lighting": "Cold white floodlights",
+        "key_objects": [
+          "goal",
+          "screen",
+          "cone"
+        ],
+        "landmark_hint": "a giant ranking screen"
+      },
+      {
+        "id": "dorm",
+        "name": "Dormitory Block",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Rows of bunks and a shared table",
+        "architecture": "Sliding steel doors",
+        "lighting": "Dim panels",
+        "key_objects": [
+          "bunk",
+          "table",
+          "locker"
+        ],
+        "landmark_hint": "a numbered steel door"
+      },
+      {
+        "id": "monitor",
+        "name": "Monitor Room",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Dark room with dozens of match screens",
+        "architecture": "Desk, wall of monitors",
+        "lighting": "Screen glow",
+        "key_objects": [
+          "monitor",
+          "chair",
+          "microphone"
+        ],
+        "landmark_hint": "a wall of screens"
+      },
+      {
+        "id": "stadium",
+        "name": "National Stadium",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Packed stadium at night",
+        "architecture": "Tiered stands",
+        "lighting": "Floodlights",
+        "key_objects": [
+          "goal",
+          "corner_flag",
+          "stands"
+        ],
+        "landmark_hint": "a lit goal frame"
+      },
+      {
+        "id": "cafeteria",
+        "name": "Ranked Cafeteria",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Food quality depends on your ranking",
+        "architecture": "Counter, long tables",
+        "lighting": "Flat light",
+        "key_objects": [
+          "tray",
+          "counter",
+          "table"
+        ],
+        "landmark_hint": "a menu board by rank"
+      },
+      {
+        "id": "school_field",
+        "name": "Home High School Field",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "green",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Dusty school pitch at sunset",
+        "architecture": "Fence, clubhouse",
+        "lighting": "Golden hour",
+        "key_objects": [
+          "goal",
+          "bench",
+          "fence"
+        ],
+        "landmark_hint": "a rusted goal"
+      },
+      {
+        "id": "gym",
+        "name": "Weight Room",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "teal",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Strength machines and a sprint track",
+        "architecture": "Mirrors, racks",
+        "lighting": "Bright strips",
+        "key_objects": [
+          "rack",
+          "treadmill",
+          "mirror"
+        ],
+        "landmark_hint": "a squat rack"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Ruthless, hyped football survival game.",
+    "stakes": "Elimination means never playing for the country.",
+    "humor": "Ego clashes and petty rivalries.",
+    "pacing": "Tense scheming, then an explosive goal.",
+    "themes": [
+      "selfishness as fuel",
+      "evolving by copying",
+      "friend versus rival"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "exam_trial",
+      "fit": "A selection round with elimination.",
+      "world_hook": "In this town, every kid who plays forward wears a number, and the lowest goes home."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A bottom-ranked striker's odd weapon.",
+      "world_hook": "In this town, the striker with the most goals eats first."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Two egos fuse into one play.",
+      "world_hook": "In this town, passing the ball is the same as giving up."
+    }
+  ],
+  "threats": [
+    {
+      "id": "genius",
+      "kind": "prodigy striker",
+      "signature": "Scores whenever he wants.",
+      "beats_normal_powers_by": "Every weapon looks slow next to his.",
+      "counter_hint": "Devour his move and use it in your zone."
+    },
+    {
+      "id": "wall",
+      "kind": "defensive giant",
+      "signature": "Shuts down every shot.",
+      "beats_normal_powers_by": "Speed and power bounce off him.",
+      "counter_hint": "A blind-spot run."
+    },
+    {
+      "id": "veterans",
+      "kind": "national veterans",
+      "signature": "Experienced, organized team.",
+      "beats_normal_powers_by": "Egos can't break their shape.",
+      "counter_hint": "An accidental chemical reaction."
+    },
+    {
+      "id": "ranking_cut",
+      "kind": "ranking cutoff",
+      "signature": "Bottom players go home tonight.",
+      "beats_normal_powers_by": "Passing loses you rank.",
+      "counter_hint": "Turning a pass into your own goal."
+    },
+    {
+      "id": "slump",
+      "kind": "confidence slump",
+      "signature": "A striker stops shooting.",
+      "beats_normal_powers_by": "Skill means nothing without nerve.",
+      "counter_hint": "A friend's insult that wakes the ego."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No supernatural powers.",
+      "No canon players.",
+      "Do not name the anime in narration.",
+      "Real football rules.",
+      "No canon weapon names.",
+      "Losers really leave."
+    ],
+    "canon_characters": [
+      "Isagi",
+      "Yoichi Isagi",
+      "Bachira",
+      "Meguru Bachira",
+      "Nagi",
+      "Seishiro Nagi",
+      "Reo",
+      "Chigiri",
+      "Kunigami",
+      "Barou",
+      "Rin",
+      "Rin Itoshi",
+      "Sae",
+      "Ego",
+      "Jinpachi Ego",
+      "Kaiser",
+      "Hiori",
+      "Karasu"
+    ],
+    "signature_moves": [
+      "Metavision",
+      "Direct Shot Isagi",
+      "King's Shot",
+      "Kaiser Impact",
+      "Monster Dribble",
+      "Fake Volley Trap"
+    ],
+    "signature_combos": [
+      "A dark-haired spatial reader with a first-time direct shot",
+      "A lazy genius trapping any pass dead"
+    ],
+    "famous_lines": [
+      "the striker is an egoist"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid late selection results and the neo league.",
+    "content_limits": [
+      "Fouls shown as falls, no injury detail.",
+      "No real clubs or national teams."
+    ]
   }
- ],
- "power_system": {
-  "name": "ego rankings, weapons",
-  "system_kind": "social",
-  "source": "A striker takes responsibility",
-  "acquisition": "Join a closed striker selection camp.",
-  "visible_signature": "foot meets a rolling ball",
-  "categories": [
-   {
-    "id": "finisher",
-    "name": "Finisher",
-    "description": "Turns openings into goals.",
-    "everyday_use": "Kick a bottle into recycling.",
-    "combat_use": "Wait for a loose return.",
-    "visual": "foot meets a rolling ball",
-    "color": "blue"
-   },
-   {
-    "id": "dribbler",
-    "name": "Dribbler",
-    "description": "Carries past pressure.",
-    "everyday_use": "Weave cones before breakfast.",
-    "combat_use": "Release a return pass.",
-    "visual": "stuttering studs",
-    "color": "cyan"
-   },
-   {
-    "id": "runner",
-    "name": "Runner",
-    "description": "Loses a marker.",
-    "everyday_use": "Race a closing elevator.",
-    "combat_use": "Delay the start.",
-    "visual": "curved sprint",
-    "color": "white"
-   },
-   {
-    "id": "press_leader",
-    "name": "Press leader",
-    "description": "Cuts a passing option.",
-    "everyday_use": "Collect loose training balls.",
-    "combat_use": "Agree on a common trigger.",
-    "visual": "closing triangle",
-    "color": "violet"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "invitee",
-    "label": "invitee",
-    "meaning": "Join a closed striker selection camp.",
-    "order": 0
-   },
-   {
-    "id": "qualifier",
-    "label": "qualifier",
-    "meaning": "Each trial has announced rules",
-    "order": 1
-   },
-   {
-    "id": "starter",
-    "label": "starter",
-    "meaning": "A metaphor cannot move the ball",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Ranks reflect camp evaluation",
-   "Each trial has announced rules",
-   "A striker needs a scoring route",
-   "Goals require crossing the line"
-  ],
-  "combat_logic": [
-   "Straight efforts rebound.",
-   "The line blocks escape.",
-   "Early runs drift offside.",
-   "One runner cannot screen everyone."
-  ],
-  "naming_pattern": "Invent a short ego rankings nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Ranks reflect camp evaluation.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Each trial has announced rules.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "A striker needs a scoring route.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "Goals require crossing the line.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "A metaphor cannot move the ball.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "Passing can serve personal ambition.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Let rivals adapt.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Keep rankings visible.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "striker",
-    "term": "striker",
-    "meaning": "goal seeker",
-    "usage": "striker — goal seeker",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "ego",
-    "term": "ego",
-    "meaning": "personal drive",
-    "usage": "ego — personal drive",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "selection",
-    "term": "selection",
-    "meaning": "camp round",
-    "usage": "selection — camp round",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "ranking",
-    "term": "ranking",
-    "meaning": "relative standing",
-    "usage": "ranking — relative standing",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "goal",
-    "term": "goal",
-    "meaning": "score",
-    "usage": "goal — score",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "press",
-    "term": "press",
-    "meaning": "pressure on possession",
-    "usage": "press — pressure on possession",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "offside",
-    "term": "offside",
-    "meaning": "illegal attacking position",
-    "usage": "offside — illegal attacking position",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "dribble",
-    "term": "dribble",
-    "meaning": "close ball control",
-    "usage": "dribble — close ball control",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rebound",
-    "term": "rebound",
-    "meaning": "loose second ball",
-    "usage": "rebound — loose second ball",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "pitch",
-    "term": "pitch",
-    "meaning": "playing area",
-    "usage": "pitch — playing area",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "mark",
-    "term": "mark",
-    "meaning": "track an opponent",
-    "usage": "mark — track an opponent",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "assist",
-    "term": "assist",
-    "meaning": "final supplying pass",
-    "usage": "assist — final supplying pass",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "finisher",
-    "term": "Finisher",
-    "meaning": "Turns openings into goals.",
-    "usage": "Our finisher has a plan."
-   },
-   {
-    "id": "dribbler",
-    "term": "Dribbler",
-    "meaning": "Carries past pressure.",
-    "usage": "Our dribbler has a plan."
-   },
-   {
-    "id": "runner",
-    "term": "Runner",
-    "meaning": "Loses a marker.",
-    "usage": "Our runner has a plan."
-   },
-   {
-    "id": "press_leader",
-    "term": "Press leader",
-    "meaning": "Cuts a passing option.",
-    "usage": "Our press leader has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Angular movement cuts around electric piping",
-  "shading": "Two tones under the display",
-  "lighting": "Floodlights across the cone",
-  "atmosphere": "Cold rivalry under hard fluorescents",
-  "palette": [
-   "blue",
-   "cyan",
-   "white",
-   "violet"
-  ],
-  "composition": [
-   "low past rank card",
-   "overhead at Dining bay",
-   "tight on cone"
-  ],
-  "vfx_language": [
-   "foot meets a rolling ball",
-   "stuttering studs",
-   "curved sprint",
-   "closing triangle"
-  ],
-  "signature_shapes": [
-   "numbered blue tile",
-   "striped pyramid",
-   "faceted white sphere"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for a striker takes responsibility",
-  "hero_power_colors": [
-   "blue",
-   "cyan",
-   "white",
-   "violet"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "cool",
-   "pastel",
-   "neon",
-   "warm"
-  ],
-  "backdrops": [
-   "none",
-   "yard",
-   "trees",
-   "houses",
-   "plaza"
-  ],
-  "floors": [
-   "tile",
-   "concrete",
-   "carpet",
-   "wood",
-   "grass",
-   "stone"
-  ],
-  "walls": [
-   "gray",
-   "teal",
-   "white",
-   "navy",
-   "brown",
-   "green",
-   "cream"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "follow",
-   "low",
-   "two"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "blue cropped jacket with electric piping trim",
-   "cyan loose overshirt with electric piping trim",
-   "white rolled cuffs with electric piping trim",
-   "violet layered vest with electric piping trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "runner",
-    "who": "runner",
-    "description": "blue cropped jacket with electric piping trim",
-    "renderer_outfit": "varsity"
-   },
-   {
-    "id": "keeper",
-    "who": "keeper",
-    "description": "cyan loose overshirt with electric piping trim",
-    "renderer_outfit": "hoodie"
-   },
-   {
-    "id": "trainer",
-    "who": "trainer",
-    "description": "white rolled cuffs with electric piping trim",
-    "renderer_outfit": "striped"
-   },
-   {
-    "id": "analyst",
-    "who": "analyst",
-    "description": "violet layered vest with electric piping trim",
-    "renderer_outfit": "satchel"
-   }
-  ],
-  "gear": [
-   {
-    "id": "rank_card",
-    "name": "rank card",
-    "looks_like": "numbered blue tile",
-    "sculpt_hint": "Block the rank card silhouette, split the numbered blue tile into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "cone",
-    "name": "cone",
-    "looks_like": "striped pyramid",
-    "sculpt_hint": "Block the cone silhouette, split the striped pyramid into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "ball",
-    "name": "ball",
-    "looks_like": "faceted white sphere",
-    "sculpt_hint": "Block the ball silhouette, split the faceted white sphere into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with electric piping",
-   "short uneven fringe",
-   "an expressive brow beneath a white band"
-  ],
-  "oc_rules": [
-   "Invent a local runner outside the central cast.",
-   "Use electric piping as an original motif.",
-   "Leave insignia blank.",
-   "Never combine puzzle-eyed visionary."
-  ]
- },
- "world": {
-  "regions": [
-   "camp wing",
-   "east field",
-   "training annex"
-  ],
-  "institutions": [
-   "selection office",
-   "analysis unit",
-   "camp team"
-  ],
-  "factions": [
-   "forwards",
-   "keepers",
-   "analysts"
-  ],
-  "hierarchy": [
-   "invitee",
-   "qualifier",
-   "starter"
-  ],
-  "everyday_life": [
-   "Kick a bottle into recycling.",
-   "Weave cones before breakfast.",
-   "Race a closing elevator.",
-   "Collect loose training balls.",
-   "A runner checks the rank card before leaving Ranking tunnel.",
-   "A keeper checks the cone before leaving Turf cage.",
-   "A trainer checks the ball before leaving Dining bay."
-  ],
-  "environments": [
-   {
-    "id": "ranking_tunnel",
-    "name": "Ranking tunnel",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Ranking tunnel, display framed by partitions with gate in the foreground.",
-    "architecture": "Partitions along the tile approach to the display",
-    "lighting": "Fluorescents across the gate",
-    "key_objects": [
-     "display",
-     "gate"
-    ],
-    "landmark_hint": "Oversize display in silhouette above the gate"
-   },
-   {
-    "id": "turf_cage",
-    "name": "Turf cage",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "teal",
-    "backdrop": "yard",
-    "mood": "cool",
-    "visual_brief": "Turf cage, goal framed by fences with cone in the foreground.",
-    "architecture": "Fences along the concrete approach to the goal",
-    "lighting": "Floodlights across the cone",
-    "key_objects": [
-     "goal",
-     "cone"
-    ],
-    "landmark_hint": "Oversize goal in silhouette above the cone"
-   },
-   {
-    "id": "dining_bay",
-    "name": "Dining bay",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "white",
-    "backdrop": "none",
-    "mood": "pastel",
-    "visual_brief": "Dining bay, tray framed by shelves with token in the foreground.",
-    "architecture": "Shelves along the tile approach to the tray",
-    "lighting": "Pendants across the token",
-    "key_objects": [
-     "tray",
-     "token"
-    ],
-    "landmark_hint": "Oversize tray in silhouette above the token"
-   },
-   {
-    "id": "replay_booth",
-    "name": "Replay booth",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Replay booth, screen framed by curtains with console in the foreground.",
-    "architecture": "Curtains along the carpet approach to the screen",
-    "lighting": "Spotlights across the console",
-    "key_objects": [
-     "screen",
-     "console"
-    ],
-    "landmark_hint": "Oversize screen in silhouette above the console"
-   },
-   {
-    "id": "dorm",
-    "name": "Dorm",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Dorm, locker framed by cubbies with bunk in the foreground.",
-    "architecture": "Cubbies along the wood approach to the locker",
-    "lighting": "Sidelights across the bunk",
-    "key_objects": [
-     "locker",
-     "bunk"
-    ],
-    "landmark_hint": "Oversize locker in silhouette above the bunk"
-   },
-   {
-    "id": "outer_pitch",
-    "name": "Outer pitch",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Outer pitch, net framed by canopies with flag in the foreground.",
-    "architecture": "Canopies along the grass approach to the net",
-    "lighting": "Sunbeams across the flag",
-    "key_objects": [
-     "net",
-     "flag"
-    ],
-    "landmark_hint": "Oversize net in silhouette above the flag"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Cold rivalry under hard fluorescents",
-  "stakes": "Bodies cover the posts.",
-  "humor": "Weave cones before breakfast.",
-  "pacing": "Pause at defenders close both lanes. before the choice.",
-  "themes": [
-   "A striker takes responsibility",
-   "invitee,qualifier,starter",
-   "High line"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "tournament_upset",
-   "fit": "Turns openings into goals. Wait for a loose return.",
-   "world_hook": "In this town, every forward wears a number that can fall."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Carries past pressure. Release a return pass.",
-   "world_hook": "In this town, ranks reflect camp evaluation."
-  },
-  {
-   "id": "mentor_debt",
-   "fit": "Loses a marker. Delay the start.",
-   "world_hook": "In this town, each trial has announced rules."
-  }
- ],
- "threats": [
-  {
-   "id": "packed_box",
-   "kind": "Packed box",
-   "signature": "Bodies cover the posts.",
-   "beats_normal_powers_by": "Straight efforts rebound.",
-   "counter_hint": "Wait for a loose return."
-  },
-  {
-   "id": "touchline_trap",
-   "kind": "Touchline trap",
-   "signature": "Defenders close both lanes.",
-   "beats_normal_powers_by": "The line blocks escape.",
-   "counter_hint": "Release a return pass."
-  },
-  {
-   "id": "high_line",
-   "kind": "High line",
-   "signature": "A flag rises.",
-   "beats_normal_powers_by": "Early runs drift offside.",
-   "counter_hint": "Delay the start."
-  },
-  {
-   "id": "exhaustion",
-   "kind": "Exhaustion",
-   "signature": "The chase slows.",
-   "beats_normal_powers_by": "One runner cannot screen everyone.",
-   "counter_hint": "Agree on a common trigger."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Ranks reflect camp evaluation",
-   "Each trial has announced rules",
-   "A striker needs a scoring route",
-   "Goals require crossing the line",
-   "A metaphor cannot move the ball",
-   "Passing can serve personal ambition"
-  ],
-  "canon_characters": [
-   "Isagi",
-   "Bachira",
-   "Rin",
-   "Sae",
-   "Nagi",
-   "Reo",
-   "Chigiri",
-   "Kunigami",
-   "Barou",
-   "Shidou",
-   "Gagamaru",
-   "Anri"
-  ],
-  "signature_moves": [
-   "Meta Vision",
-   "Direct Shot",
-   "Monster Trance",
-   "Predator Eye",
-   "Big Bang Drive",
-   "Kaiser Impact"
-  ],
-  "signature_combos": [
-   "puzzle-eyed visionary",
-   "monster-guided dribbler"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

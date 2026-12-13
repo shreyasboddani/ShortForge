@@ -1,618 +1,727 @@
 {
- "id": "slam_dunk",
- "title": "Slam Dunk",
- "aliases": [
-  "SlamDunk"
- ],
- "subgenres": [
-  "sports"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Slam Dunk · www.viz.com",
-   "kind": "official",
-   "url": "https://www.viz.com/slam-dunk",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "slam_dunk",
+  "title": "Slam Dunk",
+  "aliases": [
+    "SlamDunk"
+  ],
+  "subgenres": [
+    "sports"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Slam Dunk · www.viz.com",
+      "kind": "official",
+      "url": "https://www.viz.com/slam-dunk",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Grounded 1990s high school basketball: fundamentals, rebounding and grit",
+    "system_kind": "technique",
+    "source": "Raw athleticism, coaching and endless fundamentals; no special effects, just bodies and sweat.",
+    "acquisition": "A beginner joins the club late and learns dribbling, layups and rebounding the hard way.",
+    "awakening_age": null,
+    "visible_signature": "Skill shows in posture: a coiled rebounder's stance, a point guard's low dribble, a shooter's still elbow.",
+    "categories": [
+      {
+        "id": "rebounder",
+        "name": "Rebounder",
+        "description": "Wins missed shots by position and leaping.",
+        "everyday_use": "A boy snags his neighbor's runaway laundry off the wire.",
+        "combat_use": "Offensive boards, put-backs, second chances.",
+        "visual": "Two hands snatching the ball at the top of a jump.",
+        "color": "red",
+        "counters": [
+          "center_p"
+        ]
+      },
+      {
+        "id": "point_guard",
+        "name": "Point guard",
+        "description": "Small ball-handler who runs the offense.",
+        "everyday_use": "A fishmonger's son weaves a cart through the market crowd.",
+        "combat_use": "Breaking the press, setting up plays.",
+        "visual": "Ball low and fast between ankles.",
+        "color": "cyan",
+        "counters": [
+          "defender"
+        ]
+      },
+      {
+        "id": "shooter_p",
+        "name": "Three-point shooter",
+        "description": "Outside scorer, deadly when calm and rested.",
+        "everyday_use": "A retired player tosses bottle caps into a cup on the counter.",
+        "combat_use": "Threes off screens.",
+        "visual": "Still follow-through, net snapping.",
+        "color": "blue",
+        "counters": [
+          "center_p"
+        ]
+      },
+      {
+        "id": "center_p",
+        "name": "Center",
+        "description": "Big man who anchors the post and blocks shots.",
+        "everyday_use": "A tall mailman reaches the top boxes without a step.",
+        "combat_use": "Post moves, blocks, screens.",
+        "visual": "A wide body squaring up under the rim.",
+        "color": "orange",
+        "counters": [
+          "rebounder"
+        ]
+      },
+      {
+        "id": "defender",
+        "name": "Lockdown defender",
+        "description": "Wing who shadows the opponent's best scorer.",
+        "everyday_use": "A bouncer who never lets anyone past the door.",
+        "combat_use": "Denial, steals, charges taken.",
+        "visual": "Arms wide, feet sliding.",
+        "color": "green",
+        "counters": [
+          "shooter_p"
+        ]
+      },
+      {
+        "id": "scorer",
+        "name": "All-round ace",
+        "description": "Wing who can score any way.",
+        "everyday_use": "A kid who wins every playground game alone.",
+        "combat_use": "Drives, pull-ups, fadeaways.",
+        "visual": "A fadeaway hanging in the air.",
+        "color": "white",
+        "counters": [
+          "defender"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "beginner",
+        "label": "Beginner",
+        "meaning": "Still learning layups.",
+        "order": 0
+      },
+      {
+        "id": "regular",
+        "label": "Regular",
+        "meaning": "In the starting five.",
+        "order": 1
+      },
+      {
+        "id": "ace",
+        "label": "Prefecture's best",
+        "meaning": "Known across the prefecture.",
+        "order": 2
+      },
+      {
+        "id": "national",
+        "label": "National contender",
+        "meaning": "Plays at nationals.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Stamina decides the last five minutes.",
+      "A beginner's flashy dunk misses more than it hits.",
+      "Injuries can end a career; backs and knees break.",
+      "Five fouls and you sit."
+    ],
+    "combat_logic": [
+      "Whoever controls the rebound controls the game.",
+      "Fundamentals beat flash.",
+      "A bench cheer can swing momentum.",
+      "Size mismatches are attacked every possession."
+    ],
+    "naming_pattern": "Plain nicknames for moves: '<Owner's trait> Shot' like 'the clumsy layup'. No canon names.",
+    "rules": [
+      {
+        "id": "five_v_five",
+        "text": "Five players a side; reserves wait on the bench.",
+        "kind": "hard"
+      },
+      {
+        "id": "fouls",
+        "text": "Five personal fouls send a player out for the game.",
+        "kind": "hard"
+      },
+      {
+        "id": "points",
+        "text": "Field goals are two or three points, free throws one.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_powers",
+        "text": "No superpowers or glowing; only real athletic feats.",
+        "kind": "hard"
+      },
+      {
+        "id": "halves",
+        "text": "Games are timed, with a halftime break and timeouts.",
+        "kind": "hard"
+      },
+      {
+        "id": "dribble",
+        "text": "You must dribble to move with the ball.",
+        "kind": "hard"
+      },
+      {
+        "id": "late_starter",
+        "text": "A beginner cannot learn everything in one season; one skill gets them in.",
+        "kind": "hard"
+      },
+      {
+        "id": "qualifier",
+        "text": "Prefectural qualifiers decide who goes to nationals.",
+        "kind": "hard"
+      },
+      {
+        "id": "injury_real",
+        "text": "Pushing through an injury has a lasting cost.",
+        "kind": "hard"
+      },
+      {
+        "id": "crush_motive",
+        "text": "Heroes often start playing for a silly reason, then fall in love with the game.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "rebound",
+        "term": "rebound",
+        "meaning": "Grabbing a missed shot.",
+        "usage": "he who controls the rebound wins, coach says",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "layup",
+        "term": "layup",
+        "meaning": "A simple shot off the backboard on the run.",
+        "usage": "I missed a layup in front of everyone",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dunk",
+        "term": "slam dunk",
+        "meaning": "Throwing the ball down through the rim.",
+        "usage": "just one slam dunk, that's all I want",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "jump_shot",
+        "term": "jump shot",
+        "meaning": "Shooting at the top of a jump.",
+        "usage": "two thousand jump shots in a week",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "screen",
+        "term": "screen",
+        "meaning": "Standing still to block a defender's path.",
+        "usage": "he set a screen like a brick wall",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "man_to_man",
+        "term": "man-to-man",
+        "meaning": "Each defender guards one player.",
+        "usage": "we went man-to-man",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "zone_d",
+        "term": "zone defense",
+        "meaning": "Defenders guard areas instead of players.",
+        "usage": "their zone shut down our drives",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "timeout",
+        "term": "timeout",
+        "meaning": "A short stop the coach calls.",
+        "usage": "coach finally called timeout",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "turnover",
+        "term": "turnover",
+        "meaning": "Losing the ball without shooting.",
+        "usage": "three turnovers, all mine",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "backboard",
+        "term": "backboard",
+        "meaning": "The board behind the rim.",
+        "usage": "off the backboard and in",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "free_throw",
+        "term": "free throw",
+        "meaning": "An unguarded shot after a foul.",
+        "usage": "my free throws looked like grenades",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "foul_out",
+        "term": "foul out",
+        "meaning": "Leaving the game with five fouls.",
+        "usage": "I fouled out with three minutes left",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "starters",
+        "term": "starting five",
+        "meaning": "The players who begin the game.",
+        "usage": "I made the starting five",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "basics",
+        "term": "fundamentals",
+        "meaning": "Boring drills that win games.",
+        "usage": "two weeks of nothing but fundamentals",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "inter_high",
+        "term": "Inter-High",
+        "meaning": "The national summer high school tournament.",
+        "usage": "the Inter-High is our goal",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "prefecture",
+        "term": "prefectural qualifier",
+        "meaning": "The regional tournament before nationals.",
+        "usage": "only two teams make it out of the prefectural qualifier",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Realistic anatomy, detailed hands and sneakers.",
+    "shading": "Hatching and soft tones, gritty sweat.",
+    "lighting": "Gym daylight, seaside sun, warm sunset.",
+    "atmosphere": "1990s coastal Japanese town, railway crossings, gyms with wooden bleachers.",
+    "palette": [
+      "jersey red",
+      "seaside blue",
+      "worn hardwood",
+      "sunset gold"
+    ],
+    "composition": [
+      "silent wide shot before the final shot",
+      "close-up of hands on the ball",
+      "rebounder framed against the rim"
+    ],
+    "vfx_language": [
+      "no effects, just motion blur",
+      "silent panels before the buzzer",
+      "sweat droplets frozen mid-air"
+    ],
+    "signature_shapes": [
+      "railroad crossing by the sea",
+      "basketball",
+      "numbered jersey"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show jersey numbers and points; they flash on a score.",
+    "hero_power_colors": [
+      "red",
+      "cyan",
+      "green",
+      "white",
+      "orange"
+    ],
+    "crowd_color": "yellow",
+    "threat_color": "blue",
+    "moods": [
+      "warm",
+      "pastel",
+      "cool"
+    ],
+    "backdrops": [
+      "sea",
+      "schoolyard",
+      "houses",
+      "city"
+    ],
+    "floors": [
+      "wood",
+      "street",
+      "sand"
+    ],
+    "walls": [
+      "cream",
+      "red",
+      "white",
+      "teal"
+    ],
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "low",
+      "insert"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "huge-limbed beginner in an oversized jersey",
+      "small quick guard with a stud earring",
+      "quiet tall ace with a headband"
+    ],
+    "wardrobe": [
+      {
+        "id": "jersey",
+        "who": "Players",
+        "description": "Long baggy 90s jersey and shorts, high-top sneakers.",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "gakuran_u",
+        "who": "Students",
+        "description": "Black gakuran with a stand collar.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "delinquent",
+        "who": "Town toughs",
+        "description": "Open jacket, long coat, slicked hair.",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "casual",
+        "who": "Off-court players",
+        "description": "T-shirt, jeans, sneakers.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "90s pompadours and buzz cuts",
+      "headbands",
+      "bruised knuckles on ex-delinquents"
+    ],
+    "gear": [
+      {
+        "id": "ball",
+        "name": "basketball",
+        "looks_like": "a worn orange ball",
+        "sculpt_hint": "sphere with seam rings"
+      },
+      {
+        "id": "sneakers",
+        "name": "high-top sneakers",
+        "looks_like": "chunky basketball shoes with straps",
+        "sculpt_hint": "two boxy shoe shapes with ankle collars"
+      },
+      {
+        "id": "hoop",
+        "name": "gym hoop",
+        "looks_like": "a backboard and rim",
+        "sculpt_hint": "rectangle board, torus rim, net cone"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "school name across jersey",
+      "cheer squad banners"
+    ],
+    "oc_rules": [
+      "No red-haired delinquent beginner who joins for a girl.",
+      "No headband-wearing quiet rival ace.",
+      "OC teams and numbers are invented.",
+      "OCs earn skill through drills shown on screen."
+    ]
+  },
+  "world": {
+    "regions": [
+      "seaside town",
+      "prefectural capital",
+      "rival school towns"
+    ],
+    "institutions": [
+      "high school clubs",
+      "prefectural qualifiers",
+      "national tournament"
+    ],
+    "factions": [
+      "powerhouse schools",
+      "rebuilt clubs",
+      "delinquent gangs",
+      "alumni"
+    ],
+    "hierarchy": [
+      "coach",
+      "captain",
+      "third-years",
+      "second-years",
+      "first-years"
+    ],
+    "everyday_life": [
+      "A train rattles past the crossing where kids wait with basketballs.",
+      "A grandpa coach dozes in a chair by the gym door.",
+      "Delinquents loiter outside the noodle shop.",
+      "A sister brings onigiri to the gym after school.",
+      "Kids shoot free throws at a hoop nailed to a telephone pole.",
+      "A sports shop owner restrings a net for free.",
+      "A whole class skips lunch to watch a practice game."
+    ],
+    "environments": [
+      {
+        "id": "gym",
+        "name": "Old School Gym",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Sunlit gym with a stage at one end",
+        "architecture": "Wooden trusses, tall windows",
+        "lighting": "Dusty sunbeams",
+        "key_objects": [
+          "hoop",
+          "bench",
+          "ball_basket"
+        ],
+        "landmark_hint": "a stage with a curtain"
+      },
+      {
+        "id": "crossing",
+        "name": "Seaside Railway Crossing",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "white",
+        "backdrop": "sea",
+        "mood": "pastel",
+        "visual_brief": "Crossing gates beside the ocean",
+        "architecture": "Rail tracks, crossing barrier",
+        "lighting": "Late afternoon",
+        "key_objects": [
+          "crossing_gate",
+          "rail",
+          "streetlamp"
+        ],
+        "landmark_hint": "a striped crossing barrier"
+      },
+      {
+        "id": "rooftop",
+        "name": "Rooftop Hangout",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Rooftop where delinquents skip class",
+        "architecture": "Fence, stairwell door",
+        "lighting": "Overcast",
+        "key_objects": [
+          "fence",
+          "door",
+          "bench"
+        ],
+        "landmark_hint": "a stairwell hut"
+      },
+      {
+        "id": "beach_court",
+        "name": "Beach Training",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "yellow",
+        "backdrop": "sea",
+        "mood": "warm",
+        "visual_brief": "Shooting drills on the sand",
+        "architecture": "Dunes, breakwater",
+        "lighting": "Hot sun",
+        "key_objects": [
+          "ball",
+          "cone",
+          "breakwater"
+        ],
+        "landmark_hint": "a concrete breakwater"
+      },
+      {
+        "id": "arena",
+        "name": "Prefectural Gym",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Crowded tournament hall",
+        "architecture": "Balconies with banners",
+        "lighting": "Hard overheads",
+        "key_objects": [
+          "scoreboard",
+          "banner",
+          "bench"
+        ],
+        "landmark_hint": "a flip-card scoreboard"
+      },
+      {
+        "id": "noodle",
+        "name": "Noodle Shop",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Team slurping noodles after a loss",
+        "architecture": "Counter, stools",
+        "lighting": "Steam and paper lamps",
+        "key_objects": [
+          "counter",
+          "bowl",
+          "stool"
+        ],
+        "landmark_hint": "a noren curtain"
+      },
+      {
+        "id": "hospital",
+        "name": "Seaside Rehab Ward",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Quiet room with a view of the sea",
+        "architecture": "Bed, window",
+        "lighting": "Pale daylight",
+        "key_objects": [
+          "bed",
+          "window",
+          "crutches"
+        ],
+        "landmark_hint": "a window facing the ocean"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Funny, hot-headed coming-of-age that turns sincere.",
+    "stakes": "Getting to nationals; proving you belong.",
+    "humor": "Slapstick headbutts, big egos, blushing.",
+    "pacing": "Long build of drills, then a silent final shot.",
+    "themes": [
+      "late bloomers",
+      "fundamentals",
+      "pride and injury"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A beginner's one weird skill wins the game.",
+      "world_hook": "In this town, the basketball team only lets you in if you can dunk."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A gentle old coach's past shapes a player.",
+      "world_hook": "In this town, the old coach never shouts, and everyone is scared of him."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "A delinquent and the club's star must cooperate.",
+      "world_hook": "In this town, the gym belongs to whoever wins the fight."
+    }
+  ],
+  "threats": [
+    {
+      "id": "king",
+      "kind": "prefectural king team",
+      "signature": "Undefeated, deep bench.",
+      "beats_normal_powers_by": "Every starter is better than yours.",
+      "counter_hint": "Out-rebound them with sheer hustle."
+    },
+    {
+      "id": "giant",
+      "kind": "giant center",
+      "signature": "Owns the paint.",
+      "beats_normal_powers_by": "Drives and post-ups die.",
+      "counter_hint": "Box out and outlast him."
+    },
+    {
+      "id": "gang",
+      "kind": "delinquent gang",
+      "signature": "Crashes practice to start a fight.",
+      "beats_normal_powers_by": "A fight gets the club banned.",
+      "counter_hint": "Taking hits without hitting back."
+    },
+    {
+      "id": "injury",
+      "kind": "hidden injury",
+      "signature": "The star's back gives out.",
+      "beats_normal_powers_by": "The best player can't play.",
+      "counter_hint": "A bench player's one drilled shot."
+    },
+    {
+      "id": "press_t",
+      "kind": "full-court trap",
+      "signature": "Steals every inbound.",
+      "beats_normal_powers_by": "The guards can't bring it up.",
+      "counter_hint": "Long passes from a tall beginner."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No glowing powers.",
+      "No canon characters or schools.",
+      "Do not name the anime in narration.",
+      "Real basketball rules.",
+      "No canon move names.",
+      "Injuries have real costs."
+    ],
+    "canon_characters": [
+      "Sakuragi",
+      "Hanamichi Sakuragi",
+      "Rukawa",
+      "Kaede Rukawa",
+      "Akagi",
+      "Takenori Akagi",
+      "Mitsui",
+      "Miyagi",
+      "Ryota Miyagi",
+      "Haruko",
+      "Anzai",
+      "Uozumi",
+      "Sendoh",
+      "Maki",
+      "Kogure",
+      "Sawakita"
+    ],
+    "signature_moves": [
+      "Genius Rebound",
+      "Shohoku",
+      "Left hand is only support",
+      "Sannoh",
+      "Kainan",
+      "Ryonan"
+    ],
+    "signature_combos": [
+      "A red-haired ex-delinquent beginner rebounding for a crush",
+      "A silent sleepy ace who bikes everywhere"
+    ],
+    "famous_lines": [
+      "Coach, I want to play basketball"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid the final national match outcome.",
+    "content_limits": [
+      "Fights shown as shoves and scowls only.",
+      "No real schools."
+    ]
   }
- ],
- "power_system": {
-  "name": "rebounding, positions",
-  "system_kind": "technique",
-  "source": "Rebounding earns trust",
-  "acquisition": "Attend after-school fundamentals practice.",
-  "visible_signature": "eyes follow rim",
-  "categories": [
-   {
-    "id": "rebounder",
-    "name": "Rebounder",
-    "description": "Reads a miss.",
-    "everyday_use": "Retrieve tossed laundry.",
-    "combat_use": "Wait for the second bounce.",
-    "visual": "eyes follow rim",
-    "color": "orange"
-   },
-   {
-    "id": "guard",
-    "name": "Guard",
-    "description": "Controls pace.",
-    "everyday_use": "Lead a school queue.",
-    "combat_use": "Slow at half court.",
-    "visual": "open palm signal",
-    "color": "white"
-   },
-   {
-    "id": "forward",
-    "name": "Forward",
-    "description": "Attacks open space.",
-    "everyday_use": "Race the last bus.",
-    "combat_use": "Cut along baseline.",
-    "visual": "stride past a chair",
-    "color": "green"
-   },
-   {
-    "id": "captain",
-    "name": "Captain",
-    "description": "Settles a team.",
-    "everyday_use": "Count towels after practice.",
-    "combat_use": "Trust the reserve.",
-    "visual": "shoulders relax",
-    "color": "gold"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "beginner",
-    "label": "beginner",
-    "meaning": "Attend after-school fundamentals practice.",
-    "order": 0
-   },
-   {
-    "id": "sub",
-    "label": "sub",
-    "meaning": "Five fouls disqualify a player",
-    "order": 1
-   },
-   {
-    "id": "starter",
-    "label": "starter",
-    "meaning": "The whistle stops play",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "A missed shot stays live until called",
-   "Five fouls disqualify a player",
-   "Free throws score one",
-   "A rebound starts another possession"
-  ],
-  "combat_logic": [
-   "Early leaps fail.",
-   "Trailing teammates fall behind.",
-   "Space disappears.",
-   "The usual lineup breaks."
-  ],
-  "naming_pattern": "Invent a short rebounding nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "A missed shot stays live until called.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Five fouls disqualify a player.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Free throws score one.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A rebound starts another possession.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "The whistle stops play.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "Practice cannot buy instant mastery.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Use school pride.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Keep court physics grounded.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "board",
-    "term": "board",
-    "meaning": "rebound",
-    "usage": "board — rebound",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rim",
-    "term": "rim",
-    "meaning": "hoop edge",
-    "usage": "rim — hoop edge",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "bench",
-    "term": "bench",
-    "meaning": "reserves",
-    "usage": "bench — reserves",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "foul",
-    "term": "foul",
-    "meaning": "illegal play",
-    "usage": "foul — illegal play",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "free_throw",
-    "term": "free throw",
-    "meaning": "unopposed attempt",
-    "usage": "free throw — unopposed attempt",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "layup",
-    "term": "layup",
-    "meaning": "near basket finish",
-    "usage": "layup — near basket finish",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "paint",
-    "term": "paint",
-    "meaning": "key area",
-    "usage": "paint — key area",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "pass",
-    "term": "pass",
-    "meaning": "ball exchange",
-    "usage": "pass — ball exchange",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "captain",
-    "term": "captain",
-    "meaning": "team leader",
-    "usage": "captain — team leader",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rookie",
-    "term": "rookie",
-    "meaning": "new player",
-    "usage": "rookie — new player",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "baseline",
-    "term": "baseline",
-    "meaning": "end boundary",
-    "usage": "baseline — end boundary",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "defense",
-    "term": "defense",
-    "meaning": "preventing points",
-    "usage": "defense — preventing points",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rebounder",
-    "term": "Rebounder",
-    "meaning": "Reads a miss.",
-    "usage": "Our rebounder has a plan."
-   },
-   {
-    "id": "guard",
-    "term": "Guard",
-    "meaning": "Controls pace.",
-    "usage": "Our guard has a plan."
-   },
-   {
-    "id": "forward",
-    "term": "Forward",
-    "meaning": "Attacks open space.",
-    "usage": "Our forward has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Angular movement cuts around frayed piping",
-  "shading": "Two tones under the net",
-  "lighting": "Glints across the bag",
-  "atmosphere": "Sweaty comedy before a stubborn comeback",
-  "palette": [
-   "orange",
-   "white",
-   "green",
-   "gold"
-  ],
-  "composition": [
-   "low past ball",
-   "overhead at Yard",
-   "tight on shoe"
-  ],
-  "vfx_language": [
-   "eyes follow rim",
-   "open palm signal",
-   "stride past a chair",
-   "shoulders relax"
-  ],
-  "signature_shapes": [
-   "scuffed rubber sphere",
-   "canvas high top",
-   "folded cotton strip"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for rebounding earns trust",
-  "hero_power_colors": [
-   "orange",
-   "white",
-   "green",
-   "gold"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "cool"
-  ],
-  "backdrops": [
-   "none",
-   "harbor",
-   "yard",
-   "city",
-   "trees",
-   "houses",
-   "plaza"
-  ],
-  "floors": [
-   "wood",
-   "concrete",
-   "street",
-   "tile",
-   "stone"
-  ],
-  "walls": [
-   "cream",
-   "blue",
-   "teal",
-   "brown",
-   "gray"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "follow",
-   "low",
-   "two"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "orange cropped jacket with frayed piping trim",
-   "white loose overshirt with frayed piping trim",
-   "green rolled cuffs with frayed piping trim",
-   "gold layered vest with frayed piping trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "guard",
-    "who": "guard",
-    "description": "orange cropped jacket with frayed piping trim",
-    "renderer_outfit": "varsity"
-   },
-   {
-    "id": "sub",
-    "who": "sub",
-    "description": "white loose overshirt with frayed piping trim",
-    "renderer_outfit": "hoodie"
-   },
-   {
-    "id": "captain",
-    "who": "captain",
-    "description": "green rolled cuffs with frayed piping trim",
-    "renderer_outfit": "striped"
-   },
-   {
-    "id": "coach",
-    "who": "coach",
-    "description": "gold layered vest with frayed piping trim",
-    "renderer_outfit": "satchel"
-   }
-  ],
-  "gear": [
-   {
-    "id": "ball",
-    "name": "ball",
-    "looks_like": "scuffed rubber sphere",
-    "sculpt_hint": "Block the ball silhouette, split the scuffed rubber sphere into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "shoe",
-    "name": "shoe",
-    "looks_like": "canvas high top",
-    "sculpt_hint": "Block the shoe silhouette, split the canvas high top into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "towel",
-    "name": "towel",
-    "looks_like": "folded cotton strip",
-    "sculpt_hint": "Block the towel silhouette, split the folded cotton strip into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with frayed piping",
-   "short uneven fringe",
-   "an expressive brow beneath a green band"
-  ],
-  "oc_rules": [
-   "Invent a local guard outside the central cast.",
-   "Use frayed piping as an original motif.",
-   "Leave insignia blank.",
-   "Never combine red-haired rookie with endless rebounds."
-  ]
- },
- "world": {
-  "regions": [
-   "Kanagawa",
-   "coastal town",
-   "regional hall"
-  ],
-  "institutions": [
-   "basketball club",
-   "school council",
-   "league"
-  ],
-  "factions": [
-   "seniors",
-   "newcomers",
-   "opponents"
-  ],
-  "hierarchy": [
-   "beginner",
-   "sub",
-   "starter"
-  ],
-  "everyday_life": [
-   "Retrieve tossed laundry.",
-   "Lead a school queue.",
-   "Race the last bus.",
-   "Count towels after practice.",
-   "A guard checks the ball before leaving Old gym.",
-   "A sub checks the shoe before leaving Coast.",
-   "A captain checks the towel before leaving Yard."
-  ],
-  "environments": [
-   {
-    "id": "old_gym",
-    "name": "Old gym",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Old gym, net framed by bleachers with bucket in the foreground.",
-    "architecture": "Bleachers along the wood approach to the net",
-    "lighting": "Skylights across the bucket",
-    "key_objects": [
-     "net",
-     "bucket"
-    ],
-    "landmark_hint": "Oversize net in silhouette above the bucket"
-   },
-   {
-    "id": "coast",
-    "name": "Coast",
-    "kind": "exterior",
-    "floor": "wood",
-    "walls": "blue",
-    "backdrop": "harbor",
-    "mood": "cool",
-    "visual_brief": "Coast, rail framed by docks with bag in the foreground.",
-    "architecture": "Docks along the wood approach to the rail",
-    "lighting": "Glints across the bag",
-    "key_objects": [
-     "rail",
-     "bag"
-    ],
-    "landmark_hint": "Oversize rail in silhouette above the bag"
-   },
-   {
-    "id": "yard",
-    "name": "Yard",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "teal",
-    "backdrop": "yard",
-    "mood": "cool",
-    "visual_brief": "Yard, hoop framed by fences with puddle in the foreground.",
-    "architecture": "Fences along the concrete approach to the hoop",
-    "lighting": "Floodlights across the puddle",
-    "key_objects": [
-     "hoop",
-     "puddle"
-    ],
-    "landmark_hint": "Oversize hoop in silhouette above the puddle"
-   },
-   {
-    "id": "club_hut",
-    "name": "Club hut",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Club hut, bench framed by cubbies with rack in the foreground.",
-    "architecture": "Cubbies along the wood approach to the bench",
-    "lighting": "Sidelights across the rack",
-    "key_objects": [
-     "bench",
-     "rack"
-    ],
-    "landmark_hint": "Oversize bench in silhouette above the rack"
-   },
-   {
-    "id": "street",
-    "name": "Street",
-    "kind": "exterior",
-    "floor": "street",
-    "walls": "gray",
-    "backdrop": "city",
-    "mood": "cool",
-    "visual_brief": "Street, bus framed by steps with sign in the foreground.",
-    "architecture": "Steps along the street approach to the bus",
-    "lighting": "Headlights across the sign",
-    "key_objects": [
-     "bus",
-     "sign"
-    ],
-    "landmark_hint": "Oversize bus in silhouette above the sign"
-   },
-   {
-    "id": "hall",
-    "name": "Hall",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Hall, poster framed by partitions with mop in the foreground.",
-    "architecture": "Partitions along the tile approach to the poster",
-    "lighting": "Fluorescents across the mop",
-    "key_objects": [
-     "poster",
-     "mop"
-    ],
-    "landmark_hint": "Oversize poster in silhouette above the mop"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Sweaty comedy before a stubborn comeback",
-  "stakes": "Ball sails over hands.",
-  "humor": "Lead a school queue.",
-  "pacing": "Pause at shoes squeal too soon. before the choice.",
-  "themes": [
-   "Rebounding earns trust",
-   "beginner,sub,starter",
-   "Crowded lane"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "tournament_upset",
-   "fit": "Reads a miss. Wait for the second bounce.",
-   "world_hook": "In this town, a miss is where the real game starts."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Controls pace. Slow at half court.",
-   "world_hook": "In this town, a missed shot stays live until called."
-  },
-  {
-   "id": "mentor_debt",
-   "fit": "Attacks open space. Cut along baseline.",
-   "world_hook": "In this town, five fouls disqualify a player."
-  }
- ],
- "threats": [
-  {
-   "id": "high_bounce",
-   "kind": "High bounce",
-   "signature": "Ball sails over hands.",
-   "beats_normal_powers_by": "Early leaps fail.",
-   "counter_hint": "Wait for the second bounce."
-  },
-  {
-   "id": "rush",
-   "kind": "Rush",
-   "signature": "Shoes squeal too soon.",
-   "beats_normal_powers_by": "Trailing teammates fall behind.",
-   "counter_hint": "Slow at half court."
-  },
-  {
-   "id": "crowded_lane",
-   "kind": "Crowded lane",
-   "signature": "Elbows fill the gap.",
-   "beats_normal_powers_by": "Space disappears.",
-   "counter_hint": "Cut along baseline."
-  },
-  {
-   "id": "foul_trouble",
-   "kind": "Foul trouble",
-   "signature": "A starter takes a seat.",
-   "beats_normal_powers_by": "The usual lineup breaks.",
-   "counter_hint": "Trust the reserve."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "A missed shot stays live until called",
-   "Five fouls disqualify a player",
-   "Free throws score one",
-   "A rebound starts another possession",
-   "The whistle stops play",
-   "Practice cannot buy instant mastery"
-  ],
-  "canon_characters": [
-   "Sakuragi",
-   "Rukawa",
-   "Akagi",
-   "Mitsui",
-   "Miyagi",
-   "Haruko",
-   "Anzai",
-   "Sendoh",
-   "Maki",
-   "Fujima",
-   "Uozumi",
-   "Kogure"
-  ],
-  "signature_moves": [
-   "Rebound King",
-   "King Kong Dunk",
-   "Shohoku jersey",
-   "Super Rookie",
-   "Gorilla Dunk",
-   "Tensai Sakuragi"
-  ],
-  "signature_combos": [
-   "red-haired rookie with endless rebounds",
-   "quiet fox rival"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

@@ -1,615 +1,724 @@
 {
- "id": "hajime_no_ippo",
- "title": "Hajime no Ippo",
- "aliases": [
-  "Fighting Spirit"
- ],
- "subgenres": [
-  "sports",
-  "martial_arts"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Hajime no Ippo · www.ntv.co.jp",
-   "kind": "official",
-   "url": "https://www.ntv.co.jp/ippo_newchallenger/static/story.html",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "hajime_no_ippo",
+  "title": "Hajime no Ippo",
+  "aliases": [
+    "Fighting Spirit"
+  ],
+  "subgenres": [
+    "sports",
+    "martial_arts"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Hajime no Ippo · www.ntv.co.jp",
+      "kind": "official",
+      "url": "https://www.ntv.co.jp/ippo_newchallenger/static/story.html",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Professional boxing: styles, weight classes and fighting spirit",
+    "system_kind": "technique",
+    "source": "Footwork, punching power and heart built in a small gym; no powers, only boxing.",
+    "acquisition": "A bullied kid walks into a boxing gym, trains under a gruff coach and earns a pro license.",
+    "awakening_age": null,
+    "visible_signature": "A boxer's style shows in the stance: peek-a-boo guard, a dropped lead hand, or a low crouch.",
+    "categories": [
+      {
+        "id": "infighter",
+        "name": "In-fighter",
+        "description": "Charges inside to throw hooks and body blows.",
+        "everyday_use": "A fish-shop boy hauls two crates of ice at a jog.",
+        "combat_use": "Body shots, uppercuts, pressure.",
+        "visual": "Shoulders bobbing, fists tight to the face.",
+        "color": "red",
+        "counters": [
+          "outboxer"
+        ]
+      },
+      {
+        "id": "outboxer",
+        "name": "Out-boxer",
+        "description": "Keeps distance with the jab and footwork.",
+        "everyday_use": "A girl dodges puddles across the street without slowing.",
+        "combat_use": "Jabs, angles, counters at range.",
+        "visual": "Long straight lines of jabs.",
+        "color": "blue",
+        "counters": [
+          "slugger"
+        ]
+      },
+      {
+        "id": "counter",
+        "name": "Counter-puncher",
+        "description": "Waits for a mistake and punishes it.",
+        "everyday_use": "A ping-pong uncle returns every smash.",
+        "combat_use": "Cross counters, slip-and-hit.",
+        "visual": "A head slipping as a glove snaps past.",
+        "color": "cyan",
+        "counters": [
+          "infighter"
+        ]
+      },
+      {
+        "id": "slugger",
+        "name": "Slugger",
+        "description": "One-punch knockout power, often wild.",
+        "everyday_use": "A carpenter drives a nail in one swing.",
+        "combat_use": "Haymakers, overhand rights.",
+        "visual": "A huge looping arc and a thunderclap.",
+        "color": "orange",
+        "counters": [
+          "infighter"
+        ]
+      },
+      {
+        "id": "swarmer",
+        "name": "Speed swarmer",
+        "description": "Overwhelms with combinations.",
+        "everyday_use": "A typist who never misses a key.",
+        "combat_use": "Five-punch combos.",
+        "visual": "A flurry of blurred gloves.",
+        "color": "yellow",
+        "counters": [
+          "counter"
+        ]
+      },
+      {
+        "id": "defensive",
+        "name": "Defensive wizard",
+        "description": "Rarely gets hit; frustrates opponents.",
+        "everyday_use": "A kid who never gets tagged in playground games.",
+        "combat_use": "Weaving, shoulder rolls.",
+        "visual": "Upper body swaying like a reed.",
+        "color": "green",
+        "counters": [
+          "slugger"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "rookie",
+        "label": "C-class pro",
+        "meaning": "Newly licensed four-rounder.",
+        "order": 0
+      },
+      {
+        "id": "a_class",
+        "label": "A-class pro",
+        "meaning": "Can fight longer title-level bouts.",
+        "order": 1
+      },
+      {
+        "id": "champ",
+        "label": "National champion",
+        "meaning": "Holds the national belt.",
+        "order": 2
+      },
+      {
+        "id": "world",
+        "label": "World contender",
+        "meaning": "Ranked for a world title.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Making weight drains strength.",
+      "Every knockdown builds lasting damage.",
+      "Power punches leave openings.",
+      "A boxer has three rounds of gas, not twelve, without roadwork."
+    ],
+    "combat_logic": [
+      "The jab sets up everything.",
+      "Body shots pay off in late rounds.",
+      "Corners plan between rounds.",
+      "Footwork decides distance; distance decides who wins."
+    ],
+    "naming_pattern": "Plain boxing names or a nickname from the boxer's job: '<Trade> Hook', 'the Ferry Uppercut'. No canon special punches.",
+    "rules": [
+      {
+        "id": "weight",
+        "text": "Boxers fight only within their weight class and must make weight at the weigh-in.",
+        "kind": "hard"
+      },
+      {
+        "id": "rounds",
+        "text": "Bouts are in timed rounds with a minute's rest between.",
+        "kind": "hard"
+      },
+      {
+        "id": "count",
+        "text": "A downed boxer who doesn't rise by the ten count loses.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_below",
+        "text": "Punches below the belt or to the back are fouls.",
+        "kind": "hard"
+      },
+      {
+        "id": "gloves_only",
+        "text": "Only closed-glove punches count; no kicks or grapples.",
+        "kind": "hard"
+      },
+      {
+        "id": "license",
+        "text": "Only licensed pros fight ranked bouts.",
+        "kind": "hard"
+      },
+      {
+        "id": "judges",
+        "text": "Judges score every round if nobody is knocked out.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic",
+        "text": "No superpowers; every punch is physical.",
+        "kind": "hard"
+      },
+      {
+        "id": "corner",
+        "text": "A trainer can throw in the towel to stop the fight.",
+        "kind": "hard"
+      },
+      {
+        "id": "gym_family",
+        "text": "A gym is a rowdy family that shows up to every fight.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "jab",
+        "term": "jab",
+        "meaning": "A quick straight lead-hand punch.",
+        "usage": "keep the jab in his face",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hook",
+        "term": "hook",
+        "meaning": "A curved punch from the side.",
+        "usage": "his left hook found my ribs",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "uppercut",
+        "term": "uppercut",
+        "meaning": "An upward punch under the chin.",
+        "usage": "one uppercut and his feet left the canvas",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "peekaboo",
+        "term": "peek-a-boo",
+        "meaning": "Gloves high by the cheeks, bobbing low.",
+        "usage": "I tucked into peek-a-boo",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "clinch",
+        "term": "clinch",
+        "meaning": "Holding the opponent to stop punches.",
+        "usage": "I clinched to survive the round",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "down",
+        "term": "knockdown",
+        "meaning": "Being dropped by a punch.",
+        "usage": "first knockdown of my life",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tko",
+        "term": "TKO",
+        "meaning": "A stoppage by the referee.",
+        "usage": "a TKO in round three",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "roadwork",
+        "term": "roadwork",
+        "meaning": "Long early-morning runs.",
+        "usage": "roadwork at five every day",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "weigh_in",
+        "term": "weigh-in",
+        "meaning": "Checking weight the day before.",
+        "usage": "I made the weigh-in by one gram",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "corner_t",
+        "term": "corner",
+        "meaning": "The boxer's stool and trainers between rounds.",
+        "usage": "back in my corner, coach slapped me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sparring",
+        "term": "sparring",
+        "meaning": "Practice fighting with headgear.",
+        "usage": "sparring with the champ",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mitts",
+        "term": "mitt work",
+        "meaning": "Hitting pads a trainer holds.",
+        "usage": "mitt work until my arms died",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "liver",
+        "term": "liver blow",
+        "meaning": "A body shot that drops anyone.",
+        "usage": "a liver blow and I couldn't breathe",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "canvas",
+        "term": "canvas",
+        "meaning": "The ring floor.",
+        "usage": "I kissed the canvas",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "towel",
+        "term": "throw in the towel",
+        "meaning": "The corner stopping the fight.",
+        "usage": "don't you dare throw in the towel",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rookie_king",
+        "term": "rookie king tournament",
+        "meaning": "A tournament for new pros.",
+        "usage": "I entered the rookie king tournament",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Heavy ink lines, rubbery face impacts.",
+    "shading": "Screen tones, bruise shadows.",
+    "lighting": "Ring spotlights, smoky halls, dawn riverbank.",
+    "atmosphere": "Tokyo downtown gym, fishing boat dock, roaring arenas.",
+    "palette": [
+      "ring-rope red",
+      "canvas white",
+      "bruise purple",
+      "dock gray"
+    ],
+    "composition": [
+      "low angle under a finishing uppercut",
+      "fighter's face distorting on impact",
+      "wide shot of the ring under lights"
+    ],
+    "vfx_language": [
+      "impact ripples on the face",
+      "sweat spray",
+      "shock rings from body shots"
+    ],
+    "signature_shapes": [
+      "boxing gloves",
+      "ring ropes and turnbuckles",
+      "speed bag"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show record and weight class; they flash on a knockdown.",
+    "hero_power_colors": [
+      "red",
+      "cyan",
+      "yellow",
+      "green",
+      "orange"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "black",
+    "moods": [
+      "gloomy",
+      "warm",
+      "neon"
+    ],
+    "backdrops": [
+      "harbor",
+      "city",
+      "walls"
+    ],
+    "floors": [
+      "wood",
+      "concrete"
+    ],
+    "walls": [
+      "black",
+      "red",
+      "gray"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "low",
+      "two",
+      "insert"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "short stocky boxer with a tucked chin",
+      "lanky out-boxer with long arms",
+      "huge heavyweight leaning on ropes"
+    ],
+    "wardrobe": [
+      {
+        "id": "trunks",
+        "who": "Boxers in bouts",
+        "description": "Satin trunks, gloves, high boxing boots.",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "tracksuit",
+        "who": "Boxers training",
+        "description": "Sweat tracksuit with hood up for roadwork.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "dockwear",
+        "who": "Harbor families",
+        "description": "Rubber boots, apron, headband.",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "school",
+        "who": "Students",
+        "description": "Gakuran school uniform.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      }
+    ],
+    "hair_face": [
+      "swollen eyes after fights",
+      "bandaged knuckles",
+      "flat-top or buzz cuts"
+    ],
+    "gear": [
+      {
+        "id": "gloves",
+        "name": "boxing gloves",
+        "looks_like": "a pair of laced red boxing gloves",
+        "sculpt_hint": "two rounded mitts with thumb lumps and cuffs"
+      },
+      {
+        "id": "bag",
+        "name": "heavy bag",
+        "looks_like": "a hanging leather punching bag",
+        "sculpt_hint": "tall cylinder, chain, ceiling hook"
+      },
+      {
+        "id": "bell",
+        "name": "ring bell",
+        "looks_like": "a brass bell on a stand",
+        "sculpt_hint": "dome, small hammer, box base"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "gym name on robe back",
+      "championship belt"
+    ],
+    "oc_rules": [
+      "No shy fishing-boat boy with a figure-eight weave.",
+      "No loud blond rival with a flicker jab.",
+      "OC gyms and nicknames are invented.",
+      "OC boxers fight invented opponents."
+    ]
+  },
+  "world": {
+    "regions": [
+      "downtown Tokyo",
+      "harbor neighborhood",
+      "boxing arenas"
+    ],
+    "institutions": [
+      "boxing gyms",
+      "boxing commission",
+      "title bouts"
+    ],
+    "factions": [
+      "small family gyms",
+      "big promoter gyms",
+      "champions"
+    ],
+    "hierarchy": [
+      "world champion",
+      "national champion",
+      "A-class",
+      "B-class",
+      "C-class"
+    ],
+    "everyday_life": [
+      "A fisherman's son loads boats before dawn.",
+      "Old men bet snacks on fights in the barbershop.",
+      "A gym's windows steam up every evening.",
+      "Kids shadowbox under the bridge.",
+      "A trainer shouts from a bike during roadwork.",
+      "A sweet shop owner pins fight posters on her wall.",
+      "Fans queue at a ticket booth with paper fans."
+    ],
+    "environments": [
+      {
+        "id": "gym",
+        "name": "Downtown Boxing Gym",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Sweaty gym with a ring and bags",
+        "architecture": "Ring, mirrors, posters",
+        "lighting": "Yellow bulbs",
+        "key_objects": [
+          "ring",
+          "heavy_bag",
+          "speed_bag"
+        ],
+        "landmark_hint": "a boxing ring"
+      },
+      {
+        "id": "arena",
+        "name": "Fight Hall",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Ring under a spotlight with roaring fans",
+        "architecture": "Ringside seats",
+        "lighting": "Hard spotlights",
+        "key_objects": [
+          "ring",
+          "bell",
+          "stool"
+        ],
+        "landmark_hint": "a spotlit ring"
+      },
+      {
+        "id": "dock",
+        "name": "Fishing Dock",
+        "kind": "exterior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "harbor",
+        "mood": "cool",
+        "visual_brief": "Boats and crates at dawn",
+        "architecture": "Pier, boat sheds",
+        "lighting": "Dawn",
+        "key_objects": [
+          "boat",
+          "crate",
+          "rope"
+        ],
+        "landmark_hint": "a small fishing boat"
+      },
+      {
+        "id": "riverbank",
+        "name": "Roadwork Riverbank",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Running path along a river",
+        "architecture": "Embankment, bridge",
+        "lighting": "Sunrise",
+        "key_objects": [
+          "bridge",
+          "path",
+          "bench"
+        ],
+        "landmark_hint": "an iron bridge"
+      },
+      {
+        "id": "locker",
+        "name": "Dressing Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Wrapping hands before a fight",
+        "architecture": "Bench, lockers",
+        "lighting": "Harsh tubes",
+        "key_objects": [
+          "bench",
+          "tape",
+          "mirror"
+        ],
+        "landmark_hint": "a cracked mirror"
+      },
+      {
+        "id": "shop",
+        "name": "Family Bait Shop",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "teal",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Small shop with fishing gear",
+        "architecture": "Counter, shelves",
+        "lighting": "Single lamp",
+        "key_objects": [
+          "counter",
+          "fishing_rod",
+          "cooler"
+        ],
+        "landmark_hint": "a wall of fishing rods"
+      },
+      {
+        "id": "shrine",
+        "name": "Shrine Stairs",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "trees",
+        "mood": "cool",
+        "visual_brief": "Stairs for sprint training",
+        "architecture": "Stone steps, gate",
+        "lighting": "Dusk",
+        "key_objects": [
+          "stairs",
+          "gate",
+          "lantern"
+        ],
+        "landmark_hint": "a red shrine gate"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Earnest, brutal, warm boxing drama with goofy gym brothers.",
+    "stakes": "A belt, a promise, pride.",
+    "humor": "Gym bullies teasing the rookie.",
+    "pacing": "Training montage, then round-by-round war.",
+    "themes": [
+      "what it means to be strong",
+      "gratitude to the coach",
+      "respect between rivals"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A meek kid's hidden power.",
+      "world_hook": "In this town, the boxing gym is where the kids nobody picks end up."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A gruff coach's unfinished dream.",
+      "world_hook": "In this town, the old coach still runs at five in the morning."
+    },
+    {
+      "id": "tournament_upset",
+      "fit": "A rookie tournament run.",
+      "world_hook": "In this town, every new pro gets one shot at the rookie belt."
+    }
+  ],
+  "threats": [
+    {
+      "id": "puncher",
+      "kind": "knockout puncher",
+      "signature": "Drops everyone in one round.",
+      "beats_normal_powers_by": "Brawlers walk into his punch.",
+      "counter_hint": "Footwork and a well-timed counter."
+    },
+    {
+      "id": "genius",
+      "kind": "genius out-boxer",
+      "signature": "Never gets hit.",
+      "beats_normal_powers_by": "In-fighters can't get close.",
+      "counter_hint": "Cutting the ring and body work."
+    },
+    {
+      "id": "dirty",
+      "kind": "dirty fighter",
+      "signature": "Headbutts and low blows.",
+      "beats_normal_powers_by": "Rules handcuff honest boxers.",
+      "counter_hint": "Staying calm and making the referee see."
+    },
+    {
+      "id": "weight",
+      "kind": "weight cut",
+      "signature": "A brutal diet before the fight.",
+      "beats_normal_powers_by": "Strength vanishes.",
+      "counter_hint": "A trick from someone who did it before."
+    },
+    {
+      "id": "damage",
+      "kind": "accumulated damage",
+      "signature": "Legs give out after years.",
+      "beats_normal_powers_by": "Heart can't fix the body.",
+      "counter_hint": "Knowing when to stop."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No superpowers.",
+      "No canon boxers.",
+      "Do not name the anime in narration.",
+      "Boxing rules apply.",
+      "No canon special punch names.",
+      "No real gore."
+    ],
+    "canon_characters": [
+      "Ippo",
+      "Makunouchi",
+      "Takamura",
+      "Mamoru Takamura",
+      "Kamogawa",
+      "Miyata",
+      "Ichiro Miyata",
+      "Sendo",
+      "Takeshi Sendo",
+      "Aoki",
+      "Kimura",
+      "Date",
+      "Eiji Date",
+      "Mashiba",
+      "Volg",
+      "Ricardo Martinez"
+    ],
+    "signature_moves": [
+      "Dempsey Roll",
+      "Gazelle Punch",
+      "Smash",
+      "Flicker Jab",
+      "Corkscrew Blow",
+      "Hawk's Clinch"
+    ],
+    "signature_combos": [
+      "A shy fishing-family boxer with a weaving rush",
+      "A huge flamboyant heavyweight brother figure"
+    ],
+    "famous_lines": [
+      "what does it mean to be strong"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid late career outcomes.",
+    "content_limits": [
+      "No blood beyond a cut brow.",
+      "No real promoters or boxers."
+    ]
   }
- ],
- "power_system": {
-  "name": "boxing styles, weight classes",
-  "system_kind": "technique",
-  "source": "Confidence learned in a gym",
-  "acquisition": "Join a supervised boxing gym.",
-  "visible_signature": "nervous bow",
-  "categories": [
-   {
-    "id": "rookie",
-    "name": "Rookie",
-    "description": "Builds confidence.",
-    "everyday_use": "Carry gym towels.",
-    "combat_use": "Notice a familiar face.",
-    "visual": "nervous bow",
-    "color": "blue"
-   },
-   {
-    "id": "second",
-    "name": "Second",
-    "description": "Offers corner support.",
-    "everyday_use": "Lay out water cups.",
-    "combat_use": "Agree on a simple nod.",
-    "visual": "folded towel",
-    "color": "white"
-   },
-   {
-    "id": "coach",
-    "name": "Coach",
-    "description": "Protects the athlete.",
-    "everyday_use": "Unlock the gym.",
-    "combat_use": "Call a rest.",
-    "visual": "raised hand",
-    "color": "gold"
-   },
-   {
-    "id": "official",
-    "name": "Official",
-    "description": "Keeps fair time.",
-    "everyday_use": "Check a watch.",
-    "combat_use": "Follow the referee.",
-    "visual": "clock glint",
-    "color": "cyan"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "trainee",
-    "label": "trainee",
-    "meaning": "Join a supervised boxing gym.",
-    "order": 0
-   },
-   {
-    "id": "rookie",
-    "label": "rookie",
-    "meaning": "An official can stop a contest",
-    "order": 1
-   },
-   {
-    "id": "contender",
-    "label": "contender",
-    "meaning": "Coaches stay outside active rounds",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "A round follows its assigned clock",
-   "An official can stop a contest",
-   "Weight divisions affect eligibility",
-   "A towel can signal withdrawal"
-  ],
-  "combat_logic": [
-   "The rookie freezes.",
-   "Nobody hears the plan.",
-   "Pride hides exhaustion.",
-   "The crowd reacts early."
-  ],
-  "naming_pattern": "Invent a short boxing styles nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "A round follows its assigned clock.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "An official can stop a contest.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Weight divisions affect eligibility.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A towel can signal withdrawal.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "Coaches stay outside active rounds.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "Rest matters after exertion.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Keep training supervised.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Respect the opponent.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "round",
-    "term": "round",
-    "meaning": "timed segment",
-    "usage": "round — timed segment",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "corner",
-    "term": "corner",
-    "meaning": "rest area",
-    "usage": "corner — rest area",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "second",
-    "term": "second",
-    "meaning": "corner helper",
-    "usage": "second — corner helper",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "gym",
-    "term": "gym",
-    "meaning": "training hall",
-    "usage": "gym — training hall",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "referee",
-    "term": "referee",
-    "meaning": "official",
-    "usage": "referee — official",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rookie",
-    "term": "rookie",
-    "meaning": "beginner",
-    "usage": "rookie — beginner",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "division",
-    "term": "division",
-    "meaning": "weight category",
-    "usage": "division — weight category",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "bell",
-    "term": "bell",
-    "meaning": "time cue",
-    "usage": "bell — time cue",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "champion",
-    "term": "champion",
-    "meaning": "title holder",
-    "usage": "champion — title holder",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "weigh_in",
-    "term": "weigh-in",
-    "meaning": "eligibility check",
-    "usage": "weigh-in — eligibility check",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "ring",
-    "term": "ring",
-    "meaning": "competition area",
-    "usage": "ring — competition area",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "towel",
-    "term": "towel",
-    "meaning": "withdrawal signal",
-    "usage": "towel — withdrawal signal",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "coach",
-    "term": "Coach",
-    "meaning": "Protects the athlete.",
-    "usage": "Our coach has a plan."
-   },
-   {
-    "id": "official",
-    "term": "Official",
-    "meaning": "Keeps fair time.",
-    "usage": "Our official has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Angular movement cuts around stitched initials",
-  "shading": "Two tones under the clock",
-  "lighting": "Glints across the boat",
-  "atmosphere": "Quiet training and honest limits",
-  "palette": [
-   "blue",
-   "white",
-   "gold",
-   "cyan"
-  ],
-  "composition": [
-   "low past towel",
-   "overhead at Riverbank",
-   "tight on clock"
-  ],
-  "vfx_language": [
-   "nervous bow",
-   "folded towel",
-   "raised hand",
-   "clock glint"
-  ],
-  "signature_shapes": [
-   "folded blue cloth",
-   "round dial",
-   "three legs under seat"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for confidence learned in a gym",
-  "hero_power_colors": [
-   "blue",
-   "white",
-   "gold",
-   "cyan"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "cool",
-   "pastel",
-   "neon"
-  ],
-  "backdrops": [
-   "none",
-   "harbor",
-   "hills",
-   "trees",
-   "houses",
-   "plaza"
-  ],
-  "floors": [
-   "wood",
-   "grass",
-   "carpet",
-   "tile",
-   "stone"
-  ],
-  "walls": [
-   "cream",
-   "blue",
-   "green",
-   "navy",
-   "gray",
-   "brown"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "follow",
-   "low",
-   "two"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "blue cropped jacket with stitched initials trim",
-   "white loose overshirt with stitched initials trim",
-   "gold rolled cuffs with stitched initials trim",
-   "cyan layered vest with stitched initials trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "rookie",
-    "who": "rookie",
-    "description": "blue cropped jacket with stitched initials trim",
-    "renderer_outfit": "varsity"
-   },
-   {
-    "id": "coach",
-    "who": "coach",
-    "description": "white loose overshirt with stitched initials trim",
-    "renderer_outfit": "hoodie"
-   },
-   {
-    "id": "second",
-    "who": "second",
-    "description": "gold rolled cuffs with stitched initials trim",
-    "renderer_outfit": "striped"
-   },
-   {
-    "id": "official",
-    "who": "official",
-    "description": "cyan layered vest with stitched initials trim",
-    "renderer_outfit": "satchel"
-   }
-  ],
-  "gear": [
-   {
-    "id": "towel",
-    "name": "towel",
-    "looks_like": "folded blue cloth",
-    "sculpt_hint": "Block the towel silhouette, split the folded blue cloth into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "clock",
-    "name": "clock",
-    "looks_like": "round dial",
-    "sculpt_hint": "Block the clock silhouette, split the round dial into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "stool",
-    "name": "stool",
-    "looks_like": "three legs under seat",
-    "sculpt_hint": "Block the stool silhouette, split the three legs under seat into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with stitched initials",
-   "short uneven fringe",
-   "an expressive brow beneath a gold band"
-  ],
-  "oc_rules": [
-   "Invent a local rookie outside the central cast.",
-   "Use stitched initials as an original motif.",
-   "Leave insignia blank.",
-   "Never combine fishing boat son becomes champion."
-  ]
- },
- "world": {
-  "regions": [
-   "Tokyo",
-   "riverside",
-   "harbor"
-  ],
-  "institutions": [
-   "gym",
-   "boxing commission",
-   "venue staff"
-  ],
-  "factions": [
-   "trainees",
-   "officials",
-   "seconds"
-  ],
-  "hierarchy": [
-   "trainee",
-   "rookie",
-   "contender"
-  ],
-  "everyday_life": [
-   "Carry gym towels.",
-   "Lay out water cups.",
-   "Unlock the gym.",
-   "Check a watch.",
-   "A rookie checks the towel before leaving Local gym.",
-   "A coach checks the clock before leaving Pier.",
-   "A second checks the stool before leaving Riverbank."
-  ],
-  "environments": [
-   {
-    "id": "local_gym",
-    "name": "Local gym",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Local gym, clock framed by bleachers with mat in the foreground.",
-    "architecture": "Bleachers along the wood approach to the clock",
-    "lighting": "Skylights across the mat",
-    "key_objects": [
-     "clock",
-     "mat"
-    ],
-    "landmark_hint": "Oversize clock in silhouette above the mat"
-   },
-   {
-    "id": "pier",
-    "name": "Pier",
-    "kind": "exterior",
-    "floor": "wood",
-    "walls": "blue",
-    "backdrop": "harbor",
-    "mood": "cool",
-    "visual_brief": "Pier, rope framed by docks with boat in the foreground.",
-    "architecture": "Docks along the wood approach to the rope",
-    "lighting": "Glints across the boat",
-    "key_objects": [
-     "rope",
-     "boat"
-    ],
-    "landmark_hint": "Oversize rope in silhouette above the boat"
-   },
-   {
-    "id": "riverbank",
-    "name": "Riverbank",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "hills",
-    "mood": "pastel",
-    "visual_brief": "Riverbank, bridge framed by terraces with shoes in the foreground.",
-    "architecture": "Terraces along the grass approach to the bridge",
-    "lighting": "Dawn across the shoes",
-    "key_objects": [
-     "bridge",
-     "shoes"
-    ],
-    "landmark_hint": "Oversize bridge in silhouette above the shoes"
-   },
-   {
-    "id": "corner",
-    "name": "Corner",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Corner, stool framed by curtains with cup in the foreground.",
-    "architecture": "Curtains along the carpet approach to the stool",
-    "lighting": "Spotlights across the cup",
-    "key_objects": [
-     "stool",
-     "cup"
-    ],
-    "landmark_hint": "Oversize stool in silhouette above the cup"
-   },
-   {
-    "id": "lobby",
-    "name": "Lobby",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Lobby, poster framed by partitions with scale in the foreground.",
-    "architecture": "Partitions along the tile approach to the poster",
-    "lighting": "Fluorescents across the scale",
-    "key_objects": [
-     "poster",
-     "scale"
-    ],
-    "landmark_hint": "Oversize poster in silhouette above the scale"
-   },
-   {
-    "id": "back_room",
-    "name": "Back room",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Back room, locker framed by cubbies with coat in the foreground.",
-    "architecture": "Cubbies along the wood approach to the locker",
-    "lighting": "Sidelights across the coat",
-    "key_objects": [
-     "locker",
-     "coat"
-    ],
-    "landmark_hint": "Oversize locker in silhouette above the coat"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Quiet training and honest limits",
-  "stakes": "A name echoes over speakers.",
-  "humor": "Lay out water cups.",
-  "pacing": "Pause at cheers swallow instructions. before the choice.",
-  "themes": [
-   "Confidence learned in a gym",
-   "trainee,rookie,contender",
-   "Fatigue"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "tournament_upset",
-   "fit": "Builds confidence. Notice a familiar face.",
-   "world_hook": "In this town, the bell ends a round for both of us."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Offers corner support. Agree on a simple nod.",
-   "world_hook": "In this town, a round follows its assigned clock."
-  },
-  {
-   "id": "mentor_debt",
-   "fit": "Protects the athlete. Call a rest.",
-   "world_hook": "In this town, an official can stop a contest."
-  }
- ],
- "threats": [
-  {
-   "id": "stage_fright",
-   "kind": "Stage fright",
-   "signature": "A name echoes over speakers.",
-   "beats_normal_powers_by": "The rookie freezes.",
-   "counter_hint": "Notice a familiar face."
-  },
-  {
-   "id": "noise",
-   "kind": "Noise",
-   "signature": "Cheers swallow instructions.",
-   "beats_normal_powers_by": "Nobody hears the plan.",
-   "counter_hint": "Agree on a simple nod."
-  },
-  {
-   "id": "fatigue",
-   "kind": "Fatigue",
-   "signature": "A runner stalls.",
-   "beats_normal_powers_by": "Pride hides exhaustion.",
-   "counter_hint": "Call a rest."
-  },
-  {
-   "id": "bell_mixup",
-   "kind": "Bell mixup",
-   "signature": "A nearby bell rings.",
-   "beats_normal_powers_by": "The crowd reacts early.",
-   "counter_hint": "Follow the referee."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "A round follows its assigned clock",
-   "An official can stop a contest",
-   "Weight divisions affect eligibility",
-   "A towel can signal withdrawal",
-   "Coaches stay outside active rounds",
-   "Rest matters after exertion"
-  ],
-  "canon_characters": [
-   "Ippo",
-   "Makunouchi",
-   "Takamura",
-   "Aoki",
-   "Kimura",
-   "Miyata",
-   "Kamogawa",
-   "Itagaki",
-   "Date",
-   "Sendo",
-   "Mashiba",
-   "Volg"
-  ],
-  "signature_moves": [
-   "Dempsey Roll",
-   "Gazelle Punch",
-   "Smash of Sendoh",
-   "White Fang",
-   "Jolt Counter",
-   "Dragon Fish Blow"
-  ],
-  "signature_combos": [
-   "fishing boat son becomes champion",
-   "bear legend champion"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

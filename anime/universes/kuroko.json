@@ -1,618 +1,725 @@
 {
- "id": "kuroko",
- "title": "Kuroko's Basketball",
- "aliases": [
-  "Kuroko no Basket"
- ],
- "subgenres": [
-  "sports"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Kuroko's Basketball · www.viz.com",
-   "kind": "official",
-   "url": "https://www.viz.com/kurokos-basketball",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "kuroko",
+  "title": "Kuroko's Basketball",
+  "aliases": [
+    "Kuroko no Basket"
+  ],
+  "subgenres": [
+    "sports"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Kuroko's Basketball · www.viz.com",
+      "kind": "official",
+      "url": "https://www.viz.com/kurokos-basketball",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "High school basketball with exaggerated signature plays and the Zone",
+    "system_kind": "technique",
+    "source": "Talent, training and court vision pushed to near-superhuman extremes, but still basketball.",
+    "acquisition": "Middle school prodigies and late bloomers sharpen one weapon until it decides games.",
+    "awakening_age": null,
+    "visible_signature": "A player's specialty shows as a flash in the eyes or a streak of light behind the dribble; the Zone makes the eyes trail sparks.",
+    "categories": [
+      {
+        "id": "shooter",
+        "name": "Pure shooter",
+        "description": "Long-range scorer whose release never misses when set.",
+        "everyday_use": "A boy sinks crumpled homework into the bin from across the classroom.",
+        "combat_use": "High arcing threes from anywhere past half court.",
+        "visual": "A rainbow arc that drops clean through the net.",
+        "color": "green",
+        "counters": [
+          "slasher"
+        ]
+      },
+      {
+        "id": "slasher",
+        "name": "Slasher",
+        "description": "Explosive driver who breaks ankles with changes of pace.",
+        "everyday_use": "A courier weaves a bike through rush-hour crowds without braking.",
+        "combat_use": "Crossovers, step-backs and drives to the rim.",
+        "visual": "Afterimages and a defender stumbling.",
+        "color": "blue",
+        "counters": [
+          "passer"
+        ]
+      },
+      {
+        "id": "jumper",
+        "name": "Leaper",
+        "description": "Player with absurd vertical leap who plays above the rim.",
+        "everyday_use": "A kid grabs a kite stuck in a tree without a ladder.",
+        "combat_use": "Alley-oops, blocks, dunks from the free-throw line.",
+        "visual": "A body frozen in the air over the backboard.",
+        "color": "red",
+        "counters": [
+          "shooter"
+        ]
+      },
+      {
+        "id": "passer",
+        "name": "Shadow passer",
+        "description": "Low-presence player who redirects passes nobody sees coming.",
+        "everyday_use": "A waiter who sets your drink down before you notice him.",
+        "combat_use": "Tap passes, ignite passes, steals from the blind side.",
+        "visual": "A faint outline, the ball changing direction mid-air.",
+        "color": "cyan",
+        "counters": [
+          "center"
+        ]
+      },
+      {
+        "id": "center",
+        "name": "Power center",
+        "description": "Big body who owns the paint and rebounds.",
+        "everyday_use": "A mover carries a fridge up three flights alone.",
+        "combat_use": "Post-ups, box-outs, rejections into the stands.",
+        "visual": "Floor cracks under a two-hand slam.",
+        "color": "orange",
+        "counters": [
+          "slasher"
+        ]
+      },
+      {
+        "id": "copier",
+        "name": "Mimic",
+        "description": "Player who copies moves after seeing them once, within physical limits.",
+        "everyday_use": "A girl repeats a street dancer's routine after one watch.",
+        "combat_use": "Returns the opponent's own move against them.",
+        "visual": "A mirrored silhouette overlaying the player.",
+        "color": "yellow",
+        "counters": []
+      }
+    ],
+    "tiers": [
+      {
+        "id": "reserve",
+        "label": "Reserve",
+        "meaning": "On the roster, rarely plays.",
+        "order": 0
+      },
+      {
+        "id": "starter",
+        "label": "Starter",
+        "meaning": "Plays the first quarter.",
+        "order": 1
+      },
+      {
+        "id": "ace",
+        "label": "Ace",
+        "meaning": "The team's main scorer.",
+        "order": 2
+      },
+      {
+        "id": "prodigy",
+        "label": "Prodigy generation",
+        "meaning": "One of a famous middle school generation of geniuses.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Overusing a signature play wrecks the legs for the next game.",
+      "The Zone burns stamina fast and cannot be forced.",
+      "A mimic can't copy something their body can't physically do.",
+      "A low-presence player fades if he plays too long; defenders get used to him."
+    ],
+    "combat_logic": [
+      "Shooters need space; smother them early.",
+      "A perfect pass beats a perfect defender.",
+      "Teamwork beats one genius over forty minutes.",
+      "Fouls and the shot clock matter in close games."
+    ],
+    "naming_pattern": "A team nickname for a play: '<Image> <Pass|Shot|Drive>', e.g. 'Paper Lantern Pass'. Never canon play names.",
+    "rules": [
+      {
+        "id": "five_players",
+        "text": "Five players per side are on court; substitutions happen at dead balls.",
+        "kind": "hard"
+      },
+      {
+        "id": "shot_clock",
+        "text": "A team must shoot within the shot clock or lose the ball.",
+        "kind": "hard"
+      },
+      {
+        "id": "three_point",
+        "text": "Shots from beyond the arc count three points, inside count two, free throws one.",
+        "kind": "hard"
+      },
+      {
+        "id": "fouls_out",
+        "text": "A player who reaches the foul limit must leave the game.",
+        "kind": "hard"
+      },
+      {
+        "id": "quarters",
+        "text": "Games run four quarters with a halftime break.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_travel",
+        "text": "Walking with the ball without dribbling is a turnover.",
+        "kind": "hard"
+      },
+      {
+        "id": "zone_rare",
+        "text": "The Zone appears only to players who love the game and are pushed to the edge.",
+        "kind": "hard"
+      },
+      {
+        "id": "physical_limit",
+        "text": "Every move, however flashy, must be something a human body could do once.",
+        "kind": "hard"
+      },
+      {
+        "id": "team_tie",
+        "text": "A lone genius team cracks if it never passes.",
+        "kind": "soft"
+      },
+      {
+        "id": "winter_cup",
+        "text": "Seasons build to a summer and a winter national tournament.",
+        "kind": "hard"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "zone",
+        "term": "the Zone",
+        "meaning": "A rare state of total focus where everything slows.",
+        "usage": "his eyes lit up, he was in the Zone",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ankle_break",
+        "term": "ankle break",
+        "meaning": "A dribble move that drops the defender.",
+        "usage": "he broke my ankles in front of my mom",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "misdirection",
+        "term": "misdirection",
+        "meaning": "Pulling eyes away so you vanish.",
+        "usage": "pure misdirection, nobody saw me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "alley_oop",
+        "term": "alley-oop",
+        "meaning": "A pass caught mid-air and slammed in.",
+        "usage": "he caught the alley-oop above the rim",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "box_out",
+        "term": "box out",
+        "meaning": "Using your back to win rebound position.",
+        "usage": "box out, I yelled, too late",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fast_break",
+        "term": "fast break",
+        "meaning": "Running before the defense sets.",
+        "usage": "we ran the fast break every time",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "press",
+        "term": "full-court press",
+        "meaning": "Defending from the moment they inbound.",
+        "usage": "they pressed us all four quarters",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pick_roll",
+        "term": "pick and roll",
+        "meaning": "A screen then a cut to the basket.",
+        "usage": "one pick and roll and he's free",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "buzzer",
+        "term": "buzzer-beater",
+        "meaning": "A shot that goes in as time expires.",
+        "usage": "a buzzer-beater from half court",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "paint",
+        "term": "the paint",
+        "meaning": "The painted area under the basket.",
+        "usage": "nobody scores in his paint",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tap_pass",
+        "term": "tap pass",
+        "meaning": "Redirecting the ball without catching it.",
+        "usage": "I tapped it without looking",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shot_clock_t",
+        "term": "shot clock",
+        "meaning": "The countdown to shoot.",
+        "usage": "three on the shot clock",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bench_t",
+        "term": "bench",
+        "meaning": "Players waiting to sub in.",
+        "usage": "the whole bench stood up",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "miracles",
+        "term": "Generation of Miracles",
+        "meaning": "A famous group of middle school geniuses.",
+        "usage": "they say he was one of the Generation of Miracles",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "winter_cup_t",
+        "term": "Winter Cup",
+        "meaning": "The national winter tournament.",
+        "usage": "we made the Winter Cup",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "inter_high",
+        "term": "Inter-High",
+        "meaning": "The national summer tournament.",
+        "usage": "we lost before Inter-High",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sharp angular lines, stretched limbs on dunks.",
+    "shading": "Glossy cel shading, sweat sheen.",
+    "lighting": "Bright arena lights, colored streaks during signature moves.",
+    "atmosphere": "Packed bleachers, squeaking sneakers, street courts with chain nets.",
+    "palette": [
+      "hardwood amber",
+      "jersey red",
+      "electric blue trail",
+      "street-court gray"
+    ],
+    "composition": [
+      "ground-level camera under a dunk",
+      "freeze on the ball leaving the fingertips",
+      "two rivals face to face at the top of the key"
+    ],
+    "vfx_language": [
+      "light streaks trailing eyes in the Zone",
+      "shatter effect when ankles break",
+      "halo arcs on long shots"
+    ],
+    "signature_shapes": [
+      "orange basketball",
+      "backboard and rim",
+      "jersey numbers"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show each player's specialty; they glow when the specialty fires.",
+    "hero_power_colors": [
+      "cyan",
+      "blue",
+      "green",
+      "yellow",
+      "orange"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "red",
+    "moods": [
+      "neon",
+      "cool",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "neon",
+      "schoolyard",
+      "alley"
+    ],
+    "floors": [
+      "wood",
+      "concrete",
+      "street"
+    ],
+    "walls": [
+      "white",
+      "red",
+      "navy",
+      "black"
+    ],
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "follow",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "tall forward mid-dunk, one arm stretched over the rim",
+      "small pale guard half-hidden behind a teammate",
+      "broad center planted in the paint"
+    ],
+    "wardrobe": [
+      {
+        "id": "game_jersey",
+        "who": "Players in games",
+        "description": "Sleeveless jersey, baggy shorts, wristbands, high-tops.",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "street",
+        "who": "Street-court players",
+        "description": "Hoodie, cap, shorts over leggings.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "uniform",
+        "who": "Students",
+        "description": "School blazer, loose tie, gym bag.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "coach",
+        "who": "Coaches and managers",
+        "description": "Tracksuit, whistle, notebook.",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "bright single-color hair for each prodigy",
+      "sleepy eyes on quiet players",
+      "headbands and wristbands"
+    ],
+    "gear": [
+      {
+        "id": "ball",
+        "name": "basketball",
+        "looks_like": "an orange basketball with black seams",
+        "sculpt_hint": "sphere with four thin seam rings"
+      },
+      {
+        "id": "hoop",
+        "name": "street hoop",
+        "looks_like": "a rusty hoop on a pole with a chain net",
+        "sculpt_hint": "pole cylinder, flat board, torus rim, dangling links"
+      },
+      {
+        "id": "wristband",
+        "name": "wristband",
+        "looks_like": "a thick terry wristband",
+        "sculpt_hint": "short wide cylinder"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "school colors on jerseys",
+      "team towel waved from the bench"
+    ],
+    "oc_rules": [
+      "No pale blue-haired invisible passer.",
+      "No rainbow-colored group of five prodigies.",
+      "OC hair colors avoid one-color-per-genius sets.",
+      "OC schools, numbers and colors are invented."
+    ]
+  },
+  "world": {
+    "regions": [
+      "Tokyo high school districts",
+      "neighborhood street courts",
+      "rival prefectures"
+    ],
+    "institutions": [
+      "high school basketball clubs",
+      "national tournaments",
+      "street ball leagues"
+    ],
+    "factions": [
+      "prodigy powerhouse schools",
+      "new clubs",
+      "street teams"
+    ],
+    "hierarchy": [
+      "coach",
+      "captain",
+      "starters",
+      "reserves",
+      "first-years"
+    ],
+    "everyday_life": [
+      "Kids shoot at a hoop bolted over a ramen shop door.",
+      "A salaryman tosses his umbrella into the stand from ten meters.",
+      "A girl dribbles two balls to the station every morning.",
+      "Old men play three-on-three at the court under the train line.",
+      "A burger place fills with teams arguing over a game.",
+      "A dad times his son's sprints with a phone.",
+      "A shop owner keeps a scoreboard of the street league on his window."
+    ],
+    "environments": [
+      {
+        "id": "school_gym",
+        "name": "High School Gym",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Two hoops, lined court, players running suicides",
+        "architecture": "Balcony track, folding bleachers",
+        "lighting": "Bright overheads",
+        "key_objects": [
+          "hoop",
+          "bleachers",
+          "ball_rack"
+        ],
+        "landmark_hint": "a glass backboard"
+      },
+      {
+        "id": "street_court",
+        "name": "Street Court Under the Tracks",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Fenced court beneath an elevated rail line",
+        "architecture": "Chain fence, concrete pillars",
+        "lighting": "Sodium lamps and train flashes",
+        "key_objects": [
+          "fence",
+          "hoop",
+          "bench"
+        ],
+        "landmark_hint": "a chain-net hoop"
+      },
+      {
+        "id": "arena",
+        "name": "Tournament Arena",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Huge arena with a hanging scoreboard",
+        "architecture": "Tiered seats, steel roof",
+        "lighting": "Spotlit court",
+        "key_objects": [
+          "scoreboard",
+          "bench",
+          "stands"
+        ],
+        "landmark_hint": "a four-sided hanging scoreboard"
+      },
+      {
+        "id": "burger",
+        "name": "Burger Joint",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Booth with trays piled with burgers",
+        "architecture": "Counter, booths",
+        "lighting": "Warm signs",
+        "key_objects": [
+          "tray",
+          "booth",
+          "drink_cup"
+        ],
+        "landmark_hint": "a tower of burger wrappers"
+      },
+      {
+        "id": "locker",
+        "name": "Locker Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Silent locker room at halftime",
+        "architecture": "Benches, metal lockers",
+        "lighting": "Flat fluorescents",
+        "key_objects": [
+          "locker",
+          "whiteboard",
+          "towel"
+        ],
+        "landmark_hint": "a tactics whiteboard"
+      },
+      {
+        "id": "rooftop",
+        "name": "School Rooftop",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "teal",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Rooftop lunch overlooking the city",
+        "architecture": "Fence, water tank",
+        "lighting": "Noon sun",
+        "key_objects": [
+          "fence",
+          "water_tank",
+          "bento"
+        ],
+        "landmark_hint": "a rooftop water tank"
+      },
+      {
+        "id": "beach",
+        "name": "Training Beach",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "yellow",
+        "backdrop": "sea",
+        "mood": "warm",
+        "visual_brief": "Summer camp drills running in sand",
+        "architecture": "Dunes, wooden hut",
+        "lighting": "Hard sun",
+        "key_objects": [
+          "cone",
+          "whistle",
+          "ball"
+        ],
+        "landmark_hint": "a wooden lifeguard hut"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Flashy, hot-blooded rivalry where friendship beats raw talent.",
+    "stakes": "Beating the genius who called you useless.",
+    "humor": "Deadpan quiet guy scaring loud teammates.",
+    "pacing": "Score runs, timeouts, a final ten-second play.",
+    "themes": [
+      "teamwork over genius",
+      "rivals as mirrors",
+      "love of the game"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "The player nobody notices wins it.",
+      "world_hook": "In this town, if you can't dunk, nobody passes to you."
+    },
+    {
+      "id": "tournament_upset",
+      "fit": "A new club beats a team of prodigies.",
+      "world_hook": "In this town, one school has never lost by more than a basket."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Two egos learn to pass.",
+      "world_hook": "In this town, every court has one player nobody guards."
+    }
+  ],
+  "threats": [
+    {
+      "id": "prodigy",
+      "kind": "prodigy ace",
+      "signature": "Scores whenever he touches it.",
+      "beats_normal_powers_by": "No single defender can stop him.",
+      "counter_hint": "A team trap or a player who copies his rhythm."
+    },
+    {
+      "id": "wall_center",
+      "kind": "giant center",
+      "signature": "Rejects every shot in the paint.",
+      "beats_normal_powers_by": "Drivers and leapers get swatted.",
+      "counter_hint": "Shooters pulling him out, or a pass he never sees."
+    },
+    {
+      "id": "sniper",
+      "kind": "unstoppable sniper",
+      "signature": "Hits threes from half court.",
+      "beats_normal_powers_by": "Zone defenses leave him open.",
+      "counter_hint": "Deny the catch, not the shot."
+    },
+    {
+      "id": "rough_team",
+      "kind": "dirty team",
+      "signature": "Elbows when the ref looks away.",
+      "beats_normal_powers_by": "Stars get hurt or rattled.",
+      "counter_hint": "Calm leadership and smart foul drawing."
+    },
+    {
+      "id": "clock",
+      "kind": "time and fouls",
+      "signature": "Ten seconds, down two, best players fouled out.",
+      "beats_normal_powers_by": "The usual stars are on the bench.",
+      "counter_hint": "The forgotten reserve's one practiced shot."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Moves stay humanly possible.",
+      "No canon characters or schools.",
+      "No canon play names.",
+      "Do not name the anime in narration.",
+      "Real basketball rules apply.",
+      "The Zone is rare and earned."
+    ],
+    "canon_characters": [
+      "Kuroko",
+      "Tetsuya Kuroko",
+      "Kagami",
+      "Taiga Kagami",
+      "Kise",
+      "Midorima",
+      "Aomine",
+      "Murasakibara",
+      "Akashi",
+      "Riko",
+      "Hyuga",
+      "Kiyoshi",
+      "Momoi",
+      "Takao",
+      "Himuro",
+      "Nash"
+    ],
+    "signature_moves": [
+      "Vanishing Drive",
+      "Ignite Pass",
+      "Phantom Shot",
+      "Emperor Eye",
+      "Meteor Jam",
+      "Perfect Copy",
+      "Seirin"
+    ],
+    "signature_combos": [
+      "An invisible pale passer feeding a red-haired dunker",
+      "Five colorful prodigies each with one supermove"
+    ],
+    "famous_lines": [
+      "I am the shadow"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid the last-game reveals and the movie's street team.",
+    "content_limits": [
+      "No serious injuries shown.",
+      "No real school names."
+    ]
   }
- ],
- "power_system": {
-  "name": "zone, signature plays",
-  "system_kind": "technique",
-  "source": "Visibility and shared credit",
-  "acquisition": "Earn minutes in a school basketball rotation.",
-  "visible_signature": "palm taps a pass",
-  "categories": [
-   {
-    "id": "distributor",
-    "name": "Distributor",
-    "description": "Redirects attention.",
-    "everyday_use": "Slide lunch trays down a row.",
-    "combat_use": "Cut after the first fake.",
-    "visual": "palm taps a pass",
-    "color": "cyan"
-   },
-   {
-    "id": "shooter",
-    "name": "Shooter",
-    "description": "Spaces defenders.",
-    "everyday_use": "Arc paper into a bin.",
-    "combat_use": "Swing the ball outside.",
-    "visual": "rising fingertips",
-    "color": "blue"
-   },
-   {
-    "id": "center",
-    "name": "Center",
-    "description": "Protects inside space.",
-    "everyday_use": "Hold a heavy door open.",
-    "combat_use": "Find the weak side.",
-    "visual": "broad planted stance",
-    "color": "pink"
-   },
-   {
-    "id": "cutter",
-    "name": "Cutter",
-    "description": "Finds an open lane.",
-    "everyday_use": "Thread a crowded corridor.",
-    "combat_use": "Reverse direction once.",
-    "visual": "flash behind a shoulder",
-    "color": "gold"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "substitute",
-    "label": "substitute",
-    "meaning": "Earn minutes in a school basketball rotation.",
-    "order": 0
-   },
-   {
-    "id": "starter",
-    "label": "starter",
-    "meaning": "An assist needs a made basket",
-    "order": 1
-   },
-   {
-    "id": "ace",
-    "label": "ace",
-    "meaning": "The Zone is exceptional",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Five players share the court",
-   "An assist needs a made basket",
-   "A pass still travels physically",
-   "Attention tricks lose force with repetition"
-  ],
-  "combat_logic": [
-   "Standing targets are covered.",
-   "The arc starts late.",
-   "Direct attempts meet a wall.",
-   "A familiar route vanishes."
-  ],
-  "naming_pattern": "Invent a short zone nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Five players share the court.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "An assist needs a made basket.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "A pass still travels physically.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "Attention tricks lose force with repetition.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "The Zone is exceptional.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "Screens cannot teleport players.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Show pressure building.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Share the last celebration.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "zone",
-    "term": "Zone",
-    "meaning": "extreme concentration",
-    "usage": "Zone — extreme concentration",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "pass",
-    "term": "pass",
-    "meaning": "ball transfer",
-    "usage": "pass — ball transfer",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "screen",
-    "term": "screen",
-    "meaning": "legal obstruction",
-    "usage": "screen — legal obstruction",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "ace",
-    "term": "ace",
-    "meaning": "leading scorer",
-    "usage": "ace — leading scorer",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "assist",
-    "term": "assist",
-    "meaning": "scoring setup",
-    "usage": "assist — scoring setup",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rebound",
-    "term": "rebound",
-    "meaning": "gathered miss",
-    "usage": "rebound — gathered miss",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "arc",
-    "term": "arc",
-    "meaning": "three point line",
-    "usage": "arc — three point line",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "paint",
-    "term": "paint",
-    "meaning": "inside area",
-    "usage": "paint — inside area",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "guard",
-    "term": "guard",
-    "meaning": "perimeter role",
-    "usage": "guard — perimeter role",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "center",
-    "term": "center",
-    "meaning": "interior role",
-    "usage": "center — interior role",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "press",
-    "term": "press",
-    "meaning": "close coverage",
-    "usage": "press — close coverage",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "timeout",
-    "term": "timeout",
-    "meaning": "coach break",
-    "usage": "timeout — coach break",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "distributor",
-    "term": "Distributor",
-    "meaning": "Redirects attention.",
-    "usage": "Our distributor has a plan."
-   },
-   {
-    "id": "shooter",
-    "term": "Shooter",
-    "meaning": "Spaces defenders.",
-    "usage": "Our shooter has a plan."
-   },
-   {
-    "id": "cutter",
-    "term": "Cutter",
-    "meaning": "Finds an open lane.",
-    "usage": "Our cutter has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Angular movement cuts around offset stripe",
-  "shading": "Two tones under the hoop",
-  "lighting": "Daylight across the poster",
-  "atmosphere": "A quiet exchange inside loud spectacle",
-  "palette": [
-   "cyan",
-   "blue",
-   "pink",
-   "gold"
-  ],
-  "composition": [
-   "low past wristband",
-   "overhead at Film club",
-   "tight on basketball"
-  ],
-  "vfx_language": [
-   "palm taps a pass",
-   "rising fingertips",
-   "broad planted stance",
-   "flash behind a shoulder"
-  ],
-  "signature_shapes": [
-   "split fabric ring",
-   "ribbed orange sphere",
-   "wood panel with clip"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for visibility and shared credit",
-  "hero_power_colors": [
-   "cyan",
-   "blue",
-   "pink",
-   "gold"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "pastel",
-   "cool",
-   "neon"
-  ],
-  "backdrops": [
-   "none",
-   "plaza",
-   "yard",
-   "trees",
-   "houses"
-  ],
-  "floors": [
-   "wood",
-   "stone",
-   "concrete",
-   "carpet",
-   "tile"
-  ],
-  "walls": [
-   "cream",
-   "brown",
-   "teal",
-   "navy",
-   "gray"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "follow",
-   "low",
-   "two"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "cyan cropped jacket with offset stripe trim",
-   "blue loose overshirt with offset stripe trim",
-   "pink rolled cuffs with offset stripe trim",
-   "gold layered vest with offset stripe trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "guard",
-    "who": "guard",
-    "description": "cyan cropped jacket with offset stripe trim",
-    "renderer_outfit": "varsity"
-   },
-   {
-    "id": "center",
-    "who": "center",
-    "description": "blue loose overshirt with offset stripe trim",
-    "renderer_outfit": "hoodie"
-   },
-   {
-    "id": "assistant",
-    "who": "assistant",
-    "description": "pink rolled cuffs with offset stripe trim",
-    "renderer_outfit": "striped"
-   },
-   {
-    "id": "scout",
-    "who": "scout",
-    "description": "gold layered vest with offset stripe trim",
-    "renderer_outfit": "satchel"
-   }
-  ],
-  "gear": [
-   {
-    "id": "wristband",
-    "name": "wristband",
-    "looks_like": "split fabric ring",
-    "sculpt_hint": "Block the wristband silhouette, split the split fabric ring into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "basketball",
-    "name": "basketball",
-    "looks_like": "ribbed orange sphere",
-    "sculpt_hint": "Block the basketball silhouette, split the ribbed orange sphere into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "clipboard",
-    "name": "clipboard",
-    "looks_like": "wood panel with clip",
-    "sculpt_hint": "Block the clipboard silhouette, split the wood panel with clip into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with offset stripe",
-   "short uneven fringe",
-   "an expressive brow beneath a pink band"
-  ],
-  "oc_rules": [
-   "Invent a local guard outside the central cast.",
-   "Use offset stripe as an original motif.",
-   "Leave insignia blank.",
-   "Never combine invisible blue-haired passer and red-haired jumper."
-  ]
- },
- "world": {
-  "regions": [
-   "Tokyo",
-   "Kanagawa",
-   "regional campus"
-  ],
-  "institutions": [
-   "school team",
-   "training camp",
-   "Winter Cup"
-  ],
-  "factions": [
-   "starters",
-   "scouts",
-   "reserves"
-  ],
-  "hierarchy": [
-   "substitute",
-   "starter",
-   "ace"
-  ],
-  "everyday_life": [
-   "Slide lunch trays down a row.",
-   "Arc paper into a bin.",
-   "Hold a heavy door open.",
-   "Thread a crowded corridor.",
-   "A guard checks the wristband before leaving City gym.",
-   "A center checks the basketball before leaving Station plaza.",
-   "A assistant checks the clipboard before leaving Film club."
-  ],
-  "environments": [
-   {
-    "id": "city_gym",
-    "name": "City gym",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "City gym, hoop framed by bleachers with towel in the foreground.",
-    "architecture": "Bleachers along the wood approach to the hoop",
-    "lighting": "Skylights across the towel",
-    "key_objects": [
-     "hoop",
-     "towel"
-    ],
-    "landmark_hint": "Oversize hoop in silhouette above the towel"
-   },
-   {
-    "id": "station_plaza",
-    "name": "Station plaza",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "cream",
-    "backdrop": "plaza",
-    "mood": "pastel",
-    "visual_brief": "Station plaza, bench framed by balconies with poster in the foreground.",
-    "architecture": "Balconies along the stone approach to the bench",
-    "lighting": "Daylight across the poster",
-    "key_objects": [
-     "bench",
-     "poster"
-    ],
-    "landmark_hint": "Oversize bench in silhouette above the poster"
-   },
-   {
-    "id": "film_club",
-    "name": "Film club",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Film club, projector framed by cubbies with reel in the foreground.",
-    "architecture": "Cubbies along the wood approach to the projector",
-    "lighting": "Sidelights across the reel",
-    "key_objects": [
-     "projector",
-     "reel"
-    ],
-    "landmark_hint": "Oversize projector in silhouette above the reel"
-   },
-   {
-    "id": "fence_court",
-    "name": "Fence court",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "teal",
-    "backdrop": "yard",
-    "mood": "cool",
-    "visual_brief": "Fence court, backboard framed by fences with bottle in the foreground.",
-    "architecture": "Fences along the concrete approach to the backboard",
-    "lighting": "Floodlights across the bottle",
-    "key_objects": [
-     "backboard",
-     "bottle"
-    ],
-    "landmark_hint": "Oversize backboard in silhouette above the bottle"
-   },
-   {
-    "id": "arena",
-    "name": "Arena",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Arena, clock framed by curtains with net in the foreground.",
-    "architecture": "Curtains along the carpet approach to the clock",
-    "lighting": "Spotlights across the net",
-    "key_objects": [
-     "clock",
-     "net"
-    ],
-    "landmark_hint": "Oversize clock in silhouette above the net"
-   },
-   {
-    "id": "hallway",
-    "name": "Hallway",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Hallway, trophy framed by partitions with locker in the foreground.",
-    "architecture": "Partitions along the tile approach to the trophy",
-    "lighting": "Fluorescents across the locker",
-    "key_objects": [
-     "trophy",
-     "locker"
-    ],
-    "landmark_hint": "Oversize trophy in silhouette above the locker"
-   }
-  ]
- },
- "tone": {
-  "vibe": "A quiet exchange inside loud spectacle",
-  "stakes": "Receivers disappear behind jerseys.",
-  "humor": "Arc paper into a bin.",
-  "pacing": "Pause at a sleeve crosses the view. before the choice.",
-  "themes": [
-   "Visibility and shared credit",
-   "substitute,starter,ace",
-   "Height gap"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "tournament_upset",
-   "fit": "Redirects attention. Cut after the first fake.",
-   "world_hook": "In this town, one teammate can draw every eye in the gym."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Spaces defenders. Swing the ball outside.",
-   "world_hook": "In this town, five players share the court."
-  },
-  {
-   "id": "mentor_debt",
-   "fit": "Protects inside space. Find the weak side.",
-   "world_hook": "In this town, an assist needs a made basket."
-  }
- ],
- "threats": [
-  {
-   "id": "full_press",
-   "kind": "Full press",
-   "signature": "Receivers disappear behind jerseys.",
-   "beats_normal_powers_by": "Standing targets are covered.",
-   "counter_hint": "Cut after the first fake."
-  },
-  {
-   "id": "closeout",
-   "kind": "Closeout",
-   "signature": "A sleeve crosses the view.",
-   "beats_normal_powers_by": "The arc starts late.",
-   "counter_hint": "Swing the ball outside."
-  },
-  {
-   "id": "height_gap",
-   "kind": "Height gap",
-   "signature": "A hand towers over the rim.",
-   "beats_normal_powers_by": "Direct attempts meet a wall.",
-   "counter_hint": "Find the weak side."
-  },
-  {
-   "id": "switch",
-   "kind": "Switch",
-   "signature": "Two defenders exchange roles.",
-   "beats_normal_powers_by": "A familiar route vanishes.",
-   "counter_hint": "Reverse direction once."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Five players share the court",
-   "An assist needs a made basket",
-   "A pass still travels physically",
-   "Attention tricks lose force with repetition",
-   "The Zone is exceptional",
-   "Screens cannot teleport players"
-  ],
-  "canon_characters": [
-   "Kuroko",
-   "Kagami",
-   "Kise",
-   "Midorima",
-   "Aomine",
-   "Murasakibara",
-   "Akashi",
-   "Momoi",
-   "Riko",
-   "Hyuga",
-   "Kiyoshi",
-   "Izuki"
-  ],
-  "signature_moves": [
-   "Phantom Sixth Man",
-   "Vanishing Drive",
-   "Emperor Eye",
-   "Perfect Copy",
-   "Meteor Jam",
-   "Ignite Pass"
-  ],
-  "signature_combos": [
-   "invisible blue-haired passer and red-haired jumper",
-   "rainbow prodigy generation"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

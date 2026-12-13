@@ -166,10 +166,10 @@
       "psychological"
     ],
     "system_kind": "social",
-    "system_name": "ego rankings, weapons",
+    "system_name": "Egoist striker training: weapons, rankings and elimination",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "2e360061a9876115b254d524cab9eee9dcf770bcaa216bf84f796a3b76cf4770"
+    "depth_score": 90,
+    "file_sha": "2d662251b8a657ef241e420773a4c94ec13341cd96ebd27cf50f0749b1506d94"
   },
   {
     "id": "cardcaptor_sakura",
@@ -491,10 +491,10 @@
       "sports"
     ],
     "system_kind": "technique",
-    "system_name": "positions, quicks, rotations",
+    "system_name": "High school volleyball: positions, tempo and rotation",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "d824992cebea757da1a96943ea4a0e9b86148c7752171d648ea4a876d6aeb6a9"
+    "depth_score": 90,
+    "file_sha": "416317ae6fb67e7169fb066e98b0e2c7b4c00a9a1538acd8999ede9127e5a628"
   },
   {
     "id": "hajime_no_ippo",
@@ -507,10 +507,10 @@
       "martial_arts"
     ],
     "system_kind": "technique",
-    "system_name": "boxing styles, weight classes",
+    "system_name": "Professional boxing: styles, weight classes and fighting spirit",
     "status": "draft",
-    "depth_score": 76,
-    "file_sha": "6ecd58420dc6c700478dec6a3b66adcebbc750c94d6562b1bc1e45f49e35a156"
+    "depth_score": 90,
+    "file_sha": "6133d66096c49f55cb4c04e8808c2420e52218a45bdbf4820c34b5b7ea7b1bfd"
   },
   {
     "id": "hunter_x_hunter",
@@ -573,10 +573,10 @@
       "sports"
     ],
     "system_kind": "technique",
-    "system_name": "zone, signature plays",
+    "system_name": "High school basketball with exaggerated signature plays and the Zone",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "383a2f97e28cde443f8bfdcde7dcbf15f59bf4f40aed9af910b7ab461a6949e4"
+    "depth_score": 90,
+    "file_sha": "ca6f627fd8112b7e6686587fa2255e2432b72f41d40d282be6b8378c4e7b4e88"
   },
   {
     "id": "little_witch_academia",
@@ -885,10 +885,10 @@
       "sports"
     ],
     "system_kind": "technique",
-    "system_name": "rebounding, positions",
+    "system_name": "Grounded 1990s high school basketball: fundamentals, rebounding and grit",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "e340af2a7b89117ad235e5b1b46e588837124fd7ba1246f5358ef8d469def95e"
+    "depth_score": 90,
+    "file_sha": "2b156342fad78f8ec9b42569ccc3a884587b5bbb8dde4a07675dc3afc0ed8988"
   },
   {
     "id": "solo_leveling",
@@ -977,10 +977,10 @@
       "sports"
     ],
     "system_kind": "technique",
-    "system_name": "signature shots",
+    "system_name": "Middle school tennis with signature shots that bend physics",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "93bd790fe9702249f3f655e1676c0b5e4d3dd1374a92ef0c3a05e5b0f889ed0b"
+    "depth_score": 90,
+    "file_sha": "f5f7c51a250e3c565126ab41bc1468c037a3669da430d9a5b10f0ce0820e1f77"
   },
   {
     "id": "promised_neverland",
