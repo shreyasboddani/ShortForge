@@ -1,622 +1,729 @@
 {
- "id": "cardcaptor_sakura",
- "title": "Cardcaptor Sakura",
- "aliases": [
-  "Cardcaptor",
-  "Captura de cartas"
- ],
- "subgenres": [
-  "magical_girl"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Cardcaptor Sakura · ccsakura-official.com",
-   "kind": "official",
-   "url": "https://ccsakura-official.com/intro/index.html",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "cardcaptor_sakura",
+  "title": "Cardcaptor Sakura",
+  "aliases": [
+    "Cardcaptor",
+    "Captura de cartas"
+  ],
+  "subgenres": [
+    "magical_girl"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Cardcaptor Sakura · ccsakura-official.com",
+      "kind": "official",
+      "url": "https://ccsakura-official.com/intro/index.html",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Living magic cards, sealing wands and a guardian beast",
+    "system_kind": "supernatural",
+    "source": "A long-dead sorcerer created living cards, each a spirit with one power; when the seal breaks, they scatter and cause mischief across town.",
+    "acquisition": "A kid opens an old book, accidentally releases the cards and is chosen by the cute guardian beast to capture them again.",
+    "awakening_age": 10,
+    "visible_signature": "A glowing magic circle under the caster's feet, a star wand and cards that light up when sealed.",
+    "categories": [
+      {
+        "id": "elemental",
+        "name": "Element cards",
+        "description": "Cards holding the power of wind, water, fire or earth.",
+        "everyday_use": "A kid uses a wind card to dry the laundry before rain comes.",
+        "combat_use": "Binding a runaway card with wind or flooding it with water.",
+        "visual": "Swirling element spirits shaped like women or beasts.",
+        "color": "cyan",
+        "counters": [
+          "mischief"
+        ]
+      },
+      {
+        "id": "action",
+        "name": "Action cards",
+        "description": "Cards that give jumping, flying, speed or strength.",
+        "everyday_use": "A girl uses a jump card to rescue a kite from a tall tree.",
+        "combat_use": "Dodging, chasing and reaching cards out of reach.",
+        "visual": "Tiny wings sprouting from shoes or the wand.",
+        "color": "pink",
+        "counters": [
+          "mischief"
+        ]
+      },
+      {
+        "id": "illusion",
+        "name": "Illusion cards",
+        "description": "Cards that create mirages, mirrors and copies.",
+        "everyday_use": "A mirror card pretends to be a kid's double for school photos.",
+        "combat_use": "Confusing the caster with fake friends and fake places.",
+        "visual": "Shimmering copies and mirror reflections.",
+        "color": "violet",
+        "counters": [
+          "action"
+        ]
+      },
+      {
+        "id": "mischief",
+        "name": "Runaway card",
+        "description": "A freed card causing trouble in town, never truly evil.",
+        "everyday_use": "Someone keeps finding the school's flowers mysteriously blooming at midnight.",
+        "combat_use": "Rampaging until sealed back into its card form.",
+        "visual": "A spirit made of light, petals or shadow.",
+        "color": "yellow",
+        "counters": [
+          "illusion"
+        ]
+      },
+      {
+        "id": "rival_magic",
+        "name": "Eastern sorcery",
+        "description": "A rival's sword and talisman magic from a family line of sorcerers.",
+        "everyday_use": "A transfer student practices sword forms in the park at dawn.",
+        "combat_use": "Lightning talismans and a compass that tracks cards.",
+        "visual": "Glowing talisman papers and a spinning compass board.",
+        "color": "green",
+        "counters": [
+          "mischief"
+        ]
+      },
+      {
+        "id": "guardian",
+        "name": "Guardian beast",
+        "description": "A winged lion guardian who looks like a plush toy most of the time.",
+        "everyday_use": "A tiny flying plush eats pudding and plays video games in a kid's room.",
+        "combat_use": "Turning into a giant lion to protect the cardcaptor.",
+        "visual": "Golden wings unfolding around a huge lion.",
+        "color": "gold",
+        "counters": [
+          "illusion"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "chosen",
+        "label": "Chosen kid",
+        "meaning": "Picked to capture the cards.",
+        "order": 0
+      },
+      {
+        "id": "captor",
+        "label": "Cardcaptor",
+        "meaning": "Has sealed several cards.",
+        "order": 1
+      },
+      {
+        "id": "master_t",
+        "label": "Card master",
+        "meaning": "Has passed the final judgment.",
+        "order": 2
+      },
+      {
+        "id": "sorcerer",
+        "label": "Sorcerer",
+        "meaning": "Strong enough to make new cards.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Using many cards in a row exhausts the caster and makes her sleepy.",
+      "Each card must be sealed by name, so the caster needs to know what it is.",
+      "Cards resist being captured and can trick or run away.",
+      "Magic must stay secret from most people in town."
+    ],
+    "combat_logic": [
+      "Figure out which card is causing trouble before trying to seal it.",
+      "Use one card's power to counter another's.",
+      "A guardian and a best friend's support matter as much as magic.",
+      "Kindness often calms a card better than force."
+    ],
+    "naming_pattern": "Cards are named with one plain English word for their power: 'The <Word>'. OC cards use new words not in canon.",
+    "rules": [
+      {
+        "id": "seal",
+        "text": "A runaway card is captured by calling its name and sealing it with the star wand.",
+        "kind": "hard"
+      },
+      {
+        "id": "chosen",
+        "text": "Only the chosen cardcaptor can seal cards, guided by the guardian beast.",
+        "kind": "hard"
+      },
+      {
+        "id": "one_power",
+        "text": "Each card has one specific power, and the caster must use them creatively.",
+        "kind": "hard"
+      },
+      {
+        "id": "judgment",
+        "text": "When all cards are captured, a final judgment decides the new master.",
+        "kind": "hard"
+      },
+      {
+        "id": "secret",
+        "text": "Magic stays hidden from family and classmates, except for a best friend who films everything.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_evil",
+        "text": "Cards aren't truly evil; they just cause mischief without a master.",
+        "kind": "hard"
+      },
+      {
+        "id": "costumes",
+        "text": "The cardcaptor fights in handmade costumes her best friend designs for each capture.",
+        "kind": "hard"
+      },
+      {
+        "id": "magic_circle",
+        "text": "A glowing magic circle appears under the caster when she uses powerful magic.",
+        "kind": "hard"
+      },
+      {
+        "id": "tiredness",
+        "text": "Magic drains energy, and the cardcaptor often falls asleep after big captures.",
+        "kind": "hard"
+      },
+      {
+        "id": "gentle",
+        "text": "Stories are gentle; danger is real but nobody is badly hurt.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "card",
+        "term": "magic card",
+        "meaning": "Living spirit card with one power",
+        "usage": "another magic card is loose in town",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wand",
+        "term": "star wand",
+        "meaning": "Wand used to seal and use cards",
+        "usage": "release the star wand",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "seal_t",
+        "term": "seal",
+        "meaning": "Capturing a card back into card form",
+        "usage": "return to your true form, sealed",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "key",
+        "term": "key of seal",
+        "meaning": "Small key that becomes the wand",
+        "usage": "the key of seal is on my necklace",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guardian_t",
+        "term": "guardian beast",
+        "meaning": "Winged lion that protects the cards",
+        "usage": "the guardian beast woke up",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "judgment_t",
+        "term": "final judgment",
+        "meaning": "Test deciding the cards' new master",
+        "usage": "the final judgment is tonight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "book",
+        "term": "card book",
+        "meaning": "Old book that held the sealed cards",
+        "usage": "I found a card book in the basement",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "costume",
+        "term": "battle costume",
+        "meaning": "Cute outfit made for each capture",
+        "usage": "wear the new battle costume",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "camera",
+        "term": "video camera",
+        "meaning": "Best friend's camera filming captures",
+        "usage": "I'll record it on my video camera",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "circle",
+        "term": "magic circle",
+        "meaning": "Glowing symbol under a caster",
+        "usage": "a magic circle under her feet",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "talisman",
+        "term": "talisman",
+        "meaning": "Paper charm used by eastern sorcerers",
+        "usage": "his talisman summoned lightning",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "compass",
+        "term": "sorcery compass",
+        "meaning": "Board that points to magic",
+        "usage": "the sorcery compass is spinning",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "aura",
+        "term": "magic presence",
+        "meaning": "Feeling of a card nearby",
+        "usage": "I sense a magic presence",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pudding",
+        "term": "pudding",
+        "meaning": "Guardian beast's favorite treat",
+        "usage": "he ate all the pudding again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "roller",
+        "term": "roller skates",
+        "meaning": "Cardcaptor's way to school",
+        "usage": "late again, skate faster",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tomoeda",
+        "term": "Tomoeda",
+        "meaning": "Town where the story takes place",
+        "usage": "Tomoeda is full of magic",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Delicate shoujo lines with flowing hair.",
+    "shading": "Soft pastel watercolor tones.",
+    "lighting": "Cherry blossom days, glowing night captures.",
+    "atmosphere": "Cozy small town with schools, parks and old houses.",
+    "palette": [
+      "cherry pink",
+      "star gold",
+      "pastel blue",
+      "night purple"
+    ],
+    "composition": [
+      "girl on rooftops with a star wand",
+      "best friend filming in the background",
+      "card spirit swirling over town"
+    ],
+    "vfx_language": [
+      "magic circles",
+      "glowing cards",
+      "flower petals"
+    ],
+    "signature_shapes": [
+      "star wand",
+      "magic card",
+      "winged plush"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A soft glow shows magic; a circle under the feet means a card is being used.",
+    "hero_power_colors": [
+      "pink",
+      "cyan",
+      "green",
+      "gold",
+      "violet"
+    ],
+    "crowd_color": "white",
+    "threat_color": "yellow",
+    "moods": [
+      "pastel",
+      "warm",
+      "cool"
+    ],
+    "backdrops": [
+      "suburban",
+      "schoolyard",
+      "trees",
+      "city"
+    ],
+    "floors": [
+      "wood",
+      "grass",
+      "street",
+      "tile"
+    ],
+    "walls": [
+      "pink",
+      "cream",
+      "white",
+      "green"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "low",
+      "follow",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "girl with short brown hair and a star wand",
+      "best friend holding a video camera",
+      "small flying plush guardian"
+    ],
+    "wardrobe": [
+      {
+        "id": "costume_w",
+        "who": "Cardcaptors",
+        "description": "Handmade battle costume with frills, gloves and a hat",
+        "renderer_outfit": "striped",
+        "target_outfit": "hero_suit"
+      },
+      {
+        "id": "school_w",
+        "who": "Students",
+        "description": "Sailor-collar school uniform with a beret",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "robe_w",
+        "who": "Sorcerers",
+        "description": "Ceremonial robe with talisman pouch",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "casual_w",
+        "who": "Off duty",
+        "description": "Overalls, shorts and roller skates",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "short brown hair",
+      "big green eyes",
+      "antenna-like bangs"
+    ],
+    "gear": [
+      {
+        "id": "wand_g",
+        "name": "star wand",
+        "looks_like": "a wand with a star",
+        "sculpt_hint": "thin rod, star, small wings"
+      },
+      {
+        "id": "card_g",
+        "name": "magic card",
+        "looks_like": "a tall card",
+        "sculpt_hint": "thin rectangle"
+      },
+      {
+        "id": "camera_g",
+        "name": "video camera",
+        "looks_like": "a handheld camera",
+        "sculpt_hint": "box, lens"
+      }
+    ],
+    "species_traits": [
+      "guardian beasts look like plushies"
+    ],
+    "faction_marks": [
+      "star and moon symbols",
+      "sorcerer family crests"
+    ],
+    "oc_rules": [
+      "No short-haired girl with a star wand and a plush lion.",
+      "No best friend who films every capture.",
+      "OC cards use new power words.",
+      "OC guardians are new creatures."
+    ]
+  },
+  "world": {
+    "regions": [
+      "small town",
+      "school district",
+      "old shrine woods"
+    ],
+    "institutions": [
+      "elementary school",
+      "families",
+      "sorcerer clans"
+    ],
+    "factions": [
+      "cardcaptors",
+      "rival sorcerers",
+      "runaway cards"
+    ],
+    "hierarchy": [
+      "sorcerer creator",
+      "card master",
+      "guardians",
+      "cards"
+    ],
+    "everyday_life": [
+      "A kid roller skates to school with her big brother biking beside her.",
+      "Classmates practice cheerleading after school in the gym.",
+      "A family takes turns cooking dinner and keeping the house tidy.",
+      "A best friend sews new costumes late into the night.",
+      "Neighbors gather under cherry blossoms for spring picnics.",
+      "A plush guardian sneaks cake from the kitchen.",
+      "Kids visit the old shrine to make wishes."
+    ],
+    "environments": [
+      {
+        "id": "home",
+        "name": "Family House",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy family home where the card book was found",
+        "architecture": "Kitchen, stairs, a kid's bedroom",
+        "lighting": "Warm evening lamps",
+        "key_objects": [
+          "table",
+          "stairs",
+          "book"
+        ],
+        "landmark_hint": "the card book"
+      },
+      {
+        "id": "school",
+        "name": "Elementary School",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "white",
+        "backdrop": "schoolyard",
+        "mood": "pastel",
+        "visual_brief": "Elementary school yard with a cherry tree",
+        "architecture": "School building, gym, cherry tree",
+        "lighting": "Sunny spring day",
+        "key_objects": [
+          "tree",
+          "bench",
+          "gate"
+        ],
+        "landmark_hint": "a cherry tree"
+      },
+      {
+        "id": "park",
+        "name": "Penguin Park",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Playground park where cards appear at dusk",
+        "architecture": "Slide, swings, benches",
+        "lighting": "Golden dusk light",
+        "key_objects": [
+          "slide",
+          "swing",
+          "bench"
+        ],
+        "landmark_hint": "a giant slide"
+      },
+      {
+        "id": "shrine",
+        "name": "Old Shrine",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "trees",
+        "mood": "cool",
+        "visual_brief": "Old shrine in the woods full of quiet magic",
+        "architecture": "Stone steps, torii gate, sacred tree",
+        "lighting": "Dappled moonlight",
+        "key_objects": [
+          "torii",
+          "tree",
+          "lantern"
+        ],
+        "landmark_hint": "a sacred tree"
+      },
+      {
+        "id": "tower",
+        "name": "City Tower",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "City tower where the final judgment happens",
+        "architecture": "Tall radio tower, platform, city lights",
+        "lighting": "Starry night and tower lights",
+        "key_objects": [
+          "tower",
+          "rail",
+          "light"
+        ],
+        "landmark_hint": "a radio tower"
+      },
+      {
+        "id": "bedroom",
+        "name": "Kid's Bedroom",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "pink",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Pink bedroom where the guardian plays video games",
+        "architecture": "Bed, desk, drawer house for the guardian",
+        "lighting": "Soft lamp light",
+        "key_objects": [
+          "bed",
+          "desk",
+          "game"
+        ],
+        "landmark_hint": "a desk drawer"
+      },
+      {
+        "id": "mansion",
+        "name": "Friend's Mansion",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Best friend's mansion full of costumes and cameras",
+        "architecture": "Grand hall, sewing room, big screen",
+        "lighting": "Bright chandelier light",
+        "key_objects": [
+          "mannequin",
+          "screen",
+          "sofa"
+        ],
+        "landmark_hint": "a mannequin"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Gentle, sweet magical girl adventure about kindness, crushes and growing up.",
+    "stakes": "Capturing cards before they cause harm, and becoming their true master.",
+    "humor": "Plush guardian antics, costume chaos and shy crushes.",
+    "pacing": "Card-of-the-week captures with a cozy family life in between.",
+    "themes": [
+      "kindness",
+      "friendship",
+      "first love"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A kid chosen by mistake becomes the master.",
+      "world_hook": "In this town, an old book in the basement held cards that came alive."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "A rival sorcerer becomes a friend.",
+      "world_hook": "In this town, a transfer student arrives to take the cards for himself."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "The final judgment.",
+      "world_hook": "In this town, the cards' new master must pass one final test."
+    }
+  ],
+  "threats": [
+    {
+      "id": "runaway",
+      "kind": "runaway card",
+      "signature": "A card turns the whole school into a maze overnight.",
+      "beats_normal_powers_by": "Students get lost and nobody can find the exit.",
+      "counter_hint": "Figuring out which card it is and sealing it by name."
+    },
+    {
+      "id": "illusion_threat",
+      "kind": "illusion card",
+      "signature": "A card copies the cardcaptor's family and friends.",
+      "beats_normal_powers_by": "She can't tell the real people from fakes.",
+      "counter_hint": "Asking something only the real friend would know."
+    },
+    {
+      "id": "rival_threat",
+      "kind": "rival sorcerer",
+      "signature": "A rival tries to seal the cards first.",
+      "beats_normal_powers_by": "He's better trained and knows ancient magic.",
+      "counter_hint": "Teaming up when a card is too strong for one."
+    },
+    {
+      "id": "exhaustion",
+      "kind": "magic exhaustion",
+      "signature": "The cardcaptor falls asleep mid-capture.",
+      "beats_normal_powers_by": "Too many cards used in one night.",
+      "counter_hint": "The guardian beast carrying her home."
+    },
+    {
+      "id": "judge",
+      "kind": "final judge",
+      "signature": "A cold judge tests whether she can master all cards.",
+      "beats_normal_powers_by": "He seems stronger than her in every way.",
+      "counter_hint": "Kindness and believing it will all be okay."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Cards aren't evil.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon card names.",
+      "Gentle danger only."
+    ],
+    "canon_characters": [
+      "Sakura Kinomoto",
+      "Syaoran Li",
+      "Tomoyo Daidouji",
+      "Kero-chan",
+      "Kerberos",
+      "Yue",
+      "Yukito Tsukishiro",
+      "Touya Kinomoto",
+      "Clow Reed",
+      "Eriol Hiiragiizawa",
+      "Meiling Li",
+      "Fujitaka Kinomoto",
+      "Spinel Sun",
+      "Ruby Moon",
+      "Kero",
+      "Syaoran"
+    ],
+    "signature_moves": [
+      "Clow Cards",
+      "Sakura Cards",
+      "Sealing Wand",
+      "Key of the Star, Release",
+      "The Windy card",
+      "Clow Book"
+    ],
+    "signature_combos": [
+      "A brown-haired girl with a star wand and a plush lion",
+      "A best friend filming every capture"
+    ],
+    "famous_lines": [
+      "Return to your true form, Clow Card"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later card arcs.",
+    "content_limits": [
+      "No gore.",
+      "No scary violence."
+    ]
   }
- ],
- "power_system": {
-  "name": "Clow cards",
-  "system_kind": "supernatural",
-  "source": "A spirit's behavior explains the disturbance",
-  "acquisition": "An ordinary helper discovers traces of an escaped enchantment.",
-  "visible_signature": "fabric billows",
-  "categories": [
-   {
-    "id": "observer",
-    "name": "Observer",
-    "description": "Spots repeating behavior.",
-    "everyday_use": "Air out costumes.",
-    "combat_use": "Find the missing performer.",
-    "visual": "fabric billows",
-    "color": "pink"
-   },
-   {
-    "id": "costumer",
-    "name": "Costumer",
-    "description": "Reads performance clues.",
-    "everyday_use": "Mend a cuff.",
-    "combat_use": "Finish the rehearsal.",
-    "visual": "ribbon spirals",
-    "color": "cyan"
-   },
-   {
-    "id": "archivist",
-    "name": "Archivist",
-    "description": "Recognizes a symbol.",
-    "everyday_use": "Catalog a book.",
-    "combat_use": "Trace the borrowed bookmark.",
-    "visual": "gold page glints",
-    "color": "gold"
-   },
-   {
-    "id": "caretaker",
-    "name": "Caretaker",
-    "description": "Restores calm.",
-    "everyday_use": "Water the garden.",
-    "combat_use": "Play a quiet final note.",
-    "visual": "leaves turn together",
-    "color": "green"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "witness",
-    "label": "witness",
-    "meaning": "An ordinary helper discovers traces of an escaped enchantment.",
-    "order": 0
-   },
-   {
-    "id": "assistant",
-    "label": "assistant",
-    "meaning": "An enchantment follows its nature",
-    "order": 1
-   },
-   {
-    "id": "caretaker",
-    "label": "caretaker",
-    "meaning": "A disturbance leaves physical clues",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "A card embodies a specific phenomenon",
-   "An enchantment follows its nature",
-   "A witness cannot command the deck",
-   "A guardian has duties"
-  ],
-  "combat_logic": [
-   "Closing windows changes nothing.",
-   "Chasing makes it dance.",
-   "Copies repeat the blank.",
-   "Shouting adds echoes."
-  ],
-  "naming_pattern": "Invent a short Clow cards nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "A card embodies a specific phenomenon.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "An enchantment follows its nature.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "A witness cannot command the deck.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A guardian has duties.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "A disturbance leaves physical clues.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "A costume supplies no power.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Use school errands.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Resolve with empathy.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "clow_card",
-    "term": "Clow Card",
-    "meaning": "magical card",
-    "usage": "Clow Card — magical card",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "seal",
-    "term": "seal",
-    "meaning": "containment",
-    "usage": "seal — containment",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "guardian",
-    "term": "guardian",
-    "meaning": "keeper of a duty",
-    "usage": "guardian — keeper of a duty",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "spirit",
-    "term": "spirit",
-    "meaning": "personified force",
-    "usage": "spirit — personified force",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "spell",
-    "term": "spell",
-    "meaning": "magic effect",
-    "usage": "spell — magic effect",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "costume",
-    "term": "costume",
-    "meaning": "handmade disguise",
-    "usage": "costume — handmade disguise",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "charm",
-    "term": "charm",
-    "meaning": "lucky token",
-    "usage": "charm — lucky token",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "aura",
-    "term": "aura",
-    "meaning": "magical trace",
-    "usage": "aura — magical trace",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "library",
-    "term": "library",
-    "meaning": "book collection",
-    "usage": "library — book collection",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "festival",
-    "term": "festival",
-    "meaning": "school event",
-    "usage": "festival — school event",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rehearsal",
-    "term": "rehearsal",
-    "meaning": "practice show",
-    "usage": "rehearsal — practice show",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "capture",
-    "term": "capture",
-    "meaning": "restoring control",
-    "usage": "capture — restoring control",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "observer",
-    "term": "Observer",
-    "meaning": "Spots repeating behavior.",
-    "usage": "Our observer has a plan."
-   },
-   {
-    "id": "costumer",
-    "term": "Costumer",
-    "meaning": "Reads performance clues.",
-    "usage": "Our costumer has a plan."
-   },
-   {
-    "id": "archivist",
-    "term": "Archivist",
-    "meaning": "Recognizes a symbol.",
-    "usage": "Our archivist has a plan."
-   },
-   {
-    "id": "caretaker",
-    "term": "Caretaker",
-    "meaning": "Restores calm.",
-    "usage": "Our caretaker has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against stitched petals",
-  "shading": "Two tones under the piano",
-  "lighting": "Sidelights across the thread",
-  "atmosphere": "Gentle school mystery with playful spirits",
-  "palette": [
-   "pink",
-   "cyan",
-   "gold",
-   "green"
-  ],
-  "composition": [
-   "low past bookmark",
-   "overhead at Garden",
-   "tight on bell"
-  ],
-  "vfx_language": [
-   "fabric billows",
-   "ribbon spirals",
-   "gold page glints",
-   "leaves turn together"
-  ],
-  "signature_shapes": [
-   "tasselled strip",
-   "gold dome",
-   "pink folded bow"
-  ]
- },
- "render_map": {
-  "mark_kind": "aura",
-  "mark_meaning": "Visible cue for a spirit's behavior explains the disturbance",
-  "hero_power_colors": [
-   "pink",
-   "cyan",
-   "gold",
-   "green"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "neon",
-   "cool"
-  ],
-  "backdrops": [
-   "none",
-   "trees",
-   "houses",
-   "plaza"
-  ],
-  "floors": [
-   "wood",
-   "grass",
-   "stone",
-   "carpet"
-  ],
-  "walls": [
-   "cream",
-   "brown",
-   "green",
-   "navy",
-   "gray"
-  ],
-  "cast_style": "ring",
-  "power_style": "flare",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "pink cropped jacket with stitched petals trim",
-   "cyan loose overshirt with stitched petals trim",
-   "gold rolled cuffs with stitched petals trim",
-   "green layered vest with stitched petals trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "helper",
-    "who": "helper",
-    "description": "pink cropped jacket with stitched petals trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "costumer",
-    "who": "costumer",
-    "description": "cyan loose overshirt with stitched petals trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "librarian",
-    "who": "librarian",
-    "description": "gold rolled cuffs with stitched petals trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "student",
-    "who": "student",
-    "description": "green layered vest with stitched petals trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "bookmark",
-    "name": "bookmark",
-    "looks_like": "tasselled strip",
-    "sculpt_hint": "Block the bookmark silhouette, split the tasselled strip into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "bell",
-    "name": "bell",
-    "looks_like": "gold dome",
-    "sculpt_hint": "Block the bell silhouette, split the gold dome into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "ribbon",
-    "name": "ribbon",
-    "looks_like": "pink folded bow",
-    "sculpt_hint": "Block the ribbon silhouette, split the pink folded bow into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with stitched petals",
-   "short uneven fringe",
-   "an expressive brow beneath a gold band"
-  ],
-  "oc_rules": [
-   "Invent a local helper outside the central cast.",
-   "Use stitched petals as an original motif.",
-   "Leave insignia blank.",
-   "Never combine winged key and yellow mascot."
-  ]
- },
- "world": {
-  "regions": [
-   "Tomoeda",
-   "school quarter",
-   "riverside"
-  ],
-  "institutions": [
-   "elementary school",
-   "library",
-   "drama club"
-  ],
-  "factions": [
-   "students",
-   "helpers",
-   "spirits"
-  ],
-  "hierarchy": [
-   "witness",
-   "assistant",
-   "caretaker"
-  ],
-  "everyday_life": [
-   "Air out costumes.",
-   "Mend a cuff.",
-   "Catalog a book.",
-   "Water the garden.",
-   "A helper checks the bookmark before leaving Music room.",
-   "A costumer checks the bell before leaving Workshop.",
-   "A librarian checks the ribbon before leaving Garden."
-  ],
-  "environments": [
-   {
-    "id": "music_room",
-    "name": "Music room",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Music room, piano framed by bleachers with curtain in the foreground.",
-    "architecture": "Bleachers along the wood approach to the piano",
-    "lighting": "Skylights across the curtain",
-    "key_objects": [
-     "piano",
-     "curtain"
-    ],
-    "landmark_hint": "Oversize piano in silhouette above the curtain"
-   },
-   {
-    "id": "workshop",
-    "name": "Workshop",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Workshop, mannequin framed by cubbies with thread in the foreground.",
-    "architecture": "Cubbies along the wood approach to the mannequin",
-    "lighting": "Sidelights across the thread",
-    "key_objects": [
-     "mannequin",
-     "thread"
-    ],
-    "landmark_hint": "Oversize mannequin in silhouette above the thread"
-   },
-   {
-    "id": "garden",
-    "name": "Garden",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Garden, arch framed by canopies with pot in the foreground.",
-    "architecture": "Canopies along the grass approach to the arch",
-    "lighting": "Sunbeams across the pot",
-    "key_objects": [
-     "arch",
-     "pot"
-    ],
-    "landmark_hint": "Oversize arch in silhouette above the pot"
-   },
-   {
-    "id": "library",
-    "name": "Library",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Library, shelf framed by lintels with book in the foreground.",
-    "architecture": "Lintels along the wood approach to the shelf",
-    "lighting": "Candles across the book",
-    "key_objects": [
-     "shelf",
-     "book"
-    ],
-    "landmark_hint": "Oversize shelf in silhouette above the book"
-   },
-   {
-    "id": "street",
-    "name": "Street",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "brown",
-    "backdrop": "houses",
-    "mood": "warm",
-    "visual_brief": "Street, mailbox framed by porticos with bike in the foreground.",
-    "architecture": "Porticos along the stone approach to the mailbox",
-    "lighting": "Sunset across the bike",
-    "key_objects": [
-     "mailbox",
-     "bike"
-    ],
-    "landmark_hint": "Oversize mailbox in silhouette above the bike"
-   },
-   {
-    "id": "stage",
-    "name": "Stage",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Stage, bell framed by curtains with mask in the foreground.",
-    "architecture": "Curtains along the carpet approach to the bell",
-    "lighting": "Spotlights across the mask",
-    "key_objects": [
-     "bell",
-     "mask"
-    ],
-    "landmark_hint": "Oversize bell in silhouette above the mask"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Gentle school mystery with playful spirits",
-  "stakes": "Every curtain rises.",
-  "humor": "Mend a cuff.",
-  "pacing": "Pause at an empty sleeve waves. before the choice.",
-  "themes": [
-   "A spirit's behavior explains the disturbance",
-   "witness,assistant,caretaker",
-   "Lost inscription"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Spots repeating behavior. Find the missing performer.",
-   "world_hook": "In this town, the school curtains bow before anybody enters."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Reads performance clues. Finish the rehearsal.",
-   "world_hook": "In this town, a card embodies a specific phenomenon."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Recognizes a symbol. Trace the borrowed bookmark.",
-   "world_hook": "In this town, an enchantment follows its nature."
-  }
- ],
- "threats": [
-  {
-   "id": "restless_breeze",
-   "kind": "Restless breeze",
-   "signature": "Every curtain rises.",
-   "beats_normal_powers_by": "Closing windows changes nothing.",
-   "counter_hint": "Find the missing performer."
-  },
-  {
-   "id": "runaway_costume",
-   "kind": "Runaway costume",
-   "signature": "An empty sleeve waves.",
-   "beats_normal_powers_by": "Chasing makes it dance.",
-   "counter_hint": "Finish the rehearsal."
-  },
-  {
-   "id": "lost_inscription",
-   "kind": "Lost inscription",
-   "signature": "A title fades.",
-   "beats_normal_powers_by": "Copies repeat the blank.",
-   "counter_hint": "Trace the borrowed bookmark."
-  },
-  {
-   "id": "echo_spirit",
-   "kind": "Echo spirit",
-   "signature": "A bell rings twice.",
-   "beats_normal_powers_by": "Shouting adds echoes.",
-   "counter_hint": "Play a quiet final note."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "A card embodies a specific phenomenon",
-   "An enchantment follows its nature",
-   "A witness cannot command the deck",
-   "A guardian has duties",
-   "A disturbance leaves physical clues",
-   "A costume supplies no power"
-  ],
-  "canon_characters": [
-   "Sakura",
-   "Kinomoto",
-   "Syaoran",
-   "Tomoyo",
-   "Kero",
-   "Keroberos",
-   "Yue",
-   "Toya",
-   "Yukito",
-   "Eriol",
-   "Clow Reed",
-   "Meiling"
-  ],
-  "signature_moves": [
-   "Sealing Wand",
-   "Star Wand",
-   "Dream Wand",
-   "The Fly",
-   "The Windy",
-   "The Watery"
-  ],
-  "signature_combos": [
-   "winged key and yellow mascot",
-   "filmmaker friend making every outfit"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

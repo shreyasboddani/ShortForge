@@ -1,628 +1,740 @@
 {
- "id": "sailor_moon",
- "title": "Sailor Moon",
- "aliases": [
-  "Pretty Guardian Sailor Moon"
- ],
- "subgenres": [
-  "magical_girl"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Sailor Moon · www.viz.com",
-   "kind": "official",
-   "url": "https://www.viz.com/sailor-moon",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "sailor_moon",
+  "title": "Sailor Moon",
+  "aliases": [
+    "Pretty Guardian Sailor Moon"
+  ],
+  "subgenres": [
+    "magical_girl"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Sailor Moon · www.viz.com",
+      "kind": "official",
+      "url": "https://www.viz.com/sailor-moon",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Planetary guardian transformations and crystal power",
+    "system_kind": "supernatural",
+    "source": "Reborn guardians of an ancient moon kingdom carry the power of a planet each, awakened with transformation items and a talking cat's guidance.",
+    "acquisition": "A talking cat finds a reborn guardian and gives her a brooch or pen; shouting her planet's power transforms her.",
+    "awakening_age": 14,
+    "visible_signature": "Ribbon-and-light transformation sequences; each guardian's attacks glow in her planet's color.",
+    "categories": [
+      {
+        "id": "moon",
+        "name": "Moon guardian",
+        "description": "The leader guardian whose crystal can heal and purify monsters.",
+        "everyday_use": "A clumsy girl oversleeps, eats too many snacks, and still cheers up a crying friend.",
+        "combat_use": "Purifying tiaras and healing beams that turn monsters back into people.",
+        "visual": "Silver tiara flying in a spinning disc of light.",
+        "color": "pink",
+        "counters": [
+          "youma"
+        ]
+      },
+      {
+        "id": "water",
+        "name": "Water guardian",
+        "description": "A genius guardian whose powers bring mist, ice and analysis.",
+        "everyday_use": "A top student solves the class's whole math problem in seconds.",
+        "combat_use": "Hiding the team in fog and analyzing enemy weaknesses.",
+        "visual": "Blue bubbles and freezing mist.",
+        "color": "blue",
+        "counters": [
+          "fire_enemy"
+        ]
+      },
+      {
+        "id": "fire",
+        "name": "Fire guardian",
+        "description": "A shrine maiden guardian with fire and spiritual charms.",
+        "everyday_use": "A shrine girl reads fortunes in the sacred fire for visitors.",
+        "combat_use": "Fire blasts and sealing charms that pin evil.",
+        "visual": "Flame rings and paper charms glowing red.",
+        "color": "red",
+        "counters": [
+          "youma"
+        ]
+      },
+      {
+        "id": "thunder",
+        "name": "Thunder guardian",
+        "description": "A strong guardian with lightning and a warm heart.",
+        "everyday_use": "A tall girl cooks bento for friends and fixes a broken bike.",
+        "combat_use": "Lightning strikes and powerful close combat.",
+        "visual": "Green lightning spiraling from an antenna tiara.",
+        "color": "green",
+        "counters": [
+          "youma"
+        ]
+      },
+      {
+        "id": "love",
+        "name": "Love guardian",
+        "description": "An idol-dreaming guardian with chains of light and hearts.",
+        "everyday_use": "A girl practices idol songs at the arcade with a cat watching.",
+        "combat_use": "Light chains and heart beams that bind enemies.",
+        "visual": "Golden chains and glowing hearts.",
+        "color": "orange",
+        "counters": [
+          "fire_enemy"
+        ]
+      },
+      {
+        "id": "youma",
+        "name": "Youma monster",
+        "description": "Monster disguised as a person to steal human energy.",
+        "everyday_use": "A jewelry shop owner offers a too-good deal to the whole neighborhood.",
+        "combat_use": "Draining energy and attacking with weird transformations.",
+        "visual": "Monster bursting out of a human disguise.",
+        "color": "violet",
+        "counters": [
+          "water"
+        ]
+      },
+      {
+        "id": "fire_enemy",
+        "name": "Dark general",
+        "description": "A villain general commanding monsters for an evil queen.",
+        "everyday_use": "A handsome stranger runs a new shop that opens overnight.",
+        "combat_use": "Dark energy blasts and summoning monsters.",
+        "visual": "Black energy and a uniformed silhouette.",
+        "color": "black",
+        "counters": [
+          "moon"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "student",
+        "label": "Student",
+        "meaning": "Ordinary middle schooler.",
+        "order": 0
+      },
+      {
+        "id": "guardian",
+        "label": "Guardian",
+        "meaning": "Awakened planetary guardian.",
+        "order": 1
+      },
+      {
+        "id": "super",
+        "label": "Super guardian",
+        "meaning": "Upgraded form with new powers.",
+        "order": 2
+      },
+      {
+        "id": "princess",
+        "label": "Princess",
+        "meaning": "Reborn heir of the moon kingdom.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Transforming needs the item, and losing it leaves a guardian powerless.",
+      "Big crystal powers drain the user's life energy.",
+      "Guardians must hide their identities from family and classmates.",
+      "Enemies grow stronger each season, forcing new upgrades."
+    ],
+    "combat_logic": [
+      "Purify monsters rather than destroying the humans they possessed.",
+      "Each guardian's element counters different enemies.",
+      "Teamwork and friendship power the strongest attacks.",
+      "A mysterious ally often helps at the exact right moment."
+    ],
+    "naming_pattern": "Guardians are named after planets or stars: 'Guardian <Planet>'. Monsters get gem or flower names. Never canon names.",
+    "rules": [
+      {
+        "id": "transform",
+        "text": "Guardians transform by shouting their planet's power with their special item.",
+        "kind": "hard"
+      },
+      {
+        "id": "reborn",
+        "text": "The guardians are reborn soldiers of an ancient moon kingdom, though they don't remember at first.",
+        "kind": "hard"
+      },
+      {
+        "id": "cats",
+        "text": "Talking cats with moon marks guide and train the guardians.",
+        "kind": "hard"
+      },
+      {
+        "id": "crystal",
+        "text": "The silver crystal is the strongest power and can heal or purify the world.",
+        "kind": "hard"
+      },
+      {
+        "id": "energy",
+        "text": "Villains steal human life energy through disguised monsters.",
+        "kind": "hard"
+      },
+      {
+        "id": "identity",
+        "text": "Ordinary people never recognize a guardian in costume, even close friends.",
+        "kind": "hard"
+      },
+      {
+        "id": "planets",
+        "text": "Each guardian has one planet and one element that shape all her attacks.",
+        "kind": "hard"
+      },
+      {
+        "id": "purify",
+        "text": "Monsters possessing humans are purified, not killed, so the victims wake up safe.",
+        "kind": "hard"
+      },
+      {
+        "id": "speech",
+        "text": "Guardians announce themselves with a heroic speech before fighting.",
+        "kind": "soft"
+      },
+      {
+        "id": "masked",
+        "text": "A masked ally often appears to help with a single rose.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "guardian_t",
+        "term": "guardian",
+        "meaning": "Magical girl who protects with planet power",
+        "usage": "in the name of the moon, I'm a guardian",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "brooch",
+        "term": "transformation brooch",
+        "meaning": "Item that lets a guardian transform",
+        "usage": "my transformation brooch is missing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "crystal_t",
+        "term": "silver crystal",
+        "meaning": "Legendary gem with healing power",
+        "usage": "the silver crystal is glowing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "moon_kingdom",
+        "term": "moon kingdom",
+        "meaning": "Ancient realm the guardians came from",
+        "usage": "we were guardians of the moon kingdom",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "youma_t",
+        "term": "youma",
+        "meaning": "Energy-stealing monster in disguise",
+        "usage": "that shop owner is a youma",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "energy_t",
+        "term": "life energy",
+        "meaning": "What villains steal from humans",
+        "usage": "they're draining everyone's life energy",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tiara",
+        "term": "tiara",
+        "meaning": "Guardian's crown used as a weapon",
+        "usage": "throw the tiara now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wand",
+        "term": "moon wand",
+        "meaning": "Scepter that purifies monsters",
+        "usage": "use the moon wand to heal her",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cat_t",
+        "term": "moon cat",
+        "meaning": "Talking cat advisor with a crescent mark",
+        "usage": "the moon cat knows the plan",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "princess_t",
+        "term": "princess",
+        "meaning": "Heir of the moon kingdom",
+        "usage": "we must find the princess",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dark_kingdom",
+        "term": "dark kingdom",
+        "meaning": "Villain realm ruled by an evil queen",
+        "usage": "the dark kingdom sent another general",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "communicator",
+        "term": "communicator",
+        "meaning": "Watch for calling other guardians",
+        "usage": "call everyone on the communicator",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "disguise_pen",
+        "term": "disguise pen",
+        "meaning": "Pen that changes one's appearance",
+        "usage": "use the disguise pen to sneak in",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "henshin",
+        "term": "transformation",
+        "meaning": "Change into guardian form",
+        "usage": "transformation, now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rose",
+        "term": "rose",
+        "meaning": "Calling card of a masked ally",
+        "usage": "a rose hit the floor, he's here",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "crystal_tokyo",
+        "term": "Crystal Tokyo",
+        "meaning": "Shining future city",
+        "usage": "Crystal Tokyo is our future",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Classic shoujo lines with big sparkling eyes.",
+    "shading": "Soft pastel colors.",
+    "lighting": "Pastel city days, starry nights and glowing transformations.",
+    "atmosphere": "Lively city neighborhoods with arcades, shrines and cafés.",
+    "palette": [
+      "moon pink",
+      "guardian blue",
+      "starlight silver",
+      "night purple"
+    ],
+    "composition": [
+      "team posing in a row",
+      "transformation in a ribbon spiral",
+      "guardian on a rooftop at night"
+    ],
+    "vfx_language": [
+      "sparkles",
+      "ribbons",
+      "planet symbols"
+    ],
+    "signature_shapes": [
+      "tiara",
+      "crescent moon",
+      "twin buns"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Each guardian glows her planet's color, brightest during attacks.",
+    "hero_power_colors": [
+      "pink",
+      "blue",
+      "red",
+      "green",
+      "orange"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "pastel",
+      "neon",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "neon",
+      "space",
+      "moon"
+    ],
+    "floors": [
+      "street",
+      "tile",
+      "wood",
+      "stone"
+    ],
+    "walls": [
+      "pink",
+      "white",
+      "purple",
+      "blue"
+    ],
+    "cast_style": "ring",
+    "power_style": "sparks",
+    "camera_bias": [
+      "low",
+      "wide",
+      "insert"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "girl with twin buns and long pigtails",
+      "short-haired genius with glasses",
+      "tall girl with a ponytail"
+    ],
+    "wardrobe": [
+      {
+        "id": "sailor_w",
+        "who": "Guardians",
+        "description": "Sailor-collar leotard, short skirt, bow and tiara",
+        "renderer_outfit": "striped",
+        "target_outfit": "hero_suit"
+      },
+      {
+        "id": "school_w",
+        "who": "Students",
+        "description": "Sailor school uniform with a big bow",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "shrine_w",
+        "who": "Shrine maidens",
+        "description": "Red and white shrine robes",
+        "renderer_outfit": "scarf",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "villain_w",
+        "who": "Generals",
+        "description": "Gray military uniform with cape",
+        "renderer_outfit": "varsity",
+        "target_outfit": "noble_coat"
+      }
+    ],
+    "hair_face": [
+      "twin bun pigtails",
+      "crescent mark on forehead",
+      "sparkling eyes"
+    ],
+    "gear": [
+      {
+        "id": "brooch_g",
+        "name": "brooch",
+        "looks_like": "a round brooch",
+        "sculpt_hint": "disk, gem"
+      },
+      {
+        "id": "wand_g",
+        "name": "moon wand",
+        "looks_like": "a scepter",
+        "sculpt_hint": "rod, crescent top"
+      },
+      {
+        "id": "tiara_g",
+        "name": "tiara",
+        "looks_like": "a thin crown",
+        "sculpt_hint": "arc, gem"
+      }
+    ],
+    "species_traits": [
+      "talking cats with crescent marks"
+    ],
+    "faction_marks": [
+      "planet symbols",
+      "dark kingdom crests"
+    ],
+    "oc_rules": [
+      "No twin-bun blonde girl who leads planet guardians.",
+      "No masked man throwing roses.",
+      "OC guardians use new stars or planets.",
+      "OC villains and kingdoms are invented."
+    ]
+  },
+  "world": {
+    "regions": [
+      "city neighborhood",
+      "ancient moon kingdom",
+      "villain realms"
+    ],
+    "institutions": [
+      "middle school",
+      "shrine",
+      "arcade"
+    ],
+    "factions": [
+      "guardians",
+      "dark kingdom",
+      "moon cats"
+    ],
+    "hierarchy": [
+      "queen",
+      "princess",
+      "guardians",
+      "citizens"
+    ],
+    "everyday_life": [
+      "Friends study for exams together at the shrine and end up eating cake.",
+      "A girl oversleeps and runs to school with toast in her mouth.",
+      "Kids play video games at the neighborhood arcade after class.",
+      "A girl dreams of becoming an idol and practices in her room.",
+      "Shoppers line up for new jewelry stores that open overnight.",
+      "A shrine maiden sweeps fallen leaves at dawn.",
+      "Friends gossip about cute boys at a café."
+    ],
+    "environments": [
+      {
+        "id": "street",
+        "name": "City Neighborhood",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "pink",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Bright neighborhood with shops, cafés and a park",
+        "architecture": "Shopfronts, signs, a crosswalk",
+        "lighting": "Sunny afternoon",
+        "key_objects": [
+          "shop",
+          "sign",
+          "bench"
+        ],
+        "landmark_hint": "a jewelry shop"
+      },
+      {
+        "id": "shrine",
+        "name": "Hill Shrine",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "trees",
+        "mood": "warm",
+        "visual_brief": "Hill shrine where the guardians meet",
+        "architecture": "Torii gate, stone stairs, a sacred fire room",
+        "lighting": "Golden evening light",
+        "key_objects": [
+          "torii",
+          "stairs",
+          "fire"
+        ],
+        "landmark_hint": "a torii gate"
+      },
+      {
+        "id": "arcade",
+        "name": "Game Arcade",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "purple",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Arcade hiding a secret guardian base",
+        "architecture": "Game machines, a hidden elevator",
+        "lighting": "Neon screens",
+        "key_objects": [
+          "machine",
+          "elevator",
+          "prize"
+        ],
+        "landmark_hint": "a game machine"
+      },
+      {
+        "id": "school",
+        "name": "Middle School",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Middle school classroom where the leader dozes",
+        "architecture": "Desks, chalkboard, windows",
+        "lighting": "Bright morning light",
+        "key_objects": [
+          "desk",
+          "board",
+          "window"
+        ],
+        "landmark_hint": "a chalkboard"
+      },
+      {
+        "id": "moon_palace",
+        "name": "Moon Palace Ruins",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "moon",
+        "mood": "cool",
+        "visual_brief": "Ruins of the ancient moon kingdom",
+        "architecture": "Broken pillars, crystal towers, Earth in the sky",
+        "lighting": "Pale silver light",
+        "key_objects": [
+          "pillar",
+          "crystal",
+          "Earth"
+        ],
+        "landmark_hint": "Earth in the sky"
+      },
+      {
+        "id": "rooftop",
+        "name": "Night Rooftop",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Rooftop where guardians strike poses at night",
+        "architecture": "Water tank, railing, antenna",
+        "lighting": "Moonlight and city neon",
+        "key_objects": [
+          "tank",
+          "rail",
+          "antenna"
+        ],
+        "landmark_hint": "a full moon"
+      },
+      {
+        "id": "dark_realm",
+        "name": "Dark Kingdom Hall",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "purple",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Villain throne room deep in a dark realm",
+        "architecture": "Throne, crystal ball, black pillars",
+        "lighting": "Purple crystal glow",
+        "key_objects": [
+          "throne",
+          "orb",
+          "pillar"
+        ],
+        "landmark_hint": "a crystal ball"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Sparkly, heartfelt magical girl adventure about friendship and destiny.",
+    "stakes": "Protecting the city, saving friends and fulfilling a past-life promise.",
+    "humor": "Clumsy leader, food fights and silly crushes.",
+    "pacing": "Monster-of-the-week fights building to big season finales.",
+    "themes": [
+      "friendship",
+      "love",
+      "destiny"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A clumsy girl becomes a guardian.",
+      "world_hook": "In this town, a talking cat picks the clumsiest girl in school."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Hiding a guardian identity.",
+      "world_hook": "In this town, nobody recognizes the guardians, not even their best friends."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "A rival guardian joins.",
+      "world_hook": "In this town, a new guardian appears who refuses to work with the team."
+    }
+  ],
+  "threats": [
+    {
+      "id": "monster",
+      "kind": "disguised monster",
+      "signature": "A monster disguised as a shopkeeper drains customers' energy.",
+      "beats_normal_powers_by": "Victims collapse before anyone notices.",
+      "counter_hint": "The moon guardian's purifying tiara."
+    },
+    {
+      "id": "general",
+      "kind": "dark general",
+      "signature": "A villain general leads a stronger monster each week.",
+      "beats_normal_powers_by": "Dark energy shields block normal attacks.",
+      "counter_hint": "Combined planet attacks."
+    },
+    {
+      "id": "possession",
+      "kind": "possessed friend",
+      "signature": "A classmate is possessed and turned against the team.",
+      "beats_normal_powers_by": "Guardians won't hurt a friend.",
+      "counter_hint": "Healing light instead of attacks."
+    },
+    {
+      "id": "queen",
+      "kind": "evil queen",
+      "signature": "A queen tries to steal the silver crystal.",
+      "beats_normal_powers_by": "She's stronger than all guardians combined.",
+      "counter_hint": "The crystal powered by friends' belief."
+    },
+    {
+      "id": "lost_item",
+      "kind": "lost transformation item",
+      "signature": "A guardian loses her brooch before a fight.",
+      "beats_normal_powers_by": "She can't transform.",
+      "counter_hint": "Friends fighting for time while she finds it."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Monsters are purified, not killed.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon attack names.",
+      "No fan service."
+    ],
+    "canon_characters": [
+      "Usagi Tsukino",
+      "Ami Mizuno",
+      "Rei Hino",
+      "Makoto Kino",
+      "Minako Aino",
+      "Tuxedo Mask",
+      "Mamoru Chiba",
+      "Chibiusa",
+      "Queen Beryl",
+      "Jadeite",
+      "Setsuna Meioh",
+      "Haruka Tenoh",
+      "Michiru Kaioh",
+      "Hotaru Tomoe",
+      "Usagi",
+      "Mamoru"
+    ],
+    "signature_moves": [
+      "Moon Tiara Action",
+      "Moon Healing Escalation",
+      "Mercury Bubbles Blast",
+      "Mars Fire Ignite",
+      "Sailor Moon",
+      "Silver Crystal"
+    ],
+    "signature_combos": [
+      "A twin-bun blonde girl and a talking black cat",
+      "A masked man who throws a rose"
+    ],
+    "famous_lines": [
+      "In the name of the moon"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later season villains.",
+    "content_limits": [
+      "No gore.",
+      "No fan service."
+    ]
   }
- ],
- "power_system": {
-  "name": "guardian transformations",
-  "system_kind": "supernatural",
-  "source": "Guardians protect everyday dreams",
-  "acquisition": "An original distant guardian awakens through a pledge.",
-  "visible_signature": "pink paper petals",
-  "categories": [
-   {
-    "id": "dream_keeper",
-    "name": "Dream keeper",
-    "description": "Protects a personal hope.",
-    "everyday_use": "Pin wishes to a board.",
-    "combat_use": "Return a forgotten wish.",
-    "visual": "pink paper petals",
-    "color": "pink"
-   },
-   {
-    "id": "star_reader",
-    "name": "Star reader",
-    "description": "Recognizes a pattern.",
-    "everyday_use": "Map the night sky.",
-    "combat_use": "Notice which star follows a person.",
-    "visual": "blue points connect",
-    "color": "blue"
-   },
-   {
-    "id": "charm_bearer",
-    "name": "Charm bearer",
-    "description": "Stores a promise.",
-    "everyday_use": "Tie festival ribbons.",
-    "combat_use": "Ask for an honest choice.",
-    "visual": "gold arc pulses",
-    "color": "gold"
-   },
-   {
-    "id": "night_watcher",
-    "name": "Night watcher",
-    "description": "Sees a hidden path.",
-    "everyday_use": "Guide friends home.",
-    "combat_use": "Follow the last lit window.",
-    "visual": "violet shadow curls",
-    "color": "violet"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "novice",
-    "label": "novice",
-    "meaning": "An original distant guardian awakens through a pledge.",
-    "order": 0
-   },
-   {
-    "id": "guardian",
-    "label": "guardian",
-    "meaning": "Transformation reveals a duty",
-    "order": 1
-   },
-   {
-    "id": "team_leader",
-    "label": "team leader",
-    "meaning": "A stolen dream belongs to its dreamer",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "A guardian has an individual motif",
-   "Transformation reveals a duty",
-   "A civilian identity matters",
-   "Friends can combine efforts"
-  ],
-  "combat_logic": [
-   "Brighter light cannot restore purpose.",
-   "The map no longer fits.",
-   "A forced vow fails.",
-   "Running repeats the loop."
-  ],
-  "naming_pattern": "Invent a short guardian transformations nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "A guardian has an individual motif.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Transformation reveals a duty.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "A civilian identity matters.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "Friends can combine efforts.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "A stolen dream belongs to its dreamer.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "A pledge cannot replace consent.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Protect ordinary life.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Keep the cosmic cast offscreen.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "guardian",
-    "term": "guardian",
-    "meaning": "awakened protector",
-    "usage": "guardian — awakened protector",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "transformation",
-    "term": "transformation",
-    "meaning": "change of role",
-    "usage": "transformation — change of role",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "crystal",
-    "term": "crystal",
-    "meaning": "focus of energy",
-    "usage": "crystal — focus of energy",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "charm",
-    "term": "charm",
-    "meaning": "personal token",
-    "usage": "charm — personal token",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "star",
-    "term": "star",
-    "meaning": "celestial link",
-    "usage": "star — celestial link",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "dream",
-    "term": "dream",
-    "meaning": "cherished hope",
-    "usage": "dream — cherished hope",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "aura",
-    "term": "aura",
-    "meaning": "visible presence",
-    "usage": "aura — visible presence",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "energy",
-    "term": "energy",
-    "meaning": "magical reserve",
-    "usage": "energy — magical reserve",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "mask",
-    "term": "mask",
-    "meaning": "hidden identity",
-    "usage": "mask — hidden identity",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "constellation",
-    "term": "constellation",
-    "meaning": "star pattern",
-    "usage": "constellation — star pattern",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "moonlight",
-    "term": "moonlight",
-    "meaning": "night cue",
-    "usage": "moonlight — night cue",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "pledge",
-    "term": "pledge",
-    "meaning": "promise of duty",
-    "usage": "pledge — promise of duty",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "dream_keeper",
-    "term": "Dream keeper",
-    "meaning": "Protects a personal hope.",
-    "usage": "Our dream keeper has a plan."
-   },
-   {
-    "id": "star_reader",
-    "term": "Star reader",
-    "meaning": "Recognizes a pattern.",
-    "usage": "Our star reader has a plan."
-   },
-   {
-    "id": "charm_bearer",
-    "term": "Charm bearer",
-    "meaning": "Stores a promise.",
-    "usage": "Our charm bearer has a plan."
-   },
-   {
-    "id": "night_watcher",
-    "term": "Night watcher",
-    "meaning": "Sees a hidden path.",
-    "usage": "Our night watcher has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against pearl dots",
-  "shading": "Two tones under the sign",
-  "lighting": "Sunset across the ribbon",
-  "atmosphere": "Pastel comedy opening into cosmic responsibility",
-  "palette": [
-   "pink",
-   "blue",
-   "gold",
-   "violet"
-  ],
-  "composition": [
-   "low past charm",
-   "overhead at School",
-   "tight on ribbon"
-  ],
-  "vfx_language": [
-   "pink paper petals",
-   "blue points connect",
-   "gold arc pulses",
-   "violet shadow curls"
-  ],
-  "signature_shapes": [
-   "star disk",
-   "folded silk",
-   "rolled map"
-  ]
- },
- "render_map": {
-  "mark_kind": "aura",
-  "mark_meaning": "Visible cue for guardians protect everyday dreams",
-  "hero_power_colors": [
-   "pink",
-   "blue",
-   "gold",
-   "violet"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "neon",
-   "warm",
-   "cool"
-  ],
-  "backdrops": [
-   "neon",
-   "houses",
-   "none",
-   "trees",
-   "space",
-   "plaza"
-  ],
-  "floors": [
-   "street",
-   "stone",
-   "wood",
-   "grass",
-   "carpet",
-   "concrete"
-  ],
-  "walls": [
-   "navy",
-   "brown",
-   "green",
-   "purple",
-   "gray",
-   "cream"
-  ],
-  "cast_style": "ring",
-  "power_style": "flare",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "pink cropped jacket with pearl dots trim",
-   "blue loose overshirt with pearl dots trim",
-   "gold rolled cuffs with pearl dots trim",
-   "violet layered vest with pearl dots trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "guardian",
-    "who": "guardian",
-    "description": "pink cropped jacket with pearl dots trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "student",
-    "who": "student",
-    "description": "blue loose overshirt with pearl dots trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "reader",
-    "who": "reader",
-    "description": "gold rolled cuffs with pearl dots trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "keeper",
-    "who": "keeper",
-    "description": "violet layered vest with pearl dots trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "charm",
-    "name": "charm",
-    "looks_like": "star disk",
-    "sculpt_hint": "Block the charm silhouette, split the star disk into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "ribbon",
-    "name": "ribbon",
-    "looks_like": "folded silk",
-    "sculpt_hint": "Block the ribbon silhouette, split the folded silk into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "chart",
-    "name": "chart",
-    "looks_like": "rolled map",
-    "sculpt_hint": "Block the chart silhouette, split the rolled map into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with pearl dots",
-   "short uneven fringe",
-   "an expressive brow beneath a gold band"
-  ],
-  "oc_rules": [
-   "Invent a local guardian outside the central cast.",
-   "Use pearl dots as an original motif.",
-   "Leave insignia blank.",
-   "Never combine twin buns with crescent cat."
-  ]
- },
- "world": {
-  "regions": [
-   "Tokyo",
-   "festival district",
-   "distant star"
-  ],
-  "institutions": [
-   "school",
-   "shrine",
-   "observatory"
-  ],
-  "factions": [
-   "civilians",
-   "guardians",
-   "dream thieves"
-  ],
-  "hierarchy": [
-   "novice",
-   "guardian",
-   "team leader"
-  ],
-  "everyday_life": [
-   "Pin wishes to a board.",
-   "Map the night sky.",
-   "Tie festival ribbons.",
-   "Guide friends home.",
-   "A guardian checks the charm before leaving Arcade.",
-   "A student checks the ribbon before leaving Shrine.",
-   "A reader checks the chart before leaving School."
-  ],
-  "environments": [
-   {
-    "id": "arcade",
-    "name": "Arcade",
-    "kind": "exterior",
-    "floor": "street",
-    "walls": "navy",
-    "backdrop": "neon",
-    "mood": "neon",
-    "visual_brief": "Arcade, sign framed by billboards with token in the foreground.",
-    "architecture": "Billboards along the street approach to the sign",
-    "lighting": "Reflections across the token",
-    "key_objects": [
-     "sign",
-     "token"
-    ],
-    "landmark_hint": "Oversize sign in silhouette above the token"
-   },
-   {
-    "id": "shrine",
-    "name": "Shrine",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "brown",
-    "backdrop": "houses",
-    "mood": "warm",
-    "visual_brief": "Shrine, bell framed by porticos with ribbon in the foreground.",
-    "architecture": "Porticos along the stone approach to the bell",
-    "lighting": "Sunset across the ribbon",
-    "key_objects": [
-     "bell",
-     "ribbon"
-    ],
-    "landmark_hint": "Oversize bell in silhouette above the ribbon"
-   },
-   {
-    "id": "school",
-    "name": "School",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "School, board framed by cubbies with bag in the foreground.",
-    "architecture": "Cubbies along the wood approach to the board",
-    "lighting": "Sidelights across the bag",
-    "key_objects": [
-     "board",
-     "bag"
-    ],
-    "landmark_hint": "Oversize board in silhouette above the bag"
-   },
-   {
-    "id": "garden",
-    "name": "Garden",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Garden, arch framed by canopies with flower in the foreground.",
-    "architecture": "Canopies along the grass approach to the arch",
-    "lighting": "Sunbeams across the flower",
-    "key_objects": [
-     "arch",
-     "flower"
-    ],
-    "landmark_hint": "Oversize arch in silhouette above the flower"
-   },
-   {
-    "id": "observatory",
-    "name": "Observatory",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Observatory, lens framed by curtains with chart in the foreground.",
-    "architecture": "Curtains along the carpet approach to the lens",
-    "lighting": "Spotlights across the chart",
-    "key_objects": [
-     "lens",
-     "chart"
-    ],
-    "landmark_hint": "Oversize lens in silhouette above the chart"
-   },
-   {
-    "id": "star_bridge",
-    "name": "Star bridge",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "purple",
-    "backdrop": "space",
-    "mood": "neon",
-    "visual_brief": "Star bridge, platform framed by platforms with gem in the foreground.",
-    "architecture": "Platforms along the concrete approach to the platform",
-    "lighting": "Starlight across the gem",
-    "key_objects": [
-     "platform",
-     "gem"
-    ],
-    "landmark_hint": "Oversize platform in silhouette above the gem"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Pastel comedy opening into cosmic responsibility",
-  "stakes": "A bakery sign fades.",
-  "humor": "Map the night sky.",
-  "pacing": "Pause at one star drifts. before the choice.",
-  "themes": [
-   "Guardians protect everyday dreams",
-   "novice,guardian,team leader",
-   "Broken promise"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Protects a personal hope. Return a forgotten wish.",
-   "world_hook": "In this town, every stolen dream makes a shop go dark."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Recognizes a pattern. Notice which star follows a person.",
-   "world_hook": "In this town, a guardian has an individual motif."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Stores a promise. Ask for an honest choice.",
-   "world_hook": "In this town, transformation reveals a duty."
-  }
- ],
- "threats": [
-  {
-   "id": "dream_leak",
-   "kind": "Dream leak",
-   "signature": "A bakery sign fades.",
-   "beats_normal_powers_by": "Brighter light cannot restore purpose.",
-   "counter_hint": "Return a forgotten wish."
-  },
-  {
-   "id": "false_constellation",
-   "kind": "False constellation",
-   "signature": "One star drifts.",
-   "beats_normal_powers_by": "The map no longer fits.",
-   "counter_hint": "Notice which star follows a person."
-  },
-  {
-   "id": "broken_promise",
-   "kind": "Broken promise",
-   "signature": "A ribbon unravels.",
-   "beats_normal_powers_by": "A forced vow fails.",
-   "counter_hint": "Ask for an honest choice."
-  },
-  {
-   "id": "shadow_maze",
-   "kind": "Shadow maze",
-   "signature": "Roads double back.",
-   "beats_normal_powers_by": "Running repeats the loop.",
-   "counter_hint": "Follow the last lit window."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "A guardian has an individual motif",
-   "Transformation reveals a duty",
-   "A civilian identity matters",
-   "Friends can combine efforts",
-   "A stolen dream belongs to its dreamer",
-   "A pledge cannot replace consent"
-  ],
-  "canon_characters": [
-   "Usagi",
-   "Tsukino",
-   "Ami",
-   "Rei",
-   "Makoto",
-   "Minako",
-   "Mamoru",
-   "Chibiusa",
-   "Haruka",
-   "Michiru",
-   "Setsuna",
-   "Hotaru",
-   "Luna",
-   "Artemis"
-  ],
-  "signature_moves": [
-   "Moon Prism Power",
-   "Moon Tiara Action",
-   "Silver Crystal",
-   "Cosmic Heart Compact",
-   "Crystal Tokyo",
-   "Tuxedo Mask"
-  ],
-  "signature_combos": [
-   "twin buns with crescent cat",
-   "masked rose bearer"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

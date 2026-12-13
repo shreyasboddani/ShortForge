@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -20,591 +20,707 @@
     }
   ],
   "power_system": {
-    "name": "Burnish flames, rescue mechs",
+    "name": "Burnish pyrokinesis, rescue mechs and ice-tech firefighting",
     "system_kind": "supernatural",
-    "source": "Burnish manifest fire",
-    "acquisition": "Choose an original Burnish gift or civic rescue support role.",
-    "visible_signature": "Pink facets float",
+    "source": "A sudden mutation lets some people burst into living flame; the fire comes from beings in another dimension who burn through human emotion.",
+    "acquisition": "Burnish powers appear without warning, often under stress, and cannot be removed; firefighters train with freezing gear and rescue mechs.",
+    "awakening_age": null,
+    "visible_signature": "Burnish flames glow neon pink and green in sharp geometric shapes; firefighters' freeze shots leave blue crystal trails.",
     "categories": [
       {
-        "id": "expression",
-        "name": "Expression",
-        "description": "Expression in Flower terraces — Draw a glowing flower",
-        "everyday_use": "Draw a glowing flower",
-        "combat_use": "Repeat the flower shape",
-        "visual": "Pink facets float",
-        "color": "pink"
+        "id": "flame_armor",
+        "name": "Flame armor",
+        "description": "A Burnish who wraps their body in hard, triangular armor made of living fire.",
+        "everyday_use": "A Burnish cook keeps a wok blazing with a fingertip at a hidden refugee camp.",
+        "combat_use": "Charging through walls and riding flame motorcycles shaped from fire.",
+        "visual": "Neon pink plates of fire locking over the body like crystal.",
+        "color": "pink",
+        "counters": [
+          "freeze"
+        ]
       },
       {
-        "id": "painting",
-        "name": "Painting",
-        "description": "Painting in Color avenue — Color a mural",
-        "everyday_use": "Color a mural",
-        "combat_use": "Show the original sketch",
-        "visual": "Teal squares align",
-        "color": "cyan"
+        "id": "flame_construct",
+        "name": "Flame constructs",
+        "description": "A Burnish who shapes fire into weapons, vehicles and giant mechs.",
+        "everyday_use": "A kid in the camp makes a glowing fire kite to cheer up the little ones.",
+        "combat_use": "Fire swords, fire bikes and towering fire robots.",
+        "visual": "Geometric shapes of green and pink flame snapping together.",
+        "color": "green",
+        "counters": [
+          "rescue_mech"
+        ]
       },
       {
-        "id": "dispatch",
-        "name": "Dispatch",
-        "description": "Dispatch in Festival desk — Count festival guests",
-        "everyday_use": "Count festival guests",
-        "combat_use": "Read the thank you card",
-        "visual": "Numbers stack",
-        "color": "yellow"
+        "id": "freeze",
+        "name": "Freeze-gun firefighter",
+        "description": "A firefighter armed with cryo cannons that turn Burnish flames to ice.",
+        "everyday_use": "A rookie hoses down a burning food truck in seconds and gets free noodles.",
+        "combat_use": "Freezing flame armor solid and pinning Burnish in place.",
+        "visual": "Blue crystal blasts spreading frost over pink flame.",
+        "color": "cyan",
+        "counters": [
+          "flame_armor"
+        ]
       },
       {
-        "id": "comfort",
-        "name": "Comfort",
-        "description": "Comfort in Visitor lobby — Help a lost visitor",
-        "everyday_use": "Help a lost visitor",
-        "combat_use": "Bring the music outside",
-        "visual": "Hands open",
-        "color": "white"
+        "id": "rescue_mech",
+        "name": "Rescue mech pilot",
+        "description": "A firefighter who drives a heavy rescue suit built to lift rubble and carry people.",
+        "everyday_use": "A burly firefighter lifts a fallen beam off a trapped grandma during a city fire.",
+        "combat_use": "Smashing flame constructs and shielding civilians with steel.",
+        "visual": "Chunky red mech with flashing lights and hydraulic arms.",
+        "color": "red",
+        "counters": [
+          "flame_construct"
+        ]
+      },
+      {
+        "id": "firebrand",
+        "name": "Hot-blooded firefighter",
+        "description": "A reckless firefighter who wins by guts, spectacle and pure stubborn heat.",
+        "everyday_use": "A firefighter poses for kids after every rescue and insists on doing his own stunts.",
+        "combat_use": "Insane charges straight through flames to rescue someone.",
+        "visual": "Flaming bandana, blazing grin, sparks flying off boots.",
+        "color": "orange",
+        "counters": [
+          "flame_construct"
+        ]
+      },
+      {
+        "id": "engineer",
+        "name": "Cryo engineer",
+        "description": "Inventor who designs freezing tech, mech parts and rescue gear.",
+        "everyday_use": "A shy mechanic fixes the station's broken coffee machine with leftover cryo parts.",
+        "combat_use": "Building new freeze weapons and patching mechs mid-battle.",
+        "visual": "Holographic blueprints and blue frost on welding sparks.",
+        "color": "blue",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the expression scene. Story duty only, not a canon power level."
+        "id": "rookie",
+        "label": "Rookie firefighter",
+        "meaning": "New to the rescue squad.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the painting scene. Story duty only, not a canon power level."
+        "id": "burner",
+        "label": "Burnish",
+        "meaning": "Someone whose fire just woke up.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the dispatch scene. Story duty only, not a canon power level."
+        "id": "veteran",
+        "label": "Squad veteran",
+        "meaning": "Trusted firefighter or Burnish fighter.",
+        "order": 2
+      },
+      {
+        "id": "leader",
+        "label": "Leader",
+        "meaning": "Commands a squad or a Burnish band.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "The crowd misreads emotion",
-      "A symbol gets blamed",
-      "A family left early",
-      "Neighbors are frightened"
+      "A Burnish who can't burn feels the fire boiling inside them like a fever.",
+      "Freeze weapons run out of cryo charge after a few heavy blasts.",
+      "Rescue mechs are slow and clumsy in tight burning buildings.",
+      "Burnish powers frighten neighbors, and exposure means arrest."
     ],
     "combat_logic": [
-      "Repeat the flower shape",
-      "Show the original sketch",
-      "Read the thank you card",
-      "Bring the music outside"
+      "Ice beats flame armor, but only if the firefighter can get close enough.",
+      "Burnish flames grow with emotion, so calming someone shrinks the fire.",
+      "Rescue comes first; a squad that forgets civilians has already lost.",
+      "A huge fire construct falls when its center is frozen."
     ],
-    "naming_pattern": "Use a plain nickname based on pink facets float. No named canon ability.",
+    "naming_pattern": "Squads are named '<Color> <Animal> Rescue'; Burnish bands use fiery words like 'Ember <Noun>'. Never canon names.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "Burnish manifest fire."
+        "id": "burnish_born",
+        "text": "Burnish powers wake up suddenly in ordinary people and cannot be removed or given away.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "Burnish are people."
+        "id": "must_burn",
+        "text": "A Burnish who never lets their fire out suffers pain, as if the flame wants to burn.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "Not all Burnish belong to Mad Burnish."
+        "id": "emotion",
+        "text": "Burnish flames grow hotter and bigger with strong emotions, especially anger and fear.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "Burning Rescue responds to emergencies."
+        "id": "freeze_works",
+        "text": "Cryo weapons can freeze Burnish flames solid, which is why rescue squads carry them.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Promepolis has a city administration."
+        "id": "rescue_first",
+        "text": "Firefighters swear to save everyone in a fire, Burnish or not, before fighting anyone.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "The Great World Blaze predates the story."
+        "id": "arrest",
+        "text": "The city government arrests Burnish and keeps them in secret facilities.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Prejudice affects ordinary residents."
+        "id": "shapes",
+        "text": "Burnish fire takes sharp geometric shapes like triangles and crystals, never soft blobs.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "A civilian cannot gain Burnish powers by imitation."
+        "id": "mechs",
+        "text": "Rescue mechs are built for lifting and shielding, not for long fights.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "Flame shapes are highly stylized."
+        "id": "no_magic",
+        "text": "There are no other spells or magic; only Burnish fire and human technology.",
+        "kind": "hard"
+      },
+      {
+        "id": "style",
+        "text": "Big moments come with loud names, poses and posing heroes, which everyone tolerates.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
         "id": "burnish",
         "term": "Burnish",
-        "meaning": "a person with flame powers",
-        "usage": "Burnish? That's a person with flame powers.",
+        "meaning": "Person who mutated and can create fire",
+        "usage": "she's a Burnish, but she saved me",
         "canon_proper_noun": false
       },
       {
-        "id": "promepolis",
-        "term": "Promepolis",
-        "meaning": "a major city",
-        "usage": "Promepolis? That's a major city.",
-        "canon_proper_noun": true
+        "id": "rescue",
+        "term": "rescue squad",
+        "meaning": "Firefighter team that fights Burnish fires",
+        "usage": "the rescue squad is rolling out",
+        "canon_proper_noun": false
       },
       {
-        "id": "burning_rescue",
-        "term": "Burning Rescue",
-        "meaning": "a response team",
-        "usage": "Burning Rescue? That's a response team.",
-        "canon_proper_noun": true
+        "id": "cryo",
+        "term": "freeze cannon",
+        "meaning": "Weapon that turns flames to ice",
+        "usage": "freeze cannon charged and ready",
+        "canon_proper_noun": false
       },
       {
-        "id": "mad_burnish",
-        "term": "Mad Burnish",
-        "meaning": "a particular group",
-        "usage": "Mad Burnish? That's a particular group.",
-        "canon_proper_noun": true
+        "id": "flare",
+        "term": "flare-up",
+        "meaning": "Sudden Burnish fire breaking out in the city",
+        "usage": "another flare-up downtown",
+        "canon_proper_noun": false
       },
       {
-        "id": "fdpp",
-        "term": "FDPP",
-        "meaning": "a rescue institution",
-        "usage": "FDPP? That's a rescue institution.",
-        "canon_proper_noun": true
+        "id": "construct",
+        "term": "flame construct",
+        "meaning": "Weapon or vehicle shaped from Burnish fire",
+        "usage": "he made a fire bike out of nothing",
+        "canon_proper_noun": false
       },
       {
-        "id": "great_world_blaze",
-        "term": "Great World Blaze",
-        "meaning": "a historical catastrophe",
-        "usage": "Great World Blaze? That's a historical catastrophe.",
+        "id": "suit",
+        "term": "rescue mech",
+        "meaning": "Heavy suit for lifting rubble and saving people",
+        "usage": "get in the rescue mech now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "camp",
+        "term": "hideout camp",
+        "meaning": "Secret place where Burnish refugees live",
+        "usage": "the hideout camp is in the mountains",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "facility",
+        "term": "detention lab",
+        "meaning": "Secret prison where Burnish are held",
+        "usage": "they took her to the detention lab",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "combustion",
+        "term": "combustion",
+        "meaning": "The moment someone's fire first wakes up",
+        "usage": "his first combustion burned the kitchen",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fire_soul",
+        "term": "firefighting soul",
+        "meaning": "Hero's burning will to save everyone",
+        "usage": "my firefighting soul won't let me quit",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ice_trail",
+        "term": "frost trail",
+        "meaning": "Crystal trail left by freeze blasts",
+        "usage": "follow the frost trail to the fire",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "station",
+        "term": "fire station",
+        "meaning": "Squad base where firefighters live",
+        "usage": "back to the fire station for dinner",
         "canon_proper_noun": false
       },
       {
         "id": "governor",
         "term": "governor",
-        "meaning": "a city leader",
-        "usage": "governor? That's a city leader.",
+        "meaning": "Leader of the city and its policies",
+        "usage": "the governor praised the squad on TV",
         "canon_proper_noun": false
       },
       {
-        "id": "rescue",
-        "term": "rescue",
-        "meaning": "a public service",
-        "usage": "rescue? That's a public service.",
+        "id": "alarm",
+        "term": "alarm call",
+        "meaning": "Emergency call sending the squad out",
+        "usage": "alarm call, everybody suit up",
         "canon_proper_noun": false
       },
       {
-        "id": "flame",
-        "term": "flame",
-        "meaning": "a visible power",
-        "usage": "flame? That's a visible power.",
+        "id": "ember",
+        "term": "ember",
+        "meaning": "Small Burnish flame kept quietly alive",
+        "usage": "she keeps an ember in her palm",
         "canon_proper_noun": false
       },
       {
-        "id": "mech",
-        "term": "mech",
-        "meaning": "a large machine",
-        "usage": "mech? That's a large machine.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "freeze_force",
-        "term": "Freeze Force",
-        "meaning": "a special unit",
-        "usage": "Freeze Force? That's a special unit.",
+        "id": "promare_t",
+        "term": "Promare",
+        "meaning": "Beings from another dimension behind the fire",
+        "usage": "the Promare want to burn",
         "canon_proper_noun": true
-      },
-      {
-        "id": "district",
-        "term": "district",
-        "meaning": "a city section",
-        "usage": "district? That's a city section.",
-        "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "razor polygons",
-    "shading": "Split values with pink in the shadow",
-    "lighting": "leaf dapple against city shine",
-    "atmosphere": "Pop geometry and stubborn solidarity",
+    "linework": "Bold, angular shapes and sharp geometric silhouettes.",
+    "shading": "Flat neon colors with almost no gradients.",
+    "lighting": "Pink and green flames against blue ice and black night.",
+    "atmosphere": "Futuristic city with sudden geometric fires blazing across it.",
     "palette": [
-      "pink",
-      "cyan",
-      "yellow",
-      "white"
+      "burnish pink",
+      "flame green",
+      "freeze blue",
+      "station red"
     ],
     "composition": [
-      "Open wide on Flower terraces",
-      "Isolate guest stack",
-      "Close on Prism crossing"
+      "firefighter silhouette against a fire wall",
+      "freeze blast meeting flame",
+      "mech lifting rubble with a kid underneath"
     ],
     "vfx_language": [
-      "Pink facets float",
-      "Teal squares align",
-      "Numbers stack",
-      "Hands open"
+      "triangular flame shards",
+      "crystal frost bursts",
+      "speed lines"
     ],
     "signature_shapes": [
-      "razor polygons",
-      "triangles",
-      "tilted blocks"
+      "triangle flames",
+      "rescue mech",
+      "fire bike"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Visible cue for Expression. A stylized effect.",
+    "mark_meaning": "Burnish glow pink or green with their fire; firefighters glow blue when charged with freeze tech.",
     "hero_power_colors": [
       "pink",
+      "green",
       "cyan",
-      "yellow",
-      "white"
+      "red",
+      "orange"
     ],
     "crowd_color": "white",
-    "threat_color": "red",
-    "cast_style": "ring",
-    "power_style": "flare",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
-    ],
-    "floors": [
-      "grass",
-      "street",
-      "carpet",
-      "tile",
-      "wood",
-      "stone"
-    ],
-    "walls": [
-      "green",
-      "gray",
-      "teal",
-      "purple",
-      "black"
-    ],
+    "threat_color": "violet",
     "moods": [
-      "pastel",
-      "gloomy",
-      "cool",
-      "neon"
+      "neon",
+      "warm",
+      "cool"
     ],
     "backdrops": [
-      "trees",
       "city",
-      "plaza",
-      "neon"
+      "neon",
+      "mountains",
+      "ruins"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "snow",
+      "tile"
+    ],
+    "walls": [
+      "red",
+      "pink",
+      "blue",
+      "black"
+    ],
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "follow"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "razor polygons silhouette",
-      "triangles silhouette",
-      "tilted blocks silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "spiky-haired firefighter in a rescue suit",
+      "slim Burnish leader in flame armor",
+      "big firefighter in a rescue mech"
     ],
     "wardrobe": [
       {
-        "id": "expression",
-        "who": "Expression specialist",
-        "description": "pink satchel with razor polygons on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "rescue_w",
+        "who": "Firefighters",
+        "description": "Bulky red rescue suit with reflective stripes and helmet",
+        "renderer_outfit": "varsity",
+        "target_outfit": "hero_suit"
       },
       {
-        "id": "painting",
-        "who": "Painting specialist",
-        "description": "cyan varsity with triangles on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "burnish_w",
+        "who": "Burnish",
+        "description": "Ragged dark clothes ready to be covered in flame armor",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
       },
       {
-        "id": "dispatch",
-        "who": "Dispatch specialist",
-        "description": "yellow overalls with tilted blocks on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "city",
+        "who": "Citizens",
+        "description": "Bright casual city clothes and jackets",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
       },
       {
-        "id": "comfort",
-        "who": "Comfort specialist",
-        "description": "white scarf with razor polygons on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "official",
+        "who": "Officials",
+        "description": "Crisp white suits with gold trim and capes",
+        "renderer_outfit": "satchel",
+        "target_outfit": "noble_coat"
       }
+    ],
+    "hair_face": [
+      "spiky blue hair",
+      "glowing eyes",
+      "soot-streaked cheeks"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "flower terraces pass",
-        "looks_like": "pink pass bearing a sketch of prism planter",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "cannon",
+        "name": "freeze cannon",
+        "looks_like": "a bulky blue cannon",
+        "sculpt_hint": "thick cylinder, tank on back"
       },
       {
-        "id": "parcel",
-        "name": "color avenue parcel",
-        "looks_like": "cyan parcel bearing a sketch of mural scaffold",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "helmet",
+        "name": "rescue helmet",
+        "looks_like": "a red helmet",
+        "sculpt_hint": "dome, visor"
       },
       {
-        "id": "journal",
-        "name": "festival desk journal",
-        "looks_like": "yellow journal bearing a sketch of guest stack",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "axe",
+        "name": "fire axe",
+        "looks_like": "a big axe",
+        "sculpt_hint": "long handle, wedge head"
       }
     ],
+    "species_traits": [
+      "Burnish can turn their skin to fire"
+    ],
+    "faction_marks": [
+      "squad emblems",
+      "Burnish flame tattoos"
+    ],
     "oc_rules": [
-      "No blue haired rescuer and fire leader duo",
-      "Create a worker from Promepolis",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No spiky blue-haired firefighter who poses before rescues.",
+      "No slim green-haired Burnish leader with a fire bike.",
+      "OC squads and Burnish bands are invented.",
+      "OC mechs and freeze weapons get new names."
     ]
   },
   "world": {
     "regions": [
-      "Promepolis",
-      "industrial district",
-      "outer settlement"
+      "futuristic city",
+      "mountain hideouts",
+      "frozen outskirts"
     ],
     "institutions": [
-      "FDPP",
-      "Burning Rescue",
-      "city administration"
+      "rescue squads",
+      "city government",
+      "detention labs"
     ],
     "factions": [
-      "Burnish",
-      "residents",
-      "rescue crews"
+      "firefighters",
+      "Burnish refugees",
+      "Burnish raiders"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "governor",
+      "squad captains",
+      "firefighters",
+      "citizens"
     ],
     "everyday_life": [
-      "Draw a glowing flower",
-      "Color a mural",
-      "Count festival guests",
-      "Help a lost visitor",
-      "Inventory geometric stage",
-      "Sketch reflection panel",
-      "Run errands between Flower terraces and Color avenue"
+      "Firefighters cook giant pots of curry at the station between calls.",
+      "Citizens watch rescue squads on giant screens like sports stars.",
+      "A Burnish family hides their kid's fire under winter coats.",
+      "Kids play firefighter with toy freeze cannons in the park.",
+      "Refugees share stew around a campfire they made with their hands.",
+      "A mechanic tunes rescue mechs late into the night.",
+      "Alarm calls echo through the city several times a day."
     ],
     "environments": [
       {
-        "id": "flower_terraces",
-        "name": "Flower terraces",
-        "kind": "exterior",
-        "floor": "grass",
-        "walls": "green",
-        "backdrop": "trees",
-        "mood": "pastel",
-        "visual_brief": "Flower terraces — prism planter against garden terraces, pink accents.",
-        "architecture": "garden terraces",
-        "lighting": "leaf dapple",
+        "id": "station",
+        "name": "Fire Station",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Busy fire station where the squad eats and suits up",
+        "architecture": "Garage bays, a long table, lockers",
+        "lighting": "Warm overhead lights",
         "key_objects": [
-          "prism planter",
-          "garden bench"
+          "locker",
+          "table",
+          "truck"
         ],
-        "landmark_hint": "prism planter framed by garden terraces"
+        "landmark_hint": "a red truck"
       },
       {
-        "id": "color_avenue",
-        "name": "Color avenue",
+        "id": "city",
+        "name": "Burning City Block",
         "kind": "exterior",
         "floor": "street",
-        "walls": "gray",
+        "walls": "pink",
         "backdrop": "city",
-        "mood": "gloomy",
-        "visual_brief": "Color avenue — mural scaffold against tower blocks, cyan accents.",
-        "architecture": "tower blocks",
-        "lighting": "wet reflections",
+        "mood": "neon",
+        "visual_brief": "City block engulfed in geometric pink flames",
+        "architecture": "Glass towers, overpasses, billboards",
+        "lighting": "Neon fire glow against the night",
         "key_objects": [
-          "mural scaffold",
-          "road sign"
+          "car",
+          "sign",
+          "hydrant"
         ],
-        "landmark_hint": "mural scaffold framed by tower blocks"
+        "landmark_hint": "a burning tower"
       },
       {
-        "id": "festival_desk",
-        "name": "Festival desk",
-        "kind": "interior",
-        "floor": "carpet",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "cool",
-        "visual_brief": "Festival desk — guest stack against straight office grids, yellow accents.",
-        "architecture": "straight office grids",
-        "lighting": "flat panels",
+        "id": "camp",
+        "name": "Hideout Camp",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "green",
+        "backdrop": "mountains",
+        "mood": "warm",
+        "visual_brief": "Hidden mountain camp where Burnish refugees live",
+        "architecture": "Tents, caves, a central fire",
+        "lighting": "Green campfire glow",
         "key_objects": [
-          "guest stack",
-          "swivel chair"
+          "tent",
+          "fire",
+          "pot"
         ],
-        "landmark_hint": "guest stack framed by straight office grids"
+        "landmark_hint": "a campfire"
       },
       {
-        "id": "visitor_lobby",
-        "name": "Visitor lobby",
+        "id": "lab",
+        "name": "Detention Lab",
         "kind": "interior",
         "floor": "tile",
-        "walls": "teal",
-        "backdrop": "plaza",
-        "mood": "pastel",
-        "visual_brief": "Visitor lobby — faceted chair against slim beams, white accents.",
-        "architecture": "slim beams",
-        "lighting": "opal glow",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Sterile prison where Burnish are held and studied",
+        "architecture": "Glass cells, cryo tanks, catwalks",
+        "lighting": "Cold blue light",
         "key_objects": [
-          "faceted chair",
-          "perforated bench"
+          "cell",
+          "tank",
+          "console"
         ],
-        "landmark_hint": "faceted chair framed by slim beams"
+        "landmark_hint": "a cryo tank"
       },
       {
-        "id": "outdoor_festival",
-        "name": "Outdoor festival",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "purple",
-        "backdrop": "neon",
-        "mood": "neon",
-        "visual_brief": "Outdoor festival — geometric stage against stepped seating, pink accents.",
-        "architecture": "stepped seating",
-        "lighting": "colored spots",
-        "key_objects": [
-          "geometric stage",
-          "platform"
-        ],
-        "landmark_hint": "geometric stage framed by stepped seating"
-      },
-      {
-        "id": "prism_crossing",
-        "name": "Prism crossing",
+        "id": "frozen",
+        "name": "Frozen Lake",
         "kind": "exterior",
-        "floor": "stone",
-        "walls": "black",
-        "backdrop": "city",
-        "mood": "neon",
-        "visual_brief": "Prism crossing — reflection panel against sweeping elevated curve, cyan accents.",
-        "architecture": "sweeping elevated curve",
-        "lighting": "city shine",
+        "floor": "snow",
+        "walls": "blue",
+        "backdrop": "mountains",
+        "mood": "cool",
+        "visual_brief": "Frozen lake outside the city where battles end in ice",
+        "architecture": "Ice sheets, snowy pines, cliffs",
+        "lighting": "Pale blue winter light",
         "key_objects": [
-          "reflection panel",
-          "painted railing"
+          "ice",
+          "pine",
+          "rock"
         ],
-        "landmark_hint": "reflection panel framed by sweeping elevated curve"
+        "landmark_hint": "a frozen pine"
+      },
+      {
+        "id": "tower",
+        "name": "Government Tower",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Gleaming tower office overlooking the city",
+        "architecture": "Glass walls, long desk, statues",
+        "lighting": "Bright daylight through glass",
+        "key_objects": [
+          "desk",
+          "statue",
+          "window"
+        ],
+        "landmark_hint": "a statue"
+      },
+      {
+        "id": "diner",
+        "name": "Pizza Diner",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "yellow",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Pizza diner where squads celebrate after rescues",
+        "architecture": "Booths, counter, a big oven",
+        "lighting": "Warm neon signs",
+        "key_objects": [
+          "booth",
+          "oven",
+          "pizza"
+        ],
+        "landmark_hint": "a pizza oven"
       }
     ]
   },
   "tone": {
-    "vibe": "Pop geometry and stubborn solidarity",
-    "stakes": "A harmless resident fears rejection",
-    "humor": "A harmless mix-up involving mural scaffold",
-    "pacing": "Quick demonstrations, a held reaction at Outdoor festival, then quiet proof.",
+    "vibe": "Loud, colorful action spectacle where firefighters and fire people clash and learn the truth.",
+    "stakes": "A city's safety, the lives of Burnish refugees and who the real villain is.",
+    "humor": "Over-the-top hero poses, shouting matches and squad teasing.",
+    "pacing": "Explosive fights from the first minute, getting bigger every scene.",
     "themes": [
-      "duty",
-      "trust",
-      "Expression"
+      "prejudice and fear",
+      "saving everyone",
+      "burning passion"
     ]
   },
   "story_shapes": [
     {
       "id": "protector_secret",
-      "fit": "A harmless resident fears rejection",
-      "world_hook": "In our city, my feelings come out in triangles of fire."
+      "fit": "A firefighter hides a Burnish friend.",
+      "world_hook": "In this city, firefighters put out people who burst into flame."
     },
     {
       "id": "rival_to_ally",
-      "fit": "Show the original sketch",
-      "world_hook": "In our city, rival artists share a single wall."
+      "fit": "Firefighter and Burnish leader team up.",
+      "world_hook": "In this city, the people setting fires might be the ones who need saving."
     },
     {
-      "id": "mentor_debt",
-      "fit": "Bring the music outside",
-      "world_hook": "At our festival, a painter teaches me about fire."
+      "id": "forbidden_power",
+      "fit": "A rookie wakes up as a Burnish.",
+      "world_hook": "In this city, anyone can catch fire from the inside without warning."
     }
   ],
   "threats": [
     {
-      "id": "fear_flare",
-      "kind": "Fear flare",
-      "signature": "Fear flare at Festival desk — guest stack in foreground.",
-      "beats_normal_powers_by": "The crowd misreads emotion",
-      "counter_hint": "Repeat the flower shape"
+      "id": "raiders",
+      "kind": "Burnish raiders",
+      "signature": "A band of Burnish sets a district ablaze to free prisoners.",
+      "beats_normal_powers_by": "Normal hoses evaporate before reaching the flames.",
+      "counter_hint": "Freeze cannons and a rescue-first plan to clear civilians."
     },
     {
-      "id": "ruined_mural",
-      "kind": "Ruined mural",
-      "signature": "Ruined mural at Visitor lobby — faceted chair in foreground.",
-      "beats_normal_powers_by": "A symbol gets blamed",
-      "counter_hint": "Show the original sketch"
+      "id": "giant_construct",
+      "kind": "giant fire robot",
+      "signature": "A Burnish builds a towering fire robot that stomps through the city.",
+      "beats_normal_powers_by": "It's bigger than any rescue mech and keeps rebuilding.",
+      "counter_hint": "Freezing its core from inside."
     },
     {
-      "id": "missing_guest",
-      "kind": "Missing guest",
-      "signature": "Missing guest at Outdoor festival — geometric stage in foreground.",
-      "beats_normal_powers_by": "A family left early",
-      "counter_hint": "Read the thank you card"
+      "id": "labs",
+      "kind": "detention lab director",
+      "signature": "An official experiments on captured Burnish behind closed doors.",
+      "beats_normal_powers_by": "He has the law, the media and the army.",
+      "counter_hint": "Exposing the truth on a live broadcast."
     },
     {
-      "id": "empty_festival",
-      "kind": "Empty festival",
-      "signature": "Empty festival at Prism crossing — reflection panel in foreground.",
-      "beats_normal_powers_by": "Neighbors are frightened",
-      "counter_hint": "Bring the music outside"
+      "id": "meltdown",
+      "kind": "emotional flare",
+      "signature": "A frightened Burnish kid loses control and the fire grows with their fear.",
+      "beats_normal_powers_by": "Fighting makes them more scared and the fire bigger.",
+      "counter_hint": "A calm voice and an outstretched hand."
+    },
+    {
+      "id": "overheat",
+      "kind": "freeze tech failure",
+      "signature": "Cryo cannons run dry in the middle of a firestorm.",
+      "beats_normal_powers_by": "The squad's only weapon is gone.",
+      "counter_hint": "A cryo engineer improvising with old parts."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Burnish manifest fire",
-      "Burnish are people",
-      "Not all Burnish belong to Mad Burnish",
-      "Burning Rescue responds to emergencies",
-      "Promepolis has a city administration",
-      "No blue haired rescuer and fire leader duo"
+      "Burnish fire has costs.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon mech names.",
+      "No real politicians."
     ],
     "canon_characters": [
       "Galo Thymos",
-      "Galo",
       "Lio Fotia",
-      "Lio",
       "Kray Foresight",
-      "Kray",
       "Aina Ardebit",
-      "Aina",
-      "Lucia Fex",
+      "Varys Truss",
       "Remi Puguna",
+      "Lucia Fex",
       "Ignis Ex",
-      "Luce",
-      "Heris Ardebit",
+      "Gueira",
       "Meis",
-      "Guiera",
-      "Vulcan"
+      "Vinny",
+      "Heris Ardebit",
+      "Biar Colossus",
+      "Deus Prometh",
+      "Galo",
+      "Lio"
     ],
     "signature_moves": [
-      "Matoi Tech",
-      "Lio de Galon",
-      "Galo de Lion",
-      "Deus X Machina",
-      "Promare Engine",
-      "Rescue Gear Matoi"
+      "Burning Rescue",
+      "Mad Burnish",
+      "Galo-Deon",
+      "Lio-Deon",
+      "Matoi-Tech",
+      "Burnish Flare"
     ],
     "signature_combos": [
-      "No blue haired rescuer and fire leader duo",
-      "Do not combine Matoi Tech with Lio de Galon"
+      "A spiky blue-haired firefighter and a slim green-haired Burnish leader",
+      "A firefighter who names every move out loud"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "Firefighting soul"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the governor reveal.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore.",
+      "No real politicians."
     ]
   }
 }

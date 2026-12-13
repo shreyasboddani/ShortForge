@@ -182,10 +182,10 @@
       "magical_girl"
     ],
     "system_kind": "supernatural",
-    "system_name": "Clow cards",
+    "system_name": "Living magic cards, sealing wands and a guardian beast",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "27271a7b3c6b50ce351b8a7233b2d0e4e6dc986f1ea73328186934f184a64eba"
+    "depth_score": 90,
+    "file_sha": "5bd76383f138d1a69e98dc06bc261a16b28ffd390b0db360ef4d10346bc6b5bb"
   },
   {
     "id": "classroom_elite",
@@ -430,10 +430,10 @@
       "slice_fantasy"
     ],
     "system_kind": "supernatural",
-    "system_name": "mana, mage exams, Zoltraak-era magic",
+    "system_name": "Studied spellcraft, mana concealment and the long memory of elves",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "1762aa95204de45c63bb3addf495716b6c6193894a5335e71d77f8986a5517be"
+    "depth_score": 90,
+    "file_sha": "f1bfb9270077faf86f13f1d8c314d65aa3e48f71f9c1943d3bf29a2870a0f417"
   },
   {
     "id": "future_diary",
@@ -765,7 +765,7 @@
     "system_name": "Devil Fruits and Haki",
     "status": "draft",
     "depth_score": 89,
-    "file_sha": "14b4d7128cd371df9ec5b90f7eed2b2aadc9ac20519899be4dc4177b16cf893d"
+    "file_sha": "606ab556eb2b964070abc30dcfdb9e176bf18b2c2ec3976e58e44c28e26e8aab"
   },
   {
     "id": "one_punch_man",
@@ -781,7 +781,7 @@
     "system_name": "Professional heroes vs monsters (Hero Association ranks)",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "4f2ceff887ed4214f442c737281fb64e7b1988edbeea50434c3b9d77d9d9cd4a"
+    "file_sha": "9515827c0e865fc135b2705408f5091ea52beb6fc5324d8ce38f9987ce9416b4"
   },
   {
     "id": "pokemon",
@@ -793,10 +793,10 @@
       "creature"
     ],
     "system_kind": "supernatural",
-    "system_name": "Pokemon types, trainers, gyms",
+    "system_name": "Elemental creature partners, type matchups and trainer bonds",
     "status": "draft",
-    "depth_score": 79,
-    "file_sha": "b68218e9ba28c23b3f23613ffe8003e64e01c383bb1f2941af2c7a35314827fb"
+    "depth_score": 90,
+    "file_sha": "83a1e4ab7ffc9a153134c51f6f420250d3427fbed0e2c75ba547922d96040387"
   },
   {
     "id": "promare",
@@ -808,10 +808,10 @@
       "scifi_mecha"
     ],
     "system_kind": "supernatural",
-    "system_name": "Burnish flames, rescue mechs",
+    "system_name": "Burnish pyrokinesis, rescue mechs and ice-tech firefighting",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "3133adfa991522fa042fe26644d35d30e0e2f9de56262dda2c60c57e9e93e944"
+    "depth_score": 90,
+    "file_sha": "441de37871b97d4e0b994a5fb5514ba9bd5752dac51525561d302d9123bd9b92"
   },
   {
     "id": "psycho_pass",
@@ -824,10 +824,10 @@
       "psychological"
     ],
     "system_kind": "technology",
-    "system_name": "Sibyl System, crime coefficient",
+    "system_name": "Psycho-Pass scans, Crime Coefficients and judgment guns",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "f307c6a201c20df3ad95b55a694cb8248f3365ce494341e639b6aba186256d3f"
+    "depth_score": 90,
+    "file_sha": "c6467ef37995ed55577d1d1b4d18026c1757eca02b91815904ebc1cc280055ce"
   },
   {
     "id": "madoka_magica",
@@ -840,10 +840,10 @@
       "dark_fantasy"
     ],
     "system_kind": "supernatural",
-    "system_name": "contracts, soul gems, witches",
+    "system_name": "Wish contracts, soul gems and witch labyrinths",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "123a91af87c47173727715c50104d22c88382c520cd3f38a857f3748ffe1157c"
+    "depth_score": 90,
+    "file_sha": "cba5a1115060003c12eb4e3be4391780269f47ecdd3b6f4f7dcedec05634a844"
   },
   {
     "id": "sailor_moon",
@@ -855,10 +855,10 @@
       "magical_girl"
     ],
     "system_kind": "supernatural",
-    "system_name": "guardian transformations",
+    "system_name": "Planetary guardian transformations and crystal power",
     "status": "draft",
-    "depth_score": 79,
-    "file_sha": "370494e2d10a49b46b84412b6c9dff69dab6288fc3b4fcea1071a26d7321560d"
+    "depth_score": 90,
+    "file_sha": "6a7e0f83a098d3ffac46e8db1510d75b16873336e31b100d1397c24488da9da2"
   },
   {
     "id": "shaman_king",
@@ -918,7 +918,7 @@
     "system_name": "Weapons and meisters (soul resonance)",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "30b1de8770a437fd13c2bf58fb42455e4ab29ce7bad76df85d44bbc9e564c394"
+    "file_sha": "255bab7ec72684515d3f2f0b3cb797d83c21fba634423921bdf3513d28692979"
   },
   {
     "id": "spy_x_family",
@@ -931,10 +931,10 @@
       "supernatural"
     ],
     "system_kind": "social",
-    "system_name": "spies, assassins, telepathy",
+    "system_name": "Secret identities, spycraft, assassin skills and one mind-reading kid",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "534a41d502a01cf76e7c7e1111b934191a8101baa95d8f4d4dd8fb8f97fc01bd"
+    "depth_score": 90,
+    "file_sha": "4e0b43afd3cf4f637e4469f2216292896ce393f36fb1a784453056f2283f049f"
   },
   {
     "id": "steins_gate",
@@ -947,10 +947,10 @@
       "psychological"
     ],
     "system_kind": "technology",
-    "system_name": "D-mail, world lines",
+    "system_name": "Phone-microwave time messages, worldlines and reading steiner",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "4fc440ca42faaa5c6b38f250f06ff8544ccb7412e02bec3c44059091f6bde287"
+    "depth_score": 90,
+    "file_sha": "84490a9522f3f958e867a3145b7d4ea3dd07292cdfda4600a5a519b715f77514"
   },
   {
     "id": "apothecary_diaries",

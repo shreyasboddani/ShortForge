@@ -1,625 +1,741 @@
 {
- "id": "frieren",
- "title": "Frieren: Beyond Journey's End",
- "aliases": [
-  "Sousou no Frieren"
- ],
- "subgenres": [
-  "slice_fantasy"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Frieren: Beyond Journey's End · www.viz.com",
-   "kind": "official",
-   "url": "https://www.viz.com/frieren-beyond-journeys-end",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "frieren",
+  "title": "Frieren: Beyond Journey's End",
+  "aliases": [
+    "Sousou no Frieren"
+  ],
+  "subgenres": [
+    "slice_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Frieren: Beyond Journey's End · www.viz.com",
+      "kind": "official",
+      "url": "https://www.viz.com/frieren-beyond-journeys-end",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Studied spellcraft, mana concealment and the long memory of elves",
+    "system_kind": "supernatural",
+    "source": "Magic is a craft learned from grimoires and teachers; mana is the inner reserve every mage draws on, and image is what shapes it into a spell.",
+    "acquisition": "Mages study for years under masters, collect spells from old books and pass certification exams.",
+    "awakening_age": null,
+    "visible_signature": "Spells appear as clean rings and beams of light; skilled mages hide their mana so their true strength looks small.",
+    "categories": [
+      {
+        "id": "offense",
+        "name": "Offensive magic",
+        "description": "Spells built to pierce barriers and defeat demons, refined over generations.",
+        "everyday_use": "A traveling mage clears a fallen tree off a mountain road with one bolt.",
+        "combat_use": "Beams that punch through defensive spells and strike from long range.",
+        "visual": "Thin white beams fanning out from a raised staff.",
+        "color": "white",
+        "counters": [
+          "demon_curse"
+        ]
+      },
+      {
+        "id": "defense",
+        "name": "Defensive magic",
+        "description": "Barriers and shields shaped as glowing hexagonal panels.",
+        "everyday_use": "A mage holds an umbrella barrier over a village market during a storm.",
+        "combat_use": "Blocking beams, then dropping the barrier at the exact right moment.",
+        "visual": "Hexagonal panels lighting up and cracking under hits.",
+        "color": "cyan",
+        "counters": [
+          "offense"
+        ]
+      },
+      {
+        "id": "utility",
+        "name": "Folk spells",
+        "description": "Odd little spells collected for everyday life, like making flowers bloom.",
+        "everyday_use": "An old elf trades a dragon's treasure for a spell that removes rust from statues.",
+        "combat_use": "Clever surprises, like melting snow under an enemy's feet.",
+        "visual": "Tiny sparkles, blooming flower fields, shining polished metal.",
+        "color": "pink",
+        "counters": []
+      },
+      {
+        "id": "concealment",
+        "name": "Mana concealment",
+        "description": "Suppressing one's visible mana for decades so enemies underestimate you.",
+        "everyday_use": "An elf seems like a weak mage to everyone in town for a thousand years.",
+        "combat_use": "Releasing true power at the exact moment a demon lets its guard down.",
+        "visual": "A faint aura that suddenly blazes into a towering column.",
+        "color": "violet",
+        "counters": [
+          "demon_curse"
+        ]
+      },
+      {
+        "id": "priest",
+        "name": "Priest magic",
+        "description": "Holy healing and blessings learned from scripture.",
+        "everyday_use": "A lazy priest heals a farmer's back and then sleeps in the church.",
+        "combat_use": "Healing wounds, curing curses and boosting allies' strength.",
+        "visual": "Soft golden light and floating sigils.",
+        "color": "gold",
+        "counters": [
+          "demon_curse"
+        ]
+      },
+      {
+        "id": "warrior",
+        "name": "Warrior",
+        "description": "A trained fighter whose strength and nerve match any spell.",
+        "everyday_use": "A shy young warrior chops firewood for a whole village before breakfast.",
+        "combat_use": "Charging monsters and taking hits so mages can cast.",
+        "visual": "Huge axe arcs and dust kicked up by a leap.",
+        "color": "orange",
+        "counters": [
+          "offense"
+        ]
+      },
+      {
+        "id": "demon_curse",
+        "name": "Demon magic",
+        "description": "A demon's single lifelong spell, honed for centuries into something terrifying.",
+        "everyday_use": "Villagers whisper about a demon who could command anyone to obey.",
+        "combat_use": "Curses, mind control and spells humans can't yet analyze.",
+        "visual": "Dark red sigils and twisting shadows.",
+        "color": "red",
+        "counters": [
+          "defense"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "apprentice",
+        "label": "Apprentice",
+        "meaning": "Studying under a master.",
+        "order": 0
+      },
+      {
+        "id": "third",
+        "label": "Third-class mage",
+        "meaning": "Licensed for basic work.",
+        "order": 1
+      },
+      {
+        "id": "first",
+        "label": "First-class mage",
+        "meaning": "Elite rank earned in a brutal exam.",
+        "order": 2
+      },
+      {
+        "id": "legend",
+        "label": "Legendary mage",
+        "meaning": "Remembered for centuries.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Mana runs out, and an empty mage is helpless until they rest.",
+      "Holding a barrier drains mana fast, so mages time it carefully.",
+      "Learning one new spell can take years of study and practice.",
+      "Hiding your mana for decades means never showing your full strength to friends."
+    ],
+    "combat_logic": [
+      "Read the opponent's mana flow before committing to a spell.",
+      "Strike in the instant a barrier drops or a demon relaxes.",
+      "Analyze an enemy's spell and it becomes ordinary magic.",
+      "Warriors shield mages; mages finish fights from range."
+    ],
+    "naming_pattern": "Spells are named plainly by effect: 'Spell to <do something>'. Never canon spell names.",
+    "rules": [
+      {
+        "id": "mana",
+        "text": "Every mage has a mana reserve, and its size can be sensed by others unless it is hidden.",
+        "kind": "hard"
+      },
+      {
+        "id": "image",
+        "text": "Magic follows the caster's image; a spell you can't imagine is a spell you can't cast.",
+        "kind": "hard"
+      },
+      {
+        "id": "grimoire",
+        "text": "Spells are learned from grimoires and teachers, and rare ones are traded like treasure.",
+        "kind": "hard"
+      },
+      {
+        "id": "demons",
+        "text": "Demons mimic human speech to deceive, and their words should never be trusted.",
+        "kind": "hard"
+      },
+      {
+        "id": "exam",
+        "text": "Mages must pass a certification exam to earn official rank and access to restricted areas.",
+        "kind": "hard"
+      },
+      {
+        "id": "elf_time",
+        "text": "Elves live for over a thousand years, so a ten-year journey feels short to them.",
+        "kind": "hard"
+      },
+      {
+        "id": "dead",
+        "text": "No magic can bring back the dead, though some places hold their echoes.",
+        "kind": "hard"
+      },
+      {
+        "id": "analysis",
+        "text": "Once a spell is fully analyzed, it can be countered and even taught to others.",
+        "kind": "hard"
+      },
+      {
+        "id": "priests",
+        "text": "Priests use holy magic from scripture, separate from mage spells.",
+        "kind": "hard"
+      },
+      {
+        "id": "quiet",
+        "text": "Stories move slowly, giving weight to small moments and memories.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "mana_t",
+        "term": "mana",
+        "meaning": "Inner magical energy a mage draws on",
+        "usage": "her mana is much bigger than it looks",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "grimoire_t",
+        "term": "grimoire",
+        "meaning": "Book holding spells to study",
+        "usage": "I'll trade that grimoire for the job",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "barrier",
+        "term": "defensive barrier",
+        "meaning": "Shield of glowing panels against spells",
+        "usage": "raise your defensive barrier now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "zoltraak",
+        "term": "demon-killing beam",
+        "meaning": "Offensive spell built for slaying demons",
+        "usage": "the demon-killing beam is common now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "concealment_t",
+        "term": "mana concealment",
+        "meaning": "Hiding your true strength from others",
+        "usage": "she's been concealing her mana for decades",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "first_class",
+        "term": "first-class mage",
+        "meaning": "Elite rank earned in a dangerous exam",
+        "usage": "only first-class mages may enter",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon_t",
+        "term": "demon",
+        "meaning": "Monster that speaks like a human to deceive",
+        "usage": "never trust a demon's words",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hero_party",
+        "term": "hero's party",
+        "meaning": "Group that once defeated the demon king",
+        "usage": "she was in the hero's party",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "statue",
+        "term": "hero statue",
+        "meaning": "Statue raised in towns the party saved",
+        "usage": "the hero statue needs polishing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mimic",
+        "term": "mimic",
+        "meaning": "Treasure chest monster that bites",
+        "usage": "it's a mimic, don't open it",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "folk_spell",
+        "term": "folk spell",
+        "meaning": "Odd little spell made for daily life",
+        "usage": "a folk spell to make flowers bloom",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "master",
+        "term": "master",
+        "meaning": "Mage who trains an apprentice",
+        "usage": "my master taught me patience",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "heaven",
+        "term": "soul resting place",
+        "meaning": "Far northern land where the dead's souls rest",
+        "usage": "we're traveling to the soul resting place",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guild",
+        "term": "mage association",
+        "meaning": "Group that runs exams and ranks",
+        "usage": "the mage association rejected him",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "duplicate",
+        "term": "magic copy",
+        "meaning": "Spell that makes a fighting clone",
+        "usage": "a magic copy of me attacked",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "journey",
+        "term": "journey",
+        "meaning": "Long trip across the land",
+        "usage": "this journey will take years",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Soft, delicate lines with clean shapes.",
+    "shading": "Gentle watercolor-like gradients.",
+    "lighting": "Warm sunlight, soft snow, glowing spell light.",
+    "atmosphere": "Quiet medieval countryside, small towns and endless roads.",
+    "palette": [
+      "meadow green",
+      "elf silver",
+      "sky blue",
+      "spell white"
+    ],
+    "composition": [
+      "three travelers on a long road",
+      "mage silhouette against spell light",
+      "quiet campfire under stars"
+    ],
+    "vfx_language": [
+      "clean beam lines",
+      "hexagon barriers",
+      "flower fields blooming"
+    ],
+    "signature_shapes": [
+      "mage staff",
+      "hero statue",
+      "long road"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A soft aura shows mana; it grows only when a mage stops hiding their strength.",
+    "hero_power_colors": [
+      "white",
+      "cyan",
+      "pink",
+      "gold",
+      "orange"
+    ],
+    "crowd_color": "green",
+    "threat_color": "red",
+    "moods": [
+      "warm",
+      "pastel",
+      "cool"
+    ],
+    "backdrops": [
+      "hills",
+      "forest_mist",
+      "mountains",
+      "ruins"
+    ],
+    "floors": [
+      "grass",
+      "stone",
+      "snow",
+      "dirt"
+    ],
+    "walls": [
+      "cream",
+      "wood",
+      "white",
+      "gray"
+    ],
+    "cast_style": "beam",
+    "power_style": "ring",
+    "camera_bias": [
+      "wide",
+      "two",
+      "follow"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "small elf mage with long silver twin-tails",
+      "quiet apprentice in a long coat",
+      "tall young warrior with an axe"
+    ],
+    "wardrobe": [
+      {
+        "id": "mage_w",
+        "who": "Mages",
+        "description": "White and gold mage coat with a long cape",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "warrior_w",
+        "who": "Warriors",
+        "description": "Simple tunic, red sash and arm guards",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "priest_w",
+        "who": "Priests",
+        "description": "Holy robes with a stole and scripture book",
+        "renderer_outfit": "satchel",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "villager_w",
+        "who": "Villagers",
+        "description": "Linen shirts, aprons and wool cloaks",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "pointed elf ears",
+      "long twin-tails",
+      "sleepy green eyes"
+    ],
+    "gear": [
+      {
+        "id": "staff",
+        "name": "mage staff",
+        "looks_like": "a staff with a red gem",
+        "sculpt_hint": "long rod, gem on top"
+      },
+      {
+        "id": "axe",
+        "name": "warrior axe",
+        "looks_like": "a large axe",
+        "sculpt_hint": "long handle, broad head"
+      },
+      {
+        "id": "book",
+        "name": "grimoire",
+        "looks_like": "a thick book",
+        "sculpt_hint": "box, clasp"
+      }
+    ],
+    "species_traits": [
+      "elves live over a thousand years",
+      "dwarves live a few centuries"
+    ],
+    "faction_marks": [
+      "mage ranks",
+      "hero statues"
+    ],
+    "oc_rules": [
+      "No silver-haired elf mage who mourns a hero.",
+      "No purple-haired apprentice raised by a priest.",
+      "OC spells are new and named by their effect.",
+      "OC mages and parties are invented."
+    ]
+  },
+  "world": {
+    "regions": [
+      "central kingdoms",
+      "northern lands",
+      "old battlefields"
+    ],
+    "institutions": [
+      "mage association",
+      "churches",
+      "village councils"
+    ],
+    "factions": [
+      "mages",
+      "priests",
+      "demons",
+      "adventurers"
+    ],
+    "hierarchy": [
+      "kings",
+      "lords",
+      "first-class mages",
+      "adventurers",
+      "villagers"
+    ],
+    "everyday_life": [
+      "Villagers polish a hero statue every spring after the snow melts.",
+      "A mage spends a week in town collecting an odd spell for a stranger.",
+      "Travelers buy bread at a bakery and argue over the last sweet roll.",
+      "An old priest naps in the church after a long blessing ceremony.",
+      "Adventurers check a notice board for monster jobs in the square.",
+      "Mages study grimoires by candlelight in a cramped inn room.",
+      "A dwarf warrior visits an old friend's grave once a decade."
+    ],
+    "environments": [
+      {
+        "id": "road",
+        "name": "Long Country Road",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "green",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Long dirt road winding through rolling green hills",
+        "architecture": "Stone walls, a lone tree, a distant village",
+        "lighting": "Warm afternoon sun and long shadows",
+        "key_objects": [
+          "signpost",
+          "tree",
+          "cart"
+        ],
+        "landmark_hint": "a signpost"
+      },
+      {
+        "id": "town",
+        "name": "Small Town Square",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "pastel",
+        "visual_brief": "Quiet town square with a fountain and a hero statue",
+        "architecture": "Timber houses, a fountain, a bakery",
+        "lighting": "Soft morning light",
+        "key_objects": [
+          "statue",
+          "fountain",
+          "stall"
+        ],
+        "landmark_hint": "a hero statue"
+      },
+      {
+        "id": "forest",
+        "name": "Misty Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Misty forest where a demon hides among old trees",
+        "architecture": "Tall trees, mossy stones, a narrow path",
+        "lighting": "Pale light through fog",
+        "key_objects": [
+          "tree",
+          "stone",
+          "path"
+        ],
+        "landmark_hint": "a mossy stone"
+      },
+      {
+        "id": "snow",
+        "name": "Northern Snowfield",
+        "kind": "exterior",
+        "floor": "snow",
+        "walls": "white",
+        "backdrop": "mountains",
+        "mood": "cool",
+        "visual_brief": "Snowfield in the far north on the way to the soul resting place",
+        "architecture": "Snowdrifts, a frozen lake, distant peaks",
+        "lighting": "Cold blue daylight",
+        "key_objects": [
+          "drift",
+          "lake",
+          "sled"
+        ],
+        "landmark_hint": "a frozen lake"
+      },
+      {
+        "id": "inn",
+        "name": "Village Inn",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy inn where the party rests and studies spells",
+        "architecture": "Wooden beds, a desk, a fireplace",
+        "lighting": "Warm candlelight",
+        "key_objects": [
+          "bed",
+          "desk",
+          "candle"
+        ],
+        "landmark_hint": "a fireplace"
+      },
+      {
+        "id": "exam",
+        "name": "Exam Grounds",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "cool",
+        "visual_brief": "Ancient ruins used for the mage exam",
+        "architecture": "Broken columns, stone arches, a dungeon gate",
+        "lighting": "Gray overcast light",
+        "key_objects": [
+          "column",
+          "gate",
+          "rune"
+        ],
+        "landmark_hint": "a dungeon gate"
+      },
+      {
+        "id": "meadow",
+        "name": "Flower Meadow",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "pink",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Meadow blooming with magic flowers",
+        "architecture": "Gentle slopes, wildflowers, a stone bench",
+        "lighting": "Golden sunset",
+        "key_objects": [
+          "flower",
+          "bench",
+          "butterfly"
+        ],
+        "landmark_hint": "a stone bench"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Gentle, melancholy fantasy about time, memory and the journey after the adventure ended.",
+    "stakes": "Understanding people before they're gone, and the quiet dangers on the road.",
+    "humor": "Deadpan elf, grumpy apprentice and awkward young warrior.",
+    "pacing": "Slow, episodic travel with sudden, sharp fights.",
+    "themes": [
+      "time and memory",
+      "grief",
+      "small kindnesses"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "mentor_debt",
+      "fit": "An apprentice repays a teacher's patience.",
+      "world_hook": "In this town, the old elf mage remembers everyone who ever lived here."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "A brutal mage exam.",
+      "world_hook": "In this town, mages earn their rank in an exam where people disappear."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "A talking demon near a village.",
+      "world_hook": "In this town, the monster asks for mercy in a little girl's voice."
+    }
+  ],
+  "threats": [
+    {
+      "id": "talking_demon",
+      "kind": "talking demon",
+      "signature": "A demon begs for mercy and uses kind words to get close.",
+      "beats_normal_powers_by": "Villagers trust its voice and let it in.",
+      "counter_hint": "A mage who remembers that demons always lie."
+    },
+    {
+      "id": "command_curse",
+      "kind": "command-curse demon",
+      "signature": "A demon's lifelong spell forces anyone to obey one order.",
+      "beats_normal_powers_by": "Its spell can't be blocked by ordinary barriers.",
+      "counter_hint": "Hidden mana stronger than the demon expects."
+    },
+    {
+      "id": "exam_trap",
+      "kind": "dungeon copies",
+      "signature": "Dungeon magic creates fighting copies of each exam taker.",
+      "beats_normal_powers_by": "Every copy knows your spells and tricks.",
+      "counter_hint": "Using a spell you've never shown anyone."
+    },
+    {
+      "id": "exhaustion",
+      "kind": "mana exhaustion",
+      "signature": "A long fight drains the party's mana far from any town.",
+      "beats_normal_powers_by": "Without mana a mage is helpless.",
+      "counter_hint": "A warrior holding the line until the mage recovers."
+    },
+    {
+      "id": "time",
+      "kind": "passing time",
+      "signature": "Friends grow old while an elf barely changes.",
+      "beats_normal_powers_by": "No spell stops time.",
+      "counter_hint": "Treasuring small moments while they last."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Magic is studied, not innate destiny.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon spell names.",
+      "Demons don't become trustworthy."
+    ],
+    "canon_characters": [
+      "Frieren",
+      "Fern the apprentice mage",
+      "Stark the young warrior",
+      "Himmel",
+      "Heiter",
+      "Eisen",
+      "Sein",
+      "Serie",
+      "Flamme",
+      "Aura the Guillotine",
+      "Ubel",
+      "Methode",
+      "Denken",
+      "Wirbel",
+      "Lawine",
+      "Kanne"
+    ],
+    "signature_moves": [
+      "Zoltraak",
+      "Judradjim",
+      "Vollzanbel",
+      "Ordinary Offensive Magic",
+      "Aura the Guillotine",
+      "Scales of Obedience"
+    ],
+    "signature_combos": [
+      "A silver-haired elf mage with a purple-haired apprentice and a young warrior",
+      "A party revisiting places a dead hero saw"
+    ],
+    "famous_lines": [
+      "Himmel would have done the same"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid late exam outcomes.",
+    "content_limits": [
+      "No gore.",
+      "No cruelty played as comedy."
+    ]
   }
- ],
- "power_system": {
-  "name": "mana, mage exams, Zoltraak-era magic",
-  "system_kind": "supernatural",
-  "source": "The cost of putting off a visit",
-  "acquisition": "Learn spells through years of practice, observation and study.",
-  "visible_signature": "cyan motes",
-  "categories": [
-   {
-    "id": "collector",
-    "name": "Collector",
-    "description": "Values odd household spells.",
-    "everyday_use": "Find a missing button.",
-    "combat_use": "Ask who used the button.",
-    "visual": "cyan motes",
-    "color": "cyan"
-   },
-   {
-    "id": "surveyor",
-    "name": "Surveyor",
-    "description": "Reads traces of mana.",
-    "everyday_use": "Inspect a village well.",
-    "combat_use": "Wait for the surface to settle.",
-    "visual": "blue lines",
-    "color": "blue"
-   },
-   {
-    "id": "gardener",
-    "name": "Gardener",
-    "description": "Tends enchanted plants.",
-    "everyday_use": "Water memorial flowers.",
-    "combat_use": "Move the pot indoors.",
-    "visual": "green buds",
-    "color": "green"
-   },
-   {
-    "id": "archivist",
-    "name": "Archivist",
-    "description": "Preserves small promises.",
-    "everyday_use": "Date a visitor book.",
-    "combat_use": "Pass the message onward.",
-    "visual": "gold script",
-    "color": "gold"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "apprentice",
-    "label": "apprentice",
-    "meaning": "Learn spells through years of practice, observation and study.",
-    "order": 0
-   },
-   {
-    "id": "mage",
-    "label": "mage",
-    "meaning": "A learned spell needs a clear image",
-    "order": 1
-   },
-   {
-    "id": "first_class_mage",
-    "label": "first class mage",
-    "meaning": "A grimoire can preserve knowledge",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Elves outlive humans",
-   "A learned spell needs a clear image",
-   "Mana can be concealed",
-   "An exam has specific conditions"
-  ],
-  "combat_logic": [
-   "A larger spell cannot recover context.",
-   "A loud spell hides subtle residue.",
-   "Growth magic cannot replace the season.",
-   "The intended visitor has aged."
-  ],
-  "naming_pattern": "Invent a short mana nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Elves outlive humans.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "A learned spell needs a clear image.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Mana can be concealed.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "An exam has specific conditions.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "A grimoire can preserve knowledge.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "Magic cannot undo neglected years.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Let mundane spells matter.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Allow quiet grief.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "mana",
-    "term": "mana",
-    "meaning": "magical energy",
-    "usage": "mana — magical energy",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "mage",
-    "term": "mage",
-    "meaning": "spell practitioner",
-    "usage": "mage — spell practitioner",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "grimoire",
-    "term": "grimoire",
-    "meaning": "spell book",
-    "usage": "grimoire — spell book",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "elf",
-    "term": "elf",
-    "meaning": "long lived person",
-    "usage": "elf — long lived person",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "dwarf",
-    "term": "dwarf",
-    "meaning": "long lived folk",
-    "usage": "dwarf — long lived folk",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "spell",
-    "term": "spell",
-    "meaning": "learned effect",
-    "usage": "spell — learned effect",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "barrier",
-    "term": "barrier",
-    "meaning": "protective boundary",
-    "usage": "barrier — protective boundary",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "apprentice",
-    "term": "apprentice",
-    "meaning": "student mage",
-    "usage": "apprentice — student mage",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "exam",
-    "term": "exam",
-    "meaning": "qualification test",
-    "usage": "exam — qualification test",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "first_class",
-    "term": "first class",
-    "meaning": "advanced standing",
-    "usage": "first class — advanced standing",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "demon",
-    "term": "demon",
-    "meaning": "inhuman opponent",
-    "usage": "demon — inhuman opponent",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "party",
-    "term": "party",
-    "meaning": "traveling group",
-    "usage": "party — traveling group",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "collector",
-    "term": "Collector",
-    "meaning": "Values odd household spells.",
-    "usage": "Our collector has a plan."
-   },
-   {
-    "id": "surveyor",
-    "term": "Surveyor",
-    "meaning": "Reads traces of mana.",
-    "usage": "Our surveyor has a plan."
-   },
-   {
-    "id": "gardener",
-    "term": "Gardener",
-    "meaning": "Tends enchanted plants.",
-    "usage": "Our gardener has a plan."
-   },
-   {
-    "id": "archivist",
-    "term": "Archivist",
-    "meaning": "Preserves small promises.",
-    "usage": "Our archivist has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against leaf knots",
-  "shading": "Two tones under the bucket",
-  "lighting": "Candles across the candle",
-  "atmosphere": "A village grows older between gentle cuts",
-  "palette": [
-   "cyan",
-   "blue",
-   "green",
-   "gold"
-  ],
-  "composition": [
-   "low past button",
-   "overhead at Flower path",
-   "tight on book"
-  ],
-  "vfx_language": [
-   "cyan motes",
-   "blue lines",
-   "green buds",
-   "gold script"
-  ],
-  "signature_shapes": [
-   "chipped ivory disk",
-   "green leather cover",
-   "flared clay cup"
-  ]
- },
- "render_map": {
-  "mark_kind": "aura",
-  "mark_meaning": "Visible cue for the cost of putting off a visit",
-  "hero_power_colors": [
-   "cyan",
-   "blue",
-   "green",
-   "gold"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "pastel",
-   "gloomy",
-   "cool"
-  ],
-  "backdrops": [
-   "houses",
-   "none",
-   "hills",
-   "mountains",
-   "trees",
-   "plaza"
-  ],
-  "floors": [
-   "stone",
-   "wood",
-   "grass",
-   "snow"
-  ],
-  "walls": [
-   "brown",
-   "cream",
-   "green",
-   "black",
-   "gray"
-  ],
-  "cast_style": "ring",
-  "power_style": "flare",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "cyan cropped jacket with leaf knots trim",
-   "blue loose overshirt with leaf knots trim",
-   "green rolled cuffs with leaf knots trim",
-   "gold layered vest with leaf knots trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "mage",
-    "who": "mage",
-    "description": "cyan cropped jacket with leaf knots trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "scribe",
-    "who": "scribe",
-    "description": "blue loose overshirt with leaf knots trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "gardener",
-    "who": "gardener",
-    "description": "green rolled cuffs with leaf knots trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "traveler",
-    "who": "traveler",
-    "description": "gold layered vest with leaf knots trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "button",
-    "name": "button",
-    "looks_like": "chipped ivory disk",
-    "sculpt_hint": "Block the button silhouette, split the chipped ivory disk into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "book",
-    "name": "book",
-    "looks_like": "green leather cover",
-    "sculpt_hint": "Block the book silhouette, split the green leather cover into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "flowerpot",
-    "name": "flowerpot",
-    "looks_like": "flared clay cup",
-    "sculpt_hint": "Block the flowerpot silhouette, split the flared clay cup into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with leaf knots",
-   "short uneven fringe",
-   "an expressive brow beneath a green band"
-  ],
-  "oc_rules": [
-   "Invent a local mage outside the central cast.",
-   "Use leaf knots as an original motif.",
-   "Leave insignia blank.",
-   "Never combine white-haired elf retraces hero journey."
-  ]
- },
- "world": {
-  "regions": [
-   "northern lands",
-   "central lands",
-   "village valley"
-  ],
-  "institutions": [
-   "magic association",
-   "town archive",
-   "local chapel"
-  ],
-  "factions": [
-   "mages",
-   "villagers",
-   "travelers"
-  ],
-  "hierarchy": [
-   "apprentice",
-   "mage",
-   "first class mage"
-  ],
-  "everyday_life": [
-   "Find a missing button.",
-   "Inspect a village well.",
-   "Water memorial flowers.",
-   "Date a visitor book.",
-   "A mage checks the button before leaving Village well.",
-   "A scribe checks the book before leaving Library.",
-   "A gardener checks the flowerpot before leaving Flower path."
-  ],
-  "environments": [
-   {
-    "id": "village_well",
-    "name": "Village well",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "brown",
-    "backdrop": "houses",
-    "mood": "warm",
-    "visual_brief": "Village well, bucket framed by porticos with rope in the foreground.",
-    "architecture": "Porticos along the stone approach to the bucket",
-    "lighting": "Sunset across the rope",
-    "key_objects": [
-     "bucket",
-     "rope"
-    ],
-    "landmark_hint": "Oversize bucket in silhouette above the rope"
-   },
-   {
-    "id": "library",
-    "name": "Library",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Library, book framed by lintels with candle in the foreground.",
-    "architecture": "Lintels along the wood approach to the book",
-    "lighting": "Candles across the candle",
-    "key_objects": [
-     "book",
-     "candle"
-    ],
-    "landmark_hint": "Oversize book in silhouette above the candle"
-   },
-   {
-    "id": "flower_path",
-    "name": "Flower path",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "hills",
-    "mood": "pastel",
-    "visual_brief": "Flower path, bench framed by terraces with pot in the foreground.",
-    "architecture": "Terraces along the grass approach to the bench",
-    "lighting": "Dawn across the pot",
-    "key_objects": [
-     "bench",
-     "pot"
-    ],
-    "landmark_hint": "Oversize bench in silhouette above the pot"
-   },
-   {
-    "id": "exam_hall",
-    "name": "Exam hall",
-    "kind": "interior",
-    "floor": "stone",
-    "walls": "black",
-    "backdrop": "none",
-    "mood": "gloomy",
-    "visual_brief": "Exam hall, pillar framed by columns with scroll in the foreground.",
-    "architecture": "Columns along the stone approach to the pillar",
-    "lighting": "Lanterns across the scroll",
-    "key_objects": [
-     "pillar",
-     "scroll"
-    ],
-    "landmark_hint": "Oversize pillar in silhouette above the scroll"
-   },
-   {
-    "id": "north_pass",
-    "name": "North pass",
-    "kind": "exterior",
-    "floor": "snow",
-    "walls": "gray",
-    "backdrop": "mountains",
-    "mood": "cool",
-    "visual_brief": "North pass, sign framed by ridges with lantern in the foreground.",
-    "architecture": "Ridges along the snow approach to the sign",
-    "lighting": "Glare across the lantern",
-    "key_objects": [
-     "sign",
-     "lantern"
-    ],
-    "landmark_hint": "Oversize sign in silhouette above the lantern"
-   },
-   {
-    "id": "lake",
-    "name": "Lake",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Lake, pier framed by canopies with reed in the foreground.",
-    "architecture": "Canopies along the grass approach to the pier",
-    "lighting": "Sunbeams across the reed",
-    "key_objects": [
-     "pier",
-     "reed"
-    ],
-    "landmark_hint": "Oversize pier in silhouette above the reed"
-   }
-  ]
- },
- "tone": {
-  "vibe": "A village grows older between gentle cuts",
-  "stakes": "A page crumbles.",
-  "humor": "Inspect a village well.",
-  "pacing": "Pause at the water looks still. before the choice.",
-  "themes": [
-   "The cost of putting off a visit",
-   "apprentice,mage,first class mage",
-   "Late frost"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Values odd household spells. Ask who used the button.",
-   "world_hook": "In this town, one old spell still keeps a promise."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Reads traces of mana. Wait for the surface to settle.",
-   "world_hook": "In this town, elves outlive humans."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Tends enchanted plants. Move the pot indoors.",
-   "world_hook": "In this town, a learned spell needs a clear image."
-  }
- ],
- "threats": [
-  {
-   "id": "lost_recipe",
-   "kind": "Lost recipe",
-   "signature": "A page crumbles.",
-   "beats_normal_powers_by": "A larger spell cannot recover context.",
-   "counter_hint": "Ask who used the button."
-  },
-  {
-   "id": "concealed_trace",
-   "kind": "Concealed trace",
-   "signature": "The water looks still.",
-   "beats_normal_powers_by": "A loud spell hides subtle residue.",
-   "counter_hint": "Wait for the surface to settle."
-  },
-  {
-   "id": "late_frost",
-   "kind": "Late frost",
-   "signature": "A stem bends.",
-   "beats_normal_powers_by": "Growth magic cannot replace the season.",
-   "counter_hint": "Move the pot indoors."
-  },
-  {
-   "id": "long_absence",
-   "kind": "Long absence",
-   "signature": "A bench sits empty.",
-   "beats_normal_powers_by": "The intended visitor has aged.",
-   "counter_hint": "Pass the message onward."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Elves outlive humans",
-   "A learned spell needs a clear image",
-   "Mana can be concealed",
-   "An exam has specific conditions",
-   "A grimoire can preserve knowledge",
-   "Magic cannot undo neglected years"
-  ],
-  "canon_characters": [
-   "Frieren",
-   "Fern",
-   "Stark",
-   "Himmel",
-   "Heiter",
-   "Eisen",
-   "Serie",
-   "Flamme",
-   "Sein",
-   "Denken",
-   "Übel",
-   "Land",
-   "Aura"
-  ],
-  "signature_moves": [
-   "Zoltraak",
-   "Mimic Chest Trap",
-   "Flower Field Spell",
-   "Height of Magic",
-   "Black Hole Spell",
-   "Hero Sword"
-  ],
-  "signature_combos": [
-   "white-haired elf retraces hero journey",
-   "purple-haired student and red-haired warrior"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

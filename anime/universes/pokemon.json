@@ -1,624 +1,741 @@
 {
- "id": "pokemon",
- "title": "Pokemon",
- "aliases": [
-  "Pokémon"
- ],
- "subgenres": [
-  "creature"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Pokemon · www.pokemon.com",
-   "kind": "official",
-   "url": "https://www.pokemon.com/us/pokemon-news/say-hello-to-hoenn-on-pokemon-tv/",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "pokemon",
+  "title": "Pokemon",
+  "aliases": [
+    "Pokémon"
+  ],
+  "subgenres": [
+    "creature"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Pokemon · www.pokemon.com",
+      "kind": "official",
+      "url": "https://www.pokemon.com/us/pokemon-news/say-hello-to-hoenn-on-pokemon-tv/",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Elemental creature partners, type matchups and trainer bonds",
+    "system_kind": "supernatural",
+    "source": "Wild creatures with elemental powers live everywhere; trainers catch them in capsules, raise them and battle alongside them.",
+    "acquisition": "Young trainers get a starter partner from a regional professor and catch more on their journey.",
+    "awakening_age": 10,
+    "visible_signature": "Creatures glow when they release a move; type powers show as fire bursts, water jets, sparks or leaves.",
+    "categories": [
+      {
+        "id": "fire",
+        "name": "Fire type",
+        "description": "Creatures that breathe flames and grow stronger in sunlight.",
+        "everyday_use": "A fire lizard keeps a campsite warm and roasts marshmallows for its trainer.",
+        "combat_use": "Flame blasts that burn grass types and melt ice types.",
+        "visual": "Swirling orange flames and a burning tail tip.",
+        "color": "orange",
+        "counters": [
+          "grass"
+        ]
+      },
+      {
+        "id": "water",
+        "name": "Water type",
+        "description": "Creatures that spray water and swim in rivers and seas.",
+        "everyday_use": "A water turtle helps firefighters put out a barn fire.",
+        "combat_use": "Water jets that douse fire types and erode rock types.",
+        "visual": "Blue water spirals and splashing waves.",
+        "color": "blue",
+        "counters": [
+          "fire"
+        ]
+      },
+      {
+        "id": "grass",
+        "name": "Grass type",
+        "description": "Creatures with leaves and vines that soak up sunlight.",
+        "everyday_use": "A seed creature helps a farmer grow vegetables faster.",
+        "combat_use": "Vine whips and razor leaves that beat water types.",
+        "visual": "Spinning leaves and green vines.",
+        "color": "green",
+        "counters": [
+          "water"
+        ]
+      },
+      {
+        "id": "electric",
+        "name": "Electric type",
+        "description": "Creatures storing lightning in their cheeks or bodies.",
+        "everyday_use": "A small electric mouse powers a broken radio in a camp.",
+        "combat_use": "Thunder shocks that stun water and flying types.",
+        "visual": "Yellow sparks crackling from round cheeks.",
+        "color": "yellow",
+        "counters": [
+          "water"
+        ]
+      },
+      {
+        "id": "psychic",
+        "name": "Psychic type",
+        "description": "Creatures who move objects and read minds with mental power.",
+        "everyday_use": "A spoon-bending creature finds a lost toy in the park.",
+        "combat_use": "Mental blasts and levitation that beat fighting types.",
+        "visual": "Purple waves and floating objects.",
+        "color": "violet",
+        "counters": [
+          "fighting"
+        ]
+      },
+      {
+        "id": "fighting",
+        "name": "Fighting type",
+        "description": "Strong creatures trained in martial arts.",
+        "everyday_use": "A muscle creature moves heavy crates at the harbor.",
+        "combat_use": "Punches and kicks that beat normal and rock types.",
+        "visual": "Fists flashing with red impact rings.",
+        "color": "red",
+        "counters": [
+          "grass"
+        ]
+      },
+      {
+        "id": "legendary",
+        "name": "Legendary",
+        "description": "Rare, ancient creatures tied to myths and the forces of nature.",
+        "everyday_use": "Villagers leave offerings at a shrine for a legendary sky bird.",
+        "combat_use": "World-shaking power that only a true bond can calm.",
+        "visual": "Radiant aura, rainbow feathers or cosmic light.",
+        "color": "white",
+        "counters": []
+      }
+    ],
+    "tiers": [
+      {
+        "id": "rookie",
+        "label": "Rookie trainer",
+        "meaning": "Just got a starter partner.",
+        "order": 0
+      },
+      {
+        "id": "badge",
+        "label": "Badge holder",
+        "meaning": "Has beaten gym leaders.",
+        "order": 1
+      },
+      {
+        "id": "league",
+        "label": "League challenger",
+        "meaning": "Qualified for the regional league.",
+        "order": 2
+      },
+      {
+        "id": "champion",
+        "label": "Champion",
+        "meaning": "Top trainer in the region.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Creatures get tired and need rest at a healing center.",
+      "Type disadvantages can sink even a strong partner.",
+      "A creature that doesn't trust its trainer may refuse orders.",
+      "Capsules can fail and wild creatures escape."
+    ],
+    "combat_logic": [
+      "Fire beats grass, water beats fire, grass beats water.",
+      "Switch partners to gain type advantage.",
+      "Speed and strategy beat raw power.",
+      "A strong bond can push a partner past its limits."
+    ],
+    "naming_pattern": "OC creatures get new names blending an animal word and a sound or element: '<Animal><Element>'. Never canon creature names.",
+    "rules": [
+      {
+        "id": "types",
+        "text": "Each creature has one or two elemental types that decide its strengths and weaknesses.",
+        "kind": "hard"
+      },
+      {
+        "id": "capture",
+        "text": "Trainers catch creatures by weakening them, then throwing a capsule that stores them.",
+        "kind": "hard"
+      },
+      {
+        "id": "six",
+        "text": "A trainer can carry six creatures at once; extras are stored and swapped at centers.",
+        "kind": "hard"
+      },
+      {
+        "id": "four_moves",
+        "text": "Each creature knows a few moves at a time and learns new ones as it grows.",
+        "kind": "hard"
+      },
+      {
+        "id": "evolve",
+        "text": "Creatures evolve into stronger forms after training, stones or special bonds.",
+        "kind": "hard"
+      },
+      {
+        "id": "healing",
+        "text": "Healing centers in every town restore tired creatures for free.",
+        "kind": "hard"
+      },
+      {
+        "id": "gyms",
+        "text": "Gym leaders give badges to trainers who beat them, and eight badges open the league.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_death",
+        "text": "Battles end when a creature faints; nobody is killed.",
+        "kind": "hard"
+      },
+      {
+        "id": "bond",
+        "text": "The bond between trainer and partner matters as much as strength.",
+        "kind": "hard"
+      },
+      {
+        "id": "villains",
+        "text": "Villain teams try to steal rare creatures, but always fail in the end.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "trainer",
+        "term": "trainer",
+        "meaning": "Person who raises and battles creatures",
+        "usage": "I'm a trainer from a tiny town",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "capsule",
+        "term": "capture capsule",
+        "meaning": "Small ball that stores a creature",
+        "usage": "throw the capture capsule now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "starter",
+        "term": "starter",
+        "meaning": "First partner a trainer receives",
+        "usage": "my starter is a fire lizard",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "type",
+        "term": "type",
+        "meaning": "Elemental category deciding matchups",
+        "usage": "water type beats fire",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "move",
+        "term": "move",
+        "meaning": "Attack or skill a creature uses",
+        "usage": "use your strongest move",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "evolve_t",
+        "term": "evolution",
+        "meaning": "Transformation into a stronger form",
+        "usage": "it's evolving, look at the light",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gym",
+        "term": "gym",
+        "meaning": "Arena where a leader awards badges",
+        "usage": "let's challenge the gym",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "badge_t",
+        "term": "badge",
+        "meaning": "Proof of beating a gym leader",
+        "usage": "I just earned my third badge",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "center",
+        "term": "healing center",
+        "meaning": "Free clinic for tired creatures",
+        "usage": "let's rest at the healing center",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "professor",
+        "term": "professor",
+        "meaning": "Researcher who gives out starters",
+        "usage": "the professor gave me this partner",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "league_t",
+        "term": "league",
+        "meaning": "Big tournament for badge holders",
+        "usage": "see you at the league",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wild",
+        "term": "wild creature",
+        "meaning": "Untamed creature living in nature",
+        "usage": "a wild creature jumped out",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "faint",
+        "term": "faint",
+        "meaning": "When a creature can't battle anymore",
+        "usage": "my partner fainted, it's over",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dex",
+        "term": "creature encyclopedia",
+        "meaning": "Device that records creatures seen",
+        "usage": "check the creature encyclopedia",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "villain_team",
+        "term": "villain team",
+        "meaning": "Gang stealing rare creatures",
+        "usage": "that villain team is back",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pokemon_t",
+        "term": "Pokemon",
+        "meaning": "The creatures that live in this world",
+        "usage": "I want to catch every Pokemon",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, round, friendly shapes.",
+    "shading": "Bright flat colors with soft highlights.",
+    "lighting": "Sunny routes, glowing caves and colorful arenas.",
+    "atmosphere": "Small towns linked by grassy routes, forests and seas.",
+    "palette": [
+      "capsule red",
+      "route green",
+      "electric yellow",
+      "sky blue"
+    ],
+    "composition": [
+      "trainer and partner side by side",
+      "creature leaping into a move",
+      "gym battle across an arena"
+    ],
+    "vfx_language": [
+      "type-colored bursts",
+      "evolution glow",
+      "capsule flashes"
+    ],
+    "signature_shapes": [
+      "capture capsule",
+      "badge case",
+      "creature silhouette"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Partners glow in their type color when they use a move.",
+    "hero_power_colors": [
+      "orange",
+      "blue",
+      "green",
+      "yellow",
+      "violet"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "warm",
+      "pastel",
+      "cool"
+    ],
+    "backdrops": [
+      "hills",
+      "trees",
+      "sea",
+      "city"
+    ],
+    "floors": [
+      "grass",
+      "dirt",
+      "tile",
+      "sand"
+    ],
+    "walls": [
+      "green",
+      "blue",
+      "red",
+      "cream"
+    ],
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "low",
+      "wide",
+      "follow"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "kid in a cap with a backpack",
+      "gym leader in a dramatic coat",
+      "small creature on a shoulder"
+    ],
+    "wardrobe": [
+      {
+        "id": "trainer_w",
+        "who": "Trainers",
+        "description": "Cap, jacket, fingerless gloves and a backpack",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "leader_w",
+        "who": "Gym leaders",
+        "description": "Bold outfit matching their gym's type",
+        "renderer_outfit": "striped",
+        "target_outfit": "hero_suit"
+      },
+      {
+        "id": "professor_w",
+        "who": "Professors",
+        "description": "White lab coat over sweater and slacks",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "villain_w",
+        "who": "Villain team",
+        "description": "Matching black uniforms with a big letter logo",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
+      }
+    ],
+    "hair_face": [
+      "spiky hair under a cap",
+      "bright determined eyes",
+      "bandage on a cheek"
+    ],
+    "gear": [
+      {
+        "id": "capsule_g",
+        "name": "capture capsule",
+        "looks_like": "a red and white ball",
+        "sculpt_hint": "sphere, center band, button"
+      },
+      {
+        "id": "badge_g",
+        "name": "badge case",
+        "looks_like": "a small case",
+        "sculpt_hint": "thin box, hinge"
+      },
+      {
+        "id": "dex_g",
+        "name": "encyclopedia device",
+        "looks_like": "a handheld device",
+        "sculpt_hint": "flat box, screen"
+      }
+    ],
+    "species_traits": [
+      "hundreds of creature species"
+    ],
+    "faction_marks": [
+      "gym badges",
+      "villain team logos"
+    ],
+    "oc_rules": [
+      "No cap-wearing kid with a yellow electric mouse.",
+      "No team of three bumbling villains with a talking cat.",
+      "OC creatures are new species with new names.",
+      "OC gyms and regions are invented."
+    ]
+  },
+  "world": {
+    "regions": [
+      "small hometown",
+      "grassy routes",
+      "big cities with gyms"
+    ],
+    "institutions": [
+      "healing centers",
+      "gyms",
+      "research labs",
+      "league"
+    ],
+    "factions": [
+      "trainers",
+      "gym leaders",
+      "villain teams",
+      "researchers"
+    ],
+    "hierarchy": [
+      "champion",
+      "elite trainers",
+      "gym leaders",
+      "trainers"
+    ],
+    "everyday_life": [
+      "Kids get their first partner from the town professor at age ten.",
+      "Creatures help farmers, firefighters and construction crews.",
+      "Trainers rest at healing centers and trade stories in the lobby.",
+      "Fishermen catch water creatures off the harbor pier.",
+      "Children watch league battles on TV with their partners.",
+      "Breeders run daycare farms for creature eggs.",
+      "Travelers camp on routes and cook stew for creatures and people."
+    ],
+    "environments": [
+      {
+        "id": "route",
+        "name": "Grassy Route",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Grassy route between towns where wild creatures hide",
+        "architecture": "Tall grass, fences, a dirt path",
+        "lighting": "Bright sunny day",
+        "key_objects": [
+          "tall grass",
+          "sign",
+          "tree"
+        ],
+        "landmark_hint": "a route sign"
+      },
+      {
+        "id": "gym",
+        "name": "Gym Arena",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Gym arena where a leader awaits challengers",
+        "architecture": "Battle field, stands, leader's platform",
+        "lighting": "Spotlights over the field",
+        "key_objects": [
+          "field",
+          "stand",
+          "flag"
+        ],
+        "landmark_hint": "a battle field"
+      },
+      {
+        "id": "center",
+        "name": "Healing Center",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "pink",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Healing center where trainers rest their creatures",
+        "architecture": "Counter, healing machine, sofas",
+        "lighting": "Soft bright light",
+        "key_objects": [
+          "counter",
+          "machine",
+          "sofa"
+        ],
+        "landmark_hint": "a healing machine"
+      },
+      {
+        "id": "forest",
+        "name": "Deep Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Deep forest full of bug and grass creatures",
+        "architecture": "Huge trees, roots, a stream",
+        "lighting": "Dappled green light",
+        "key_objects": [
+          "tree",
+          "stream",
+          "log"
+        ],
+        "landmark_hint": "a giant tree"
+      },
+      {
+        "id": "lab",
+        "name": "Professor's Lab",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Lab where trainers get their starter partners",
+        "architecture": "Machines, a table with three capsules, bookshelves",
+        "lighting": "Bright lab light",
+        "key_objects": [
+          "capsule",
+          "machine",
+          "shelf"
+        ],
+        "landmark_hint": "three capsules"
+      },
+      {
+        "id": "beach",
+        "name": "Seaside Town",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "blue",
+        "backdrop": "sea",
+        "mood": "warm",
+        "visual_brief": "Seaside town with water creatures and boats",
+        "architecture": "Docks, lighthouse, beach huts",
+        "lighting": "Sunny ocean light",
+        "key_objects": [
+          "boat",
+          "lighthouse",
+          "umbrella"
+        ],
+        "landmark_hint": "a lighthouse"
+      },
+      {
+        "id": "cave",
+        "name": "Crystal Cave",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "purple",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Cave where rock and ghost creatures live",
+        "architecture": "Crystals, tunnels, an underground pool",
+        "lighting": "Faint crystal glow",
+        "key_objects": [
+          "crystal",
+          "pool",
+          "rock"
+        ],
+        "landmark_hint": "a crystal"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Cheerful adventure about friendship between kids and creatures on a long journey.",
+    "stakes": "Earning badges, protecting partners and stopping villains from stealing creatures.",
+    "humor": "Goofy creature reactions, bumbling villains and friendly rivals.",
+    "pacing": "Town-to-town episodes with a gym battle at the end of each stop.",
+    "themes": [
+      "friendship",
+      "growing up",
+      "never give up"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A rookie with a weak partner wins a gym.",
+      "world_hook": "In this town, kids get their first creature partner when they turn ten."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Rival trainers team up.",
+      "world_hook": "In this town, every trainer dreams of beating the champion."
+    },
+    {
+      "id": "tournament_upset",
+      "fit": "An unknown trainer wins the league.",
+      "world_hook": "In this town, the league tournament is broadcast to every home."
+    }
+  ],
+  "threats": [
+    {
+      "id": "villain_steal",
+      "kind": "villain team",
+      "signature": "A gang in matching uniforms tries to steal a rare creature.",
+      "beats_normal_powers_by": "They use nets, machines and dirty tricks.",
+      "counter_hint": "Partners working together to break the machine."
+    },
+    {
+      "id": "gym_leader",
+      "kind": "tough gym leader",
+      "signature": "A leader whose type beats the trainer's whole team.",
+      "beats_normal_powers_by": "Type disadvantage makes every move weak.",
+      "counter_hint": "Catching a new partner with the right type."
+    },
+    {
+      "id": "legendary_rage",
+      "kind": "angry legendary",
+      "signature": "A legendary creature rages and storms over a town.",
+      "beats_normal_powers_by": "Its power dwarfs any trainer's team.",
+      "counter_hint": "Calming it with trust instead of battle."
+    },
+    {
+      "id": "disobey",
+      "kind": "disobedient partner",
+      "signature": "A newly evolved partner refuses to listen.",
+      "beats_normal_powers_by": "Orders are ignored mid-battle.",
+      "counter_hint": "Earning its respect again."
+    },
+    {
+      "id": "lost",
+      "kind": "lost in the wild",
+      "signature": "A trainer gets lost in a forest at night.",
+      "beats_normal_powers_by": "Wild creatures swarm the unfamiliar.",
+      "counter_hint": "A partner's light or sense of smell."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No creature deaths.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No canon creature names.",
+      "No gore.",
+      "No gambling."
+    ],
+    "canon_characters": [
+      "Ash Ketchum",
+      "Pikachu",
+      "Misty the water gym leader",
+      "Brock",
+      "Gary Oak",
+      "Professor Oak",
+      "Team Rocket",
+      "Jessie",
+      "James",
+      "Meowth",
+      "Charizard",
+      "Mewtwo",
+      "Bulbasaur",
+      "Squirtle",
+      "Eevee",
+      "Lucario"
+    ],
+    "signature_moves": [
+      "Pikachu's Thunderbolt",
+      "Pikachu",
+      "Poke Ball",
+      "Pokedex",
+      "Gotta catch em all",
+      "Charizard"
+    ],
+    "signature_combos": [
+      "A kid in a cap with a yellow electric mouse",
+      "A trio of bumbling villains with a talking cat"
+    ],
+    "famous_lines": [
+      "I choose you",
+      "Gotta catch em all"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "No spoilers needed.",
+    "content_limits": [
+      "No gore.",
+      "No creature cruelty."
+    ]
   }
- ],
- "power_system": {
-  "name": "Pokemon types, trainers, gyms",
-  "system_kind": "supernatural",
-  "source": "A trainer listens to a partner",
-  "acquisition": "Train with an original companion and challenge a local gym.",
-  "visible_signature": "blue droplets",
-  "categories": [
-   {
-    "id": "water_type",
-    "name": "Water type",
-    "description": "Works around currents.",
-    "everyday_use": "Rinse market baskets.",
-    "combat_use": "Use a shallow basin.",
-    "visual": "blue droplets",
-    "color": "blue"
-   },
-   {
-    "id": "grass_type",
-    "name": "Grass type",
-    "description": "Uses plant growth.",
-    "everyday_use": "Support a sapling.",
-    "combat_use": "Make an overhead arch.",
-    "visual": "green coils",
-    "color": "green"
-   },
-   {
-    "id": "fire_type",
-    "name": "Fire type",
-    "description": "Controls heat.",
-    "everyday_use": "Warm a cold shelter.",
-    "combat_use": "Move the team under cover.",
-    "visual": "orange flicker",
-    "color": "orange"
-   },
-   {
-    "id": "electric_type",
-    "name": "Electric type",
-    "description": "Signals through sparks.",
-    "everyday_use": "Light a route sign.",
-    "combat_use": "Send one familiar rhythm.",
-    "visual": "yellow blink",
-    "color": "yellow"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "beginner",
-    "label": "beginner",
-    "meaning": "Train with an original companion and challenge a local gym.",
-    "order": 0
-   },
-   {
-    "id": "challenger",
-    "label": "challenger",
-    "meaning": "Type matchups influence battles",
-    "order": 1
-   },
-   {
-    "id": "league_entrant",
-    "label": "league entrant",
-    "meaning": "A tired partner needs rest",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "A partner has its own will",
-   "Type matchups influence battles",
-   "A referee applies gym rules",
-   "A badge requires a recognized challenge"
-  ],
-  "combat_logic": [
-   "A current cannot carry the load.",
-   "More growth narrows the road.",
-   "Open heat fades in the shower.",
-   "More pulses confuse travelers."
-  ],
-  "naming_pattern": "Invent a short Pokemon types nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "A partner has its own will.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Type matchups influence battles.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "A referee applies gym rules.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A badge requires a recognized challenge.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "A tired partner needs rest.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "Evolution depends on the species.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Reward good care.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Use original companion silhouettes.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "trainer",
-    "term": "trainer",
-    "meaning": "partner guide",
-    "usage": "trainer — partner guide",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "type",
-    "term": "type",
-    "meaning": "elemental affinity",
-    "usage": "type — elemental affinity",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "gym",
-    "term": "gym",
-    "meaning": "challenge venue",
-    "usage": "gym — challenge venue",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "badge",
-    "term": "badge",
-    "meaning": "earned proof",
-    "usage": "badge — earned proof",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "league",
-    "term": "league",
-    "meaning": "regional competition",
-    "usage": "league — regional competition",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "partner",
-    "term": "partner",
-    "meaning": "trusted creature",
-    "usage": "partner — trusted creature",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "move",
-    "term": "move",
-    "meaning": "learned action",
-    "usage": "move — learned action",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "route",
-    "term": "route",
-    "meaning": "travel path",
-    "usage": "route — travel path",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "evolution",
-    "term": "evolution",
-    "meaning": "change of form",
-    "usage": "evolution — change of form",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "leader",
-    "term": "leader",
-    "meaning": "gym official",
-    "usage": "leader — gym official",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "battle",
-    "term": "battle",
-    "meaning": "regulated contest",
-    "usage": "battle — regulated contest",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "region",
-    "term": "region",
-    "meaning": "travel territory",
-    "usage": "region — travel territory",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "water_type",
-    "term": "Water type",
-    "meaning": "Works around currents.",
-    "usage": "Our water type has a plan."
-   },
-   {
-    "id": "grass_type",
-    "term": "Grass type",
-    "meaning": "Uses plant growth.",
-    "usage": "Our grass type has a plan."
-   },
-   {
-    "id": "fire_type",
-    "term": "Fire type",
-    "meaning": "Controls heat.",
-    "usage": "Our fire type has a plan."
-   },
-   {
-    "id": "electric_type",
-    "term": "Electric type",
-    "meaning": "Signals through sparks.",
-    "usage": "Our electric type has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against leaf stitches",
-  "shading": "Two tones under the platform",
-  "lighting": "Sunbeams across the berry",
-  "atmosphere": "Sunny travel and affectionate teamwork",
-  "palette": [
-   "blue",
-   "green",
-   "orange",
-   "yellow"
-  ],
-  "composition": [
-   "low past badge",
-   "overhead at Center",
-   "tight on berry"
-  ],
-  "vfx_language": [
-   "blue droplets",
-   "green coils",
-   "orange flicker",
-   "yellow blink"
-  ],
-  "signature_shapes": [
-   "hexagonal tile",
-   "lobed fruit",
-   "canvas pouch"
-  ]
- },
- "render_map": {
-  "mark_kind": "aura",
-  "mark_meaning": "Visible cue for a trainer listens to a partner",
-  "hero_power_colors": [
-   "blue",
-   "green",
-   "orange",
-   "yellow"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "cool",
-   "pastel"
-  ],
-  "backdrops": [
-   "none",
-   "trees",
-   "hills",
-   "harbor",
-   "plaza",
-   "houses"
-  ],
-  "floors": [
-   "wood",
-   "grass",
-   "tile",
-   "stone"
-  ],
-  "walls": [
-   "cream",
-   "green",
-   "gray",
-   "blue"
-  ],
-  "cast_style": "ring",
-  "power_style": "flare",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "blue cropped jacket with leaf stitches trim",
-   "green loose overshirt with leaf stitches trim",
-   "orange rolled cuffs with leaf stitches trim",
-   "yellow layered vest with leaf stitches trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "trainer",
-    "who": "trainer",
-    "description": "blue cropped jacket with leaf stitches trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "leader",
-    "who": "leader",
-    "description": "green loose overshirt with leaf stitches trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "caretaker",
-    "who": "caretaker",
-    "description": "orange rolled cuffs with leaf stitches trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "referee",
-    "who": "referee",
-    "description": "yellow layered vest with leaf stitches trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "badge",
-    "name": "badge",
-    "looks_like": "hexagonal tile",
-    "sculpt_hint": "Block the badge silhouette, split the hexagonal tile into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "berry",
-    "name": "berry",
-    "looks_like": "lobed fruit",
-    "sculpt_hint": "Block the berry silhouette, split the lobed fruit into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "bag",
-    "name": "bag",
-    "looks_like": "canvas pouch",
-    "sculpt_hint": "Block the bag silhouette, split the canvas pouch into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with leaf stitches",
-   "short uneven fringe",
-   "an expressive brow beneath a orange band"
-  ],
-  "oc_rules": [
-   "Invent a local trainer outside the central cast.",
-   "Use leaf stitches as an original motif.",
-   "Leave insignia blank.",
-   "Never combine red cap with yellow electric mouse."
-  ]
- },
- "world": {
-  "regions": [
-   "coastal route",
-   "orchard town",
-   "league district"
-  ],
-  "institutions": [
-   "gym",
-   "care center",
-   "regional league"
-  ],
-  "factions": [
-   "trainers",
-   "caretakers",
-   "leaders"
-  ],
-  "hierarchy": [
-   "beginner",
-   "challenger",
-   "league entrant"
-  ],
-  "everyday_life": [
-   "Rinse market baskets.",
-   "Support a sapling.",
-   "Warm a cold shelter.",
-   "Light a route sign.",
-   "A trainer checks the badge before leaving Gym.",
-   "A leader checks the berry before leaving Route.",
-   "A caretaker checks the bag before leaving Center."
-  ],
-  "environments": [
-   {
-    "id": "gym",
-    "name": "Gym",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Gym, platform framed by bleachers with flag in the foreground.",
-    "architecture": "Bleachers along the wood approach to the platform",
-    "lighting": "Skylights across the flag",
-    "key_objects": [
-     "platform",
-     "flag"
-    ],
-    "landmark_hint": "Oversize platform in silhouette above the flag"
-   },
-   {
-    "id": "route",
-    "name": "Route",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Route, sign framed by canopies with berry in the foreground.",
-    "architecture": "Canopies along the grass approach to the sign",
-    "lighting": "Sunbeams across the berry",
-    "key_objects": [
-     "sign",
-     "berry"
-    ],
-    "landmark_hint": "Oversize sign in silhouette above the berry"
-   },
-   {
-    "id": "center",
-    "name": "Center",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Center, counter framed by partitions with bench in the foreground.",
-    "architecture": "Partitions along the tile approach to the counter",
-    "lighting": "Fluorescents across the bench",
-    "key_objects": [
-     "counter",
-     "bench"
-    ],
-    "landmark_hint": "Oversize counter in silhouette above the bench"
-   },
-   {
-    "id": "farm",
-    "name": "Farm",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "hills",
-    "mood": "pastel",
-    "visual_brief": "Farm, fence framed by terraces with basket in the foreground.",
-    "architecture": "Terraces along the grass approach to the fence",
-    "lighting": "Dawn across the basket",
-    "key_objects": [
-     "fence",
-     "basket"
-    ],
-    "landmark_hint": "Oversize fence in silhouette above the basket"
-   },
-   {
-    "id": "port",
-    "name": "Port",
-    "kind": "exterior",
-    "floor": "wood",
-    "walls": "blue",
-    "backdrop": "harbor",
-    "mood": "cool",
-    "visual_brief": "Port, boat framed by docks with crate in the foreground.",
-    "architecture": "Docks along the wood approach to the boat",
-    "lighting": "Glints across the crate",
-    "key_objects": [
-     "boat",
-     "crate"
-    ],
-    "landmark_hint": "Oversize boat in silhouette above the crate"
-   },
-   {
-    "id": "league_gate",
-    "name": "League gate",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "cream",
-    "backdrop": "plaza",
-    "mood": "pastel",
-    "visual_brief": "League gate, arch framed by balconies with badge in the foreground.",
-    "architecture": "Balconies along the stone approach to the arch",
-    "lighting": "Daylight across the badge",
-    "key_objects": [
-     "arch",
-     "badge"
-    ],
-    "landmark_hint": "Oversize arch in silhouette above the badge"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Sunny travel and affectionate teamwork",
-  "stakes": "The route turns dusty.",
-  "humor": "Support a sapling.",
-  "pacing": "Pause at vines tie two carts together. before the choice.",
-  "themes": [
-   "A trainer listens to a partner",
-   "beginner,challenger,league entrant",
-   "Heavy rain"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Works around currents. Use a shallow basin.",
-   "world_hook": "In this town, a badge means my partner trusted me."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Uses plant growth. Make an overhead arch.",
-   "world_hook": "In this town, a partner has its own will."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Controls heat. Move the team under cover.",
-   "world_hook": "In this town, type matchups influence battles."
-  }
- ],
- "threats": [
-  {
-   "id": "dry_channel",
-   "kind": "Dry channel",
-   "signature": "The route turns dusty.",
-   "beats_normal_powers_by": "A current cannot carry the load.",
-   "counter_hint": "Use a shallow basin."
-  },
-  {
-   "id": "tangled_path",
-   "kind": "Tangled path",
-   "signature": "Vines tie two carts together.",
-   "beats_normal_powers_by": "More growth narrows the road.",
-   "counter_hint": "Make an overhead arch."
-  },
-  {
-   "id": "heavy_rain",
-   "kind": "Heavy rain",
-   "signature": "Camp lamps dim.",
-   "beats_normal_powers_by": "Open heat fades in the shower.",
-   "counter_hint": "Move the team under cover."
-  },
-  {
-   "id": "mixed_signals",
-   "kind": "Mixed signals",
-   "signature": "Signs flash together.",
-   "beats_normal_powers_by": "More pulses confuse travelers.",
-   "counter_hint": "Send one familiar rhythm."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "A partner has its own will",
-   "Type matchups influence battles",
-   "A referee applies gym rules",
-   "A badge requires a recognized challenge",
-   "A tired partner needs rest",
-   "Evolution depends on the species"
-  ],
-  "canon_characters": [
-   "Ash",
-   "Ketchum",
-   "Misty",
-   "Brock",
-   "Pikachu",
-   "Jessie",
-   "James",
-   "Meowth",
-   "Gary",
-   "Professor Oak",
-   "Serena",
-   "Dawn",
-   "Liko",
-   "Roy"
-  ],
-  "signature_moves": [
-   "Thunderbolt",
-   "Poké Ball",
-   "Pokeball",
-   "Pokédex",
-   "Team Rocket",
-   "Volt Tackle"
-  ],
-  "signature_combos": [
-   "red cap with yellow electric mouse",
-   "talking cat and uniformed duo"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -21,590 +21,708 @@
     }
   ],
   "power_system": {
-    "name": "Sibyl System, crime coefficient",
+    "name": "Psycho-Pass scans, Crime Coefficients and judgment guns",
     "system_kind": "technology",
-    "source": "Sibyl evaluates mental states",
-    "acquisition": "Train in public counseling or take a vocational placement.",
-    "visible_signature": "Chairs form a circle",
+    "source": "A citywide system constantly scans citizens' mental states and assigns each a Hue and a Crime Coefficient that predicts how likely they are to commit crimes.",
+    "acquisition": "Every citizen is scanned from birth; inspectors are selected by aptitude tests and enforcers are latent criminals given a leash.",
+    "awakening_age": null,
+    "visible_signature": "Street scanners flash over people; a citizen's Hue tints from clear to cloudy; judgment guns unfold with a hum and a voice.",
     "categories": [
       {
-        "id": "counseling",
-        "name": "Counseling",
-        "description": "Counseling in Wellness room — Host a quiet hour",
-        "everyday_use": "Host a quiet hour",
-        "combat_use": "Offer one sketchbook",
-        "visual": "Chairs form a circle",
-        "color": "blue"
+        "id": "inspector",
+        "name": "Inspector",
+        "description": "A detective with a clear Hue who leads investigations and supervises enforcers.",
+        "everyday_use": "A new inspector checks her Hue on her phone every morning before breakfast.",
+        "combat_use": "Directing raids, making judgment calls and firing only when the gun allows it.",
+        "visual": "Crisp suit, ID badge glowing, judgment gun in a careful grip.",
+        "color": "white",
+        "counters": [
+          "latent"
+        ]
       },
       {
-        "id": "career_planning",
-        "name": "Career planning",
-        "description": "Career planning in Career center — Sort career cards",
-        "everyday_use": "Sort career cards",
-        "combat_use": "Share the unfinished plans",
-        "visual": "Colored strips slide",
-        "color": "green"
+        "id": "enforcer",
+        "name": "Enforcer",
+        "description": "A latent criminal allowed to hunt criminals because they think like one.",
+        "everyday_use": "An enforcer paints in his small room in the bureau and never leaves without a guard.",
+        "combat_use": "Chasing suspects, close combat and instinctive tracking.",
+        "visual": "Rumpled coat, tired eyes, a gun that unfolds into a heavier mode.",
+        "color": "blue",
+        "counters": [
+          "inspector"
+        ]
       },
       {
-        "id": "art",
-        "name": "Art",
-        "description": "Art in Art booth — Draw daily feelings",
-        "everyday_use": "Draw daily feelings",
-        "combat_use": "Show how a painting changes",
-        "visual": "Brush strokes widen",
-        "color": "pink"
+        "id": "judgment_gun",
+        "name": "Judgment gun",
+        "description": "A smart gun that only fires when the target's Crime Coefficient crosses a line.",
+        "everyday_use": "Kids see the guns on the news and think they're like magic wands.",
+        "combat_use": "Paralyzing or eliminating targets automatically based on their scan.",
+        "visual": "Black pistol unfolding into a glowing blue weapon.",
+        "color": "cyan",
+        "counters": [
+          "clear_criminal"
+        ]
       },
       {
-        "id": "care",
-        "name": "Care",
-        "description": "Care in Intake lobby — Welcome a new pupil",
-        "everyday_use": "Welcome a new pupil",
-        "combat_use": "Pull two desks together",
-        "visual": "A name tag unfolds",
-        "color": "white"
+        "id": "latent",
+        "name": "Latent criminal",
+        "description": "A citizen whose Coefficient is high, even if they've done nothing yet.",
+        "everyday_use": "A man tries therapy and aromatherapy every week to keep his Hue clear.",
+        "combat_use": "Panicking, fleeing or lashing out when scanners turn red.",
+        "visual": "A Hue that darkens from clear to muddy brown.",
+        "color": "orange",
+        "counters": [
+          "enforcer"
+        ]
+      },
+      {
+        "id": "clear_criminal",
+        "name": "Criminally asymptomatic",
+        "description": "A rare person whose Hue stays clear even while committing crimes.",
+        "everyday_use": "A charming teacher everyone trusts, whose scans are always perfect.",
+        "combat_use": "Walking past scanners and guns that refuse to fire.",
+        "visual": "A perfectly clear Hue even with a weapon in hand.",
+        "color": "violet",
+        "counters": [
+          "judgment_gun"
+        ]
+      },
+      {
+        "id": "analyst",
+        "name": "Analyst",
+        "description": "A tech expert who tracks the city's data, cameras and Hue records.",
+        "everyday_use": "An analyst plays holo games in her lab while scanning a million faces.",
+        "combat_use": "Pulling camera feeds, scanning histories and finding hidden suspects.",
+        "visual": "Floating screens and scrolling data in a dark lab.",
+        "color": "green",
+        "counters": [
+          "clear_criminal"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the counseling scene. Story duty only, not a canon power level."
+        "id": "citizen",
+        "label": "Citizen",
+        "meaning": "Clear Hue, ordinary life.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the career planning scene. Story duty only, not a canon power level."
+        "id": "latent_t",
+        "label": "Latent criminal",
+        "meaning": "High Coefficient, under watch.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the art scene. Story duty only, not a canon power level."
+        "id": "enforcer_t",
+        "label": "Enforcer",
+        "meaning": "Latent criminal working for the bureau.",
+        "order": 2
+      },
+      {
+        "id": "inspector_t",
+        "label": "Inspector",
+        "meaning": "Leads cases with a clear Hue.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Every speaker interrupts",
-      "Two friends get different choices",
-      "A color becomes a cruel label",
-      "Nobody sits nearby"
+      "Stress from investigations can cloud an inspector's own Hue.",
+      "A clouded inspector can be demoted to enforcer forever.",
+      "The judgment gun refuses to fire on targets with low Coefficients.",
+      "Enforcers can never leave without an inspector watching them."
     ],
     "combat_logic": [
-      "Offer one sketchbook",
-      "Share the unfinished plans",
-      "Show how a painting changes",
-      "Pull two desks together"
+      "The gun decides who can be shot, so criminals use scans as weapons.",
+      "Enforcers find criminals because they think like them.",
+      "A clear-Hue criminal has to be stopped without the gun.",
+      "Keeping calm keeps your Hue clear in the middle of a crisis."
     ],
-    "naming_pattern": "Use a plain nickname based on chairs form a circle. No named canon ability.",
+    "naming_pattern": "Cases are named '<District> <Number> Incident'. Never canon case names.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "Sibyl evaluates mental states."
+        "id": "scanned",
+        "text": "Every citizen's mental state is scanned constantly on streets, in homes and at work.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "Hue can cloud."
+        "id": "coefficient",
+        "text": "A Crime Coefficient over a set line marks someone as a latent criminal, even with no crime.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "Crime Coefficient represents assessed potential."
+        "id": "gun_decides",
+        "text": "Judgment guns only fire when the target's Coefficient is high enough, and the gun chooses the mode.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "A reading is not proof of a past act."
+        "id": "hue_stress",
+        "text": "Stress, fear and anger cloud a person's Hue, so citizens use therapy and drugs to stay clear.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "Inspectors supervise Enforcers."
+        "id": "enforcers",
+        "text": "Enforcers are latent criminals allowed to hunt others but always supervised by inspectors.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "Enforcers are latent criminals."
+        "id": "system_jobs",
+        "text": "The system assigns jobs and life paths based on aptitude scans.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Career recommendations influence work."
+        "id": "drones",
+        "text": "Drones and holograms handle everyday work and hide the city's ugly corners.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "Public welfare shapes ordinary life."
+        "id": "asymptomatic",
+        "text": "Very rare people stay clear while committing crimes, and the system cannot judge them.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "A friend cannot override Sibyl."
+        "id": "no_magic",
+        "text": "There is no magic; everything comes from technology and human minds.",
+        "kind": "hard"
+      },
+      {
+        "id": "doubt",
+        "text": "Inspectors who start doubting the system risk clouding their own Hue.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "sibyl_system",
-        "term": "Sibyl System",
-        "meaning": "social assessment system",
-        "usage": "Sibyl System? That's social assessment system.",
+        "id": "psycho_t",
+        "term": "Psycho-Pass",
+        "meaning": "A person's full mental scan profile",
+        "usage": "his Psycho-Pass just spiked",
         "canon_proper_noun": true
       },
       {
         "id": "hue",
         "term": "Hue",
-        "meaning": "a visible color reading",
-        "usage": "Hue? That's a visible color reading.",
+        "meaning": "Color showing how clear a mind is",
+        "usage": "my Hue is getting cloudy",
         "canon_proper_noun": false
       },
       {
-        "id": "crime_coefficient",
+        "id": "coef",
         "term": "Crime Coefficient",
-        "meaning": "a risk score",
-        "usage": "Crime Coefficient? That's a risk score.",
+        "meaning": "Number predicting criminal tendencies",
+        "usage": "his Crime Coefficient is over three hundred",
         "canon_proper_noun": false
       },
       {
-        "id": "inspector",
-        "term": "Inspector",
-        "meaning": "a supervising investigator",
-        "usage": "Inspector? That's a supervising investigator.",
+        "id": "gun",
+        "term": "judgment gun",
+        "meaning": "Smart gun that reads the target",
+        "usage": "the judgment gun won't fire",
         "canon_proper_noun": false
       },
       {
-        "id": "enforcer",
-        "term": "Enforcer",
-        "meaning": "a field investigator",
-        "usage": "Enforcer? That's a field investigator.",
+        "id": "paralyzer",
+        "term": "paralyzer mode",
+        "meaning": "Gun setting that stuns a suspect",
+        "usage": "switching to paralyzer mode",
         "canon_proper_noun": false
       },
       {
-        "id": "latent_criminal",
+        "id": "eliminator",
+        "term": "lethal mode",
+        "meaning": "Gun setting for very high Coefficients",
+        "usage": "the gun switched to lethal mode",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "latent_term",
         "term": "latent criminal",
-        "meaning": "an official category",
-        "usage": "latent criminal? That's an official category.",
+        "meaning": "Person flagged before any crime",
+        "usage": "they arrested him as a latent criminal",
         "canon_proper_noun": false
       },
       {
-        "id": "public_safety_bureau",
-        "term": "Public Safety Bureau",
-        "meaning": "a government office",
-        "usage": "Public Safety Bureau? That's a government office.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "ministry_of_welfare",
-        "term": "Ministry of Welfare",
-        "meaning": "a ministry",
-        "usage": "Ministry of Welfare? That's a ministry.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "hologram",
-        "term": "hologram",
-        "meaning": "a projected appearance",
-        "usage": "hologram? That's a projected appearance.",
+        "id": "inspector_term",
+        "term": "inspector",
+        "meaning": "Detective with a clear Hue who leads cases",
+        "usage": "the inspector gave the order",
         "canon_proper_noun": false
       },
       {
-        "id": "drone",
-        "term": "drone",
-        "meaning": "an automated machine",
-        "usage": "drone? That's an automated machine.",
+        "id": "enforcer_term",
+        "term": "enforcer",
+        "meaning": "Supervised latent criminal who hunts others",
+        "usage": "enforcers, follow me",
         "canon_proper_noun": false
       },
       {
-        "id": "counseling",
-        "term": "counseling",
-        "meaning": "guided care",
-        "usage": "counseling? That's guided care.",
+        "id": "scanner",
+        "term": "street scanner",
+        "meaning": "Camera that reads passersby's minds",
+        "usage": "the street scanner flashed red",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hue_check",
+        "term": "Hue check",
+        "meaning": "Quick personal scan on a phone",
+        "usage": "do a Hue check before you leave",
         "canon_proper_noun": false
       },
       {
         "id": "therapy",
-        "term": "therapy",
-        "meaning": "mental health support",
-        "usage": "therapy? That's mental health support.",
+        "term": "stress care",
+        "meaning": "Treatment to clear a cloudy Hue",
+        "usage": "I need stress care after that case",
         "canon_proper_noun": false
+      },
+      {
+        "id": "holo",
+        "term": "holo cover",
+        "meaning": "Hologram hiding ugly buildings or rooms",
+        "usage": "the holo cover hides the ruins",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "aptitude",
+        "term": "aptitude result",
+        "meaning": "Scan deciding someone's career",
+        "usage": "my aptitude result chose this job",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bureau",
+        "term": "bureau",
+        "meaning": "Public safety office running inspectors",
+        "usage": "back to the bureau, now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sibyl",
+        "term": "Sibyl System",
+        "meaning": "The system judging everyone's minds",
+        "usage": "the Sibyl System is never wrong",
+        "canon_proper_noun": true
       }
     ]
   },
   "visual_dna": {
-    "linework": "precise grids",
-    "shading": "Split values with blue in the shadow",
-    "lighting": "flat panels against morning haze",
-    "atmosphere": "Sterile unease",
+    "linework": "Clean, realistic lines with sharp tech details.",
+    "shading": "Cool muted tones with neon highlights.",
+    "lighting": "Blue city glow, holograms and dark rain.",
+    "atmosphere": "Spotless high-tech city hiding grimy back alleys.",
     "palette": [
-      "blue",
-      "green",
-      "pink",
-      "white"
+      "scanner blue",
+      "hue clear white",
+      "cloudy brown",
+      "neon violet"
     ],
     "composition": [
-      "Open wide on Wellness room",
-      "Isolate light palette",
-      "Close on School platform"
+      "gun scanning a suspect",
+      "inspector and enforcer back to back",
+      "city of holograms at night"
     ],
     "vfx_language": [
-      "Chairs form a circle",
-      "Colored strips slide",
-      "Brush strokes widen",
-      "A name tag unfolds"
+      "scanning lines",
+      "gun mode unfolding",
+      "hologram glitches"
     ],
     "signature_shapes": [
-      "precise grids",
-      "hue swatches",
-      "glass partitions"
+      "judgment gun",
+      "street scanner",
+      "holo mask"
     ]
   },
   "render_map": {
     "mark_kind": "label",
-    "mark_meaning": "Visible cue for Counseling. Editorial overlay only, no new powers.",
+    "mark_meaning": "Labels show each person's Coefficient and Hue; they turn red when someone becomes a target.",
     "hero_power_colors": [
+      "white",
       "blue",
+      "cyan",
       "green",
-      "pink",
-      "white"
+      "violet"
     ],
-    "crowd_color": "white",
-    "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
-    ],
-    "floors": [
-      "carpet",
-      "wood",
-      "tile",
-      "grass",
-      "concrete"
-    ],
-    "walls": [
-      "gray",
-      "cream",
-      "teal",
-      "green",
-      "navy"
-    ],
+    "crowd_color": "gold",
+    "threat_color": "orange",
     "moods": [
       "cool",
-      "warm",
-      "pastel"
+      "gloomy",
+      "neon"
     ],
     "backdrops": [
       "city",
-      "schoolyard",
-      "plaza",
-      "trees",
-      "suburban"
+      "neon",
+      "alley",
+      "ruins"
+    ],
+    "floors": [
+      "street",
+      "tile",
+      "concrete"
+    ],
+    "walls": [
+      "navy",
+      "gray",
+      "white",
+      "black"
+    ],
+    "cast_style": "beam",
+    "power_style": "ring",
+    "camera_bias": [
+      "insert",
+      "shoulder",
+      "wide"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "precise grids silhouette",
-      "hue swatches silhouette",
-      "glass partitions silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "young inspector in a suit",
+      "tall enforcer in a long coat",
+      "clean-cut man with a perfect smile"
     ],
     "wardrobe": [
       {
-        "id": "counseling",
-        "who": "Counseling specialist",
-        "description": "blue satchel with precise grids on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "inspector_w",
+        "who": "Inspectors",
+        "description": "Neat dark suit with an ID badge and earpiece",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
       },
       {
-        "id": "career_planning",
-        "who": "Career planning specialist",
-        "description": "green varsity with hue swatches on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "enforcer_w",
+        "who": "Enforcers",
+        "description": "Loose coat, shirt and tie with a gun holster",
+        "renderer_outfit": "scarf",
+        "target_outfit": "noble_coat"
       },
       {
-        "id": "art",
-        "who": "Art specialist",
-        "description": "pink overalls with glass partitions on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "citizen_w",
+        "who": "Citizens",
+        "description": "Clean bright clothes with hologram accessories",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
       },
       {
-        "id": "care",
-        "who": "Care specialist",
-        "description": "white scarf with precise grids on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "tactical_w",
+        "who": "Riot teams",
+        "description": "Black tactical armor with helmet and visor",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
       }
+    ],
+    "hair_face": [
+      "neat bob haircut",
+      "tired enforcer eyes",
+      "calm smile"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "wellness room pass",
-        "looks_like": "blue pass bearing a sketch of round stool",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "gun_g",
+        "name": "judgment gun",
+        "looks_like": "a sleek pistol",
+        "sculpt_hint": "box grip, long angular barrel"
       },
       {
-        "id": "parcel",
-        "name": "career center parcel",
-        "looks_like": "green parcel bearing a sketch of job panel",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "device",
+        "name": "wrist device",
+        "looks_like": "a watch",
+        "sculpt_hint": "band, small screen"
       },
       {
-        "id": "journal",
-        "name": "art booth journal",
-        "looks_like": "pink journal bearing a sketch of light palette",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "drone_g",
+        "name": "police drone",
+        "looks_like": "a small hovering pod",
+        "sculpt_hint": "oval, side rotors"
       }
     ],
+    "species_traits": [],
+    "faction_marks": [
+      "bureau badges",
+      "Hue readouts"
+    ],
     "oc_rules": [
-      "No immune mastermind and gifted inspector pairing",
-      "Create a worker from Tokyo",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No new inspector with a bob cut paired with a scarred enforcer.",
+      "No white-haired criminal who quotes old books.",
+      "OC cases and districts are invented.",
+      "OC judgment guns get new names."
     ]
   },
   "world": {
     "regions": [
-      "Tokyo",
-      "residential district",
-      "industrial district"
+      "central city",
+      "abandoned districts",
+      "border zones"
     ],
     "institutions": [
-      "Public Safety Bureau",
-      "Ministry of Welfare",
-      "counseling office"
+      "public safety bureau",
+      "the system",
+      "therapy centers"
     ],
     "factions": [
-      "Inspectors",
-      "Enforcers",
-      "citizens"
+      "inspectors",
+      "enforcers",
+      "latent criminals",
+      "asymptomatic criminals"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "the system",
+      "bureau chief",
+      "inspectors",
+      "enforcers",
+      "citizens"
     ],
     "everyday_life": [
-      "Host a quiet hour",
-      "Sort career cards",
-      "Draw daily feelings",
-      "Welcome a new pupil",
-      "Inventory rain sculpture",
-      "Sketch paired seats",
-      "Run errands between Wellness room and Career center"
+      "Citizens check their Hue on their phones like checking the weather.",
+      "Holograms change apartment decor with a voice command.",
+      "Street scanners flash quietly over crowds at every crossing.",
+      "Therapy centers are packed after a scary news story.",
+      "Drones deliver meals and sweep streets all night.",
+      "Kids take aptitude tests that decide their future jobs.",
+      "Enforcers eat dinner alone in their rooms inside the bureau."
     ],
     "environments": [
       {
-        "id": "wellness_room",
-        "name": "Wellness room",
+        "id": "bureau",
+        "name": "Bureau Office",
         "kind": "interior",
-        "floor": "carpet",
-        "walls": "gray",
-        "backdrop": "city",
+        "floor": "tile",
+        "walls": "navy",
+        "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Wellness room — round stool against straight office grids, blue accents.",
-        "architecture": "straight office grids",
-        "lighting": "flat panels",
+        "visual_brief": "Bureau office where inspectors and enforcers plan cases",
+        "architecture": "Desks, wall screens, a meeting table",
+        "lighting": "Cool blue screen light",
         "key_objects": [
-          "round stool",
-          "swivel chair"
+          "desk",
+          "screen",
+          "coffee"
         ],
-        "landmark_hint": "round stool framed by straight office grids"
+        "landmark_hint": "a giant screen"
       },
       {
-        "id": "career_center",
-        "name": "Career center",
+        "id": "street",
+        "name": "Holo Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Clean city street with scanners on every corner",
+        "architecture": "Shops, holo signs, a crosswalk",
+        "lighting": "Bright, cheerful daylight",
+        "key_objects": [
+          "scanner",
+          "drone",
+          "bench"
+        ],
+        "landmark_hint": "a scanner pole"
+      },
+      {
+        "id": "ruins",
+        "name": "Abandoned District",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Abandoned district outside the scanners' reach",
+        "architecture": "Crumbling buildings, trash, broken signs",
+        "lighting": "Dim gray light and flickering lamps",
+        "key_objects": [
+          "rubble",
+          "sign",
+          "fire barrel"
+        ],
+        "landmark_hint": "a broken sign"
+      },
+      {
+        "id": "lab",
+        "name": "Analyst Lab",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Dark lab where analysts track the city's data",
+        "architecture": "Curved desks, floating screens, servers",
+        "lighting": "Neon violet screen glow",
+        "key_objects": [
+          "screen",
+          "server",
+          "chair"
+        ],
+        "landmark_hint": "a wall of screens"
+      },
+      {
+        "id": "room",
+        "name": "Enforcer Room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Small room where an enforcer lives inside the bureau",
+        "architecture": "Bed, bookshelf, easel",
+        "lighting": "Warm desk lamp",
+        "key_objects": [
+          "bed",
+          "book",
+          "easel"
+        ],
+        "landmark_hint": "an easel"
+      },
+      {
+        "id": "school",
+        "name": "Elite Girls' School",
         "kind": "interior",
         "floor": "wood",
         "walls": "cream",
-        "backdrop": "schoolyard",
-        "mood": "warm",
-        "visual_brief": "Career center — job panel against wide classroom windows, green accents.",
-        "architecture": "wide classroom windows",
-        "lighting": "late sun",
-        "key_objects": [
-          "job panel",
-          "desk"
-        ],
-        "landmark_hint": "job panel framed by wide classroom windows"
-      },
-      {
-        "id": "art_booth",
-        "name": "Art booth",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "cool",
-        "visual_brief": "Art booth — light palette against glazed dividers, pink accents.",
-        "architecture": "glazed dividers",
-        "lighting": "diffuse strips",
-        "key_objects": [
-          "light palette",
-          "rolling stool"
-        ],
-        "landmark_hint": "light palette framed by glazed dividers"
-      },
-      {
-        "id": "intake_lobby",
-        "name": "Intake lobby",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "teal",
-        "backdrop": "plaza",
+        "backdrop": "none",
         "mood": "pastel",
-        "visual_brief": "Intake lobby — ticket holder against slim beams, white accents.",
-        "architecture": "slim beams",
-        "lighting": "opal glow",
+        "visual_brief": "Elite school where a case quietly begins",
+        "architecture": "Classrooms, chapel, hallways",
+        "lighting": "Soft afternoon light",
         "key_objects": [
-          "ticket holder",
-          "perforated bench"
+          "desk",
+          "window",
+          "statue"
         ],
-        "landmark_hint": "ticket holder framed by slim beams"
+        "landmark_hint": "a statue"
       },
       {
-        "id": "civic_garden",
-        "name": "Civic garden",
-        "kind": "exterior",
-        "floor": "grass",
-        "walls": "green",
-        "backdrop": "trees",
-        "mood": "pastel",
-        "visual_brief": "Civic garden — rain sculpture against garden terraces, blue accents.",
-        "architecture": "garden terraces",
-        "lighting": "leaf dapple",
-        "key_objects": [
-          "rain sculpture",
-          "garden bench"
-        ],
-        "landmark_hint": "rain sculpture framed by garden terraces"
-      },
-      {
-        "id": "school_platform",
-        "name": "School platform",
+        "id": "tower",
+        "name": "Rooftop Tower",
         "kind": "exterior",
         "floor": "concrete",
         "walls": "navy",
-        "backdrop": "suburban",
-        "mood": "cool",
-        "visual_brief": "School platform — paired seats against covered walkway, green accents.",
-        "architecture": "covered walkway",
-        "lighting": "morning haze",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Tower rooftop where inspector and criminal finally meet",
+        "architecture": "Helipad, railings, antennas",
+        "lighting": "Neon city glow and rain",
         "key_objects": [
-          "paired seats",
-          "timetable"
+          "rail",
+          "antenna",
+          "helipad"
         ],
-        "landmark_hint": "paired seats framed by covered walkway"
+        "landmark_hint": "a helipad"
       }
     ]
   },
   "tone": {
-    "vibe": "Sterile unease",
-    "stakes": "A classmate fears being defined by a reading",
-    "humor": "A harmless mix-up involving job panel",
-    "pacing": "Quick demonstrations, a held reaction at Civic garden, then quiet proof.",
+    "vibe": "Cold, cerebral cyber-noir about justice in a world where machines judge minds.",
+    "stakes": "A case, an inspector's clear Hue and whether the system is just.",
+    "humor": "Dry enforcer remarks and rare quiet jokes.",
+    "pacing": "Slow investigation, sudden violence and long moral silences.",
     "themes": [
-      "duty",
-      "trust",
-      "Counseling"
+      "free will vs safety",
+      "justice",
+      "what makes a criminal"
     ]
   },
   "story_shapes": [
     {
-      "id": "protector_secret",
-      "fit": "A classmate fears being defined by a reading",
-      "world_hook": "In this city, my stress shows up as a color."
+      "id": "monster_hunt",
+      "fit": "Hunting a criminal the system can't judge.",
+      "world_hook": "In this city, a gun decides whether you're guilty."
     },
     {
       "id": "rival_to_ally",
-      "fit": "Share the unfinished plans",
-      "world_hook": "In our class, we compete for matching career cards."
+      "fit": "Inspector and enforcer partnership.",
+      "world_hook": "In this city, criminals are hired to catch other criminals."
     },
     {
-      "id": "mentor_debt",
-      "fit": "Pull two desks together",
-      "world_hook": "In my school, one counselor keeps drawings from every year."
+      "id": "protector_secret",
+      "fit": "Hiding a friend's cloudy Hue.",
+      "world_hook": "In this city, being sad can get you arrested."
     }
   ],
   "threats": [
     {
-      "id": "group_anxiety",
-      "kind": "Group anxiety",
-      "signature": "Group anxiety at Art booth — light palette in foreground.",
-      "beats_normal_powers_by": "Every speaker interrupts",
-      "counter_hint": "Offer one sketchbook"
+      "id": "clear_villain",
+      "kind": "asymptomatic mastermind",
+      "signature": "A charming criminal whose Hue stays perfectly clear while he plans crimes.",
+      "beats_normal_powers_by": "The judgment gun refuses to fire on him.",
+      "counter_hint": "An enforcer who stops him without the gun."
     },
     {
-      "id": "career_pressure",
-      "kind": "Career pressure",
-      "signature": "Career pressure at Intake lobby — ticket holder in foreground.",
-      "beats_normal_powers_by": "Two friends get different choices",
-      "counter_hint": "Share the unfinished plans"
+      "id": "mob",
+      "kind": "helmeted mob",
+      "signature": "Rioters wear helmets that scramble scanners and smash the city.",
+      "beats_normal_powers_by": "Scanners can't read them, so guns stay locked.",
+      "counter_hint": "Analysts finding the helmet's signal and jamming it."
     },
     {
-      "id": "public_embarrassment",
-      "kind": "Public embarrassment",
-      "signature": "Public embarrassment at Civic garden — rain sculpture in foreground.",
-      "beats_normal_powers_by": "A color becomes a cruel label",
-      "counter_hint": "Show how a painting changes"
+      "id": "hue_crash",
+      "kind": "clouding Hue",
+      "signature": "An inspector's Hue darkens after a traumatic case.",
+      "beats_normal_powers_by": "She risks becoming the latent criminal she hunts.",
+      "counter_hint": "Facing the fear instead of hiding it."
     },
     {
-      "id": "isolation",
-      "kind": "Isolation",
-      "signature": "Isolation at School platform — paired seats in foreground.",
-      "beats_normal_powers_by": "Nobody sits nearby",
-      "counter_hint": "Pull two desks together"
+      "id": "copycat",
+      "kind": "copycat criminal",
+      "signature": "A latent criminal copies a famous crime to get attention.",
+      "beats_normal_powers_by": "Panic spreads and clouds everyone's Hue.",
+      "counter_hint": "Calm public statements and fast arrests."
+    },
+    {
+      "id": "system_secret",
+      "kind": "system cover-up",
+      "signature": "Evidence suggests the system itself hides something.",
+      "beats_normal_powers_by": "No court can judge the judge.",
+      "counter_hint": "Gathering proof outside the network."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Sibyl evaluates mental states",
-      "Hue can cloud",
-      "Crime Coefficient represents assessed potential",
-      "A reading is not proof of a past act",
-      "Inspectors supervise Enforcers",
-      "No immune mastermind and gifted inspector pairing"
+      "The gun decides, not the user.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon case names.",
+      "No real crimes."
     ],
     "canon_characters": [
       "Akane Tsunemori",
-      "Akane",
       "Shinya Kogami",
-      "Kogami",
       "Shogo Makishima",
-      "Makishima",
       "Nobuchika Ginoza",
-      "Ginoza",
       "Tomomi Masaoka",
-      "Masaoka",
       "Shusei Kagari",
-      "Kagari",
       "Yayoi Kunizuka",
       "Shion Karanomori",
+      "Joshu Kasei",
       "Mika Shimotsuki",
-      "Mika"
+      "Sakuya Tsuzuki",
+      "Arata Shindo",
+      "Kei Mikhail Ignatov",
+      "Akane",
+      "Kogami",
+      "Makishima"
     ],
     "signature_moves": [
       "Dominator",
-      "Destroy Decomposer",
       "Lethal Eliminator",
       "Non-Lethal Paralyzer",
-      "Criminally Asymptomatic",
-      "Sibyl core"
+      "Decomposer",
+      "Sibyl System",
+      "Division 1"
     ],
     "signature_combos": [
-      "No immune mastermind and gifted inspector pairing",
-      "Do not combine Dominator with Destroy Decomposer"
+      "A rookie inspector with a bob cut and a scarred enforcer",
+      "A white-haired criminal whose Hue never clouds"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "Crime Coefficient over three hundred"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid the system's true nature.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore.",
+      "No real crimes."
     ]
   }
 }

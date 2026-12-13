@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -21,590 +21,704 @@
     }
   ],
   "power_system": {
-    "name": "D-mail, world lines",
+    "name": "Phone-microwave time messages, worldlines and reading steiner",
     "system_kind": "technology",
-    "source": "D-Mail can affect past decisions",
-    "acquisition": "Keep the OC an ordinary Akihabara resident affected by changed events.",
-    "visible_signature": "Flash washes the wall",
+    "source": "A rigged microwave linked to a cellphone sends short messages into the past, changing events and shifting the world onto a new worldline.",
+    "acquisition": "An amateur inventor and his friends build the device by accident in a cramped rooftop lab.",
+    "awakening_age": null,
+    "visible_signature": "The world flickers and distorts when the worldline shifts; only one person remembers the old timeline.",
     "categories": [
       {
-        "id": "photography",
-        "name": "Photography",
-        "description": "Photography in Photo counter — Print festival snapshots",
-        "everyday_use": "Print festival snapshots",
-        "combat_use": "Invite the friend again",
-        "visual": "Flash washes the wall",
-        "color": "green"
+        "id": "dmail",
+        "name": "Past message",
+        "description": "Sending a short text into the past to change someone's choice.",
+        "everyday_use": "A friend sends herself a message to buy a lottery ticket she'll regret buying.",
+        "combat_use": "Undoing a disaster by changing one small decision days earlier.",
+        "visual": "A cellphone glowing as lightning arcs from the microwave.",
+        "color": "cyan",
+        "counters": [
+          "attractor"
+        ]
       },
       {
-        "id": "repair",
-        "name": "Repair",
-        "description": "Repair in Repair shed — Straighten a sign",
-        "everyday_use": "Straighten a sign",
-        "combat_use": "Recognize the window shape",
-        "visual": "Letters align",
-        "color": "gold"
+        "id": "reading",
+        "name": "Worldline memory",
+        "description": "The rare ability to remember the old timeline after reality changes.",
+        "everyday_use": "A guy keeps seeing déjà vu in the convenience store line.",
+        "combat_use": "Tracking every change and planning the next fix.",
+        "visual": "Eyes widening as the world warps and resets.",
+        "color": "white",
+        "counters": []
       },
       {
-        "id": "planning",
-        "name": "Planning",
-        "description": "Planning in Club room — Mark a meeting time",
-        "everyday_use": "Mark a meeting time",
-        "combat_use": "Make a tiny celebration",
-        "visual": "Calendar flips",
-        "color": "white"
+        "id": "hacker",
+        "name": "Super hacker",
+        "description": "A friend who cracks any server, network or encrypted file.",
+        "everyday_use": "A guy downloads free anime and fixes the lab's broken router.",
+        "combat_use": "Breaking into secret files and stopping attackers' networks.",
+        "visual": "Green code scrolling on a crowded desk.",
+        "color": "green",
+        "counters": [
+          "agents"
+        ]
       },
       {
-        "id": "memory",
-        "name": "Memory",
-        "description": "Memory in Station exit — Recall an old tune",
-        "everyday_use": "Recall an old tune",
-        "combat_use": "Hum the melody together",
-        "visual": "Notes echo",
-        "color": "blue"
+        "id": "scientist",
+        "name": "Genius scientist",
+        "description": "A young researcher who explains and improves the device.",
+        "everyday_use": "A girl corrects a lecturer at a seminar and walks out.",
+        "combat_use": "Designing memory transfers and new machines.",
+        "visual": "Whiteboards full of equations and a lab coat.",
+        "color": "violet",
+        "counters": [
+          "attractor"
+        ]
+      },
+      {
+        "id": "agents",
+        "name": "Hidden agents",
+        "description": "People working for a secret organization tracking time travel.",
+        "everyday_use": "A friendly part-timer who smiles a little too much at the CRT shop.",
+        "combat_use": "Raids, stolen devices and guns.",
+        "visual": "Black-clad figures in a narrow stairwell.",
+        "color": "red",
+        "counters": [
+          "dmail"
+        ]
+      },
+      {
+        "id": "attractor",
+        "name": "Fate convergence",
+        "description": "The way a worldline forces certain events to happen no matter what.",
+        "everyday_use": "A friend always shows up at the same street corner on the same day.",
+        "combat_use": "Undoing every attempt to save someone.",
+        "visual": "Clocks and gears spinning together into one point.",
+        "color": "orange",
+        "counters": [
+          "reading"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "learner",
-        "label": "Learner",
-        "order": 0,
-        "meaning": "Needs guidance in the photography scene. Story duty only, not a canon power level."
+        "id": "member",
+        "label": "Lab member",
+        "meaning": "Part of the gadget lab.",
+        "order": 0
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 1,
-        "meaning": "Can act independently in the repair scene. Story duty only, not a canon power level."
+        "id": "inventor",
+        "label": "Inventor",
+        "meaning": "Builds gadgets and theories.",
+        "order": 1
       },
       {
-        "id": "lead",
-        "label": "Lead",
-        "order": 2,
-        "meaning": "Answers for others in the planning scene. Story duty only, not a canon power level."
+        "id": "traveler",
+        "label": "Time traveler",
+        "meaning": "Has changed the past.",
+        "order": 2
+      },
+      {
+        "id": "observer",
+        "label": "Observer",
+        "meaning": "Remembers every worldline.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "The meeting was never arranged",
-      "A shop has another name",
-      "A new schedule conflicts",
-      "Details refuse to settle"
+      "Only short messages fit into the past, so every word matters.",
+      "Each change creates side effects nobody planned.",
+      "Only one person remembers old timelines, so he suffers alone.",
+      "Fate keeps pushing certain events to happen anyway."
     ],
     "combat_logic": [
-      "Invite the friend again",
-      "Recognize the window shape",
-      "Make a tiny celebration",
-      "Hum the melody together"
+      "Change the past at its root, not at the moment of disaster.",
+      "Every fix must be undone in reverse order to return.",
+      "A secret organization hunts anyone experimenting with time.",
+      "Friends trust the one who remembers, even when it sounds insane."
     ],
-    "naming_pattern": "Use a plain nickname based on flash washes the wall. No named canon ability.",
+    "naming_pattern": "Gadgets are numbered 'Future Gadget No. <number>' with goofy names. Never canon gadget names.",
     "rules": [
       {
-        "id": "law_1",
-        "kind": "hard",
-        "text": "D-Mail can affect past decisions."
+        "id": "short_text",
+        "text": "Messages sent to the past are short, limited by the phone's text size, so they must be clear.",
+        "kind": "hard"
       },
       {
-        "id": "law_2",
-        "kind": "hard",
-        "text": "A small change can shift world lines."
+        "id": "worldline",
+        "text": "Each change shifts the world onto a new worldline, with different history and memories.",
+        "kind": "hard"
       },
       {
-        "id": "law_3",
-        "kind": "hard",
-        "text": "Ordinary people usually remember the current history."
+        "id": "one_remembers",
+        "text": "Only the observer remembers the old worldline; everyone else lives as if nothing changed.",
+        "kind": "hard"
       },
       {
-        "id": "law_4",
-        "kind": "hard",
-        "text": "Physical records may change too."
+        "id": "attractor_rule",
+        "text": "Some events always happen within a set of worldlines, no matter how they're changed.",
+        "kind": "hard"
       },
       {
-        "id": "law_5",
-        "kind": "hard",
-        "text": "A world line can have convergence points."
+        "id": "secret_org",
+        "text": "A secret organization researches time travel and hunts anyone who builds a time machine.",
+        "kind": "hard"
       },
       {
-        "id": "law_6",
-        "kind": "hard",
-        "text": "A time leap sends memories."
+        "id": "lab",
+        "text": "The lab is a tiny rented room above a CRT shop where friends build silly gadgets.",
+        "kind": "hard"
       },
       {
-        "id": "law_7",
-        "kind": "hard",
-        "text": "Time travel is not a public service."
+        "id": "reverse",
+        "text": "Going back to an earlier worldline means undoing each message in reverse order.",
+        "kind": "hard"
       },
       {
-        "id": "law_8",
-        "kind": "hard",
-        "text": "A past message need not change the world."
+        "id": "memory_send",
+        "text": "Advanced versions can send a person's memories into their past self.",
+        "kind": "hard"
       },
       {
-        "id": "law_9",
-        "kind": "hard",
-        "text": "A civilian lacks the protagonist's reliable recall."
+        "id": "no_magic",
+        "text": "There is no magic; everything comes from physics, phones and odd machines.",
+        "kind": "hard"
+      },
+      {
+        "id": "chuuni",
+        "text": "The lab leader acts like a mad scientist to hide how scared he is.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "d_mail",
-        "term": "D-Mail",
-        "meaning": "a message to the past",
-        "usage": "D-Mail? That's a message to the past.",
+        "id": "dmail_t",
+        "term": "past message",
+        "meaning": "Text sent to someone's phone in the past",
+        "usage": "send a past message, it'll fix this",
         "canon_proper_noun": false
       },
       {
-        "id": "world_line",
-        "term": "world line",
-        "meaning": "a possible history",
-        "usage": "world line? That's a possible history.",
+        "id": "worldline_t",
+        "term": "worldline",
+        "meaning": "One version of how history turns out",
+        "usage": "we're on a new worldline now",
         "canon_proper_noun": false
       },
       {
         "id": "divergence",
-        "term": "divergence",
-        "meaning": "distance between histories",
-        "usage": "divergence? That's distance between histories.",
+        "term": "divergence number",
+        "meaning": "Number showing how different a worldline is",
+        "usage": "the divergence number changed",
         "canon_proper_noun": false
       },
       {
-        "id": "convergence",
-        "term": "convergence",
-        "meaning": "events drawing together",
-        "usage": "convergence? That's events drawing together.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "attractor_field",
+        "id": "attractor_t",
         "term": "attractor field",
-        "meaning": "a group of world lines",
-        "usage": "attractor field? That's a group of world lines.",
+        "meaning": "Group of worldlines sharing the same fate",
+        "usage": "we can't escape this attractor field",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "reading_t",
+        "term": "reading steiner",
+        "meaning": "Power to remember the old worldline",
+        "usage": "my reading steiner kicked in",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lab_t",
+        "term": "gadget lab",
+        "meaning": "Tiny room where friends build inventions",
+        "usage": "meet at the gadget lab tonight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lab_member",
+        "term": "lab member",
+        "meaning": "Official member of the gadget lab",
+        "usage": "you're lab member number eight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gadget",
+        "term": "future gadget",
+        "meaning": "A silly invention made in the lab",
+        "usage": "future gadget number nine is useless",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "phone_wave",
+        "term": "phone microwave",
+        "meaning": "Microwave linked to a phone that sends texts back",
+        "usage": "the phone microwave is buzzing",
         "canon_proper_noun": false
       },
       {
         "id": "time_leap",
         "term": "time leap",
-        "meaning": "a memory transfer",
-        "usage": "time leap? That's a memory transfer.",
+        "meaning": "Sending your memories into your past self",
+        "usage": "I'll do a time leap to yesterday",
         "canon_proper_noun": false
       },
       {
-        "id": "akihabara",
+        "id": "organization",
+        "term": "the organization",
+        "meaning": "Secret group researching time machines",
+        "usage": "the organization is watching us",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "crt",
+        "term": "CRT shop",
+        "meaning": "Old TV store downstairs from the lab",
+        "usage": "the CRT shop owner wants rent",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ibn",
+        "term": "IBN computer",
+        "meaning": "Retro computer that can decode secret programs",
+        "usage": "we need that old IBN computer",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tutturu",
+        "term": "lab greeting",
+        "meaning": "Silly greeting used by a cheerful friend",
+        "usage": "she sang the lab greeting again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mad_sci",
+        "term": "mad scientist",
+        "meaning": "Role the lab leader plays to look brave",
+        "usage": "I am a mad scientist",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "akiba",
         "term": "Akihabara",
-        "meaning": "an electronics district",
-        "usage": "Akihabara? That's an electronics district.",
+        "meaning": "Electronics district where the lab sits",
+        "usage": "Akihabara looks different today",
         "canon_proper_noun": true
-      },
-      {
-        "id": "radio_kaikan",
-        "term": "Radio Kaikan",
-        "meaning": "a landmark building",
-        "usage": "Radio Kaikan? That's a landmark building.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "sern",
-        "term": "SERN",
-        "meaning": "a research body",
-        "usage": "SERN? That's a research body.",
-        "canon_proper_noun": true
-      },
-      {
-        "id": "lab_member",
-        "term": "lab member",
-        "meaning": "a club participant",
-        "usage": "lab member? That's a club participant.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "gadget",
-        "term": "gadget",
-        "meaning": "an invention",
-        "usage": "gadget? That's an invention.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "future",
-        "term": "future",
-        "meaning": "a possible outcome",
-        "usage": "future? That's a possible outcome.",
-        "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "fine crosshatching",
-    "shading": "Split values with green in the shadow",
-    "lighting": "lit signs against lamp pools",
-    "atmosphere": "Summer unease",
+    "linework": "Fine, slightly sketchy lines.",
+    "shading": "Muted, desaturated colors with soft shadows.",
+    "lighting": "Dim lab lamps, yellow streetlights, washed-out daylight.",
+    "atmosphere": "Crowded electronics district and a cramped, messy lab.",
     "palette": [
-      "green",
-      "gold",
-      "white",
-      "blue"
+      "lab coat white",
+      "worldline amber",
+      "phone screen cyan",
+      "rooftop gray"
     ],
     "composition": [
-      "Open wide on Photo counter",
-      "Isolate calendar wheel",
-      "Close on Attic flat"
+      "leader on the lab roof at sunset",
+      "phone microwave sparking",
+      "friend frozen in the street"
     ],
     "vfx_language": [
-      "Flash washes the wall",
-      "Letters align",
-      "Calendar flips",
-      "Notes echo"
+      "world-warping ripples",
+      "phone glow",
+      "clock gears"
     ],
     "signature_shapes": [
-      "fine crosshatching",
-      "glare circles",
-      "pixel rows"
+      "divergence meter",
+      "phone microwave",
+      "lab coat"
     ]
   },
   "render_map": {
     "mark_kind": "label",
-    "mark_meaning": "Visible cue for Photography. Editorial overlay only, no new powers.",
+    "mark_meaning": "Labels show the current worldline; they flicker when reality shifts.",
     "hero_power_colors": [
+      "cyan",
+      "white",
       "green",
-      "gold",
-      "white",
-      "blue"
+      "violet",
+      "yellow"
     ],
-    "crowd_color": "blue",
+    "crowd_color": "gold",
     "threat_color": "red",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "wide",
-      "insert",
-      "shoulder"
-    ],
-    "floors": [
-      "street",
-      "concrete",
-      "wood"
-    ],
-    "walls": [
-      "black",
-      "white",
-      "cream",
-      "navy",
-      "gray"
-    ],
     "moods": [
-      "neon",
-      "cool",
+      "gloomy",
       "warm",
-      "gloomy"
+      "cool"
     ],
     "backdrops": [
-      "alley",
-      "yard",
-      "schoolyard",
-      "suburban",
       "city",
-      "houses"
+      "neon",
+      "walls",
+      "alley"
+    ],
+    "floors": [
+      "wood",
+      "street",
+      "tile"
+    ],
+    "walls": [
+      "gray",
+      "cream",
+      "brown",
+      "navy"
+    ],
+    "cast_style": "ring",
+    "power_style": "ring",
+    "camera_bias": [
+      "insert",
+      "shoulder",
+      "two"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "fine crosshatching silhouette",
-      "glare circles silhouette",
-      "pixel rows silhouette"
-    ],
-    "hair_face": [
-      "short curls",
-      "low knot",
-      "soft brows"
+      "tall guy in a lab coat",
+      "small cheerful girl in a hat",
+      "genius girl in a jacket"
     ],
     "wardrobe": [
       {
-        "id": "photography",
-        "who": "Photography specialist",
-        "description": "green satchel with fine crosshatching on the cuffs",
-        "renderer_outfit": "satchel"
+        "id": "labcoat",
+        "who": "Lab leader",
+        "description": "Wrinkled lab coat over a black shirt",
+        "renderer_outfit": "scarf",
+        "target_outfit": "noble_coat"
       },
       {
-        "id": "repair",
-        "who": "Repair specialist",
-        "description": "gold varsity with glare circles on the cuffs",
-        "renderer_outfit": "varsity"
+        "id": "casual_w",
+        "who": "Lab members",
+        "description": "T-shirts, hoodies and jeans",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
       },
       {
-        "id": "planning",
-        "who": "Planning specialist",
-        "description": "white overalls with pixel rows on the cuffs",
-        "renderer_outfit": "overalls"
+        "id": "cosplay",
+        "who": "Cosplayers",
+        "description": "Colorful handmade costumes and wigs",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
       },
       {
-        "id": "memory",
-        "who": "Memory specialist",
-        "description": "blue scarf with fine crosshatching on the cuffs",
-        "renderer_outfit": "scarf"
+        "id": "agents_w",
+        "who": "Agents",
+        "description": "Black jackets, caps and gloves",
+        "renderer_outfit": "satchel",
+        "target_outfit": "combat_suit"
       }
+    ],
+    "hair_face": [
+      "messy black hair",
+      "round glasses",
+      "tired eyes"
     ],
     "gear": [
       {
-        "id": "pass",
-        "name": "photo counter pass",
-        "looks_like": "green pass bearing a sketch of print rack",
-        "sculpt_hint": "thin card, rim, clip, ribbon ends"
+        "id": "phone",
+        "name": "flip phone",
+        "looks_like": "a flip phone",
+        "sculpt_hint": "thin box, hinge"
       },
       {
-        "id": "parcel",
-        "name": "repair shed parcel",
-        "looks_like": "gold parcel bearing a sketch of striped sign",
-        "sculpt_hint": "box, flaps, bands, tag, tied cord"
+        "id": "microwave",
+        "name": "rigged microwave",
+        "looks_like": "a microwave",
+        "sculpt_hint": "box, door"
       },
       {
-        "id": "journal",
-        "name": "club room journal",
-        "looks_like": "white journal bearing a sketch of calendar wheel",
-        "sculpt_hint": "cover, folded pages, spine, three tabs"
+        "id": "meter",
+        "name": "worldline meter",
+        "looks_like": "a nixie tube meter",
+        "sculpt_hint": "glass tubes on a box"
       }
     ],
+    "species_traits": [],
+    "faction_marks": [
+      "lab member badge",
+      "organization symbol"
+    ],
     "oc_rules": [
-      "No lab coat inventor with persistent world line memory",
-      "Create a worker from Akihabara",
-      "Use an original seam motif",
-      "No canon insignia"
+      "No lab-coat leader who calls himself a mad scientist.",
+      "No genius girl redhead neuroscientist.",
+      "OC gadgets get new numbers and names.",
+      "OC worldlines get new numbers."
     ]
   },
   "world": {
     "regions": [
-      "Akihabara",
-      "Tokyo",
-      "Radio Kaikan"
+      "electronics district",
+      "suburbs",
+      "rooftops"
     ],
     "institutions": [
-      "Future Gadget Laboratory",
-      "SERN",
-      "local electronics store"
+      "university",
+      "secret organization",
+      "CRT shop"
     ],
     "factions": [
       "lab members",
-      "students",
-      "shopkeepers"
+      "organization agents",
+      "bystanders"
     ],
     "hierarchy": [
-      "learner",
-      "specialist",
-      "lead"
+      "organization leaders",
+      "agents",
+      "lab members"
     ],
     "everyday_life": [
-      "Print festival snapshots",
-      "Straighten a sign",
-      "Mark a meeting time",
-      "Recall an old tune",
-      "Inventory paper star",
-      "Sketch music box",
-      "Run errands between Photo counter and Repair shed"
+      "Friends lounge in a cramped lab eating instant noodles and chips.",
+      "A cheerful girl sews cosplay costumes on the lab couch.",
+      "Hackers trade rumors on internet forums late at night.",
+      "Maids hand out flyers on busy electronics district streets.",
+      "A shop owner complains about late rent from the lab upstairs.",
+      "Students sit in seminars about time travel theory.",
+      "Friends watch the sunset from the lab rooftop."
     ],
     "environments": [
       {
-        "id": "photo_counter",
-        "name": "Photo counter",
-        "kind": "exterior",
-        "floor": "street",
-        "walls": "black",
-        "backdrop": "alley",
-        "mood": "neon",
-        "visual_brief": "Photo counter — print rack against crowded balconies, green accents.",
-        "architecture": "crowded balconies",
-        "lighting": "lit signs",
-        "key_objects": [
-          "print rack",
-          "bench"
-        ],
-        "landmark_hint": "print rack framed by crowded balconies"
-      },
-      {
-        "id": "repair_shed",
-        "name": "Repair shed",
-        "kind": "exterior",
-        "floor": "concrete",
-        "walls": "white",
-        "backdrop": "yard",
-        "mood": "cool",
-        "visual_brief": "Repair shed — striped sign against prefab work bays, gold accents.",
-        "architecture": "prefab work bays",
-        "lighting": "sloping daylight",
-        "key_objects": [
-          "striped sign",
-          "service cart"
-        ],
-        "landmark_hint": "striped sign framed by prefab work bays"
-      },
-      {
-        "id": "club_room",
-        "name": "Club room",
+        "id": "lab",
+        "name": "Gadget Lab",
         "kind": "interior",
         "floor": "wood",
         "walls": "cream",
-        "backdrop": "schoolyard",
+        "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Club room — calendar wheel against wide classroom windows, white accents.",
-        "architecture": "wide classroom windows",
-        "lighting": "late sun",
+        "visual_brief": "Cramped rented lab stuffed with junk and inventions",
+        "architecture": "Couch, workbench, a fridge, a microwave",
+        "lighting": "Warm desk lamp and window light",
         "key_objects": [
-          "calendar wheel",
-          "desk"
+          "microwave",
+          "couch",
+          "computer"
         ],
-        "landmark_hint": "calendar wheel framed by wide classroom windows"
+        "landmark_hint": "the microwave"
       },
       {
-        "id": "station_exit",
-        "name": "Station exit",
-        "kind": "exterior",
-        "floor": "concrete",
-        "walls": "navy",
-        "backdrop": "suburban",
-        "mood": "cool",
-        "visual_brief": "Station exit — meeting clock against covered walkway, blue accents.",
-        "architecture": "covered walkway",
-        "lighting": "morning haze",
-        "key_objects": [
-          "meeting clock",
-          "timetable"
-        ],
-        "landmark_hint": "meeting clock framed by covered walkway"
-      },
-      {
-        "id": "festival_street",
-        "name": "Festival street",
+        "id": "street",
+        "name": "Electronics Street",
         "kind": "exterior",
         "floor": "street",
         "walls": "gray",
-        "backdrop": "city",
-        "mood": "gloomy",
-        "visual_brief": "Festival street — paper star against tower blocks, green accents.",
-        "architecture": "tower blocks",
-        "lighting": "wet reflections",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Busy electronics district full of shops and maids",
+        "architecture": "Signs, arcades, shop fronts",
+        "lighting": "Neon signs and afternoon glare",
         "key_objects": [
-          "paper star",
-          "road sign"
+          "sign",
+          "vending machine",
+          "flyer"
         ],
-        "landmark_hint": "paper star framed by tower blocks"
+        "landmark_hint": "a giant sign"
       },
       {
-        "id": "attic_flat",
-        "name": "Attic flat",
+        "id": "rooftop",
+        "name": "Lab Rooftop",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "warm",
+        "visual_brief": "Rooftop where friends talk at sunset",
+        "architecture": "Railings, a water tank, antennas",
+        "lighting": "Golden sunset",
+        "key_objects": [
+          "rail",
+          "antenna",
+          "tank"
+        ],
+        "landmark_hint": "an antenna"
+      },
+      {
+        "id": "seminar",
+        "name": "Seminar Hall",
         "kind": "interior",
         "floor": "wood",
-        "walls": "cream",
-        "backdrop": "houses",
-        "mood": "warm",
-        "visual_brief": "Attic flat — music box against narrow alcoves, gold accents.",
-        "architecture": "narrow alcoves",
-        "lighting": "lamp pools",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Lecture hall where a time travel seminar is held",
+        "architecture": "Tiered seats, podium, projector",
+        "lighting": "Projector glow",
         "key_objects": [
-          "music box",
-          "folding stool"
+          "podium",
+          "seat",
+          "screen"
         ],
-        "landmark_hint": "music box framed by narrow alcoves"
+        "landmark_hint": "a podium"
+      },
+      {
+        "id": "crt_shop",
+        "name": "CRT Shop",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Old TV shop downstairs from the lab",
+        "architecture": "Stacks of TVs, a counter, shelves",
+        "lighting": "Flickering TV glow",
+        "key_objects": [
+          "TV",
+          "counter",
+          "shelf"
+        ],
+        "landmark_hint": "a stack of TVs"
+      },
+      {
+        "id": "station",
+        "name": "Station Plaza",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Station plaza where an important meeting happens",
+        "architecture": "Ticket gates, benches, a clock",
+        "lighting": "Gray overcast light",
+        "key_objects": [
+          "clock",
+          "bench",
+          "gate"
+        ],
+        "landmark_hint": "a big clock"
+      },
+      {
+        "id": "stairwell",
+        "name": "Narrow Stairwell",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Narrow stairwell where agents corner the lab",
+        "architecture": "Steep stairs, rail, door",
+        "lighting": "Dim bulb flickering",
+        "key_objects": [
+          "stairs",
+          "door",
+          "rail"
+        ],
+        "landmark_hint": "a door"
       }
     ]
   },
   "tone": {
-    "vibe": "Summer unease",
-    "stakes": "A broken promise seems to have never happened",
-    "humor": "A harmless mix-up involving striped sign",
-    "pacing": "Quick demonstrations, a held reaction at Festival street, then quiet proof.",
+    "vibe": "Slow-burn sci-fi thriller that starts as goofy lab comedy and turns heartbreaking.",
+    "stakes": "Saving one friend's life without losing everything else.",
+    "humor": "Mad scientist poses, internet jokes and lab banter.",
+    "pacing": "Lazy early days, a sudden turn and relentless time loops.",
     "themes": [
-      "duty",
-      "trust",
-      "Photography"
+      "regret",
+      "fate",
+      "sacrifice for friends"
     ]
   },
   "story_shapes": [
     {
-      "id": "protector_secret",
-      "fit": "A broken promise seems to have never happened",
-      "world_hook": "On my street, yesterday depends on which message arrived."
+      "id": "forbidden_power",
+      "fit": "Friends accidentally build a time machine.",
+      "world_hook": "In this town, a microwave can text your past self."
     },
     {
-      "id": "rival_to_ally",
-      "fit": "Recognize the window shape",
-      "world_hook": "In this club, two photographers remember different summers."
+      "id": "protector_secret",
+      "fit": "Protecting a friend fate wants gone.",
+      "world_hook": "In this town, every way you save her leads back to the same day."
     },
     {
       "id": "mentor_debt",
-      "fit": "Hum the melody together",
-      "world_hook": "At our shop, an old tune means a customer is late."
+      "fit": "A stranger from the future.",
+      "world_hook": "In this town, the new part-timer knows things she shouldn't."
     }
   ],
   "threats": [
     {
-      "id": "altered_plan",
-      "kind": "Altered plan",
-      "signature": "Altered plan at Club room — calendar wheel in foreground.",
-      "beats_normal_powers_by": "The meeting was never arranged",
-      "counter_hint": "Invite the friend again"
+      "id": "org",
+      "kind": "organization raid",
+      "signature": "Armed agents storm the lab to seize the time machine.",
+      "beats_normal_powers_by": "Friends with gadgets can't fight guns.",
+      "counter_hint": "Sending a message into the past so the raid never happens."
     },
     {
-      "id": "changed_street",
-      "kind": "Changed street",
-      "signature": "Changed street at Station exit — meeting clock in foreground.",
-      "beats_normal_powers_by": "A shop has another name",
-      "counter_hint": "Recognize the window shape"
+      "id": "fate",
+      "kind": "fate convergence",
+      "signature": "A friend dies the same day no matter what the lab changes.",
+      "beats_normal_powers_by": "Every fix leads back to the same ending.",
+      "counter_hint": "Shifting to a whole new set of worldlines."
     },
     {
-      "id": "missed_festival",
-      "kind": "Missed festival",
-      "signature": "Missed festival at Festival street — paper star in foreground.",
-      "beats_normal_powers_by": "A new schedule conflicts",
-      "counter_hint": "Make a tiny celebration"
+      "id": "side_effects",
+      "kind": "butterfly effect",
+      "signature": "A small text changes someone's whole life in a bad way.",
+      "beats_normal_powers_by": "Nobody else remembers what was lost.",
+      "counter_hint": "Undoing changes in reverse order."
     },
     {
-      "id": "faint_recollection",
-      "kind": "Faint recollection",
-      "signature": "Faint recollection at Attic flat — music box in foreground.",
-      "beats_normal_powers_by": "Details refuse to settle",
-      "counter_hint": "Hum the melody together"
+      "id": "spy",
+      "kind": "friend who's a spy",
+      "signature": "A trusted friend secretly works for the organization.",
+      "beats_normal_powers_by": "She knows every lab secret.",
+      "counter_hint": "Understanding why she was forced to help."
+    },
+    {
+      "id": "burnout",
+      "kind": "loop burnout",
+      "signature": "The observer repeats the same days until he breaks down.",
+      "beats_normal_powers_by": "Exhaustion beats any plan.",
+      "counter_hint": "Telling a friend the truth and sharing the weight."
     }
   ],
   "guardrails": {
     "never_break": [
-      "D-Mail can affect past decisions",
-      "A small change can shift world lines",
-      "Ordinary people usually remember the current history",
-      "Physical records may change too",
-      "A world line can have convergence points",
-      "No lab coat inventor with persistent world line memory"
+      "Time has costs.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon gadget names.",
+      "No real companies."
     ],
     "canon_characters": [
       "Rintaro Okabe",
-      "Okabe",
-      "Mayuri Shiina",
-      "Mayuri",
+      "Okabe Rintaro",
       "Kurisu Makise",
-      "Kurisu",
+      "Mayuri Shiina",
       "Itaru Hashida",
-      "Daru",
       "Suzuha Amane",
-      "Suzuha",
+      "Ruka Urushibara",
       "Faris NyanNyan",
-      "Luka Urushibara",
       "Moeka Kiryu",
-      "Yugo Tennouji",
-      "Nae Tennouji",
-      "John Titor"
+      "Tennouji Yugo",
+      "Hououin Kyouma",
+      "Daru",
+      "Mayuri",
+      "Kurisu",
+      "Okabe",
+      "Suzuha"
     ],
     "signature_moves": [
+      "D-Mail",
       "Reading Steiner",
-      "PhoneWave",
-      "Operation Skuld",
-      "IBN 5100",
-      "Future Gadget 8",
+      "Phone Microwave",
+      "SERN",
+      "Time Leap Machine",
       "El Psy Kongroo"
     ],
     "signature_combos": [
-      "No lab coat inventor with persistent world line memory",
-      "Do not combine Reading Steiner with PhoneWave"
+      "A lab-coat leader who calls himself a mad scientist",
+      "A redhead genius neuroscientist and a phone microwave"
     ],
-    "spoiler_policy": "Stay near the opening premise. Avoid origin twists and final allegiances.",
+    "famous_lines": [
+      "El Psy Kongroo",
+      "Tuturu"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the true ending.",
     "content_limits": [
-      "No gore",
-      "No sexual content",
-      "Keep dangerous equipment off screen"
+      "No gore.",
+      "No real companies."
     ]
   }
 }

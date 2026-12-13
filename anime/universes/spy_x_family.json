@@ -1,624 +1,727 @@
 {
- "id": "spy_x_family",
- "title": "Spy x Family",
- "aliases": [
-  "Spy × Family",
-  "Spy Family"
- ],
- "subgenres": [
-  "supernatural"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Spy x Family · www.viz.com",
-   "kind": "official",
-   "url": "https://www.viz.com/spy-x-family",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "spy_x_family",
+  "title": "Spy x Family",
+  "aliases": [
+    "Spy × Family",
+    "Spy Family"
+  ],
+  "subgenres": [
+    "supernatural"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Spy x Family · www.viz.com",
+      "kind": "official",
+      "url": "https://www.viz.com/spy-x-family",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Secret identities, spycraft, assassin skills and one mind-reading kid",
+    "system_kind": "social",
+    "source": "Power comes from training, disguises and secrets: a spy, an assassin and a telepathic child form a fake family, each hiding who they really are.",
+    "acquisition": "Spies and assassins train for years; telepathy came from a secret lab experiment on the child.",
+    "awakening_age": null,
+    "visible_signature": "Thought bubbles float over people's heads only for the telepath; spies change faces with masks and tiny gadgets.",
+    "categories": [
+      {
+        "id": "spy",
+        "name": "Master spy",
+        "description": "An agent who wins with disguises, planning, gadgets and endless backup plans.",
+        "everyday_use": "A dad fixes a leaky faucet while secretly memorizing the neighbors' schedules.",
+        "combat_use": "Infiltrating parties, swapping identities and outthinking enemy agents.",
+        "visual": "A mask peeled off in one motion, revealing a calm face.",
+        "color": "blue",
+        "counters": [
+          "secret_police"
+        ]
+      },
+      {
+        "id": "assassin",
+        "name": "Elite assassin",
+        "description": "A killer for hire with unreal strength and speed, gentle at home.",
+        "everyday_use": "A shy office clerk accidentally crushes a soda can while blushing.",
+        "combat_use": "Lightning kicks and needle-like weapons in close quarters.",
+        "visual": "Black dress, golden stilettos and a blurred spin kick.",
+        "color": "red",
+        "counters": [
+          "spy"
+        ]
+      },
+      {
+        "id": "telepath",
+        "name": "Telepath child",
+        "description": "A little kid who hears everyone's thoughts and hides it from her family.",
+        "everyday_use": "A girl cheats on a quiz by reading the classmate next to her.",
+        "combat_use": "Warning parents of danger with silly hints and fake tantrums.",
+        "visual": "Little hair horns twitching and thought bubbles popping.",
+        "color": "pink",
+        "counters": [
+          "secret_police"
+        ]
+      },
+      {
+        "id": "precog_dog",
+        "name": "Future-seeing dog",
+        "description": "A giant fluffy dog that sees flashes of the future.",
+        "everyday_use": "A dog drags its owner away from a sidewalk seconds before a car swerves.",
+        "combat_use": "Showing visions of bombs, ambushes and accidents.",
+        "visual": "Flash images glowing in the dog's eyes.",
+        "color": "white",
+        "counters": [
+          "assassin"
+        ]
+      },
+      {
+        "id": "secret_police",
+        "name": "Secret police",
+        "description": "State officers who hunt spies and traitors, often with cold politeness.",
+        "everyday_use": "A brother works a government office job he won't describe at dinner.",
+        "combat_use": "Interrogations, raids and surveillance.",
+        "visual": "Long coats, slick hair, hidden badge.",
+        "color": "violet",
+        "counters": [
+          "telepath"
+        ]
+      },
+      {
+        "id": "handler",
+        "name": "Spy handler",
+        "description": "A supervisor who sends missions and covers the spy's tracks.",
+        "everyday_use": "A woman runs a quiet tailor shop that's really a spy base.",
+        "combat_use": "Backup teams, fake identities and escape routes.",
+        "visual": "Tailor shop mirrors sliding open on hidden doors.",
+        "color": "cyan",
+        "counters": []
+      }
+    ],
+    "tiers": [
+      {
+        "id": "civilian",
+        "label": "Civilian",
+        "meaning": "Ordinary citizen.",
+        "order": 0
+      },
+      {
+        "id": "agent",
+        "label": "Field agent",
+        "meaning": "Spy or assassin on missions.",
+        "order": 1
+      },
+      {
+        "id": "elite",
+        "label": "Elite operative",
+        "meaning": "Legendary code-named agent.",
+        "order": 2
+      },
+      {
+        "id": "star",
+        "label": "School star",
+        "meaning": "Student earning top honors at the elite academy.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "One slip of the cover means the mission, and the family, falls apart.",
+      "Telepathy hears scary thoughts the child can't unhear.",
+      "Assassin strength is hard to hide at the dinner table.",
+      "Spying leaves no time for a real family life, even when it starts to feel real."
+    ],
+    "combat_logic": [
+      "Plan for everything, then improvise when the kid ruins the plan.",
+      "Hide your skills in public, and use them only when no one is looking.",
+      "Thoughts reveal intent before actions do.",
+      "A good cover story beats a good fight."
+    ],
+    "naming_pattern": "Missions are code-named 'Operation <Bird or Flower>'. Never canon operation names.",
+    "rules": [
+      {
+        "id": "cold_war",
+        "text": "Two neighboring countries live in an uneasy cold war, and spies keep the peace from the shadows.",
+        "kind": "hard"
+      },
+      {
+        "id": "fake_family",
+        "text": "The spy must keep up a fake family to get close to a target through an elite school.",
+        "kind": "hard"
+      },
+      {
+        "id": "secrets",
+        "text": "Each family member hides their true identity from the others, and only the child knows everything.",
+        "kind": "hard"
+      },
+      {
+        "id": "telepathy_secret",
+        "text": "The child must never reveal she reads minds, or she fears she'll be sent away.",
+        "kind": "hard"
+      },
+      {
+        "id": "school",
+        "text": "The elite school gives stars for good deeds and lightning bolts for bad behavior.",
+        "kind": "hard"
+      },
+      {
+        "id": "eight_stars",
+        "text": "Earning eight stars makes a student elite enough to meet the most powerful parents.",
+        "kind": "hard"
+      },
+      {
+        "id": "police",
+        "text": "The secret police hunt spies and can arrest anyone on suspicion.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic",
+        "text": "There is no magic; only lab-made powers in the child and the dog.",
+        "kind": "hard"
+      },
+      {
+        "id": "comedy",
+        "text": "Missions often turn into comedy, with family love sneaking up on everyone.",
+        "kind": "soft"
+      },
+      {
+        "id": "no_kill_kids",
+        "text": "Kids and pets are never seriously hurt; danger stays adventurous and funny.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "operation",
+        "term": "operation",
+        "meaning": "Secret mission with a code name",
+        "usage": "the operation depends on her grades",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cover",
+        "term": "cover",
+        "meaning": "Fake identity a spy lives under",
+        "usage": "keep your cover at the school gala",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "star",
+        "term": "star",
+        "meaning": "Award for good deeds at the elite school",
+        "usage": "she earned her first star",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bolt",
+        "term": "lightning bolt",
+        "meaning": "Punishment mark at the elite school",
+        "usage": "eight bolts and you're expelled",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "handler_t",
+        "term": "handler",
+        "meaning": "Supervisor who sends spy missions",
+        "usage": "my handler wants a report tonight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "secret_police_t",
+        "term": "secret police",
+        "meaning": "Agents who hunt spies at home",
+        "usage": "the secret police are at the door",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "interview",
+        "term": "school interview",
+        "meaning": "Test families pass to enter the school",
+        "usage": "the school interview is tomorrow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gala",
+        "term": "gala",
+        "meaning": "Fancy party full of powerful targets",
+        "usage": "the gala is the perfect chance",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "thought",
+        "term": "thought bubble",
+        "meaning": "What the telepath hears over heads",
+        "usage": "his thought bubble says he's scared",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "code_name",
+        "term": "code name",
+        "meaning": "Secret agent name used on missions",
+        "usage": "his code name is legendary",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "peanuts",
+        "term": "peanuts",
+        "meaning": "The telepath's favorite snack",
+        "usage": "peanuts make everything better",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tailor",
+        "term": "tailor shop",
+        "meaning": "Spy base hidden behind a shop",
+        "usage": "meet at the tailor shop",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "assassin_t",
+        "term": "cleaner",
+        "meaning": "Assassin who removes traitors",
+        "usage": "she's a cleaner for the garden",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lab",
+        "term": "secret lab",
+        "meaning": "Place where the kid got her powers",
+        "usage": "she ran away from the secret lab",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "imperial",
+        "term": "imperial scholar",
+        "meaning": "Top student title at the school",
+        "usage": "she wants to be an imperial scholar",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ostania",
+        "term": "Ostania",
+        "meaning": "Country where the family lives",
+        "usage": "Ostania and Westalis are at peace for now",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, expressive lines with exaggerated faces.",
+    "shading": "Bright, flat colors.",
+    "lighting": "Sunny city days and dim spy hideouts.",
+    "atmosphere": "Old-world European city with trams, cafés and elegant schools.",
+    "palette": [
+      "spy navy",
+      "assassin red",
+      "telepath pink",
+      "school gold"
+    ],
+    "composition": [
+      "family portrait hiding secrets",
+      "kid reacting to thought bubbles",
+      "assassin kick in an alley"
+    ],
+    "vfx_language": [
+      "thought bubbles",
+      "speed lines",
+      "sparkly eyes"
+    ],
+    "signature_shapes": [
+      "thought bubble",
+      "school star",
+      "spy mask"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show each person's cover identity; they flip to show true roles when secrets are near.",
+    "hero_power_colors": [
+      "blue",
+      "red",
+      "pink",
+      "white",
+      "cyan"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "violet",
+    "moods": [
+      "pastel",
+      "warm",
+      "gloomy"
+    ],
+    "backdrops": [
+      "city",
+      "plaza",
+      "houses",
+      "schoolyard"
+    ],
+    "floors": [
+      "street",
+      "wood",
+      "tile",
+      "stone"
+    ],
+    "walls": [
+      "cream",
+      "navy",
+      "white",
+      "red"
+    ],
+    "cast_style": "ring",
+    "power_style": "sparks",
+    "camera_bias": [
+      "insert",
+      "two",
+      "shoulder"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "tall man in a dark suit",
+      "elegant woman in a black dress",
+      "small girl with pink hair and horn clips"
+    ],
+    "wardrobe": [
+      {
+        "id": "suit_w",
+        "who": "Spies",
+        "description": "Dark three-piece suit, tie and long coat",
+        "renderer_outfit": "satchel",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "dress_w",
+        "who": "Assassins",
+        "description": "Black fitted dress with golden stilettos and rose hair",
+        "renderer_outfit": "striped",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "school_w",
+        "who": "Students",
+        "description": "Black school dress with gold trim and cap",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "police_w",
+        "who": "Secret police",
+        "description": "Long military coat with badge and gloves",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "pink hair with horn clips",
+      "neatly combed blond hair",
+      "long black hair"
+    ],
+    "gear": [
+      {
+        "id": "mask",
+        "name": "disguise mask",
+        "looks_like": "a rubber mask",
+        "sculpt_hint": "thin face shell"
+      },
+      {
+        "id": "stiletto",
+        "name": "golden stiletto",
+        "looks_like": "a thin blade",
+        "sculpt_hint": "needle, ring grip"
+      },
+      {
+        "id": "plush",
+        "name": "plush toy",
+        "looks_like": "a toy",
+        "sculpt_hint": "round body, ears"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "school stars",
+      "secret police badges"
+    ],
+    "oc_rules": [
+      "No pink-haired telepath girl with horn clips.",
+      "No spy dad with an assassin mom and a fluffy future dog.",
+      "OC missions and code names are new.",
+      "OC schools and stars are invented."
+    ]
+  },
+  "world": {
+    "regions": [
+      "eastern capital",
+      "western rival nation",
+      "elite school district"
+    ],
+    "institutions": [
+      "elite academy",
+      "secret police",
+      "spy agency",
+      "assassin guild"
+    ],
+    "factions": [
+      "spies",
+      "assassins",
+      "secret police",
+      "school families"
+    ],
+    "hierarchy": [
+      "politicians",
+      "elite families",
+      "school staff",
+      "ordinary citizens"
+    ],
+    "everyday_life": [
+      "A family eats dinner together while each hides a different secret.",
+      "Kids at the elite school race to earn shiny stars.",
+      "Office workers ride trams past old cathedral towers.",
+      "Neighbors chat about the new family on the block.",
+      "A dad studies parenting books in the bathroom at midnight.",
+      "Dogs chase pigeons across the city's cobblestone plazas.",
+      "Mothers gossip at the school gate about grades and rich families."
+    ],
+    "environments": [
+      {
+        "id": "apartment",
+        "name": "Family Apartment",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy apartment where the fake family lives",
+        "architecture": "Dining table, couch, kids' room with toys",
+        "lighting": "Warm evening lamp light",
+        "key_objects": [
+          "table",
+          "couch",
+          "toy"
+        ],
+        "landmark_hint": "a dining table"
+      },
+      {
+        "id": "school",
+        "name": "Elite Academy",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "schoolyard",
+        "mood": "pastel",
+        "visual_brief": "Grand academy campus with towers and lawns",
+        "architecture": "Clock tower, columns, gardens",
+        "lighting": "Bright morning sun",
+        "key_objects": [
+          "clock",
+          "bench",
+          "gate"
+        ],
+        "landmark_hint": "a clock tower"
+      },
+      {
+        "id": "tailor",
+        "name": "Tailor Shop Base",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Tailor shop hiding a spy headquarters",
+        "architecture": "Mirrors, mannequins, hidden doors",
+        "lighting": "Dim lamp light",
+        "key_objects": [
+          "mirror",
+          "mannequin",
+          "phone"
+        ],
+        "landmark_hint": "a mirror"
+      },
+      {
+        "id": "gala",
+        "name": "Grand Gala Hall",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Glittering gala where spies and targets mingle",
+        "architecture": "Chandeliers, a stage, a staircase",
+        "lighting": "Golden chandelier glow",
+        "key_objects": [
+          "chandelier",
+          "table",
+          "stairs"
+        ],
+        "landmark_hint": "a chandelier"
+      },
+      {
+        "id": "street",
+        "name": "City Plaza",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Busy plaza with trams and cafés",
+        "architecture": "Fountain, cafés, tram tracks",
+        "lighting": "Sunny afternoon",
+        "key_objects": [
+          "fountain",
+          "tram",
+          "café"
+        ],
+        "landmark_hint": "a fountain"
+      },
+      {
+        "id": "alley",
+        "name": "Back Alley",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "red",
+        "backdrop": "alley",
+        "mood": "gloomy",
+        "visual_brief": "Back alley where an assassin works at night",
+        "architecture": "Brick walls, stairs, crates",
+        "lighting": "Single streetlamp",
+        "key_objects": [
+          "crate",
+          "lamp",
+          "stairs"
+        ],
+        "landmark_hint": "a lamp"
+      },
+      {
+        "id": "office",
+        "name": "City Hall Office",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "City hall office where a shy clerk works",
+        "architecture": "Rows of desks, file cabinets",
+        "lighting": "Flat office light",
+        "key_objects": [
+          "desk",
+          "file",
+          "typewriter"
+        ],
+        "landmark_hint": "a typewriter"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Warm action comedy about a fake family slowly becoming a real one.",
+    "stakes": "World peace, a school mission and a family nobody meant to love.",
+    "humor": "The kid's reactions to everyone's thoughts and parents' secret overkill.",
+    "pacing": "Quick missions, school chaos and cozy family moments.",
+    "themes": [
+      "found family",
+      "secrets and trust",
+      "peace"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "Hiding a secret identity at home.",
+      "world_hook": "In this town, the new family next door is all secrets."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "A school interview or exam.",
+      "world_hook": "In this town, the whole family must pass the school's entry interview."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A struggling kid earns a star.",
+      "world_hook": "In this town, one star at school can stop a war."
+    }
+  ],
+  "threats": [
+    {
+      "id": "police_raid",
+      "kind": "secret police inspection",
+      "signature": "Officers visit the family home asking polite but dangerous questions.",
+      "beats_normal_powers_by": "Any slip in the cover leads to arrest.",
+      "counter_hint": "The telepath hearing their suspicions and steering the answers."
+    },
+    {
+      "id": "bomb",
+      "kind": "bomb plot",
+      "signature": "Terrorists plan to strap a bomb on a dog and target a diplomat.",
+      "beats_normal_powers_by": "The spy has no warning or time to plan.",
+      "counter_hint": "The future-seeing dog showing the bomb's location."
+    },
+    {
+      "id": "hitmen",
+      "kind": "assassin squad",
+      "signature": "A gang of killers attacks a cruise ship full of guests.",
+      "beats_normal_powers_by": "Dozens of armed men at once.",
+      "counter_hint": "The assassin fighting while keeping her cover."
+    },
+    {
+      "id": "bolts",
+      "kind": "school expulsion",
+      "signature": "The kid collects lightning bolts and faces expulsion.",
+      "beats_normal_powers_by": "No spycraft can fix bad grades.",
+      "counter_hint": "Studying together and a small brave good deed."
+    },
+    {
+      "id": "rival_spy",
+      "kind": "rival spy",
+      "signature": "An enemy agent suspects the spy's cover at a gala.",
+      "beats_normal_powers_by": "He knows every spy trick.",
+      "counter_hint": "A perfect disguise and a family distraction."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Secrets stay secret from family.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon code names.",
+      "Kids never seriously hurt."
+    ],
+    "canon_characters": [
+      "Loid Forger",
+      "Yor Forger",
+      "Anya Forger",
+      "Bond Forger",
+      "Agent Twilight",
+      "Thorn Princess",
+      "Damian Desmond",
+      "Becky Blackbell",
+      "Yuri Briar",
+      "Franky Franklin",
+      "Sylvia Sherwood",
+      "Fiona Frost",
+      "Henry Henderson",
+      "Donovan Desmond",
+      "Loid",
+      "Anya"
+    ],
+    "signature_moves": [
+      "Operation Strix",
+      "Eden Academy",
+      "Stella Star",
+      "Tonitrus Bolt",
+      "Imperial Scholar",
+      "Garden assassins"
+    ],
+    "signature_combos": [
+      "A spy dad, an assassin mom and a telepath daughter",
+      "A fluffy dog that sees the future"
+    ],
+    "famous_lines": [
+      "Waku waku"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later reveals.",
+    "content_limits": [
+      "No gore.",
+      "No kids in serious danger."
+    ]
   }
- ],
- "power_system": {
-  "name": "spies, assassins, telepathy",
-  "system_kind": "social",
-  "source": "Everyday cover stories collide",
-  "acquisition": "An ordinary family helps keep a divided city calm.",
-  "visible_signature": "green lunch bag",
-  "categories": [
-   {
-    "id": "parent",
-    "name": "Parent",
-    "description": "Keeps promises.",
-    "everyday_use": "Pack a sandwich.",
-    "combat_use": "Ask another parent to help.",
-    "visual": "green lunch bag",
-    "color": "green"
-   },
-   {
-    "id": "student",
-    "name": "Student",
-    "description": "Reads classroom moods.",
-    "everyday_use": "Practice introductions.",
-    "combat_use": "Tell a small honest truth.",
-    "visual": "pink pencil taps",
-    "color": "pink"
-   },
-   {
-    "id": "teacher",
-    "name": "Teacher",
-    "description": "Values composure.",
-    "everyday_use": "Arrange award cards.",
-    "combat_use": "Thank the helpers first.",
-    "visual": "gold star glints",
-    "color": "gold"
-   },
-   {
-    "id": "neighbor",
-    "name": "Neighbor",
-    "description": "Connects households.",
-    "everyday_use": "Return borrowed dishes.",
-    "combat_use": "Ask about a favorite snack.",
-    "visual": "blue door swings",
-    "color": "blue"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "neighbor",
-    "label": "neighbor",
-    "meaning": "An ordinary family helps keep a divided city calm.",
-    "order": 0
-   },
-   {
-    "id": "school_volunteer",
-    "label": "school volunteer",
-    "meaning": "A civilian knows only public facts",
-    "order": 1
-   },
-   {
-    "id": "community_liaison",
-    "label": "community liaison",
-    "meaning": "An ordinary child cannot read minds",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "The two countries maintain fragile peace",
-   "A civilian knows only public facts",
-   "School honors reward achievement",
-   "Discipline can threaten enrollment"
-  ],
-  "combat_logic": [
-   "One parent cannot attend both.",
-   "An excuse sounds stranger.",
-   "A rehearsed speech fails.",
-   "The wrappers match."
-  ],
-  "naming_pattern": "Invent a short spies nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "The two countries maintain fragile peace.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "A civilian knows only public facts.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "School honors reward achievement.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "Discipline can threaten enrollment.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "An ordinary child cannot read minds.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "Secrets complicate family plans.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Use domestic misunderstandings.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "End with a shared gesture.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "ostania",
-    "term": "Ostania",
-    "meaning": "eastern nation",
-    "usage": "Ostania — eastern nation",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "westalis",
-    "term": "Westalis",
-    "meaning": "western nation",
-    "usage": "Westalis — western nation",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "berlint",
-    "term": "Berlint",
-    "meaning": "capital city",
-    "usage": "Berlint — capital city",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "academy",
-    "term": "academy",
-    "meaning": "elite school",
-    "usage": "academy — elite school",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "stella_star",
-    "term": "Stella Star",
-    "meaning": "merit award",
-    "usage": "Stella Star — merit award",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "tonitrus_bolt",
-    "term": "Tonitrus Bolt",
-    "meaning": "discipline mark",
-    "usage": "Tonitrus Bolt — discipline mark",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "scholar",
-    "term": "scholar",
-    "meaning": "honored pupil",
-    "usage": "scholar — honored pupil",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "interview",
-    "term": "interview",
-    "meaning": "admission meeting",
-    "usage": "interview — admission meeting",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "uniform",
-    "term": "uniform",
-    "meaning": "school clothing",
-    "usage": "uniform — school clothing",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "cover",
-    "term": "cover",
-    "meaning": "public identity",
-    "usage": "cover — public identity",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "classmate",
-    "term": "classmate",
-    "meaning": "school peer",
-    "usage": "classmate — school peer",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "truce",
-    "term": "truce",
-    "meaning": "uneasy peace",
-    "usage": "truce — uneasy peace",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "parent",
-    "term": "Parent",
-    "meaning": "Keeps promises.",
-    "usage": "Our parent has a plan."
-   },
-   {
-    "id": "student",
-    "term": "Student",
-    "meaning": "Reads classroom moods.",
-    "usage": "Our student has a plan."
-   },
-   {
-    "id": "teacher",
-    "term": "Teacher",
-    "meaning": "Values composure.",
-    "usage": "Our teacher has a plan."
-   },
-   {
-    "id": "neighbor",
-    "term": "Neighbor",
-    "meaning": "Connects households.",
-    "usage": "Our neighbor has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against midcentury diamonds",
-  "shading": "Two tones under the table",
-  "lighting": "Sunset across the bag",
-  "atmosphere": "Retro domestic farce with a tender pause",
-  "palette": [
-   "green",
-   "pink",
-   "gold",
-   "blue"
-  ],
-  "composition": [
-   "low past lunchbox",
-   "overhead at Classroom",
-   "tight on award"
-  ],
-  "vfx_language": [
-   "green lunch bag",
-   "pink pencil taps",
-   "gold star glints",
-   "blue door swings"
-  ],
-  "signature_shapes": [
-   "green lidded tin",
-   "gold star tile",
-   "canvas tote"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for everyday cover stories collide",
-  "hero_power_colors": [
-   "green",
-   "pink",
-   "gold",
-   "blue"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "cool",
-   "neon"
-  ],
-  "backdrops": [
-   "none",
-   "houses",
-   "trees",
-   "city",
-   "plaza"
-  ],
-  "floors": [
-   "wood",
-   "stone",
-   "grass",
-   "street",
-   "carpet"
-  ],
-  "walls": [
-   "cream",
-   "brown",
-   "green",
-   "gray",
-   "navy"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "green cropped jacket with midcentury diamonds trim",
-   "pink loose overshirt with midcentury diamonds trim",
-   "gold rolled cuffs with midcentury diamonds trim",
-   "blue layered vest with midcentury diamonds trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "parent",
-    "who": "parent",
-    "description": "green cropped jacket with midcentury diamonds trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "student",
-    "who": "student",
-    "description": "pink loose overshirt with midcentury diamonds trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "teacher",
-    "who": "teacher",
-    "description": "gold rolled cuffs with midcentury diamonds trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "neighbor",
-    "who": "neighbor",
-    "description": "blue layered vest with midcentury diamonds trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "lunchbox",
-    "name": "lunchbox",
-    "looks_like": "green lidded tin",
-    "sculpt_hint": "Block the lunchbox silhouette, split the green lidded tin into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "award",
-    "name": "award",
-    "looks_like": "gold star tile",
-    "sculpt_hint": "Block the award silhouette, split the gold star tile into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "bag",
-    "name": "bag",
-    "looks_like": "canvas tote",
-    "sculpt_hint": "Block the bag silhouette, split the canvas tote into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with midcentury diamonds",
-   "short uneven fringe",
-   "an expressive brow beneath a gold band"
-  ],
-  "oc_rules": [
-   "Invent a local parent outside the central cast.",
-   "Use midcentury diamonds as an original motif.",
-   "Leave insignia blank.",
-   "Never combine telepath adopted by spy and assassin."
-  ]
- },
- "world": {
-  "regions": [
-   "Berlint",
-   "Ostania",
-   "Westalis"
-  ],
-  "institutions": [
-   "academy",
-   "neighborhood office",
-   "parent council"
-  ],
-  "factions": [
-   "families",
-   "teachers",
-   "pupils"
-  ],
-  "hierarchy": [
-   "neighbor",
-   "school volunteer",
-   "community liaison"
-  ],
-  "everyday_life": [
-   "Pack a sandwich.",
-   "Practice introductions.",
-   "Arrange award cards.",
-   "Return borrowed dishes.",
-   "A parent checks the lunchbox before leaving Apartment.",
-   "A student checks the award before leaving Academy gate.",
-   "A teacher checks the bag before leaving Classroom."
-  ],
-  "environments": [
-   {
-    "id": "apartment",
-    "name": "Apartment",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Apartment, table framed by lintels with lunchbox in the foreground.",
-    "architecture": "Lintels along the wood approach to the table",
-    "lighting": "Candles across the lunchbox",
-    "key_objects": [
-     "table",
-     "lunchbox"
-    ],
-    "landmark_hint": "Oversize table in silhouette above the lunchbox"
-   },
-   {
-    "id": "academy_gate",
-    "name": "Academy gate",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "brown",
-    "backdrop": "houses",
-    "mood": "warm",
-    "visual_brief": "Academy gate, arch framed by porticos with bag in the foreground.",
-    "architecture": "Porticos along the stone approach to the arch",
-    "lighting": "Sunset across the bag",
-    "key_objects": [
-     "arch",
-     "bag"
-    ],
-    "landmark_hint": "Oversize arch in silhouette above the bag"
-   },
-   {
-    "id": "classroom",
-    "name": "Classroom",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Classroom, desk framed by cubbies with star in the foreground.",
-    "architecture": "Cubbies along the wood approach to the desk",
-    "lighting": "Sidelights across the star",
-    "key_objects": [
-     "desk",
-     "star"
-    ],
-    "landmark_hint": "Oversize desk in silhouette above the star"
-   },
-   {
-    "id": "park",
-    "name": "Park",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Park, bench framed by canopies with dog bowl in the foreground.",
-    "architecture": "Canopies along the grass approach to the bench",
-    "lighting": "Sunbeams across the dog bowl",
-    "key_objects": [
-     "bench",
-     "dog bowl"
-    ],
-    "landmark_hint": "Oversize bench in silhouette above the dog bowl"
-   },
-   {
-    "id": "city_street",
-    "name": "City street",
-    "kind": "exterior",
-    "floor": "street",
-    "walls": "gray",
-    "backdrop": "city",
-    "mood": "cool",
-    "visual_brief": "City street, tram framed by steps with sign in the foreground.",
-    "architecture": "Steps along the street approach to the tram",
-    "lighting": "Headlights across the sign",
-    "key_objects": [
-     "tram",
-     "sign"
-    ],
-    "landmark_hint": "Oversize tram in silhouette above the sign"
-   },
-   {
-    "id": "school_stage",
-    "name": "School stage",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "School stage, podium framed by curtains with curtain in the foreground.",
-    "architecture": "Curtains along the carpet approach to the podium",
-    "lighting": "Spotlights across the curtain",
-    "key_objects": [
-     "podium",
-     "curtain"
-    ],
-    "landmark_hint": "Oversize podium in silhouette above the curtain"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Retro domestic farce with a tender pause",
-  "stakes": "Two clocks appear together.",
-  "humor": "Practice introductions.",
-  "pacing": "Pause at an empty chair draws stares. before the choice.",
-  "themes": [
-   "Everyday cover stories collide",
-   "neighbor,school volunteer,community liaison",
-   "Ceremony change"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Keeps promises. Ask another parent to help.",
-   "world_hook": "In this neighborhood, my biggest secret is who packed lunch."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Reads classroom moods. Tell a small honest truth.",
-   "world_hook": "In this town, the two countries maintain fragile peace."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Values composure. Thank the helpers first.",
-   "world_hook": "In this town, a civilian knows only public facts."
-  }
- ],
- "threats": [
-  {
-   "id": "two_invitations",
-   "kind": "Two invitations",
-   "signature": "Two clocks appear together.",
-   "beats_normal_powers_by": "One parent cannot attend both.",
-   "counter_hint": "Ask another parent to help."
-  },
-  {
-   "id": "rumor",
-   "kind": "Rumor",
-   "signature": "An empty chair draws stares.",
-   "beats_normal_powers_by": "An excuse sounds stranger.",
-   "counter_hint": "Tell a small honest truth."
-  },
-  {
-   "id": "ceremony_change",
-   "kind": "Ceremony change",
-   "signature": "The order reverses.",
-   "beats_normal_powers_by": "A rehearsed speech fails.",
-   "counter_hint": "Thank the helpers first."
-  },
-  {
-   "id": "wrong_parcel",
-   "kind": "Wrong parcel",
-   "signature": "Two bags change hands.",
-   "beats_normal_powers_by": "The wrappers match.",
-   "counter_hint": "Ask about a favorite snack."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "The two countries maintain fragile peace",
-   "A civilian knows only public facts",
-   "School honors reward achievement",
-   "Discipline can threaten enrollment",
-   "An ordinary child cannot read minds",
-   "Secrets complicate family plans"
-  ],
-  "canon_characters": [
-   "Loid",
-   "Yor",
-   "Anya",
-   "Forger",
-   "Damian",
-   "Desmond",
-   "Becky",
-   "Franky",
-   "Fiona",
-   "Yuri",
-   "Henderson",
-   "Sylvia"
-  ],
-  "signature_moves": [
-   "Operation Strix",
-   "Thorn Princess",
-   "Agent Twilight",
-   "Agent Nightfall",
-   "Project Apple",
-   "Subject 007"
-  ],
-  "signature_combos": [
-   "telepath adopted by spy and assassin",
-   "precognitive white dog and pink-haired girl"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

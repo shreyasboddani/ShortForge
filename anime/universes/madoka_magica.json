@@ -1,629 +1,738 @@
 {
- "id": "madoka_magica",
- "title": "Puella Magi Madoka Magica",
- "aliases": [
-  "Mahou Shoujo Madoka Magica"
- ],
- "subgenres": [
-  "magical_girl",
-  "dark_fantasy"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Puella Magi Madoka Magica · madokamagicausa.com",
-   "kind": "official",
-   "url": "https://madokamagicausa.com/",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "madoka_magica",
+  "title": "Puella Magi Madoka Magica",
+  "aliases": [
+    "Mahou Shoujo Madoka Magica"
+  ],
+  "subgenres": [
+    "magical_girl",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Puella Magi Madoka Magica · madokamagicausa.com",
+      "kind": "official",
+      "url": "https://madokamagicausa.com/",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Wish contracts, soul gems and witch labyrinths",
+    "system_kind": "supernatural",
+    "source": "A small white creature grants any single wish in exchange for a contract; the girl becomes a magical girl, her soul sealed in a glowing gem she must keep clean.",
+    "acquisition": "A girl accepts a contract and speaks her wish; the creature pulls out her soul gem and her power takes the shape of that wish.",
+    "awakening_age": 13,
+    "visible_signature": "Each girl's soul gem glows her color; transformations burst in ribbons and light; witch labyrinths warp reality into collage-like nightmares.",
+    "categories": [
+      {
+        "id": "ranged",
+        "name": "Musket magic",
+        "description": "A girl who summons rows of ornate guns from ribbons and fires them in volleys.",
+        "everyday_use": "An older student ties up groceries with glowing ribbons on her way home.",
+        "combat_use": "Firing waves of musket shots, then a giant cannon finisher.",
+        "visual": "Golden ribbons unfurling into dozens of floating rifles.",
+        "color": "yellow",
+        "counters": [
+          "familiar"
+        ]
+      },
+      {
+        "id": "blade",
+        "name": "Sword magic",
+        "description": "A girl who conjures endless swords and heals fast from wounds.",
+        "everyday_use": "A girl practices sword spins in the park after her friend's music lesson.",
+        "combat_use": "Throwing waves of swords and charging straight into danger.",
+        "visual": "Blue cape snapping and a storm of silver blades.",
+        "color": "blue",
+        "counters": [
+          "witch"
+        ]
+      },
+      {
+        "id": "spear",
+        "name": "Spear magic",
+        "description": "A girl who fights with a chained, segmented spear and fierce instincts.",
+        "everyday_use": "A girl eats snacks nonstop while wandering arcades alone.",
+        "combat_use": "Lashing a spear through labyrinths and binding enemies.",
+        "visual": "Red spear chains whipping through a red spiral.",
+        "color": "red",
+        "counters": [
+          "blade"
+        ]
+      },
+      {
+        "id": "time",
+        "name": "Time magic",
+        "description": "A girl who stops time with a shield and uses stolen weapons.",
+        "everyday_use": "A quiet transfer student always arrives exactly when trouble starts.",
+        "combat_use": "Freezing time to set traps and dodge certain death.",
+        "visual": "A spinning gear shield and frozen raindrops.",
+        "color": "violet",
+        "counters": [
+          "witch"
+        ]
+      },
+      {
+        "id": "bow",
+        "name": "Bow magic",
+        "description": "A girl who fires arrows of pink light, kind and powerful.",
+        "everyday_use": "A gentle girl helps a lost kid find her mother at the mall.",
+        "combat_use": "Arrows that split into rain over a whole battlefield.",
+        "visual": "A rose-vine bow and streaks of pink light.",
+        "color": "pink",
+        "counters": [
+          "witch"
+        ]
+      },
+      {
+        "id": "witch",
+        "name": "Witch",
+        "description": "A monster born from despair that hides in a twisted labyrinth.",
+        "everyday_use": "People wander into empty buildings and vanish after strange marks appear.",
+        "combat_use": "Warped worlds, cursed familiars and sudden lethal traps.",
+        "visual": "Collage of paper cutouts, scribbles and grotesque shapes.",
+        "color": "black",
+        "counters": [
+          "blade"
+        ]
+      },
+      {
+        "id": "familiar",
+        "name": "Familiar",
+        "description": "Small minions that serve a witch and may grow into witches themselves.",
+        "everyday_use": "Kids describe tiny scribbled creatures giggling in alleys.",
+        "combat_use": "Swarming girls in the labyrinth's halls.",
+        "visual": "Cotton-ball beasts and scissor-legged dolls.",
+        "color": "orange",
+        "counters": [
+          "ranged"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "candidate",
+        "label": "Candidate",
+        "meaning": "Girl the creature wants to contract.",
+        "order": 0
+      },
+      {
+        "id": "magical",
+        "label": "Magical girl",
+        "meaning": "Contracted and fighting witches.",
+        "order": 1
+      },
+      {
+        "id": "veteran",
+        "label": "Veteran",
+        "meaning": "Survived many battles.",
+        "order": 2
+      },
+      {
+        "id": "legend",
+        "label": "Legend",
+        "meaning": "So powerful her wish can change the world.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "A soul gem darkens with every spell and every moment of despair.",
+      "If the gem goes fully dark, the girl becomes a witch herself.",
+      "Grief seeds from defeated witches are the only way to clean a soul gem.",
+      "A wish always comes with a cost the girl didn't expect."
+    ],
+    "combat_logic": [
+      "Hunt witches to collect grief seeds before your gem darkens.",
+      "Labyrinths are deadly mazes, so enter together.",
+      "Witches reflect despair, so understanding them reveals their weakness.",
+      "Never trust the creature that grants wishes."
+    ],
+    "naming_pattern": "Witches get odd foreign-sounding names with a theme, like '<Name> the Witch of <Thing>'. Never canon witch names.",
+    "rules": [
+      {
+        "id": "contract",
+        "text": "A girl becomes a magical girl only by contracting with the wish-granting creature.",
+        "kind": "hard"
+      },
+      {
+        "id": "one_wish",
+        "text": "The contract grants exactly one wish, and the wish shapes the girl's powers.",
+        "kind": "hard"
+      },
+      {
+        "id": "soul_gem",
+        "text": "A magical girl's soul is sealed in her soul gem; if it breaks or strays too far, her body stops.",
+        "kind": "hard"
+      },
+      {
+        "id": "darkening",
+        "text": "Using magic and feeling despair darken the soul gem, which must be cleaned with grief seeds.",
+        "kind": "hard"
+      },
+      {
+        "id": "witches",
+        "text": "Witches hide in labyrinths and drive people to despair or death.",
+        "kind": "hard"
+      },
+      {
+        "id": "grief_seed",
+        "text": "Defeated witches drop grief seeds, and girls compete for them.",
+        "kind": "hard"
+      },
+      {
+        "id": "secret",
+        "text": "Ordinary people can't see witches or their labyrinths unless they are pulled inside.",
+        "kind": "hard"
+      },
+      {
+        "id": "creature_lies",
+        "text": "The wish-granting creature never lies outright but hides the truth to get contracts.",
+        "kind": "hard"
+      },
+      {
+        "id": "turf",
+        "text": "Magical girls claim territories and sometimes fight each other over them.",
+        "kind": "soft"
+      },
+      {
+        "id": "dark_turn",
+        "text": "Cute openings often turn dark, and hope comes at a price.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "contract_t",
+        "term": "contract",
+        "meaning": "Deal trading a wish for life as a magical girl",
+        "usage": "make a contract with me and become a magical girl",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "soul_gem_t",
+        "term": "soul gem",
+        "meaning": "Glowing gem holding a magical girl's soul",
+        "usage": "her soul gem is almost black",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "grief_seed_t",
+        "term": "grief seed",
+        "meaning": "Dark seed dropped by a defeated witch",
+        "usage": "use the grief seed to clean your gem",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "witch_t",
+        "term": "witch",
+        "meaning": "Despair-born monster hiding in a labyrinth",
+        "usage": "a witch's mark is on that wall",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "labyrinth",
+        "term": "labyrinth",
+        "meaning": "Twisted pocket world a witch lives in",
+        "usage": "we're inside the labyrinth now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "familiar_t",
+        "term": "familiar",
+        "meaning": "Minion that serves a witch",
+        "usage": "the familiars are swarming us",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "witch_kiss",
+        "term": "witch's kiss",
+        "meaning": "Mark that lures victims to despair",
+        "usage": "she has a witch's kiss on her neck",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wish",
+        "term": "wish",
+        "meaning": "The single desire granted by contract",
+        "usage": "what will your wish be",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "transform",
+        "term": "transformation",
+        "meaning": "Change into magical girl form",
+        "usage": "her transformation lit the room",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "territory",
+        "term": "territory",
+        "meaning": "City area a magical girl hunts in",
+        "usage": "this is my territory, leave",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "despair",
+        "term": "despair",
+        "meaning": "Feeling that darkens the soul gem",
+        "usage": "despair is what makes witches",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "miracle",
+        "term": "miracle",
+        "meaning": "Wish-granted event that bends reality",
+        "usage": "a miracle always has a cost",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "entropy",
+        "term": "entropy",
+        "meaning": "The creature's reason for collecting wishes",
+        "usage": "it's all about entropy, it says",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hope",
+        "term": "hope",
+        "meaning": "Feeling behind every wish",
+        "usage": "hope and despair are balanced",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "incubator",
+        "term": "incubator",
+        "meaning": "Species of the wish-granting creature",
+        "usage": "the incubator has no feelings",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mitakihara",
+        "term": "Mitakihara",
+        "meaning": "City where the girls live",
+        "usage": "Mitakihara is full of witches",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Soft, round character art against sharp surreal backgrounds.",
+    "shading": "Pastel characters, collage-style witch worlds.",
+    "lighting": "Bright modern city by day, eerie labyrinth color at night.",
+    "atmosphere": "Glass-walled modern city hiding nightmare dimensions.",
+    "palette": [
+      "soul gem pink",
+      "labyrinth black",
+      "ribbon gold",
+      "sky blue"
+    ],
+    "composition": [
+      "girls against a giant witch",
+      "soul gem close-up",
+      "friends on a sunny school bridge"
+    ],
+    "vfx_language": [
+      "collage cutouts",
+      "ribbon bursts",
+      "glowing gems"
+    ],
+    "signature_shapes": [
+      "soul gem",
+      "witch silhouette",
+      "white wish creature"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Each girl's aura matches her soul gem; it dims as the gem darkens.",
+    "hero_power_colors": [
+      "pink",
+      "yellow",
+      "blue",
+      "red",
+      "violet"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "pastel",
+      "gloomy",
+      "neon"
+    ],
+    "backdrops": [
+      "city",
+      "walls",
+      "ruins",
+      "neon"
+    ],
+    "floors": [
+      "tile",
+      "street",
+      "stone"
+    ],
+    "walls": [
+      "pink",
+      "white",
+      "black",
+      "purple"
+    ],
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "insert",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "small pink-haired girl with twin tails",
+      "tall girl with drill curls and a beret",
+      "long black-haired girl with a shield"
+    ],
+    "wardrobe": [
+      {
+        "id": "school_w",
+        "who": "Students",
+        "description": "Plaid school uniform with a ribbon and knee socks",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "magical_w",
+        "who": "Magical girls",
+        "description": "Frilly transformation dress with ribbons, gloves and boots",
+        "renderer_outfit": "striped",
+        "target_outfit": "hero_suit"
+      },
+      {
+        "id": "casual_w",
+        "who": "Off duty",
+        "description": "Hoodie, shorts and sneakers",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "cape_w",
+        "who": "Sword users",
+        "description": "Short cape over a fighter's outfit",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      }
+    ],
+    "hair_face": [
+      "twin tails",
+      "drill curls",
+      "soul gem rings"
+    ],
+    "gear": [
+      {
+        "id": "gem",
+        "name": "soul gem",
+        "looks_like": "an egg-shaped gem",
+        "sculpt_hint": "egg, metal cap"
+      },
+      {
+        "id": "musket",
+        "name": "musket",
+        "looks_like": "an ornate rifle",
+        "sculpt_hint": "long barrel, curved stock"
+      },
+      {
+        "id": "shield",
+        "name": "gear shield",
+        "looks_like": "a round shield",
+        "sculpt_hint": "disk with gears"
+      }
+    ],
+    "species_traits": [
+      "the wish creature is small and white"
+    ],
+    "faction_marks": [
+      "soul gem colors"
+    ],
+    "oc_rules": [
+      "No pink-haired girl who hesitates to contract.",
+      "No black-haired time-stopping transfer student.",
+      "OC wishes and powers are new.",
+      "OC witches get new names and labyrinths."
+    ]
+  },
+  "world": {
+    "regions": [
+      "modern glass city",
+      "old suburbs",
+      "witch labyrinths"
+    ],
+    "institutions": [
+      "middle school",
+      "families",
+      "hospital"
+    ],
+    "factions": [
+      "magical girls",
+      "witches",
+      "the wish creature"
+    ],
+    "hierarchy": [
+      "veteran magical girls",
+      "new magical girls",
+      "candidates"
+    ],
+    "everyday_life": [
+      "Girls eat cake at a café after school and gossip about crushes.",
+      "A boy plays violin in a hospital room after an accident.",
+      "Students walk across a bright bridge to a glass-walled school.",
+      "A girl's mom drinks too much after long work nights.",
+      "Kids play rhythm games at the crowded arcade.",
+      "A teacher lectures the class about her failed relationships.",
+      "Families shop at a giant mall with glass ceilings."
+    ],
+    "environments": [
+      {
+        "id": "school",
+        "name": "Glass School",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Ultra-modern school with glass walls and open classrooms",
+        "architecture": "Glass panels, rows of desks, open hallway",
+        "lighting": "Bright clean daylight",
+        "key_objects": [
+          "desk",
+          "glass wall",
+          "board"
+        ],
+        "landmark_hint": "a glass wall"
+      },
+      {
+        "id": "labyrinth",
+        "name": "Witch Labyrinth",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Twisted pocket world made of collage and nightmares",
+        "architecture": "Paper cutouts, giant scissors, impossible stairs",
+        "lighting": "Sickly shifting colors",
+        "key_objects": [
+          "scissors",
+          "stairs",
+          "cake"
+        ],
+        "landmark_hint": "giant scissors"
+      },
+      {
+        "id": "city",
+        "name": "City Bridge",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Bright city bridge where friends walk to school",
+        "architecture": "Clean towers, a river, a pedestrian bridge",
+        "lighting": "Sunny morning",
+        "key_objects": [
+          "railing",
+          "bench",
+          "tree"
+        ],
+        "landmark_hint": "a bridge"
+      },
+      {
+        "id": "apartment",
+        "name": "Lonely Apartment",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Apartment where an older magical girl lives alone",
+        "architecture": "Triangle table, big window, tea set",
+        "lighting": "Warm evening light",
+        "key_objects": [
+          "table",
+          "teapot",
+          "window"
+        ],
+        "landmark_hint": "a triangle table"
+      },
+      {
+        "id": "hospital",
+        "name": "Hospital Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Hospital room where a wish begins",
+        "architecture": "Bed, window, flower vase",
+        "lighting": "Pale afternoon light",
+        "key_objects": [
+          "bed",
+          "vase",
+          "violin"
+        ],
+        "landmark_hint": "a violin case"
+      },
+      {
+        "id": "church",
+        "name": "Ruined Church",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Abandoned church where a girl prays alone",
+        "architecture": "Broken pews, stained glass, altar",
+        "lighting": "Colored light through broken glass",
+        "key_objects": [
+          "pew",
+          "altar",
+          "window"
+        ],
+        "landmark_hint": "stained glass"
+      },
+      {
+        "id": "arcade",
+        "name": "Arcade",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "purple",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Noisy arcade where girls hang out",
+        "architecture": "Game cabinets, dance machine, prize booth",
+        "lighting": "Neon screens",
+        "key_objects": [
+          "cabinet",
+          "dance pad",
+          "claw"
+        ],
+        "landmark_hint": "a dance machine"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Dark magical girl story that looks cute and turns tragic.",
+    "stakes": "A girl's soul, her friends' lives and whether hope is worth the price.",
+    "humor": "Light school moments and teacher jokes before things turn grim.",
+    "pacing": "Slow cute setup, sudden shocking turn, rising dread.",
+    "themes": [
+      "hope vs despair",
+      "sacrifice",
+      "the cost of wishes"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "forbidden_power",
+      "fit": "A girl considers a wish contract.",
+      "world_hook": "In this town, a little white creature offers any wish you want."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Girls hunt witches in labyrinths.",
+      "world_hook": "In this town, people who wander into empty buildings sometimes never come back."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "A girl protects a friend from contracting.",
+      "world_hook": "In this town, the quiet new girl keeps warning everyone not to make wishes."
+    }
+  ],
+  "threats": [
+    {
+      "id": "witch_threat",
+      "kind": "witch",
+      "signature": "A witch pulls a crowd into its labyrinth and drives them to despair.",
+      "beats_normal_powers_by": "Normal people can't see it or escape the maze.",
+      "counter_hint": "Magical girls entering together to break its core."
+    },
+    {
+      "id": "despair_threat",
+      "kind": "despair",
+      "signature": "A girl's soul gem darkens after losing someone.",
+      "beats_normal_powers_by": "No weapon fights grief.",
+      "counter_hint": "A friend who stays beside her and shares a grief seed."
+    },
+    {
+      "id": "rival",
+      "kind": "rival magical girl",
+      "signature": "A rival claims the territory and fights for grief seeds.",
+      "beats_normal_powers_by": "She knows every trick a magical girl has.",
+      "counter_hint": "Understanding her wish and why she fights."
+    },
+    {
+      "id": "creature",
+      "kind": "wish creature",
+      "signature": "The creature hides the truth to get more contracts.",
+      "beats_normal_powers_by": "It can't be killed for long and never lies outright.",
+      "counter_hint": "Asking the exact right question."
+    },
+    {
+      "id": "mega_witch",
+      "kind": "storm witch",
+      "signature": "A giant witch comes to destroy the whole city.",
+      "beats_normal_powers_by": "No single girl can stop it.",
+      "counter_hint": "A wish big enough to change the rules."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Every wish has a cost.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon witch names.",
+      "No self-harm encouragement."
+    ],
+    "canon_characters": [
+      "Madoka Kaname",
+      "Homura Akemi",
+      "Sayaka Miki",
+      "Mami Tomoe",
+      "Kyoko Sakura",
+      "Kyubey",
+      "Kyosuke Kamijo",
+      "Hitomi Shizuki",
+      "Junko Kaname",
+      "Kazuko Saotome",
+      "Walpurgisnacht",
+      "Charlotte the dessert witch",
+      "Madoka",
+      "Homura",
+      "Sayaka",
+      "Kyoko"
+    ],
+    "signature_moves": [
+      "Tiro Finale",
+      "Kyubey",
+      "Walpurgisnacht",
+      "Puella Magi",
+      "Law of Cycles",
+      "Ultimate Madoka"
+    ],
+    "signature_combos": [
+      "A pink-haired girl deciding whether to contract",
+      "A black-haired girl repeating the same month"
+    ],
+    "famous_lines": [
+      "Make a contract with me"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the witch truth and ending.",
+    "content_limits": [
+      "No gore.",
+      "No self-harm encouragement."
+    ]
   }
- ],
- "power_system": {
-  "name": "contracts, soul gems, witches",
-  "system_kind": "supernatural",
-  "source": "A wish carries a lasting obligation",
-  "acquisition": "A contract exchanges a wish for magical responsibilities.",
-  "visible_signature": "violet dots flicker",
-  "categories": [
-   {
-    "id": "tracker",
-    "name": "Tracker",
-    "description": "Follows magical traces.",
-    "everyday_use": "Map a bus route.",
-    "combat_use": "Mark a moving landmark.",
-    "visual": "violet dots flicker",
-    "color": "violet"
-   },
-   {
-    "id": "protector",
-    "name": "Protector",
-    "description": "Shelters commuters.",
-    "everyday_use": "Share an umbrella.",
-    "combat_use": "Group everyone near the real stairs.",
-    "visual": "pink canopy",
-    "color": "pink"
-   },
-   {
-    "id": "listener",
-    "name": "Listener",
-    "description": "Recognizes a sound cue.",
-    "everyday_use": "Tune a school piano.",
-    "combat_use": "Count the missed beat.",
-    "visual": "cyan ripples",
-    "color": "cyan"
-   },
-   {
-    "id": "guide",
-    "name": "Guide",
-    "description": "Keeps a group together.",
-    "everyday_use": "Lead a study group.",
-    "combat_use": "Accept another guide’s help.",
-    "visual": "gold thread",
-    "color": "gold"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "contractee",
-    "label": "contractee",
-    "meaning": "A contract exchanges a wish for magical responsibilities.",
-    "order": 0
-   },
-   {
-    "id": "patroller",
-    "label": "patroller",
-    "meaning": "Magic use burdens a Soul Gem",
-    "order": 1
-   },
-   {
-    "id": "mentor",
-    "label": "mentor",
-    "meaning": "An ordinary helper cannot grant wishes",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "A contract grants one wish",
-   "Magic use burdens a Soul Gem",
-   "A labyrinth can distort space",
-   "A witch has a distinct motif"
-  ],
-  "combat_logic": [
-   "Maps wrinkle inside the maze.",
-   "The shelter cannot move.",
-   "Volume feeds confusion.",
-   "More magic raises the cost."
-  ],
-  "naming_pattern": "Invent a short contracts nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "A contract grants one wish.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Magic use burdens a Soul Gem.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "A labyrinth can distort space.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A witch has a distinct motif.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "An ordinary helper cannot grant wishes.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "A new gift cannot erase the bargain.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Limit later spoilers.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Allow hope through cooperation.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "soul_gem",
-    "term": "Soul Gem",
-    "meaning": "contracted magical focus",
-    "usage": "Soul Gem — contracted magical focus",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "grief_seed",
-    "term": "Grief Seed",
-    "meaning": "purifying resource",
-    "usage": "Grief Seed — purifying resource",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "witch",
-    "term": "witch",
-    "meaning": "labyrinth threat",
-    "usage": "witch — labyrinth threat",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "labyrinth",
-    "term": "labyrinth",
-    "meaning": "distorted domain",
-    "usage": "labyrinth — distorted domain",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "familiar",
-    "term": "familiar",
-    "meaning": "witch servant",
-    "usage": "familiar — witch servant",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "contract",
-    "term": "contract",
-    "meaning": "binding exchange",
-    "usage": "contract — binding exchange",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "wish",
-    "term": "wish",
-    "meaning": "single request",
-    "usage": "wish — single request",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "magic",
-    "term": "magic",
-    "meaning": "costly power",
-    "usage": "magic — costly power",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "barrier",
-    "term": "barrier",
-    "meaning": "domain boundary",
-    "usage": "barrier — domain boundary",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "patrol",
-    "term": "patrol",
-    "meaning": "protective watch",
-    "usage": "patrol — protective watch",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "school",
-    "term": "school",
-    "meaning": "ordinary life",
-    "usage": "school — ordinary life",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "mentor",
-    "term": "mentor",
-    "meaning": "experienced guide",
-    "usage": "mentor — experienced guide",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "tracker",
-    "term": "Tracker",
-    "meaning": "Follows magical traces.",
-    "usage": "Our tracker has a plan."
-   },
-   {
-    "id": "protector",
-    "term": "Protector",
-    "meaning": "Shelters commuters.",
-    "usage": "Our protector has a plan."
-   },
-   {
-    "id": "listener",
-    "term": "Listener",
-    "meaning": "Recognizes a sound cue.",
-    "usage": "Our listener has a plan."
-   },
-   {
-    "id": "guide",
-    "term": "Guide",
-    "meaning": "Keeps a group together.",
-    "usage": "Our guide has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against paper scraps",
-  "shading": "Two tones under the clock",
-  "lighting": "Fluorescents across the notebook",
-  "atmosphere": "Glass architecture interrupted by torn collage",
-  "palette": [
-   "violet",
-   "pink",
-   "cyan",
-   "gold"
-  ],
-  "composition": [
-   "low past gem",
-   "overhead at Mall",
-   "tight on token"
-  ],
-  "vfx_language": [
-   "violet dots flicker",
-   "pink canopy",
-   "cyan ripples",
-   "gold thread"
-  ],
-  "signature_shapes": [
-   "faceted oval",
-   "brass disc",
-   "pleated cone"
-  ]
- },
- "render_map": {
-  "mark_kind": "aura",
-  "mark_meaning": "Visible cue for a wish carries a lasting obligation",
-  "hero_power_colors": [
-   "violet",
-   "pink",
-   "cyan",
-   "gold"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "cool",
-   "pastel",
-   "neon",
-   "warm"
-  ],
-  "backdrops": [
-   "city",
-   "none",
-   "yard",
-   "space",
-   "trees",
-   "houses",
-   "plaza"
-  ],
-  "floors": [
-   "street",
-   "tile",
-   "concrete",
-   "carpet",
-   "stone",
-   "wood"
-  ],
-  "walls": [
-   "gray",
-   "white",
-   "teal",
-   "navy",
-   "purple",
-   "cream"
-  ],
-  "cast_style": "ring",
-  "power_style": "flare",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "violet cropped jacket with paper scraps trim",
-   "pink loose overshirt with paper scraps trim",
-   "cyan rolled cuffs with paper scraps trim",
-   "gold layered vest with paper scraps trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "guide",
-    "who": "guide",
-    "description": "violet cropped jacket with paper scraps trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "student",
-    "who": "student",
-    "description": "pink loose overshirt with paper scraps trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "mentor",
-    "who": "mentor",
-    "description": "cyan rolled cuffs with paper scraps trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "observer",
-    "who": "observer",
-    "description": "gold layered vest with paper scraps trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "gem",
-    "name": "gem",
-    "looks_like": "faceted oval",
-    "sculpt_hint": "Block the gem silhouette, split the faceted oval into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "token",
-    "name": "token",
-    "looks_like": "brass disc",
-    "sculpt_hint": "Block the token silhouette, split the brass disc into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "umbrella",
-    "name": "umbrella",
-    "looks_like": "pleated cone",
-    "sculpt_hint": "Block the umbrella silhouette, split the pleated cone into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with paper scraps",
-   "short uneven fringe",
-   "an expressive brow beneath a cyan band"
-  ],
-  "oc_rules": [
-   "Invent a local guide outside the central cast.",
-   "Use paper scraps as an original motif.",
-   "Leave insignia blank.",
-   "Never combine time traveler saving pink-haired friend."
-  ]
- },
- "world": {
-  "regions": [
-   "Mitakihara",
-   "station ward",
-   "labyrinth"
-  ],
-  "institutions": [
-   "school",
-   "rail office",
-   "music club"
-  ],
-  "factions": [
-   "contractees",
-   "commuters",
-   "familiars"
-  ],
-  "hierarchy": [
-   "contractee",
-   "patroller",
-   "mentor"
-  ],
-  "everyday_life": [
-   "Map a bus route.",
-   "Share an umbrella.",
-   "Tune a school piano.",
-   "Lead a study group.",
-   "A guide checks the gem before leaving Station.",
-   "A student checks the token before leaving Classroom.",
-   "A mentor checks the umbrella before leaving Mall."
-  ],
-  "environments": [
-   {
-    "id": "station",
-    "name": "Station",
-    "kind": "exterior",
-    "floor": "street",
-    "walls": "gray",
-    "backdrop": "city",
-    "mood": "cool",
-    "visual_brief": "Station, clock framed by steps with bench in the foreground.",
-    "architecture": "Steps along the street approach to the clock",
-    "lighting": "Headlights across the bench",
-    "key_objects": [
-     "clock",
-     "bench"
-    ],
-    "landmark_hint": "Oversize clock in silhouette above the bench"
-   },
-   {
-    "id": "classroom",
-    "name": "Classroom",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Classroom, window framed by partitions with notebook in the foreground.",
-    "architecture": "Partitions along the tile approach to the window",
-    "lighting": "Fluorescents across the notebook",
-    "key_objects": [
-     "window",
-     "notebook"
-    ],
-    "landmark_hint": "Oversize window in silhouette above the notebook"
-   },
-   {
-    "id": "mall",
-    "name": "Mall",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "white",
-    "backdrop": "none",
-    "mood": "pastel",
-    "visual_brief": "Mall, display framed by shelves with bag in the foreground.",
-    "architecture": "Shelves along the tile approach to the display",
-    "lighting": "Pendants across the bag",
-    "key_objects": [
-     "display",
-     "bag"
-    ],
-    "landmark_hint": "Oversize display in silhouette above the bag"
-   },
-   {
-    "id": "roof",
-    "name": "Roof",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "teal",
-    "backdrop": "yard",
-    "mood": "cool",
-    "visual_brief": "Roof, fence framed by fences with chair in the foreground.",
-    "architecture": "Fences along the concrete approach to the fence",
-    "lighting": "Floodlights across the chair",
-    "key_objects": [
-     "fence",
-     "chair"
-    ],
-    "landmark_hint": "Oversize fence in silhouette above the chair"
-   },
-   {
-    "id": "theater",
-    "name": "Theater",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Theater, curtain framed by curtains with mask in the foreground.",
-    "architecture": "Curtains along the carpet approach to the curtain",
-    "lighting": "Spotlights across the mask",
-    "key_objects": [
-     "curtain",
-     "mask"
-    ],
-    "landmark_hint": "Oversize curtain in silhouette above the mask"
-   },
-   {
-    "id": "maze",
-    "name": "Maze",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "purple",
-    "backdrop": "space",
-    "mood": "neon",
-    "visual_brief": "Maze, door framed by platforms with ribbon in the foreground.",
-    "architecture": "Platforms along the concrete approach to the door",
-    "lighting": "Starlight across the ribbon",
-    "key_objects": [
-     "door",
-     "ribbon"
-    ],
-    "landmark_hint": "Oversize door in silhouette above the ribbon"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Glass architecture interrupted by torn collage",
-  "stakes": "The same poster returns.",
-  "humor": "Share an umbrella.",
-  "pacing": "Pause at a door opens onto fabric. before the choice.",
-  "themes": [
-   "A wish carries a lasting obligation",
-   "contractee,patroller,mentor",
-   "Echo chorus"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Follows magical traces. Mark a moving landmark.",
-   "world_hook": "In this town, one wish can cost every free evening."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Shelters commuters. Group everyone near the real stairs.",
-   "world_hook": "In this town, a contract grants one wish."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Recognizes a sound cue. Count the missed beat.",
-   "world_hook": "In this town, magic use burdens a Soul Gem."
-  }
- ],
- "threats": [
-  {
-   "id": "looping_corridor",
-   "kind": "Looping corridor",
-   "signature": "The same poster returns.",
-   "beats_normal_powers_by": "Maps wrinkle inside the maze.",
-   "counter_hint": "Mark a moving landmark."
-  },
-  {
-   "id": "false_exit",
-   "kind": "False exit",
-   "signature": "A door opens onto fabric.",
-   "beats_normal_powers_by": "The shelter cannot move.",
-   "counter_hint": "Group everyone near the real stairs."
-  },
-  {
-   "id": "echo_chorus",
-   "kind": "Echo chorus",
-   "signature": "Voices copy each other.",
-   "beats_normal_powers_by": "Volume feeds confusion.",
-   "counter_hint": "Count the missed beat."
-  },
-  {
-   "id": "fading_glow",
-   "kind": "Fading glow",
-   "signature": "A gem grows cloudy.",
-   "beats_normal_powers_by": "More magic raises the cost.",
-   "counter_hint": "Accept another guide’s help."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "A contract grants one wish",
-   "Magic use burdens a Soul Gem",
-   "A labyrinth can distort space",
-   "A witch has a distinct motif",
-   "An ordinary helper cannot grant wishes",
-   "A new gift cannot erase the bargain"
-  ],
-  "canon_characters": [
-   "Madoka",
-   "Kaname",
-   "Homura",
-   "Akemi",
-   "Sayaka",
-   "Miki",
-   "Mami",
-   "Tomoe",
-   "Kyoko",
-   "Sakura",
-   "Kyubey",
-   "Nagisa"
-  ],
-  "signature_moves": [
-   "Tiro Finale",
-   "Walpurgisnacht",
-   "Law of Cycles",
-   "Ultimate Madoka",
-   "Bebe",
-   "Clara Dolls"
-  ],
-  "signature_combos": [
-   "time traveler saving pink-haired friend",
-   "white mascot with red eyes"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }
