@@ -257,7 +257,7 @@ def ensure_chrome(port=DEFAULT_PORT, url='https://chatgpt.com/', profile=DEFAULT
 
 def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT_SECONDS, theme='',
                                mode='block_story', port=DEFAULT_PORT, profile=DEFAULT_PROFILE,
-                               include_setup=False, timeout_seconds=420, say=print, cancel_check=None):
+                               include_setup=False, timeout_seconds=420, say=print, cancel_check=None, anime_request=None):
     """Drive ChatGPT inside the user's Chrome window (selected profile, e.g. Work / Profile 3) cleanly."""
     cdp = ensure_chrome(port=port, profile=profile, say=say)
     try:
@@ -319,10 +319,17 @@ def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT
             time.sleep(1.8)
 
         baseline_count = cdp.eval_js("document.querySelectorAll('[data-message-author-role=\"assistant\"]').length") or 0
-        batch_prompt = build_batch_prompt(count=count, seconds=seconds, theme=theme, mode=mode)
+        if anime_request:
+            import anime_cloud as ac
+            if chat_title != ac.CHAT or not cdp.eval_js("""Array.from(document.querySelectorAll('nav a,aside a')).some(
+                a => a.innerText.trim() === 'ShortForge Anime Writer' && a.pathname === location.pathname)"""):
+                raise ValueError('Could not confirm the selected ShortForge Anime Writer chat. No request sent.')
+            batch_prompt, profile = anime_request
+        else:
+            batch_prompt = build_batch_prompt(count=count, seconds=seconds, theme=theme, mode=mode)
         # If this ChatGPT thread is blank/new (0 replies yet) or caller requested setup, include the Master Prompt automatically
         if baseline_count == 0 or include_setup:
-            prompt = f'{selected_setup_prompt()}\n\n---\nFIRST BATCH REQUEST:\n{batch_prompt}'
+            prompt = f'{ac.ANIME_SETUP_PROMPT if anime_request else selected_setup_prompt()}\n\n---\nFIRST BATCH REQUEST:\n{batch_prompt}'
             say(f'Thread has no prior context — sending Master Setup Prompt + batch request ({count} stories)...')
         else:
             prompt = batch_prompt
@@ -382,8 +389,8 @@ def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT
         from cloud_story import parse_cloud_payload
         from manifest_prompt import strict_cloud_enabled
         from shot_manifest import CloudManifestV2
-        parsed = parse_cloud_payload(clean_json)
-        if strict_cloud_enabled() and not all(isinstance(item, CloudManifestV2) for item in parsed):
+        parsed = ac.parse(clean_json, profile, seconds=seconds).stories if anime_request else parse_cloud_payload(clean_json)
+        if not anime_request and strict_cloud_enabled() and not all(isinstance(item, CloudManifestV2) for item in parsed):
             raise ValueError('Strict Blender strict mode requires schema_version 2 JSON; use the strict setup prompt.')
         out_path = save_cloud_package(clean_json, label=chat_title)
         say(f'Saved verified ChatGPT batch to {out_path}')

@@ -634,6 +634,8 @@ def parse_cloud_payload(raw_or_path):
     else:
         raw_text = str(raw_or_path)
     data = json.loads(extract_json_text(raw_text))
+    if isinstance(data, dict) and data.get('contract') == 'anime-1':
+        raise ValueError('This is an Anime Writer batch. Import it on the Anime Studio page.')
     if isinstance(data, list):
         data = {'stories': data}
     elif isinstance(data, dict) and 'stories' not in data and 'script' in data:
@@ -1169,7 +1171,7 @@ def audit_cloud_story(cloud_story, episode):
 
 
 def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS, history=(), world='coast',
-                        notify=None, use_local_art=None):
+                        notify=None, use_local_art=None, anime=None):
     """Compile a CloudStory (written by ChatGPT) into a verified Episode using Gemma 26B unseen sculptor + Blender."""
     say = notify or (lambda msg: None)
     if isinstance(cloud_story, CloudManifestV2):
@@ -1361,6 +1363,13 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
         'cast_look': production.cast_look.model_dump(), 'rule': production.rule.model_dump(),
         'sets': [s.model_dump() for s in production.sets], 'creature': creature,
     }
+    if mode == 'anime_drama' and anime:
+        ep_dict['anime'] = anime
+        for shot,(hint,first) in zip(shots,aligned):
+            if first and hint and hint.action in ('cast','power'):
+                shot['action'] = hint.action
+                shot['actor'] = hint.actor or 'left'
+                shot['blocking']['cast'] = hint.cast or 'both'
     episode = Episode.model_validate(ep_dict)
     digest = blake2s(f'{episode.title}\n{episode.logline}'.encode(), digest_size=4).digest()
     episode = episode.model_copy(update={'seed': int.from_bytes(digest, 'big') & 0x7fffffff})
@@ -1391,10 +1400,10 @@ def save_cloud_package(raw_text, label='batch'):
 
 
 def enqueue_cloud_batch(raw_or_path, mode='block_story', preset='balanced', seconds=DEFAULT_SECONDS,
-                        encoder='amf', notify=None, use_local_writer=True, auto_youtube=None):
+                        encoder='amf', notify=None, use_local_writer=True, auto_youtube=None, anime=None):
     """Compile every CloudStory and save ready `episode.json` manifests into a Queue batch for local GPU rendering."""
     say = notify or (lambda msg: None)
-    stories = parse_cloud_payload(raw_or_path)
+    stories = anime[0].stories if mode == 'anime_drama' and anime else parse_cloud_payload(raw_or_path)
     if all(isinstance(item, CloudManifestV2) for item in stories):
         from studio import history as studio_history, jobs
         past = studio_history()
@@ -1459,8 +1468,12 @@ def stage_cloud_job(row, item, past, notify, *, use_local_art, saved_design=None
     """Commit a complete, checked plan last. A failed write leaves its source resumable."""
     from story import visual_preflight
     cfg = row['config']
+    extra = {}
+    if cfg['mode'] == 'anime_drama' and hasattr(item,'anime'):
+        from anime_cloud import snapshot, U
+        extra['anime'] = snapshot(item,U.load_profile(item.anime.universe_id))
     episode, report = compile_cloud_story(item, mode=cfg['mode'], seconds=cfg['seconds'],
-                                          history=past, notify=notify, use_local_art=use_local_art)
+                                          history=past, notify=notify, use_local_art=use_local_art, **extra)
     if saved_design is not None:
         episode.design = saved_design
         episode = Episode.model_validate(episode.model_dump())

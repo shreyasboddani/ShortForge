@@ -1,0 +1,834 @@
+{
+  "contract": "anime-1",
+  "universe_id": "black_clover",
+  "stories": [
+    {
+      "title": "The Laundry Boy",
+      "logline": "A useless drying trick is the only way to get air to a trapped kid.",
+      "rule": "In this kingdom, a grimoire chooses you at fifteen.",
+      "left_color": "green",
+      "left_mark": "AIR",
+      "right_mark": "SPIN",
+      "crowd_mark": "MANA",
+      "other_person": "Kit",
+      "hero_prop": "grimoire",
+      "hero_prop_looks_like": "Green book with brass spine and gold seal",
+      "hero_geometry": {
+        "pieces": [
+          {
+            "shape": "box",
+            "color": "ink",
+            "position": [
+              0.0,
+              0.0,
+              0.04
+            ],
+            "size": [
+              0.76,
+              0.92,
+              0.08
+            ]
+          },
+          {
+            "shape": "box",
+            "color": "cream",
+            "position": [
+              0.03,
+              0.0,
+              0.18
+            ],
+            "size": [
+              0.68,
+              0.86,
+              0.22
+            ]
+          },
+          {
+            "shape": "box",
+            "color": "green",
+            "position": [
+              0.0,
+              0.0,
+              0.32
+            ],
+            "size": [
+              0.76,
+              0.92,
+              0.07
+            ]
+          },
+          {
+            "shape": "cylinder",
+            "color": "gold",
+            "position": [
+              0.0,
+              0.0,
+              0.37
+            ],
+            "size": [
+              0.22,
+              0.22,
+              0.04
+            ]
+          },
+          {
+            "shape": "box",
+            "color": "brass",
+            "position": [
+              -0.35,
+              0.0,
+              0.2
+            ],
+            "size": [
+              0.08,
+              0.92,
+              0.36
+            ]
+          },
+          {
+            "shape": "box",
+            "color": "gold",
+            "position": [
+              0.29,
+              -0.39,
+              0.36
+            ],
+            "size": [
+              0.14,
+              0.12,
+              0.04
+            ]
+          },
+          {
+            "shape": "box",
+            "color": "gold",
+            "position": [
+              0.29,
+              0.39,
+              0.36
+            ],
+            "size": [
+              0.14,
+              0.12,
+              0.04
+            ]
+          }
+        ]
+      },
+      "places": [
+        {
+          "name": "Grimoire Tower",
+          "landmark": {
+            "name": "Selection lectern",
+            "pieces": [
+              {
+                "shape": "cylinder",
+                "color": "slate",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.09
+                ],
+                "size": [
+                  1.0,
+                  1.0,
+                  0.18
+                ]
+              },
+              {
+                "shape": "cylinder",
+                "color": "brass",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.23
+                ],
+                "size": [
+                  0.62,
+                  0.62,
+                  0.12
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "wood",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.66
+                ],
+                "size": [
+                  0.35,
+                  0.35,
+                  0.78
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "brass",
+                "position": [
+                  0.0,
+                  0.0,
+                  1.06
+                ],
+                "size": [
+                  0.72,
+                  0.56,
+                  0.1
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "ink",
+                "position": [
+                  0.0,
+                  0.0,
+                  1.17
+                ],
+                "size": [
+                  1.45,
+                  0.83,
+                  0.16
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "cream",
+                "position": [
+                  -0.31,
+                  0.0,
+                  1.29
+                ],
+                "size": [
+                  0.59,
+                  0.72,
+                  0.08
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "cream",
+                "position": [
+                  0.31,
+                  0.0,
+                  1.29
+                ],
+                "size": [
+                  0.59,
+                  0.72,
+                  0.08
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "red",
+                "position": [
+                  0.01,
+                  -0.12,
+                  1.34
+                ],
+                "size": [
+                  0.05,
+                  0.61,
+                  0.025
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Border Village Square",
+          "landmark": {
+            "name": "Spring fountain",
+            "pieces": [
+              {
+                "shape": "cylinder",
+                "color": "slate",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.16
+                ],
+                "size": [
+                  1.2,
+                  1.2,
+                  0.32
+                ]
+              },
+              {
+                "shape": "cylinder",
+                "color": "blue",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.34
+                ],
+                "size": [
+                  1.12,
+                  1.12,
+                  0.06
+                ]
+              },
+              {
+                "shape": "cylinder",
+                "color": "cream",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.63
+                ],
+                "size": [
+                  0.22,
+                  0.22,
+                  0.58
+                ]
+              },
+              {
+                "shape": "torus",
+                "color": "gold",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.9
+                ],
+                "size": [
+                  0.57,
+                  0.57,
+                  0.11
+                ]
+              },
+              {
+                "shape": "cylinder",
+                "color": "blue",
+                "position": [
+                  0.0,
+                  0.0,
+                  1.14
+                ],
+                "size": [
+                  0.08,
+                  0.08,
+                  0.45
+                ]
+              },
+              {
+                "shape": "sphere",
+                "color": "teal",
+                "position": [
+                  0.0,
+                  0.0,
+                  1.39
+                ],
+                "size": [
+                  0.2,
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "shape": "sphere",
+                "color": "blue",
+                "position": [
+                  0.08,
+                  0.0,
+                  1.31
+                ],
+                "size": [
+                  0.14,
+                  0.12,
+                  0.12
+                ]
+              },
+              {
+                "shape": "sphere",
+                "color": "blue",
+                "position": [
+                  -0.08,
+                  0.0,
+                  1.31
+                ],
+                "size": [
+                  0.14,
+                  0.12,
+                  0.12
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Royal Capital Plaza",
+          "landmark": {
+            "name": "Swirling wash spell",
+            "pieces": [
+              {
+                "shape": "sphere",
+                "color": "teal",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.58
+                ],
+                "size": [
+                  1.16,
+                  1.12,
+                  1.16
+                ]
+              },
+              {
+                "shape": "torus",
+                "color": "white",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.6
+                ],
+                "size": [
+                  1.29,
+                  1.2,
+                  0.06
+                ]
+              },
+              {
+                "shape": "sphere",
+                "color": "blue",
+                "position": [
+                  -0.45,
+                  -0.29,
+                  0.83
+                ],
+                "size": [
+                  0.37,
+                  0.31,
+                  0.37
+                ]
+              },
+              {
+                "shape": "sphere",
+                "color": "glass",
+                "position": [
+                  0.38,
+                  -0.2,
+                  0.99
+                ],
+                "size": [
+                  0.33,
+                  0.26,
+                  0.36
+                ]
+              },
+              {
+                "shape": "torus",
+                "color": "blue",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.25
+                ],
+                "size": [
+                  1.14,
+                  1.09,
+                  0.1
+                ]
+              },
+              {
+                "shape": "sphere",
+                "color": "cream",
+                "position": [
+                  0.1,
+                  -0.5,
+                  0.8
+                ],
+                "size": [
+                  0.18,
+                  0.16,
+                  0.17
+                ]
+              },
+              {
+                "shape": "sphere",
+                "color": "teal",
+                "position": [
+                  0.37,
+                  0.1,
+                  0.24
+                ],
+                "size": [
+                  0.26,
+                  0.29,
+                  0.32
+                ]
+              },
+              {
+                "shape": "sphere",
+                "color": "white",
+                "position": [
+                  -0.23,
+                  -0.5,
+                  0.36
+                ],
+                "size": [
+                  0.12,
+                  0.12,
+                  0.11
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Squad Hideout",
+          "landmark": {
+            "name": "Rescue sash window",
+            "pieces": [
+              {
+                "shape": "box",
+                "color": "wood",
+                "position": [
+                  0.0,
+                  0.0,
+                  0.16
+                ],
+                "size": [
+                  1.62,
+                  0.38,
+                  0.32
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "wood",
+                "position": [
+                  -0.67,
+                  0.0,
+                  0.91
+                ],
+                "size": [
+                  0.14,
+                  0.2,
+                  1.52
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "wood",
+                "position": [
+                  0.67,
+                  0.0,
+                  0.91
+                ],
+                "size": [
+                  0.14,
+                  0.2,
+                  1.52
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "wood",
+                "position": [
+                  0.0,
+                  0.0,
+                  1.69
+                ],
+                "size": [
+                  1.58,
+                  0.25,
+                  0.17
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "gold",
+                "position": [
+                  0.0,
+                  -0.04,
+                  0.39
+                ],
+                "size": [
+                  1.6,
+                  0.48,
+                  0.14
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "brass",
+                "position": [
+                  0.0,
+                  0.0,
+                  1.42
+                ],
+                "size": [
+                  0.09,
+                  0.19,
+                  0.43
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "cream",
+                "position": [
+                  0.0,
+                  0.0,
+                  1.18
+                ],
+                "size": [
+                  1.29,
+                  0.18,
+                  0.08
+                ]
+              },
+              {
+                "shape": "box",
+                "color": "glass",
+                "position": [
+                  0.0,
+                  0.04,
+                  1.4
+                ],
+                "size": [
+                  1.2,
+                  0.06,
+                  0.41
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "beats": [
+        {
+          "line": "In this kingdom, a grimoire chooses you at fifteen.",
+          "place": "Grimoire Tower",
+          "action": "draw",
+          "camera": "low",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "She's already wearing a squad robe, and I'm next in line.",
+          "place": "Grimoire Tower",
+          "action": "look",
+          "camera": "shoulder",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "A kid floats his laundry home with wind magic.",
+          "place": "Grimoire Tower",
+          "action": "power",
+          "camera": "two",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "Instead, one little green puff goes straight through her shoe.",
+          "place": "Grimoire Tower",
+          "action": "cast",
+          "camera": "low",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "Kit laughs too, and somehow that's the part that sticks.",
+          "place": "Grimoire Tower",
+          "action": "recoil",
+          "camera": "left",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "A wet flag hangs right above the fountain.",
+          "place": "Border Village Square",
+          "action": "look",
+          "camera": "wide",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "I try again, and my puff slips through the cloth.",
+          "place": "Border Village Square",
+          "action": "cast",
+          "camera": "insert",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "Kit comes running down the steps with my entrance exam number.",
+          "place": "Border Village Square",
+          "action": "shake",
+          "camera": "two",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "Then every fountain in the square starts running backward.",
+          "place": "Border Village Square",
+          "action": "recoil",
+          "camera": "overhead",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "A noble's cleaning spell is sucking everything into a spinning bubble.",
+          "place": "Royal Capital Plaza",
+          "action": "look",
+          "camera": "wide",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "Flame magic hits the bubble and turns the water to steam.",
+          "place": "Royal Capital Plaza",
+          "action": "cast",
+          "camera": "low",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "Water magic pours in and makes the bubble even bigger.",
+          "place": "Royal Capital Plaza",
+          "action": "power",
+          "camera": "two",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "Kit grabs my collar and pulls me inside the squad hideout.",
+          "place": "Squad Hideout",
+          "action": "recoil",
+          "camera": "shoulder",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "Kit holds out her hand for my book so I can climb.",
+          "place": "Squad Hideout",
+          "action": "reach",
+          "camera": "two",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "I see his wet coat and remember that dry stone.",
+          "place": "Squad Hideout",
+          "action": "ponder",
+          "camera": "left",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "I open my grimoire. I aim. He takes a breath.",
+          "place": "Squad Hideout",
+          "action": "cast",
+          "camera": "low",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "I send my last puff through the stitching in his sleeve.",
+          "place": "Squad Hideout",
+          "action": "cast",
+          "camera": "insert",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "Kit pulls him inside as the empty coat spins away.",
+          "place": "Squad Hideout",
+          "action": "celebrate",
+          "camera": "two",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "Back at the fountain, Kit sits down beside me.",
+          "place": "Border Village Square",
+          "action": "sit",
+          "camera": "wide",
+          "actor": "left",
+          "cast": "both"
+        },
+        {
+          "line": "I sign the front instead and pin it to my shirt.",
+          "place": "Border Village Square",
+          "action": "press",
+          "camera": "insert",
+          "actor": "left",
+          "cast": "both"
+        }
+      ],
+      "script": "In this kingdom, a grimoire chooses you at fifteen. My name is Nel, and mine keeps drying people's socks. That's the first spell on my very first page. I'm standing in the grimoire tower with my big sister Kit. She's already wearing a squad robe, and I'm next in line. Through the window, a baker uses flame magic to toast buns. A farmer uses water magic to fill six troughs at once. A kid floats his laundry home with wind magic. That's my magic attribute too, so I open my book. I want to lift Kit clean off the ground. Instead, one little green puff goes straight through her shoe. She doesn't move an inch, but her damp sock dries. Half the tower starts calling me the laundry boy. Kit laughs too, and somehow that's the part that sticks. I shut my book and head down to the village square. A wet flag hangs right above the fountain. I try again, and my puff slips through the cloth. Only this time, the stone behind the flag turns dry too. Kit comes running down the steps with my entrance exam number. I tell her to give it to somebody else. Then every fountain in the square starts running backward. We follow the water uphill to the capital plaza. A noble's cleaning spell is sucking everything into a spinning bubble. Even the guards slide across the stones toward it. Flame magic hits the bubble and turns the water to steam. Now nobody can see where the edge is. Water magic pours in and makes the bubble even bigger. Kit grabs my collar and pulls me inside the squad hideout. There's a little boy pressed against the outside of our window. His coat's caught in the spin, and he can't breathe. Kit holds out her hand for my book so I can climb. I tuck it under my arm instead and squeeze outside. I've got enough mana left for maybe three little puffs. I see his wet coat and remember that dry stone. My wind doesn't dry things. It pushes air through tiny gaps. I can't lift him, but I can get air through his coat. I open my grimoire. I aim. He takes a breath. Kit reaches out. He grabs on. I send my last puff through the stitching in his sleeve. The cloth balloons just enough for his arm to slip free. Kit pulls him inside as the empty coat spins away. The noble finally stops his spell and the plaza goes quiet. Back at the fountain, Kit sits down beside me. “Can I get the laundry boy's autograph?” She turns over my exam number and hands me a pencil. I sign the front instead and pin it to my shirt.",
+      "anime": {
+        "universe_id": "black_clover",
+        "profile_version": 1,
+        "story_shape": "underdog_reveal",
+        "other_person_role": "sibling",
+        "hero": {
+          "name": "Nel",
+          "origin": "Common Realm",
+          "wardrobe": "villager",
+          "gear": [
+            "grimoire"
+          ],
+          "power": {
+            "name": "Wind Magic: Needle Breeze",
+            "category": "wind",
+            "tier": "civilian",
+            "looks_like": "A thin green spiral slipping through fabric.",
+            "color": "green",
+            "cost": "A few breaths drain my mana.",
+            "clue_line": "Only this time, the stone behind the flag turns dry too.",
+            "reveal_line": "My wind doesn't dry things. It pushes air through tiny gaps.",
+            "reread": "The puff carries air through cloth instead of drying socks."
+          }
+        },
+        "threat": {
+          "name": "Wash Spin",
+          "kind": "runaway_spell",
+          "beats": [
+            "fire",
+            "water"
+          ],
+          "weakness_link": "Air reaches a trapped child without feeding the vortex."
+        },
+        "terms_used": [
+          "mana",
+          "grimoire",
+          "attribute",
+          "tower",
+          "robe",
+          "entrance_exam"
+        ],
+        "lore_checks": [
+          {
+            "rule": "grimoire_at_15",
+            "how": "Nel is fifteen at the tower."
+          },
+          {
+            "rule": "one_attribute",
+            "how": "Wind alone carries air."
+          },
+          {
+            "rule": "grimoire_bound",
+            "how": "Kit never casts with the book."
+          },
+          {
+            "rule": "mana_finite",
+            "how": "Three puffs exhaust Nel."
+          }
+        ],
+        "axes": {
+          "power_category": "wind",
+          "story_shape": "underdog_reveal",
+          "threat": "runaway_spell",
+          "setting_anchor": "tower",
+          "other_person_role": "sibling",
+          "ending_image": "pin exam number"
+        },
+        "not_canon": "A laundry misfit rescues a child through the weave of his coat."
+      }
+    }
+  ]
+}

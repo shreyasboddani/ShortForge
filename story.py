@@ -358,9 +358,12 @@ class Episode(BaseModel):
     sets: Annotated[list[StorySet], Field(max_length=MAX_SETS)] | None = None
     creature: CreatureLook | None = None
     staging: CloudManifestV2 | None = None
+    anime: dict | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode='after')
     def check_coverage(self):
+        if self.anime is not None and self.mode != 'anime_drama':
+            raise ValueError('Anime metadata requires anime_drama')
         if self.version == 3:
             if self.staging is None:
                 raise ValueError('strict Blender episodes require a strict staging manifest')

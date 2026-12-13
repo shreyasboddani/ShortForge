@@ -526,10 +526,17 @@ def pitch(model, idea, history, budget, examples, judge_model=None, rounds=2, an
     return judge(judge_model or model, fresh, budget, anime=anime)
 
 
+def anime_packet(anime):
+    import anime_universe as u
+    uid = u.resolve(anime) if anime else None
+    return ('\nObey these world rules above generic examples. Reject canon copies.\n' +
+            u.universe_packet(u.load_profile(uid)) + '\n') if uid else ''
+
+
 def anime_round(model, anime, idea, recent, budget, examples, pitched):
     data = chat(model, [
         {'role': 'system', 'content':
-         'You invent viral short animated stories for TikTok and YouTube Shorts, told in first person by a kid or '
+         anime_packet(anime) + 'You invent viral short animated stories for TikTok and YouTube Shorts, told in first person by a kid or '
          f'teenager who lives in a world with the kind of powers {anime} has. This is the story to match:\n\n' +
          '\n\n'.join(f'EXAMPLE {i + 1}: {text}' for i, text in enumerate(examples)) +
          '\n\nPitch five completely new premises. Each field is ONE short sentence, not a story.\n'
@@ -732,10 +739,17 @@ ANIME_JUDGE = ('You are a tough story editor for an anime-inspired shorts channe
 
 
 def judge(model, pitches, budget, anime=None):
+    if anime:
+        import anime_cloud as ac
+        uid = ac.U.resolve(anime)
+        if uid:
+            pitches = [p for p in pitches if not ac.forbidden(ac.U.load_profile(uid), ' '.join(map(str,p.model_dump().values())))]
+            if not pitches:
+                raise ValueError('All pitches used barred names. Write original characters.')
     """A separate, cold read of the pitches. The writer is a poor judge of its own ideas in the same breath."""
     try:
         data = chat(model, [
-            {'role': 'system', 'content': ANIME_JUDGE} if anime else {'role': 'system', 'content':
+            {'role': 'system', 'content': ANIME_JUDGE + anime_packet(anime) + ' Score zero for any hard rule violation or barred name.'} if anime else {'role': 'system', 'content':
              'You are a tough story editor for a viral animated shorts channel that only posts unforgettable hits '
              '(heartbreak, horror, sci-fi twists, and ironic comedy equally). Score each pitch from 1 to 10. '
              'one_simple_rule: can a ten-year-old repeat the rule after hearing it once? hook: would you stop '
@@ -913,7 +927,7 @@ def outline(model, premise, budget, anime=None, world='', used_places=(), candid
         'or sharper ironic escalation.',
     )
     for idx in range(max(1, candidates)):
-        messages = [{'role': 'system', 'content': PLAN_RULES + (ANIME_PLAN if anime else '')},
+        messages = [{'role': 'system', 'content': PLAN_RULES + (ANIME_PLAN + anime_packet(anime) if anime else '')},
                     {'role': 'user', 'content': json.dumps({
                         **premise.model_dump(),
                         'world_setting': WORLD_SETTINGS.get(world, ''),

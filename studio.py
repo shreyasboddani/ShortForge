@@ -550,7 +550,12 @@ def run_batch(batch, max_minutes=None, notify=print, minimum_disk_gb=3, write_on
                     from cloud_story import CloudStory, stage_cloud_job
                     try:
                         update('writing', 'Recovering this story from its saved cloud source')
-                        item = CloudStory.model_validate(read_json(source))
+                        raw_source = read_json(source)
+                        if settings['mode'] == 'anime_drama' and 'anime' in raw_source:
+                            from anime_cloud import AnimeStory
+                            item = AnimeStory.model_validate(raw_source)
+                        else:
+                            item = CloudStory.model_validate(raw_source)
                         with local_writer(limits):
                             stage_cloud_job(row, item, history(current), notify, use_local_art=True)
                         repair.unlink(missing_ok=True)

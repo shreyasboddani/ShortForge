@@ -187,6 +187,8 @@ def shot_signature(episode, shot, index, preset, encoder):
                   [s.model_dump() for s in design.sets if s.location == shot.blocking.location])
     value = [episode.version, episode.title, episode.seed, episode.setting, index,
              len(episode.shots), preset, PRESETS[preset], encoder, shot.model_dump(), pieces]
+    if episode.anime:
+        value.append(episode.anime)
     if episode.staging is not None:
         manifest = episode.staging
         beat = manifest.beats[index]
@@ -361,7 +363,7 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
                     'rule': episode.rule.model_dump() if episode.rule else None,
                     'sets': [item.model_dump() for item in episode.sets] if episode.sets else None,
                     'creature': episode.creature.model_dump() if episode.creature else None,
-                    'index': i, 'mode': episode.mode,
+                    'index': i, 'mode': episode.mode, **({'anime': episode.anime} if episode.anime else {}),
                 }
                 job = part / 'blender.json'
                 save_json(job, payload)
@@ -668,7 +670,7 @@ def preview_episode(episode, folder, limits, at=.45, size=(540, 960), samples=16
                      'rule': episode.rule.model_dump() if episode.rule else None,
                      'sets': [item.model_dump() for item in episode.sets] if episode.sets else None,
                      'creature': episode.creature.model_dump() if episode.creature else None,
-                     'index': i, 'mode': episode.mode})
+                     'index': i, 'mode': episode.mode, **({'anime': episode.anime} if episode.anime else {})})
         stills.append((i, part / f'frame-{frame:04}.jpg'))
     save_json(folder / 'jobs.json', jobs)
     progress(f'Rendering {len(jobs)} preview stills')
