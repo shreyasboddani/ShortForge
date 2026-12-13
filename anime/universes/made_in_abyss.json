@@ -1,0 +1,728 @@
+{
+  "id": "made_in_abyss",
+  "title": "Made in Abyss",
+  "aliases": [
+    "Meido in Abisu"
+  ],
+  "subgenres": [
+    "dark_fantasy",
+    "creature"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Made in Abyss manga, first five layers",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify layer names, whistle ranks and rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Abyss layers, the ascent curse and relic tools",
+    "system_kind": "supernatural",
+    "source": "A giant pit in the earth is full of strange life and ancient relics; a force field called the curse punishes anyone who climbs back up, harder the deeper they went.",
+    "acquisition": "Cave raiders train at an orphanage school, earn colored whistles for skill, and carry relics they find below.",
+    "awakening_age": null,
+    "visible_signature": "Glowing relics, a hand cannon firing a white beam, and a gentle green force field visible only to rare eyes.",
+    "categories": [
+      {
+        "id": "raider",
+        "name": "Cave raider",
+        "description": "Explorers ranked by whistle color who descend to collect relics and map the pit.",
+        "everyday_use": "An orphan girl scrubs relics and studies maps at her academy every morning.",
+        "combat_use": "Careful scouting, traps and relic tools rather than raw strength.",
+        "visual": "Kids in packs with whistles hanging from their necks.",
+        "color": "gold",
+        "counters": [
+          "beast"
+        ]
+      },
+      {
+        "id": "robot",
+        "name": "Relic body",
+        "description": "A mysterious robot-like boy with an extending arm and a beam cannon.",
+        "everyday_use": "A boy stretches his arms to grab apples from tall trees for friends.",
+        "combat_use": "A single devastating beam that leaves him unconscious after.",
+        "visual": "A blinding white beam from a small boy's palm.",
+        "color": "white",
+        "counters": [
+          "beast"
+        ]
+      },
+      {
+        "id": "hollow",
+        "name": "Hollow",
+        "description": "A being changed by the curse into a new form, often animal-like and gentle.",
+        "everyday_use": "A fluffy rabbit-eared being cooks terrible stew in a hidden home.",
+        "combat_use": "Seeing the force field and healing with curse knowledge.",
+        "visual": "Big ears, soft fur and calm sad eyes.",
+        "color": "violet",
+        "counters": [
+          "sovereign"
+        ]
+      },
+      {
+        "id": "sovereign",
+        "name": "White whistle",
+        "description": "Legendary explorers who carry a whistle made from a life sacrificed for it.",
+        "everyday_use": "A tall woman guards a deep camp and drinks tea calmly.",
+        "combat_use": "Relic powers so strong they can lift boulders or bend reality.",
+        "visual": "Tall figures with white whistles and unsettling grins.",
+        "color": "black",
+        "counters": [
+          "raider"
+        ]
+      },
+      {
+        "id": "beast",
+        "name": "Abyss beast",
+        "description": "Strange predators adapted to the pit, from fake-voice birds to giant crimson beasts.",
+        "everyday_use": "Townsfolk sell dried beast meat in the market at the rim.",
+        "combat_use": "Ambushes, mimicry and overwhelming size.",
+        "visual": "A crimson-split jaw beast with too many eyes.",
+        "color": "red",
+        "counters": [
+          "hollow"
+        ]
+      },
+      {
+        "id": "relic",
+        "name": "Relic",
+        "description": "Ancient objects with impossible properties found in the pit.",
+        "everyday_use": "Merchants auction a glowing stone that warms the house.",
+        "combat_use": "Weapons, shields or dangerous traps from old times.",
+        "visual": "Glowing ancient tools in moss-covered ruins.",
+        "color": "green",
+        "counters": [
+          "sovereign"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "bell",
+        "label": "Red whistle",
+        "meaning": "Apprentice; only first layer.",
+        "order": 0
+      },
+      {
+        "id": "blue",
+        "label": "Blue whistle",
+        "meaning": "Can go to the second layer.",
+        "order": 1
+      },
+      {
+        "id": "black",
+        "label": "Black whistle",
+        "meaning": "Explorer for deep layers.",
+        "order": 2
+      },
+      {
+        "id": "white",
+        "label": "White whistle",
+        "meaning": "Legendary diver.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "The curse grows harsher at each layer: dizziness, bleeding, loss of humanity or death.",
+      "The beam leaves its user unconscious for hours.",
+      "Relics can be lost or stolen.",
+      "Deep layers are a one-way trip for humans."
+    ],
+    "combat_logic": [
+      "Avoid fights; flee and hide whenever possible.",
+      "Know each beast's habits before you descend.",
+      "Use relics only when truly needed.",
+      "The ascent is deadlier than any beast."
+    ],
+    "naming_pattern": "Layers have poetic names; relics are graded by rank. Never canon names.",
+    "rules": [
+      {
+        "id": "curse_rule",
+        "text": "The pit's curse punishes ascent, getting worse the deeper you've gone.",
+        "kind": "hard"
+      },
+      {
+        "id": "layers",
+        "text": "The pit has many layers, each with its own landscape and curse strength.",
+        "kind": "hard"
+      },
+      {
+        "id": "whistles",
+        "text": "Whistle colors show a diver's rank and how deep they may go.",
+        "kind": "hard"
+      },
+      {
+        "id": "relics_rule",
+        "text": "Relics from below have strange powers and are graded by value.",
+        "kind": "hard"
+      },
+      {
+        "id": "return",
+        "text": "Below a certain depth, returning to the surface is impossible for humans.",
+        "kind": "hard"
+      },
+      {
+        "id": "town",
+        "text": "A town lives on the rim and earns its living from relic trade.",
+        "kind": "hard"
+      },
+      {
+        "id": "force_field",
+        "text": "An invisible force field flows through the pit and responds to living things.",
+        "kind": "hard"
+      },
+      {
+        "id": "hollows",
+        "text": "Those transformed by the curse become hollows, losing their human shape.",
+        "kind": "hard"
+      },
+      {
+        "id": "wonder",
+        "text": "Beauty and horror sit side by side in each layer.",
+        "kind": "soft"
+      },
+      {
+        "id": "cute_dark",
+        "text": "A cute art style hides very dark events.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "pit",
+        "term": "the pit",
+        "meaning": "Giant hole in the earth full of wonders and danger",
+        "usage": "the pit calls to every young diver",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "curse_t",
+        "term": "curse",
+        "meaning": "Sickness that punishes anyone climbing back up",
+        "usage": "the curse hit him hard on the way up",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "layer",
+        "term": "layer",
+        "meaning": "One depth region of the pit with its own land",
+        "usage": "we're entering the fourth layer now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "whistle_t",
+        "term": "whistle",
+        "meaning": "Rank badge worn by every cave diver",
+        "usage": "she finally earned her blue whistle",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "relic_t",
+        "term": "relic",
+        "meaning": "Ancient object with strange powers from below",
+        "usage": "that relic is worth a fortune in town",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "diver",
+        "term": "cave diver",
+        "meaning": "Explorer who climbs down into the pit",
+        "usage": "I'll be the greatest cave diver ever",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hollow_t",
+        "term": "hollow",
+        "meaning": "Being transformed in body by the curse",
+        "usage": "she's a hollow now, but she's still kind",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "field",
+        "term": "force field",
+        "meaning": "Invisible energy flowing through the pit",
+        "usage": "only she can see the force field",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "camp",
+        "term": "seeker camp",
+        "meaning": "Outpost built deep inside the pit",
+        "usage": "rest at the seeker camp before going on",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "orphanage",
+        "term": "orphanage",
+        "meaning": "School that raises young divers",
+        "usage": "back to the orphanage before curfew",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "balloon",
+        "term": "message balloon",
+        "meaning": "Small balloon that carries notes to the surface",
+        "usage": "send a message balloon up to town",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "grade",
+        "term": "relic grade",
+        "meaning": "Ranking that sets a relic's value",
+        "usage": "a first-grade relic, nobody has seen one",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "descent",
+        "term": "descent",
+        "meaning": "Going deeper into the pit",
+        "usage": "the descent starts at dawn tomorrow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ascent",
+        "term": "ascent",
+        "meaning": "Climbing back toward the surface",
+        "usage": "the ascent from here would kill us",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "stew",
+        "term": "mystery stew",
+        "meaning": "Food cooked from strange pit creatures",
+        "usage": "try my mystery stew, it tastes awful",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "orth",
+        "term": "Orth",
+        "meaning": "Town on the pit's rim",
+        "usage": "back in Orth",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Soft, cute lines with intricate backgrounds.",
+    "shading": "Painterly lush colors.",
+    "lighting": "Sunlit cliffs, glowing forests and eerie depths.",
+    "atmosphere": "Breathtaking giant pit full of strange life and deep sorrow.",
+    "palette": [
+      "whistle gold",
+      "forest green",
+      "pit blue",
+      "beast red"
+    ],
+    "composition": [
+      "two kids at the pit's edge",
+      "tiny figures on giant cliffs",
+      "fluffy creature cooking"
+    ],
+    "vfx_language": [
+      "force field strands",
+      "white beam",
+      "curse ripples"
+    ],
+    "signature_shapes": [
+      "whistle",
+      "giant pit",
+      "relic"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A faint aura shows the curse's force field.",
+    "hero_power_colors": [
+      "gold",
+      "white",
+      "violet",
+      "green",
+      "black"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "moods": [
+      "pastel",
+      "cool",
+      "gloomy"
+    ],
+    "backdrops": [
+      "canyon",
+      "forest_mist",
+      "ruins",
+      "mountains"
+    ],
+    "floors": [
+      "grass",
+      "stone",
+      "dirt",
+      "sand"
+    ],
+    "walls": [
+      "green",
+      "brown",
+      "blue",
+      "cream"
+    ],
+    "cast_style": "beam",
+    "power_style": "ring",
+    "camera_bias": [
+      "wide",
+      "overhead",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "small girl with glasses and a hat",
+      "robot boy with a helmet",
+      "fluffy rabbit-eared creature"
+    ],
+    "wardrobe": [
+      {
+        "id": "diver",
+        "who": "Divers",
+        "description": "Explorer outfit with pack, gloves and whistle",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "orphan",
+        "who": "Orphans",
+        "description": "Simple uniforms with aprons",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "white_w",
+        "who": "White whistles",
+        "description": "Dark coats and masks",
+        "renderer_outfit": "striped",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "hollow_w",
+        "who": "Hollows",
+        "description": "Fur and makeshift cloth",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "big round glasses",
+      "robot helmet",
+      "rabbit ears"
+    ],
+    "gear": [
+      {
+        "id": "whistle_g",
+        "name": "whistle",
+        "looks_like": "a whistle",
+        "sculpt_hint": "small tube"
+      },
+      {
+        "id": "pickaxe",
+        "name": "pickaxe",
+        "looks_like": "a pickaxe",
+        "sculpt_hint": "handle, head"
+      },
+      {
+        "id": "pack",
+        "name": "backpack",
+        "looks_like": "a backpack",
+        "sculpt_hint": "box"
+      }
+    ],
+    "species_traits": [
+      "hollows are animal-like"
+    ],
+    "faction_marks": [
+      "whistle colors"
+    ],
+    "oc_rules": [
+      "No glasses girl and robot boy descending to find her mother.",
+      "No fluffy rabbit hollow.",
+      "OC layers are new.",
+      "OC relics are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "rim town",
+      "forest layers",
+      "deep layers"
+    ],
+    "institutions": [
+      "orphanage",
+      "diver guild",
+      "relic market"
+    ],
+    "factions": [
+      "divers",
+      "white whistles",
+      "hollows"
+    ],
+    "hierarchy": [
+      "white whistles",
+      "black whistles",
+      "blue whistles",
+      "red whistles"
+    ],
+    "everyday_life": [
+      "Orphans clean relics and practice climbing on the town's cliffs.",
+      "Merchants auction relics at the rim's busy market.",
+      "Families send balloon messages to divers below.",
+      "Kids dream of becoming white whistles.",
+      "Cooks prepare beast meat for divers.",
+      "A diver repairs gear before the next descent.",
+      "Scholars study relics in quiet rooms."
+    ],
+    "environments": [
+      {
+        "id": "town",
+        "name": "Rim Town",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "canyon",
+        "mood": "pastel",
+        "visual_brief": "Town built around the pit's edge",
+        "architecture": "Houses, bridges, markets",
+        "lighting": "Sunny",
+        "key_objects": [
+          "bridge",
+          "stall",
+          "lamp"
+        ],
+        "landmark_hint": "a cliff bridge"
+      },
+      {
+        "id": "forest",
+        "name": "Glowing Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Upside-down forest layer",
+        "architecture": "Giant trees, vines",
+        "lighting": "Glowing plants",
+        "key_objects": [
+          "tree",
+          "vine",
+          "rock"
+        ],
+        "landmark_hint": "a giant tree"
+      },
+      {
+        "id": "cliff",
+        "name": "Sheer Cliff",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "brown",
+        "backdrop": "canyon",
+        "mood": "cool",
+        "visual_brief": "Endless cliff with tiny ledges",
+        "architecture": "Rock faces, ledges, roots",
+        "lighting": "Pale light",
+        "key_objects": [
+          "ledge",
+          "root",
+          "rope"
+        ],
+        "landmark_hint": "a ledge"
+      },
+      {
+        "id": "home",
+        "name": "Hidden Home",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy hidden home of a hollow",
+        "architecture": "Shelves, pots, bed",
+        "lighting": "Lamp light",
+        "key_objects": [
+          "pot",
+          "shelf",
+          "bed"
+        ],
+        "landmark_hint": "a cooking pot"
+      },
+      {
+        "id": "camp",
+        "name": "Seeker Camp",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Deep camp guarded by a white whistle",
+        "architecture": "Stone rooms, tools",
+        "lighting": "Dim light",
+        "key_objects": [
+          "tool",
+          "table",
+          "lamp"
+        ],
+        "landmark_hint": "a lamp"
+      },
+      {
+        "id": "orphanage_e",
+        "name": "Orphanage",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Orphanage where young divers live",
+        "architecture": "Dorms, classroom",
+        "lighting": "Warm daylight",
+        "key_objects": [
+          "bed",
+          "desk",
+          "map"
+        ],
+        "landmark_hint": "a map"
+      },
+      {
+        "id": "village",
+        "name": "Hollow Village",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "purple",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Strange village of hollows",
+        "architecture": "Organic buildings",
+        "lighting": "Eerie glow",
+        "key_objects": [
+          "hut",
+          "shell",
+          "pod"
+        ],
+        "landmark_hint": "a pod"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Wondrous, heartbreaking adventure into a deadly giant pit.",
+    "stakes": "Finding a lost mother and surviving the curse.",
+    "humor": "Cute banter and gross food.",
+    "pacing": "Slow, beautiful descent with sudden horror.",
+    "themes": [
+      "curiosity",
+      "friendship",
+      "the price of adventure"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "monster_hunt",
+      "fit": "Descending for a lost parent.",
+      "world_hook": "In this town, a girl finds a letter from the bottom of the pit."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Training with a white whistle.",
+      "world_hook": "In this town, a legendary diver tests two kids."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "A relic body.",
+      "world_hook": "In this town, a robot boy fell from the depths."
+    }
+  ],
+  "threats": [
+    {
+      "id": "curse_threat",
+      "kind": "curse of ascent",
+      "signature": "Climbing up even a little causes bleeding and loss of senses.",
+      "beats_normal_powers_by": "No strength can fight it.",
+      "counter_hint": "Avoiding climbs and finding hollow help."
+    },
+    {
+      "id": "beast_t",
+      "kind": "crimson beast",
+      "signature": "A giant beast stalks the forest layer.",
+      "beats_normal_powers_by": "Huge strength and speed.",
+      "counter_hint": "Hiding and a single beam."
+    },
+    {
+      "id": "scientist",
+      "kind": "cruel white whistle",
+      "signature": "A sovereign experiments on children.",
+      "beats_normal_powers_by": "Relic power and cunning.",
+      "counter_hint": "Teamwork and courage."
+    },
+    {
+      "id": "mimic",
+      "kind": "mimic bird",
+      "signature": "A bird mimics voices to lure divers.",
+      "beats_normal_powers_by": "It sounds like a friend.",
+      "counter_hint": "Code words."
+    },
+    {
+      "id": "poison",
+      "kind": "poison",
+      "signature": "A diver is poisoned by a needle beast.",
+      "beats_normal_powers_by": "No medicine.",
+      "counter_hint": "A hollow's knowledge."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "The curse punishes ascent.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No child cruelty shown.",
+      "No canon layer names."
+    ],
+    "canon_characters": [
+      "Riko",
+      "Reg the robot boy",
+      "Nanachi",
+      "Mitty",
+      "Ozen the Immovable",
+      "Bondrewd",
+      "Lyza the Annihilator",
+      "Prushka",
+      "Faputa",
+      "Vueko",
+      "Marulk",
+      "Habolg",
+      "Jiruo",
+      "Wazukyan",
+      "Irumyuui",
+      "Belaf"
+    ],
+    "signature_moves": [
+      "Reg's Incinerator",
+      "Curse of the Abyss",
+      "White Whistle",
+      "Ilblu village",
+      "Idofront",
+      "Belchero Orphanage"
+    ],
+    "signature_combos": [
+      "A glasses girl and a robot boy descending a pit",
+      "A fluffy rabbit-eared hollow"
+    ],
+    "famous_lines": [
+      "Nnaa"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later layers.",
+    "content_limits": [
+      "No gore.",
+      "No child cruelty."
+    ]
+  }
+}

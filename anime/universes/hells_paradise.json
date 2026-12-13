@@ -1,0 +1,730 @@
+{
+  "id": "hells_paradise",
+  "title": "Hell's Paradise",
+  "aliases": [
+    "Jigokuraku",
+    "Hells Paradise"
+  ],
+  "subgenres": [
+    "shonen",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Hell's Paradise manga, island arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and Tao rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Tao life force, elemental balance and island immortals",
+    "system_kind": "supernatural",
+    "source": "Every living thing has Tao, a life energy tied to five elements; balancing your Tao against an enemy's lets you strike where they are weak. A strange island hides immortals who mastered it.",
+    "acquisition": "Ninjas and executioners sense Tao through training; the island's creatures and immortals are born from it.",
+    "awakening_age": null,
+    "visible_signature": "A faint colored aura around fighters, flowers blooming from bodies, and serene beings with lotus halos.",
+    "categories": [
+      {
+        "id": "ninja",
+        "name": "Shinobi",
+        "description": "An elite village ninja with fire techniques, speed and endless endurance.",
+        "everyday_use": "A ninja quietly catches fish with bare hands for his wife's dinner.",
+        "combat_use": "Burning skin oils into fire and moving faster than the eye.",
+        "visual": "Flames curling from a ninja's palms as he dashes.",
+        "color": "orange",
+        "counters": [
+          "immortal"
+        ]
+      },
+      {
+        "id": "executioner",
+        "name": "Executioner swordsman",
+        "description": "A swordsman from an executioner clan who judges and guards condemned criminals.",
+        "everyday_use": "A young swordswoman practices cuts on straw while studying old law.",
+        "combat_use": "Precise sword cuts guided by reading an opponent's Tao.",
+        "visual": "A calm figure with a katana and a white robe.",
+        "color": "white",
+        "counters": [
+          "monster"
+        ]
+      },
+      {
+        "id": "tao_user",
+        "name": "Tao user",
+        "description": "A fighter who senses and balances the five elements of life force.",
+        "everyday_use": "A monk heals a sick villager by adjusting their energy.",
+        "combat_use": "Picking the element that beats the enemy and striking there.",
+        "visual": "A colored aura shifting from wood to fire to water.",
+        "color": "green",
+        "counters": [
+          "ninja"
+        ]
+      },
+      {
+        "id": "immortal",
+        "name": "Island immortal",
+        "description": "Serene gods of the island who refuse death by harvesting human Tao.",
+        "everyday_use": "A beautiful being tends a flower garden that grows from people.",
+        "combat_use": "Switching gender and elements, regrowing any wound.",
+        "visual": "Lotus halos and flowing silk.",
+        "color": "gold",
+        "counters": [
+          "executioner"
+        ]
+      },
+      {
+        "id": "monster",
+        "name": "Island beast",
+        "description": "Strange creatures made of human, animal and plant parts.",
+        "everyday_use": "Sailors whisper of monsters with faces of the Buddha.",
+        "combat_use": "Swarming and absorbing their victims.",
+        "visual": "Twisted creatures with calm, holy faces.",
+        "color": "violet",
+        "counters": [
+          "tao_user"
+        ]
+      },
+      {
+        "id": "criminal",
+        "name": "Condemned criminal",
+        "description": "Death-row criminals sent to find the elixir in exchange for pardons.",
+        "everyday_use": "A thief bargains her way through every prison she's held in.",
+        "combat_use": "Tricks, brute strength and desperate survival.",
+        "visual": "Ragged prisoners with chains and weapons.",
+        "color": "red",
+        "counters": [
+          "monster"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "prisoner",
+        "label": "Prisoner",
+        "meaning": "Condemned criminal.",
+        "order": 0
+      },
+      {
+        "id": "guard",
+        "label": "Guard",
+        "meaning": "Executioner escort.",
+        "order": 1
+      },
+      {
+        "id": "tao",
+        "label": "Tao master",
+        "meaning": "Senses and uses Tao.",
+        "order": 2
+      },
+      {
+        "id": "immortal_t",
+        "label": "Immortal",
+        "meaning": "Island's ruling beings.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Using Tao drains life force and leaves the user exhausted.",
+      "Wrong element matchups weaken attacks.",
+      "The island slowly turns visitors into plants.",
+      "Immortals need human Tao to keep living."
+    ],
+    "combat_logic": [
+      "Read the enemy's element, then choose the counter.",
+      "Yin and yang must be balanced to land a killing blow.",
+      "Pairs of prisoner and guard fight better together.",
+      "Hesitation on the island is deadly."
+    ],
+    "naming_pattern": "Executioners share a clan name and personal names; immortals have divine titles. Never canon names.",
+    "rules": [
+      {
+        "id": "tao_rule",
+        "text": "Every living thing has Tao, which can be sensed, balanced and used.",
+        "kind": "hard"
+      },
+      {
+        "id": "five",
+        "text": "Tao follows five elements, each strong against one and weak to another.",
+        "kind": "hard"
+      },
+      {
+        "id": "yin_yang",
+        "text": "Balancing yin and yang is needed to truly harm an immortal.",
+        "kind": "hard"
+      },
+      {
+        "id": "pardon",
+        "text": "Prisoners who return with the elixir receive a full pardon.",
+        "kind": "hard"
+      },
+      {
+        "id": "island",
+        "text": "The island is beautiful but changes visitors into plants over time.",
+        "kind": "hard"
+      },
+      {
+        "id": "pairs",
+        "text": "Each prisoner is escorted by an executioner who can kill them at will.",
+        "kind": "hard"
+      },
+      {
+        "id": "regenerate",
+        "text": "Immortals regenerate unless their Tao is struck correctly.",
+        "kind": "hard"
+      },
+      {
+        "id": "elixir",
+        "text": "An elixir of eternal life is said to be on the island.",
+        "kind": "hard"
+      },
+      {
+        "id": "love",
+        "text": "Love and the will to live drive the hero.",
+        "kind": "soft"
+      },
+      {
+        "id": "beauty",
+        "text": "Horror is shown through beautiful, unsettling imagery.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "tao_t",
+        "term": "Tao",
+        "meaning": "Life energy in every living thing",
+        "usage": "I can sense his Tao",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "element",
+        "term": "element",
+        "meaning": "One of five types of Tao",
+        "usage": "his element is fire, use water",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "yin",
+        "term": "yin and yang",
+        "meaning": "Balance needed to strike immortals",
+        "usage": "balance yin and yang in your sword",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "elixir_t",
+        "term": "elixir",
+        "meaning": "Medicine of eternal life",
+        "usage": "find the elixir and you're free",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pardon_t",
+        "term": "pardon",
+        "meaning": "Freedom from a death sentence",
+        "usage": "the shogun promised a pardon",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "executioner_t",
+        "term": "executioner",
+        "meaning": "Swordsman who carries out death sentences",
+        "usage": "my executioner is watching me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shinobi_t",
+        "term": "shinobi",
+        "meaning": "Elite village ninja",
+        "usage": "he was the village's best shinobi",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "immortal_term",
+        "term": "immortal",
+        "meaning": "Island being refusing death",
+        "usage": "the immortals rule this island",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "flower",
+        "term": "flower growth",
+        "meaning": "Plants sprouting from bodies",
+        "usage": "flowers are growing from his arm",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shogun",
+        "term": "shogun",
+        "meaning": "Ruler who sent the prisoners",
+        "usage": "the shogun wants the elixir",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "village",
+        "term": "ninja village",
+        "meaning": "Hidden home of shinobi",
+        "usage": "the ninja village wants him back",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wife",
+        "term": "wife",
+        "meaning": "The hero's reason to live",
+        "usage": "I'm going home to my wife",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hollow",
+        "term": "hollow",
+        "meaning": "Nickname for an emotionless killer",
+        "usage": "they call him hollow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "boat",
+        "term": "prison boat",
+        "meaning": "Ship carrying prisoners",
+        "usage": "the prison boat landed",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lord_t",
+        "term": "lord",
+        "meaning": "Head of the immortals",
+        "usage": "the lord of the island",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shinsenkyo_t",
+        "term": "Shinsenkyo",
+        "meaning": "Island said to hold the elixir",
+        "usage": "we land on Shinsenkyo tomorrow",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sharp, elegant lines with ornate details.",
+    "shading": "Bright, vivid colors with dark accents.",
+    "lighting": "Colorful island daylight, eerie temple glow.",
+    "atmosphere": "Gorgeous island paradise hiding horrifying immortals.",
+    "palette": [
+      "lotus gold",
+      "ninja orange",
+      "blood red",
+      "jungle green"
+    ],
+    "composition": [
+      "ninja and executioner back to back",
+      "flowers blooming from monsters",
+      "immortal on a lotus throne"
+    ],
+    "vfx_language": [
+      "Tao aura",
+      "flower bursts",
+      "flames"
+    ],
+    "signature_shapes": [
+      "lotus halo",
+      "katana",
+      "flower"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "An aura shows each fighter's Tao element color.",
+    "hero_power_colors": [
+      "orange",
+      "white",
+      "green",
+      "gold",
+      "red"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "neon",
+      "gloomy",
+      "warm"
+    ],
+    "backdrops": [
+      "forest_mist",
+      "ruins",
+      "sea",
+      "mountains"
+    ],
+    "floors": [
+      "grass",
+      "stone",
+      "dirt",
+      "sand"
+    ],
+    "walls": [
+      "green",
+      "gold",
+      "red",
+      "white"
+    ],
+    "cast_style": "slash",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "two",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "lean ninja with spiky hair",
+      "calm young woman with a katana",
+      "serene immortal with a lotus halo"
+    ],
+    "wardrobe": [
+      {
+        "id": "ninja_w",
+        "who": "Ninjas",
+        "description": "Dark ninja outfit with arm wraps and sash",
+        "renderer_outfit": "hoodie",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "executioner_w",
+        "who": "Executioners",
+        "description": "White kimono with hakama and katana",
+        "renderer_outfit": "scarf",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "immortal_w",
+        "who": "Immortals",
+        "description": "Flowing silk robes and gold ornaments",
+        "renderer_outfit": "striped",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "prisoner_w",
+        "who": "Prisoners",
+        "description": "Ragged robes and broken chains",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "spiky black hair",
+      "calm eyes",
+      "lotus mark"
+    ],
+    "gear": [
+      {
+        "id": "katana",
+        "name": "katana",
+        "looks_like": "a katana",
+        "sculpt_hint": "curved blade"
+      },
+      {
+        "id": "chain",
+        "name": "chain",
+        "looks_like": "a chain",
+        "sculpt_hint": "linked torus"
+      },
+      {
+        "id": "lotus",
+        "name": "lotus",
+        "looks_like": "a flower",
+        "sculpt_hint": "petals"
+      }
+    ],
+    "species_traits": [
+      "immortals regenerate"
+    ],
+    "faction_marks": [
+      "clan crest",
+      "village mark"
+    ],
+    "oc_rules": [
+      "No hollow ninja trying to return to his wife.",
+      "No young female executioner escort.",
+      "OC islands get new names.",
+      "OC immortals have new titles."
+    ]
+  },
+  "world": {
+    "regions": [
+      "mainland Japan",
+      "mysterious island",
+      "ninja village"
+    ],
+    "institutions": [
+      "shogunate",
+      "executioner clan",
+      "ninja village"
+    ],
+    "factions": [
+      "prisoners",
+      "executioners",
+      "immortals"
+    ],
+    "hierarchy": [
+      "lord",
+      "immortals",
+      "guards",
+      "prisoners"
+    ],
+    "everyday_life": [
+      "Prisoners wait in cells hoping to be chosen for the island.",
+      "Executioners practice sword cuts on straw in the clan's dojo.",
+      "A ninja's wife grows vegetables in a quiet garden.",
+      "Villagers bring offerings to a temple to pray for health.",
+      "Merchants trade rice in a busy Edo street.",
+      "Fishermen tell stories of the island across the sea.",
+      "Kids play tag around stone temples."
+    ],
+    "environments": [
+      {
+        "id": "island",
+        "name": "Paradise Island",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "sea",
+        "mood": "neon",
+        "visual_brief": "Colorful island full of flowers and monsters",
+        "architecture": "Jungle, flowers, ruins",
+        "lighting": "Bright colors",
+        "key_objects": [
+          "flower",
+          "tree",
+          "ruin"
+        ],
+        "landmark_hint": "a giant flower"
+      },
+      {
+        "id": "temple",
+        "name": "Immortal Temple",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Golden temple where immortals live",
+        "architecture": "Statues, altars, lotus pools",
+        "lighting": "Golden glow",
+        "key_objects": [
+          "statue",
+          "altar",
+          "lotus"
+        ],
+        "landmark_hint": "a lotus pool"
+      },
+      {
+        "id": "prison",
+        "name": "Prison",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Dark prison where criminals wait",
+        "architecture": "Cells, bars, torches",
+        "lighting": "Torchlight",
+        "key_objects": [
+          "bar",
+          "chain",
+          "torch"
+        ],
+        "landmark_hint": "cell bars"
+      },
+      {
+        "id": "beach",
+        "name": "Island Beach",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "white",
+        "backdrop": "sea",
+        "mood": "warm",
+        "visual_brief": "Beach where prisoners land",
+        "architecture": "Boats, sand, rocks",
+        "lighting": "Sunny",
+        "key_objects": [
+          "boat",
+          "rock",
+          "shell"
+        ],
+        "landmark_hint": "a boat"
+      },
+      {
+        "id": "village",
+        "name": "Ninja Village",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Hidden ninja village",
+        "architecture": "Huts, training grounds",
+        "lighting": "Misty",
+        "key_objects": [
+          "hut",
+          "post",
+          "target"
+        ],
+        "landmark_hint": "a training post"
+      },
+      {
+        "id": "dojo",
+        "name": "Executioner Dojo",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Dojo of the executioner clan",
+        "architecture": "Tatami, sword rack",
+        "lighting": "Window light",
+        "key_objects": [
+          "rack",
+          "straw",
+          "scroll"
+        ],
+        "landmark_hint": "a sword rack"
+      },
+      {
+        "id": "garden",
+        "name": "Flower Garden",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "pink",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Eerie garden of human-shaped flowers",
+        "architecture": "Flowers, paths, shrine",
+        "lighting": "Soft light",
+        "key_objects": [
+          "flower",
+          "shrine",
+          "path"
+        ],
+        "landmark_hint": "a shrine"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Bloody, beautiful survival adventure about love and the will to live.",
+    "stakes": "Survival, a pardon and getting home to loved ones.",
+    "humor": "Rare banter between prisoners and guards.",
+    "pacing": "Fast survival arcs on the island, building to immortal battles.",
+    "themes": [
+      "will to live",
+      "love",
+      "life and death"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "monster_hunt",
+      "fit": "Hunting the elixir.",
+      "world_hook": "In this town, prisoners are sent to an island to find eternal life."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Prisoner and guard bond.",
+      "world_hook": "In this town, a ninja and his executioner must trust each other."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "Mastering Tao.",
+      "world_hook": "In this town, a strange energy lets you sense life."
+    }
+  ],
+  "threats": [
+    {
+      "id": "immortal_t",
+      "kind": "island immortal",
+      "signature": "A serene immortal regrows every wound and harvests prisoners' Tao.",
+      "beats_normal_powers_by": "It can't be killed without balancing yin and yang.",
+      "counter_hint": "Pairing fighters with opposite elements."
+    },
+    {
+      "id": "plant",
+      "kind": "plant transformation",
+      "signature": "Flowers sprout from visitors' bodies.",
+      "beats_normal_powers_by": "It spreads silently.",
+      "counter_hint": "Leaving fast and controlling Tao."
+    },
+    {
+      "id": "monster_t",
+      "kind": "island beast",
+      "signature": "Creatures with holy faces swarm the beach.",
+      "beats_normal_powers_by": "Strange bodies and numbers.",
+      "counter_hint": "Fire and teamwork."
+    },
+    {
+      "id": "betrayal",
+      "kind": "betrayal",
+      "signature": "A prisoner kills his guard to escape.",
+      "beats_normal_powers_by": "Trust breaks.",
+      "counter_hint": "Earning loyalty."
+    },
+    {
+      "id": "village_t",
+      "kind": "ninja village",
+      "signature": "The ninja village sends assassins after its deserter.",
+      "beats_normal_powers_by": "Expert killers.",
+      "counter_hint": "Facing the past."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Tao follows five elements.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon immortal names.",
+      "No sexual content."
+    ],
+    "canon_characters": [
+      "Gabimaru",
+      "Yamada Asaemon Sagiri",
+      "Aza Chobei",
+      "Yuzuriha the kunoichi",
+      "Yamada Asaemon Tenza",
+      "Nurugai",
+      "Gantetsusai Tsurugi",
+      "Rien",
+      "Mei the Tensen child",
+      "Yamada Asaemon Shion",
+      "Yamada Asaemon Toma",
+      "Yamada Asaemon Fuchi",
+      "Yamada Asaemon Senta",
+      "Aza Toma",
+      "Lord Tensen",
+      "Yui the wife"
+    ],
+    "signature_moves": [
+      "Shinsenkyo",
+      "Iwagakure village",
+      "Gabimaru the Hollow",
+      "Lord Tensen",
+      "Yamada Asaemon clan",
+      "Elixir of life island"
+    ],
+    "signature_combos": [
+      "A hollow ninja and a young female executioner",
+      "A serene immortal on a lotus throne"
+    ],
+    "famous_lines": [
+      "Gabimaru wants to go home"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid late reveals.",
+    "content_limits": [
+      "No gore.",
+      "No sexual content."
+    ]
+  }
+}

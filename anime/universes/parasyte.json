@@ -1,0 +1,728 @@
+{
+  "id": "parasyte",
+  "title": "Parasyte -the maxim-",
+  "aliases": [
+    "Parasyte",
+    "Kiseijuu"
+  ],
+  "subgenres": [
+    "seinen",
+    "creature"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Parasyte manga, complete run",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and parasite rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Shape-shifting parasites, fused cells and human resolve",
+    "system_kind": "supernatural",
+    "source": "Alien worm-like parasites fall from the sky and burrow into human heads to replace them, becoming shape-shifting predators. One fails and takes over a teen's right hand instead.",
+    "acquisition": "Parasites enter through ears or noses while people sleep; one teen's hand partner shares his body and grows into his cells.",
+    "awakening_age": null,
+    "visible_signature": "A head splitting open into blades and tendrils; a hand that sprouts an eye and a mouth and starts talking.",
+    "categories": [
+      {
+        "id": "hand",
+        "name": "Hand partner",
+        "description": "A parasite living in a hand, logical and curious, sharing one body with its human host.",
+        "everyday_use": "A talking right hand reads science books all night while its teen sleeps.",
+        "combat_use": "Turning into blades and shields faster than any human can react.",
+        "visual": "A hand stretching into a sharp blade with an eye on it.",
+        "color": "cyan",
+        "counters": [
+          "head"
+        ]
+      },
+      {
+        "id": "head",
+        "name": "Head parasite",
+        "description": "A parasite that replaced its host's brain and hunts humans to eat.",
+        "everyday_use": "A polite stranger acts oddly normal at a train station.",
+        "combat_use": "Its face splits into razor petals and bladed tendrils.",
+        "visual": "A head splitting into flower-like blades.",
+        "color": "red",
+        "counters": [
+          "human"
+        ]
+      },
+      {
+        "id": "multi",
+        "name": "Multi-parasite body",
+        "description": "One body controlled by several parasites, terrifyingly strong.",
+        "everyday_use": "A calm man jogs through a park in a tracksuit.",
+        "combat_use": "Every limb becomes a weapon; armor and speed at once.",
+        "visual": "A muscular figure with blades on every limb.",
+        "color": "black",
+        "counters": [
+          "hand"
+        ]
+      },
+      {
+        "id": "human",
+        "name": "Special forces",
+        "description": "Soldiers and police trained to fight parasites with guns and scanners.",
+        "everyday_use": "Officers set up checkpoints at city hall.",
+        "combat_use": "Shotguns, raids and X-ray style detection.",
+        "visual": "Armored squad with shotguns.",
+        "color": "blue",
+        "counters": [
+          "multi"
+        ]
+      },
+      {
+        "id": "thinker",
+        "name": "Thinking parasite",
+        "description": "A curious parasite studying humans, even raising a child.",
+        "everyday_use": "A teacher parasite reads books about motherhood.",
+        "combat_use": "Strategy, manipulation and planning.",
+        "visual": "A calm woman with an emotionless stare.",
+        "color": "violet",
+        "counters": [
+          "human"
+        ]
+      },
+      {
+        "id": "sense",
+        "name": "Parasite sense",
+        "description": "Parasites and fused humans can sense each other's presence.",
+        "everyday_use": "A girl gets a headache when a parasite walks by.",
+        "combat_use": "Tracking enemies in crowds.",
+        "visual": "A wave of ripples spreading outward.",
+        "color": "green",
+        "counters": [
+          "head"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "human_t",
+        "label": "Human",
+        "meaning": "No parasite.",
+        "order": 0
+      },
+      {
+        "id": "fused",
+        "label": "Fused human",
+        "meaning": "Shares body with a parasite.",
+        "order": 1
+      },
+      {
+        "id": "parasite",
+        "label": "Parasite",
+        "meaning": "Controls a full body.",
+        "order": 2
+      },
+      {
+        "id": "multi_t",
+        "label": "Multi-parasite",
+        "meaning": "Several parasites in one body.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Parasites must sleep for hours and go silent while they rest.",
+      "Any serious damage to the host body kills the parasite too.",
+      "Parasites cannot survive long outside a living body.",
+      "Fused humans slowly lose emotions as their cells change."
+    ],
+    "combat_logic": [
+      "Strike the host's body, not the blades that guard it.",
+      "Parasites sense each other, so surprise ambushes rarely work.",
+      "Humans win with numbers, technology and careful planning.",
+      "A hand parasite needs its host's courage to win any fight."
+    ],
+    "naming_pattern": "Parasites use their host's names or nicknames. Never canon names.",
+    "rules": [
+      {
+        "id": "brain",
+        "text": "Parasites take over a human brain and become shape-shifting predators.",
+        "kind": "hard"
+      },
+      {
+        "id": "eat",
+        "text": "Most parasites feel driven to eat humans, though they can survive on other food.",
+        "kind": "hard"
+      },
+      {
+        "id": "sense_rule",
+        "text": "Parasites sense each other within a short distance, like a ringing in the head.",
+        "kind": "hard"
+      },
+      {
+        "id": "sleep",
+        "text": "Parasites sleep for several hours a day, leaving their hosts vulnerable.",
+        "kind": "hard"
+      },
+      {
+        "id": "hosts",
+        "text": "Damaging the host's heart kills both the host and the parasite inside.",
+        "kind": "hard"
+      },
+      {
+        "id": "blend",
+        "text": "Parasites hide among humans by copying normal behavior and small talk.",
+        "kind": "hard"
+      },
+      {
+        "id": "government",
+        "text": "The government secretly forms special squads to hunt parasites.",
+        "kind": "hard"
+      },
+      {
+        "id": "fusion",
+        "text": "A fused human's body changes, gaining strength while losing some feeling.",
+        "kind": "hard"
+      },
+      {
+        "id": "questions",
+        "text": "The story keeps asking what it really means to be human.",
+        "kind": "soft"
+      },
+      {
+        "id": "odd_couple",
+        "text": "The teen and his hand bicker and banter like an odd couple.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "parasite_t",
+        "term": "parasite",
+        "meaning": "Alien creature controlling a host",
+        "usage": "there's a parasite in our school",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "host",
+        "term": "host",
+        "meaning": "Human body a parasite controls",
+        "usage": "the host's body is failing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hand_t",
+        "term": "right hand",
+        "meaning": "The teen's parasite partner",
+        "usage": "my right hand is talking again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "blade",
+        "term": "blade",
+        "meaning": "Parasite flesh hardened to cut",
+        "usage": "its blades cut through steel",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "signal",
+        "term": "signal",
+        "meaning": "Sensing another parasite",
+        "usage": "I'm picking up a signal",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fusion_t",
+        "term": "fusion",
+        "meaning": "Parasite cells mixing with human",
+        "usage": "the fusion made him stronger",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sleep_t",
+        "term": "sleep cycle",
+        "meaning": "Parasite's daily rest",
+        "usage": "he's in his sleep cycle",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "checkpoint",
+        "term": "checkpoint",
+        "meaning": "Scan to find parasites",
+        "usage": "go through the checkpoint",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mincemeat",
+        "term": "mincemeat murders",
+        "meaning": "News of parasite attacks",
+        "usage": "more mincemeat murders on the news",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "city_hall",
+        "term": "city hall",
+        "meaning": "Parasite-controlled government",
+        "usage": "city hall is full of them",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "squad",
+        "term": "special squad",
+        "meaning": "Police unit hunting parasites",
+        "usage": "the special squad is coming",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "species",
+        "term": "species",
+        "meaning": "Humans versus parasites",
+        "usage": "which species is the real monster",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "heart",
+        "term": "heart",
+        "meaning": "Weak point shared by host and parasite",
+        "usage": "aim for the heart",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "study",
+        "term": "study",
+        "meaning": "Parasite's research into humans",
+        "usage": "she's doing a study on us",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "face_split",
+        "term": "face split",
+        "meaning": "Parasite head opening into blades",
+        "usage": "his face split open",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "migi_t",
+        "term": "Migi",
+        "meaning": "Name of the hand parasite",
+        "usage": "Migi, wake up",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, modern lines with sudden grotesque shapes.",
+    "shading": "Cool, muted city tones with red highlights.",
+    "lighting": "Everyday daylight, harsh street lamps and fluorescent schools.",
+    "atmosphere": "Normal Japanese city where alien predators hide in plain sight.",
+    "palette": [
+      "parasite red",
+      "school blue",
+      "city gray",
+      "hand cyan"
+    ],
+    "composition": [
+      "teen looking at his talking hand",
+      "head splitting into blades",
+      "special forces raid"
+    ],
+    "vfx_language": [
+      "shape-shift ripples",
+      "blade arcs",
+      "signal waves"
+    ],
+    "signature_shapes": [
+      "eye on a hand",
+      "split face",
+      "blade tendril"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A faint aura shows parasite signals nearby.",
+    "hero_power_colors": [
+      "cyan",
+      "blue",
+      "violet",
+      "green",
+      "black"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "moods": [
+      "cool",
+      "gloomy",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "schoolyard",
+      "houses",
+      "suburban"
+    ],
+    "floors": [
+      "street",
+      "tile",
+      "wood",
+      "concrete"
+    ],
+    "walls": [
+      "gray",
+      "white",
+      "blue",
+      "cream"
+    ],
+    "cast_style": "slash",
+    "power_style": "ring",
+    "camera_bias": [
+      "shoulder",
+      "insert",
+      "low"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "teen boy with a bandaged right hand",
+      "calm woman with short hair",
+      "tall muscular man in a tracksuit"
+    ],
+    "wardrobe": [
+      {
+        "id": "school",
+        "who": "Students",
+        "description": "School blazer, tie and a heavy backpack",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "casual",
+        "who": "Civilians",
+        "description": "Hoodies, jeans and zip-up jackets",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "police",
+        "who": "Special forces",
+        "description": "Riot armor, helmets and shotgun slings",
+        "renderer_outfit": "striped",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "office",
+        "who": "Officials",
+        "description": "Gray suits, ties and lanyard badges",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "one eye on a hand",
+      "emotionless face",
+      "messy black hair"
+    ],
+    "gear": [
+      {
+        "id": "shotgun",
+        "name": "shotgun",
+        "looks_like": "a shotgun",
+        "sculpt_hint": "long barrel"
+      },
+      {
+        "id": "bandage",
+        "name": "bandage",
+        "looks_like": "wrapped hand",
+        "sculpt_hint": "cloth wrap"
+      },
+      {
+        "id": "scanner",
+        "name": "scanner",
+        "looks_like": "a device",
+        "sculpt_hint": "box, screen"
+      }
+    ],
+    "species_traits": [
+      "parasites shape-shift"
+    ],
+    "faction_marks": [
+      "squad patches"
+    ],
+    "oc_rules": [
+      "No teen whose right hand is a talking parasite.",
+      "No parasite teacher raising a human baby.",
+      "OC aliens are new.",
+      "OC towns are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "suburban town",
+      "city center",
+      "forest outskirts"
+    ],
+    "institutions": [
+      "police",
+      "city government",
+      "schools"
+    ],
+    "factions": [
+      "humans",
+      "parasites",
+      "special forces"
+    ],
+    "hierarchy": [
+      "government",
+      "police",
+      "citizens"
+    ],
+    "everyday_life": [
+      "Students study for tests in a normal high school.",
+      "Families watch the news about mysterious murders.",
+      "Commuters crowd train stations each morning.",
+      "A mother cooks dinner while her son does homework.",
+      "Friends hang out at a café after class.",
+      "Police patrol quiet neighborhoods at night.",
+      "Kids play soccer in the park on weekends."
+    ],
+    "environments": [
+      {
+        "id": "home",
+        "name": "Family Home",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Normal home where a teen hides his hand",
+        "architecture": "Kitchen, bedroom, stairs",
+        "lighting": "Warm evening",
+        "key_objects": [
+          "table",
+          "bed",
+          "desk"
+        ],
+        "landmark_hint": "a desk"
+      },
+      {
+        "id": "school",
+        "name": "High School",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "School hiding a parasite teacher",
+        "architecture": "Classrooms, halls, roof",
+        "lighting": "Fluorescent light",
+        "key_objects": [
+          "desk",
+          "board",
+          "locker"
+        ],
+        "landmark_hint": "a blackboard"
+      },
+      {
+        "id": "street",
+        "name": "City Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Night street where parasites hunt",
+        "architecture": "Shops, alleys, lamps",
+        "lighting": "Streetlights",
+        "key_objects": [
+          "lamp",
+          "sign",
+          "car"
+        ],
+        "landmark_hint": "a street lamp"
+      },
+      {
+        "id": "park",
+        "name": "City Park",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Park where a parasite plays mother",
+        "architecture": "Benches, trees, fountain",
+        "lighting": "Afternoon sun",
+        "key_objects": [
+          "bench",
+          "tree",
+          "fountain"
+        ],
+        "landmark_hint": "a fountain"
+      },
+      {
+        "id": "city_hall",
+        "name": "City Hall",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Government building run by parasites",
+        "architecture": "Halls, offices, stairs",
+        "lighting": "Cold light",
+        "key_objects": [
+          "desk",
+          "door",
+          "stairs"
+        ],
+        "landmark_hint": "a grand staircase"
+      },
+      {
+        "id": "forest",
+        "name": "Forest",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Forest where a final battle happens",
+        "architecture": "Trees, rocks, stream",
+        "lighting": "Misty",
+        "key_objects": [
+          "tree",
+          "rock",
+          "stream"
+        ],
+        "landmark_hint": "a stream"
+      },
+      {
+        "id": "dump",
+        "name": "Garbage Dump",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "gray",
+        "backdrop": "hills",
+        "mood": "gloomy",
+        "visual_brief": "Dump where the last fight ends",
+        "architecture": "Trash piles, metal",
+        "lighting": "Gray daylight",
+        "key_objects": [
+          "pile",
+          "metal",
+          "tire"
+        ],
+        "landmark_hint": "a trash pile"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Tense, thoughtful sci-fi horror about a teen and his alien hand.",
+    "stakes": "Survival, family and what it means to be human.",
+    "humor": "Dry exchanges between teen and hand.",
+    "pacing": "Steady suspense with sudden violent fights.",
+    "themes": [
+      "humanity",
+      "coexistence",
+      "nature vs humans"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "Hiding a parasite partner.",
+      "world_hook": "In this town, a boy's right hand woke up and started talking."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Hunting parasites.",
+      "world_hook": "In this town, people are disappearing and the news blames a killer."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Parasite and human cooperate.",
+      "world_hook": "In this town, a parasite teacher wants to understand people."
+    }
+  ],
+  "threats": [
+    {
+      "id": "head_t",
+      "kind": "head parasite",
+      "signature": "A polite stranger at school splits its face into blades and attacks.",
+      "beats_normal_powers_by": "Its blades move faster than eyes can follow.",
+      "counter_hint": "Hand partner's speed and the host's courage."
+    },
+    {
+      "id": "multi_threat",
+      "kind": "multi-parasite",
+      "signature": "A man controlled by five parasites hunts the hero.",
+      "beats_normal_powers_by": "Every limb is a weapon with armor.",
+      "counter_hint": "Finding the gap in his armor."
+    },
+    {
+      "id": "city",
+      "kind": "parasite city hall",
+      "signature": "Parasites take over the city government.",
+      "beats_normal_powers_by": "They control resources and police.",
+      "counter_hint": "Special forces raid with scanners."
+    },
+    {
+      "id": "human_killer",
+      "kind": "human serial killer",
+      "signature": "A human killer is worse than any parasite.",
+      "beats_normal_powers_by": "Parasites can't sense him.",
+      "counter_hint": "Facing the dark side of humanity."
+    },
+    {
+      "id": "family",
+      "kind": "family attacked",
+      "signature": "A parasite takes over the hero's mother.",
+      "beats_normal_powers_by": "Emotional shock.",
+      "counter_hint": "Grief and resolve."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Parasites sense each other.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon parasite names.",
+      "No eating shown."
+    ],
+    "canon_characters": [
+      "Shinichi Izumi",
+      "Migi",
+      "Satomi Murano",
+      "Ryoko Tamiya",
+      "Hideo Shimada",
+      "Kana Kimishima",
+      "Gotou",
+      "Takeshi Hirokawa",
+      "Uragami",
+      "Kuramori",
+      "Kazuyuki Izumi",
+      "Nobuko Izumi",
+      "Yamagishi",
+      "Miki the parasite",
+      "Kusano",
+      "Hirama"
+    ],
+    "signature_moves": [
+      "Migi the right hand",
+      "Gotou five parasites",
+      "East Fukuyama city hall",
+      "Tamiya baby",
+      "Kiseiju",
+      "Mincemeat murders"
+    ],
+    "signature_combos": [
+      "A teen with a talking right hand",
+      "A calm teacher parasite raising a baby"
+    ],
+    "famous_lines": [
+      "Migi is my right hand"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the ending.",
+    "content_limits": [
+      "No gore.",
+      "No eating shown."
+    ]
+  }
+}

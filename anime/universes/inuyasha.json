@@ -1,0 +1,730 @@
+{
+  "id": "inuyasha",
+  "title": "Inuyasha",
+  "aliases": [
+    "InuYasha",
+    "Inu Yasha"
+  ],
+  "subgenres": [
+    "shonen",
+    "supernatural"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Inuyasha manga, complete run",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and jewel rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Spiritual power, demon blood and jewel shards",
+    "system_kind": "supernatural",
+    "source": "In feudal Japan, demons and humans clash; priestesses and monks wield spiritual power, while a shattered jewel's shards grant demons huge strength.",
+    "acquisition": "Spiritual power comes from training or reincarnation; demons are born strong; shards are found and absorbed.",
+    "awakening_age": null,
+    "visible_signature": "A glowing pink arrow, a demon sword sweeping a wave of wind, and a sacred jewel's shards shining like stars.",
+    "categories": [
+      {
+        "id": "half_demon",
+        "name": "Half-demon",
+        "description": "A being of demon and human blood, strong but unstable, turning human one night a month.",
+        "everyday_use": "A dog-eared boy argues over instant noodles with a schoolgirl from the future.",
+        "combat_use": "Claws and a giant fang sword that cuts through demons in one swing.",
+        "visual": "Silver hair, dog ears and a red robe in a flash of steel.",
+        "color": "red",
+        "counters": [
+          "demon"
+        ]
+      },
+      {
+        "id": "priestess",
+        "name": "Priestess",
+        "description": "A woman with sacred power to purify demons with arrows and barriers.",
+        "everyday_use": "A girl studies for school tests while carrying a bow in feudal times.",
+        "combat_use": "Purifying arrows that destroy evil.",
+        "visual": "A pink glowing arrow streaking toward a demon.",
+        "color": "pink",
+        "counters": [
+          "shard"
+        ]
+      },
+      {
+        "id": "monk",
+        "name": "Monk",
+        "description": "A Buddhist monk with sutras, a staff and a curse in his palm.",
+        "everyday_use": "A monk charms villagers into giving free meals by claiming evil spirits.",
+        "combat_use": "Sutra wards and a palm void that swallows anything.",
+        "visual": "Purple robes and glowing prayer beads.",
+        "color": "violet",
+        "counters": [
+          "demon"
+        ]
+      },
+      {
+        "id": "slayer",
+        "name": "Demon slayer",
+        "description": "A warrior from a village that hunts demons with weapons and poison.",
+        "everyday_use": "A girl polishes her giant boomerang beside a cat demon.",
+        "combat_use": "Huge bone boomerangs and poison powder.",
+        "visual": "A giant boomerang spinning through the air.",
+        "color": "green",
+        "counters": [
+          "shard"
+        ]
+      },
+      {
+        "id": "demon",
+        "name": "Full demon",
+        "description": "Powerful demons, from wolves to dog lords, with deadly skills.",
+        "everyday_use": "A small imp nags his lord on long walks.",
+        "combat_use": "Poison claws, whips and transformations.",
+        "visual": "A tall white-haired lord in silk and fur.",
+        "color": "white",
+        "counters": [
+          "priestess"
+        ]
+      },
+      {
+        "id": "shard",
+        "name": "Jewel shard",
+        "description": "Fragments of a sacred jewel that boost any user.",
+        "everyday_use": "A village hides a shard in a shrine.",
+        "combat_use": "Giving demons huge power or speed.",
+        "visual": "A glowing pink shard embedded in a body.",
+        "color": "gold",
+        "counters": [
+          "monk"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "human",
+        "label": "Human",
+        "meaning": "No powers.",
+        "order": 0
+      },
+      {
+        "id": "spiritual",
+        "label": "Spiritual user",
+        "meaning": "Monk or priestess.",
+        "order": 1
+      },
+      {
+        "id": "half",
+        "label": "Half-demon",
+        "meaning": "Mixed blood.",
+        "order": 2
+      },
+      {
+        "id": "lord",
+        "label": "Demon lord",
+        "meaning": "Top demon.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Half-demons lose all demon power one night every month.",
+      "The palm void curse will eventually swallow the monk himself.",
+      "Jewel shards corrupt anyone who uses them for selfish ends.",
+      "Purifying arrows only work when the archer's heart is clear."
+    ],
+    "combat_logic": [
+      "Find where the shard sits in a demon and strike that spot.",
+      "Pair spiritual purity with demon strength for big wins.",
+      "Wind waves cut where two demon energies collide.",
+      "Teamwork always beats a lone demon's raw power."
+    ],
+    "naming_pattern": "Demons have animal names; weapons are named fangs. Never canon names.",
+    "rules": [
+      {
+        "id": "well",
+        "text": "A dry well behind a shrine connects modern Japan with feudal Japan.",
+        "kind": "hard"
+      },
+      {
+        "id": "jewel",
+        "text": "A sacred jewel shattered into shards that grant power to anyone holding one.",
+        "kind": "hard"
+      },
+      {
+        "id": "half",
+        "text": "Half-demons lose their demon powers and turn human one night a month.",
+        "kind": "hard"
+      },
+      {
+        "id": "necklace",
+        "text": "A beaded necklace slams the hero to the ground whenever a word is spoken.",
+        "kind": "hard"
+      },
+      {
+        "id": "spiritual",
+        "text": "Priestesses and monks use spiritual power to purify and seal demons.",
+        "kind": "hard"
+      },
+      {
+        "id": "swords",
+        "text": "Swords forged from demon fangs carry unique powers and choose their wielders.",
+        "kind": "hard"
+      },
+      {
+        "id": "curse_hand",
+        "text": "A curse in the monk's palm passes down his family line and grows each year.",
+        "kind": "hard"
+      },
+      {
+        "id": "villains",
+        "text": "A spider half-demon manipulates everyone from the shadows for the jewel.",
+        "kind": "hard"
+      },
+      {
+        "id": "romance",
+        "text": "Love triangles, jealousy and old loves drive the emotional story.",
+        "kind": "soft"
+      },
+      {
+        "id": "travel",
+        "text": "Episodes follow the group traveling from village to village.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "half_t",
+        "term": "half-demon",
+        "meaning": "Being of mixed human and demon blood",
+        "usage": "he's just a half-demon, they say",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "jewel_t",
+        "term": "sacred jewel",
+        "meaning": "Jewel that grants great power to its holder",
+        "usage": "find every sacred jewel shard first",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shard_t",
+        "term": "shard",
+        "meaning": "One glowing piece of the broken jewel",
+        "usage": "I sense a shard in that demon's arm",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "priestess_t",
+        "term": "priestess",
+        "meaning": "Woman trained in sacred purifying power",
+        "usage": "she's a priestess, her arrows purify",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "monk_t",
+        "term": "monk",
+        "meaning": "Wandering Buddhist holy man",
+        "usage": "the monk sealed the demon with a sutra",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon_t",
+        "term": "demon",
+        "meaning": "Supernatural beast that preys on people",
+        "usage": "a demon attacked the village last night",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "well_t",
+        "term": "bone-eater well",
+        "meaning": "Old well that links two eras",
+        "usage": "jump in the well and you're home",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fang",
+        "term": "fang sword",
+        "meaning": "Sword forged from a demon's fang",
+        "usage": "draw your fang sword and swing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wind",
+        "term": "wind wave",
+        "meaning": "Sword technique that cuts with wind",
+        "usage": "use the wind wave where the energies meet",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sutra",
+        "term": "sutra",
+        "meaning": "Prayer scroll that binds demons",
+        "usage": "stick a sutra on its forehead",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "void",
+        "term": "palm void",
+        "meaning": "Curse in the palm that swallows everything",
+        "usage": "don't open your palm void near us",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "barrier",
+        "term": "barrier",
+        "meaning": "Shield made of spiritual power",
+        "usage": "break the barrier with your arrow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "new_moon",
+        "term": "new moon",
+        "meaning": "Night when half-demons turn human",
+        "usage": "tonight's the new moon, stay hidden",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "beads",
+        "term": "beads",
+        "meaning": "Necklace that pulls the wearer down",
+        "usage": "the beads pulled him face first into the dirt",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "boomerang",
+        "term": "bone boomerang",
+        "meaning": "Huge throwing weapon carved from bone",
+        "usage": "throw the bone boomerang now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shikon",
+        "term": "Shikon",
+        "meaning": "Name of the jewel",
+        "usage": "the Shikon jewel",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Classic shojo-shonen lines with flowing hair.",
+    "shading": "Soft colors with dramatic demon contrasts.",
+    "lighting": "Sunny fields, moonlit forests, shrine glow.",
+    "atmosphere": "Feudal Japan of villages, demons and shrines meeting modern life.",
+    "palette": [
+      "robe red",
+      "arrow pink",
+      "demon white",
+      "forest green"
+    ],
+    "composition": [
+      "dog-eared boy and schoolgirl",
+      "monk and slayer with a cat",
+      "demon lord on a cliff"
+    ],
+    "vfx_language": [
+      "wind wave",
+      "pink arrows",
+      "spiritual barriers"
+    ],
+    "signature_shapes": [
+      "fang sword",
+      "bead necklace",
+      "sacred jewel"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "An aura shows spiritual or demon energy.",
+    "hero_power_colors": [
+      "red",
+      "pink",
+      "violet",
+      "green",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "pastel",
+      "warm",
+      "gloomy"
+    ],
+    "backdrops": [
+      "forest_mist",
+      "houses",
+      "hills",
+      "mountains"
+    ],
+    "floors": [
+      "grass",
+      "dirt",
+      "wood",
+      "stone"
+    ],
+    "walls": [
+      "wood",
+      "red",
+      "brown",
+      "green"
+    ],
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "two",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "dog-eared boy in a red robe",
+      "schoolgirl with a bow",
+      "monk with a staff"
+    ],
+    "wardrobe": [
+      {
+        "id": "robe",
+        "who": "Half-demons",
+        "description": "Red fire-rat robe and hakama",
+        "renderer_outfit": "scarf",
+        "target_outfit": "haori"
+      },
+      {
+        "id": "school",
+        "who": "Schoolgirls",
+        "description": "Green sailor uniform and backpack",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "monk_w",
+        "who": "Monks",
+        "description": "Purple and black monk robes",
+        "renderer_outfit": "striped",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "slayer_w",
+        "who": "Slayers",
+        "description": "Black bodysuit with armor pieces",
+        "renderer_outfit": "hoodie",
+        "target_outfit": "combat_suit"
+      }
+    ],
+    "hair_face": [
+      "silver hair and dog ears",
+      "long black hair",
+      "crescent moon mark"
+    ],
+    "gear": [
+      {
+        "id": "sword",
+        "name": "fang sword",
+        "looks_like": "a huge sword",
+        "sculpt_hint": "wide blade"
+      },
+      {
+        "id": "bow",
+        "name": "bow",
+        "looks_like": "a bow",
+        "sculpt_hint": "curved stick"
+      },
+      {
+        "id": "boomerang_g",
+        "name": "boomerang",
+        "looks_like": "giant boomerang",
+        "sculpt_hint": "curved blade"
+      }
+    ],
+    "species_traits": [
+      "half-demons transform",
+      "demons shapeshift"
+    ],
+    "faction_marks": [
+      "beads",
+      "demon marks"
+    ],
+    "oc_rules": [
+      "No dog-eared half-demon with a fang sword.",
+      "No schoolgirl who falls through a well.",
+      "OC jewels and demons are new.",
+      "OC eras are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "feudal villages",
+      "demon forests",
+      "modern Tokyo"
+    ],
+    "institutions": [
+      "shrines",
+      "villages",
+      "temples"
+    ],
+    "factions": [
+      "heroes",
+      "demons",
+      "villagers"
+    ],
+    "hierarchy": [
+      "demon lords",
+      "demons",
+      "humans"
+    ],
+    "everyday_life": [
+      "Villagers plant rice in muddy fields under the summer sun.",
+      "An old priestess tends the village shrine and treats the sick.",
+      "Kids play tag around the giant sacred tree.",
+      "A modern girl crams for exams after coming home through the well.",
+      "Wandering monks offer exorcisms in exchange for food and shelter.",
+      "Families eat rice and grilled fish around a crackling hearth.",
+      "Villagers pray at the shrine and dance at the autumn festival."
+    ],
+    "environments": [
+      {
+        "id": "village",
+        "name": "Feudal Village",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "wood",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Small village with rice fields and shrine",
+        "architecture": "Huts, fields, shrine",
+        "lighting": "Sunny",
+        "key_objects": [
+          "hut",
+          "field",
+          "shrine"
+        ],
+        "landmark_hint": "a shrine"
+      },
+      {
+        "id": "forest",
+        "name": "Demon Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Forest where demons hide",
+        "architecture": "Giant trees, roots",
+        "lighting": "Dim green light",
+        "key_objects": [
+          "tree",
+          "root",
+          "rock"
+        ],
+        "landmark_hint": "a sacred tree"
+      },
+      {
+        "id": "well_e",
+        "name": "Dry Well",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "wood",
+        "backdrop": "trees",
+        "mood": "cool",
+        "visual_brief": "Old well linking eras",
+        "architecture": "Stone well, wooden frame",
+        "lighting": "Soft light",
+        "key_objects": [
+          "well",
+          "rope",
+          "frame"
+        ],
+        "landmark_hint": "a well"
+      },
+      {
+        "id": "home",
+        "name": "Modern Home",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Girl's home at a shrine in Tokyo",
+        "architecture": "Kitchen, bedroom",
+        "lighting": "Warm lamp",
+        "key_objects": [
+          "desk",
+          "bed",
+          "tv"
+        ],
+        "landmark_hint": "a desk"
+      },
+      {
+        "id": "castle",
+        "name": "Demon Castle",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Castle hidden in a miasma barrier",
+        "architecture": "Halls, barrier",
+        "lighting": "Purple miasma",
+        "key_objects": [
+          "door",
+          "barrier",
+          "pillar"
+        ],
+        "landmark_hint": "a barrier"
+      },
+      {
+        "id": "temple",
+        "name": "Temple",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Temple where a monk rests",
+        "architecture": "Altar, statues",
+        "lighting": "Candlelight",
+        "key_objects": [
+          "altar",
+          "statue",
+          "bell"
+        ],
+        "landmark_hint": "a bell"
+      },
+      {
+        "id": "river",
+        "name": "River",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "blue",
+        "backdrop": "mountains",
+        "mood": "cool",
+        "visual_brief": "River where the group camps",
+        "architecture": "Rocks, water, trees",
+        "lighting": "Sunset",
+        "key_objects": [
+          "rock",
+          "fire",
+          "fish"
+        ],
+        "landmark_hint": "a campfire"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Adventurous, romantic fantasy blending demons, comedy and heartbreak.",
+    "stakes": "Collecting shards and defeating a scheming villain.",
+    "humor": "Slapstick 'sit' gags and bickering.",
+    "pacing": "Episodic travel with demon fights and long arcs.",
+    "themes": [
+      "love",
+      "redemption",
+      "belonging"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "Protecting a jewel shard.",
+      "world_hook": "In this town, a girl found an old well behind her family's shrine."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Brothers rival.",
+      "world_hook": "In this town, a demon lord wants his brother's sword."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "Shard temptation.",
+      "world_hook": "In this town, a glowing shard makes a weak demon terrifying."
+    }
+  ],
+  "threats": [
+    {
+      "id": "spider",
+      "kind": "spider half-demon",
+      "signature": "A scheming villain pits allies against each other to collect shards.",
+      "beats_normal_powers_by": "He hides behind puppets and barriers.",
+      "counter_hint": "Purifying arrows and breaking his barrier."
+    },
+    {
+      "id": "shard_demon",
+      "kind": "shard-powered demon",
+      "signature": "A demon gets huge strength from a shard.",
+      "beats_normal_powers_by": "Power far above normal.",
+      "counter_hint": "Taking out the shard."
+    },
+    {
+      "id": "brother",
+      "kind": "demon brother",
+      "signature": "The hero's elder brother wants his sword.",
+      "beats_normal_powers_by": "Full demon power.",
+      "counter_hint": "Refusing to back down."
+    },
+    {
+      "id": "wind_sorceress",
+      "kind": "wind sorceress",
+      "signature": "A wind witch attacks with blades of air.",
+      "beats_normal_powers_by": "Ranged and fast.",
+      "counter_hint": "Wind wave."
+    },
+    {
+      "id": "new_moon_t",
+      "kind": "new moon",
+      "signature": "The hero turns human on a dangerous night.",
+      "beats_normal_powers_by": "No demon powers.",
+      "counter_hint": "Friends protect him."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Jewel shards corrupt.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon weapon names.",
+      "No sexual content."
+    ],
+    "canon_characters": [
+      "Inuyasha",
+      "Kagome Higurashi",
+      "Miroku the monk",
+      "Sango the demon slayer",
+      "Shippo",
+      "Sesshomaru",
+      "Naraku",
+      "Kikyo",
+      "Kaede",
+      "Koga",
+      "Kirara",
+      "Jaken",
+      "Rin the girl",
+      "Kagura the wind sorceress",
+      "Totosai",
+      "Myoga"
+    ],
+    "signature_moves": [
+      "Tessaiga",
+      "Tenseiga",
+      "Wind Scar",
+      "Shikon Jewel",
+      "Bone Eater's Well",
+      "Kazaana"
+    ],
+    "signature_combos": [
+      "A dog-eared boy and a schoolgirl from the future",
+      "A monk and a slayer with a cat demon"
+    ],
+    "famous_lines": [
+      "Sit boy"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the ending.",
+    "content_limits": [
+      "No gore.",
+      "No sexual content."
+    ]
+  }
+}

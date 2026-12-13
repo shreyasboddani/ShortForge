@@ -1,0 +1,727 @@
+{
+  "id": "dr_stone",
+  "title": "Dr. Stone",
+  "aliases": [
+    "Doctor Stone",
+    "Dokuta Sutonu"
+  ],
+  "subgenres": [
+    "shonen",
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Dr. Stone manga, Stone World and Kingdom of Science arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and science details before review."
+    }
+  ],
+  "power_system": {
+    "name": "Rebuilt science, petrification and revival fluid",
+    "system_kind": "technology",
+    "source": "A mysterious flash turned every human to stone for thousands of years; survivors who break free rebuild civilization step by step with real chemistry, physics and engineering.",
+    "acquisition": "Knowledge is the only power: anyone can learn science by experiment, and teamwork turns raw materials into tools.",
+    "awakening_age": null,
+    "visible_signature": "Cracking stone shells, bubbling glass flasks, and a grinning scientist holding up a glowing invention.",
+    "categories": [
+      {
+        "id": "chemist",
+        "name": "Chemist",
+        "description": "A genius who remembers formulas and turns rocks, bones and plants into medicine and fuel.",
+        "everyday_use": "A teen boils seashells and grapes to brew a fizzing fluid in a hut lab.",
+        "combat_use": "Smoke screens, gunpowder and medicine that win wars without killing.",
+        "visual": "Glass flasks bubbling beside scribbled formulas on a board.",
+        "color": "green",
+        "counters": [
+          "strong"
+        ]
+      },
+      {
+        "id": "crafter",
+        "name": "Craftsman",
+        "description": "A master builder who forges glass, metal and gears by hand.",
+        "everyday_use": "An old craftsman blows glass bottles for the whole village each morning.",
+        "combat_use": "Building catapults, cars and weapons in record time.",
+        "visual": "Glowing molten glass on a blowpipe and sparks from an anvil.",
+        "color": "orange",
+        "counters": [
+          "chemist"
+        ]
+      },
+      {
+        "id": "strong",
+        "name": "Strongest primate",
+        "description": "A fighter with superhuman strength who wants a world without science.",
+        "everyday_use": "A tall man hunts lions with his bare hands to feed his camp.",
+        "combat_use": "Overpowering anyone in a straight fight.",
+        "visual": "A long-haired man in furs holding a spear.",
+        "color": "red",
+        "counters": [
+          "crafter"
+        ]
+      },
+      {
+        "id": "mentalist",
+        "name": "Mentalist",
+        "description": "A smooth talker who changes sides and manipulates crowds.",
+        "everyday_use": "A magician tricks villagers with sleight of hand to earn food.",
+        "combat_use": "Lies, fake broadcasts and psychology that turn enemies into allies.",
+        "visual": "A smirking man with a flowing coat and a cola bottle.",
+        "color": "violet",
+        "counters": [
+          "strong"
+        ]
+      },
+      {
+        "id": "villager",
+        "name": "Village warrior",
+        "description": "Born into the stone world, these villagers know nature and fight with old skills.",
+        "everyday_use": "A girl gathers herbs and wild fruit in the forest.",
+        "combat_use": "Spear fighting, scouting and sharp eyes.",
+        "visual": "Ponytailed warrior with a quick spear.",
+        "color": "gold",
+        "counters": [
+          "mentalist"
+        ]
+      },
+      {
+        "id": "petrify",
+        "name": "Petrification",
+        "description": "A mysterious device that turns living things to stone.",
+        "everyday_use": "Statues of people stand frozen in every forest.",
+        "combat_use": "Turning whole armies to stone in one flash.",
+        "visual": "A green flash and spreading stone cracks.",
+        "color": "cyan",
+        "counters": [
+          "villager"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "stone",
+        "label": "Statue",
+        "meaning": "Still petrified.",
+        "order": 0
+      },
+      {
+        "id": "villager_t",
+        "label": "Villager",
+        "meaning": "Born in the stone world.",
+        "order": 1
+      },
+      {
+        "id": "scientist",
+        "label": "Scientist",
+        "meaning": "Building new tech.",
+        "order": 2
+      },
+      {
+        "id": "kingdom",
+        "label": "Kingdom founder",
+        "meaning": "Leads a nation of science.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Every invention needs real materials gathered by hand.",
+      "Revival fluid needs rare ingredients and limited supplies.",
+      "Science takes time; enemies may strike before it's ready.",
+      "Mistakes in chemistry can poison or explode."
+    ],
+    "combat_logic": [
+      "Out-think the enemy instead of trying to out-fight them.",
+      "Give every enemy a reason to switch sides and join you.",
+      "One well-timed invention can flip the balance of power.",
+      "Teamwork between brains and brawn wins every big clash."
+    ],
+    "naming_pattern": "Inventions are named in a playful way like '<Science> <Object>'. Never canon names.",
+    "rules": [
+      {
+        "id": "stone_flash",
+        "text": "A flash turned all humans to stone thousands of years ago.",
+        "kind": "hard"
+      },
+      {
+        "id": "revival",
+        "text": "A fluid made from nitric acid and alcohol can revive the petrified.",
+        "kind": "hard"
+      },
+      {
+        "id": "real_science",
+        "text": "Every invention follows real science and must be built step by step.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic",
+        "text": "There is no magic; everything has a scientific explanation.",
+        "kind": "hard"
+      },
+      {
+        "id": "materials",
+        "text": "Materials must be gathered from nature, like shells, ore and plants.",
+        "kind": "hard"
+      },
+      {
+        "id": "villages",
+        "text": "Some survivors' descendants live in small villages with old traditions.",
+        "kind": "hard"
+      },
+      {
+        "id": "heal",
+        "text": "Revival can heal old wounds sealed inside the stone.",
+        "kind": "hard"
+      },
+      {
+        "id": "history",
+        "text": "The tech tree goes from fire to glass to radio to ships to rockets.",
+        "kind": "hard"
+      },
+      {
+        "id": "excited",
+        "text": "The hero gets wildly excited about every invention.",
+        "kind": "soft"
+      },
+      {
+        "id": "countdown",
+        "text": "Each arc counts down to building a key invention.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "stone_world",
+        "term": "stone world",
+        "meaning": "Earth after everyone turned to stone",
+        "usage": "welcome to the stone world",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "revival_t",
+        "term": "revival fluid",
+        "meaning": "Liquid that breaks the stone shell",
+        "usage": "pour the revival fluid on his head",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "petrify_t",
+        "term": "petrification",
+        "meaning": "Turning living things into stone",
+        "usage": "the petrification hit the whole island",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lab",
+        "term": "lab",
+        "meaning": "Hut where experiments happen",
+        "usage": "to the lab, we have work to do",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kingdom_t",
+        "term": "kingdom of science",
+        "meaning": "Group rebuilding with science",
+        "usage": "join the kingdom of science",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "empire",
+        "term": "empire of might",
+        "meaning": "Group wanting a world without science",
+        "usage": "the empire of might is coming",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gunpowder",
+        "term": "gunpowder",
+        "meaning": "Explosive powder from sulfur and saltpeter",
+        "usage": "we made gunpowder",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "glass",
+        "term": "glassware",
+        "meaning": "Flasks and tubes for chemistry",
+        "usage": "we need more glassware",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cola",
+        "term": "cola",
+        "meaning": "Fizzy drink rebuilt with science",
+        "usage": "I'll join you for cola",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "radio",
+        "term": "radio",
+        "meaning": "Device to talk over distances",
+        "usage": "the radio is working",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "medicine",
+        "term": "sulfa drug",
+        "meaning": "Early medicine for infections",
+        "usage": "we need the sulfa drug",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "counting",
+        "term": "counting seconds",
+        "meaning": "Keeping your mind awake as stone",
+        "usage": "he counted seconds for years",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "village_t",
+        "term": "village",
+        "meaning": "Stone world community",
+        "usage": "the village festival starts soon",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "roadmap",
+        "term": "science roadmap",
+        "meaning": "Plan of inventions to build",
+        "usage": "next on the science roadmap",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "craftsman_t",
+        "term": "craftsman",
+        "meaning": "Builder of tools",
+        "usage": "our craftsman made it in a day",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ishigami",
+        "term": "Ishigami Village",
+        "meaning": "Village of survivors' descendants",
+        "usage": "back in Ishigami Village",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, energetic lines with exaggerated expressions.",
+    "shading": "Bright natural colors.",
+    "lighting": "Sunny forests, glowing furnaces and night skies.",
+    "atmosphere": "Overgrown ruins of civilization where science is rebuilt from scratch.",
+    "palette": [
+      "moss green",
+      "furnace orange",
+      "stone gray",
+      "sky blue"
+    ],
+    "composition": [
+      "scientist grinning with a flask",
+      "villagers building a kiln",
+      "giant statue covered in moss"
+    ],
+    "vfx_language": [
+      "bubbling flasks",
+      "stone cracks",
+      "sparks"
+    ],
+    "signature_shapes": [
+      "glass flask",
+      "stone crack",
+      "hut lab"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show formulas and invention names.",
+    "hero_power_colors": [
+      "green",
+      "orange",
+      "red",
+      "violet",
+      "gold"
+    ],
+    "crowd_color": "white",
+    "threat_color": "cyan",
+    "moods": [
+      "pastel",
+      "warm",
+      "cool"
+    ],
+    "backdrops": [
+      "forest_mist",
+      "ruins",
+      "hills",
+      "sea"
+    ],
+    "floors": [
+      "grass",
+      "dirt",
+      "wood",
+      "sand"
+    ],
+    "walls": [
+      "wood",
+      "green",
+      "brown",
+      "cream"
+    ],
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "low",
+      "insert",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "spiky-haired teen with a lab coat of furs",
+      "muscular friend with a big grin",
+      "long-haired fighter in furs"
+    ],
+    "wardrobe": [
+      {
+        "id": "furs",
+        "who": "Survivors",
+        "description": "Rough fur tunics and rope belts",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "lab",
+        "who": "Scientists",
+        "description": "Patched lab coat over a stone-age tunic",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "warrior",
+        "who": "Village warriors",
+        "description": "Fur armor and leather wraps",
+        "renderer_outfit": "scarf",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "modern",
+        "who": "Revived people",
+        "description": "Remade modern clothes from cloth",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "spiky green-tipped hair",
+      "stone crack scars",
+      "big grin"
+    ],
+    "gear": [
+      {
+        "id": "flask",
+        "name": "flask",
+        "looks_like": "a glass flask",
+        "sculpt_hint": "sphere, neck"
+      },
+      {
+        "id": "spear",
+        "name": "spear",
+        "looks_like": "a spear",
+        "sculpt_hint": "pole, tip"
+      },
+      {
+        "id": "radio_g",
+        "name": "radio",
+        "looks_like": "a wooden radio",
+        "sculpt_hint": "box, dial"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "kingdom flags",
+      "crack scars"
+    ],
+    "oc_rules": [
+      "No spiky-haired science genius who counted seconds as stone.",
+      "No muscular friend in love with a classmate.",
+      "OC inventions follow real science.",
+      "OC villages get new names."
+    ]
+  },
+  "world": {
+    "regions": [
+      "overgrown Japan",
+      "stone village",
+      "ocean islands"
+    ],
+    "institutions": [
+      "kingdom of science",
+      "empire of might",
+      "villages"
+    ],
+    "factions": [
+      "scientists",
+      "fighters",
+      "villagers"
+    ],
+    "hierarchy": [
+      "leaders",
+      "craftsmen",
+      "villagers"
+    ],
+    "everyday_life": [
+      "Villagers fish and hunt to feed the camp each day.",
+      "Kids help gather shells and crush them into powder.",
+      "A craftsman blows glass by the furnace all afternoon.",
+      "Warriors train with spears in the clearing.",
+      "Scientists sketch plans on a stone wall.",
+      "Families share grilled fish at a village festival.",
+      "Elders tell legends of the ancient stone people."
+    ],
+    "environments": [
+      {
+        "id": "lab_e",
+        "name": "Science Hut",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Wooden hut full of flasks and furnaces",
+        "architecture": "Workbench, shelves, kiln",
+        "lighting": "Furnace glow",
+        "key_objects": [
+          "flask",
+          "kiln",
+          "bench"
+        ],
+        "landmark_hint": "a kiln"
+      },
+      {
+        "id": "forest",
+        "name": "Overgrown Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Forest full of mossy statues",
+        "architecture": "Giant trees, statues, ruins",
+        "lighting": "Soft green light",
+        "key_objects": [
+          "statue",
+          "tree",
+          "vine"
+        ],
+        "landmark_hint": "a mossy statue"
+      },
+      {
+        "id": "village",
+        "name": "Stone Village",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Village on a cliff with a bridge",
+        "architecture": "Huts, bridge, towers",
+        "lighting": "Sunny",
+        "key_objects": [
+          "hut",
+          "bridge",
+          "fire"
+        ],
+        "landmark_hint": "a rope bridge"
+      },
+      {
+        "id": "ruins",
+        "name": "City Ruins",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Ruined city overgrown with trees",
+        "architecture": "Collapsed buildings, vines",
+        "lighting": "Gray light",
+        "key_objects": [
+          "ruin",
+          "vine",
+          "sign"
+        ],
+        "landmark_hint": "a broken sign"
+      },
+      {
+        "id": "cave",
+        "name": "Miracle Cave",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Cave with nitric acid dripping",
+        "architecture": "Rocks, pools, bats",
+        "lighting": "Dim light",
+        "key_objects": [
+          "pool",
+          "rock",
+          "bat"
+        ],
+        "landmark_hint": "a dripping pool"
+      },
+      {
+        "id": "ship",
+        "name": "Sailing Ship",
+        "kind": "exterior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "sea",
+        "mood": "cool",
+        "visual_brief": "Ship sailing to a mysterious island",
+        "architecture": "Deck, mast, sails",
+        "lighting": "Ocean sunlight",
+        "key_objects": [
+          "mast",
+          "sail",
+          "rope"
+        ],
+        "landmark_hint": "a mast"
+      },
+      {
+        "id": "field",
+        "name": "Wheat Field",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "gold",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Field farmed for bread and alcohol",
+        "architecture": "Rows of wheat, fences",
+        "lighting": "Golden sunset",
+        "key_objects": [
+          "wheat",
+          "fence",
+          "basket"
+        ],
+        "landmark_hint": "a basket"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Energetic, optimistic adventure celebrating science and teamwork.",
+    "stakes": "Reviving humanity and solving the mystery of the stone flash.",
+    "humor": "Overexcited scientist, gross experiments and villager reactions.",
+    "pacing": "Invention arcs with countdowns, then clashes.",
+    "themes": [
+      "science as hope",
+      "teamwork",
+      "curiosity"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A scientist beats brute strength.",
+      "world_hook": "In this town, everyone was turned to stone and one kid just woke up."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "A fighter joins science.",
+      "world_hook": "In this town, the strongest man wants science to stay buried."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "Building an invention in time.",
+      "world_hook": "In this town, the medicine must be finished before winter."
+    }
+  ],
+  "threats": [
+    {
+      "id": "empire",
+      "kind": "empire of might",
+      "signature": "A strong leader revives only young fighters and smashes statues of adults.",
+      "beats_normal_powers_by": "Raw strength and a growing army.",
+      "counter_hint": "Inventions that make fighting unnecessary."
+    },
+    {
+      "id": "illness",
+      "kind": "illness",
+      "signature": "A villager is dying of a disease the world forgot how to cure.",
+      "beats_normal_powers_by": "No medicine exists.",
+      "counter_hint": "Rebuilding a sulfa drug."
+    },
+    {
+      "id": "medusa",
+      "kind": "petrification device",
+      "signature": "Someone uses the stone device to freeze a whole team.",
+      "beats_normal_powers_by": "It works in a flash.",
+      "counter_hint": "Revival fluid and timing."
+    },
+    {
+      "id": "winter",
+      "kind": "winter",
+      "signature": "Freezing winter threatens the village.",
+      "beats_normal_powers_by": "Food and warmth run low.",
+      "counter_hint": "Glass windows and preserved food."
+    },
+    {
+      "id": "spy",
+      "kind": "spy",
+      "signature": "A spy steals the science plans.",
+      "beats_normal_powers_by": "The empire gets an advantage.",
+      "counter_hint": "Mentalist tricks and decoy plans."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Science must be real.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon inventions.",
+      "No dangerous instructions."
+    ],
+    "canon_characters": [
+      "Senku Ishigami",
+      "Taiju Oki",
+      "Yuzuriha Ogawa",
+      "Tsukasa Shishio",
+      "Chrome the sorcerer",
+      "Kohaku",
+      "Suika",
+      "Gen Asagiri",
+      "Kaseki",
+      "Ryusui Nanami",
+      "Ukyo Saionji",
+      "Hyoga",
+      "Ginro",
+      "Kinro",
+      "Byakuya Ishigami",
+      "Ruri"
+    ],
+    "signature_moves": [
+      "Kingdom of Science",
+      "Medusa device",
+      "Perseus ship",
+      "Cola diplomacy",
+      "Stone flash",
+      "Ten billion percent"
+    ],
+    "signature_combos": [
+      "A spiky-haired genius and his muscular best friend",
+      "A cola-loving mentalist"
+    ],
+    "famous_lines": [
+      "Ten billion percent"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the moon arc.",
+    "content_limits": [
+      "No gore.",
+      "No dangerous chemistry instructions."
+    ]
+  }
+}

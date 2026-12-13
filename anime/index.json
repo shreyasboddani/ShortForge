@@ -390,6 +390,23 @@
     "file_sha": "c39df5db59dfa6536d3b130d4c2350f39892636e898432dee6d38ce6a03547f1"
   },
   {
+    "id": "dr_stone",
+    "title": "Dr. Stone",
+    "aliases": [
+      "Doctor Stone",
+      "Dokuta Sutonu"
+    ],
+    "subgenres": [
+      "shonen",
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "Rebuilt science, petrification and revival fluid",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "f1f3064fdd1ddd0dd10fe3122b4557d1f17e8f52d9b746c1b0f8049f65c32d7c"
+  },
+  {
     "id": "dragon_ball",
     "title": "Dragon Ball",
     "aliases": [
@@ -533,6 +550,22 @@
     "file_sha": "4b0ae644b8a7927666201488d1205c6142136db2e5cf3bb84272fb3675db795f"
   },
   {
+    "id": "gintama",
+    "title": "Gintama",
+    "aliases": [
+      "Gin Tama"
+    ],
+    "subgenres": [
+      "shonen",
+      "scifi_mecha"
+    ],
+    "system_kind": "technique",
+    "system_name": "Samurai spirit, alien tech and wooden swords",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "53cfa14007325ce9f68ff4205d7446a96472c1bbc6a23c48c197ae38c03559bc"
+  },
+  {
     "id": "gurren_lagann",
     "title": "Gurren Lagann",
     "aliases": [
@@ -580,6 +613,23 @@
     "file_sha": "c355a332c54b7fb7c285be371ea4553ffb02e16213ce4ab24cbcfe70d5fd3603"
   },
   {
+    "id": "hells_paradise",
+    "title": "Hell's Paradise",
+    "aliases": [
+      "Jigokuraku",
+      "Hells Paradise"
+    ],
+    "subgenres": [
+      "shonen",
+      "dark_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Tao life force, elemental balance and island immortals",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "4b26b07c92931f3da701e81d128ab8b128f59af52b1acc8aa63a0a495847adbe"
+  },
+  {
     "id": "hunter_x_hunter",
     "title": "Hunter x Hunter",
     "aliases": [
@@ -595,6 +645,23 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "cc34f60eeaea65f3dea7e0b9802e285aba3f133898602f4626d1df6e1e26d799"
+  },
+  {
+    "id": "inuyasha",
+    "title": "Inuyasha",
+    "aliases": [
+      "InuYasha",
+      "Inu Yasha"
+    ],
+    "subgenres": [
+      "shonen",
+      "supernatural"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Spiritual power, demon blood and jewel shards",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "26d3339e825794269d900186703bf91fda6ddfad3c4d7de856f6815bd2400fda"
   },
   {
     "id": "jojo",
@@ -708,6 +775,22 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "a92b96211cf941314d777d32cfa614fd0f16bee5d24dff47afdecf5390e95a0e"
+  },
+  {
+    "id": "made_in_abyss",
+    "title": "Made in Abyss",
+    "aliases": [
+      "Meido in Abisu"
+    ],
+    "subgenres": [
+      "dark_fantasy",
+      "creature"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Abyss layers, the ascent curse and relic tools",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "2a72a41ce94944cea1790c54bb9a74329a19de8c13a4e433f56fb5678faf88b9"
   },
   {
     "id": "magi",
@@ -915,6 +998,23 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "07df6c9ababad5bd83b1ca998bdc7f07c1f392bb7896232e1d6e42c18e97de8c"
+  },
+  {
+    "id": "parasyte",
+    "title": "Parasyte -the maxim-",
+    "aliases": [
+      "Parasyte",
+      "Kiseijuu"
+    ],
+    "subgenres": [
+      "seinen",
+      "creature"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Shape-shifting parasites, fused cells and human resolve",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "5eb383b7d662cd0d936696a6aee383102c8b0adc3f3033c79257053587940e14"
   },
   {
     "id": "pokemon",

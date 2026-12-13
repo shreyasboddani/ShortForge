@@ -1,0 +1,729 @@
+{
+  "id": "gintama",
+  "title": "Gintama",
+  "aliases": [
+    "Gin Tama"
+  ],
+  "subgenres": [
+    "shonen",
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Gintama manga, early and middle arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and factions before review."
+    }
+  ],
+  "power_system": {
+    "name": "Samurai spirit, alien tech and wooden swords",
+    "system_kind": "technique",
+    "source": "Aliens conquered Edo-era Japan and banned swords; ex-samurai survive with odd jobs, while alien races bring tech, superhuman strength and chaos.",
+    "acquisition": "Samurai skills come from war veterans and dojos; aliens are born strong; tech is bought or stolen.",
+    "awakening_age": null,
+    "visible_signature": "A lazy silver-haired man swinging a wooden sword through a squad of alien thugs in a blur.",
+    "categories": [
+      {
+        "id": "samurai",
+        "name": "Ex-samurai",
+        "description": "A war veteran who now runs an odd-jobs shop but still has terrifying sword skill.",
+        "everyday_use": "A silver-haired slacker reads comics and eats sweets in his office.",
+        "combat_use": "Wooden sword strikes that cut through alien warriors.",
+        "visual": "A wooden sword and a white kimono with a wave pattern.",
+        "color": "white",
+        "counters": [
+          "alien"
+        ]
+      },
+      {
+        "id": "police",
+        "name": "Alien-era police",
+        "description": "A rowdy squad of swordsmen enforcing law in Edo.",
+        "everyday_use": "A police vice-chief covers everything in mayonnaise at lunch.",
+        "combat_use": "Disciplined swordplay and bazookas.",
+        "visual": "Black uniforms with swords and a cigarette.",
+        "color": "black",
+        "counters": [
+          "rebel"
+        ]
+      },
+      {
+        "id": "rebel",
+        "name": "Rebel samurai",
+        "description": "Old comrades fighting the alien government in secret.",
+        "everyday_use": "A long-haired rebel hides from police in silly disguises.",
+        "combat_use": "Bombs, guerrilla tactics and swordplay.",
+        "visual": "Long-haired samurai with a duck-like alien friend.",
+        "color": "blue",
+        "counters": [
+          "police"
+        ]
+      },
+      {
+        "id": "alien",
+        "name": "Alien race",
+        "description": "Aliens with superhuman strength or odd biology living in Edo.",
+        "everyday_use": "A tiny alien girl eats a whole pot of rice and wants more.",
+        "combat_use": "Incredible strength, umbrellas that shoot and regeneration.",
+        "visual": "A girl with an umbrella and red qipao.",
+        "color": "orange",
+        "counters": [
+          "samurai"
+        ]
+      },
+      {
+        "id": "tech",
+        "name": "Alien tech",
+        "description": "Gadgets, robots and spaceships brought by aliens.",
+        "everyday_use": "A shop sells robots that do chores badly.",
+        "combat_use": "Lasers, mechas and weird gadgets.",
+        "visual": "Flying ships over Edo rooftops.",
+        "color": "cyan",
+        "counters": [
+          "rebel"
+        ]
+      },
+      {
+        "id": "yato",
+        "name": "Yato warrior",
+        "description": "A warrior race that loves fighting, weak to sunlight.",
+        "everyday_use": "A Yato boy smiles while carrying a parasol.",
+        "combat_use": "Monstrous strength and speed.",
+        "visual": "A smiling boy with a braid and parasol.",
+        "color": "red",
+        "counters": [
+          "police"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "civilian",
+        "label": "Civilian",
+        "meaning": "Normal Edo citizen.",
+        "order": 0
+      },
+      {
+        "id": "fighter",
+        "label": "Fighter",
+        "meaning": "Skilled swordsman or alien.",
+        "order": 1
+      },
+      {
+        "id": "veteran",
+        "label": "War veteran",
+        "meaning": "Legendary samurai.",
+        "order": 2
+      },
+      {
+        "id": "monster",
+        "label": "Monster",
+        "meaning": "Unbeatable alien warrior.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Swords are banned, so every real fight means breaking the law.",
+      "Yato burn in sunlight unless they carry a parasol everywhere.",
+      "The odd-jobs shop is always broke and behind on rent.",
+      "Old war wounds and grudges haunt every veteran."
+    ],
+    "combat_logic": [
+      "A strong spirit beats raw strength in the end.",
+      "Old comrades fight best when they finally stand together.",
+      "Comedy can turn into a serious battle in an instant.",
+      "Protect your own soul and the people you care about first."
+    ],
+    "naming_pattern": "Characters' names are puns; groups are named after Edo-era factions. Never canon names.",
+    "rules": [
+      {
+        "id": "alien_rule",
+        "text": "Aliens took over Japan and now rule alongside a puppet shogun.",
+        "kind": "hard"
+      },
+      {
+        "id": "sword_ban",
+        "text": "Swords are banned for ordinary citizens, so samurai carry wooden ones.",
+        "kind": "hard"
+      },
+      {
+        "id": "odd_jobs",
+        "text": "The heroes run an odd-jobs shop and take any job that pays.",
+        "kind": "hard"
+      },
+      {
+        "id": "police_rule",
+        "text": "The sword police squad is made of rowdy, loyal swordsmen.",
+        "kind": "hard"
+      },
+      {
+        "id": "rebels",
+        "text": "Old war comrades split between living peacefully and violent revolution.",
+        "kind": "hard"
+      },
+      {
+        "id": "yato_rule",
+        "text": "Yato aliens are the strongest race but burn in direct sunlight.",
+        "kind": "hard"
+      },
+      {
+        "id": "tech_rule",
+        "text": "Alien technology mixes with old Edo life in every street.",
+        "kind": "hard"
+      },
+      {
+        "id": "parody",
+        "text": "The story often breaks the fourth wall and parodies other stories.",
+        "kind": "hard"
+      },
+      {
+        "id": "tone_switch",
+        "text": "Episodes switch from absurd comedy to serious drama without warning.",
+        "kind": "soft"
+      },
+      {
+        "id": "sweets",
+        "text": "The hero's sweet tooth and diabetes jokes keep coming back.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "odd_jobs_t",
+        "term": "odd jobs",
+        "meaning": "Business that takes literally any job",
+        "usage": "we do odd jobs, anything for cash",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bokuto",
+        "term": "wooden sword",
+        "meaning": "Practice sword carved from wood",
+        "usage": "he beat them all with a wooden sword",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "amanto",
+        "term": "alien",
+        "meaning": "Being from outer space living in Edo",
+        "usage": "aliens run everything in this city now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "samurai_t",
+        "term": "samurai",
+        "meaning": "Warrior who follows the way of the sword",
+        "usage": "he's a real samurai under all that laziness",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "police_t",
+        "term": "police squad",
+        "meaning": "Sword-carrying police unit of Edo",
+        "usage": "the police squad is coming, hide",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rebel_t",
+        "term": "rebel",
+        "meaning": "Samurai still fighting the alien rulers",
+        "usage": "he's a rebel with a duck-costumed friend",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "parasol",
+        "term": "parasol",
+        "meaning": "Umbrella that protects Yato from the sun",
+        "usage": "don't lose your parasol in daylight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "sweets_t",
+        "term": "sweets",
+        "meaning": "The hero's endless sugar obsession",
+        "usage": "I need sweets or I can't think",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mayo",
+        "term": "mayonnaise",
+        "meaning": "Condiment the vice-chief puts on everything",
+        "usage": "more mayonnaise on that, please",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shogun",
+        "term": "shogun",
+        "meaning": "Ruler controlled by alien powers",
+        "usage": "the shogun is just a puppet now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "war",
+        "term": "the war",
+        "meaning": "Lost war against the alien invaders",
+        "usage": "we fought together in the war",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "soul",
+        "term": "soul",
+        "meaning": "Personal code you protect with your life",
+        "usage": "protect your soul, not your sword",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ship",
+        "term": "spaceship",
+        "meaning": "Alien vessel flying over the rooftops",
+        "usage": "a spaceship is parked over the market",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dog",
+        "term": "giant dog",
+        "meaning": "Huge alien pet that bites heads",
+        "usage": "the giant dog bit his head again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "glasses",
+        "term": "glasses",
+        "meaning": "Running joke calling the sidekick just glasses",
+        "usage": "he's basically just a pair of glasses",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "yorozuya_t",
+        "term": "Yorozuya",
+        "meaning": "The heroes' odd-jobs shop",
+        "usage": "welcome to Yorozuya",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Comic lines with dramatic shifts.",
+    "shading": "Bright colors, darker in serious arcs.",
+    "lighting": "Sunny Edo streets, neon nights.",
+    "atmosphere": "Edo-era Japan with spaceships, aliens and absurd chaos.",
+    "palette": [
+      "kimono white",
+      "police black",
+      "alien orange",
+      "neon cyan"
+    ],
+    "composition": [
+      "lazy hero with wooden sword",
+      "trio in an office",
+      "spaceships over rooftops"
+    ],
+    "vfx_language": [
+      "speed lines",
+      "comedy sweat",
+      "sword sparks"
+    ],
+    "signature_shapes": [
+      "wooden sword",
+      "parasol",
+      "spaceship"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels pop up for gags and names.",
+    "hero_power_colors": [
+      "white",
+      "black",
+      "blue",
+      "orange",
+      "cyan"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "moods": [
+      "warm",
+      "neon",
+      "gloomy"
+    ],
+    "backdrops": [
+      "city",
+      "houses",
+      "neon",
+      "alley"
+    ],
+    "floors": [
+      "wood",
+      "street",
+      "tile",
+      "stone"
+    ],
+    "walls": [
+      "wood",
+      "cream",
+      "red",
+      "navy"
+    ],
+    "cast_style": "slash",
+    "power_style": "sparks",
+    "camera_bias": [
+      "two",
+      "low",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "silver-haired man with a wooden sword",
+      "boy with glasses",
+      "girl with an umbrella"
+    ],
+    "wardrobe": [
+      {
+        "id": "kimono",
+        "who": "Ex-samurai",
+        "description": "White kimono with a wave pattern over black",
+        "renderer_outfit": "scarf",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "police_w",
+        "who": "Police",
+        "description": "Black uniform with gold trim",
+        "renderer_outfit": "striped",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "qipao",
+        "who": "Alien girls",
+        "description": "Red qipao and buns",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "rebel_w",
+        "who": "Rebels",
+        "description": "Simple kimono and long hair",
+        "renderer_outfit": "satchel",
+        "target_outfit": "kimono"
+      }
+    ],
+    "hair_face": [
+      "wavy silver hair",
+      "dead fish eyes",
+      "glasses"
+    ],
+    "gear": [
+      {
+        "id": "bokuto_g",
+        "name": "wooden sword",
+        "looks_like": "a wooden sword",
+        "sculpt_hint": "long stick"
+      },
+      {
+        "id": "umbrella",
+        "name": "umbrella",
+        "looks_like": "an umbrella",
+        "sculpt_hint": "cone, pole"
+      },
+      {
+        "id": "bazooka",
+        "name": "bazooka",
+        "looks_like": "a tube",
+        "sculpt_hint": "cylinder"
+      }
+    ],
+    "species_traits": [
+      "Yato weak to sun"
+    ],
+    "faction_marks": [
+      "police uniforms",
+      "rebel bands"
+    ],
+    "oc_rules": [
+      "No silver-haired slacker with a wooden sword.",
+      "No mayonnaise-obsessed police vice-chief.",
+      "OC aliens are new.",
+      "OC shops get new names."
+    ]
+  },
+  "world": {
+    "regions": [
+      "Edo city",
+      "entertainment district",
+      "space"
+    ],
+    "institutions": [
+      "shogunate",
+      "police",
+      "alien embassies"
+    ],
+    "factions": [
+      "odd-jobs shop",
+      "police",
+      "rebels"
+    ],
+    "hierarchy": [
+      "aliens",
+      "shogun",
+      "police",
+      "citizens"
+    ],
+    "everyday_life": [
+      "Citizens shop along streets mixing Edo stalls and alien stores.",
+      "A boy cleans the old dojo where his sister works hard.",
+      "The heroes lounge all day waiting for a single customer.",
+      "Police officers patrol and argue loudly over lunch.",
+      "An alien girl walks a giant dog through the busy market.",
+      "Families watch bizarre alien TV shows after dinner.",
+      "Kids play in the park beneath passing spaceships."
+    ],
+    "environments": [
+      {
+        "id": "office",
+        "name": "Odd-Jobs Office",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Messy odd-jobs office above a small bar",
+        "architecture": "Desk, couch, TV and a giant dog bed",
+        "lighting": "Warm lamp light at night",
+        "key_objects": [
+          "desk",
+          "sofa",
+          "tv"
+        ],
+        "landmark_hint": "a desk"
+      },
+      {
+        "id": "street",
+        "name": "Edo Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "wood",
+        "backdrop": "city",
+        "mood": "pastel",
+        "visual_brief": "Edo street lined with alien shops and stalls",
+        "architecture": "Wooden stalls, neon signs, ships above",
+        "lighting": "Bright sunny daylight",
+        "key_objects": [
+          "stall",
+          "sign",
+          "ship"
+        ],
+        "landmark_hint": "a sign"
+      },
+      {
+        "id": "district",
+        "name": "Entertainment District",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "red",
+        "backdrop": "neon",
+        "mood": "neon",
+        "visual_brief": "Neon entertainment district full of bars",
+        "architecture": "Bars, lanterns and narrow alleys",
+        "lighting": "Pink and blue neon glow",
+        "key_objects": [
+          "lantern",
+          "door",
+          "sign"
+        ],
+        "landmark_hint": "a lantern"
+      },
+      {
+        "id": "hq",
+        "name": "Police HQ",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Police barracks full of rowdy swordsmen",
+        "architecture": "Tatami rooms, desks and a sword rack",
+        "lighting": "Lamp light and cigarette haze",
+        "key_objects": [
+          "desk",
+          "sword",
+          "scroll"
+        ],
+        "landmark_hint": "a sword rack"
+      },
+      {
+        "id": "dojo",
+        "name": "Family Dojo",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Old family dojo struggling to stay open",
+        "architecture": "Wooden floor, sign and practice swords",
+        "lighting": "Soft window light",
+        "key_objects": [
+          "bokken",
+          "sign",
+          "door"
+        ],
+        "landmark_hint": "a dojo sign"
+      },
+      {
+        "id": "ship",
+        "name": "Alien Ship",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Alien spaceship full of strange tech",
+        "architecture": "Metal corridors and glowing consoles",
+        "lighting": "Cold blue light",
+        "key_objects": [
+          "console",
+          "door",
+          "window"
+        ],
+        "landmark_hint": "a console"
+      },
+      {
+        "id": "bridge",
+        "name": "River Bridge",
+        "kind": "exterior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "River bridge where duels happen at dusk",
+        "architecture": "Wooden bridge, river and lanterns",
+        "lighting": "Orange sunset glow",
+        "key_objects": [
+          "rail",
+          "river",
+          "lamp"
+        ],
+        "landmark_hint": "a lamp"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Wild comedy that suddenly turns into heartfelt samurai drama.",
+    "stakes": "Friends, Edo and the samurai soul.",
+    "humor": "Parodies, gross-out gags and meta jokes.",
+    "pacing": "Silly one-offs between serious arcs.",
+    "themes": [
+      "protect what matters",
+      "friendship",
+      "living on"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "Lazy hero protects friends.",
+      "world_hook": "In this town, the laziest guy in Edo is secretly a war legend."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Police and heroes team up.",
+      "world_hook": "In this town, the police and the odd-jobs shop hate each other."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "A silly job.",
+      "world_hook": "In this town, the odd-jobs shop is hired to find a lost alien pet."
+    }
+  ],
+  "threats": [
+    {
+      "id": "old_friend",
+      "kind": "radical comrade",
+      "signature": "A former war comrade returns with a fleet and plans to burn Edo to the ground.",
+      "beats_normal_powers_by": "He knows the hero's style and has no limits.",
+      "counter_hint": "Facing him with the samurai soul they once shared."
+    },
+    {
+      "id": "yato_t",
+      "kind": "Yato warrior",
+      "signature": "A smiling Yato boy picks fights with the strongest people in the city for fun.",
+      "beats_normal_powers_by": "Monstrous strength and speed that shrug off swords.",
+      "counter_hint": "Spirit, stubbornness and friends joining in."
+    },
+    {
+      "id": "debt",
+      "kind": "unpaid rent",
+      "signature": "The landlady downstairs demands three months of rent by tomorrow.",
+      "beats_normal_powers_by": "There is no money and no work.",
+      "counter_hint": "Taking every ridiculous odd job in town."
+    },
+    {
+      "id": "assassin",
+      "kind": "assassin squad",
+      "signature": "Hired assassins target the shogun during a festival parade.",
+      "beats_normal_powers_by": "They hide in the crowd and strike fast.",
+      "counter_hint": "Police and odd-jobs heroes reluctantly teaming up."
+    },
+    {
+      "id": "alien_boss",
+      "kind": "alien gang",
+      "signature": "An alien gang takes over the entertainment district and its people.",
+      "beats_normal_powers_by": "Numbers, guns and alien strength.",
+      "counter_hint": "A wooden sword and a lot of nerve."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Comedy can turn serious.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon names.",
+      "No adult content."
+    ],
+    "canon_characters": [
+      "Gintoki Sakata",
+      "Shinpachi Shimura",
+      "Kagura the Yato girl",
+      "Sadaharu",
+      "Hijikata Toshiro",
+      "Okita Sougo",
+      "Kondo Isao",
+      "Katsura Kotaro",
+      "Takasugi Shinsuke",
+      "Otae Shimura",
+      "Elizabeth the costume duck",
+      "Kamui",
+      "Hasegawa Taizo",
+      "Yamazaki Sagaru",
+      "Sakamoto Tatsuma",
+      "Tsukuyo"
+    ],
+    "signature_moves": [
+      "Yorozuya",
+      "Shinsengumi",
+      "Kabukicho",
+      "Joui war",
+      "Lake Toya bokuto",
+      "Kiheitai"
+    ],
+    "signature_combos": [
+      "A silver-haired slacker, a glasses boy and an alien girl",
+      "A police vice-chief obsessed with mayonnaise"
+    ],
+    "famous_lines": [
+      "It's not Zura, it's Katsura"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the final arc.",
+    "content_limits": [
+      "No gore.",
+      "No adult content."
+    ]
+  }
+}
