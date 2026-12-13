@@ -142,52 +142,52 @@
     "rules": [
       {
         "id": "diary_phone",
-        "text": "Each diary lives on its owner's phone.",
+        "text": "Each diary lives on its owner's phone and updates with new predictions automatically.",
         "kind": "hard"
       },
       {
         "id": "break_lose",
-        "text": "Destroying a diary destroys its owner.",
+        "text": "Destroying a diary destroys its owner, so holders protect their phones at all costs.",
         "kind": "hard"
       },
       {
         "id": "type_limit",
-        "text": "A diary only shows the kind of thing its owner used to write about.",
+        "text": "A diary only shows the kind of thing its owner always wrote about.",
         "kind": "hard"
       },
       {
         "id": "changeable",
-        "text": "The future in a diary changes if someone acts differently.",
+        "text": "The future in a diary changes if someone acts on the warning in time.",
         "kind": "hard"
       },
       {
         "id": "dead_end",
-        "text": "A dead end entry means the owner's death is coming unless it changes.",
+        "text": "A dead end entry means the owner's death is predicted unless something changes.",
         "kind": "hard"
       },
       {
         "id": "game",
-        "text": "A god's game pits holders against each other until one remains.",
+        "text": "A god's game pits holders against each other until only one is left.",
         "kind": "hard"
       },
       {
         "id": "ten_minutes",
-        "text": "Diary entries update at short intervals, not constantly.",
+        "text": "Diary entries update at short intervals, often every ten minutes.",
         "kind": "hard"
       },
       {
         "id": "no_other_powers",
-        "text": "Holders have no other powers besides prediction.",
+        "text": "Holders have no other powers besides their diary and their wits.",
         "kind": "hard"
       },
       {
         "id": "secret",
-        "text": "Holders hide that they own a diary.",
+        "text": "Holders hide that they own a diary from friends and family.",
         "kind": "soft"
       },
       {
         "id": "new_game",
-        "text": "OC stories use a new game with new holders, never the original twelve.",
+        "text": "OC stories use a new game with new holders and a new rule twist.",
         "kind": "hard"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "diary",
         "term": "future diary",
-        "meaning": "A phone that shows the future.",
-        "usage": "my future diary buzzed",
+        "meaning": "Phone diary that predicts the future",
+        "usage": "my future diary just updated",
         "canon_proper_noun": false
       },
       {
         "id": "holder_t",
         "term": "holder",
-        "meaning": "Someone with a diary.",
-        "usage": "she's a holder too",
+        "meaning": "Person who owns a future diary",
+        "usage": "she's a holder too, be careful",
         "canon_proper_noun": false
       },
       {
         "id": "dead_end_t",
         "term": "dead end",
-        "meaning": "A diary entry showing your death.",
-        "usage": "my screen said dead end",
+        "meaning": "Entry predicting the owner's death",
+        "usage": "a dead end flag just appeared",
         "canon_proper_noun": false
       },
       {
         "id": "entry",
         "term": "entry",
-        "meaning": "One prediction line.",
-        "usage": "the next entry changed",
+        "meaning": "Single prediction in a diary",
+        "usage": "the next entry is in ten minutes",
         "canon_proper_noun": false
       },
       {
         "id": "god_time",
         "term": "god of time",
-        "meaning": "The being running the game.",
+        "meaning": "Being who runs the survival game",
         "usage": "the god of time is watching",
         "canon_proper_noun": false
       },
       {
         "id": "survival",
         "term": "survival game",
-        "meaning": "The contest between holders.",
-        "usage": "the survival game started",
+        "meaning": "Game where holders hunt each other",
+        "usage": "the survival game has begun",
         "canon_proper_noun": false
       },
       {
         "id": "static",
         "term": "static",
-        "meaning": "The noise when the future changes.",
-        "usage": "static, then new words",
+        "meaning": "Glitch when the future changes",
+        "usage": "static on the diary means change",
         "canon_proper_noun": false
       },
       {
         "id": "ally_fd",
         "term": "alliance",
-        "meaning": "Holders working together.",
-        "usage": "we made an alliance",
+        "meaning": "Holders who agree to work together",
+        "usage": "let's form an alliance",
         "canon_proper_noun": false
       },
       {
         "id": "diary_type",
         "term": "diary type",
-        "meaning": "What a diary predicts.",
-        "usage": "what's your diary type",
+        "meaning": "Kind of future a diary shows",
+        "usage": "my diary type is escape routes",
         "canon_proper_noun": false
       },
       {
         "id": "blank",
         "term": "blank future",
-        "meaning": "No entries.",
-        "usage": "my future went blank",
+        "meaning": "Future the diary can't predict",
+        "usage": "a blank future means danger",
         "canon_proper_noun": false
       },
       {
         "id": "rewrite",
         "term": "rewrite",
-        "meaning": "Changing fate by acting.",
+        "meaning": "Changing the future through action",
         "usage": "we rewrote the future",
         "canon_proper_noun": false
       },
       {
         "id": "phone",
         "term": "cell phone",
-        "meaning": "Where diaries live.",
-        "usage": "don't drop the phone",
+        "meaning": "The device holding the diary",
+        "usage": "never drop your cell phone",
         "canon_proper_noun": false
       },
       {
         "id": "bystander_t",
         "term": "bystander",
-        "meaning": "Someone without a diary.",
-        "usage": "bystanders get hurt",
+        "meaning": "Normal person caught in the game",
+        "usage": "a bystander saw everything",
         "canon_proper_noun": false
       },
       {
         "id": "countdown",
         "term": "countdown",
-        "meaning": "Minutes until an entry happens.",
-        "usage": "countdown, three minutes",
+        "meaning": "Time left before a prediction",
+        "usage": "the countdown says five minutes",
         "canon_proper_noun": false
       },
       {
         "id": "owner",
         "term": "owner",
-        "meaning": "The diary's master.",
-        "usage": "the owner always knows",
+        "meaning": "Person bonded to a diary",
+        "usage": "the owner must survive",
         "canon_proper_noun": false
       },
       {
         "id": "prophecy",
         "term": "prophecy",
-        "meaning": "A written prediction.",
-        "usage": "the prophecy came true",
+        "meaning": "Diary used as a holy message",
+        "usage": "the cult treats it like prophecy",
         "canon_proper_noun": false
       }
     ]
@@ -385,28 +385,28 @@
       {
         "id": "school",
         "who": "Students",
-        "description": "School uniform.",
+        "description": "School uniform with a phone in the pocket",
         "renderer_outfit": "satchel",
         "target_outfit": "gakuran"
       },
       {
         "id": "casual",
         "who": "Holders off school",
-        "description": "Hoodie and jeans.",
+        "description": "Hoodie and jeans for running around town",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
         "id": "police",
         "who": "Detectives",
-        "description": "Trench coat.",
+        "description": "Detective suit with a badge",
         "renderer_outfit": "scarf",
         "target_outfit": ""
       },
       {
         "id": "cult",
         "who": "Cult members",
-        "description": "White robes.",
+        "description": "White robes with a symbol",
         "renderer_outfit": "striped",
         "target_outfit": "robe_cape"
       }
@@ -470,13 +470,13 @@
       "bystanders"
     ],
     "everyday_life": [
-      "A boy writes everything he sees on his phone.",
-      "A weather girl posts the forecast every hour.",
-      "Commuters stare at phones on the train.",
-      "A shrine sells fortune slips.",
-      "A mom checks the bus schedule app.",
-      "A detective notes every case in a notebook.",
-      "Students whisper about a weird phone message."
+      "A boy writes down everything he sees in his phone diary.",
+      "Classmates whisper about strange accidents in town.",
+      "A girl texts her crush every hour without fail.",
+      "Detectives investigate a string of unsolved cases.",
+      "A cult holds meetings at a fortune shrine.",
+      "Students go on dates at the amusement park.",
+      "A boy hides in his room after a dead end entry."
     ],
     "environments": [
       {
@@ -608,10 +608,10 @@
     ]
   },
   "tone": {
-    "vibe": "Tense, twisted survival thriller.",
-    "stakes": "Staying alive and saving someone.",
-    "humor": "Dark, awkward moments.",
-    "pacing": "Prediction, countdown, twist.",
+    "vibe": "Dark, tense survival thriller where twelve phones predict twelve futures.",
+    "stakes": "Survival, trust and who you can really rely on.",
+    "humor": "Rare and dark, with awkward teen moments.",
+    "pacing": "Tense chases broken by quiet, uneasy calm.",
     "themes": [
       "fate vs choice",
       "trust",

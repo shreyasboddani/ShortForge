@@ -127,67 +127,67 @@
       }
     ],
     "costs_limits": [
-      "Units run on an umbilical cable; battery mode lasts minutes.",
-      "Damage to the unit is felt by the pilot.",
-      "Low sync means the unit barely moves.",
-      "Pilots carry psychological strain."
+      "Units on battery alone can only fight for a few minutes.",
+      "Pilots feel every wound their unit takes as real pain.",
+      "Low sync means the unit barely moves, no matter how strong it is.",
+      "Pilots carry deep psychological strain from every battle."
     ],
     "combat_logic": [
-      "Neutralize the AT field before attacking.",
-      "Keep the umbilical cable intact.",
-      "Angel cores are the weak point.",
-      "Coordinated pilots beat lone heroes."
+      "Neutralize the AT field before any weapon can hit.",
+      "Keep the umbilical cable intact or find a new one fast.",
+      "Strike the Angel's core to end the fight.",
+      "Pilots who coordinate beat lone heroes."
     ],
     "naming_pattern": "OC units named 'Unit <number>' with new numbers; Angels given invented angel-like names. Never canon unit numbers or Angel names.",
     "rules": [
       {
         "id": "teen_pilots",
-        "text": "Only specially selected teens can pilot the units.",
+        "text": "Only specially selected teenagers can pilot the bio-mechs, and nobody fully explains why.",
         "kind": "hard"
       },
       {
         "id": "entry_plug",
-        "text": "Pilots sit in an entry plug filled with breathable liquid.",
+        "text": "Pilots sit in a capsule filled with breathable liquid that links them to the unit.",
         "kind": "hard"
       },
       {
         "id": "sync",
-        "text": "Sync ratio determines unit performance.",
+        "text": "The sync ratio between pilot and unit decides how well the unit moves and fights.",
         "kind": "hard"
       },
       {
         "id": "cable",
-        "text": "Units need an umbilical cable or limited battery.",
+        "text": "Units run on an umbilical power cable; on battery alone they have only minutes.",
         "kind": "hard"
       },
       {
         "id": "at",
-        "text": "AT fields block conventional weapons.",
+        "text": "AT fields are barriers that block conventional weapons until a unit neutralizes them.",
         "kind": "hard"
       },
       {
         "id": "core",
-        "text": "Angels are destroyed by striking their core.",
+        "text": "Angels are destroyed by striking their core, usually a glowing sphere.",
         "kind": "hard"
       },
       {
         "id": "feedback",
-        "text": "Pilots feel damage done to their unit.",
+        "text": "Pilots feel the damage done to their unit as pain in their own body.",
         "kind": "hard"
       },
       {
         "id": "city",
-        "text": "The fortress city retracts buildings underground during attacks.",
+        "text": "The fortress city retracts its buildings underground during attacks.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "No magic; mysterious tech and biology.",
+        "text": "There is no magic, only mysterious technology and strange biology nobody fully understands.",
         "kind": "hard"
       },
       {
         "id": "isolation",
-        "text": "Pilots struggle with loneliness.",
+        "text": "Pilots struggle with loneliness and the weight of being chosen.",
         "kind": "soft"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "eva_t",
         "term": "Eva",
-        "meaning": "Giant bio-mech.",
-        "usage": "get in the Eva",
+        "meaning": "Giant bio-mech piloted by a teenager",
+        "usage": "get in the Eva or leave",
         "canon_proper_noun": true
       },
       {
         "id": "angel",
         "term": "Angel",
-        "meaning": "Mysterious giant enemy.",
-        "usage": "an Angel is approaching",
+        "meaning": "Mysterious giant enemy attacking the city",
+        "usage": "an Angel is approaching the city",
         "canon_proper_noun": false
       },
       {
         "id": "at_t",
         "term": "AT field",
-        "meaning": "Barrier.",
+        "meaning": "Barrier field that blocks normal weapons",
         "usage": "its AT field is too strong",
         "canon_proper_noun": false
       },
       {
         "id": "entry_t",
         "term": "entry plug",
-        "meaning": "Cockpit capsule.",
-        "usage": "the entry plug filled",
+        "meaning": "Liquid-filled capsule used as a cockpit",
+        "usage": "the entry plug is filling up",
         "canon_proper_noun": false
       },
       {
         "id": "lcl",
         "term": "LCL",
-        "meaning": "Breathable fluid.",
+        "meaning": "Breathable liquid inside the cockpit",
         "usage": "LCL tastes like blood",
         "canon_proper_noun": false
       },
       {
         "id": "plugsuit",
         "term": "plug suit",
-        "meaning": "Pilot suit.",
-        "usage": "my plug suit",
+        "meaning": "Tight pilot suit worn inside a unit",
+        "usage": "put on your plug suit",
         "canon_proper_noun": false
       },
       {
         "id": "sync_t",
         "term": "sync ratio",
-        "meaning": "Link strength.",
-        "usage": "sync ratio rising",
+        "meaning": "Link strength between pilot and unit",
+        "usage": "sync ratio rising past forty",
         "canon_proper_noun": false
       },
       {
         "id": "umbilical",
         "term": "umbilical cable",
-        "meaning": "Power cable.",
-        "usage": "the cable's cut",
+        "meaning": "Power cable plugged into the unit's back",
+        "usage": "the cable's cut, we're on battery",
         "canon_proper_noun": false
       },
       {
         "id": "core_t",
         "term": "core",
-        "meaning": "Angel weak point.",
-        "usage": "hit the core",
+        "meaning": "Glowing weak point inside an Angel",
+        "usage": "hit the core and it's over",
         "canon_proper_noun": false
       },
       {
         "id": "nerv",
         "term": "NERV",
-        "meaning": "Secret agency.",
-        "usage": "NERV headquarters",
+        "meaning": "Secret agency that runs the units",
+        "usage": "NERV headquarters, top floor",
         "canon_proper_noun": true
       },
       {
         "id": "geofront",
         "term": "GeoFront",
-        "meaning": "Underground city base.",
+        "meaning": "Huge underground cavern under the city",
         "usage": "down in the GeoFront",
         "canon_proper_noun": true
       },
       {
         "id": "shelter",
         "term": "shelter",
-        "meaning": "Civilian bunker.",
-        "usage": "go to the shelter",
+        "meaning": "Bunker civilians run to during attacks",
+        "usage": "go to the shelter right now",
         "canon_proper_noun": false
       },
       {
         "id": "berserk_t",
         "term": "berserk",
-        "meaning": "Unit going wild.",
-        "usage": "it went berserk",
+        "meaning": "Unit acting on its own without control",
+        "usage": "it went berserk, cut the power",
         "canon_proper_noun": false
       },
       {
         "id": "positron",
         "term": "positron rifle",
-        "meaning": "Big gun.",
-        "usage": "the positron rifle",
+        "meaning": "Giant rifle drawing the city's power",
+        "usage": "charge the positron rifle",
         "canon_proper_noun": false
       },
       {
         "id": "progressive",
         "term": "progressive knife",
-        "meaning": "Vibrating blade.",
-        "usage": "my progressive knife",
+        "meaning": "Vibrating combat knife carried by units",
+        "usage": "my progressive knife broke",
         "canon_proper_noun": false
       },
       {
         "id": "impact",
         "term": "Second Impact",
-        "meaning": "Past catastrophe.",
-        "usage": "since Second Impact",
+        "meaning": "Past catastrophe that changed the world",
+        "usage": "ever since Second Impact",
         "canon_proper_noun": true
       }
     ]
@@ -386,28 +386,28 @@
       {
         "id": "plug",
         "who": "Pilots",
-        "description": "Tight plug suit.",
+        "description": "Tight plug suit with colored panels and neural clips",
         "renderer_outfit": "varsity",
         "target_outfit": "combat_suit"
       },
       {
         "id": "school",
         "who": "Students",
-        "description": "School uniform.",
+        "description": "Summer school uniform with short sleeves",
         "renderer_outfit": "satchel",
         "target_outfit": "gakuran"
       },
       {
         "id": "agency",
         "who": "Agency staff",
-        "description": "Uniform jacket.",
+        "description": "Agency uniform jacket with ID badge",
         "renderer_outfit": "scarf",
         "target_outfit": ""
       },
       {
         "id": "civilian",
         "who": "Civilians",
-        "description": "Summer clothes.",
+        "description": "Light summer shirts, shorts and sandals",
         "renderer_outfit": "striped",
         "target_outfit": ""
       }
@@ -472,13 +472,13 @@
       "civilians"
     ],
     "everyday_life": [
-      "Buildings sink into the ground at sirens.",
-      "Kids watch units from the hill.",
-      "A man waters a watermelon garden.",
-      "Students eat lunch on the roof.",
-      "Cicadas buzz all year.",
-      "A girl walks her penguin.",
-      "Commuters ride an empty train."
+      "Buildings sink into the ground when the alert sirens ring.",
+      "Kids watch the units move from a hill over the city.",
+      "A man waters his watermelon garden near the base.",
+      "Students eat lunch on the school roof and gossip about pilots.",
+      "Cicadas buzz all year in the endless summer.",
+      "A girl walks home with a pet penguin waddling behind her.",
+      "Commuters ride an almost empty train through a quiet city."
     ],
     "environments": [
       {
@@ -610,10 +610,10 @@
     ]
   },
   "tone": {
-    "vibe": "Lonely, tense, mysterious mecha drama.",
-    "stakes": "The city and the pilot's heart.",
-    "humor": "Awkward roommate comedy.",
-    "pacing": "Quiet, attack, trauma.",
+    "vibe": "Lonely, tense mecha drama about kids carrying a weight they didn't choose.",
+    "stakes": "The city's survival and a pilot's fragile heart.",
+    "humor": "Awkward roommate comedy and messy guardian moments.",
+    "pacing": "Quiet days, sudden attacks, then the trauma that follows.",
     "themes": [
       "loneliness",
       "connection",

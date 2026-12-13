@@ -127,67 +127,67 @@
       }
     ],
     "costs_limits": [
-      "Many negations hurt the user or others.",
-      "An ability has strict trigger conditions.",
-      "Abilities can't be turned off if they're passive.",
-      "Negation affects only its one rule."
+      "Every negation has a trigger, and misusing it hurts the user or others.",
+      "Powerful negations bring bad luck or pain to everyone nearby.",
+      "Failed quests add penalties that change the whole world.",
+      "Relics are rare and dangerous in the wrong hands."
     ],
     "combat_logic": [
-      "Learn the opponent's trigger condition.",
-      "Combine two negations.",
-      "Passive negations can be used creatively.",
-      "Rules have loopholes."
+      "Combine two negations to cancel or overpower a stronger one.",
+      "Find the trigger and avoid it.",
+      "Rule creatures fall when their rule is negated back.",
+      "Teams win where solo Negators fail."
     ],
     "naming_pattern": "Ability names are 'Un' plus a word: 'Unsleep', 'Unheard'. Avoid canon names.",
     "rules": [
       {
         "id": "one_rule",
-        "text": "Each Negator negates one rule of the world.",
+        "text": "Each Negator negates one rule of the world, like dying, lying or being touched.",
         "kind": "hard"
       },
       {
         "id": "trigger",
-        "text": "Each ability has a specific trigger.",
+        "text": "Each ability has a specific trigger, and powerful negations often have strict conditions.",
         "kind": "hard"
       },
       {
         "id": "cost",
-        "text": "Abilities often bring misfortune or pain.",
+        "text": "Abilities often bring misfortune or pain to the user or the people around them.",
         "kind": "hard"
       },
       {
         "id": "org",
-        "text": "A secret organization hunts and recruits Negators.",
+        "text": "A secret organization hunts and recruits Negators to complete world quests.",
         "kind": "hard"
       },
       {
         "id": "artifact_rule",
-        "text": "Relics are rare and held by the organization.",
+        "text": "Relics are rare and held by the organization, and each one has a strange power.",
         "kind": "hard"
       },
       {
         "id": "quests",
-        "text": "The world gives tasks that must be completed.",
+        "text": "The world gives tasks that must be completed, and failure adds new curses.",
         "kind": "hard"
       },
       {
         "id": "no_two",
-        "text": "Nobody has two negations.",
+        "text": "Nobody has two negations; teams combine them instead.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "No spells; only negations and relics.",
+        "text": "There are no spells; only negations, relics and strange creatures.",
         "kind": "hard"
       },
       {
         "id": "secret_world",
-        "text": "Normal people don't know Negators exist.",
+        "text": "Normal people don't know Negators exist, and the organization keeps it that way.",
         "kind": "hard"
       },
       {
         "id": "bond",
-        "text": "Negators who team up cover each other's weaknesses.",
+        "text": "Negators who team up cover each other's weaknesses and turn curses into strengths.",
         "kind": "soft"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "negator",
         "term": "Negator",
-        "meaning": "Someone who negates a rule.",
-        "usage": "I'm a Negator, I think",
+        "meaning": "Person whose power negates one rule",
+        "usage": "she's a Negator, don't touch her",
         "canon_proper_noun": false
       },
       {
         "id": "negation",
         "term": "negation",
-        "meaning": "The power.",
-        "usage": "my negation triggered",
+        "meaning": "The rule a Negator breaks",
+        "usage": "my negation is getting stronger",
         "canon_proper_noun": false
       },
       {
         "id": "trigger_t",
         "term": "trigger",
-        "meaning": "What starts the power.",
-        "usage": "my trigger is skin contact",
+        "meaning": "Condition that activates a negation",
+        "usage": "the trigger is touching skin",
         "canon_proper_noun": false
       },
       {
         "id": "artifact_t",
         "term": "artifact",
-        "meaning": "A relic with power.",
-        "usage": "the artifact hummed",
+        "meaning": "Relic holding strange power",
+        "usage": "that artifact can cut anything",
         "canon_proper_noun": false
       },
       {
         "id": "org_t",
         "term": "the organization",
-        "meaning": "The secret group.",
-        "usage": "the organization found me",
+        "meaning": "Secret group managing Negators",
+        "usage": "the organization wants us both",
         "canon_proper_noun": false
       },
       {
         "id": "quest",
         "term": "quest",
-        "meaning": "Task from the world's rules.",
-        "usage": "a new quest dropped",
+        "meaning": "Task the world demands be completed",
+        "usage": "the new quest is impossible",
         "canon_proper_noun": false
       },
       {
         "id": "penalty",
         "term": "penalty",
-        "meaning": "Punishment for failing a quest.",
-        "usage": "the penalty was huge",
+        "meaning": "Curse added when a quest fails",
+        "usage": "a penalty just changed the world",
         "canon_proper_noun": false
       },
       {
         "id": "seat",
         "term": "seat",
-        "meaning": "A position at the round table.",
-        "usage": "she took the fourth seat",
+        "meaning": "Rank inside the organization",
+        "usage": "she holds a seat at the table",
         "canon_proper_noun": false
       },
       {
         "id": "misfortune",
         "term": "misfortune",
-        "meaning": "Bad luck caused by a power.",
-        "usage": "misfortune follows me",
+        "meaning": "Bad luck triggered by a negation",
+        "usage": "misfortune follows her everywhere",
         "canon_proper_noun": false
       },
       {
         "id": "regeneration",
         "term": "regeneration",
-        "meaning": "Healing.",
-        "usage": "his regeneration is crazy",
+        "meaning": "Healing from any wound",
+        "usage": "his regeneration is instant",
         "canon_proper_noun": false
       },
       {
         "id": "passive",
         "term": "passive",
-        "meaning": "Always-on ability.",
-        "usage": "my power's passive",
+        "meaning": "Negation that's always on",
+        "usage": "a passive negation, no off switch",
         "canon_proper_noun": false
       },
       {
         "id": "active",
         "term": "active",
-        "meaning": "Chosen ability.",
-        "usage": "active only",
+        "meaning": "Negation the user turns on",
+        "usage": "an active negation needs a trigger",
         "canon_proper_noun": false
       },
       {
         "id": "rule",
         "term": "rule",
-        "meaning": "A law of the world.",
-        "usage": "the world added a new rule",
+        "meaning": "Law of the world that can be broken",
+        "usage": "a new rule just appeared",
         "canon_proper_noun": false
       },
       {
         "id": "glitch",
         "term": "glitch",
-        "meaning": "Visual sign of negation.",
-        "usage": "the air glitched",
+        "meaning": "Spot where the world's rules broke",
+        "usage": "the city is full of glitches",
         "canon_proper_noun": false
       },
       {
         "id": "ufo",
         "term": "UMA",
-        "meaning": "Strange creature of the world's rules.",
-        "usage": "a UMA attacked",
+        "meaning": "Creature embodying a world rule",
+        "usage": "a UMA appeared over the bridge",
         "canon_proper_noun": false
       },
       {
         "id": "round_table_t",
         "term": "round table",
-        "meaning": "The organization's leaders.",
-        "usage": "the round table voted",
+        "meaning": "Meeting of the organization's leaders",
+        "usage": "the round table decided",
         "canon_proper_noun": false
       }
     ]
@@ -385,28 +385,28 @@
       {
         "id": "casual",
         "who": "Negators",
-        "description": "Hoodie, cap, gloves.",
+        "description": "Hoodie, jeans and gloves for safety",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
         "id": "agent",
         "who": "Agents",
-        "description": "Suit and badge.",
+        "description": "Organization suit with an emblem pin",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
         "id": "combat",
         "who": "Fighters",
-        "description": "Tactical vest.",
+        "description": "Tactical gear with relic holsters",
         "renderer_outfit": "scarf",
         "target_outfit": "combat_suit"
       },
       {
         "id": "civilian",
         "who": "Civilians",
-        "description": "Normal clothes.",
+        "description": "Ordinary clothes and school uniforms",
         "renderer_outfit": "striped",
         "target_outfit": ""
       }
@@ -471,13 +471,13 @@
       "unaware"
     ],
     "everyday_life": [
-      "A girl wears gloves to keep from touching anyone.",
-      "A boy who can't get hurt does stunts for tips.",
-      "A café plays weird radio rumors.",
-      "Commuters gossip about strange events.",
-      "Kids dare each other to touch strangers.",
-      "An old man sells odd relics at a flea market.",
-      "Police shrug at unexplained accidents."
+      "A girl wears gloves and avoids hugs to protect people.",
+      "A man who can't die waits in line at the bank, bored.",
+      "The organization meets at a round table in a secret base.",
+      "A café serves Negators planning their next mission.",
+      "News reports strange accidents that are really Negators.",
+      "A kid hides his power from his classmates.",
+      "A relic collector keeps a strange watch on his desk."
     ],
     "environments": [
       {
@@ -609,10 +609,10 @@
     ]
   },
   "tone": {
-    "vibe": "Chaotic, funny, sincere battle romance.",
-    "stakes": "Surviving rules and saving friends.",
-    "humor": "Absurd dialogue.",
-    "pacing": "Explosive.",
+    "vibe": "Chaotic action comedy where a cursed girl and an immortal man break the world's rules.",
+    "stakes": "Saving the world, and finding someone who can't be hurt by your curse.",
+    "humor": "Over-the-top banter and absurd death jokes.",
+    "pacing": "Fast fights, sudden twists and big reveals.",
     "themes": [
       "finding purpose",
       "living with curses",

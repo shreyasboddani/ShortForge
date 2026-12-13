@@ -126,67 +126,67 @@
       }
     ],
     "costs_limits": [
-      "Adults can track the children.",
-      "The little ones can't run fast or keep secrets.",
-      "Every plan has a deadline.",
-      "Trust can be betrayed by anyone."
+      "Every escape plan puts the youngest children at risk of being left behind.",
+      "Trackers hidden inside the body reveal anyone who runs past the fence.",
+      "Trusting the wrong sibling can expose the whole plan to the caretaker.",
+      "Time runs out with every adoption date announced at dinner."
     ],
     "combat_logic": [
-      "Information beats strength.",
-      "Hide plans in plain sight.",
-      "Everyone escapes or nobody does.",
-      "Fake one plan to protect the real one."
+      "Wits and planning beat strength against adults and monsters alike.",
+      "Decoys and false trails buy time for everyone else to slip away.",
+      "Information hidden in library books opens paths nobody expected.",
+      "Escape together or not at all, because nobody gets left behind."
     ],
     "naming_pattern": "Children's plans get codewords from games: '<Game> Plan', e.g. 'Hide-and-Seek Plan'. Never canon names.",
     "rules": [
       {
         "id": "numbers",
-        "text": "Every child has a number marked on the neck.",
+        "text": "Every child has a number marked on the neck, and the caretakers use it to track them.",
         "kind": "hard"
       },
       {
         "id": "daily_tests",
-        "text": "Children take tests every day; high scores are praised.",
+        "text": "Children take tests every day, and high scores mean they're kept longer.",
         "kind": "hard"
       },
       {
         "id": "gate",
-        "text": "Children never go past the gate or the fence by the woods.",
+        "text": "Children never go past the gate or the forest's fence, and those who try never return.",
         "kind": "hard"
       },
       {
         "id": "adoption",
-        "text": "Children leave the home before a set age, said to be adopted.",
+        "text": "Children leave the home before a set age, told they're being adopted.",
         "kind": "hard"
       },
       {
         "id": "caretaker_watch",
-        "text": "The caretaker is always watching and has ways to track children.",
+        "text": "The caretaker is always watching and seems to know every secret plan.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "Children have no magic; only wits and courage.",
+        "text": "Children have no magic; only wits, teamwork and courage.",
         "kind": "hard"
       },
       {
         "id": "monsters",
-        "text": "Monstrous beings exist outside and cannot be fought head-on.",
+        "text": "Monstrous beings exist outside and feed on children.",
         "kind": "hard"
       },
       {
         "id": "wall",
-        "text": "The home is surrounded by a forest and a high wall.",
+        "text": "The home is surrounded by a forest and a huge wall nobody can climb.",
         "kind": "hard"
       },
       {
         "id": "no_one_left",
-        "text": "Heroes refuse to leave the little ones behind.",
+        "text": "Heroes refuse to leave the little ones behind, even when it makes escape harder.",
         "kind": "soft"
       },
       {
         "id": "secret",
-        "text": "Telling the young ones the truth too early ruins everything.",
+        "text": "Telling the young ones the truth too soon could ruin everything.",
         "kind": "hard"
       }
     ],
@@ -473,13 +473,13 @@
       "children"
     ],
     "everyday_life": [
-      "Kids play tag in the forest after lunch.",
-      "Older children read stories to the little ones.",
-      "Everyone takes a test before breakfast.",
-      "Laundry flaps on long lines behind the house.",
-      "A boy draws maps in the dirt.",
-      "The caretaker rings a bell for dinner.",
-      "A child waves goodbye at the gate to an adopted friend."
+      "Children eat breakfast together at a long dining table.",
+      "Kids take daily tests and compare scores.",
+      "Older children help hang laundry in the field.",
+      "Little ones play tag in the woods until dinner.",
+      "A girl reads stories to the younger kids at night.",
+      "Children wave goodbye to a friend being adopted.",
+      "Kids hide notes inside library books."
     ],
     "environments": [
       {
@@ -611,10 +611,10 @@
     ]
   },
   "tone": {
-    "vibe": "Sweet childhood hiding horror; a chess match of escape.",
-    "stakes": "Every child's life.",
-    "humor": "Little ones' innocent mischief.",
-    "pacing": "Calm days, sudden dread, quiet plotting.",
+    "vibe": "Tense, heartfelt escape thriller hiding behind an orphanage's warm smiles.",
+    "stakes": "The lives of every child in the house and their freedom.",
+    "humor": "Sibling teasing and small playful moments.",
+    "pacing": "Quiet days, sudden discoveries and tense escapes.",
     "themes": [
       "protecting family",
       "trust",

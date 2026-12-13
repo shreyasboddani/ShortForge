@@ -125,67 +125,67 @@
       }
     ],
     "costs_limits": [
-      "Minovsky particles block radar, so fights are close.",
-      "Suits need fuel and repairs.",
-      "Newtype power strains minds.",
-      "War kills civilians."
+      "Particles jam radar, so pilots must close distance and risk their lives.",
+      "Suits need fuel, ammo and repairs after every battle.",
+      "Newtype senses strain the mind and pull in the feelings of the dying.",
+      "Every battle near a colony puts thousands of civilians in danger."
     ],
     "combat_logic": [
-      "Close combat with beam sabers.",
-      "Colonies are fragile.",
-      "Newtypes dodge but tire.",
-      "Numbers beat aces eventually."
+      "Close the distance and end fights with beam sabers.",
+      "Colonies are fragile, so careless shots can kill thousands.",
+      "Newtypes dodge shots before they fire, but they tire quickly.",
+      "Enemy numbers eventually beat even the best ace pilot."
     ],
     "naming_pattern": "Suits: 'RGM-type' style codes with invented names: '<Letters>-<Number> <Name>'. Never canon suits.",
     "rules": [
       {
         "id": "minovsky",
-        "text": "Minovsky particles jam radar.",
+        "text": "Minovsky particles jam radar and long-range guidance, so battles happen at close range with mobile suits.",
         "kind": "hard"
       },
       {
         "id": "suits",
-        "text": "Mobile suits are humanoid war machines.",
+        "text": "Mobile suits are humanoid war machines piloted by one person, with beam rifles and beam sabers.",
         "kind": "hard"
       },
       {
         "id": "colonies",
-        "text": "Humanity lives in space colonies.",
+        "text": "Most of humanity lives in huge spinning space colonies far from Earth.",
         "kind": "hard"
       },
       {
         "id": "federation",
-        "text": "Earth's federation fights colonial independence.",
+        "text": "Earth's government fights colonies that want independence, and civilians suffer on both sides.",
         "kind": "hard"
       },
       {
         "id": "newtype_rare",
-        "text": "Newtypes are rare.",
+        "text": "Newtypes are rare people who sense others across space; most pilots are ordinary.",
         "kind": "hard"
       },
       {
         "id": "beam",
-        "text": "Beam weapons need suit power.",
+        "text": "Beam weapons drain suit power quickly, so pilots must ration their shots.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "No magic.",
+        "text": "There is no magic; Newtype sense is the only strange ability.",
         "kind": "hard"
       },
       {
         "id": "war_cost",
-        "text": "War costs lives on all sides.",
+        "text": "War costs lives on all sides, and stories show the grief, not just the victories.",
         "kind": "hard"
       },
       {
         "id": "civilian_pilot",
-        "text": "Civilians sometimes end up piloting.",
+        "text": "Civilians sometimes end up piloting a suit when there's no one else.",
         "kind": "soft"
       },
       {
         "id": "gravity",
-        "text": "Earth gravity limits suits.",
+        "text": "Earth's gravity limits suits built for space, making them slower planetside.",
         "kind": "hard"
       }
     ],
@@ -193,113 +193,113 @@
       {
         "id": "mobile_suit",
         "term": "mobile suit",
-        "meaning": "War robot.",
-        "usage": "a mobile suit",
+        "meaning": "Humanoid war machine piloted by one person",
+        "usage": "the mobile suit's head is gone",
         "canon_proper_noun": false
       },
       {
         "id": "newtype_t",
         "term": "Newtype",
-        "meaning": "Psychic pilot.",
-        "usage": "a Newtype",
+        "meaning": "Rare person who senses others across space",
+        "usage": "she must be a Newtype",
         "canon_proper_noun": false
       },
       {
         "id": "colony",
         "term": "colony",
-        "meaning": "Space home.",
-        "usage": "our colony",
+        "meaning": "Huge spinning cylinder where people live in space",
+        "usage": "our colony is under attack",
         "canon_proper_noun": false
       },
       {
         "id": "beam_saber",
         "term": "beam saber",
-        "meaning": "Energy sword.",
-        "usage": "beam saber out",
+        "meaning": "Energy sword drawn from a suit's back",
+        "usage": "beam saber out, close the gap",
         "canon_proper_noun": false
       },
       {
         "id": "beam_rifle",
         "term": "beam rifle",
-        "meaning": "Energy gun.",
-        "usage": "beam rifle",
+        "meaning": "Energy gun that drains a suit's power",
+        "usage": "my beam rifle has three shots left",
         "canon_proper_noun": false
       },
       {
         "id": "mono_eye",
         "term": "mono-eye",
-        "meaning": "Sensor.",
-        "usage": "a red mono-eye",
+        "meaning": "Single glowing eye sensor on enemy suits",
+        "usage": "a red mono-eye blinked in the dark",
         "canon_proper_noun": false
       },
       {
         "id": "minovsky_t",
         "term": "Minovsky particles",
-        "meaning": "Radar jammer.",
-        "usage": "Minovsky density high",
+        "meaning": "Particles that jam radar on the battlefield",
+        "usage": "Minovsky density's too high for radar",
         "canon_proper_noun": false
       },
       {
         "id": "funnel_t",
         "term": "funnel",
-        "meaning": "Remote weapon.",
-        "usage": "funnels everywhere",
+        "meaning": "Remote weapon pod steered by a Newtype",
+        "usage": "funnels are coming from every side",
         "canon_proper_noun": false
       },
       {
         "id": "cockpit",
         "term": "cockpit",
-        "meaning": "Seat.",
-        "usage": "in the cockpit",
+        "meaning": "Seat inside a suit where the pilot sits",
+        "usage": "the cockpit hatch won't open",
         "canon_proper_noun": false
       },
       {
         "id": "thruster",
         "term": "thruster",
-        "meaning": "Engine.",
-        "usage": "thrusters max",
+        "meaning": "Engine that moves a suit in space",
+        "usage": "thrusters to max, we're falling",
         "canon_proper_noun": false
       },
       {
         "id": "ace_t2",
         "term": "ace",
-        "meaning": "Top pilot.",
-        "usage": "an ace",
+        "meaning": "Pilot with five or more kills",
+        "usage": "that red suit belongs to an ace",
         "canon_proper_noun": false
       },
       {
         "id": "carrier",
         "term": "carrier",
-        "meaning": "Mothership.",
-        "usage": "back to the carrier",
+        "meaning": "Warship that launches and repairs suits",
+        "usage": "head back to the carrier now",
         "canon_proper_noun": false
       },
       {
         "id": "earthnoid",
         "term": "Earthnoid",
-        "meaning": "Earth person.",
-        "usage": "an Earthnoid",
+        "meaning": "Person born and living on Earth",
+        "usage": "Earthnoids never understand space",
         "canon_proper_noun": false
       },
       {
         "id": "spacenoid",
         "term": "Spacenoid",
-        "meaning": "Colony person.",
-        "usage": "a Spacenoid",
+        "meaning": "Person born in a space colony",
+        "usage": "we Spacenoids want our own nation",
         "canon_proper_noun": false
       },
       {
         "id": "federation_t",
         "term": "Earth Federation",
-        "meaning": "Government.",
-        "usage": "the Federation",
+        "meaning": "Earth's ruling government and military",
+        "usage": "the Federation is sending a fleet",
         "canon_proper_noun": true
       },
       {
         "id": "zeon",
         "term": "Zeon",
-        "meaning": "Colonial nation.",
-        "usage": "Zeon forces",
+        "meaning": "Colonial nation fighting for independence",
+        "usage": "Zeon forces spotted near the colony",
         "canon_proper_noun": true
       }
     ]
@@ -384,28 +384,28 @@
       {
         "id": "flight",
         "who": "Pilots",
-        "description": "Flight suit.",
+        "description": "Padded normal suit with a helmet and colored stripes",
         "renderer_outfit": "varsity",
         "target_outfit": "combat_suit"
       },
       {
         "id": "uniform",
         "who": "Officers",
-        "description": "Uniform.",
+        "description": "Military officer uniform with rank insignia and cape",
         "renderer_outfit": "scarf",
         "target_outfit": "noble_coat"
       },
       {
         "id": "colonist",
         "who": "Colonists",
-        "description": "Casual.",
+        "description": "Plain shirts, jackets and work boots",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
         "id": "mechanic_w",
         "who": "Mechanics",
-        "description": "Overalls.",
+        "description": "Grease-stained jumpsuit with tool belt",
         "renderer_outfit": "overalls",
         "target_outfit": ""
       }
@@ -470,13 +470,13 @@
       "civilians"
     ],
     "everyday_life": [
-      "Colonists farm inside cylinders.",
-      "Kids watch shuttles.",
-      "Workers build in space.",
-      "Families eat under artificial sky.",
-      "A mechanic fixes junk suits.",
-      "Radios announce war.",
-      "Refugees board ships."
+      "Colonists farm inside giant cylinders under mirror sunlight.",
+      "Kids watch shuttles dock from the colony's observation deck.",
+      "Workers in loader suits build new colony sections in space.",
+      "Families eat dinner under a sky that curves overhead.",
+      "A mechanic rebuilds a junked suit in her family garage.",
+      "Radios announce news of the war between Earth and the colonies.",
+      "Refugees crowd onto ships when a colony is attacked."
     ],
     "environments": [
       {
@@ -608,10 +608,10 @@
     ]
   },
   "tone": {
-    "vibe": "Serious war drama.",
-    "stakes": "Lives, freedom.",
-    "humor": "Little.",
-    "pacing": "Build, battle, loss.",
+    "vibe": "Serious war drama where teens pilot machines and learn what war costs.",
+    "stakes": "Lives of civilians, freedom for the colonies and a pilot's soul.",
+    "humor": "Small moments of crew banter and awkward teen pilots.",
+    "pacing": "Long buildups, sudden battles and quiet scenes of loss afterward.",
     "themes": [
       "war's cost",
       "understanding",

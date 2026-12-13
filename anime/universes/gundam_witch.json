@@ -125,67 +125,67 @@
       }
     ],
     "costs_limits": [
-      "GUND links strain the body and are banned.",
-      "Duel stakes are binding.",
-      "Corporate parents control funding.",
-      "Earth students have fewer resources."
+      "Body-link suits drain the pilot and can cause permanent damage.",
+      "Losing a duel means paying whatever stakes were agreed.",
+      "Corporate parents control funding and can expel students at will.",
+      "Earth students have fewer resources and less protection."
     ],
     "combat_logic": [
-      "Break the opponent's antenna to win.",
-      "Remote bits need focus.",
-      "Mechanics win between duels.",
-      "Politics beats skill off the field."
+      "Break the opponent's antenna and the duel is won.",
+      "Remote bits need focus, so distract the pilot to break formation.",
+      "Mechanics win as many duels between fights as pilots do on the field.",
+      "Politics and contracts can overturn any duel result."
     ],
     "naming_pattern": "Suits get flower or bird names: '<Flower>'. Never canon suit names.",
     "rules": [
       {
         "id": "duels",
-        "text": "Disputes at the academy are settled by mobile suit duels.",
+        "text": "Disputes between students are settled by formal mobile suit duels, and refusing a challenge costs face.",
         "kind": "hard"
       },
       {
         "id": "antenna",
-        "text": "A duel ends when a suit's head antenna is broken.",
+        "text": "A duel ends the moment a suit's head antenna is broken, so pilots aim for the head, not the cockpit.",
         "kind": "hard"
       },
       {
         "id": "stakes",
-        "text": "Duelists agree on stakes beforehand, and the winner collects.",
+        "text": "Both duelists declare what they bet before the fight, and the winner always collects.",
         "kind": "hard"
       },
       {
         "id": "holder",
-        "text": "The top duelist is the holder.",
+        "text": "The student with the best duel record is the holder, and challenging the holder is the biggest fight on campus.",
         "kind": "hard"
       },
       {
         "id": "gund_ban",
-        "text": "GUND-format suits are banned.",
+        "text": "Suits that link directly to the pilot's body are banned because they hurt or kill pilots.",
         "kind": "hard"
       },
       {
         "id": "permet_t",
-        "text": "Permet link score measures pilot-suit link.",
+        "text": "A pilot's link score measures how deeply they connect to the suit; high scores mean power and pain.",
         "kind": "hard"
       },
       {
         "id": "corps",
-        "text": "Corporate groups run the academy.",
+        "text": "Corporate groups fund and run the academy, so parents' companies shape students' futures.",
         "kind": "hard"
       },
       {
         "id": "earth_space",
-        "text": "Spacian and Earthian students face prejudice.",
+        "text": "Students from Earth face prejudice from wealthy space-born students.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "No magic.",
+        "text": "There is no magic; everything comes from technology and corporate power.",
         "kind": "hard"
       },
       {
         "id": "bride",
-        "text": "Some stakes involve arranged engagements, a soft convention.",
+        "text": "Some duel stakes involve arranged engagements, a tradition students quietly resent.",
         "kind": "soft"
       }
     ],
@@ -193,113 +193,113 @@
       {
         "id": "duel_t",
         "term": "duel",
-        "meaning": "Formal fight.",
-        "usage": "I accept the duel",
+        "meaning": "Formal mobile suit fight between students",
+        "usage": "I accept the duel, name your stakes",
         "canon_proper_noun": false
       },
       {
         "id": "holder_t",
         "term": "holder",
-        "meaning": "Champion.",
-        "usage": "the holder",
+        "meaning": "Academy duel champion everyone wants to beat",
+        "usage": "the holder hasn't lost all year",
         "canon_proper_noun": false
       },
       {
         "id": "permet_t2",
         "term": "Permet",
-        "meaning": "Link material.",
-        "usage": "Permet score three",
+        "meaning": "Material linking pilot and suit's systems",
+        "usage": "her Permet score just hit four",
         "canon_proper_noun": false
       },
       {
         "id": "gund",
         "term": "GUND format",
-        "meaning": "Banned tech.",
-        "usage": "GUND format",
+        "meaning": "Banned body-link suit technology",
+        "usage": "that's a GUND format suit, it's banned",
         "canon_proper_noun": false
       },
       {
         "id": "bit",
         "term": "bit staff",
-        "meaning": "Remote pods.",
-        "usage": "bit staff out",
+        "meaning": "Swarm of remote shield and beam pods",
+        "usage": "bit staff out, form a shield",
         "canon_proper_noun": false
       },
       {
         "id": "antenna_t",
         "term": "antenna",
-        "meaning": "Suit head fin.",
-        "usage": "break the antenna",
+        "meaning": "Head fin that ends a duel when broken",
+        "usage": "break the antenna and it's over",
         "canon_proper_noun": false
       },
       {
         "id": "spacian",
         "term": "Spacian",
-        "meaning": "Space people.",
-        "usage": "rich Spacians",
+        "meaning": "Wealthy person born in space stations",
+        "usage": "the Spacians run this school",
         "canon_proper_noun": false
       },
       {
         "id": "earthian",
         "term": "Earthian",
-        "meaning": "Earth people.",
-        "usage": "Earthian house",
+        "meaning": "Person from Earth, often looked down on",
+        "usage": "Earthian house sits in the back",
         "canon_proper_noun": false
       },
       {
         "id": "house",
         "term": "house",
-        "meaning": "Student dorm group.",
-        "usage": "our house",
+        "meaning": "Student dorm group that pilots together",
+        "usage": "our house only has one suit",
         "canon_proper_noun": false
       },
       {
         "id": "company",
         "term": "student company",
-        "meaning": "Business club.",
-        "usage": "our student company",
+        "meaning": "Business club students start themselves",
+        "usage": "our student company needs funding",
         "canon_proper_noun": false
       },
       {
         "id": "benerit",
         "term": "group",
-        "meaning": "Corporate conglomerate.",
-        "usage": "the group decides",
+        "meaning": "Corporate conglomerate that runs the academy",
+        "usage": "the group's board decides everything",
         "canon_proper_noun": false
       },
       {
         "id": "pilot_course",
         "term": "pilot course",
-        "meaning": "Major.",
-        "usage": "pilot course first-year",
+        "meaning": "Academy major for future duelists",
+        "usage": "she's a first-year in the pilot course",
         "canon_proper_noun": false
       },
       {
         "id": "greenhouse",
         "term": "greenhouse",
-        "meaning": "School garden.",
-        "usage": "the greenhouse",
+        "meaning": "School garden where tomatoes are grown",
+        "usage": "meet me in the greenhouse",
         "canon_proper_noun": false
       },
       {
         "id": "stakes_t",
         "term": "stakes",
-        "meaning": "Duel prize.",
-        "usage": "the stakes",
+        "meaning": "What the loser of a duel must give up",
+        "usage": "the stakes are the whole house",
         "canon_proper_noun": false
       },
       {
         "id": "data_storm",
         "term": "data storm",
-        "meaning": "Link overload.",
-        "usage": "a data storm",
+        "meaning": "Painful overload from a body-link suit",
+        "usage": "a data storm is hitting her",
         "canon_proper_noun": false
       },
       {
         "id": "asticassia",
         "term": "Asticassia",
-        "meaning": "The academy.",
-        "usage": "at Asticassia",
+        "meaning": "Corporate-run pilot academy in space",
+        "usage": "welcome to Asticassia",
         "canon_proper_noun": true
       }
     ]
@@ -383,28 +383,28 @@
       {
         "id": "uniform",
         "who": "Students",
-        "description": "Academy uniform.",
+        "description": "Academy uniform jacket with house colors and badge",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
         "id": "pilot",
         "who": "Pilots",
-        "description": "Pilot suit.",
+        "description": "Tight pilot suit with link lines and a helmet",
         "renderer_outfit": "varsity",
         "target_outfit": "combat_suit"
       },
       {
         "id": "mech",
         "who": "Mechanics",
-        "description": "Jumpsuit.",
+        "description": "Mechanic jumpsuit with rolled sleeves and tool belt",
         "renderer_outfit": "overalls",
         "target_outfit": ""
       },
       {
         "id": "exec",
         "who": "Executives",
-        "description": "Suits.",
+        "description": "Sharp corporate suit with company pin",
         "renderer_outfit": "scarf",
         "target_outfit": "noble_coat"
       }
@@ -468,13 +468,13 @@
       "students"
     ],
     "everyday_life": [
-      "Students grow tomatoes.",
-      "Duels streamed to campus.",
-      "Mechanics fix suits overnight.",
-      "Heirs host parties.",
-      "Earth kids sit together.",
-      "A girl practices duels in sim.",
-      "Campus café is packed."
+      "Students grow tomatoes in a quiet greenhouse between classes.",
+      "Duels are streamed live and the whole campus watches on screens.",
+      "Mechanics fix suits overnight in cramped hangars.",
+      "Rich heirs host parties for students from big companies.",
+      "Earth students sit together at the back of the café.",
+      "A shy girl practices duels in a simulator alone every night.",
+      "Campus cafés are packed during lunch with gossip about the holder."
     ],
     "environments": [
       {
@@ -606,10 +606,10 @@
     ]
   },
   "tone": {
-    "vibe": "School drama turning dark corporate war.",
-    "stakes": "Freedom and friends.",
-    "humor": "Awkward shy hero.",
-    "pacing": "School, duel, twist.",
+    "vibe": "School drama with duels that slowly turns into a dark corporate war.",
+    "stakes": "Freedom from controlling parents, the safety of friends and the right to choose.",
+    "humor": "Awkward shy hero, deadpan heiress and dorm chaos.",
+    "pacing": "School life, a duel, a twist and a slow reveal of darker secrets.",
     "themes": [
       "running vs advancing",
       "family control",

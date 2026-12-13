@@ -127,16 +127,16 @@
       }
     ],
     "costs_limits": [
-      "Bad behavior costs the whole class points.",
-      "Expulsion can happen in special exams.",
-      "Points can buy almost anything, even test scores.",
-      "Students can't leave campus or contact the outside."
+      "Losing class points means less money for everyone in the class.",
+      "Expulsion is permanent and can hit any student who loses a special exam.",
+      "Switching classes costs huge amounts of private points.",
+      "Every alliance can turn into betrayal at the next exam."
     ],
     "combat_logic": [
-      "Class rankings move by class points.",
-      "Exams hide extra rules to find.",
-      "Alliances between classes are temporary.",
-      "Information is worth more than points."
+      "Read the hidden rules before acting on the obvious ones.",
+      "Information wins more exams than effort.",
+      "Sacrifice small battles to win the class war.",
+      "The quiet student is often the most dangerous."
     ],
     "naming_pattern": "Plans named after games: '<Card or Board Game> Gambit'. Never canon exam names.",
     "rules": [
@@ -385,28 +385,28 @@
       {
         "id": "blazer",
         "who": "Students",
-        "description": "Red blazer with white trim.",
+        "description": "Red school blazer with class badge and tie",
         "renderer_outfit": "varsity",
         "target_outfit": "noble_coat"
       },
       {
         "id": "pe",
         "who": "PE and exams",
-        "description": "Gym tracksuit.",
+        "description": "Gym shorts and shirt with class number",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
         "id": "teacher",
         "who": "Teachers",
-        "description": "Suit, ID lanyard.",
+        "description": "Smart suit with a lanyard ID",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
         "id": "island",
         "who": "Survival exam",
-        "description": "Gym clothes and survival pack.",
+        "description": "Survival gear, hats and hiking boots",
         "renderer_outfit": "overalls",
         "target_outfit": ""
       }
@@ -611,10 +611,10 @@
     ]
   },
   "tone": {
-    "vibe": "Cold, clever social chess.",
-    "stakes": "Expulsion, class rank, a future.",
-    "humor": "Dry, awkward social moments.",
-    "pacing": "Slow scheming, sudden reveal.",
+    "vibe": "Cold, strategic school thriller where every grade is a battlefield.",
+    "stakes": "Staying in school, protecting the class and winning the future.",
+    "humor": "Dry and awkward, from a deadpan hero.",
+    "pacing": "Quiet setups, hidden plans and sudden twists.",
     "themes": [
       "true ability",
       "using people",

@@ -127,16 +127,16 @@
       }
     ],
     "costs_limits": [
-      "Signature shots strain wrists and shoulders.",
-      "A move seen once gets countered next time.",
-      "Stamina collapses in a long third set.",
-      "Data fails against something brand new."
+      "Signature shots strain the wrist and shoulder over a long match.",
+      "Stamina fades in a long final set under the summer sun.",
+      "Showing a new technique early lets rivals study it.",
+      "Losing a ranked match drops a player out of the regulars."
     ],
     "combat_logic": [
-      "Team matches mix doubles and singles; winning most matches wins the tie.",
-      "Countering a signature shot is a story beat.",
-      "Mind games matter as much as strokes.",
-      "Left-handers break practiced patterns."
+      "Placement beats raw power when the opponent is out of position.",
+      "Data players fall to shots they've never seen before.",
+      "Doubles pairs win by covering each other's weak side.",
+      "Mental pressure breaks players more often than skill does."
     ],
     "naming_pattern": "'<Image> <Shot>' like 'Lantern Drop' or 'Crow's Return'. Never a canon shot.",
     "rules": [
@@ -471,13 +471,13 @@
       "first-year ball boys"
     ],
     "everyday_life": [
-      "Kids hit against a wall by the river.",
-      "A grandpa restrings rackets in his shop window.",
-      "A club runs laps chanting at dawn.",
-      "First-years swing rackets in the hallway.",
-      "A cat naps on the court bench.",
-      "A girl drinks a horrible energy juice as punishment.",
-      "Parents set up tents at tournaments."
+      "Club members collect balls after practice until the sun goes down.",
+      "A first-year plays on a public street court on weekends.",
+      "Teammates eat lunch on the school roof and talk about rivals.",
+      "Fans cheer from the fence during club matches.",
+      "A boy practices against a riverside wall until dark.",
+      "Club rankings are posted on the board every Monday.",
+      "Players restring rackets at the local tennis shop."
     ],
     "environments": [
       {
@@ -609,10 +609,10 @@
     ]
   },
   "tone": {
-    "vibe": "Cool, cocky, over-the-top sports showmanship.",
-    "stakes": "School pride and nationals.",
-    "humor": "Gross juice punishments, deadpan rivals.",
-    "pacing": "Signature shot, counter, comeback.",
+    "vibe": "Over-the-top school tennis where every match feels like a legendary duel.",
+    "stakes": "Club ranking, the national tournament and pride against rival schools.",
+    "humor": "Deadpan rookie, eccentric senpais and gag-heavy training.",
+    "pacing": "Practice arcs, one-on-one matches and escalating rival schools.",
     "themes": [
       "surpassing a parent",
       "team pride",

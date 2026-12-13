@@ -125,67 +125,67 @@
       }
     ],
     "costs_limits": [
-      "Over soul burns furyoku; running out ends the form.",
-      "A medium is needed to hold the spirit.",
-      "If a spirit is destroyed, the bond breaks.",
-      "Weak furyoku means small over souls."
+      "Over soul burns furyoku fast, and an empty shaman collapses.",
+      "Losing the medium breaks the spirit's form in battle.",
+      "Forcing spirits to fight corrupts the bond and the shaman.",
+      "Some ghosts carry grudges that can overwhelm their shaman."
     ],
     "combat_logic": [
-      "Destroy the opponent's over soul to win.",
-      "Bigger furyoku makes stronger forms.",
-      "Partner trust matters more than size.",
-      "Choose the right medium."
+      "Break the opponent's medium to break their over soul.",
+      "Bigger over souls use more furyoku, so outlast them.",
+      "The bond between shaman and spirit decides the winner.",
+      "Teams win by covering each other's weaknesses."
     ],
     "naming_pattern": "Over souls named '<Spirit> <Medium> Form' like 'Crane Umbrella Form'. Never canon names.",
     "rules": [
       {
         "id": "see_spirits",
-        "text": "Only shamans can see and talk to ghosts.",
+        "text": "Only shamans can see and talk to ghosts; everyone else walks right through them.",
         "kind": "hard"
       },
       {
         "id": "one_partner",
-        "text": "Most shamans bond with one main guardian ghost.",
+        "text": "Most shamans bond with one main guardian ghost who fights beside them.",
         "kind": "hard"
       },
       {
         "id": "medium",
-        "text": "Over soul needs a physical medium to hold the spirit.",
+        "text": "Over soul needs a physical medium to hold the spirit, like a sword, a doll or a tool.",
         "kind": "hard"
       },
       {
         "id": "furyoku",
-        "text": "Furyoku is the shaman's spiritual energy and can run out.",
+        "text": "Furyoku is the shaman's spiritual energy, and running out ends the over soul.",
         "kind": "hard"
       },
       {
         "id": "fight",
-        "text": "A tournament of shamans decides who becomes king.",
+        "text": "A tournament of shamans decides who becomes the ruler of all spirits.",
         "kind": "hard"
       },
       {
         "id": "no_raise",
-        "text": "Shamans can't bring the dead back to life.",
+        "text": "Shamans can't bring the dead back to life, no matter how strong they are.",
         "kind": "hard"
       },
       {
         "id": "ghost_will",
-        "text": "A ghost must agree to partner.",
+        "text": "A ghost must agree to partner; spirits can't be forced without corrupting the bond.",
         "kind": "hard"
       },
       {
         "id": "oracle",
-        "text": "Fight orders come through an oracle device.",
+        "text": "Fight orders come through an oracle device that tells shamans when and where to fight.",
         "kind": "soft"
       },
       {
         "id": "lose_bond",
-        "text": "If over soul breaks, the shaman is defenseless.",
+        "text": "If over soul breaks, the shaman is defenseless until they can reform it.",
         "kind": "hard"
       },
       {
         "id": "respect",
-        "text": "Respecting spirits makes bonds stronger.",
+        "text": "Respecting spirits makes bonds stronger, and abusing them weakens a shaman.",
         "kind": "soft"
       }
     ],
@@ -193,113 +193,113 @@
       {
         "id": "shaman",
         "term": "shaman",
-        "meaning": "Someone who links ghosts and the living.",
-        "usage": "I'm a shaman, kind of",
+        "meaning": "Person who can see and work with ghosts",
+        "usage": "he's a shaman, he talks to ghosts",
         "canon_proper_noun": false
       },
       {
         "id": "ghost",
         "term": "guardian ghost",
-        "meaning": "A spirit partner.",
-        "usage": "my guardian ghost was a fisherman",
+        "meaning": "Spirit partner who fights with a shaman",
+        "usage": "my guardian ghost was a samurai",
         "canon_proper_noun": false
       },
       {
         "id": "oversoul_t",
         "term": "over soul",
-        "meaning": "Spirit merged into a medium.",
-        "usage": "over soul, now",
+        "meaning": "Spirit fused into a weapon or body",
+        "usage": "over soul, full power",
         "canon_proper_noun": false
       },
       {
         "id": "furyoku_t",
         "term": "furyoku",
-        "meaning": "Spiritual power.",
-        "usage": "my furyoku's empty",
+        "meaning": "Spiritual energy a shaman uses",
+        "usage": "my furyoku is almost gone",
         "canon_proper_noun": false
       },
       {
         "id": "medium_t",
         "term": "medium",
-        "meaning": "The object holding the spirit.",
-        "usage": "my medium is an umbrella",
+        "meaning": "Object holding a spirit's form",
+        "usage": "my sword is the medium",
         "canon_proper_noun": false
       },
       {
         "id": "integration",
         "term": "spirit integration",
-        "meaning": "Spirit entering the shaman's body.",
-        "usage": "he took over my body",
+        "meaning": "Spirit merging into a shaman's body",
+        "usage": "spirit integration, let's go",
         "canon_proper_noun": false
       },
       {
         "id": "oracle_t",
         "term": "oracle bell",
-        "meaning": "Device announcing fights.",
-        "usage": "my oracle bell rang",
+        "meaning": "Device announcing tournament fights",
+        "usage": "the oracle bell just rang",
         "canon_proper_noun": false
       },
       {
         "id": "shikigami_t",
         "term": "shikigami",
-        "meaning": "Summoned spirit.",
-        "usage": "a shikigami appeared",
+        "meaning": "Spirit summoned by paper charms",
+        "usage": "she sent a shikigami to scout",
         "canon_proper_noun": false
       },
       {
         "id": "itako",
         "term": "itako",
-        "meaning": "Spirit medium priestess.",
-        "usage": "the itako called him back",
+        "meaning": "Spirit medium from northern Japan",
+        "usage": "the itako can call any spirit",
         "canon_proper_noun": false
       },
       {
         "id": "graveyard",
         "term": "graveyard",
-        "meaning": "Where ghosts linger.",
-        "usage": "we met in a graveyard",
+        "meaning": "Place where ghosts gather",
+        "usage": "meet me at the graveyard",
         "canon_proper_noun": false
       },
       {
         "id": "fight_t",
         "term": "shaman fight",
-        "meaning": "The tournament.",
-        "usage": "the shaman fight starts",
+        "meaning": "Tournament deciding the shaman ruler",
+        "usage": "the shaman fight starts tomorrow",
         "canon_proper_noun": false
       },
       {
         "id": "great_spirit",
         "term": "great spirit",
-        "meaning": "The source of all souls.",
-        "usage": "the great spirit chooses",
+        "meaning": "Source of all souls",
+        "usage": "the great spirit chooses the king",
         "canon_proper_noun": false
       },
       {
         "id": "onmyoji",
         "term": "onmyoji",
-        "meaning": "Ritual spirit user.",
-        "usage": "an onmyoji family",
+        "meaning": "Shaman who uses ritual magic",
+        "usage": "an onmyoji summoner challenged me",
         "canon_proper_noun": false
       },
       {
         "id": "team",
         "term": "team",
-        "meaning": "Three shamans who fight together.",
-        "usage": "we formed a team",
+        "meaning": "Group of three shamans in the tournament",
+        "usage": "our team needs one more",
         "canon_proper_noun": false
       },
       {
         "id": "spirit_sight",
         "term": "spirit sight",
-        "meaning": "Ability to see ghosts.",
-        "usage": "my spirit sight woke up",
+        "meaning": "Ability to see ghosts",
+        "usage": "with spirit sight, the world is crowded",
         "canon_proper_noun": false
       },
       {
         "id": "funbari",
         "term": "Funbari Hill",
-        "meaning": "Town with a famous graveyard.",
-        "usage": "up on Funbari Hill",
+        "meaning": "Hill town where the story begins",
+        "usage": "the graveyard on Funbari Hill",
         "canon_proper_noun": true
       }
     ]
@@ -384,28 +384,28 @@
       {
         "id": "casual",
         "who": "Shamans",
-        "description": "Open shirt, beads, sandals.",
+        "description": "Open shirt, headphones and sandals",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
         "id": "itako_w",
         "who": "Itako",
-        "description": "Bandana, dress, prayer beads.",
+        "description": "White robes and prayer beads",
         "renderer_outfit": "scarf",
         "target_outfit": "kimono"
       },
       {
         "id": "student",
         "who": "Students",
-        "description": "Gakuran.",
+        "description": "School uniform with a loose collar",
         "renderer_outfit": "satchel",
         "target_outfit": "gakuran"
       },
       {
         "id": "robes",
         "who": "Priests",
-        "description": "Robes.",
+        "description": "Priest robes and paper charms tucked in sleeves",
         "renderer_outfit": "striped",
         "target_outfit": "robe_cape"
       }
@@ -473,13 +473,13 @@
       "apprentices"
     ],
     "everyday_life": [
-      "A boy chats with a grandpa ghost at the bus stop.",
-      "A fisherman's ghost helps his son with nets.",
-      "Shrine kids leave snacks for spirits.",
-      "A girl's ghost guards her bike.",
-      "Old women burn incense at graves.",
-      "A café owner sees ghosts but ignores them.",
-      "Kids dare each other to visit the graveyard."
+      "A boy chats with a samurai ghost while doing homework.",
+      "Shamans visit graveyards to meet new spirits at night.",
+      "An itako trains summoning spirits by the sea.",
+      "Classmates think the shaman talks to himself.",
+      "A cook spirit helps a shaman make perfect rice balls.",
+      "Shamans relax in an old inn's hot bath after training.",
+      "Tournament fighters gather in a desert village to train."
     ],
     "environments": [
       {
@@ -611,10 +611,10 @@
     ]
   },
   "tone": {
-    "vibe": "Laid-back, heartfelt supernatural battle tournament.",
-    "stakes": "Friends, spirits, the future.",
-    "humor": "Lazy hero, nagging fiancée.",
-    "pacing": "Chill days, sudden fights.",
+    "vibe": "Upbeat shonen about kids partnering with ghosts in a spirit tournament.",
+    "stakes": "Becoming king of all spirits and protecting friends along the way.",
+    "humor": "Laid-back hero, strict fiancée and ghost banter.",
+    "pacing": "Easygoing days broken by tournament fights.",
     "themes": [
       "it'll work out",
       "respect for the dead",

@@ -127,67 +127,67 @@
       }
     ],
     "costs_limits": [
-      "Ships need fuel and repair money.",
-      "Bounties must be brought in alive for full pay.",
-      "Crime syndicates hunt back.",
-      "Hunters are always broke."
+      "Bounties only pay when targets are brought in alive.",
+      "Ships need constant fuel and repairs the crew can't afford.",
+      "Old syndicate ties come back for revenge at the worst time.",
+      "Getting hurt means no work and no money for weeks."
     ],
     "combat_logic": [
-      "Bring the target in alive.",
-      "Information beats force.",
-      "Syndicates have endless gunmen.",
-      "A cheap ship needs smart flying."
+      "Skill and style beat brute force in close fights.",
+      "Information from old contacts finds targets faster.",
+      "Ship pilots decide chases before anyone draws a gun.",
+      "Every crew member plays their own game until it matters."
     ],
     "naming_pattern": "Ships named for birds or jazz: '<Bird> <Number>'. Never canon ship names.",
     "rules": [
       {
         "id": "license",
-        "text": "Bounty hunters need a license.",
+        "text": "Bounty hunters need a license and work freelance for whoever posts the reward.",
         "kind": "hard"
       },
       {
         "id": "alive",
-        "text": "Most bounties pay only when targets are delivered alive.",
+        "text": "Most bounties pay only when targets are brought in alive, which makes every job harder.",
         "kind": "hard"
       },
       {
         "id": "gates",
-        "text": "Hyperspace gates link planets.",
+        "text": "Hyperspace gates link planets and moons across the solar system.",
         "kind": "hard"
       },
       {
         "id": "earth",
-        "text": "Earth is a ruin under meteor showers.",
+        "text": "Earth is a ruin under constant meteor showers, and few people live there.",
         "kind": "hard"
       },
       {
         "id": "syndicates",
-        "text": "Crime syndicates rule the underworld.",
+        "text": "Crime syndicates rule the underworld and never forget a betrayal.",
         "kind": "hard"
       },
       {
         "id": "broke",
-        "text": "Hunters are usually broke.",
+        "text": "Hunters are usually broke, hungry and arguing about who ate the last meal.",
         "kind": "soft"
       },
       {
         "id": "no_powers",
-        "text": "No superpowers.",
+        "text": "There are no superpowers; only skill, guns, ships and luck.",
         "kind": "hard"
       },
       {
         "id": "tv",
-        "text": "A TV show lists bounties.",
+        "text": "A cheesy TV show lists bounties with prices and photos.",
         "kind": "hard"
       },
       {
         "id": "ship_fuel",
-        "text": "Ships need fuel and repairs.",
+        "text": "Ships need fuel, repairs and parts, and money always runs out first.",
         "kind": "hard"
       },
       {
         "id": "colonies",
-        "text": "People live on terraformed planets and moons.",
+        "text": "People live on terraformed planets and moons with their own cultures.",
         "kind": "hard"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "cowboy_t",
         "term": "cowboy",
-        "meaning": "Bounty hunter.",
-        "usage": "just another cowboy",
+        "meaning": "Slang for a bounty hunter",
+        "usage": "just another cowboy chasing woolongs",
         "canon_proper_noun": false
       },
       {
         "id": "bounty",
         "term": "bounty",
-        "meaning": "Reward money.",
-        "usage": "twenty million woolongs",
+        "meaning": "Price on a wanted criminal's head",
+        "usage": "that bounty's worth three million",
         "canon_proper_noun": false
       },
       {
         "id": "woolong",
         "term": "woolong",
-        "meaning": "Currency.",
-        "usage": "zero woolongs",
+        "meaning": "Currency used across the system",
+        "usage": "not even a woolong left for dinner",
         "canon_proper_noun": false
       },
       {
         "id": "gate_t",
         "term": "hyperspace gate",
-        "meaning": "Travel ring.",
-        "usage": "through the gate",
+        "meaning": "Ring that jumps ships between planets",
+        "usage": "the gate to Mars is closed",
         "canon_proper_noun": false
       },
       {
         "id": "syndicate",
         "term": "syndicate",
-        "meaning": "Crime family.",
-        "usage": "the syndicate's after him",
+        "meaning": "Crime organization ruling the underworld",
+        "usage": "the syndicate wants him dead",
         "canon_proper_noun": false
       },
       {
         "id": "issp",
         "term": "ISSP",
-        "meaning": "Space police.",
-        "usage": "the ISSP took the credit",
+        "meaning": "Interplanetary police force",
+        "usage": "the ISSP is sniffing around",
         "canon_proper_noun": false
       },
       {
         "id": "mono",
         "term": "monoracer",
-        "meaning": "Single-seat fighter.",
-        "usage": "my monoracer",
+        "meaning": "Small single-seat fighter",
+        "usage": "my monoracer needs repairs",
         "canon_proper_noun": false
       },
       {
         "id": "hangar",
         "term": "hangar",
-        "meaning": "Ship garage.",
-        "usage": "in the hangar",
+        "meaning": "Space where ships are parked and fixed",
+        "usage": "meet me in the hangar",
         "canon_proper_noun": false
       },
       {
         "id": "bell_peppers",
         "term": "bell peppers and beef",
-        "meaning": "Cheap meal.",
-        "usage": "bell peppers and no beef",
+        "meaning": "The crew's sad dinner with no beef",
+        "usage": "bell peppers and beef, minus the beef",
         "canon_proper_noun": false
       },
       {
         "id": "asteroid",
         "term": "asteroid belt",
-        "meaning": "Rocky zone.",
-        "usage": "through the belt",
+        "meaning": "Rocky belt between planets",
+        "usage": "hiding out in the asteroid belt",
         "canon_proper_noun": false
       },
       {
         "id": "gamble",
         "term": "casino",
-        "meaning": "Gambling hall.",
-        "usage": "the casino on the moon",
+        "meaning": "Place where cons and gambling happen",
+        "usage": "she's cleaning out the casino again",
         "canon_proper_noun": false
       },
       {
         "id": "data_dog",
         "term": "data dog",
-        "meaning": "Smart dog.",
-        "usage": "the dog's smarter than me",
+        "meaning": "Very smart dog on the crew",
+        "usage": "the data dog found him",
         "canon_proper_noun": false
       },
       {
         "id": "terraform",
         "term": "terraforming",
-        "meaning": "Making planets livable.",
-        "usage": "terraformed desert",
+        "meaning": "Making planets livable",
+        "usage": "terraforming made Mars a city",
         "canon_proper_noun": false
       },
       {
         "id": "see_you",
         "term": "see you",
-        "meaning": "Casual goodbye.",
-        "usage": "see you later",
+        "meaning": "Casual goodbye between hunters",
+        "usage": "see you around, cowboy",
         "canon_proper_noun": false
       },
       {
         "id": "wanted",
         "term": "wanted poster",
-        "meaning": "Bounty ad.",
-        "usage": "his face was on the wanted poster",
+        "meaning": "Poster with a bounty target",
+        "usage": "his wanted poster is all over town",
         "canon_proper_noun": false
       },
       {
         "id": "mars",
         "term": "Mars",
-        "meaning": "Busy planet.",
-        "usage": "back on Mars",
+        "meaning": "Busy terraformed planet city",
+        "usage": "Mars is where it all went down",
         "canon_proper_noun": false
       }
     ]
@@ -387,28 +387,28 @@
       {
         "id": "suit",
         "who": "Hunters",
-        "description": "Loose suit, tie.",
+        "description": "Rumpled blue suit, loose tie and boots",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
         "id": "vest",
         "who": "Veterans",
-        "description": "Vest, rolled sleeves.",
+        "description": "Plain vest and work pants with a metal arm",
         "renderer_outfit": "overalls",
         "target_outfit": ""
       },
       {
         "id": "glam",
         "who": "Gamblers",
-        "description": "Bright outfits.",
+        "description": "Yellow top, shorts and a card deck",
         "renderer_outfit": "varsity",
         "target_outfit": ""
       },
       {
         "id": "street",
         "who": "Kids",
-        "description": "Shorts, goggles.",
+        "description": "Oversized shirt, goggles and bare feet",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       }
@@ -475,13 +475,13 @@
       "citizens"
     ],
     "everyday_life": [
-      "A ramen stand serves the whole ship crew.",
-      "Kids chase bounties on TV.",
-      "A mechanic fixes ships for food.",
-      "Jazz plays in every bar.",
-      "A dog sleeps in the hangar.",
-      "Old men fish on terraformed lakes.",
-      "A girl hacks cable for her neighbors."
+      "The crew argues over who ate the last bowl of noodles.",
+      "A data dog naps on the ship's worn couch.",
+      "Hunters watch the bounty TV show for new targets.",
+      "A jazz bar on Mars plays the same saxophone every night.",
+      "A kid hacker rides around the ship on a roller board.",
+      "An ex-cop trims his bonsai tree in silence.",
+      "A gambler loses all the crew's money in one night."
     ],
     "environments": [
       {
@@ -613,10 +613,10 @@
     ]
   },
   "tone": {
-    "vibe": "Cool, melancholic jazz noir.",
-    "stakes": "Bounties and the past.",
-    "humor": "Broke crew bickering.",
-    "pacing": "Laid-back, then sudden action.",
+    "vibe": "Cool, melancholy space jazz noir about drifters running from their pasts.",
+    "stakes": "A paycheck, the next meal and a past that won't stay buried.",
+    "humor": "Dry banter, hungry crew jokes and a very smart dog.",
+    "pacing": "Laid-back days, sudden fights and quiet endings.",
     "themes": [
       "the past haunts",
       "found family",

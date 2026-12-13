@@ -127,16 +127,16 @@
       }
     ],
     "costs_limits": [
-      "Losing a duel can cost your dorm, club or enrollment.",
-      "A dish must match the theme or it fails.",
-      "Time limits are strict.",
-      "A daring twist that goes wrong is worse than a safe dish."
+      "Losing a cooking duel can mean losing a club, a dorm or a place at the school.",
+      "Spoiled or missing ingredients ruin a dish before it starts.",
+      "Time limits crush slow, complex techniques.",
+      "Strict judges punish even small mistakes in seasoning."
     ],
     "combat_logic": [
-      "Read the judges' tastes.",
-      "Use the theme ingredient as the star.",
-      "Surprise beats perfection when both are close.",
-      "Stakes are agreed before the duel starts."
+      "Surprising the judges beats perfect but expected dishes.",
+      "Home-cooking tricks can rival fancy techniques.",
+      "Knowing the theme ingredient deeply wins duels.",
+      "Learning from every loss makes the next dish better."
     ],
     "naming_pattern": "Dish names in the hero's style: '<Cheap Ingredient> <Fancy Method>', like 'Instant Noodle Soufflé'. Never a canon dish name.",
     "rules": [
@@ -147,12 +147,12 @@
       },
       {
         "id": "judges",
-        "text": "Judges taste blind or open; the majority vote wins.",
+        "text": "Judges taste dishes blind or open, and the majority vote decides the winner of a duel.",
         "kind": "hard"
       },
       {
         "id": "expulsion",
-        "text": "Failing an assignment can mean expulsion.",
+        "text": "Failing an assignment can mean expulsion from the academy on the spot.",
         "kind": "hard"
       },
       {
@@ -162,17 +162,17 @@
       },
       {
         "id": "theme",
-        "text": "Dishes must use the announced theme ingredient.",
+        "text": "Dishes must use the announced theme or ingredient, or they are disqualified.",
         "kind": "hard"
       },
       {
         "id": "time",
-        "text": "Cooks must stop when time runs out.",
+        "text": "Cooks must stop when time runs out, and unfinished dishes cannot be served.",
         "kind": "hard"
       },
       {
         "id": "own_food",
-        "text": "Each cook makes their own dish; no outside help.",
+        "text": "Each cook makes their own dish; no help from others unless the rules allow teams.",
         "kind": "hard"
       },
       {
@@ -182,7 +182,7 @@
       },
       {
         "id": "dorms",
-        "text": "Students live in dorms that compete for prestige.",
+        "text": "Students live in dorms that compete with each other and train together.",
         "kind": "soft"
       },
       {
@@ -384,28 +384,28 @@
       {
         "id": "chef",
         "who": "Cooks",
-        "description": "White chef's jacket and apron.",
+        "description": "White chef jacket, apron and headband",
         "renderer_outfit": "striped",
         "target_outfit": ""
       },
       {
         "id": "uniform",
         "who": "Students",
-        "description": "Academy blazer.",
+        "description": "Academy blazer with school crest",
         "renderer_outfit": "varsity",
         "target_outfit": "noble_coat"
       },
       {
         "id": "diner",
         "who": "Diner staff",
-        "description": "Headband, rolled sleeves.",
+        "description": "Simple diner apron and towel on the shoulder",
         "renderer_outfit": "overalls",
         "target_outfit": ""
       },
       {
         "id": "judge",
         "who": "Judges",
-        "description": "Suit or chef coat with a badge.",
+        "description": "Formal suits or elegant dresses",
         "renderer_outfit": "satchel",
         "target_outfit": "noble_coat"
       }
@@ -609,10 +609,10 @@
     ]
   },
   "tone": {
-    "vibe": "Loud, ridiculous, delicious battle comedy.",
-    "stakes": "Enrollment, the family diner, pride.",
-    "humor": "Absurd tasting reactions.",
-    "pacing": "Challenge, cook, reveal, taste, explode.",
+    "vibe": "Over-the-top cooking battles where every dish feels like a final fight.",
+    "stakes": "Staying in an elite academy and proving home cooking matters.",
+    "humor": "Exaggerated reactions to food and dorm chaos.",
+    "pacing": "Cooking duels, training arcs and tournament brackets.",
     "themes": [
       "humble food can win",
       "creativity over pedigree",

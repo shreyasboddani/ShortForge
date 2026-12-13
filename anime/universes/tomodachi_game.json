@@ -127,37 +127,37 @@
       }
     ],
     "costs_limits": [
-      "Every lie risks the group's score.",
-      "The traitor is hidden among friends.",
-      "Time limits force rushed votes.",
-      "Rules change each round."
+      "Every exposed lie raises the group's shared debt.",
+      "Trust lost in one round makes the next round harder.",
+      "Keeping secrets protects you but weakens the group.",
+      "Panic during votes leads to choices nobody can take back."
     ],
     "combat_logic": [
-      "Assume one friend is a traitor.",
-      "Win the room's trust, not the argument.",
-      "Read the rules for loopholes.",
-      "Use the game master's greed."
+      "Read tells to spot who is lying.",
+      "Find loopholes in the rule card before acting.",
+      "Build alliances before votes begin.",
+      "Honesty at the right moment can win a whole round."
     ],
     "naming_pattern": "Rounds are named after childhood games: '<Kids Game> Round'. Never canon game names.",
     "rules": [
       {
         "id": "together",
-        "text": "All five friends play every round together.",
+        "text": "All five friends play every round together and share the same debt.",
         "kind": "hard"
       },
       {
         "id": "traitor",
-        "text": "One player brought the group into the game and is hiding it.",
+        "text": "One player brought the group into the game, and finding out who is part of the challenge.",
         "kind": "hard"
       },
       {
         "id": "rules_read",
-        "text": "The game master states the rules once and then enforces them strictly.",
+        "text": "The game master states the rules once at the start of each round and never repeats them.",
         "kind": "hard"
       },
       {
         "id": "score_drop",
-        "text": "Lies exposed in a round drop the group's trust score.",
+        "text": "Lies exposed in a round drop the group's trust score and raise their debt.",
         "kind": "hard"
       },
       {
@@ -167,27 +167,27 @@
       },
       {
         "id": "vote",
-        "text": "Some rounds end in a secret vote.",
+        "text": "Some rounds end in a secret vote where friends must choose against each other.",
         "kind": "hard"
       },
       {
         "id": "no_powers",
-        "text": "No supernatural powers; only psychology.",
+        "text": "There are no supernatural powers; only psychology, lies and trust.",
         "kind": "hard"
       },
       {
         "id": "master_neutral",
-        "text": "The game master doesn't cheat but loves drama.",
+        "text": "The game master doesn't cheat but loves watching friendships crack.",
         "kind": "hard"
       },
       {
         "id": "secrets",
-        "text": "Every player is hiding at least one secret.",
+        "text": "Every player is hiding at least one secret the game will try to expose.",
         "kind": "hard"
       },
       {
         "id": "friendship",
-        "text": "True friendship survives the worst reveal.",
+        "text": "True friendship survives the worst rounds, but fake friendships fall apart.",
         "kind": "soft"
       }
     ],
@@ -195,112 +195,112 @@
       {
         "id": "game_master",
         "term": "game master",
-        "meaning": "The masked host.",
-        "usage": "the game master just giggled",
+        "meaning": "Host who runs every round and loves drama",
+        "usage": "the game master is smiling again",
         "canon_proper_noun": false
       },
       {
         "id": "traitor_t",
         "term": "traitor",
-        "meaning": "The friend who signed everyone up.",
-        "usage": "one of us is a traitor",
+        "meaning": "Friend who brought everyone into the game",
+        "usage": "one of us is the traitor",
         "canon_proper_noun": false
       },
       {
         "id": "trust",
         "term": "trust score",
-        "meaning": "The group's shared meter.",
-        "usage": "our trust score dropped again",
+        "meaning": "Score that drops when lies come out",
+        "usage": "our trust score is in the red",
         "canon_proper_noun": false
       },
       {
         "id": "round",
         "term": "round",
-        "meaning": "One game.",
+        "meaning": "A single game the group must survive",
         "usage": "round two starts now",
         "canon_proper_noun": false
       },
       {
         "id": "vote_t",
         "term": "secret vote",
-        "meaning": "An anonymous ballot.",
-        "usage": "the secret vote said yes",
+        "meaning": "Anonymous vote that splits friends",
+        "usage": "the secret vote is unanimous",
         "canon_proper_noun": false
       },
       {
         "id": "bluff",
         "term": "bluff",
-        "meaning": "Pretending to know something.",
-        "usage": "I bluffed with an empty hand",
+        "meaning": "Lie told to mislead other players",
+        "usage": "that was a bluff, wasn't it",
         "canon_proper_noun": false
       },
       {
         "id": "confession",
         "term": "confession",
-        "meaning": "Admitting a secret.",
-        "usage": "his confession ruined the round",
+        "meaning": "Admitting a secret to the group",
+        "usage": "a confession could save us",
         "canon_proper_noun": false
       },
       {
         "id": "tell",
         "term": "tell",
-        "meaning": "A habit that shows a lie.",
-        "usage": "his tell is touching his ear",
+        "meaning": "Sign that someone is lying",
+        "usage": "his tell is scratching his ear",
         "canon_proper_noun": false
       },
       {
         "id": "alibi",
         "term": "alibi",
-        "meaning": "Proof of where someone was.",
-        "usage": "she had no alibi",
+        "meaning": "Story proving where someone was",
+        "usage": "your alibi doesn't hold up",
         "canon_proper_noun": false
       },
       {
         "id": "loophole",
         "term": "loophole",
-        "meaning": "A gap in the rules.",
-        "usage": "I found a loophole",
+        "meaning": "Gap in the rules to exploit",
+        "usage": "there's a loophole in round three",
         "canon_proper_noun": false
       },
       {
         "id": "mask",
         "term": "mask",
-        "meaning": "A fake face, literal or not.",
-        "usage": "everybody wears a mask",
+        "meaning": "Fake personality hiding the truth",
+        "usage": "drop the mask, we know",
         "canon_proper_noun": false
       },
       {
         "id": "ally_t",
         "term": "alliance",
-        "meaning": "Two players working together.",
-        "usage": "a secret alliance",
+        "meaning": "Secret team-up inside the group",
+        "usage": "we need an alliance now",
         "canon_proper_noun": false
       },
       {
         "id": "group_chat",
         "term": "group chat",
-        "meaning": "Their old friend chat.",
-        "usage": "our group chat went quiet",
+        "meaning": "Chat where the group talks",
+        "usage": "check the group chat",
         "canon_proper_noun": false
       },
       {
         "id": "suspicion",
         "term": "suspicion",
-        "meaning": "Distrust aimed at someone.",
-        "usage": "all the suspicion went to me",
+        "meaning": "Doubt about who's lying",
+        "usage": "suspicion is splitting us",
         "canon_proper_noun": false
       },
       {
         "id": "reveal",
         "term": "reveal",
-        "meaning": "Unmasking the traitor.",
-        "usage": "the reveal came in round four",
+        "meaning": "Moment a secret comes out",
+        "usage": "the reveal was brutal",
         "canon_proper_noun": false
       },
       {
         "id": "rules_card",
         "term": "rule card",
-        "meaning": "Card listing each round's rules.",
+        "meaning": "Card listing the round's rules",
         "usage": "read the rule card twice",
         "canon_proper_noun": false
       }
@@ -384,28 +384,28 @@
       {
         "id": "school",
         "who": "Players",
-        "description": "School uniforms.",
+        "description": "School uniform with loose tie and backpack",
         "renderer_outfit": "satchel",
         "target_outfit": "gakuran"
       },
       {
         "id": "casual",
         "who": "Weekends",
-        "description": "Hoodies and jeans.",
+        "description": "Hoodies, jeans and sneakers for hanging out",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
         "id": "host",
         "who": "Game master",
-        "description": "Mascot costume with a smiling head.",
+        "description": "Mascot costume with a big grin",
         "renderer_outfit": "striped",
         "target_outfit": ""
       },
       {
         "id": "staff",
         "who": "Staff",
-        "description": "Black suits.",
+        "description": "Black suits and earpieces",
         "renderer_outfit": "scarf",
         "target_outfit": ""
       }
@@ -469,13 +469,13 @@
       "players"
     ],
     "everyday_life": [
-      "Friends share lunch on the school stairs.",
-      "A group chat pings with dumb memes all night.",
-      "Kids swear oaths with pinky promises.",
-      "A boy covers for a friend's lie to their teacher.",
-      "Friends play cards at the convenience store.",
-      "A girl writes everyone's birthdays in a notebook.",
-      "Five friends walk the same route home."
+      "Friends meet after school at a convenience store.",
+      "The group chat buzzes with plans for the weekend.",
+      "A boy studies hard to protect his family's savings.",
+      "Classmates gossip about who's dating who.",
+      "A girl hides a secret job from her friends.",
+      "Friends walk home together under streetlights.",
+      "A boy collects friendship bracelets in a drawer."
     ],
     "environments": [
       {
@@ -607,10 +607,10 @@
     ]
   },
   "tone": {
-    "vibe": "Twisty trust thriller with dark comedy.",
-    "stakes": "The friendship itself.",
-    "humor": "Absurd mascot host.",
-    "pacing": "Rules, panic, accusation, reveal.",
+    "vibe": "Twisted psychological thriller about friends forced to lie to each other.",
+    "stakes": "Friendship, money and the truth about who you trust.",
+    "humor": "Rare, mostly dark irony and nervous jokes.",
+    "pacing": "Calm setups, sudden reveals and endless twists.",
     "themes": [
       "what friendship means",
       "lies kindly told",

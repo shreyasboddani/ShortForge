@@ -127,67 +127,67 @@
       }
     ],
     "costs_limits": [
-      "Each Geass works only under its condition, often once per person.",
-      "Geass can grow out of control.",
-      "Knightmares need energy fillers.",
-      "Contracts have a hidden price."
+      "Each Geass can be used only once on the same person.",
+      "A Geass that grows too strong may never switch off again.",
+      "Contracts with immortals always come with a hidden price.",
+      "Rebellion costs innocent lives no matter how carefully it is planned."
     ],
     "combat_logic": [
-      "Chess-like strategy beats raw force.",
-      "Terrain traps Knightmares.",
-      "Eye contact is the Geass weakness.",
-      "Air power changes the battle."
+      "A clever plan beats raw military strength.",
+      "Eye contact is the key, so block it or force it.",
+      "Elite pilots can turn a battle alone.",
+      "Information and deception win before the first shot."
     ],
     "naming_pattern": "Knightmares: '<Mythic Word> <Mark>' like 'Halcyon Mk II'. Never canon unit names.",
     "rules": [
       {
         "id": "one_geass",
-        "text": "Each user has one Geass with its own condition.",
+        "text": "Each user has one Geass with its own conditions, and no two powers work the same way.",
         "kind": "hard"
       },
       {
         "id": "contract",
-        "text": "Geass is granted only by an immortal contractor.",
+        "text": "Geass is granted only by an immortal contractor in exchange for a promise.",
         "kind": "hard"
       },
       {
         "id": "eye_contact",
-        "text": "Command-type Geass needs direct eye contact.",
+        "text": "Command-type Geass needs direct eye contact, and glasses or visors can block it.",
         "kind": "hard"
       },
       {
         "id": "numbers",
-        "text": "Conquered people are labeled numbers and lose rights.",
+        "text": "Conquered people are labeled by numbers and treated as second-class citizens.",
         "kind": "hard"
       },
       {
         "id": "knightmare",
-        "text": "Knightmares skate on wheels and fire slash harkens.",
+        "text": "Knightmares skate on wheels and fire slash harkens, and the best pilots win battles alone.",
         "kind": "hard"
       },
       {
         "id": "sakuradite",
-        "text": "Sakuradite powers machines and drives the war.",
+        "text": "A rare mineral powers machines and drives the empire's wars of conquest.",
         "kind": "hard"
       },
       {
         "id": "empire",
-        "text": "An empire rules through military might.",
+        "text": "An empire rules much of the world through military might and noble privilege.",
         "kind": "hard"
       },
       {
         "id": "masked",
-        "text": "Rebel leaders hide their identity.",
+        "text": "Rebel leaders hide their identity behind masks to protect friends and family.",
         "kind": "soft"
       },
       {
         "id": "runaway",
-        "text": "An overused Geass can stay permanently on.",
+        "text": "An overused Geass can become permanently active and impossible to switch off.",
         "kind": "hard"
       },
       {
         "id": "no_other_magic",
-        "text": "No magic besides Geass.",
+        "text": "There is no magic besides Geass and the immortal contractors.",
         "kind": "hard"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "geass_t",
         "term": "Geass",
-        "meaning": "A supernatural power.",
-        "usage": "my Geass activated",
+        "meaning": "Power granted by contract to a single user",
+        "usage": "my Geass only works once per person",
         "canon_proper_noun": true
       },
       {
         "id": "knightmare_t",
         "term": "Knightmare Frame",
-        "meaning": "Humanoid war machine.",
-        "usage": "a Knightmare cornered me",
+        "meaning": "Humanoid war machine on roller wheels",
+        "usage": "the Knightmare Frame is fully charged",
         "canon_proper_noun": true
       },
       {
         "id": "contract_t",
         "term": "contract",
-        "meaning": "Agreement for Geass.",
-        "usage": "I made a contract",
+        "meaning": "Deal with an immortal for a power",
+        "usage": "a contract always has a price",
         "canon_proper_noun": false
       },
       {
         "id": "harken",
         "term": "slash harken",
-        "meaning": "Wire anchor weapon.",
-        "usage": "slash harkens fired",
+        "meaning": "Grappling cable fired from a machine",
+        "usage": "fire the slash harken at that wall",
         "canon_proper_noun": false
       },
       {
         "id": "landspinner",
         "term": "landspinner",
-        "meaning": "Wheels on feet.",
-        "usage": "landspinners screaming",
+        "meaning": "Wheels on a machine's legs for speed",
+        "usage": "landspinners at max on the highway",
         "canon_proper_noun": false
       },
       {
         "id": "ghetto",
         "term": "ghetto",
-        "meaning": "Ruined district.",
-        "usage": "the ghetto at dawn",
+        "meaning": "Ruined area where conquered people live",
+        "usage": "the ghetto was hit again",
         "canon_proper_noun": false
       },
       {
         "id": "settlement",
         "term": "settlement",
-        "meaning": "Imperial city.",
-        "usage": "the settlement is spotless",
+        "meaning": "Clean city of the occupying empire",
+        "usage": "the settlement is having a festival",
         "canon_proper_noun": false
       },
       {
         "id": "number_t",
         "term": "Number",
-        "meaning": "Conquered citizen.",
-        "usage": "he's just a Number",
+        "meaning": "Label for conquered citizens",
+        "usage": "they call us Numbers like cattle",
         "canon_proper_noun": false
       },
       {
         "id": "energy",
         "term": "energy filler",
-        "meaning": "Battery.",
-        "usage": "energy filler's low",
+        "meaning": "Battery that powers a war machine",
+        "usage": "my energy filler's almost empty",
         "canon_proper_noun": false
       },
       {
         "id": "sakura_t",
         "term": "sakuradite",
-        "meaning": "Power mineral.",
-        "usage": "sakuradite mines",
+        "meaning": "Rare mineral powering machines",
+        "usage": "the war is all about sakuradite",
         "canon_proper_noun": false
       },
       {
         "id": "knight_t",
         "term": "knight",
-        "meaning": "Royal guard.",
-        "usage": "I'll be your knight",
+        "meaning": "Elite pilot serving the royals",
+        "usage": "he's a knight of the round table",
         "canon_proper_noun": false
       },
       {
         "id": "student_council",
         "term": "student council",
-        "meaning": "School club.",
-        "usage": "the student council party",
+        "meaning": "Club that runs school events",
+        "usage": "the student council is planning a party",
         "canon_proper_noun": false
       },
       {
         "id": "cockpit",
         "term": "cockpit",
-        "meaning": "Pilot seat.",
-        "usage": "in the cockpit",
+        "meaning": "Seat inside a war machine",
+        "usage": "eject the cockpit now",
         "canon_proper_noun": false
       },
       {
         "id": "eject",
         "term": "eject",
-        "meaning": "Escape pod.",
-        "usage": "eject",
+        "meaning": "Emergency escape from a machine",
+        "usage": "eject before it explodes",
         "canon_proper_noun": false
       },
       {
         "id": "chess",
         "term": "chess",
-        "meaning": "Strategy game.",
-        "usage": "checkmate",
+        "meaning": "Game used as a metaphor for war",
+        "usage": "this is just like chess",
         "canon_proper_noun": false
       },
       {
         "id": "area_eleven",
         "term": "Area 11",
-        "meaning": "Conquered Japan.",
-        "usage": "here in Area 11",
+        "meaning": "Name for the conquered nation",
+        "usage": "welcome to Area 11",
         "canon_proper_noun": true
       }
     ]
@@ -386,28 +386,28 @@
       {
         "id": "uniform",
         "who": "Students",
-        "description": "Black uniform.",
+        "description": "Black academy uniform with gold trim",
         "renderer_outfit": "satchel",
         "target_outfit": "gakuran"
       },
       {
         "id": "pilot",
         "who": "Pilots",
-        "description": "Pilot suit.",
+        "description": "Tight pilot suit with emblem patches",
         "renderer_outfit": "varsity",
         "target_outfit": "combat_suit"
       },
       {
         "id": "noble",
         "who": "Royals",
-        "description": "Robes.",
+        "description": "Ornate royal coat with capes and medals",
         "renderer_outfit": "scarf",
         "target_outfit": "noble_coat"
       },
       {
         "id": "rebel",
         "who": "Rebels",
-        "description": "Fatigues.",
+        "description": "Dark jumpsuit and cape with a masked leader's helmet",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       }
@@ -473,13 +473,13 @@
       "Numbers"
     ],
     "everyday_life": [
-      "Students play chess for money in clubs.",
-      "Numbers queue at checkpoints.",
-      "Knightmares patrol ghettos.",
-      "Nobles hold parties in the settlement.",
-      "Rebel radio broadcasts at night.",
-      "Kids collect scrap from ruins.",
-      "A pizza place delivers to the academy."
+      "Students attend festivals while the conquered live in ruins nearby.",
+      "The student council plans events and teases each other.",
+      "Soldiers patrol the ghetto borders with machines.",
+      "Nobles host parties in the settlement towers.",
+      "A boy plays chess against rich nobles for money.",
+      "Rebels hide in abandoned subway tunnels.",
+      "News channels praise the empire's victories every night."
     ],
     "environments": [
       {
@@ -611,10 +611,10 @@
     ]
   },
   "tone": {
-    "vibe": "Grand, ruthless chessmatch rebellion.",
-    "stakes": "A nation, a sibling.",
-    "humor": "School comedy.",
-    "pacing": "Plans, betrayals, reversals.",
+    "vibe": "Strategic rebellion drama where one student plays chess with an empire.",
+    "stakes": "A nation's freedom, a sister's safety and a friendship on opposite sides.",
+    "humor": "Student council chaos, cat chases and festival disasters.",
+    "pacing": "Plans, twists and battles that flip at the last second.",
     "themes": [
       "ends vs means",
       "masks",

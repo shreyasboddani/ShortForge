@@ -127,27 +127,27 @@
       }
     ],
     "costs_limits": [
-      "Pitch counts limit how long an arm lasts.",
-      "A new pitch takes months to control.",
-      "The yips can wreck a thrower overnight.",
-      "A wild arm walks batters and loads the bases."
+      "Pitch counts and heat wear down even the strongest arm.",
+      "One error in the field can lose a game the pitcher was winning.",
+      "A pitcher with the yips loses control of every pitch.",
+      "Only a few players make the starting lineup, and everyone else watches."
     ],
     "combat_logic": [
-      "Pitcher and catcher must trust the same plan.",
-      "Changing speeds beats pure heat.",
-      "Runners on base change every pitch call.",
-      "One error in a late inning can end the summer."
+      "A catcher's calls make an average pitcher dangerous.",
+      "Moving pitches beat sluggers who wait for fastballs.",
+      "Bunts and steals create runs when hitting fails.",
+      "Depth in the bullpen wins long tournaments."
     ],
     "naming_pattern": "A number plus a grip nickname: 'the Knuckle Vee', '<Shape> Ball'. Never a canon pitch name.",
     "rules": [
       {
         "id": "nine_innings",
-        "text": "Games are nine innings; three outs end each half.",
+        "text": "Games are nine innings, and each side gets three outs per inning to score runs.",
         "kind": "hard"
       },
       {
         "id": "strikeout",
-        "text": "Three strikes is an out; four balls is a walk.",
+        "text": "Three strikes is an out and four balls is a walk, so control matters as much as speed.",
         "kind": "hard"
       },
       {
@@ -167,7 +167,7 @@
       },
       {
         "id": "no_return",
-        "text": "A player taken out of a game cannot come back into it.",
+        "text": "A player taken out of a game cannot return, so pulling the ace is a big decision.",
         "kind": "hard"
       },
       {
@@ -607,10 +607,10 @@
     ]
   },
   "tone": {
-    "vibe": "Loud, sincere grind for the ace number.",
-    "stakes": "The third-years' last summer.",
-    "humor": "Dorm pranks, a loud rookie.",
-    "pacing": "Inning-by-inning tension.",
+    "vibe": "Grounded high school baseball about competing for the ace number on a powerhouse team.",
+    "stakes": "The ace number, the starting lineup and a trip to the national tournament.",
+    "humor": "Loud rookie energy, dorm pranks and catcher teasing.",
+    "pacing": "Long practice arcs and tournament games pitch by pitch.",
     "themes": [
       "earning the number",
       "trusting the catcher",

@@ -127,67 +127,67 @@
       }
     ],
     "costs_limits": [
-      "Spider tanks are flimsy and barely armored.",
-      "The link can overload.",
-      "Pilots aren't counted as casualties.",
-      "Supplies are scarce."
+      "Spider tanks are flimsy and barely armored against enemy fire.",
+      "The neural link can overload when pilots die while connected.",
+      "Pilots aren't counted as casualties, so no help comes.",
+      "Supplies of ammo and parts are always too few."
     ],
     "combat_logic": [
-      "Terrain helps spider tanks.",
-      "Handlers multiply squad survival.",
-      "Legion learns from the dead.",
-      "Stay mobile."
+      "Terrain and cover keep fragile spider tanks alive.",
+      "A good handler multiplies a squad's survival.",
+      "The Legion learns from every pilot it kills.",
+      "Stay mobile, because standing still means death."
     ],
     "naming_pattern": "Pilot call signs are names of mythic beasts: '<Beast>'. Never canon call signs.",
     "rules": [
       {
         "id": "drafted",
-        "text": "Members of the erased minority are drafted to pilot tanks.",
+        "text": "Members of a minority stripped of citizenship are drafted to pilot spider tanks while the capital claims the war is fought by drones.",
         "kind": "hard"
       },
       {
         "id": "link",
-        "text": "A neural link connects pilots and handlers.",
+        "text": "A neural link lets handlers in the capital hear and talk to pilots as if they were in the same room.",
         "kind": "hard"
       },
       {
         "id": "legion",
-        "text": "Legion drones fight autonomously.",
+        "text": "Enemy drones fight on their own, learn from each battle and absorb the minds of the dead.",
         "kind": "hard"
       },
       {
         "id": "wall",
-        "text": "The republic hides behind a wall.",
+        "text": "The republic hides behind a huge wall and pretends the front lines don't exist.",
         "kind": "hard"
       },
       {
         "id": "not_counted",
-        "text": "Pilots' deaths are not counted officially.",
+        "text": "Pilot deaths are not counted as human casualties in official records.",
         "kind": "hard"
       },
       {
         "id": "emblems",
-        "text": "Squads paint emblems on tanks.",
+        "text": "Squads paint personal emblems on their tanks, and pilots are known by their call signs.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "No magic; tech and grit.",
+        "text": "There is no magic; only technology, grit and one strange gift to hear the dead.",
         "kind": "hard"
       },
       {
         "id": "five_years",
-        "text": "Pilots serve for years, few survive.",
+        "text": "Pilots must serve for years, and almost none survive their full term.",
         "kind": "hard"
       },
       {
         "id": "memory",
-        "text": "Squads carve fallen names on metal.",
+        "text": "Squads carve the names of fallen pilots onto scraps of metal to remember them.",
         "kind": "soft"
       },
       {
         "id": "handler_rule",
-        "text": "Handlers are citizens of the capital.",
+        "text": "Handlers are citizens of the capital and usually never see their pilots' faces.",
         "kind": "hard"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "juggernaut",
         "term": "spider tank",
-        "meaning": "Four-legged tank.",
-        "usage": "my spider tank's legs",
+        "meaning": "Fragile four-legged tank the pilots ride",
+        "usage": "my spider tank's legs are shaking",
         "canon_proper_noun": false
       },
       {
         "id": "legion_t",
         "term": "Legion",
-        "meaning": "Enemy drones.",
-        "usage": "the Legion is coming",
+        "meaning": "Self-learning enemy drone army",
+        "usage": "the Legion is massing at the river",
         "canon_proper_noun": false
       },
       {
         "id": "handler_t",
         "term": "handler",
-        "meaning": "Remote commander.",
-        "usage": "our new handler",
+        "meaning": "Commander linked from the capital",
+        "usage": "our new handler actually talks to us",
         "canon_proper_noun": false
       },
       {
         "id": "para_raid",
         "term": "neural link",
-        "meaning": "Mind-to-mind radio.",
-        "usage": "the link went quiet",
+        "meaning": "Neural link between handler and pilots",
+        "usage": "the link went quiet after the blast",
         "canon_proper_noun": false
       },
       {
         "id": "eighty_six_t",
         "term": "Eighty-Six",
-        "meaning": "Erased minority.",
-        "usage": "they call us Eighty-Six",
+        "meaning": "The erased minority sent to fight",
+        "usage": "they call us Eighty-Six on purpose",
         "canon_proper_noun": true
       },
       {
         "id": "sector",
         "term": "sector",
-        "meaning": "Front zone.",
-        "usage": "the sector's quiet",
+        "meaning": "Front-line zone a squad defends",
+        "usage": "the eastern sector is too quiet",
         "canon_proper_noun": false
       },
       {
         "id": "call_sign",
         "term": "call sign",
-        "meaning": "Code name.",
-        "usage": "my call sign",
+        "meaning": "Code name a pilot uses on the link",
+        "usage": "my call sign is all they know",
         "canon_proper_noun": false
       },
       {
         "id": "wall_t",
         "term": "the wall",
-        "meaning": "Republic's barrier.",
-        "usage": "beyond the wall",
+        "meaning": "Barrier hiding the capital from the war",
+        "usage": "nobody beyond the wall cares",
         "canon_proper_noun": false
       },
       {
         "id": "emblem",
         "term": "emblem",
-        "meaning": "Squad mark.",
-        "usage": "our emblem",
+        "meaning": "Squad symbol painted on a tank",
+        "usage": "we painted our emblem on every tank",
         "canon_proper_noun": false
       },
       {
         "id": "recon",
         "term": "recon",
-        "meaning": "Scouting.",
-        "usage": "recon at dawn",
+        "meaning": "Scouting mission before an attack",
+        "usage": "recon at dawn, move quietly",
         "canon_proper_noun": false
       },
       {
         "id": "shepherd",
         "term": "shepherd",
-        "meaning": "Legion leader unit.",
-        "usage": "a shepherd is commanding",
+        "meaning": "Enemy drone leading others with a mind",
+        "usage": "a shepherd is commanding them",
         "canon_proper_noun": false
       },
       {
         "id": "barracks",
         "term": "barracks",
-        "meaning": "Squad home.",
-        "usage": "our barracks",
+        "meaning": "Shabby base where the squad lives",
+        "usage": "back to the barracks for dinner",
         "canon_proper_noun": false
       },
       {
         "id": "capital",
         "term": "capital",
-        "meaning": "Republic city.",
-        "usage": "the capital never sees war",
+        "meaning": "Safe city that pretends there's no war",
+        "usage": "the capital is having a festival",
         "canon_proper_noun": false
       },
       {
         "id": "stripes",
         "term": "rank",
-        "meaning": "Pilot rank.",
-        "usage": "my rank",
+        "meaning": "Pilot rank in the squad",
+        "usage": "my rank doesn't matter out here",
         "canon_proper_noun": false
       },
       {
         "id": "field",
         "term": "battlefield",
-        "meaning": "Combat area.",
-        "usage": "the battlefield",
+        "meaning": "Flower-covered battlefield on the front",
+        "usage": "the battlefield bloomed again",
         "canon_proper_noun": false
       },
       {
         "id": "special_recon",
         "term": "special recon",
-        "meaning": "Suicide mission.",
-        "usage": "special recon orders",
+        "meaning": "Mission meant to never return",
+        "usage": "special recon orders came in",
         "canon_proper_noun": false
       }
     ]
@@ -386,28 +386,28 @@
       {
         "id": "pilot_w",
         "who": "Pilots",
-        "description": "Field jacket.",
+        "description": "Worn field jacket, scarf and cargo pants",
         "renderer_outfit": "scarf",
         "target_outfit": "combat_suit"
       },
       {
         "id": "handler_w",
         "who": "Handlers",
-        "description": "Republic uniform.",
+        "description": "Crisp republic military uniform with medals",
         "renderer_outfit": "satchel",
         "target_outfit": "noble_coat"
       },
       {
         "id": "casual",
         "who": "Off-duty",
-        "description": "T-shirt.",
+        "description": "T-shirt and work pants in the barracks",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
         "id": "citizen",
         "who": "Citizens",
-        "description": "Formal clothes.",
+        "description": "Formal clothes for capital festivals",
         "renderer_outfit": "varsity",
         "target_outfit": ""
       }
@@ -471,13 +471,13 @@
       "pilots"
     ],
     "everyday_life": [
-      "Capital citizens dance at a festival.",
-      "Pilots cook in barracks.",
-      "A kid plays guitar in a hangar.",
-      "Handlers sip coffee before missions.",
-      "Pilots paint emblems.",
-      "Fields bloom in summer.",
-      "A pilot carves names into metal."
+      "Capital citizens dance at a summer festival while pilots fight.",
+      "Pilots cook stew in the barracks after a long patrol.",
+      "A kid plays guitar in the hangar between missions.",
+      "Handlers sip coffee before switching on their headsets.",
+      "Pilots paint fresh emblems on repaired tanks.",
+      "Wildflowers bloom over abandoned battlefields every summer.",
+      "A pilot carves a fallen friend's name into a metal plate."
     ],
     "environments": [
       {
@@ -609,10 +609,10 @@
     ]
   },
   "tone": {
-    "vibe": "Somber, beautiful war drama.",
-    "stakes": "Squad survival and dignity.",
-    "humor": "Small barracks moments.",
-    "pacing": "Quiet, battle, grief.",
+    "vibe": "Somber, beautiful war drama about people treated as less than human.",
+    "stakes": "The squad's survival, dignity and being remembered.",
+    "humor": "Small barracks moments, teasing and shared meals.",
+    "pacing": "Quiet days, sudden battles and grief that lingers.",
     "themes": [
       "dignity",
       "memory",

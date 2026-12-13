@@ -127,67 +127,67 @@
       }
     ],
     "costs_limits": [
-      "Spiral power fades without will.",
-      "Gunmen need pilots with guts.",
-      "Combining needs trust.",
-      "Overuse may cause harm."
+      "Spiral power fades the moment a pilot loses the will to keep going.",
+      "A Gunman with a scared pilot barely moves no matter how big it is.",
+      "Combining fails if the two pilots don't trust each other completely.",
+      "Pushing spiral power too far can wreck the mech and exhaust the pilot."
     ],
     "combat_logic": [
-      "Guts make machines stronger.",
-      "Drill through obstacles.",
-      "Combine to beat bigger foes.",
-      "Never give up."
+      "Guts and belief make a machine stronger than its size suggests.",
+      "Drill straight through the obstacle instead of going around it.",
+      "Combine with an ally to take down an enemy too big for one machine.",
+      "A pilot who never gives up beats a stronger pilot who hesitates."
     ],
     "naming_pattern": "Gunmen named with bold words: '<Element> <Animal> King'. Never canon names.",
     "rules": [
       {
         "id": "spiral",
-        "text": "Spiral energy comes from will.",
+        "text": "Spiral energy comes from a living being's will to grow and fight; the more someone believes, the stronger it gets.",
         "kind": "hard"
       },
       {
         "id": "gunmen",
-        "text": "Gunmen are mechs powered by spiral energy.",
+        "text": "Gunmen are mechs powered by spiral energy, and a pilot with no fighting spirit can barely make one move.",
         "kind": "hard"
       },
       {
         "id": "underground",
-        "text": "Humans lived underground in villages.",
+        "text": "Humans were forced to live in underground villages, digging new rooms and fearing the surface.",
         "kind": "hard"
       },
       {
         "id": "surface",
-        "text": "Beastmen rule the surface.",
+        "text": "Beastmen rule the surface and hunt any human who climbs out of the ground.",
         "kind": "hard"
       },
       {
         "id": "combine",
-        "text": "Gunmen can combine.",
+        "text": "Gunmen can combine into bigger machines, but both pilots must trust each other for it to work.",
         "kind": "hard"
       },
       {
         "id": "drill_key",
-        "text": "Core drills activate machines.",
+        "text": "Small core drills act as keys that activate the strongest Gunmen.",
         "kind": "hard"
       },
       {
         "id": "guts",
-        "text": "Courage increases power.",
+        "text": "Courage and shouting your resolve increase spiral power in battle.",
         "kind": "hard"
       },
       {
         "id": "no_other_magic",
-        "text": "No other magic.",
+        "text": "There is no other magic; everything runs on spiral energy and machines.",
         "kind": "hard"
       },
       {
         "id": "bigger",
-        "text": "Battles escalate in size.",
+        "text": "Battles grow bigger and bigger, from tunnels to deserts to the stars.",
         "kind": "soft"
       },
       {
         "id": "heads",
-        "text": "Gunmen have faces on their bodies.",
+        "text": "Gunmen have faces built into their bodies, and enemies recognize them by those faces.",
         "kind": "hard"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "spiral_t",
         "term": "spiral power",
-        "meaning": "Energy.",
-        "usage": "spiral power surging",
+        "meaning": "Energy that grows from fighting spirit and will",
+        "usage": "my spiral power won't give up",
         "canon_proper_noun": false
       },
       {
         "id": "gunman_t",
         "term": "Gunman",
-        "meaning": "Mech.",
-        "usage": "my Gunman",
+        "meaning": "Mech powered by spiral energy, with a face",
+        "usage": "I'm stealing that Gunman",
         "canon_proper_noun": false
       },
       {
         "id": "core_drill",
         "term": "core drill",
-        "meaning": "Key.",
-        "usage": "the core drill glowed",
+        "meaning": "Small drill used as a key to start mechs",
+        "usage": "the core drill glowed in my hand",
         "canon_proper_noun": false
       },
       {
         "id": "beastman_t",
         "term": "Beastman",
-        "meaning": "Enemy race.",
-        "usage": "a Beastman raid",
+        "meaning": "Half-animal soldier who rules the surface",
+        "usage": "a Beastman raid party is coming",
         "canon_proper_noun": false
       },
       {
         "id": "village",
         "term": "underground village",
-        "meaning": "Home.",
-        "usage": "our village",
+        "meaning": "Underground village where humans hid",
+        "usage": "the village has never seen the sky",
         "canon_proper_noun": false
       },
       {
         "id": "surface_t",
         "term": "surface",
-        "meaning": "Above ground.",
-        "usage": "the surface",
+        "meaning": "The world above ground that humans fear",
+        "usage": "we're going to the surface today",
         "canon_proper_noun": false
       },
       {
         "id": "combine_t",
         "term": "combine",
-        "meaning": "Merge.",
-        "usage": "combine now",
+        "meaning": "Two Gunmen merging into one bigger mech",
+        "usage": "combine now, bro, trust me",
         "canon_proper_noun": false
       },
       {
         "id": "brigade_t",
         "term": "brigade",
-        "meaning": "Rebel group.",
-        "usage": "our brigade",
+        "meaning": "Rebel band of pilots fighting Beastmen",
+        "usage": "our brigade just doubled in size",
         "canon_proper_noun": false
       },
       {
         "id": "guts_t",
         "term": "guts",
-        "meaning": "Courage.",
-        "usage": "show some guts",
+        "meaning": "Courage that makes spiral power stronger",
+        "usage": "show some guts and kick reason",
         "canon_proper_noun": false
       },
       {
         "id": "digger_t",
         "term": "digger",
-        "meaning": "Tunneler.",
-        "usage": "a digger",
+        "meaning": "Villager who digs new tunnels all day",
+        "usage": "he's the best digger in the village",
         "canon_proper_noun": false
       },
       {
         "id": "fortress_t",
         "term": "fortress",
-        "meaning": "Giant mech.",
-        "usage": "a fortress",
+        "meaning": "Giant walking fortress full of Gunmen",
+        "usage": "a fortress is marching on us",
         "canon_proper_noun": false
       },
       {
         "id": "pig_mole",
         "term": "pig-mole",
-        "meaning": "Livestock.",
-        "usage": "pig-mole steak",
+        "meaning": "Underground livestock humans eat",
+        "usage": "pig-mole steak for dinner again",
         "canon_proper_noun": false
       },
       {
         "id": "earthquake",
         "term": "quake",
-        "meaning": "Tremor.",
-        "usage": "a quake",
+        "meaning": "Tremor that shakes the underground villages",
+        "usage": "another quake cracked the ceiling",
         "canon_proper_noun": false
       },
       {
         "id": "sunglasses",
         "term": "shades",
-        "meaning": "Sunglasses.",
-        "usage": "cool shades",
+        "meaning": "Pointy shades the cool leader wears",
+        "usage": "he threw his shades into the sky",
         "canon_proper_noun": false
       },
       {
         "id": "sky",
         "term": "sky",
-        "meaning": "The unseen above.",
-        "usage": "the sky",
+        "meaning": "The open sky villagers never saw",
+        "usage": "I want to see the sky with my own eyes",
         "canon_proper_noun": false
       },
       {
         "id": "drill_t",
         "term": "drill",
-        "meaning": "Weapon.",
-        "usage": "my drill",
+        "meaning": "Spiral weapon that pierces anything",
+        "usage": "my drill is the drill that pierces",
         "canon_proper_noun": false
       }
     ]
@@ -385,28 +385,28 @@
       {
         "id": "village",
         "who": "Villagers",
-        "description": "Rough clothes.",
+        "description": "Rough patched clothes and goggles for digging",
         "renderer_outfit": "overalls",
         "target_outfit": ""
       },
       {
         "id": "cape",
         "who": "Leaders",
-        "description": "Cape and shades.",
+        "description": "Long cape with flame designs and pointed shades",
         "renderer_outfit": "scarf",
         "target_outfit": "robe_cape"
       },
       {
         "id": "pilot",
         "who": "Pilots",
-        "description": "Jacket.",
+        "description": "Light jacket and pilot pants with a drill necklace",
         "renderer_outfit": "varsity",
         "target_outfit": ""
       },
       {
         "id": "sniper",
         "who": "Snipers",
-        "description": "Light gear.",
+        "description": "Light gear with a scarf and long rifle strap",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       }
@@ -472,13 +472,13 @@
       "pilots"
     ],
     "everyday_life": [
-      "Villagers dig tunnels.",
-      "Kids watch pig-moles.",
-      "Elders forbid surface talk.",
-      "A girl hunts lizards.",
-      "Villagers dream of sky.",
-      "Quakes shake.",
-      "Diggers race."
+      "Villagers dig new tunnels every morning and share pig-mole stew at night.",
+      "Kids gather around a broken ceiling crack to feel a breeze from above.",
+      "Elders forbid any talk of the surface and punish curious kids.",
+      "A girl with a rifle hunts giant lizards in the canyons for food.",
+      "Quakes shake the tunnels and everyone runs to brace the ceilings.",
+      "Diggers race each other to finish new rooms first.",
+      "The brigade sings around a campfire after a win."
     ],
     "environments": [
       {
@@ -610,10 +610,10 @@
     ]
   },
   "tone": {
-    "vibe": "Over-the-top hype.",
-    "stakes": "Freedom.",
-    "humor": "Brash.",
-    "pacing": "Escalating.",
+    "vibe": "Over-the-top hype where belief makes giant machines grow even bigger.",
+    "stakes": "Freedom for humanity and the bond between brothers in arms.",
+    "humor": "Brash shouting, goofy bravado and big-brother speeches.",
+    "pacing": "Escalating fights that keep getting bigger until the final explosion.",
     "themes": [
       "believe in yourself",
       "evolution",

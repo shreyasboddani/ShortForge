@@ -127,67 +127,67 @@
       }
     ],
     "costs_limits": [
-      "Hacked cyberbrains can lose memories.",
-      "Prosthetics need maintenance.",
-      "Optical camo fails in water.",
-      "A lost ghost means a lost self."
+      "A hacked cyberbrain can lose or gain memories without knowing it.",
+      "Prosthetic bodies need constant maintenance and expensive parts.",
+      "Optical camouflage fails in rain, water or heavy movement.",
+      "Losing the ghost means losing the self, even if the body survives."
     ],
     "combat_logic": [
-      "Barrier mazes protect brains.",
-      "Hack before you shoot.",
-      "Water ruins camo.",
-      "Old-fashioned tools resist hacking."
+      "Barrier mazes protect brains, so hackers need time to break through.",
+      "Hack the enemy's eyes before you shoot at them.",
+      "Water and rain reveal camouflaged attackers.",
+      "Old-fashioned tools and unaugmented people resist hacking."
     ],
     "naming_pattern": "Operations named with letters and numbers: 'Case <letter>-<two digits>'. Never canon case names.",
     "rules": [
       {
         "id": "cyberbrain",
-        "text": "Cyberbrains connect to networks.",
+        "text": "Most people have cyberbrains that connect to the net, letting them search, message and download memories.",
         "kind": "hard"
       },
       {
         "id": "ghost",
-        "text": "A ghost is the irreplaceable self.",
+        "text": "A ghost is the irreplaceable self; bodies can be swapped but the ghost cannot be copied.",
         "kind": "hard"
       },
       {
         "id": "hackable",
-        "text": "Cyberbrains can be hacked.",
+        "text": "Cyberbrains can be hacked to change memories, see through eyes or take over bodies.",
         "kind": "hard"
       },
       {
         "id": "camo",
-        "text": "Optical camo makes users nearly invisible.",
+        "text": "Optical camouflage makes users nearly invisible but fails in rain, water or heavy movement.",
         "kind": "hard"
       },
       {
         "id": "prosthetic",
-        "text": "Prosthetic bodies can be swapped.",
+        "text": "Prosthetic bodies can be swapped, upgraded or repaired like machines.",
         "kind": "hard"
       },
       {
         "id": "barrier",
-        "text": "Barrier mazes protect against hacking.",
+        "text": "Barrier mazes protect cyberbrains from hacks, and elite hackers must break through them.",
         "kind": "hard"
       },
       {
         "id": "section",
-        "text": "A special police section handles cyber crime.",
+        "text": "A special police section handles cyber crime and terror, operating outside normal rules.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "No magic.",
+        "text": "There is no magic; everything is technology, networks and human choice.",
         "kind": "hard"
       },
       {
         "id": "tanks",
-        "text": "AI tanks may develop personalities.",
+        "text": "AI tanks may slowly develop personalities, which worries their makers.",
         "kind": "soft"
       },
       {
         "id": "jacks",
-        "text": "Neck jacks allow direct connection.",
+        "text": "Neck jacks allow direct cable connection for fast, secure data transfer.",
         "kind": "hard"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "ghost_t",
         "term": "ghost",
-        "meaning": "The self.",
-        "usage": "my ghost whispers",
+        "meaning": "The irreplaceable self or soul in a body",
+        "usage": "my ghost whispers this is wrong",
         "canon_proper_noun": false
       },
       {
         "id": "shell",
         "term": "shell",
-        "meaning": "The body.",
-        "usage": "a new shell",
+        "meaning": "A body, especially a prosthetic one",
+        "usage": "she swapped her shell last year",
         "canon_proper_noun": false
       },
       {
         "id": "cyberbrain_t",
         "term": "cyberbrain",
-        "meaning": "Digital brain.",
-        "usage": "my cyberbrain",
+        "meaning": "Digital brain connected to the net",
+        "usage": "my cyberbrain got a virus warning",
         "canon_proper_noun": false
       },
       {
         "id": "ghost_hack",
         "term": "ghost hack",
-        "meaning": "Mind hack.",
-        "usage": "a ghost hack",
+        "meaning": "Hacking someone's mind or memories",
+        "usage": "he's been ghost hacked for weeks",
         "canon_proper_noun": false
       },
       {
         "id": "thermoptic_t",
         "term": "thermoptic camouflage",
-        "meaning": "Invisibility.",
-        "usage": "thermoptic on",
+        "meaning": "Camouflage that bends light to hide",
+        "usage": "thermoptic on, moving in",
         "canon_proper_noun": false
       },
       {
         "id": "jack",
         "term": "neck jack",
-        "meaning": "Port.",
-        "usage": "plug into my neck jack",
+        "meaning": "Port in the neck for cable connection",
+        "usage": "plug into my neck jack directly",
         "canon_proper_noun": false
       },
       {
         "id": "barrier_t",
         "term": "barrier maze",
-        "meaning": "Defense.",
-        "usage": "his barrier maze",
+        "meaning": "Defense maze guarding a cyberbrain",
+        "usage": "his barrier maze is military grade",
         "canon_proper_noun": false
       },
       {
         "id": "net",
         "term": "the net",
-        "meaning": "Network.",
-        "usage": "diving the net",
+        "meaning": "Worldwide network everyone connects to",
+        "usage": "diving into the net to trace him",
         "canon_proper_noun": false
       },
       {
         "id": "section_t",
         "term": "section",
-        "meaning": "Police unit.",
-        "usage": "the section's on it",
+        "meaning": "Special police unit for cyber crime",
+        "usage": "the section's taking the case",
         "canon_proper_noun": false
       },
       {
         "id": "prosthetic_t",
         "term": "prosthetic",
-        "meaning": "Artificial body.",
-        "usage": "full prosthetic",
+        "meaning": "Artificial body or body part",
+        "usage": "full prosthetic since childhood",
         "canon_proper_noun": false
       },
       {
         "id": "tachikoma",
         "term": "think tank",
-        "meaning": "AI tank.",
-        "usage": "the think tank giggled",
+        "meaning": "Small AI spider tank that chats",
+        "usage": "the think tank giggled at me",
         "canon_proper_noun": false
       },
       {
         "id": "memory",
         "term": "memory",
-        "meaning": "Data.",
-        "usage": "my memory got edited",
+        "meaning": "Data stored in a cyberbrain",
+        "usage": "my memory got edited, I'm sure",
         "canon_proper_noun": false
       },
       {
         "id": "standalone",
         "term": "stand alone complex",
-        "meaning": "Copycat phenomenon.",
-        "usage": "a stand alone complex",
+        "meaning": "Copycats acting without a real leader",
+        "usage": "this is a stand alone complex",
         "canon_proper_noun": false
       },
       {
         "id": "cyborg",
         "term": "cyborg",
-        "meaning": "Augmented human.",
-        "usage": "a full cyborg",
+        "meaning": "Person with heavy machine augments",
+        "usage": "a full cyborg with combat arms",
         "canon_proper_noun": false
       },
       {
         "id": "virus",
         "term": "virus",
-        "meaning": "Attack code.",
-        "usage": "a virus",
+        "meaning": "Attack code that spreads through brains",
+        "usage": "the virus jumps through the net",
         "canon_proper_noun": false
       },
       {
         "id": "external",
         "term": "external memory",
-        "meaning": "Storage.",
-        "usage": "external memory",
+        "meaning": "Offline memory storage nobody can hack",
+        "usage": "back it up on external memory",
         "canon_proper_noun": false
       }
     ]
@@ -385,28 +385,28 @@
       {
         "id": "agent_w",
         "who": "Agents",
-        "description": "Jacket, boots.",
+        "description": "Leather jacket, tactical pants and boots for fieldwork",
         "renderer_outfit": "scarf",
         "target_outfit": "combat_suit"
       },
       {
         "id": "suit",
         "who": "Officials",
-        "description": "Suit.",
+        "description": "Dark suit with a tie and earpiece",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
         "id": "street",
         "who": "Citizens",
-        "description": "Coats.",
+        "description": "Long coats and hoods against constant rain",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
         "id": "tactical",
         "who": "Squads",
-        "description": "Tactical gear.",
+        "description": "Body armor and helmet for raids",
         "renderer_outfit": "varsity",
         "target_outfit": "armor_light"
       }
@@ -473,13 +473,13 @@
       "citizens"
     ],
     "everyday_life": [
-      "Commuters download news to cyberbrains.",
-      "Fishermen with robot arms on canals.",
-      "Kids play with AI tanks.",
-      "Shops advertise new eyes.",
-      "A grandma refuses implants.",
-      "Rain on the canals.",
-      "A noodle bar under the bridge."
+      "Commuters download the morning news straight into their cyberbrains.",
+      "Fishermen with robot arms work the canals at dawn.",
+      "Kids play tag with friendly AI tanks in the park.",
+      "Shops advertise new eyes, new arms and memory upgrades.",
+      "A grandma refuses all implants and still reads paper books.",
+      "Rain drums on canals under a dense neon skyline.",
+      "A noodle bar under the bridge serves agents after shifts."
     ],
     "environments": [
       {
@@ -611,10 +611,10 @@
     ]
   },
   "tone": {
-    "vibe": "Cool, philosophical cyber-cop thriller.",
-    "stakes": "Identity and a case.",
-    "humor": "AI tanks' banter.",
-    "pacing": "Investigation then strike.",
+    "vibe": "Cool, philosophical cyber-cop thriller about what makes us human.",
+    "stakes": "A dangerous case and the question of who you really are.",
+    "humor": "Dry agent banter and the AI tanks' cheerful chatter.",
+    "pacing": "Slow investigation, sudden strike, and quiet thoughts afterward.",
     "themes": [
       "what makes us human",
       "memory",

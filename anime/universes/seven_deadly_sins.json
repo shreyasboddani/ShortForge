@@ -154,52 +154,52 @@
     "rules": [
       {
         "id": "one_magic",
-        "text": "Each person has one innate magic type.",
+        "text": "Each person is born with one innate magic type, and it shapes how they fight and live.",
         "kind": "hard"
       },
       {
         "id": "power_level",
-        "text": "Power level sums magic, strength and spirit; it can be read by special tools.",
+        "text": "Power level sums magic, strength and spirit, and special devices can read it from a distance.",
         "kind": "hard"
       },
       {
         "id": "clans",
-        "text": "Humans, giants, fairies, goddesses and demons are separate clans with their own gifts.",
+        "text": "Humans, giants, fairies, goddesses and demons are separate clans with their own magic and history.",
         "kind": "hard"
       },
       {
         "id": "sacred",
-        "text": "Sacred treasures bond to one owner.",
+        "text": "Sacred treasures bond to one owner and grow stronger in that owner's hands.",
         "kind": "hard"
       },
       {
         "id": "holy_knights",
-        "text": "Holy Knights serve the kingdom and outrank common soldiers.",
+        "text": "Holy Knights serve the kingdom and outrank common soldiers, but some abuse that power.",
         "kind": "hard"
       },
       {
         "id": "demon_seal",
-        "text": "The demon clan was sealed away long ago.",
+        "text": "The demon clan was sealed away long ago, and breaking the seal brings war.",
         "kind": "hard"
       },
       {
         "id": "fairy_forest",
-        "text": "The fairy king's forest guards a magical spring.",
+        "text": "The fairy king's forest guards a magical spring and punishes intruders.",
         "kind": "hard"
       },
       {
         "id": "no_raise",
-        "text": "Ordinary magic cannot raise the dead.",
+        "text": "Ordinary magic cannot raise the dead, and anyone who tries pays a terrible price.",
         "kind": "hard"
       },
       {
         "id": "taverns",
-        "text": "Taverns are where adventurers trade news.",
+        "text": "Taverns are where adventurers trade news, rumors and bounties.",
         "kind": "soft"
       },
       {
         "id": "knight_oath",
-        "text": "Knights swear oaths to their king that bind their honor.",
+        "text": "Knights swear oaths to their king that bind them for life.",
         "kind": "hard"
       }
     ],
@@ -207,113 +207,113 @@
       {
         "id": "holy_knight_t",
         "term": "Holy Knight",
-        "meaning": "A magical royal knight.",
-        "usage": "I wanted to be a Holy Knight",
+        "meaning": "Elite knight of the kingdom with strong magic",
+        "usage": "a Holy Knight is coming to the village",
         "canon_proper_noun": false
       },
       {
         "id": "power_level_t",
         "term": "power level",
-        "meaning": "A number measuring strength.",
-        "usage": "my power level is a joke",
+        "meaning": "Number showing someone's total strength",
+        "usage": "his power level is over three thousand",
         "canon_proper_noun": false
       },
       {
         "id": "sacred_t",
         "term": "sacred treasure",
-        "meaning": "A bonded magic weapon.",
-        "usage": "my sacred treasure answered",
+        "meaning": "Legendary weapon bonded to one owner",
+        "usage": "that's my sacred treasure, give it back",
         "canon_proper_noun": false
       },
       {
         "id": "clan",
         "term": "clan",
-        "meaning": "A race of beings.",
-        "usage": "the giant clan",
+        "meaning": "Race of beings with shared magic",
+        "usage": "the giant clan never forgets a debt",
         "canon_proper_noun": false
       },
       {
         "id": "tavern",
         "term": "tavern",
-        "meaning": "Inn and bar.",
-        "usage": "meet me at the tavern",
+        "meaning": "Inn where adventurers drink and trade news",
+        "usage": "let's open the tavern tonight",
         "canon_proper_noun": false
       },
       {
         "id": "fairy",
         "term": "fairy",
-        "meaning": "Forest-born being.",
-        "usage": "a fairy saved me",
+        "meaning": "Small winged being of the forest",
+        "usage": "a fairy is watching from the trees",
         "canon_proper_noun": false
       },
       {
         "id": "giant",
         "term": "giant",
-        "meaning": "Huge earth clan.",
-        "usage": "the giant sat on our roof",
+        "meaning": "Huge warrior of the earth clan",
+        "usage": "a giant crossed the river this morning",
         "canon_proper_noun": false
       },
       {
         "id": "goddess",
         "term": "goddess",
-        "meaning": "Light clan.",
-        "usage": "goddess wings",
+        "meaning": "Light-wielding being from the heavens",
+        "usage": "the goddess clan blessed this knight",
         "canon_proper_noun": false
       },
       {
         "id": "demon",
         "term": "demon",
-        "meaning": "Dark clan.",
-        "usage": "a demon broke the seal",
+        "meaning": "Dark-magic being from the sealed clan",
+        "usage": "a demon broke free of the seal",
         "canon_proper_noun": false
       },
       {
         "id": "seal",
         "term": "seal",
-        "meaning": "Magic lock.",
-        "usage": "the seal cracked",
+        "meaning": "Magic barrier holding back the demons",
+        "usage": "the seal is cracking",
         "canon_proper_noun": false
       },
       {
         "id": "knight_oath_t",
         "term": "knight's oath",
-        "meaning": "Vow to serve.",
-        "usage": "I broke my knight's oath",
+        "meaning": "Lifelong promise a knight makes",
+        "usage": "I swore a knight's oath to the king",
         "canon_proper_noun": false
       },
       {
         "id": "apprentice_t",
         "term": "apprentice",
-        "meaning": "Trainee knight.",
-        "usage": "just an apprentice",
+        "meaning": "Young knight in training",
+        "usage": "an apprentice can't challenge a Holy Knight",
         "canon_proper_noun": false
       },
       {
         "id": "scouter",
         "term": "power reader",
-        "meaning": "Device to read power levels.",
-        "usage": "the reader showed fifty",
+        "meaning": "Device that reads power level",
+        "usage": "the power reader just broke",
         "canon_proper_noun": false
       },
       {
         "id": "spring",
         "term": "fountain of youth",
-        "meaning": "Fairy spring.",
-        "usage": "the fountain of youth",
+        "meaning": "Magic spring granting long life",
+        "usage": "the fountain of youth is in that forest",
         "canon_proper_noun": false
       },
       {
         "id": "britannia",
         "term": "Britannia",
-        "meaning": "The kingdom continent.",
-        "usage": "all of Britannia",
+        "meaning": "The land where the kingdoms lie",
+        "usage": "all of Britannia is at war",
         "canon_proper_noun": true
       },
       {
         "id": "liones",
         "term": "Liones",
-        "meaning": "The main kingdom.",
-        "usage": "the castle of Liones",
+        "meaning": "Kingdom where the story centers",
+        "usage": "the capital of Liones is under siege",
         "canon_proper_noun": true
       }
     ]
@@ -399,28 +399,28 @@
       {
         "id": "knight",
         "who": "Holy Knights",
-        "description": "Plate armor and cape.",
+        "description": "Shining plate armor with a royal crest",
         "renderer_outfit": "scarf",
         "target_outfit": "armor_light"
       },
       {
         "id": "tavern",
         "who": "Tavern staff",
-        "description": "Vest, apron.",
+        "description": "Simple apron and rolled sleeves over a vest",
         "renderer_outfit": "overalls",
         "target_outfit": ""
       },
       {
         "id": "villager",
         "who": "Villagers",
-        "description": "Linen tunics.",
+        "description": "Linen shirts, vests and leather boots",
         "renderer_outfit": "striped",
         "target_outfit": ""
       },
       {
         "id": "noble",
         "who": "Royalty",
-        "description": "Fine robes.",
+        "description": "Long gown or coat with crown jewels",
         "renderer_outfit": "varsity",
         "target_outfit": "noble_coat"
       }
@@ -493,13 +493,13 @@
       "commoners"
     ],
     "everyday_life": [
-      "A farmer's giant neighbor lifts his barn roof for repairs.",
-      "Kids race fairy lights in the meadow.",
-      "A tavern rolls through town on a giant pig.",
-      "A miller uses wind magic for flour.",
-      "Knights parade through the market.",
-      "A healer lights candles with holy light.",
-      "A shepherd uses earth magic to make fences."
+      "A traveling tavern rolls into town on the back of a giant pig.",
+      "Villagers gossip about wanted posters of outlaw knights.",
+      "Fairies tend glowing flowers in the forest at dawn.",
+      "Apprentice knights train with wooden swords in the castle yard.",
+      "A princess sneaks out of the castle disguised as a commoner.",
+      "Giants trade stone carvings for food at the market.",
+      "A festival crowns the strongest fighter in the village."
     ],
     "environments": [
       {

@@ -128,16 +128,16 @@
       }
     ],
     "costs_limits": [
-      "Making weight drains strength.",
-      "Every knockdown builds lasting damage.",
-      "Power punches leave openings.",
-      "A boxer has three rounds of gas, not twelve, without roadwork."
+      "Accumulated punches cause lasting brain damage over a career.",
+      "Cutting weight before a fight drains strength and stamina.",
+      "Losing a ranked bout can drop a boxer down the ladder for years.",
+      "An injured hand or eye can end a career overnight."
     ],
     "combat_logic": [
-      "The jab sets up everything.",
-      "Body shots pay off in late rounds.",
-      "Corners plan between rounds.",
-      "Footwork decides distance; distance decides who wins."
+      "Footwork controls distance, and distance decides who lands first.",
+      "Body shots slow an opponent down for the late rounds.",
+      "Counter-punchers punish fighters who rush in carelessly.",
+      "Heart keeps a boxer standing when skill runs out."
     ],
     "naming_pattern": "Plain boxing names or a nickname from the boxer's job: '<Trade> Hook', 'the Ferry Uppercut'. No canon special punches.",
     "rules": [
@@ -158,37 +158,37 @@
       },
       {
         "id": "no_below",
-        "text": "Punches below the belt or to the back are fouls.",
+        "text": "Punches below the belt or to the back of the head are fouls that cost points or disqualification.",
         "kind": "hard"
       },
       {
         "id": "gloves_only",
-        "text": "Only closed-glove punches count; no kicks or grapples.",
+        "text": "Only closed-glove punches count; no kicks, elbows, headbutts or grappling.",
         "kind": "hard"
       },
       {
         "id": "license",
-        "text": "Only licensed pros fight ranked bouts.",
+        "text": "Only licensed pros fight ranked bouts, and getting a license means passing a test fight.",
         "kind": "hard"
       },
       {
         "id": "judges",
-        "text": "Judges score every round if nobody is knocked out.",
+        "text": "Judges score every round if nobody is knocked out, so even losing fighters can steal rounds.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "No superpowers; every punch is physical.",
+        "text": "There are no superpowers; every punch is physical, trained and paid for in sweat.",
         "kind": "hard"
       },
       {
         "id": "corner",
-        "text": "A trainer can throw in the towel to stop the fight.",
+        "text": "A trainer can throw in the towel to stop a fight and protect a boxer from serious harm.",
         "kind": "hard"
       },
       {
         "id": "gym_family",
-        "text": "A gym is a rowdy family that shows up to every fight.",
+        "text": "A gym is a rowdy family that shows up to every fight and teases each other mercilessly.",
         "kind": "soft"
       }
     ],
@@ -470,13 +470,13 @@
       "C-class"
     ],
     "everyday_life": [
-      "A fisherman's son loads boats before dawn.",
-      "Old men bet snacks on fights in the barbershop.",
-      "A gym's windows steam up every evening.",
-      "Kids shadowbox under the bridge.",
-      "A trainer shouts from a bike during roadwork.",
-      "A sweet shop owner pins fight posters on her wall.",
-      "Fans queue at a ticket booth with paper fans."
+      "A fisherman's son hauls crates at the dock before morning roadwork.",
+      "Boxers jog the riverbank at dawn while the city sleeps.",
+      "Gym mates tease each other and steal each other's lunch.",
+      "A rookie works a part-time job to pay for gym fees.",
+      "Fans line up for tickets outside a small fight hall.",
+      "A boxer sweats off weight in a sauna suit before a bout.",
+      "Families watch fights on TV in the bait shop."
     ],
     "environments": [
       {

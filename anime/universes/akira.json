@@ -142,52 +142,52 @@
     "rules": [
       {
         "id": "lab_secret",
-        "text": "The psychic program is a military secret.",
+        "text": "The psychic program is a military secret, and anyone who sees too much is taken away or silenced.",
         "kind": "hard"
       },
       {
         "id": "numbers",
-        "text": "Lab psychics are called by number, not name.",
+        "text": "Lab psychics are called by number, not name, and most were taken from orphanages as small children.",
         "kind": "hard"
       },
       {
         "id": "grows",
-        "text": "Psychic power grows and becomes harder to control.",
+        "text": "Psychic power grows over time and becomes harder to control the stronger it gets.",
         "kind": "hard"
       },
       {
         "id": "body_limit",
-        "text": "The body can break under too much power.",
+        "text": "The body can break under too much power, warping or collapsing if a psychic pushes too far.",
         "kind": "hard"
       },
       {
         "id": "crater",
-        "text": "The city was rebuilt beside a crater from a past disaster.",
+        "text": "The city was rebuilt beside a giant crater left by a disaster nobody talks about.",
         "kind": "hard"
       },
       {
         "id": "martial",
-        "text": "The army and police control the streets with force.",
+        "text": "The army and riot police control the streets under near martial law.",
         "kind": "hard"
       },
       {
         "id": "gangs",
-        "text": "Teen bike gangs fight each other on the highways.",
+        "text": "Teen bike gangs race and fight each other on the highways at night.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "Powers are psychic, not spells.",
+        "text": "Powers are psychic and come from the mind, never from spells or rituals.",
         "kind": "hard"
       },
       {
         "id": "drugs",
-        "text": "Subjects need lab medicine to stay stable.",
+        "text": "Subjects need lab medicine to stay stable, and missing doses causes pain and visions.",
         "kind": "hard"
       },
       {
         "id": "friendship",
-        "text": "Old friendships break under sudden power.",
+        "text": "Old friendships often break under sudden power and jealousy.",
         "kind": "soft"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "subject",
         "term": "test subject",
-        "meaning": "A lab psychic.",
-        "usage": "he was a test subject",
+        "meaning": "Child taken into the psychic program",
+        "usage": "he's a test subject, number forty-one",
         "canon_proper_noun": false
       },
       {
         "id": "esper",
         "term": "esper",
-        "meaning": "Psychic person.",
-        "usage": "an esper broke the bridge",
+        "meaning": "Person with psychic powers",
+        "usage": "an esper just crushed a tank",
         "canon_proper_noun": false
       },
       {
         "id": "capsule",
         "term": "capsules",
-        "meaning": "Street pills and lab drugs.",
-        "usage": "he needs his capsules",
+        "meaning": "Pills the gang kids take for highs",
+        "usage": "he's dealing capsules behind the bar",
         "canon_proper_noun": false
       },
       {
         "id": "gang",
         "term": "bike gang",
-        "meaning": "Teen motorcycle crew.",
-        "usage": "my bike gang",
+        "meaning": "Teen biker crew who race at night",
+        "usage": "our bike gang owns this highway",
         "canon_proper_noun": false
       },
       {
         "id": "crater_t",
         "term": "the crater",
-        "meaning": "Ruin from the old blast.",
-        "usage": "out by the crater",
+        "meaning": "Giant pit left by a past disaster",
+        "usage": "nobody goes near the crater",
         "canon_proper_noun": false
       },
       {
         "id": "stadium",
         "term": "Olympic stadium",
-        "meaning": "Construction site over the crater.",
-        "usage": "the stadium site",
+        "meaning": "Half-built stadium hiding a secret",
+        "usage": "the army is guarding the stadium",
         "canon_proper_noun": false
       },
       {
         "id": "colonel",
         "term": "colonel",
-        "meaning": "Military commander.",
-        "usage": "the colonel wants him",
+        "meaning": "Army officer who runs the program",
+        "usage": "the colonel wants him captured alive",
         "canon_proper_noun": false
       },
       {
         "id": "satellite",
         "term": "laser satellite",
-        "meaning": "Orbital weapon.",
-        "usage": "they fired the satellite",
+        "meaning": "Orbital laser weapon controlled by the army",
+        "usage": "they're firing the laser satellite",
         "canon_proper_noun": false
       },
       {
         "id": "resistance",
         "term": "resistance",
-        "meaning": "Anti-government cell.",
-        "usage": "the resistance hid me",
+        "meaning": "Underground rebels fighting the army",
+        "usage": "the resistance hides in the sewers",
         "canon_proper_noun": false
       },
       {
         "id": "riot",
         "term": "riot police",
-        "meaning": "Street troops.",
-        "usage": "riot police everywhere",
+        "meaning": "Armored police that crush protests",
+        "usage": "riot police are blocking the road",
         "canon_proper_noun": false
       },
       {
         "id": "reform",
         "term": "reform school",
-        "meaning": "School for delinquents.",
-        "usage": "reform school sucks",
+        "meaning": "School for troubled teens",
+        "usage": "we met in reform school",
         "canon_proper_noun": false
       },
       {
         "id": "psychic_wave",
         "term": "psychic wave",
-        "meaning": "Power burst.",
-        "usage": "a psychic wave hit",
+        "meaning": "Burst of force from a psychic mind",
+        "usage": "a psychic wave flattened the block",
         "canon_proper_noun": false
       },
       {
         "id": "cult",
         "term": "street cult",
-        "meaning": "Group worshipping a coming savior.",
-        "usage": "the street cult chanted",
+        "meaning": "Street cult worshipping a psychic",
+        "usage": "the street cult is chanting again",
         "canon_proper_noun": false
       },
       {
         "id": "highway",
         "term": "highway",
-        "meaning": "Elevated roads for racing.",
-        "usage": "racing on the highway",
+        "meaning": "Elevated road where gangs race",
+        "usage": "meet me on the highway tonight",
         "canon_proper_noun": false
       },
       {
         "id": "lab",
         "term": "lab",
-        "meaning": "Secret facility.",
-        "usage": "they took him to the lab",
+        "meaning": "Secret facility where tests happen",
+        "usage": "they took him back to the lab",
         "canon_proper_noun": false
       },
       {
         "id": "neo_tokyo",
         "term": "Neo-Tokyo",
-        "meaning": "The rebuilt megacity.",
-        "usage": "Neo-Tokyo at night",
+        "meaning": "Rebuilt megacity beside the crater",
+        "usage": "Neo-Tokyo is about to explode",
         "canon_proper_noun": true
       }
     ]
@@ -385,28 +385,28 @@
       {
         "id": "gang",
         "who": "Bike gangs",
-        "description": "Leather jacket, jeans.",
+        "description": "Red leather jacket with gang patches and boots",
         "renderer_outfit": "varsity",
         "target_outfit": ""
       },
       {
         "id": "gown",
         "who": "Subjects",
-        "description": "White gown, number.",
+        "description": "Plain white hospital gown and wristband",
         "renderer_outfit": "striped",
         "target_outfit": ""
       },
       {
         "id": "soldier",
         "who": "Army",
-        "description": "Fatigues, helmet.",
+        "description": "Army fatigues, helmet and rifle strap",
         "renderer_outfit": "scarf",
         "target_outfit": "combat_suit"
       },
       {
         "id": "student",
         "who": "Reform school",
-        "description": "Uniform.",
+        "description": "Rumpled reform school uniform with rolled sleeves",
         "renderer_outfit": "satchel",
         "target_outfit": "gakuran"
       }
@@ -473,13 +473,13 @@
       "gangs"
     ],
     "everyday_life": [
-      "Bike gangs race the highway at midnight.",
-      "Riot police tear-gas a protest.",
-      "A bar owner patches up a gang kid.",
-      "Kids sell capsules on the street.",
-      "Construction lights glow over the crater.",
-      "A cult chants about a savior.",
-      "Teachers lecture bored delinquents."
+      "Bike gangs race on the highway every night after school.",
+      "Riot police clash with protesters in the streets.",
+      "A street cult preaches about a coming savior.",
+      "Students at reform school skip class to work on bikes.",
+      "Neon signs flicker over crowded noodle stalls.",
+      "Soldiers patrol the half-built stadium day and night.",
+      "A bartender lets gang kids stay late when it rains."
     ],
     "environments": [
       {
@@ -611,10 +611,10 @@
     ]
   },
   "tone": {
-    "vibe": "Explosive, paranoid cyberpunk with teen rage.",
-    "stakes": "A friend, the city.",
-    "humor": "Teen banter.",
-    "pacing": "Chase, burst, destruction.",
+    "vibe": "Gritty, explosive cyberpunk about teens with too much power and nowhere to go.",
+    "stakes": "A friendship, a city and a mind tearing itself apart.",
+    "humor": "Gang banter, cocky boasts and teasing between friends.",
+    "pacing": "Fast chases and fights building to a massive explosion.",
     "themes": [
       "power corrupts",
       "youth vs authority",

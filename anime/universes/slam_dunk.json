@@ -127,47 +127,47 @@
       }
     ],
     "costs_limits": [
-      "Stamina decides the last five minutes.",
-      "A beginner's flashy dunk misses more than it hits.",
-      "Injuries can end a career; backs and knees break.",
-      "Five fouls and you sit."
+      "Five fouls send a player to the bench for the rest of the game.",
+      "Stamina runs out in the second half and shots start falling short.",
+      "Playing through an injury risks a player's whole future in the sport.",
+      "A single loss in the qualifiers ends the season for the whole team."
     ],
     "combat_logic": [
-      "Whoever controls the rebound controls the game.",
-      "Fundamentals beat flash.",
-      "A bench cheer can swing momentum.",
-      "Size mismatches are attacked every possession."
+      "Rebounds win games more often than flashy scoring does.",
+      "A strong defender can shut down the other team's ace.",
+      "Fundamentals practiced alone beat raw talent in the final minutes.",
+      "Trusting teammates opens shots no single player could make."
     ],
     "naming_pattern": "Plain nicknames for moves: '<Owner's trait> Shot' like 'the clumsy layup'. No canon names.",
     "rules": [
       {
         "id": "five_v_five",
-        "text": "Five players a side; reserves wait on the bench.",
+        "text": "Five players a side are on the court; reserves wait on the bench and sub in at dead balls.",
         "kind": "hard"
       },
       {
         "id": "fouls",
-        "text": "Five personal fouls send a player out for the game.",
+        "text": "Five personal fouls send a player out for the rest of the game, so hard defense has a cost.",
         "kind": "hard"
       },
       {
         "id": "points",
-        "text": "Field goals are two or three points, free throws one.",
+        "text": "Field goals are two or three points depending on distance, and free throws are one each.",
         "kind": "hard"
       },
       {
         "id": "no_powers",
-        "text": "No superpowers or glowing; only real athletic feats.",
+        "text": "There are no superpowers or glowing auras; only real skill, effort and bodies.",
         "kind": "hard"
       },
       {
         "id": "halves",
-        "text": "Games are timed, with a halftime break and timeouts.",
+        "text": "Games are timed with a halftime break, and the last two minutes decide everything.",
         "kind": "hard"
       },
       {
         "id": "dribble",
-        "text": "You must dribble to move with the ball.",
+        "text": "You must dribble to move with the ball, and carrying it or walking is a violation.",
         "kind": "hard"
       },
       {
@@ -177,12 +177,12 @@
       },
       {
         "id": "qualifier",
-        "text": "Prefectural qualifiers decide who goes to nationals.",
+        "text": "Prefectural qualifiers decide who goes to nationals, and one loss can end the season.",
         "kind": "hard"
       },
       {
         "id": "injury_real",
-        "text": "Pushing through an injury has a lasting cost.",
+        "text": "Pushing through an injury has a lasting cost that can end a player's career.",
         "kind": "hard"
       },
       {

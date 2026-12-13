@@ -127,67 +127,67 @@
       }
     ],
     "costs_limits": [
-      "Too much chrome risks cyberpsychosis.",
-      "Chrome costs huge eddies.",
-      "Immunosuppressants are needed to keep the body from rejecting chrome.",
-      "Hacked chrome turns against its owner."
+      "Too much chrome risks cyberpsychosis and losing yourself.",
+      "Chrome costs huge amounts of money most people don't have.",
+      "Anti-rejection drugs are needed to keep the body from fighting chrome.",
+      "Hacked chrome turns against its owner without warning."
     ],
     "combat_logic": [
-      "Netrunners can shut down chrome.",
-      "Speed beats aim if the user's body holds up.",
-      "Corporations have more firepower than any crew.",
-      "A fixer decides who gets the gig."
+      "Netrunners can shut down an enemy's chrome from a distance.",
+      "Speed beats aim, if the user's body can handle it.",
+      "Corporations always have more firepower than any crew.",
+      "A fixer decides which crew gets the job and the money."
     ],
     "naming_pattern": "Chrome is called '<Brand-like Word> <Model>' like 'Kestrel Mk4'. Never canon chrome names.",
     "rules": [
       {
         "id": "chrome_paid",
-        "text": "Implants must be bought and installed by a ripperdoc.",
+        "text": "Implants must be bought and installed by a ripperdoc, and better chrome costs more than most people earn.",
         "kind": "hard"
       },
       {
         "id": "psychosis",
-        "text": "Too much chrome can cause cyberpsychosis.",
+        "text": "Too much chrome can push someone into cyberpsychosis, a violent break from reality.",
         "kind": "hard"
       },
       {
         "id": "meds",
-        "text": "Implant users need medicine to avoid rejection.",
+        "text": "Implant users need anti-rejection medicine, and running out is dangerous.",
         "kind": "hard"
       },
       {
         "id": "fixers",
-        "text": "Fixers hand out gigs to crews.",
+        "text": "Fixers hand out gigs to crews and take a cut of every job.",
         "kind": "hard"
       },
       {
         "id": "corp",
-        "text": "Corporations rule the city above the law.",
+        "text": "Giant corporations rule the city above the law and own the police.",
         "kind": "hard"
       },
       {
         "id": "hackable",
-        "text": "Any connected chrome can be hacked.",
+        "text": "Any connected chrome can be hacked by a skilled netrunner.",
         "kind": "hard"
       },
       {
         "id": "psycho_squad",
-        "text": "A special police unit hunts cyberpsychos.",
+        "text": "A special police unit hunts cyberpsychos and shoots first.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "No magic; only tech.",
+        "text": "There is no magic; only tech, money and choices.",
         "kind": "hard"
       },
       {
         "id": "eddies",
-        "text": "Money is eddies; everything costs.",
+        "text": "Money is called eddies, and everything in the city costs eddies.",
         "kind": "hard"
       },
       {
         "id": "crew",
-        "text": "Crews are families of misfits.",
+        "text": "Crews are families of misfits who watch each other's backs.",
         "kind": "soft"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "chrome",
         "term": "chrome",
-        "meaning": "Cyber implants.",
-        "usage": "new chrome in my arm",
+        "meaning": "Cyber implants installed in the body",
+        "usage": "new chrome in my arm, feel it",
         "canon_proper_noun": false
       },
       {
         "id": "ripperdoc",
         "term": "ripperdoc",
-        "meaning": "Implant surgeon.",
-        "usage": "my ripperdoc's cheap",
+        "meaning": "Back-alley surgeon who installs implants",
+        "usage": "my ripperdoc's cheap but good",
         "canon_proper_noun": false
       },
       {
         "id": "eddies",
         "term": "eddies",
-        "meaning": "Money.",
-        "usage": "zero eddies",
+        "meaning": "Money in the city",
+        "usage": "zero eddies left after rent",
         "canon_proper_noun": false
       },
       {
         "id": "fixer",
         "term": "fixer",
-        "meaning": "Job broker.",
-        "usage": "the fixer called",
+        "meaning": "Job broker who hands out gigs",
+        "usage": "the fixer called, we've got work",
         "canon_proper_noun": false
       },
       {
         "id": "gig",
         "term": "gig",
-        "meaning": "Job.",
-        "usage": "one more gig",
+        "meaning": "A paid job, usually illegal",
+        "usage": "one more gig and we're out",
         "canon_proper_noun": false
       },
       {
         "id": "netrunner_t",
         "term": "netrunner",
-        "meaning": "Hacker.",
-        "usage": "our netrunner's in the tub",
+        "meaning": "Hacker who dives into the net",
+        "usage": "our netrunner's in the ice tub",
         "canon_proper_noun": false
       },
       {
         "id": "psycho",
         "term": "cyberpsycho",
-        "meaning": "Someone driven mad by chrome.",
+        "meaning": "Person driven mad by too much chrome",
         "usage": "a cyberpsycho on the bridge",
         "canon_proper_noun": false
       },
       {
         "id": "corpo",
         "term": "corpo",
-        "meaning": "Corporate worker.",
-        "usage": "a corpo in a suit",
+        "meaning": "Corporate worker in a suit",
+        "usage": "a corpo walked into our bar",
         "canon_proper_noun": false
       },
       {
         "id": "choom",
         "term": "choom",
-        "meaning": "Friend.",
-        "usage": "thanks, choom",
+        "meaning": "Friend or buddy in street slang",
+        "usage": "thanks for the ride, choom",
         "canon_proper_noun": false
       },
       {
         "id": "preem",
         "term": "preem",
-        "meaning": "Great.",
-        "usage": "that's preem",
+        "meaning": "Street slang for great",
+        "usage": "that jacket's preem",
         "canon_proper_noun": false
       },
       {
         "id": "gonk_t",
         "term": "gonk",
-        "meaning": "Idiot.",
-        "usage": "don't be a gonk",
+        "meaning": "Street slang for idiot",
+        "usage": "don't be a gonk about this",
         "canon_proper_noun": false
       },
       {
         "id": "braindance",
         "term": "braindance",
-        "meaning": "Recorded experience.",
-        "usage": "a braindance shop",
+        "meaning": "Recorded experience you can relive",
+        "usage": "a braindance shop on the corner",
         "canon_proper_noun": false
       },
       {
         "id": "immuno",
         "term": "immunosuppressant",
-        "meaning": "Anti-rejection drug.",
-        "usage": "take your pills",
+        "meaning": "Anti-rejection drug for implants",
+        "usage": "take your pills before the gig",
         "canon_proper_noun": false
       },
       {
         "id": "jack_in",
         "term": "jack in",
-        "meaning": "Connect to the net.",
-        "usage": "jack in now",
+        "meaning": "Connect your brain to the net",
+        "usage": "jack in now, we're out of time",
         "canon_proper_noun": false
       },
       {
         "id": "max_tac",
         "term": "psycho squad",
-        "meaning": "Police unit hunting psychos.",
-        "usage": "the psycho squad landed",
+        "meaning": "Police unit that hunts cyberpsychos",
+        "usage": "the psycho squad just landed",
         "canon_proper_noun": false
       },
       {
         "id": "night_city",
         "term": "Night City",
-        "meaning": "The megacity.",
-        "usage": "Night City eats people",
+        "meaning": "The giant megacity",
+        "usage": "Night City eats people alive",
         "canon_proper_noun": true
       }
     ]
@@ -385,28 +385,28 @@
       {
         "id": "street",
         "who": "Mercs",
-        "description": "Bright jacket, cargo pants.",
+        "description": "Bright cropped jacket with neon patches and cargo pants",
         "renderer_outfit": "varsity",
         "target_outfit": ""
       },
       {
         "id": "netsuit",
         "who": "Netrunners",
-        "description": "Bodysuit, cables.",
+        "description": "Skin-tight bodysuit with ports and cable sockets",
         "renderer_outfit": "striped",
         "target_outfit": "combat_suit"
       },
       {
         "id": "corpo_w",
         "who": "Corpos",
-        "description": "Suits.",
+        "description": "Sharp corporate suit with a company badge",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
         "id": "punk",
         "who": "Gangs",
-        "description": "Mohawks, leather.",
+        "description": "Mohawk, leather jacket and studs",
         "renderer_outfit": "scarf",
         "target_outfit": ""
       }
@@ -475,13 +475,13 @@
       "street kids"
     ],
     "everyday_life": [
-      "A street chef flips noodles with chrome arms.",
-      "Kids watch braindance ads.",
-      "A mom works three jobs.",
-      "A ripperdoc's clinic is behind a laundromat.",
-      "Gangs spray tags.",
-      "Trains roar overhead.",
-      "A fixer eats ramen while taking calls."
+      "A street chef flips noodles with chrome arms for a crowd.",
+      "Kids watch braindance ads on giant screens.",
+      "A mom works three jobs just to pay rent.",
+      "A ripperdoc's clinic hides behind a laundromat.",
+      "Gangs spray tags on every train car.",
+      "Trains roar overhead and shake the apartments.",
+      "A fixer eats ramen while taking calls from crews."
     ],
     "environments": [
       {
@@ -613,10 +613,10 @@
     ]
   },
   "tone": {
-    "vibe": "Fast, tragic neon punk.",
-    "stakes": "Crew, dreams, sanity.",
-    "humor": "Crew banter.",
-    "pacing": "Explosive.",
+    "vibe": "Fast, tragic neon punk about chasing dreams in a cruel city.",
+    "stakes": "The crew, a dream of escape and the hero's own sanity.",
+    "humor": "Crew banter, slang and reckless jokes.",
+    "pacing": "Explosive gigs, quiet rooftop talks and a final crash.",
     "themes": [
       "dreams in a cruel city",
       "chrome vs humanity",

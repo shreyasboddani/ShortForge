@@ -127,67 +127,67 @@
       }
     ],
     "costs_limits": [
-      "The teacher is too fast for anyone to catch.",
-      "Failing exams keeps the class at the bottom.",
-      "Teamwork breaks if anyone gives up.",
-      "Real weapons are never used; only toy pellets and rubber knives."
+      "Toy weapons only work if students get close enough to use them.",
+      "Failing an exam keeps the class at the bottom of the school.",
+      "Keeping the secret from families weighs on every student.",
+      "Rushing a plan without teamwork always fails."
     ],
     "combat_logic": [
-      "Many small attempts beat one big one.",
-      "Knowing the teacher's weaknesses helps.",
-      "Studying is part of training.",
-      "The whole class must work together."
+      "Teamwork beats one student's skill.",
+      "Surprise is the only way to catch the teacher.",
+      "Every student's talent fits a role in the plan.",
+      "Studying wins exams the same way practice wins fights."
     ],
     "naming_pattern": "Class plans named after school subjects: '<Subject> Operation'. Never canon plans.",
     "rules": [
       {
         "id": "teacher_fast",
-        "text": "The teacher can move at incredible speeds.",
+        "text": "The teacher can move at incredible speed, so students must use surprise, teamwork and traps.",
         "kind": "hard"
       },
       {
         "id": "toy_only",
-        "text": "Students use only harmless toy pellets and rubber knives in class games.",
+        "text": "Students use only harmless toy pellets and rubber knives that hurt the teacher but not people.",
         "kind": "hard"
       },
       {
         "id": "end_class",
-        "text": "The lowest class is separated from the main school building.",
+        "text": "The lowest class is separated from the main campus and mocked by the elite students.",
         "kind": "hard"
       },
       {
         "id": "exams",
-        "text": "Midterms and finals decide class rank and respect.",
+        "text": "Midterms and finals decide class rankings, and the misfits must beat the main campus.",
         "kind": "hard"
       },
       {
         "id": "teacher_rules",
-        "text": "The teacher never harms his students.",
+        "text": "The teacher never harms his students and always helps them grow, even while they try to defeat him.",
         "kind": "hard"
       },
       {
         "id": "one_year",
-        "text": "The class has one school year to reach its goals.",
+        "text": "The class has one school year to reach its goal before everything ends.",
         "kind": "hard"
       },
       {
         "id": "secret",
-        "text": "The class's situation is kept secret from the public.",
+        "text": "The class's situation is kept secret from the public and their families.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "Students have no powers; only skill and teamwork.",
+        "text": "Students have no powers; only skill, training and teamwork.",
         "kind": "hard"
       },
       {
         "id": "academic",
-        "text": "OC stories focus on school challenges, not real violence.",
+        "text": "OC stories focus on school challenges, exams and teamwork, not real violence.",
         "kind": "hard"
       },
       {
         "id": "bond",
-        "text": "The misfits grow to love their teacher.",
+        "text": "The misfits grow to love their teacher, who believes in each of them.",
         "kind": "soft"
       }
     ],
@@ -195,113 +195,113 @@
       {
         "id": "end_class_t",
         "term": "end class",
-        "meaning": "The rejected class.",
-        "usage": "welcome to the end class",
+        "meaning": "The lowest, mocked class of the school",
+        "usage": "we're the end class, so what",
         "canon_proper_noun": false
       },
       {
         "id": "main_campus",
         "term": "main campus",
-        "meaning": "The elite building.",
-        "usage": "the main campus laughed at us",
+        "meaning": "Elite part of the school down the mountain",
+        "usage": "the main campus students laughed at us",
         "canon_proper_noun": false
       },
       {
         "id": "toy_knife",
         "term": "rubber knife",
-        "meaning": "A harmless training knife.",
-        "usage": "I swung the rubber knife",
+        "meaning": "Rubber training knife that's safe for people",
+        "usage": "keep your rubber knife ready",
         "canon_proper_noun": false
       },
       {
         "id": "pellet",
         "term": "pellet",
-        "meaning": "Harmless BB pellet.",
-        "usage": "pellets everywhere",
+        "meaning": "Toy BB used in training rifles",
+        "usage": "fire your pellets on my signal",
         "canon_proper_noun": false
       },
       {
         "id": "midterm",
         "term": "midterm",
-        "meaning": "A big exam.",
-        "usage": "midterms are next week",
+        "meaning": "Big mid-year exam deciding rankings",
+        "usage": "the midterm is in two weeks",
         "canon_proper_noun": false
       },
       {
         "id": "top_fifty_t",
         "term": "top fifty",
-        "meaning": "The best fifty students.",
-        "usage": "I made the top fifty",
+        "meaning": "Students ranked in the top fifty",
+        "usage": "three of us made the top fifty",
         "canon_proper_noun": false
       },
       {
         "id": "field_trip",
         "term": "field trip",
-        "meaning": "A school trip.",
-        "usage": "the field trip to Kyoto",
+        "meaning": "School trip turned into a training mission",
+        "usage": "the field trip is in Kyoto",
         "canon_proper_noun": false
       },
       {
         "id": "pe",
         "term": "PE class",
-        "meaning": "Physical training.",
-        "usage": "PE was obstacle courses",
+        "meaning": "Gym class used for physical training",
+        "usage": "PE class is assassination drills",
         "canon_proper_noun": false
       },
       {
         "id": "homeroom",
         "term": "homeroom",
-        "meaning": "The class's main teacher time.",
-        "usage": "homeroom was chaos",
+        "meaning": "Daily class meeting with the teacher",
+        "usage": "homeroom starts in five minutes",
         "canon_proper_noun": false
       },
       {
         "id": "mountain_school",
         "term": "mountain classroom",
-        "meaning": "The old building in the hills.",
-        "usage": "the mountain classroom leaks",
+        "meaning": "Old schoolhouse on a mountain",
+        "usage": "the mountain classroom is our home",
         "canon_proper_noun": false
       },
       {
         "id": "teamwork",
         "term": "teamwork",
-        "meaning": "Working together.",
-        "usage": "teamwork won it",
+        "meaning": "Working together as one class",
+        "usage": "teamwork is our only weapon",
         "canon_proper_noun": false
       },
       {
         "id": "tutoring",
         "term": "tutoring",
-        "meaning": "Extra lessons.",
-        "usage": "tutoring at superspeed",
+        "meaning": "Extra lessons from the teacher",
+        "usage": "he gave me tutoring at midnight",
         "canon_proper_noun": false
       },
       {
         "id": "festival",
         "term": "school festival",
-        "meaning": "Event with booths.",
-        "usage": "our festival booth sold out",
+        "meaning": "School festival with class stalls",
+        "usage": "our stall won the school festival",
         "canon_proper_noun": false
       },
       {
         "id": "sports_day",
         "term": "sports day",
-        "meaning": "Athletic competition.",
-        "usage": "we won sports day",
+        "meaning": "Athletic competition between classes",
+        "usage": "we're beating them on sports day",
         "canon_proper_noun": false
       },
       {
         "id": "report_card",
         "term": "report card",
-        "meaning": "Grades sheet.",
-        "usage": "my report card glowed",
+        "meaning": "Paper showing exam results",
+        "usage": "my report card actually improved",
         "canon_proper_noun": false
       },
       {
         "id": "principal",
         "term": "principal",
-        "meaning": "The strict school head.",
-        "usage": "the principal hates us",
+        "meaning": "Head of the school who mocks the class",
+        "usage": "the principal rigged the exam",
         "canon_proper_noun": false
       }
     ]
@@ -383,28 +383,28 @@
       {
         "id": "uniform",
         "who": "Students",
-        "description": "Navy blazer uniform.",
+        "description": "Standard school uniform with rolled sleeves",
         "renderer_outfit": "satchel",
         "target_outfit": "gakuran"
       },
       {
         "id": "gym",
         "who": "PE",
-        "description": "Gym tracksuit.",
+        "description": "Tracksuit with a rubber knife holster",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
         "id": "teacher",
         "who": "Teachers",
-        "description": "Suit or robe.",
+        "description": "Academic gown and a tie",
         "renderer_outfit": "scarf",
         "target_outfit": "robe_cape"
       },
       {
         "id": "main",
         "who": "Main campus",
-        "description": "Crisp elite blazer.",
+        "description": "Crisp elite uniform with a pin",
         "renderer_outfit": "varsity",
         "target_outfit": ""
       }
@@ -468,13 +468,13 @@
       "end class"
     ],
     "everyday_life": [
-      "Students hike up a mountain path to class.",
-      "Kids eat lunch on the grass outside.",
-      "A teacher fixes the old roof with a hammer.",
-      "Main-campus students mock the hill class.",
-      "Friends study on the rooftop.",
-      "The class plants a garden.",
-      "A girl organizes a study group in the woods."
+      "Students hike up a mountain path to their old schoolhouse.",
+      "The teacher brings snacks from around the world for lunch.",
+      "Students practice with rubber knives in PE class.",
+      "Elite students mock the class from the main campus.",
+      "A girl paints a mural on the schoolhouse wall.",
+      "Classmates study together on the porch before exams.",
+      "The class plans a festival stall in the creek pool."
     ],
     "environments": [
       {
@@ -606,10 +606,10 @@
     ]
   },
   "tone": {
-    "vibe": "Funny, heartfelt misfit classroom with a crazy teacher.",
-    "stakes": "Class respect and growing up.",
-    "humor": "Teacher antics, class pranks.",
-    "pacing": "Lesson, scheme, test, growth.",
+    "vibe": "Heartfelt comedy where misfit students grow under a strange, kind teacher.",
+    "stakes": "Graduation, self-worth and a teacher they love.",
+    "humor": "Over-the-top teacher antics and class banter.",
+    "pacing": "Light school days, big exams and emotional climaxes.",
     "themes": [
       "misfits finding worth",
       "great teachers",

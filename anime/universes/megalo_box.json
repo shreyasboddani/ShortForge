@@ -153,12 +153,12 @@
       },
       {
         "id": "ten_count",
-        "text": "A downed boxer loses at the ten count.",
+        "text": "A downed boxer loses at the ten count, so getting up is the first rule of survival.",
         "kind": "hard"
       },
       {
         "id": "gloves_only_mb",
-        "text": "Only punches count; no kicks or grabs.",
+        "text": "Only punches count; no kicks, grabs or headbutts, even with gear attached.",
         "kind": "hard"
       },
       {
@@ -173,17 +173,17 @@
       },
       {
         "id": "no_magic_mb",
-        "text": "No magic; all advantages are metal, code or training.",
+        "text": "There is no magic; all advantages are metal gear, money and training.",
         "kind": "hard"
       },
       {
         "id": "tournament",
-        "text": "A grand tournament decides the top boxer.",
+        "text": "A grand tournament decides the top fighter, and only citizens with papers can enter.",
         "kind": "hard"
       },
       {
         "id": "rounds_mb",
-        "text": "Bouts are timed rounds with rest between.",
+        "text": "Bouts are timed rounds with rest between them, and corners patch fighters fast.",
         "kind": "hard"
       },
       {
@@ -611,10 +611,10 @@
     ]
   },
   "tone": {
-    "vibe": "Dusty, soulful underdog boxing with retro cool.",
-    "stakes": "An ID, a title, a family.",
-    "humor": "Dry banter between broke misfits.",
-    "pacing": "Slow grit, then a single round of chaos.",
+    "vibe": "Gritty underdog boxing in a world where rich fighters wear machines.",
+    "stakes": "A shot at the top, freedom from the slums and a fighter's pride.",
+    "humor": "Dry banter between a burnt-out coach and his stubborn boxer.",
+    "pacing": "Hungry training, dirty fights and a long road to the big tournament.",
     "themes": [
       "no Gear, no fear",
       "outsiders vs the walled city",

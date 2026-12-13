@@ -139,67 +139,67 @@
       }
     ],
     "costs_limits": [
-      "Low sync means the Franxx won't move.",
-      "Mismatched partners can hurt each other.",
-      "Pilots are kept away from adult life.",
-      "Magma fuel is limited."
+      "Low sync means the robot won't move at all.",
+      "Mismatched partners can hurt each other through the link.",
+      "Pilots are kept away from adult life and the world outside.",
+      "Magma fuel is limited and draws monsters to the cities."
     ],
     "combat_logic": [
-      "Pairs must sync to fight.",
-      "Squads cover each other.",
-      "Cores are klaxosaur weak points.",
-      "Teamwork beats single aces."
+      "Pairs must sync before they can fight together.",
+      "Squads cover each other's weak spots.",
+      "Monster cores are the only real weak point.",
+      "Teamwork beats any single ace pair."
     ],
     "naming_pattern": "Franxx named after flowers or birds: '<Bloom or Bird>'. Never canon unit names.",
     "rules": [
       {
         "id": "pairs",
-        "text": "Each Franxx needs one pair of pilots.",
+        "text": "Each giant robot needs one pair of pilots, a boy and a girl, linked by a mental connection.",
         "kind": "hard"
       },
       {
         "id": "sync",
-        "text": "Sync ratio decides Franxx performance.",
+        "text": "Sync ratio between partners decides how well the robot moves and fights.",
         "kind": "hard"
       },
       {
         "id": "code",
-        "text": "Children are called by code numbers.",
+        "text": "Children are called by code numbers instead of names, but many give each other nicknames.",
         "kind": "hard"
       },
       {
         "id": "plantation",
-        "text": "Humans live in mobile fortress cities.",
+        "text": "Humans live in mobile fortress cities that crawl across a ruined world.",
         "kind": "hard"
       },
       {
         "id": "magma",
-        "text": "Magma energy powers everything.",
+        "text": "Magma energy powers the cities, and the monsters are drawn to it.",
         "kind": "hard"
       },
       {
         "id": "adults",
-        "text": "Adults live inside the cities and rarely see children.",
+        "text": "Adults live inside sealed domes and rarely see the children at all.",
         "kind": "hard"
       },
       {
         "id": "core",
-        "text": "Klaxosaurs die when their core is broken.",
+        "text": "Monsters die when their glowing core is broken.",
         "kind": "hard"
       },
       {
         "id": "squad",
-        "text": "Pilots live together in squads.",
+        "text": "Pilots live together in squads as a found family.",
         "kind": "hard"
       },
       {
         "id": "no_magic",
-        "text": "No magic; only tech and bond.",
+        "text": "There is no magic; only technology and the bond between partners.",
         "kind": "hard"
       },
       {
         "id": "love",
-        "text": "Pairs often fall in love.",
+        "text": "Partners often fall in love, which the adults don't understand.",
         "kind": "soft"
       }
     ],
@@ -207,113 +207,113 @@
       {
         "id": "franxx",
         "term": "Franxx",
-        "meaning": "Giant robot.",
-        "usage": "our Franxx won't move",
+        "meaning": "Giant robot piloted by a pair",
+        "usage": "our Franxx won't move at all",
         "canon_proper_noun": true
       },
       {
         "id": "parasite_t",
         "term": "parasite",
-        "meaning": "Pilot.",
-        "usage": "I'm a parasite",
+        "meaning": "What the adults call child pilots",
+        "usage": "we're parasites, that's all",
         "canon_proper_noun": false
       },
       {
         "id": "stamen",
         "term": "stamen",
-        "meaning": "Boy pilot role.",
-        "usage": "the stamen controls",
+        "meaning": "Pilot role controlling from the back",
+        "usage": "the stamen controls the movement",
         "canon_proper_noun": false
       },
       {
         "id": "pistil",
         "term": "pistil",
-        "meaning": "Girl pilot role.",
-        "usage": "the pistil leads",
+        "meaning": "Pilot role leading from the front",
+        "usage": "the pistil sets the robot's form",
         "canon_proper_noun": false
       },
       {
         "id": "sync_t",
         "term": "sync ratio",
-        "meaning": "Link strength.",
-        "usage": "sync ratio dropping",
+        "meaning": "Link strength between partners",
+        "usage": "sync ratio dropping fast",
         "canon_proper_noun": false
       },
       {
         "id": "klaxo",
         "term": "klaxosaur",
-        "meaning": "Giant enemy.",
-        "usage": "a klaxosaur breached",
+        "meaning": "Giant monster drawn to magma energy",
+        "usage": "a klaxosaur breached the wall",
         "canon_proper_noun": false
       },
       {
         "id": "code_t",
         "term": "code",
-        "meaning": "Child number.",
-        "usage": "my code is 210",
+        "meaning": "Number children use instead of names",
+        "usage": "my code is 210, call me something else",
         "canon_proper_noun": false
       },
       {
         "id": "garden",
         "term": "garden",
-        "meaning": "Child training facility.",
-        "usage": "back in the garden",
+        "meaning": "Facility where children are raised",
+        "usage": "back in the garden we had no names",
         "canon_proper_noun": false
       },
       {
         "id": "plantation_t",
         "term": "plantation",
-        "meaning": "Mobile city.",
-        "usage": "plantation thirteen",
+        "meaning": "Mobile fortress city on the wastes",
+        "usage": "plantation thirteen is under attack",
         "canon_proper_noun": false
       },
       {
         "id": "core_t",
         "term": "core",
-        "meaning": "Weak point.",
-        "usage": "hit the core",
+        "meaning": "Glowing weak point of a monster",
+        "usage": "hit the core before it explodes",
         "canon_proper_noun": false
       },
       {
         "id": "mistilteinn",
         "term": "birdcage",
-        "meaning": "Pilot dorm.",
-        "usage": "our birdcage dorm",
+        "meaning": "Dorm house where pilots live",
+        "usage": "our birdcage dorm is quiet tonight",
         "canon_proper_noun": false
       },
       {
         "id": "magma_t",
         "term": "magma energy",
-        "meaning": "Fuel.",
-        "usage": "magma fuel",
+        "meaning": "Fuel energy the cities run on",
+        "usage": "magma fuel is running out",
         "canon_proper_noun": false
       },
       {
         "id": "darling_t",
         "term": "darling",
-        "meaning": "Partner.",
-        "usage": "my darling",
+        "meaning": "Name for a beloved partner",
+        "usage": "you're my darling, aren't you",
         "canon_proper_noun": false
       },
       {
         "id": "squad_t",
         "term": "squad",
-        "meaning": "Team.",
-        "usage": "our squad",
+        "meaning": "Team of paired pilots",
+        "usage": "our squad is a family now",
         "canon_proper_noun": false
       },
       {
         "id": "papa",
         "term": "Papa",
-        "meaning": "Leader of adults.",
-        "usage": "Papa's orders",
+        "meaning": "Leader of the adults",
+        "usage": "Papa's orders are absolute",
         "canon_proper_noun": false
       },
       {
         "id": "connection",
         "term": "connection",
-        "meaning": "Mental link.",
-        "usage": "connection failed",
+        "meaning": "Mental link between partners",
+        "usage": "the connection failed again",
         "canon_proper_noun": false
       }
     ]
@@ -398,28 +398,28 @@
       {
         "id": "pilot_suit",
         "who": "Pilots",
-        "description": "Tight pilot suit.",
+        "description": "Tight pilot suit with matching color lines for partners",
         "renderer_outfit": "varsity",
         "target_outfit": "combat_suit"
       },
       {
         "id": "uniform",
         "who": "Off-duty",
-        "description": "Military uniform.",
+        "description": "Military uniform with code number on the collar",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
         "id": "adult",
         "who": "Adults",
-        "description": "Robes.",
+        "description": "Long robes and masks of the adults",
         "renderer_outfit": "scarf",
         "target_outfit": "robe_cape"
       },
       {
         "id": "casual",
         "who": "Dorm",
-        "description": "Casual clothes.",
+        "description": "Simple T-shirts and shorts in the dorm",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       }
@@ -486,13 +486,13 @@
       "parasites"
     ],
     "everyday_life": [
-      "Kids eat together in the dorm.",
-      "Pilots run drills.",
-      "Plantations crawl across the waste.",
-      "Adults never visit.",
-      "A girl reads picture books in the library.",
-      "Kids play by the pond.",
-      "Pairs practice sync."
+      "Kids eat dinner together at a long table in the dorm.",
+      "Pilots run drills in the hangar every morning.",
+      "The fortress cities crawl slowly across the wastes.",
+      "Adults never visit the children's dorm.",
+      "A girl reads old picture books in the dorm library.",
+      "Kids play by the pond in the small forest outside.",
+      "Partners practice syncing by holding hands."
     ],
     "environments": [
       {
@@ -624,10 +624,10 @@
     ]
   },
   "tone": {
-    "vibe": "Bittersweet teen mecha romance.",
-    "stakes": "Partners, the future.",
-    "humor": "Dorm comedy.",
-    "pacing": "Bonding, battle, heartbreak.",
+    "vibe": "Bittersweet teen mecha romance about kids discovering love and freedom.",
+    "stakes": "Partners, the squad and a future they choose themselves.",
+    "humor": "Dorm comedy, teasing and awkward crushes.",
+    "pacing": "Bonding, battles and heartbreak in turns.",
     "themes": [
       "love",
       "growing up",

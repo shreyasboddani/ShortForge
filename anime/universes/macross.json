@@ -125,67 +125,67 @@
       }
     ],
     "costs_limits": [
-      "Transforming takes timing.",
-      "Songs need an audience.",
-      "Fold jumps can go wrong.",
-      "Missiles run out."
+      "Changing modes at the wrong moment leaves a fighter wide open to fire.",
+      "A song only works when the enemy can actually hear it live or on broadcast.",
+      "Fold jumps burn fuel and sometimes land the ship somewhere unknown.",
+      "Missile pods empty fast, and a dry fighter has only its gun pod left."
     ],
     "combat_logic": [
-      "Transform for the situation.",
-      "Songs can stop wars.",
-      "Missile swarms overwhelm.",
-      "Teams protect idols."
+      "Pick the mode for the moment: jet to chase, hover to strafe, robot to hold ground.",
+      "Escorts protect the singer, because the song is the fleet's best weapon.",
+      "Swarm missiles overwhelm a single target before its defenses can react.",
+      "Giant armadas win by numbers, so the humans must win by surprise."
     ],
     "naming_pattern": "Squadrons named after animals: '<Animal> Squadron'. Never canon squadron names.",
     "rules": [
       {
         "id": "transform",
-        "text": "Variable fighters transform among three modes.",
+        "text": "Variable fighters switch between jet, half-walker and full robot modes, and good pilots change modes mid-maneuver.",
         "kind": "hard"
       },
       {
         "id": "song",
-        "text": "Songs can affect aliens.",
+        "text": "Music reaches enemy soldiers who were raised without culture; a live song can make whole fleets hesitate or defect.",
         "kind": "hard"
       },
       {
         "id": "fold",
-        "text": "Fold drives jump through space.",
+        "text": "Fold drives jump a ship across space in moments, but a misjump can strand it far from any known world.",
         "kind": "hard"
       },
       {
         "id": "ship_city",
-        "text": "Giant ships carry cities.",
+        "text": "Giant colony warships carry entire cities inside their hulls, with streets, schools and shops.",
         "kind": "hard"
       },
       {
         "id": "micronize",
-        "text": "Giants can shrink to human size.",
+        "text": "Giant warriors can be shrunk to human size in special chambers, which is how spies and defectors enter the city.",
         "kind": "hard"
       },
       {
         "id": "love_triangle",
-        "text": "Stories feature love triangles.",
+        "text": "Stories often turn on a pilot torn between two people, usually a singer and a fellow officer.",
         "kind": "soft"
       },
       {
         "id": "no_magic",
-        "text": "No magic.",
+        "text": "There is no magic; songs work through emotion and culture shock, not spells.",
         "kind": "hard"
       },
       {
         "id": "missiles",
-        "text": "Missiles are the main weapon.",
+        "text": "Fighters carry missile pods, and swarms of micro-missiles are the main weapon in dogfights.",
         "kind": "hard"
       },
       {
         "id": "idols",
-        "text": "Idols are famous across the fleet.",
+        "text": "Idol singers are celebrities across the fleet, and their concerts are broadcast to every ship.",
         "kind": "hard"
       },
       {
         "id": "military",
-        "text": "The military runs the fleet.",
+        "text": "The fleet's military runs defense and launches fighters whenever giant scouts appear.",
         "kind": "hard"
       }
     ],
@@ -193,113 +193,113 @@
       {
         "id": "valkyrie",
         "term": "Valkyrie",
-        "meaning": "Transforming fighter.",
-        "usage": "my Valkyrie",
+        "meaning": "Transforming fighter that switches between jet and robot",
+        "usage": "my Valkyrie is out of missiles",
         "canon_proper_noun": false
       },
       {
         "id": "battroid",
         "term": "Battroid",
-        "meaning": "Robot mode.",
-        "usage": "Battroid mode",
+        "meaning": "Full humanoid robot mode for close fights",
+        "usage": "switch to Battroid and hold the street",
         "canon_proper_noun": false
       },
       {
         "id": "gerwalk",
         "term": "Gerwalk",
-        "meaning": "Hybrid mode.",
-        "usage": "Gerwalk",
+        "meaning": "Half-jet, half-legs hover mode for low flight",
+        "usage": "drop to Gerwalk over the river",
         "canon_proper_noun": false
       },
       {
         "id": "fold_t",
         "term": "fold",
-        "meaning": "Space jump.",
-        "usage": "fold now",
+        "meaning": "Instant jump across space by a fold drive",
+        "usage": "prepare to fold in thirty seconds",
         "canon_proper_noun": false
       },
       {
         "id": "idol_t",
         "term": "idol",
-        "meaning": "Pop star.",
-        "usage": "an idol",
+        "meaning": "Famous pop singer the whole fleet adores",
+        "usage": "the idol is singing live tonight",
         "canon_proper_noun": false
       },
       {
         "id": "culture",
         "term": "culture",
-        "meaning": "What aliens lack.",
-        "usage": "culture",
+        "meaning": "Music, art and romance the giants never knew",
+        "usage": "they've never felt culture before",
         "canon_proper_noun": false
       },
       {
         "id": "zentradi",
         "term": "Zentradi",
-        "meaning": "Giant aliens.",
-        "usage": "a Zentradi fleet",
+        "meaning": "Race of giant warriors bred only for war",
+        "usage": "a Zentradi scout fleet just folded in",
         "canon_proper_noun": true
       },
       {
         "id": "micronian",
         "term": "Micronian",
-        "meaning": "Human-sized.",
-        "usage": "Micronians",
+        "meaning": "What the giants call normal-sized humans",
+        "usage": "the Micronians are singing again",
         "canon_proper_noun": false
       },
       {
         "id": "missile_t",
         "term": "missile massacre",
-        "meaning": "Swarm attack.",
-        "usage": "missiles everywhere",
+        "meaning": "Swarm of micro-missiles fired all at once",
+        "usage": "a missile massacre lit up the sky",
         "canon_proper_noun": false
       },
       {
         "id": "fleet",
         "term": "fleet",
-        "meaning": "Group of ships.",
-        "usage": "the fleet",
+        "meaning": "Group of warships traveling together",
+        "usage": "the fleet is moving to the next planet",
         "canon_proper_noun": false
       },
       {
         "id": "stage",
         "term": "stage",
-        "meaning": "Concert.",
-        "usage": "the stage",
+        "meaning": "Concert stage where songs are performed live",
+        "usage": "she freezes the second she's on stage",
         "canon_proper_noun": false
       },
       {
         "id": "squad",
         "term": "squadron",
-        "meaning": "Pilot group.",
-        "usage": "our squadron",
+        "meaning": "Pilot team that flies and fights together",
+        "usage": "our squadron lost two fighters",
         "canon_proper_noun": false
       },
       {
         "id": "bridge",
         "term": "bridge",
-        "meaning": "Ship command.",
-        "usage": "the bridge",
+        "meaning": "Command deck of a giant warship",
+        "usage": "the bridge ordered us to launch",
         "canon_proper_noun": false
       },
       {
         "id": "song_t",
         "term": "song",
-        "meaning": "Weapon.",
-        "usage": "a song",
+        "meaning": "A song used to move hearts in battle",
+        "usage": "a song can stop this war",
         "canon_proper_noun": false
       },
       {
         "id": "cockpit",
         "term": "cockpit",
-        "meaning": "Seat.",
-        "usage": "cockpit",
+        "meaning": "Seat inside a fighter where the pilot sits",
+        "usage": "she climbed into my cockpit",
         "canon_proper_noun": false
       },
       {
         "id": "macross_t",
         "term": "Macross",
-        "meaning": "Giant ship.",
-        "usage": "the Macross",
+        "meaning": "Giant battle fortress carrying a city",
+        "usage": "the Macross is transforming",
         "canon_proper_noun": true
       }
     ]
@@ -383,28 +383,28 @@
       {
         "id": "flight",
         "who": "Pilots",
-        "description": "Flight suit.",
+        "description": "Padded flight suit with a squadron patch and helmet clipped at the hip",
         "renderer_outfit": "varsity",
         "target_outfit": "combat_suit"
       },
       {
         "id": "idol_w",
         "who": "Idols",
-        "description": "Stage dress.",
+        "description": "Bright stage dress with ribbons, sleeves and a headset mic",
         "renderer_outfit": "striped",
         "target_outfit": ""
       },
       {
         "id": "uniform",
         "who": "Officers",
-        "description": "Uniform.",
+        "description": "Fleet officer uniform with a crisp jacket and cap",
         "renderer_outfit": "scarf",
         "target_outfit": ""
       },
       {
         "id": "civil",
         "who": "Civilians",
-        "description": "Casual.",
+        "description": "Casual jackets, sneakers and T-shirts with idol logos",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       }
@@ -471,13 +471,13 @@
       "citizens"
     ],
     "everyday_life": [
-      "Citizens shop in a ship city.",
-      "Idols sing on TV.",
-      "Kids play with jet toys.",
-      "Pilots train in simulators.",
-      "Cafés serve dumplings.",
-      "Concerts sell out.",
-      "Fans wave lights."
+      "Citizens shop and go to school inside a warship drifting through space.",
+      "Idols sing on TV while families eat dinner in tiny ship apartments.",
+      "Kids fold paper Valkyries and race them down the hallways.",
+      "Pilots train in simulators until they can switch modes without thinking.",
+      "A dumpling café is packed every night with off-duty crew.",
+      "Concert tickets sell out in seconds and fans wave glow sticks.",
+      "Sirens send civilians into shelters whenever giant scouts appear."
     ],
     "environments": [
       {
@@ -609,10 +609,10 @@
     ]
   },
   "tone": {
-    "vibe": "Romantic space opera with songs.",
-    "stakes": "Survival and love.",
-    "humor": "Light.",
-    "pacing": "Concerts and battles.",
+    "vibe": "Romantic space opera where songs and fighter jets matter equally.",
+    "stakes": "The survival of a city drifting through space, and the hearts of pilots and singers.",
+    "humor": "Light romantic comedy, awkward confessions and backstage chaos.",
+    "pacing": "Concerts and quiet romance broken by sudden battles that end in songs.",
     "themes": [
       "culture vs war",
       "love",
