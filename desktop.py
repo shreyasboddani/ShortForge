@@ -120,7 +120,40 @@ QSplitter::handle { background: #1d2130; }
 """
 
 
+from PySide6.QtCore import QAbstractListModel, QModelIndex
+
+
+class UniverseList(QAbstractListModel):
+    def __init__(self, rows, history, parent=None):
+        super().__init__(parent)
+        self.all=self.rows=rows
+        self.used={x['universe_id']:x['date'] for x in history}
+
+    def rowCount(self,parent=QModelIndex()):
+        return 0 if parent.isValid() else len(self.rows)
+
+    def data(self,index,role=Qt.DisplayRole):
+        from datetime import date
+        if index.isValid() and role in (Qt.DisplayRole, Qt.ToolTipRole):
+            r=self.rows[index.row()]
+            day=self.used.get(r['id'])
+            age=f'{(date.today()-date.fromisoformat(day)).days} days ago' if day else 'Unused'
+            return f"{r['title']}\n{', '.join(r['subgenres'])}\n{r['status'].upper()} · {r['depth_score']} · {age}"
+
+    def filter(self,query,genre,status,lru):
+        self.beginResetModel()
+        self.rows=[r for r in self.all if (not genre or genre in r['subgenres'])
+                   and (not status or (status=='draft')==(r['status']=='draft'))
+                   and query.strip().casefold() in ' '.join([r['title'],r['system_name'],r['id'],*r['aliases']]).casefold()]
+        if lru:
+            self.rows.sort(key=lambda r:self.used.get(r['id'],''))
+        self.endResetModel()
+
+
+
 class WorkerEvents(QObject):
+    anime_report=Signal(str)
+    anime_text=Signal(str)
     text = Signal(str)
     done = Signal(str, bool)
     direction = Signal(object)
@@ -407,14 +440,14 @@ class StudioWindow(QMainWindow):
             self.navigation.append(control)
             self.pages.addWidget(build())
         anime_index = self.pages.count()
-        anime_nav = button('Anime Drama', lambda checked=False, i=anime_index: self.go(i))
+        anime_nav = button('Anime Universe Studio', lambda checked=False, i=anime_index: self.go(i))
         anime_nav.setCheckable(True)
         anime_nav.setProperty('nav', True)
-        anime_nav.setProperty('base', 'Anime Drama')
+        anime_nav.setProperty('base', 'Anime Universe Studio')
         anime_nav.setToolTip('Create anime-inspired power stories, separate from the main batch flow')
         nav.insertWidget(nav.indexOf(self.navigation[0]) + 1, anime_nav)
         self.navigation.append(anime_nav)
-        self.pages.addWidget(self.build_anime())
+        self.pages.addWidget(QWidget())  # reserved legacy nav slot, Cloud stays at 6
         cloud_index = self.pages.count()
         cloud_nav = button('Cloud + Local', lambda checked=False, i=cloud_index: self.go(i))
         cloud_nav.setCheckable(True)
@@ -424,6 +457,8 @@ class StudioWindow(QMainWindow):
         nav.insertWidget(nav.indexOf(anime_nav) + 1, cloud_nav)
         self.navigation.append(cloud_nav)
         self.pages.addWidget(self.build_cloud())
+        self.pages.addWidget(self.build_anime())
+        anime_nav.setStyleSheet("font-size:12px;padding:4px")
         nav.addStretch(1)
         self.worker_badge = label('Idle', 'muted')
         nav.addWidget(self.worker_badge)
@@ -481,7 +516,7 @@ class StudioWindow(QMainWindow):
     def go(self, index):
         if self.pages.currentIndex() == 3:
             self.remember_release()
-        self.pages.setCurrentIndex(index)
+        self.pages.setCurrentIndex(self.pages.count()-1 if index==5 else index)
         for i, control in enumerate(self.navigation):
             control.setChecked(index == i)
         if index != 2:
@@ -767,81 +802,299 @@ class StudioWindow(QMainWindow):
         return widget
 
     def build_anime(self):
-        widget, root = self.page('Create anime-inspired drama',
-                                 'An original hero in a world with the kind of powers your favorite anime has: a '
-                                 'power everyone laughs at, a threat nothing else can stop, and the reveal. This '
-                                 'runs beside the main workflow and never changes it.')
-        top = QHBoxLayout()
-        top.setSpacing(16)
-        make_card, body = card('New anime drama')
-        body.addWidget(label('Anime to draw from', 'muted'))
-        self.anime_name = QLineEdit(self.settings.value('animeSource', ''))
-        self.anime_name.setPlaceholderText('e.g. Black Clover, Naruto, Jujutsu Kaisen, My Hero Academia, Demon Slayer')
-        self.anime_name.setMaxLength(80)
-        self.anime_name.setMinimumHeight(38)
-        body.addWidget(self.anime_name)
-        grid = QGridLayout()
-        grid.setHorizontalSpacing(14)
-        grid.setVerticalSpacing(5)
-        self.anime_count = combo([(f'{n} video{"s" if n != 1 else ""}', n) for n in BATCH_SIZES if n <= 5])
-        self.anime_seconds = QSpinBox()
-        self.anime_seconds.setRange(90, MAX_SECONDS)
-        self.anime_seconds.setSingleStep(10)
+        import anime_cloud as ac
+        from PySide6.QtWidgets import QBoxLayout, QListView, QSizePolicy
+        widget, root = self.page('Anime Universe Studio', 'Original cast   /   Classic Blender   /   Separate anime-1 writer')
+        scroller = QScrollArea()
+        scroller.setWidgetResizable(True)
+        scroller.setFrameShape(QFrame.NoFrame)
+        root.addWidget(scroller)
+        inner = QWidget()
+        scroller.setWidget(inner)
+        columns = QBoxLayout(QBoxLayout.LeftToRight,inner)
+        self.anime_columns = columns
+        library, left = card('Universes')
+        detail, middle = card('World guide')
+        controls, right = card('Story builder')
+        for part, weight in ((library, 3),(detail,4),(controls,4)):
+            part.setMinimumWidth(214)
+            columns.addWidget(part,weight)
+        prefs = self.settings
+        def bind(key, control, signal, get):
+            signal.connect(lambda *_: prefs.setValue('anime/'+key,get()))
+            return control
+        def choose(key, entries):
+            obj = combo(entries)
+            obj.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+            obj.setMinimumContentsLength(5)
+            obj.setCurrentIndex(max(0,obj.findData(prefs.value('anime/'+key))))
+            return bind(key,obj,obj.currentIndexChanged,obj.currentData)
+        def check(key,caption,default=False):
+            obj=QCheckBox(caption)
+            obj.setChecked(prefs.value('anime/'+key,default,type=bool))
+            return bind(key,obj,obj.toggled,obj.isChecked)
+        self.anime_search = search = QLineEdit(prefs.value('anime/search',''))
+        bind('search',search,search.textChanged,search.text)
+        search.setPlaceholderText('Search title, alias or system')
+        left.addWidget(search)
+        genres = ac.U.UniverseProfile.model_fields['subgenres'].annotation.__args__[0].__args__
+        self.anime_genre=choose('genre',[('All genres','')]+[(x.replace('_',' ').title(),x) for x in genres])
+        self.anime_status=choose('status',[('All profiles',''),('Reviewed+','reviewed'),('Drafts','draft')])
+        self.anime_lru=check('lru','Least recently used')
+        self.anime_model=UniverseList(ac.U.index_rows(),ac.history(),self)
+        self.anime_view=QListView()
+        self.anime_view.setModel(self.anime_model)
+        self.anime_view.setMinimumHeight(250)
+        self.anime_view.setSpacing(4)
+        for ctrl in (self.anime_genre,self.anime_status,self.anime_lru,self.anime_view,
+                     button('Suggest a universe',self.suggest_anime)):
+            left.addWidget(ctrl)
+        self.anime_title=label('','heading')
+        self.anime_banner=label('','muted')
+        middle.addWidget(self.anime_title)
+        middle.addWidget(self.anime_banner)
+        self.anime_tabs=tabs=QTabWidget()
+        tabs.setMinimumHeight(335)
+        tabs.setUsesScrollButtons(True)
+        middle.addWidget(tabs)
+        for name in ('Power','World','Look','Rules','Packet'):
+            tabs.addTab(QTextBrowser(),name)
+        tabs.setCurrentIndex(prefs.value('anime/tab',0,type=int))
+        bind('tab',tabs,tabs.currentChanged,tabs.currentIndex)
+        middle.addWidget(button('Copy universe packet',lambda:self.anime_copy('packet')))
+        self.anime_choices={}
+        grid=QGridLayout()
+        right.addLayout(grid)
+        for i,(key,caption,values) in enumerate([
+            ('story_shape','Story shape',()),('power_category','Power',()),('start_tier','Starting tier',()),
+            ('threat','Threat',()),('other_person_role','Other lead',ac.ROLES),('tone','Tone',ac.TONES)]):
+            obj=choose(key,[('Auto','auto')]+[(v.title(),v) for v in values])
+            self.anime_choices[key]=obj
+            grid.addWidget(label(caption,'muted'),i//2*2,i%2)
+            grid.addWidget(obj,i//2*2+1,i%2)
+        self.anime_count=choose('count',[(f'{n} video(s)',n) for n in (1,3,5,10)])
+        self.anime_seconds=QSpinBox()
+        self.anime_seconds.setRange(90,MAX_SECONDS)
         self.anime_seconds.setSuffix(' seconds')
-        self.anime_seconds.setValue(max(90, DEFAULT_SECONDS))
-        for column, (title, control) in enumerate((('How many', self.anime_count), ('Length', self.anime_seconds))):
-            grid.addWidget(label(title, 'muted'), 0, column)
-            grid.addWidget(control, 1, column)
-        body.addLayout(grid)
-        body.addWidget(label('Your spin (optional)', 'muted'))
-        self.anime_idea = multiline(placeholder='e.g. “My power is a cracked sword that only works when I’m scared.” '
-                                                'Leave empty for a fresh idea.', height=62)
-        self.anime_idea.setMaximumHeight(84)
-        body.addWidget(self.anime_idea)
-        self.anime_button = button('Create anime drama', self.create_anime, True)
-        self.anime_button.setMinimumHeight(44)
-        self.anime_write_only = QCheckBox('Stop after the story plans')
-        self.anime_write_only.setToolTip('Write and check the stories first. Render them later from the Queue.')
-        body.addLayout(layout_buttons(self.anime_button, self.anime_write_only))
-        self.anime_note = label('Uses the story writer model, render quality and encoder from Create.', 'hint')
-        body.addWidget(self.anime_note)
-        body.addStretch(1)
-        top.addWidget(make_card, 3)
-        how_card, how = card('How it works')
-        for line in ('Original hero, people, names and plot. It borrows the anime’s kind of world and powers, never '
-                     'its characters, lines or story.',
-                     'Everyone’s power glows in its own color. Yours looks useless, and an early clue sets up the reveal.',
-                     'Power shots get their own animation: blasts that leave the hands and power-ups with rising light.',
-                     'The batch shows up in Queue and Videos like any other, and still needs your approval to publish.'):
-            how.addWidget(label('•  ' + line, 'muted'))
-        how.addStretch(1)
-        top.addWidget(how_card, 2)
-        root.addLayout(top)
-        root.addStretch(1)
+        self.anime_seconds.setValue(prefs.value('anime/seconds',120,type=int))
+        bind('seconds',self.anime_seconds,self.anime_seconds.valueChanged,self.anime_seconds.value)
+        grid.addWidget(self.anime_count,6,0)
+        grid.addWidget(self.anime_seconds,6,1)
+        self.anime_anchors=QListWidget()
+        self.anime_anchors.setFixedHeight(78)
+        self.anime_anchors.itemChanged.connect(self.anime_anchor_changed)
+        right.addWidget(label('Setting anchors · choose up to three','muted'))
+        right.addWidget(self.anime_anchors)
+        self.anime_idea=spin=QLineEdit(prefs.value('anime/spin',''))
+        spin.setMaxLength(400)
+        spin.setPlaceholderText('Optional story direction')
+        bind('spin',spin,spin.textChanged,spin.text)
+        self.anime_avoid=check('avoid','Avoid recent premises',True)
+        self.anime_write_only=check('plans','Stop after the story plans')
+        self.anime_writer=choose('writer',[('Cloud writer · ChatGPT anime branch','cloud'),('Local writer · Ollama','local')])
+        for ctrl in (spin,self.anime_avoid,self.anime_write_only,self.anime_writer):
+            right.addWidget(ctrl)
+        self.anime_cloud_panel=panel=QWidget()
+        box=QVBoxLayout(panel)
+        box.setContentsMargins(0,0,0,0)
+        box.addLayout(layout_buttons(button('Copy setup',lambda:self.anime_copy('setup')),
+                                     button('Copy update',lambda:self.anime_copy('update'))))
+        box.addWidget(button('Copy batch prompt',lambda:self.anime_copy('batch'),True))
+        box.addWidget(button('Fetch from ChatGPT',lambda:self.anime_task('fetch')))
+        self.anime_raw=multiline(placeholder='Paste anime-1 JSON',height=85)
+        box.addWidget(self.anime_raw)
+        box.addLayout(layout_buttons(button('Open JSON',self.anime_open),button('Check',lambda:self.anime_task('check'))))
+        self.anime_auto=check('auto','Auto-upload · public YouTube')
+        box.addWidget(self.anime_auto)
+        box.addWidget(button('Stage && render'.replace('&&','&'),lambda:self.anime_task('stage'),True))
+        right.addWidget(panel)
+        self.anime_button=button('Write locally',self.create_anime,True)
+        right.addWidget(self.anime_button)
+        self.anime_report=multiline(read_only=True,height=76,placeholder='Story checks and import results')
+        right.addWidget(self.anime_report)
+        right.addStretch()
+        def switch():
+            cloud=self.anime_writer.currentData()=='cloud'
+            panel.setVisible(cloud)
+            self.anime_button.setVisible(not cloud)
+        self.anime_writer.currentIndexChanged.connect(switch)
+        switch()
+        self.events.anime_text.connect(self.anime_raw.setPlainText)
+        self.events.anime_report.connect(self.anime_report.setPlainText)
+        self.anime_view.selectionModel().currentChanged.connect(self.anime_select)
+        self.anime_timer=QTimer(self,interval=150,singleShot=True)
+        self.anime_timer.timeout.connect(self.anime_filter)
+        search.textChanged.connect(lambda *_:self.anime_timer.start())
+        for obj in (self.anime_genre,self.anime_status):
+            obj.currentIndexChanged.connect(self.anime_filter)
+        self.anime_lru.toggled.connect(self.anime_filter)
+        self.anime_filter()
         return widget
 
-    def create_anime(self):
-        if self.producing():
-            self.error('Finish the active task before creating another batch.')
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if hasattr(self,'anime_columns'):
+            from PySide6.QtWidgets import QBoxLayout
+            self.anime_columns.setDirection(QBoxLayout.TopToBottom if self.width()<1220 else QBoxLayout.LeftToRight)
+
+    def anime_filter(self,*_):
+        import anime_universe as u
+        model=self.anime_model
+        saved=self.settings.value('anime/universe','') or u.resolve(self.settings.value('animeSource','')) or 'black_clover'
+        model.filter(self.anime_search.text(),self.anime_genre.currentData(),self.anime_status.currentData(),self.anime_lru.isChecked())
+        row=next((i for i,x in enumerate(model.rows) if x['id']==saved),0)
+        if model.rows:
+            self.anime_view.setCurrentIndex(model.index(row))
+        else:
+            self.anime_banner.setText('No matches. Clear the search or filters.')
+
+    def suggest_anime(self):
+        import anime_cloud as ac
+        from datetime import date
+        recent=[r['universe_id'] for r in ac.history() if (date.today()-date.fromisoformat(r['date'])).days<14]
+        rows=[r for r in self.anime_model.all if r['status']!='draft']
+        if not rows:
+            return self.error('No reviewed profiles available')
+        uid=min(rows,key=lambda r:(recent.count(r['id']),self.anime_model.used.get(r['id'],'')))['id']
+        self.anime_search.clear()
+        self.anime_genre.setCurrentIndex(0)
+        self.anime_status.setCurrentIndex(1)
+        self.settings.setValue('anime/universe',uid)
+        self.anime_filter()
+
+    def anime_select(self,index,*_):
+        import anime_universe as u
+        if not index.isValid():
             return
-        name = self.anime_name.text().strip()
-        if not name:
-            self.error('Type the anime the story should draw from, like Black Clover.')
+        p=self.anime_profile=u.load_profile(self.anime_model.rows[index.row()]['id'])
+        self.settings.setValue('anime/universe',p.id)
+        ps=p.power_system
+        self.anime_title.setText(p.title)
+        self.anime_banner.setText(('Draft profile: facts not verified' if p.status=='draft' else p.status.title())+
+                                  f'  ·  v{p.version}  ·  {u.estimate(u.universe_packet(p))} tokens')
+        self.anime_auto.setEnabled(p.status!='draft')
+        for k,rows in [('story_shape',p.story_shapes),('power_category',ps.categories),
+                       ('start_tier',sorted(ps.tiers,key=lambda t:t.order)[:3]),('threat',p.threats)]:
+            obj=self.anime_choices[k]
+            obj.blockSignals(True)
+            obj.clear()
+            obj.addItem('Auto','auto')
+            for x in rows:
+                obj.addItem(x.id.replace('_',' ').title(),x.id)
+            obj.setCurrentIndex(max(0,obj.findData(self.settings.value('anime/'+k))))
+            obj.blockSignals(False)
+        self.anime_anchors.blockSignals(True)
+        self.anime_anchors.clear()
+        saved=self.settings.value('anime/anchors/'+p.id,'').split(',')
+        for env in p.world.environments:
+            item=QListWidgetItem(env.name,self.anime_anchors)
+            item.setData(Qt.UserRole,env.id)
+            item.setCheckState(Qt.Checked if env.id in saved else Qt.Unchecked)
+        self.anime_anchors.blockSignals(False)
+        def guide(data):
+            if isinstance(data,dict):
+                return ''.join('<p><b>'+escape(k.replace('_',' ').title())+'</b><br>'+guide(v)+'</p>' for k,v in data.items())
+            if isinstance(data,list):
+                return '<br>'.join(guide(v) for v in data)
+            return escape(str(data))
+        swatches=' '.join(f'<span style="color:{x.color}">●</span> {escape(x.name)}' for x in ps.categories)
+        for i,data in enumerate([ps.model_dump(),p.world.model_dump(),
+                                dict(art=p.visual_dna.model_dump(),render=p.render_map.model_dump(),wardrobe=p.character_design.model_dump()),
+                                dict(hard_rules=[x.text for x in ps.rules if x.kind=='hard'],never_break=p.guardrails.never_break,
+                                     blocked_names=len(p.guardrails.canon_characters),sources=[s.title for s in p.sources])]):
+            self.anime_tabs.widget(i).setHtml((swatches if i==0 else '')+guide(data))
+        self.anime_tabs.widget(4).setPlainText(u.universe_packet(p))
+
+    def anime_anchor_changed(self,item):
+        ids=self.anime_builder()['setting_anchors']
+        if len(ids)>3:
+            item.setCheckState(Qt.Unchecked)
             return
-        try:
-            write_only = self.anime_write_only.isChecked()
-            if not write_only:
+        self.settings.setValue('anime/anchors/'+self.anime_profile.id,','.join(ids))
+
+    def anime_builder(self):
+        anchors=[self.anime_anchors.item(i) for i in range(self.anime_anchors.count())]
+        return dict(count=self.anime_count.currentData(),seconds=self.anime_seconds.value(),spin=self.anime_idea.text(),
+                    avoid=self.anime_avoid.isChecked(),setting_anchors=[x.data(Qt.UserRole) for x in anchors if x.checkState()==Qt.Checked],
+                    **{k:v.currentData() for k,v in self.anime_choices.items()})
+
+    def anime_copy(self,key):
+        import anime_cloud as ac
+        if not self.anime_view.currentIndex().isValid():
+            return self.error('Select a universe')
+        data={'setup':ac.ANIME_SETUP_PROMPT,'update':ac.ANIME_UPDATE_PROMPT,
+              'packet':ac.U.universe_packet(self.anime_profile)}
+        text=data[key] if key in data else ac.build_anime_batch_prompt(self.anime_profile,self.anime_builder(),ac.history())
+        QApplication.clipboard().setText(text)
+        self.statusBar().showMessage(f'Copied {key} · approximately {ac.U.estimate(text)} tokens')
+
+    def anime_open(self):
+        path,_=QFileDialog.getOpenFileName(self,'Anime Writer batch','','JSON (*.json)')
+        if path:
+            try:
+                self.anime_raw.setPlainText(Path(path).read_text('utf-8-sig'))
+            except (OSError,ValueError) as e:
+                self.error(e)
+
+    def anime_task(self,action):
+        import anime_cloud as ac
+        if self.producing() or not self.anime_view.currentIndex().isValid():
+            return self.error('Select a universe and finish the active job first.')
+        p=self.anime_profile
+        raw=self.anime_raw.toPlainText()
+        config=self.anime_builder()
+        seconds=config['seconds']
+        preset,encoder=self.preset.currentData(),self.encoder.currentData()
+        plans=self.anime_write_only.isChecked()
+        auto=None
+        if action=='stage' and not plans:
+            try:
                 self.check_music()
-            model = self.model.currentData()
-            idea = f'Anime: {name}\n{self.anime_idea.toPlainText().strip()}'.strip()[:900]
-            batch = enqueue(self.anime_count.currentData(), 'anime_drama', self.preset.currentData(), model, idea, '',
-                            self.anime_seconds.value(), self.encoder.currentData())
-        except (ValueError, OSError) as error:
-            self.error(error)
-            return
-        self.settings.setValue('animeSource', name)
-        self.start_render(batch, self.minutes.value() or None, write_only)
-        self.update_home()
+                if self.anime_auto.isEnabled():
+                    auto=self._auto_youtube_choice(self.anime_auto)
+            except (OSError,ValueError) as e:
+                return self.error(e)
+        def task():
+            try:
+                if action=='fetch':
+                    from cloud_browser import fetch_stories_from_chatgpt
+                    dest=fetch_stories_from_chatgpt(config['count'],chat_title=ac.CHAT,seconds=seconds,
+                        mode='anime_drama',anime_request=(ac.build_anime_batch_prompt(p,config,ac.history()),p),
+                        say=self.events.text.emit,cancel_check=self.cancel_download.is_set)
+                    self.events.anime_text.emit(Path(dest).read_text('utf8'))
+                    result='Fetched and checked. Inspect before staging.'
+                elif action=='check':
+                    pkg=ac.parse(raw,p,seconds=seconds)
+                    result='\n'.join(f'{i}. {s.title} · passed' for i,s in enumerate(pkg.stories,1))
+                else:
+                    batch,n=ac.enqueue_anime(raw,p,seconds,preset=preset,encoder=encoder,use_local_writer=False,
+                                             notify=self.events.text.emit,auto_youtube=auto)
+                    if plans:
+                        result=f'{batch} · staged {n} plans. Check Queue for status.'
+                    else:
+                        rows=run_batch(batch,notify=self.events.text.emit)
+                        result='\n'.join(f"{r['title']} · {r['status']}" for r in rows)
+                self.events.anime_report.emit(result)
+                return result
+            except Exception as e:
+                self.events.anime_report.emit(str(e))
+                raise
+        self.work('Anime Universe Studio · '+action,task)
+
+    def create_anime(self):
+        if self.producing() or not self.anime_view.currentIndex().isValid():
+            return self.error('Select a universe and finish any active job first.')
+        plans=self.anime_write_only.isChecked()
+        try:
+            if not plans:
+                self.check_music()
+            idea='Anime: '+self.anime_profile.id+'\n'+json.dumps(self.anime_builder(),ensure_ascii=False)
+            batch=enqueue(self.anime_count.currentData(),'anime_drama',self.preset.currentData(),
+                          self.model.currentData(),idea,'',self.anime_seconds.value(),self.encoder.currentData())
+            self.start_render(batch,self.minutes.value() or None,plans)
+        except (ValueError,OSError) as e:
+            self.error(e)
+
 
     def build_cloud(self):
         from cloud_browser import DEFAULT_CHAT, DEFAULT_PORT, discover_chrome_profiles
@@ -1035,9 +1288,9 @@ class StudioWindow(QMainWindow):
             tail = 'runs automatically when current batch finishes.' if (busy and self.queue_armed) else 'ready — click Start Queued Batch.'
             self.cloud_queue_label.setText(f'Queued next ({len(pending)}): {summary} · {tail}')
 
-    def _auto_youtube_choice(self):
+    def _auto_youtube_choice(self, box=None):
         """The batch's auto-upload settings from the checkbox and the last Publish choices, or None when off."""
-        box = getattr(self, 'auto_youtube', None)
+        box = box if box is not None else getattr(self, 'auto_youtube', None)
         if box is None or not box.isChecked():
             return None
         music = HOME / 'music/background.json'

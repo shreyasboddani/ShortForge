@@ -62,7 +62,7 @@ class ClassicContract(unittest.TestCase):
         src = (Path(__file__).resolve().parents[1] / 'desktop.py').read_text('utf8')
         self.assertEqual(re.findall(r"\('([^']+)', self\.build_\w+\)", src)[:5],
                          ['Create', 'Queue', 'Videos', 'Publish', 'Setup'])
-        # 94ca20b actually appends Cloud AFTER Anime. Keep the baseline visible until the UI migration.
+        # 94ca20b actually appends Cloud AFTER Anime. The migration reserves slot 5.
         pages = re.findall(r'self.pages.addWidget\(self.build_(\w+)\(\)\)', src)
-        self.assertEqual(pages, ['anime', 'cloud'])
+        self.assertEqual(pages, ['cloud', 'anime'])
 
