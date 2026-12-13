@@ -70,7 +70,7 @@ class Wardrobe(Strict):
     who: str                       # faction/role wearing it
     description: str               # silhouette, layers, colors, insignia
     renderer_outfit: Literal['varsity','satchel','overalls','hoodie','striped','scarf']  # closest today
-    target_outfit: str = ''        # Phase-5 outfit id if a better one is added (e.g. 'robe_cape')
+    target_outfit: Literal['','robe_cape','noble_coat','haori','kimono','gakuran','hero_suit','combat_suit','armor_light','gi'] = ''  # anime-only Blender costume
 
 class Gear(Strict):
     id: str = Id

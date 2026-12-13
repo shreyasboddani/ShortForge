@@ -122,7 +122,8 @@ def inherit(s,p):
 
 def snapshot(s,p):
     b=s.anime
-    return dict(universe_id=p.id,profile_version=p.version,profile_sha=U.profile_sha(p),
+    dress=next((x for x in p.character_design.wardrobe if x.id==b.hero.wardrobe),None)
+    return dict(target_outfit=dress.target_outfit if dress else '',universe_id=p.id,profile_version=p.version,profile_sha=U.profile_sha(p),
                 story_shape=b.story_shape,axes=b.axes,wardrobe=b.hero.wardrobe,
                 colors=[c.color for c in p.power_system.categories],
                 cast_style=p.render_map.cast_style,power_style=p.render_map.power_style)

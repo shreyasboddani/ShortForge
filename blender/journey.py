@@ -381,6 +381,68 @@ def cliff(m, rng, phase, state):
     return root
 
 
+ANIME_OUTFITS = ('robe_cape', 'noble_coat', 'haori', 'kimono', 'gakuran', 'hero_suit', 'combat_suit', 'armor_light',
+                 'gi')
+WIDE_SLEEVES = ('robe_cape', 'haori', 'kimono')
+
+
+def anime_outfit(outfit, torso, coat, trim, m):
+    """Anime-gated costumes (only reached when the job carries an anime snapshot), built from the same block kit."""
+    if outfit == 'robe_cape':
+        box('Robe skirt', (0, 0, -.12), (.74, .43, .27), coat, .03, torso)
+        box('Cape', (0, .225, .06), (.80, .05, .86), m['ink'], .02, torso)
+        box('Cape collar', (0, .06, .64), (.72, .36, .09), m['ink'], .03, torso)
+        disk('Cape clasp', (0, -.215, .58), .05, .02, m['brass'], torso, front=True)
+    elif outfit == 'noble_coat':
+        box('Coat tails', (0, .03, -.15), (.71, .38, .32), coat, .02, torso)
+        box('High collar', (0, .02, .66), (.56, .34, .10), trim, .02, torso)
+        for x in (-.09, .09):
+            for z in (.16, .30, .44):
+                disk('Coat button', (x, -.212, z), .025, .015, m['brass'], torso, front=True)
+        for s in (-1, 1):
+            box('Epaulette', (s * .30, 0, .64), (.18, .30, .05), m['brass'], .015, torso)
+    elif outfit == 'haori':
+        box('Haori hem', (0, 0, -.13), (.72, .42, .27), coat, .025, torso)
+        for s in (-1, 1):
+            box('Haori lapel', (s * .13, -.215, .30), (.09, .03, .66), trim, .008, torso)
+        box('Haori cord', (0, -.24, .38), (.18, .02, .025), m['cream'], .006, torso)
+        disk('Haori crest', (0, .205, .45), .09, .015, trim, torso, front=True)
+    elif outfit == 'kimono':
+        box('Kimono skirt', (0, 0, -.16), (.70, .41, .34), coat, .025, torso)
+        for s in (-1, 1):
+            box('Crossed collar', (s * .07, -.212, .46), (.07, .025, .36), trim, .008, torso).rotation_euler.y = s * .5
+        box('Obi sash', (0, 0, .11), (.71, .41, .14), trim, .02, torso)
+        box('Obi cord', (0, -.215, .11), (.30, .02, .03), m['gold'], .006, torso)
+    elif outfit == 'gakuran':
+        box('Gakuran front', (0, -.205, .32), (.66, .03, .64), m['navy'], .012, torso)
+        box('Standing collar', (0, .0, .66), (.56, .36, .11), m['navy'], .025, torso)
+        for z in (.08, .20, .32, .44, .56):
+            disk('Gakuran button', (0, -.226, z), .026, .015, m['brass'], torso, front=True)
+    elif outfit == 'hero_suit':
+        disk('Chest emblem', (0, -.215, .44), .11, .02, trim, torso, front=True)
+        box('Hero belt', (0, 0, .07), (.71, .41, .08), m['ink'], .015, torso)
+        box('Belt buckle', (0, -.215, .07), (.13, .03, .10), m['gold'], .01, torso)
+        box('Short cape', (0, .22, .30), (.70, .04, .60), trim, .015, torso)
+    elif outfit == 'combat_suit':
+        box('Chest rig', (0, -.215, .38), (.58, .05, .34), m['charcoal'], .02, torso)
+        for x in (-.18, 0, .18):
+            box('Mag pouch', (x, -.25, .32), (.13, .04, .14), m['slate'], .012, torso)
+        box('Utility belt', (0, 0, .08), (.71, .41, .08), m['ink'], .015, torso)
+        box('Collar guard', (0, 0, .64), (.60, .38, .08), m['charcoal'], .025, torso)
+    elif outfit == 'armor_light':
+        box('Breastplate', (0, -.205, .38), (.62, .07, .44), m['silver'], .04, torso)
+        for s in (-1, 1):
+            ellipsoid('Pauldron', (s * .36, 0, .60), (.17, .20, .09), m['silver'], torso)
+            box('Tasset', (s * .16, -.19, -.06), (.22, .05, .16), m['silver'], .02, torso)
+        box('Sword belt', (0, 0, .07), (.71, .41, .07), m['wood'], .015, torso)
+    elif outfit == 'gi':
+        for s in (-1, 1):
+            box('Gi lapel', (s * .07, -.212, .44), (.08, .025, .40), trim, .008, torso).rotation_euler.y = s * .45
+        box('Gi belt', (0, 0, .10), (.71, .41, .08), m['ink'], .015, torso)
+        for s in (-1, 1):
+            box('Belt tail', (s * .06, -.22, .0), (.06, .02, .16), m['ink'], .006, torso)
+
+
 def rig(side, m, seed, setting, look=None):
     left = side == 'left'
     x = .02 if left else 1.10
@@ -438,6 +500,8 @@ def rig(side, m, seed, setting, look=None):
         box('Bag strap', (0, -.235, .35), (.075, .045, .78), m['wood'], .01, torso).rotation_euler.y = -.74
         box('Crossbody bag', (.21, -.255, .12), (.31, .13, .25), m['wood'], .033, torso)
         box('Pocket flap', (.21, -.324, .17), (.30, .03, .11), m['sand'], .012, torso)
+    elif outfit in ANIME_OUTFITS:
+        anime_outfit(outfit, torso, coat, trim, m)
     elif look and look.get('strict_wardrobe'):
         pass
     elif setting in ('coast', 'alpine'):
@@ -574,6 +638,8 @@ def rig(side, m, seed, setting, look=None):
         box('Upper sleeve', (0, 0, -.13), (.24, .28, .29), trim if outfit == 'varsity' else coat, .022, arm)
         elbow = pivot('Elbow', (0, 0, -.267), arm)
         box('Lower sleeve', (0, 0, -.112), (.205, .225, .246), trim if outfit == 'varsity' else coat, .022, elbow)
+        if outfit in WIDE_SLEEVES:
+            box('Wide sleeve', (0, .02, -.10), (.29, .34, .22), coat, .02, elbow)
         hand = pivot('Hand', (0, -.009, -.257), elbow)
         box('Palm', (0, 0, -.02), (.153, .16, .139), skin, .020, hand)
         arms.append(arm)
@@ -1804,6 +1870,9 @@ def main(job):
         anchor, scale = landmark_fit(detail)
         shape_design(pivot(detail['name'], anchor), detail, m, scale)
     cast_look = dict(job.get('cast_look') or {})
+    costume = (job.get('anime') or {}).get('target_outfit')
+    if costume in ANIME_OUTFITS:  # anime only: the hero wears the universe's costume
+        cast_look['left'] = dict(cast_look.get('left') or {}, outfit=costume)
     stranger = rules.featured_side(b) if b.get('featured') is not None else None
     extra_id = b.get('extra_id') if b.get('extra_id') is not None else job.get('index', 0)
     if stranger:  # a townsperson the line is about: in the lead's spot, or beside the lead in a two-shot

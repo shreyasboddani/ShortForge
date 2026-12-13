@@ -6,7 +6,7 @@ import random
 import bpy
 from mathutils import Vector
 
-from scene import box, disk, key, label, material, torus
+from scene import box, disk, key, label, material, pivot, rod, torus
 
 GLOW = {
     'red': (1, .05, .04), 'blue': (.08, .35, 1), 'green': (.10, 1, .30), 'gold': (1, .58, .08),
@@ -235,10 +235,66 @@ def at(t, frames):
     return max(1, min(frames, round(1 + t * (frames - 1))))
 
 
-def power_fx(actor, mark, move, frames):
-    """Anime drama effects: a glowing blast that leaves the hands (cast) or a power rising (power)."""
+def styled_fx(root, color, move, style, frames):
+    """Anime-universe variants of power_fx: slash, beam or ring casts, and ring or flare power-ups."""
+    light = bpy.data.lights.new(f'Power {style}', 'POINT')
+    light.color, light.shadow_soft_size = GLOW[color], .5
+    lamp = bpy.data.objects.new(f'Power {style}', light)
+    bpy.context.collection.objects.link(lamp)
+    lamp.parent, lamp.location = root, (0, -.7, 1.05)
+    for t, energy in ((0, 0), (.34, 0), (.4, 420), (.75, 220), (1, 0) if move == 'cast' else (1, 200)):
+        light.energy = energy
+        light.keyframe_insert('energy', frame=at(t, frames))
+    if move == 'cast' and style == 'slash':  # a tilted crescent that flies out of the swing
+        arc = pivot('Power slash', (0, -.6, 1.0), root)
+        arc.rotation_euler.y = .55
+        edge = glow(color, 14)
+        points = [(.6 * math.sin(a), 0, .6 * math.cos(a) - .3) for a in (math.radians(d) for d in range(-75, 76, 15))]
+        for i, (a, b) in enumerate(zip(points, points[1:])):
+            rod('Slash edge', a, b, .02 + .06 * math.sin(math.pi * (i + .5) / (len(points) - 1)), edge, arc)
+        for t, y, size in ((0, -.6, .001), (.34, -.6, .001), (.4, -.8, 1.0), (.75, -5, 1.6), (.8, -5, .001), (1, -5, .001)):
+            arc.location.y = y
+            arc.scale = (size * 1.4, size, size * .7)
+            key(arc, at(t, frames), 'location', 'scale')
+    elif move == 'cast' and style == 'beam':  # a solid column of light that grows from the hands
+        core = disk('Power beam', (0, -.6, 1.02), .09, 1, glow(color, 16), root, front=True)
+        disk('Power beam glow', (0, 0, 0), .22, 1, veil(color, .3, 4), core)
+        for t, length in ((0, .001), (.34, .001), (.45, 6), (.8, 6), (.9, .001), (1, .001)):
+            core.location.y = -.6 - length / 2
+            core.scale.z = length
+            key(core, at(t, frames), 'location', 'scale')
+    elif move == 'cast' and style == 'ring':  # a widening ring pushed forward
+        ring = torus('Power ring cast', (0, -.6, 1.02), .3, .04, glow(color, 12), root, front=True)
+        for t, y, size in ((0, -.6, .001), (.34, -.6, .001), (.4, -.7, .6), (.75, -4.5, 3), (.8, -4.5, .001), (1, -4.5, .001)):
+            ring.location.y = y
+            ring.scale = (size,) * 3
+            key(ring, at(t, frames), 'location', 'scale')
+    elif move == 'power' and style == 'ring':  # rings climbing the body one after another
+        for i in range(3):
+            ring = torus('Power climb ring', (0, 0, .1), .5, .03, glow(color, 10), root)
+            start = .1 + .18 * i
+            for t, z, size in ((0, .1, .001), (start, .1, .001), (start + .05, .1, 1), (start + .45, 2.4, 1.4),
+                               (min(1, start + .5), 2.4, .001), (1, 2.4, .001)):
+                ring.location.z = z
+                ring.scale = (size,) * 3
+                key(ring, at(t, frames), 'location', 'scale')
+    elif move == 'power' and style == 'flare':  # a pillar of light bursting up around the hero
+        pillar = disk('Power pillar', (0, 0, 1.4), .55, 2.8, veil(color, .35, 6), root, vertices=40)
+        core = disk('Power pillar core', (0, 0, 1.4), .16, 2.8, glow(color, 14), root, vertices=24)
+        for obj in (pillar, core):
+            for t, w in ((0, .001), (.12, .001), (.25, 1.3), (.7, 1), (.9, .001), (1, .001)):
+                obj.scale = (w, w, 1 if w > .01 else .001)
+                key(obj, at(t, frames), 'scale')
+
+
+def power_fx(actor, mark, move, frames, style=None):
+    """Anime drama effects: a glowing blast that leaves the hands (cast) or a power rising (power).
+    style comes from the anime universe (cast_style or power_style); orb and sparks keep the original look."""
     color = power_color(mark)
     root = actor[0]
+    if style in (('slash', 'beam', 'ring') if move == 'cast' else ('ring', 'flare') if move == 'power' else ()):
+        styled_fx(root, color, move, style, frames)
+        return
     if move == 'cast':
         bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=.17)
         orb = bpy.context.object
@@ -366,8 +422,9 @@ def dress(rig, m, job, actors, paths, camera):
                 moving = shot['action'] in MOVING and (shot['actor'] == side or shot.get('_together'))
                 trail(actor, mark, paths.get(side, [])[::2] if moving else [])
     if shot['action'] in ('cast', 'power') and shot['actor'] in actors:
+        styles = job.get('anime') or {}
         power_fx(actors[shot['actor']], mark_for(rule, shot['actor'], shot) if kind else None, shot['action'],
-                 job['frames'])
+                 job['frames'], styles.get('cast_style' if shot['action'] == 'cast' else 'power_style'))
     count = shot['blocking'].get('crowd', 0)
     if count and shot['camera'] != 'insert':
         townsfolk(rig, m, job['seed'], job['setting'], rule, job['frames'], min(6, count), camera,
