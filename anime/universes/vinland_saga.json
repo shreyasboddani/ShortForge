@@ -1,0 +1,728 @@
+{
+  "id": "vinland_saga",
+  "title": "Vinland Saga",
+  "aliases": [
+    "Vinrando Saga"
+  ],
+  "subgenres": [
+    "seinen",
+    "martial_arts"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Vinland Saga manga, prologue and farm arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and historical details before review."
+    }
+  ],
+  "power_system": {
+    "name": "Viking warrior skill, oaths and the choice to stop fighting",
+    "system_kind": "none",
+    "source": "There is no magic: strength comes from training, survival and reputation in a brutal Viking age, where warriors win glory and slaves farm for masters.",
+    "acquisition": "Children train with fathers or warbands; reputations are earned in battle and on raids.",
+    "awakening_age": null,
+    "visible_signature": "A small fighter with twin daggers leaping across shields; snowy fjords and longships at dawn.",
+    "categories": [
+      {
+        "id": "duelist",
+        "name": "Dagger duelist",
+        "description": "A fast, small fighter who wins with agility, daggers and sheer anger.",
+        "everyday_use": "A boy practices with a wooden knife on a ship's deck while others nap.",
+        "combat_use": "Leaping over shields and striking from angles no one expects.",
+        "visual": "Twin short blades and a blur of leaps.",
+        "color": "orange",
+        "counters": [
+          "berserker"
+        ]
+      },
+      {
+        "id": "commander",
+        "name": "Warband commander",
+        "description": "A cunning leader who wins with strategy, lies and timing.",
+        "everyday_use": "A captain trades jokes and plans raids by the fire.",
+        "combat_use": "Ambushes, false surrenders and clever tricks.",
+        "visual": "A smiling man in a fur cloak leaning on a sword.",
+        "color": "gold",
+        "counters": [
+          "duelist"
+        ]
+      },
+      {
+        "id": "berserker",
+        "name": "Berserker giant",
+        "description": "A massive warrior who loves fighting and fears nothing.",
+        "everyday_use": "A giant laughs while lifting barrels at the harbor.",
+        "combat_use": "Smashing walls and throwing logs at enemies.",
+        "visual": "A huge man swinging two axes at once.",
+        "color": "red",
+        "counters": [
+          "commander"
+        ]
+      },
+      {
+        "id": "pacifist",
+        "name": "Peaceful warrior",
+        "description": "A former fighter who chooses to never fight again, using only defense.",
+        "everyday_use": "A farmer helps clear forest and plants wheat with his friend.",
+        "combat_use": "Dodging and enduring blows without striking back.",
+        "visual": "A tired man holding his ground with empty hands.",
+        "color": "green",
+        "counters": [
+          "berserker"
+        ]
+      },
+      {
+        "id": "king",
+        "name": "Young king",
+        "description": "A ruler who builds power through politics and ruthless choices.",
+        "everyday_use": "A prince listens silently to advisors in a cold hall.",
+        "combat_use": "Commanding armies and manipulating loyalties.",
+        "visual": "A golden crown and a cold gaze.",
+        "color": "white",
+        "counters": [
+          "pacifist"
+        ]
+      },
+      {
+        "id": "slave",
+        "name": "Farm slave",
+        "description": "A laborer working to buy freedom through hard work.",
+        "everyday_use": "A slave clears tree stumps all day to earn his freedom.",
+        "combat_use": "Endurance and cleverness rather than violence.",
+        "visual": "Dirty clothes, an axe and a field of stumps.",
+        "color": "blue",
+        "counters": [
+          "king"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "slave_t",
+        "label": "Slave",
+        "meaning": "Owned laborer.",
+        "order": 0
+      },
+      {
+        "id": "farmer",
+        "label": "Free farmer",
+        "meaning": "Owns land.",
+        "order": 1
+      },
+      {
+        "id": "warrior",
+        "label": "Warrior",
+        "meaning": "Fighter with a reputation.",
+        "order": 2
+      },
+      {
+        "id": "jarl",
+        "label": "Jarl or king",
+        "meaning": "Ruler of lands.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Every wound is real, heals slowly and can easily kill.",
+      "Fighting builds hatred that passes from one generation to the next.",
+      "Choosing peace means facing violent men with empty hands.",
+      "A warrior's reputation draws challengers looking for glory."
+    ],
+    "combat_logic": [
+      "Speed beats size if the small fighter dodges the first blow.",
+      "Lies, patience and timing win more wars than raw strength.",
+      "A true warrior is someone who needs no sword at all.",
+      "Shield walls hold firm until one person breaks the line."
+    ],
+    "naming_pattern": "Names follow Norse styles, like '<Name> son of <Father>'. Never canon names.",
+    "rules": [
+      {
+        "id": "no_magic",
+        "text": "There is no magic at all; every power is human skill, training or endurance.",
+        "kind": "hard"
+      },
+      {
+        "id": "raids",
+        "text": "Vikings raid coastal villages each spring for gold, food and slaves.",
+        "kind": "hard"
+      },
+      {
+        "id": "duels",
+        "text": "Formal duels with witnesses can settle disputes, debts and challenges.",
+        "kind": "hard"
+      },
+      {
+        "id": "oath",
+        "text": "An oath to a leader binds a warrior until death or until he is released.",
+        "kind": "hard"
+      },
+      {
+        "id": "slaves",
+        "text": "Slaves can earn their freedom through years of work or by being bought out.",
+        "kind": "hard"
+      },
+      {
+        "id": "glory",
+        "text": "Warriors seek a glorious death in battle to reach the warriors' afterlife.",
+        "kind": "hard"
+      },
+      {
+        "id": "winter",
+        "text": "Harsh northern winters force raids and trade to stop for months.",
+        "kind": "hard"
+      },
+      {
+        "id": "history",
+        "text": "Events echo real history in Northern Europe around the eleventh century.",
+        "kind": "hard"
+      },
+      {
+        "id": "peace",
+        "text": "The hero's journey turns from blind revenge to a search for real peace.",
+        "kind": "soft"
+      },
+      {
+        "id": "farm",
+        "text": "Quiet farm life fills long arcs between rare bursts of violence.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "viking",
+        "term": "viking",
+        "meaning": "Norse raider who sails to plunder coasts",
+        "usage": "the vikings landed on the beach at dawn",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "warband",
+        "term": "warband",
+        "meaning": "Group of raiders loyal to one captain",
+        "usage": "join our warband and you share the loot",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "longship",
+        "term": "longship",
+        "meaning": "Narrow wooden Viking boat with oars",
+        "usage": "the longship sails out at sunrise",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "jarl_t",
+        "term": "jarl",
+        "meaning": "Norse lord who rules land and warriors",
+        "usage": "the jarl commands us to sail south",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "thrall",
+        "term": "thrall",
+        "meaning": "Slave owned by a farmer or lord",
+        "usage": "he's a thrall now, bought at the market",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "duel_t",
+        "term": "duel",
+        "meaning": "Formal one-on-one fight with witnesses",
+        "usage": "I challenge you to a duel at sunrise",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "valhalla",
+        "term": "warrior's hall",
+        "meaning": "Afterlife hall for warriors who die fighting",
+        "usage": "he's in the warrior's hall now, drinking",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shieldwall",
+        "term": "shield wall",
+        "meaning": "Line of overlapping shields held together",
+        "usage": "hold the shield wall, don't let them through",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "raid_t",
+        "term": "raid",
+        "meaning": "Sudden attack on a village for plunder",
+        "usage": "another raid will come this spring",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "oath_t",
+        "term": "oath",
+        "meaning": "Sworn promise that binds a warrior",
+        "usage": "I swear an oath on my father's sword",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "freedom",
+        "term": "freedom",
+        "meaning": "Life after slavery, owning yourself",
+        "usage": "I'll earn my freedom with this field",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "farm_t",
+        "term": "farm",
+        "meaning": "Land cleared and worked by slaves",
+        "usage": "the farm needs another field cleared",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "enemy",
+        "term": "enemy",
+        "meaning": "Someone you have sworn to hate",
+        "usage": "I don't need an enemy anymore",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fjord",
+        "term": "fjord",
+        "meaning": "Narrow inlet of the sea between cliffs",
+        "usage": "the village sits by a frozen fjord",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "saga",
+        "term": "saga",
+        "meaning": "Long Norse tale told around fires",
+        "usage": "that would make a saga worth telling",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "vinland_t",
+        "term": "Vinland",
+        "meaning": "Legendary land of peace",
+        "usage": "let's sail to Vinland",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Realistic, detailed lines.",
+    "shading": "Natural tones, cold northern light.",
+    "lighting": "Gray seas, snowy fields and warm hearths.",
+    "atmosphere": "Harsh Viking age of raids, slavery and hard-earned peace.",
+    "palette": [
+      "fjord blue",
+      "snow white",
+      "fur brown",
+      "fire orange"
+    ],
+    "composition": [
+      "longship on stormy sea",
+      "boy with daggers facing a giant",
+      "farmers in a wheat field"
+    ],
+    "vfx_language": [
+      "snow flurries",
+      "sparks from blades",
+      "sea spray"
+    ],
+    "signature_shapes": [
+      "longship",
+      "dagger",
+      "shield"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "trail",
+    "mark_meaning": "Trails show a fighter's speed.",
+    "hero_power_colors": [
+      "orange",
+      "gold",
+      "red",
+      "green",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "cool",
+      "warm",
+      "gloomy"
+    ],
+    "backdrops": [
+      "sea",
+      "hills",
+      "mountains",
+      "forest_mist"
+    ],
+    "floors": [
+      "dirt",
+      "grass",
+      "snow",
+      "wood"
+    ],
+    "walls": [
+      "brown",
+      "gray",
+      "white",
+      "wood"
+    ],
+    "cast_style": "slash",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "follow",
+      "low"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "small fighter with twin daggers",
+      "bearded commander in a cloak",
+      "giant with two axes"
+    ],
+    "wardrobe": [
+      {
+        "id": "warrior_w",
+        "who": "Warriors",
+        "description": "Fur cloak, chainmail and boots",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "farmer_w",
+        "who": "Farmers",
+        "description": "Rough wool tunic and belt",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "noble_w",
+        "who": "Nobles",
+        "description": "Embroidered tunics and furs",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "slave_w",
+        "who": "Slaves",
+        "description": "Tattered shirt and bare feet",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "braided beard",
+      "scarred face",
+      "angry eyes"
+    ],
+    "gear": [
+      {
+        "id": "dagger",
+        "name": "dagger",
+        "looks_like": "a short knife",
+        "sculpt_hint": "short blade"
+      },
+      {
+        "id": "shield",
+        "name": "round shield",
+        "looks_like": "a wooden shield",
+        "sculpt_hint": "disc"
+      },
+      {
+        "id": "axe",
+        "name": "axe",
+        "looks_like": "a woodcutter's axe",
+        "sculpt_hint": "handle, wedge"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "clan banners",
+      "slave collars"
+    ],
+    "oc_rules": [
+      "No angry blond boy seeking revenge on his father's killer.",
+      "No charismatic commander who raised him.",
+      "OC raiders get new names.",
+      "OC lands are invented."
+    ]
+  },
+  "world": {
+    "regions": [
+      "icy north",
+      "English coast",
+      "farmland"
+    ],
+    "institutions": [
+      "warbands",
+      "royal court",
+      "farm estates"
+    ],
+    "factions": [
+      "vikings",
+      "kings",
+      "slaves"
+    ],
+    "hierarchy": [
+      "king",
+      "jarls",
+      "warriors",
+      "farmers",
+      "slaves"
+    ],
+    "everyday_life": [
+      "Villagers fish and mend nets beside the icy fjord.",
+      "Children play with wooden swords on the rocky shore.",
+      "Warriors drink mead and boast in a smoky long hall.",
+      "Slaves clear tree stumps and plant wheat on a big farm.",
+      "Merchants trade furs and amber at a busy harbor market.",
+      "Families gather around the hearth through the long winter.",
+      "Old men tell sagas of distant lands beside the fire."
+    ],
+    "environments": [
+      {
+        "id": "fjord",
+        "name": "Icy Fjord",
+        "kind": "exterior",
+        "floor": "snow",
+        "walls": "white",
+        "backdrop": "sea",
+        "mood": "cool",
+        "visual_brief": "Quiet village by an icy fjord",
+        "architecture": "Wooden huts, docks, boats",
+        "lighting": "Cold sunlight",
+        "key_objects": [
+          "hut",
+          "dock",
+          "boat"
+        ],
+        "landmark_hint": "a dock"
+      },
+      {
+        "id": "longship_e",
+        "name": "Longship",
+        "kind": "exterior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "sea",
+        "mood": "cool",
+        "visual_brief": "Viking ship crossing a stormy sea",
+        "architecture": "Oars, mast, shields",
+        "lighting": "Gray storm light",
+        "key_objects": [
+          "oar",
+          "mast",
+          "shield"
+        ],
+        "landmark_hint": "a mast"
+      },
+      {
+        "id": "hall",
+        "name": "Long Hall",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Hall where warriors feast",
+        "architecture": "Long tables, hearth, pillars",
+        "lighting": "Firelight",
+        "key_objects": [
+          "table",
+          "hearth",
+          "horn"
+        ],
+        "landmark_hint": "a hearth"
+      },
+      {
+        "id": "farm",
+        "name": "Farm",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "brown",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Farm where slaves work for freedom",
+        "architecture": "Fields, barns, stumps",
+        "lighting": "Golden sunlight",
+        "key_objects": [
+          "stump",
+          "axe",
+          "barn"
+        ],
+        "landmark_hint": "a barn"
+      },
+      {
+        "id": "battlefield",
+        "name": "Muddy Battlefield",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "gray",
+        "backdrop": "hills",
+        "mood": "gloomy",
+        "visual_brief": "Muddy field after a clash",
+        "architecture": "Shields, banners, mud",
+        "lighting": "Gray overcast",
+        "key_objects": [
+          "shield",
+          "banner",
+          "spear"
+        ],
+        "landmark_hint": "a banner"
+      },
+      {
+        "id": "castle",
+        "name": "Stone Fort",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Stone fort under siege",
+        "architecture": "Walls, gates, towers",
+        "lighting": "Torchlight",
+        "key_objects": [
+          "gate",
+          "tower",
+          "torch"
+        ],
+        "landmark_hint": "a gate"
+      },
+      {
+        "id": "forest",
+        "name": "Snowy Forest",
+        "kind": "exterior",
+        "floor": "snow",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Snowy forest where a duel takes place",
+        "architecture": "Pines, snow, path",
+        "lighting": "Pale light",
+        "key_objects": [
+          "pine",
+          "rock",
+          "path"
+        ],
+        "landmark_hint": "a big pine"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Epic, grounded Viking drama about violence and finding peace.",
+    "stakes": "Revenge, survival and a dream of a peaceful land.",
+    "humor": "Warrior banter and farm friendship.",
+    "pacing": "Long arcs of war, then slow peaceful growth.",
+    "themes": [
+      "revenge vs peace",
+      "what makes a true warrior",
+      "freedom"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "mentor_debt",
+      "fit": "Serving a father's killer.",
+      "world_hook": "In this town, a boy fights for the man he wants to kill."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Enemies become farm friends.",
+      "world_hook": "In this town, two slaves clear a field together and dream of freedom."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A small fighter beats a giant.",
+      "world_hook": "In this town, a small boy with daggers challenges the biggest warrior alive."
+    }
+  ],
+  "threats": [
+    {
+      "id": "raiders",
+      "kind": "raiding warband",
+      "signature": "Vikings raid a peaceful village at dawn.",
+      "beats_normal_powers_by": "Villagers can't fight trained warriors.",
+      "counter_hint": "Hiding and a brave stand."
+    },
+    {
+      "id": "giant",
+      "kind": "berserker giant",
+      "signature": "A giant warrior who loves war crushes a fort.",
+      "beats_normal_powers_by": "Too strong for normal soldiers.",
+      "counter_hint": "Speed and clever footwork."
+    },
+    {
+      "id": "king_t",
+      "kind": "ruthless king",
+      "signature": "A king seizes farmland for war.",
+      "beats_normal_powers_by": "Armies and law.",
+      "counter_hint": "Words and courage, not swords."
+    },
+    {
+      "id": "revenge",
+      "kind": "revenge",
+      "signature": "A boy's hatred eats away his life.",
+      "beats_normal_powers_by": "Anger blinds him.",
+      "counter_hint": "Finding a new purpose."
+    },
+    {
+      "id": "winter_t",
+      "kind": "harsh winter",
+      "signature": "Winter freezes the farm and food runs out.",
+      "beats_normal_powers_by": "Nature can't be fought.",
+      "counter_hint": "Sharing and planning."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No magic.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No glorifying slavery.",
+      "No real historical slurs."
+    ],
+    "canon_characters": [
+      "Thorfinn Karlsefni",
+      "Askeladd",
+      "Thorkell",
+      "Canute",
+      "Einar",
+      "Thors Snorresson",
+      "Leif Erikson",
+      "Bjorn",
+      "Ketil",
+      "Olmar",
+      "Floki",
+      "Hild",
+      "Gudrid",
+      "Arnheid",
+      "Sweyn Forkbeard",
+      "Ylva"
+    ],
+    "signature_moves": [
+      "Jomsvikings",
+      "Ketil's farm",
+      "Thorfinn's daggers",
+      "Askeladd's band",
+      "Thors the Troll of Jom",
+      "Vinland dream"
+    ],
+    "signature_combos": [
+      "An angry blond boy with daggers serving his father's killer",
+      "A giant who laughs in battle"
+    ],
+    "famous_lines": [
+      "Thorfinn has no enemies"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
+    "content_limits": [
+      "No gore.",
+      "No glorified slavery."
+    ]
+  }
+}

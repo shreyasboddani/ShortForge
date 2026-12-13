@@ -1,0 +1,729 @@
+{
+  "id": "tokyo_ghoul",
+  "title": "Tokyo Ghoul",
+  "aliases": [
+    "Tokyo Guru"
+  ],
+  "subgenres": [
+    "seinen",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Tokyo Ghoul manga, first part",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, ranks and rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Ghoul predator organs, investigator weapons and half-ghoul hunger",
+    "system_kind": "supernatural",
+    "source": "Ghouls look human but survive only by eating humans; a special organ releases a weapon-like appendage from the body. Investigators fight back with weapons made from those organs.",
+    "acquisition": "Ghouls are born with the organ; a rare few humans become half-ghouls after an organ transplant.",
+    "awakening_age": null,
+    "visible_signature": "One eye turning black with a red iris while glowing crystal-red tendrils burst from the back.",
+    "categories": [
+      {
+        "id": "wing",
+        "name": "Wing type",
+        "description": "Ghoul organ from the shoulders that shoots crystal shards like a wing.",
+        "everyday_use": "A café waitress hides her ghoul eye behind bangs while serving coffee.",
+        "combat_use": "Rapid shard volleys from mid range and fast dashes.",
+        "visual": "A flickering flame-like wing raining red shards.",
+        "color": "violet",
+        "counters": [
+          "scale"
+        ]
+      },
+      {
+        "id": "armor",
+        "name": "Armor type",
+        "description": "Organ from the shoulder blades forming a hard shell or blade over the arm.",
+        "everyday_use": "A ghoul blocks a falling beam at a building site without blinking.",
+        "combat_use": "Heavy defense and drills that pierce steel.",
+        "visual": "A thick armored blade covering a fighter's arm.",
+        "color": "blue",
+        "counters": [
+          "wing"
+        ]
+      },
+      {
+        "id": "tendril",
+        "name": "Tendril type",
+        "description": "Organ from the lower back that forms heavy, regenerating tentacles.",
+        "everyday_use": "A student hides his hunger while studying in the library.",
+        "combat_use": "Crushing blows and fast healing.",
+        "visual": "Four red tentacles lashing from the lower back.",
+        "color": "red",
+        "counters": [
+          "armor"
+        ]
+      },
+      {
+        "id": "scale",
+        "name": "Tail type",
+        "description": "Organ from the tailbone forming a single long, balanced tail.",
+        "everyday_use": "A ghoul moves gracefully through crowded train stations.",
+        "combat_use": "Balanced attacks and flexible strikes.",
+        "visual": "A long scaled tail whipping through the air.",
+        "color": "green",
+        "counters": [
+          "tendril"
+        ]
+      },
+      {
+        "id": "investigator",
+        "name": "Ghoul investigator",
+        "description": "Human agents carrying briefcases that open into ghoul-organ weapons.",
+        "everyday_use": "An investigator buys coffee before checking reports in the ward office.",
+        "combat_use": "Quinque weapons, teamwork and tactical traps.",
+        "visual": "Briefcase snapping open into a giant blade.",
+        "color": "white",
+        "counters": [
+          "tendril"
+        ]
+      },
+      {
+        "id": "half",
+        "name": "Half-ghoul",
+        "description": "A human turned ghoul by transplant, torn between two worlds.",
+        "everyday_use": "A college student forces himself to drink coffee, the only food he can stomach.",
+        "combat_use": "Erratic, powerful attacks as hunger takes over.",
+        "visual": "One red eye and a mask with a zipper mouth.",
+        "color": "black",
+        "counters": [
+          "investigator"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "human",
+        "label": "Human",
+        "meaning": "Ordinary person.",
+        "order": 0
+      },
+      {
+        "id": "ghoul",
+        "label": "Ghoul",
+        "meaning": "Born predator hiding among people.",
+        "order": 1
+      },
+      {
+        "id": "rated",
+        "label": "Rated ghoul",
+        "meaning": "Given a threat rating by investigators.",
+        "order": 2
+      },
+      {
+        "id": "top",
+        "label": "Special-class",
+        "meaning": "Most dangerous rating.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Ghouls must eat humans or starve, and starving makes them lose control.",
+      "Overusing the organ makes a ghoul ravenous and wild.",
+      "Investigator weapons break and need replacing.",
+      "Half-ghouls suffer from both human guilt and ghoul hunger."
+    ],
+    "combat_logic": [
+      "Organ types counter each other in a cycle.",
+      "Investigators use teams and traps, not raw power.",
+      "Feeding restores ghouls mid-battle, a dangerous shortcut.",
+      "Masks hide ghoul identities to protect their normal lives."
+    ],
+    "naming_pattern": "Ghouls are nicknamed by investigators after their masks or habits. Never canon nicknames.",
+    "rules": [
+      {
+        "id": "diet",
+        "text": "Ghouls can only digest human flesh and coffee; normal food tastes awful.",
+        "kind": "hard"
+      },
+      {
+        "id": "organ",
+        "text": "Each ghoul has one organ type that sets its weapon shape.",
+        "kind": "hard"
+      },
+      {
+        "id": "eyes",
+        "text": "A ghoul's eyes turn black and red when hungry or fighting.",
+        "kind": "hard"
+      },
+      {
+        "id": "masks",
+        "text": "Ghouls wear masks to hide their faces from investigators.",
+        "kind": "hard"
+      },
+      {
+        "id": "wards",
+        "text": "The city is split into wards, each with its own ghoul groups.",
+        "kind": "hard"
+      },
+      {
+        "id": "ratings",
+        "text": "Investigators rate ghouls by danger, from low to special-class.",
+        "kind": "hard"
+      },
+      {
+        "id": "weapons",
+        "text": "Investigator weapons are made from defeated ghouls' organs.",
+        "kind": "hard"
+      },
+      {
+        "id": "heal",
+        "text": "Ghouls heal quickly unless starved or struck by organ weapons.",
+        "kind": "hard"
+      },
+      {
+        "id": "cafe",
+        "text": "A café acts as a safe haven for peaceful ghouls.",
+        "kind": "soft"
+      },
+      {
+        "id": "identity",
+        "text": "Stories focus on identity and belonging between two worlds.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "ghoul_t",
+        "term": "ghoul",
+        "meaning": "Human-looking predator",
+        "usage": "she's a ghoul but she's kind",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kagune",
+        "term": "kagune",
+        "meaning": "Ghoul's weapon organ",
+        "usage": "his kagune came out",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "quinque",
+        "term": "quinque",
+        "meaning": "Weapon made from a ghoul organ",
+        "usage": "the investigator drew his quinque",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kakugan",
+        "term": "ghoul eye",
+        "meaning": "Black and red eye of a ghoul",
+        "usage": "his ghoul eye showed",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ward",
+        "term": "ward",
+        "meaning": "District of the city",
+        "usage": "the twentieth ward is calm",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mask_t",
+        "term": "mask",
+        "meaning": "Disguise hiding ghoul identity",
+        "usage": "never take off your mask",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rating",
+        "term": "rating",
+        "meaning": "Danger level assigned by investigators",
+        "usage": "he's rated S",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dove",
+        "term": "dove",
+        "meaning": "Ghoul slang for investigators",
+        "usage": "doves are on patrol",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "feeding",
+        "term": "feeding ground",
+        "meaning": "Territory where a ghoul hunts",
+        "usage": "stay out of his feeding ground",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "half_t",
+        "term": "half-ghoul",
+        "meaning": "Human turned ghoul",
+        "usage": "I'm a half-ghoul now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kakuja",
+        "term": "kakuja",
+        "meaning": "Armor from ghouls who eat ghouls",
+        "usage": "he's turning into a kakuja",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "binge",
+        "term": "binge eater",
+        "meaning": "Ghoul who eats wildly",
+        "usage": "a binge eater is loose",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "coffee_t",
+        "term": "coffee",
+        "meaning": "The only drink ghouls enjoy",
+        "usage": "coffee is all I can have",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gourmet",
+        "term": "gourmet",
+        "meaning": "Ghoul obsessed with taste",
+        "usage": "that gourmet is creepy",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "suitcase",
+        "term": "briefcase",
+        "meaning": "Case storing a quinque",
+        "usage": "his briefcase opened into a blade",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ccg",
+        "term": "CCG",
+        "meaning": "Ghoul investigation agency",
+        "usage": "the CCG raided the ward",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sharp, moody lines with intense close-ups.",
+    "shading": "Desaturated city tones with red highlights.",
+    "lighting": "Rainy streets, dim café lamps and cold office lights.",
+    "atmosphere": "Gloomy modern city where ghouls hide in plain sight.",
+    "palette": [
+      "ghoul red",
+      "rain gray",
+      "coffee brown",
+      "mask black"
+    ],
+    "composition": [
+      "student with one red eye in the rain",
+      "café counter at night",
+      "investigator opening a briefcase"
+    ],
+    "vfx_language": [
+      "red tendrils",
+      "crystal shards",
+      "eye shift"
+    ],
+    "signature_shapes": [
+      "eyepatch mask",
+      "briefcase",
+      "coffee cup"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A red glow marks ghoul eyes and organs when active.",
+    "hero_power_colors": [
+      "violet",
+      "blue",
+      "red",
+      "green",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "gloomy",
+      "cool",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "alley",
+      "houses",
+      "none"
+    ],
+    "floors": [
+      "street",
+      "wood",
+      "tile",
+      "concrete"
+    ],
+    "walls": [
+      "gray",
+      "brown",
+      "black",
+      "white"
+    ],
+    "cast_style": "slash",
+    "power_style": "flare",
+    "camera_bias": [
+      "shoulder",
+      "low",
+      "insert"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "thin student with an eyepatch mask",
+      "short-haired girl with a bunny mask",
+      "tall investigator with a briefcase"
+    ],
+    "wardrobe": [
+      {
+        "id": "college",
+        "who": "Students",
+        "description": "Hoodie, scarf and messenger bag",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "cafe_w",
+        "who": "Café staff",
+        "description": "Vest, apron and bow tie",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "investigator_w",
+        "who": "Investigators",
+        "description": "White coat over suit with briefcase",
+        "renderer_outfit": "satchel",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "ghoul_w",
+        "who": "Ghoul fighters",
+        "description": "Dark bodysuit and hooded cloak",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
+      }
+    ],
+    "hair_face": [
+      "one red eye",
+      "white hair",
+      "zipper mask"
+    ],
+    "gear": [
+      {
+        "id": "mask_g",
+        "name": "ghoul mask",
+        "looks_like": "a leather mask",
+        "sculpt_hint": "face shape, zipper"
+      },
+      {
+        "id": "briefcase",
+        "name": "briefcase",
+        "looks_like": "a briefcase",
+        "sculpt_hint": "box, handle"
+      },
+      {
+        "id": "cup",
+        "name": "coffee cup",
+        "looks_like": "a coffee cup",
+        "sculpt_hint": "cylinder, handle"
+      }
+    ],
+    "species_traits": [
+      "ghouls eat only humans"
+    ],
+    "faction_marks": [
+      "masks",
+      "CCG badges"
+    ],
+    "oc_rules": [
+      "No bookish student turned half-ghoul by a transplant.",
+      "No café of peaceful ghouls run by an old man.",
+      "OC ghouls get new masks and names.",
+      "OC organs are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "city wards",
+      "ghoul café",
+      "underground tunnels"
+    ],
+    "institutions": [
+      "investigation agency",
+      "ghoul organizations",
+      "university"
+    ],
+    "factions": [
+      "peaceful ghouls",
+      "violent ghoul gangs",
+      "investigators"
+    ],
+    "hierarchy": [
+      "special investigators",
+      "senior investigators",
+      "junior investigators",
+      "humans"
+    ],
+    "everyday_life": [
+      "Students study at a college library and grab coffee between classes.",
+      "Peaceful ghouls run a café and serve normal customers.",
+      "Investigators check reports on recent disappearances.",
+      "Commuters fill trains each morning.",
+      "A family has dinner while the news warns of a ghoul attack.",
+      "Ghouls share food quietly in hidden tunnels.",
+      "Neighbors gossip about strange noises at night."
+    ],
+    "environments": [
+      {
+        "id": "cafe",
+        "name": "Ghoul Café",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy café where ghouls hide in plain sight",
+        "architecture": "Counter, booths, coffee machine",
+        "lighting": "Warm lamps",
+        "key_objects": [
+          "counter",
+          "cup",
+          "machine"
+        ],
+        "landmark_hint": "a coffee machine"
+      },
+      {
+        "id": "street",
+        "name": "Rainy Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Rainy street where a ghoul attack happens",
+        "architecture": "Shops, crosswalk, signs",
+        "lighting": "Gray rainy light",
+        "key_objects": [
+          "umbrella",
+          "sign",
+          "pole"
+        ],
+        "landmark_hint": "a crosswalk"
+      },
+      {
+        "id": "office",
+        "name": "Investigation Office",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Sterile office planning ghoul raids",
+        "architecture": "Desks, maps, briefing room",
+        "lighting": "Cold light",
+        "key_objects": [
+          "desk",
+          "map",
+          "briefcase"
+        ],
+        "landmark_hint": "a ward map"
+      },
+      {
+        "id": "tunnel",
+        "name": "Underground Tunnel",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Tunnels where ghouls gather",
+        "architecture": "Pipes, puddles, rails",
+        "lighting": "Dim emergency lights",
+        "key_objects": [
+          "pipe",
+          "rail",
+          "lamp"
+        ],
+        "landmark_hint": "a pipe junction"
+      },
+      {
+        "id": "library",
+        "name": "College Library",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Library where a student reads novels",
+        "architecture": "Shelves, desks, windows",
+        "lighting": "Soft daylight",
+        "key_objects": [
+          "shelf",
+          "desk",
+          "book"
+        ],
+        "landmark_hint": "a reading desk"
+      },
+      {
+        "id": "rooftop",
+        "name": "Rooftop",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Rooftop where ghouls watch the city",
+        "architecture": "Railing, water tank, antennas",
+        "lighting": "Moonlight",
+        "key_objects": [
+          "rail",
+          "tank",
+          "antenna"
+        ],
+        "landmark_hint": "a water tank"
+      },
+      {
+        "id": "church",
+        "name": "Abandoned Church",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Ruined church used as a ghoul hideout",
+        "architecture": "Broken pews, altar, windows",
+        "lighting": "Moonlight through broken glass",
+        "key_objects": [
+          "pew",
+          "altar",
+          "window"
+        ],
+        "landmark_hint": "an altar"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Dark, emotional urban horror about a boy stuck between humans and monsters.",
+    "stakes": "Survival, identity and protecting friends on both sides.",
+    "humor": "Rare café banter and quirky ghouls.",
+    "pacing": "Slow dread, sudden violence and quiet aftermath.",
+    "themes": [
+      "identity",
+      "belonging",
+      "cycle of hate"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "forbidden_power",
+      "fit": "A student becomes half-ghoul.",
+      "world_hook": "In this town, some people look human but can't eat human food."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Hiding a ghoul friend.",
+      "world_hook": "In this town, a café hides peaceful monsters from investigators."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Investigators hunt a ghoul.",
+      "world_hook": "In this town, people vanish at night in one ward."
+    }
+  ],
+  "threats": [
+    {
+      "id": "binge",
+      "kind": "binge-eating ghoul",
+      "signature": "A ghoul hunts in another's territory and leaves a mess.",
+      "beats_normal_powers_by": "Wild hunger makes her unpredictable.",
+      "counter_hint": "Café ghouls and investigators corner her."
+    },
+    {
+      "id": "gourmet_t",
+      "kind": "gourmet ghoul",
+      "signature": "A stylish ghoul obsessed with tasting the hero.",
+      "beats_normal_powers_by": "Charming manners hide deadly skill.",
+      "counter_hint": "Friends banding together."
+    },
+    {
+      "id": "investigator_t",
+      "kind": "investigator",
+      "signature": "An investigator who hates all ghouls hunts the café.",
+      "beats_normal_powers_by": "Organ weapons and grim determination.",
+      "counter_hint": "Showing him that not all ghouls are evil."
+    },
+    {
+      "id": "gang_t",
+      "kind": "ghoul gang",
+      "signature": "A violent ghoul gang kidnaps the hero.",
+      "beats_normal_powers_by": "Torture and numbers.",
+      "counter_hint": "Accepting his ghoul side."
+    },
+    {
+      "id": "raid",
+      "kind": "raid",
+      "signature": "Investigators raid the café.",
+      "beats_normal_powers_by": "An army with weapons.",
+      "counter_hint": "Escaping together through tunnels."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Ghouls eat humans, but it is never shown.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon ghoul names.",
+      "No torture."
+    ],
+    "canon_characters": [
+      "Ken Kaneki",
+      "Touka Kirishima",
+      "Rize Kamishiro",
+      "Shuu Tsukiyama",
+      "Hideyoshi Nagachika",
+      "Kotaro Amon",
+      "Kureo Mado",
+      "Yoshimura",
+      "Nishiki Nishio",
+      "Hinami Fueguchi",
+      "Juuzou Suzuya",
+      "Ayato Kirishima",
+      "Yamori",
+      "Kishou Arima",
+      "Eto Yoshimura",
+      "Renji Yomo"
+    ],
+    "signature_moves": [
+      "Anteiku",
+      "Aogiri Tree",
+      "One-Eyed King",
+      "Centipede kakuja",
+      "Rinkaku kagune",
+      "One-eyed owl"
+    ],
+    "signature_combos": [
+      "A white-haired boy with one red eye and a zipper mask",
+      "A bunny-masked café waitress"
+    ],
+    "famous_lines": [
+      "What's 1000 minus 7"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later reveals.",
+    "content_limits": [
+      "No gore.",
+      "No torture."
+    ]
+  }
+}

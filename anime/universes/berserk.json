@@ -1,0 +1,729 @@
+{
+  "id": "berserk",
+  "title": "Berserk",
+  "aliases": [
+    "Beruseruku"
+  ],
+  "subgenres": [
+    "seinen",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Berserk manga, golden age and early black swordsman arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Mercenary steel, cursed brands and apostle transformations",
+    "system_kind": "supernatural",
+    "source": "In a grim medieval world, humans fight with steel alone while demonic apostles, made by sacrificing loved ones through egg-shaped charms, hide among nobles. Witches and elves keep old magic alive.",
+    "acquisition": "Warriors train for years in mercenary bands; apostles are made through a terrible bargain; witches learn from forest masters.",
+    "awakening_age": null,
+    "visible_signature": "A massive iron slab sword, a bleeding brand on the neck, and twisted demons erupting from human shapes at night.",
+    "categories": [
+      {
+        "id": "swordsman",
+        "name": "Iron swordsman",
+        "description": "A hardened mercenary who survives monsters with a huge sword, a cannon arm and sheer will.",
+        "everyday_use": "A scarred traveler sharpens his blade by the fire while children stare from afar.",
+        "combat_use": "Cleaving through ranks of demons with wide, crushing sweeps.",
+        "visual": "A towering slab of iron swinging in a spray of sparks.",
+        "color": "black",
+        "counters": [
+          "apostle"
+        ]
+      },
+      {
+        "id": "mercenary",
+        "name": "Mercenary band",
+        "description": "A disciplined company of sellswords who fight for coin and for their charismatic leader.",
+        "everyday_use": "Mercenaries drink, sing and gamble in camp after a long march.",
+        "combat_use": "Formations, cavalry charges and surprise raids on castles.",
+        "visual": "Banners with a bird crest over a camp of tents.",
+        "color": "white",
+        "counters": [
+          "knight"
+        ]
+      },
+      {
+        "id": "knight",
+        "name": "Holy knight",
+        "description": "A church-sworn knight enforcing faith and hunting heretics.",
+        "everyday_use": "Knights patrol the town square handing out blessings and threats.",
+        "combat_use": "Armored lances, iron discipline and religious zeal.",
+        "visual": "Silver armor with holy crests and white capes.",
+        "color": "gold",
+        "counters": [
+          "witch"
+        ]
+      },
+      {
+        "id": "apostle",
+        "name": "Apostle",
+        "description": "A human who sacrificed loved ones to become a demon disguised as a lord.",
+        "everyday_use": "A local baron throws a feast, hiding his true face.",
+        "combat_use": "Transforming into a giant beast with monstrous strength.",
+        "visual": "A nobleman splitting open into a huge clawed demon.",
+        "color": "red",
+        "counters": [
+          "mercenary"
+        ]
+      },
+      {
+        "id": "witch",
+        "name": "Forest witch",
+        "description": "Young witch using spirits, charms and elemental magic.",
+        "everyday_use": "A witch girl brews tea from forest herbs for travelers.",
+        "combat_use": "Summoning spirits of wind, fire and earth.",
+        "visual": "A pointed hat, staff and glowing charms.",
+        "color": "green",
+        "counters": [
+          "apostle"
+        ]
+      },
+      {
+        "id": "brand",
+        "name": "Branded one",
+        "description": "Survivor marked by a sacrificial brand that draws evil spirits every night.",
+        "everyday_use": "A branded man never sleeps without his sword in his hand.",
+        "combat_use": "Facing waves of spirits each night until dawn.",
+        "visual": "A bleeding mark on the neck glowing at night.",
+        "color": "violet",
+        "counters": [
+          "knight"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "peasant",
+        "label": "Peasant",
+        "meaning": "Common villager.",
+        "order": 0
+      },
+      {
+        "id": "merc",
+        "label": "Mercenary",
+        "meaning": "Sword for hire.",
+        "order": 1
+      },
+      {
+        "id": "captain",
+        "label": "Captain",
+        "meaning": "Leads a unit.",
+        "order": 2
+      },
+      {
+        "id": "legend",
+        "label": "Legend",
+        "meaning": "Known across kingdoms.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Humans heal slowly and carry every scar.",
+      "The brand draws spirits every night, giving no rest.",
+      "Becoming an apostle costs the person they love most.",
+      "Cursed armor makes the wearer stronger but breaks the body."
+    ],
+    "combat_logic": [
+      "Steel and planning can still beat monsters.",
+      "Fight at night only if you must.",
+      "Mercenaries win with discipline, not heroics.",
+      "Magic must be paired with a protector."
+    ],
+    "naming_pattern": "Mercenary bands are named after birds or beasts. Never canon names.",
+    "rules": [
+      {
+        "id": "brand_rule",
+        "text": "The brand marks survivors of a sacrifice and draws evil spirits each night.",
+        "kind": "hard"
+      },
+      {
+        "id": "apostles",
+        "text": "Apostles are humans who gave up loved ones to become demons.",
+        "kind": "hard"
+      },
+      {
+        "id": "egg",
+        "text": "Egg-shaped charms summon dark gods when their holder's despair peaks.",
+        "kind": "hard"
+      },
+      {
+        "id": "church",
+        "text": "A powerful church controls kingdoms and hunts witches.",
+        "kind": "hard"
+      },
+      {
+        "id": "steel",
+        "text": "Normal humans fight with steel; magic is rare and feared.",
+        "kind": "hard"
+      },
+      {
+        "id": "war",
+        "text": "Kingdoms fight a long war, hiring mercenaries to do the fighting.",
+        "kind": "hard"
+      },
+      {
+        "id": "elves",
+        "text": "Tiny elves can heal wounds with sparkling dust.",
+        "kind": "hard"
+      },
+      {
+        "id": "night",
+        "text": "Spirits are strongest at night and fade at dawn.",
+        "kind": "hard"
+      },
+      {
+        "id": "camaraderie",
+        "text": "Campfire friendship shows between battles.",
+        "kind": "soft"
+      },
+      {
+        "id": "grim",
+        "text": "Hope is rare and hard-earned.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "brand_t",
+        "term": "brand",
+        "meaning": "Cursed mark left on sacrifice survivors",
+        "usage": "his brand is bleeding again, they are coming",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "apostle_t",
+        "term": "apostle",
+        "meaning": "Demon who was once a human lord",
+        "usage": "the kind baron was an apostle all along",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "egg_t",
+        "term": "egg charm",
+        "meaning": "Charm that summons dark gods in despair",
+        "usage": "don't touch that egg charm, it's watching",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mercenary_t",
+        "term": "mercenary",
+        "meaning": "Soldier who fights for whoever pays",
+        "usage": "we're mercenaries, not knights, coin first",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "band",
+        "term": "band",
+        "meaning": "Company of mercenaries under one leader",
+        "usage": "join our band and you eat every night",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "heretic",
+        "term": "heretic",
+        "meaning": "Anyone the church decides to condemn",
+        "usage": "they called her a heretic and lit the fire",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit",
+        "term": "evil spirit",
+        "meaning": "Hungry ghost drawn by the brand at night",
+        "usage": "evil spirits come the moment the sun sets",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "witch_t",
+        "term": "witch",
+        "meaning": "Magic user the church hunts and fears",
+        "usage": "she's a witch from the forest, but she's kind",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "elf_t",
+        "term": "elf",
+        "meaning": "Tiny winged healer with sparkling dust",
+        "usage": "the little elf sprinkled dust on his wound",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cannon",
+        "term": "cannon arm",
+        "meaning": "Iron prosthetic arm hiding a cannon",
+        "usage": "he raised his cannon arm and fired point blank",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "armor_t",
+        "term": "cursed armor",
+        "meaning": "Armor that ignores pain and breaks bones",
+        "usage": "the cursed armor took over his mind again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "siege",
+        "term": "siege",
+        "meaning": "Long attack meant to starve out a castle",
+        "usage": "the siege lasted a month before the gate fell",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "camp",
+        "term": "camp",
+        "meaning": "Place where the band rests between wars",
+        "usage": "back to camp, the stew is getting cold",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pledge",
+        "term": "pledge",
+        "meaning": "Sworn promise to follow a single leader",
+        "usage": "I pledge my sword to you until I die",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dawn",
+        "term": "dawn",
+        "meaning": "The hour when evil spirits finally fade",
+        "usage": "just hold the line until dawn breaks",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "midland",
+        "term": "Midland",
+        "meaning": "Kingdom at war",
+        "usage": "Midland's army",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Dense, detailed hatching and heavy ink.",
+    "shading": "Dark, earthy tones and stark contrast.",
+    "lighting": "Firelight, stormy skies and blood-red eclipses.",
+    "atmosphere": "Grim medieval world of war, monsters and fragile hope.",
+    "palette": [
+      "iron black",
+      "blood red",
+      "mud brown",
+      "holy gold"
+    ],
+    "composition": [
+      "lone swordsman on a hill",
+      "mercenary camp at night",
+      "demon looming over a castle"
+    ],
+    "vfx_language": [
+      "sparks",
+      "spirit swirls",
+      "bleeding brand"
+    ],
+    "signature_shapes": [
+      "giant sword",
+      "bird helmet",
+      "egg charm"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A red aura shows the brand drawing spirits.",
+    "hero_power_colors": [
+      "black",
+      "white",
+      "gold",
+      "green",
+      "violet"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "moods": [
+      "gloomy",
+      "warm",
+      "cool"
+    ],
+    "backdrops": [
+      "hills",
+      "ruins",
+      "forest_mist",
+      "mountains"
+    ],
+    "floors": [
+      "dirt",
+      "stone",
+      "grass",
+      "wood"
+    ],
+    "walls": [
+      "brown",
+      "gray",
+      "black",
+      "gold"
+    ],
+    "cast_style": "slash",
+    "power_style": "sparks",
+    "camera_bias": [
+      "wide",
+      "low",
+      "shoulder"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "huge man with a slab sword and cape",
+      "white-haired knight with a bird helmet",
+      "dark-skinned warrior woman"
+    ],
+    "wardrobe": [
+      {
+        "id": "black",
+        "who": "Swordsmen",
+        "description": "Black armor, torn cape and iron gauntlet",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "merc_w",
+        "who": "Mercenaries",
+        "description": "Leather armor, tunics and helmets",
+        "renderer_outfit": "overalls",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "knight_w",
+        "who": "Knights",
+        "description": "Silver plate armor with holy crests",
+        "renderer_outfit": "striped",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "witch_w",
+        "who": "Witches",
+        "description": "Pointed hat and layered robes",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      }
+    ],
+    "hair_face": [
+      "scarred face",
+      "long white hair",
+      "one eye"
+    ],
+    "gear": [
+      {
+        "id": "sword",
+        "name": "slab sword",
+        "looks_like": "a huge iron sword",
+        "sculpt_hint": "thick long blade"
+      },
+      {
+        "id": "cannon_g",
+        "name": "cannon arm",
+        "looks_like": "iron arm",
+        "sculpt_hint": "cylinder arm"
+      },
+      {
+        "id": "egg",
+        "name": "egg charm",
+        "looks_like": "a red egg with a face",
+        "sculpt_hint": "oval"
+      }
+    ],
+    "species_traits": [
+      "elves are tiny"
+    ],
+    "faction_marks": [
+      "bird crest",
+      "holy crests"
+    ],
+    "oc_rules": [
+      "No huge swordsman with a slab sword and cannon arm.",
+      "No white-haired mercenary leader with an egg charm.",
+      "OC demons and charms are new.",
+      "OC bands get new names."
+    ]
+  },
+  "world": {
+    "regions": [
+      "war-torn kingdom",
+      "dark forest",
+      "coastal city"
+    ],
+    "institutions": [
+      "church",
+      "royal army",
+      "mercenary bands"
+    ],
+    "factions": [
+      "mercenaries",
+      "church",
+      "apostles"
+    ],
+    "hierarchy": [
+      "king",
+      "nobles",
+      "knights",
+      "commoners"
+    ],
+    "everyday_life": [
+      "Farmers pray at small village shrines for a safe harvest.",
+      "Mercenaries drink, gamble and sing in camp after a long battle.",
+      "Blacksmiths hammer out armor day and night for the war.",
+      "Merchants sell salt and cloth in crowded walled cities.",
+      "Children play knights with sticks while their mothers wash clothes.",
+      "A young witch gathers herbs in a quiet forest clearing.",
+      "Wandering monks preach about the end of the world in town squares."
+    ],
+    "environments": [
+      {
+        "id": "camp",
+        "name": "Mercenary Camp",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Camp of mercenaries resting between wars",
+        "architecture": "Tents, fires, banners",
+        "lighting": "Firelight",
+        "key_objects": [
+          "tent",
+          "fire",
+          "banner"
+        ],
+        "landmark_hint": "a banner"
+      },
+      {
+        "id": "castle",
+        "name": "Royal Castle",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Grand castle hall of a warring king",
+        "architecture": "Throne, pillars, tapestries",
+        "lighting": "Torchlight",
+        "key_objects": [
+          "throne",
+          "pillar",
+          "tapestry"
+        ],
+        "landmark_hint": "a throne"
+      },
+      {
+        "id": "forest",
+        "name": "Dark Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Forest where spirits roam",
+        "architecture": "Twisted trees, roots, fog",
+        "lighting": "Pale moonlight",
+        "key_objects": [
+          "tree",
+          "root",
+          "fog"
+        ],
+        "landmark_hint": "a twisted tree"
+      },
+      {
+        "id": "battlefield",
+        "name": "Battlefield",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "gray",
+        "backdrop": "hills",
+        "mood": "cool",
+        "visual_brief": "Muddy battlefield after a clash",
+        "architecture": "Broken spears, banners, mud",
+        "lighting": "Overcast light",
+        "key_objects": [
+          "spear",
+          "banner",
+          "shield"
+        ],
+        "landmark_hint": "a broken banner"
+      },
+      {
+        "id": "church",
+        "name": "Cathedral",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Cathedral of the powerful church",
+        "architecture": "Pews, altar, stained glass",
+        "lighting": "Colored light",
+        "key_objects": [
+          "pew",
+          "altar",
+          "window"
+        ],
+        "landmark_hint": "stained glass"
+      },
+      {
+        "id": "village",
+        "name": "Village",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Village fearing monsters at night",
+        "architecture": "Huts, fences, well",
+        "lighting": "Dusk",
+        "key_objects": [
+          "hut",
+          "fence",
+          "well"
+        ],
+        "landmark_hint": "a well"
+      },
+      {
+        "id": "cliff",
+        "name": "Sea Cliff",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "sea",
+        "mood": "cool",
+        "visual_brief": "Cliff overlooking a stormy sea",
+        "architecture": "Rocks, path, ruins",
+        "lighting": "Stormy light",
+        "key_objects": [
+          "rock",
+          "ruin",
+          "path"
+        ],
+        "landmark_hint": "a ruin"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Brutal, epic dark fantasy about a lone warrior defying fate.",
+    "stakes": "Survival, revenge and protecting the few people he loves.",
+    "humor": "Elf's jokes and campfire banter.",
+    "pacing": "Long arcs of war and struggle, punctuated by horror.",
+    "themes": [
+      "struggle against fate",
+      "friendship and betrayal",
+      "finding hope"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "monster_hunt",
+      "fit": "Hunting demons.",
+      "world_hook": "In this town, a lord throws feasts but villagers disappear."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Mercenaries bond.",
+      "world_hook": "In this town, a mercenary band recruits a stray swordsman."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "A cursed armor.",
+      "world_hook": "In this town, a suit of armor makes its wearer unstoppable and broken."
+    }
+  ],
+  "threats": [
+    {
+      "id": "apostle_t",
+      "kind": "apostle lord",
+      "signature": "A baron transforms into a giant demon during a feast.",
+      "beats_normal_powers_by": "Too strong for normal soldiers.",
+      "counter_hint": "A heavy sword and fire."
+    },
+    {
+      "id": "spirits",
+      "kind": "night spirits",
+      "signature": "Spirits swarm the branded each night.",
+      "beats_normal_powers_by": "Endless numbers.",
+      "counter_hint": "Witch charms and holding until dawn."
+    },
+    {
+      "id": "inquisitor",
+      "kind": "inquisitor",
+      "signature": "A church inquisitor burns witches.",
+      "beats_normal_powers_by": "The church's army.",
+      "counter_hint": "Escape and rebellion."
+    },
+    {
+      "id": "betrayal",
+      "kind": "betrayal",
+      "signature": "A trusted leader sacrifices his band.",
+      "beats_normal_powers_by": "Everyone trusted him.",
+      "counter_hint": "Surviving and choosing a new path."
+    },
+    {
+      "id": "war_t",
+      "kind": "enemy army",
+      "signature": "An enemy army besieges a castle.",
+      "beats_normal_powers_by": "Outnumbered ten to one.",
+      "counter_hint": "Mercenary tactics and a daring charge."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Humans fight with steel; magic is rare.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No sexual violence.",
+      "No canon apostle names."
+    ],
+    "canon_characters": [
+      "Guts the Black Swordsman",
+      "Griffith",
+      "Casca",
+      "Puck the elf",
+      "Judeau",
+      "Pippin",
+      "Corkus",
+      "Rickert",
+      "Godot",
+      "Nosferatu Zodd",
+      "Skull Knight",
+      "Farnese de Vandimion",
+      "Serpico",
+      "Isidro",
+      "Schierke",
+      "Femto"
+    ],
+    "signature_moves": [
+      "Dragonslayer sword",
+      "Berserker Armor",
+      "Band of the Hawk",
+      "Brand of Sacrifice",
+      "Behelit",
+      "God Hand"
+    ],
+    "signature_combos": [
+      "A huge swordsman with a slab sword and cannon arm",
+      "A white-haired leader with a bird helmet"
+    ],
+    "famous_lines": [
+      "Guts the Black Swordsman struggles"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid eclipse details.",
+    "content_limits": [
+      "No gore.",
+      "No sexual violence."
+    ]
+  }
+}

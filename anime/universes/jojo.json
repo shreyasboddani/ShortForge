@@ -1,0 +1,730 @@
+{
+  "id": "jojo",
+  "title": "JoJo's Bizarre Adventure",
+  "aliases": [
+    "JoJo no Kimyou na Bouken",
+    "JJBA"
+  ],
+  "subgenres": [
+    "shonen",
+    "supernatural"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "JoJo's Bizarre Adventure manga, parts one to five",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, part details and rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Stands, ripple breathing and bloodline fate",
+    "system_kind": "supernatural",
+    "source": "A Stand is a visible manifestation of a person's fighting spirit, a ghostly partner with one strange, very specific ability; only other Stand users can see it.",
+    "acquisition": "Stands awaken through bloodline, a mysterious arrow or a sudden crisis; ripple breathing is trained through strict breath control.",
+    "awakening_age": null,
+    "visible_signature": "A muscular ghostly figure appears behind its user while bold onomatopoeia letters float in the air.",
+    "categories": [
+      {
+        "id": "close",
+        "name": "Close-range Stand",
+        "description": "A powerful Stand that stays a few meters from its user, delivering fast, crushing punches.",
+        "everyday_use": "A delinquent uses his Stand to catch a falling cat from a rooftop without anyone seeing.",
+        "combat_use": "Rapid barrages of punches and precise grabs at point-blank range.",
+        "visual": "A towering spirit fighter throwing hundreds of punches in a blur.",
+        "color": "violet",
+        "counters": [
+          "ranged"
+        ]
+      },
+      {
+        "id": "ranged",
+        "name": "Long-range Stand",
+        "description": "A Stand that travels far from its user but hits more weakly, perfect for traps and ambushes.",
+        "everyday_use": "A shy kid sends a tiny Stand to find lost keys under the couch.",
+        "combat_use": "Attacking from afar while the user hides safely out of sight.",
+        "visual": "A small floating creature drifting through a crowded street.",
+        "color": "green",
+        "counters": [
+          "automatic"
+        ]
+      },
+      {
+        "id": "automatic",
+        "name": "Automatic Stand",
+        "description": "A Stand that follows a single rule on its own, like chasing heat or sound, no matter what.",
+        "everyday_use": "A bizarre doll Stand follows its user around the house cleaning dishes.",
+        "combat_use": "Unstoppable pursuit that can't be reasoned with, only outwitted.",
+        "visual": "A machine-like figure following one target relentlessly.",
+        "color": "red",
+        "counters": [
+          "close"
+        ]
+      },
+      {
+        "id": "rule",
+        "name": "Rule-bending Stand",
+        "description": "A Stand whose ability rewrites a small law of reality, like time, memory or weight.",
+        "everyday_use": "A café owner uses his Stand to make perfect coffee by freezing a moment.",
+        "combat_use": "Stopping time, erasing moments or turning anything touched into a bomb.",
+        "visual": "Colors inverting and clocks freezing mid-tick.",
+        "color": "gold",
+        "counters": [
+          "close"
+        ]
+      },
+      {
+        "id": "ripple",
+        "name": "Ripple breathing",
+        "description": "A sunlight-like energy made by special breathing, deadly to vampires and undead.",
+        "everyday_use": "A trainee climbs an oiled pillar using only ripple breathing.",
+        "combat_use": "Charged punches that melt vampires and flow through liquids.",
+        "visual": "Yellow-gold sparks rippling across skin and water.",
+        "color": "yellow",
+        "counters": [
+          "vampire"
+        ]
+      },
+      {
+        "id": "vampire",
+        "name": "Vampire",
+        "description": "An undead created by an ancient stone mask, immortal but destroyed by sunlight.",
+        "everyday_use": "Villagers lock their doors after sunset when rumors of a mansion spread.",
+        "combat_use": "Superhuman strength, freezing touch and draining blood.",
+        "visual": "Pale skin, glowing eyes and a cracked stone mask.",
+        "color": "black",
+        "counters": [
+          "ranged"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "normal",
+        "label": "Normal person",
+        "meaning": "Can't see Stands.",
+        "order": 0
+      },
+      {
+        "id": "new_user",
+        "label": "New Stand user",
+        "meaning": "Just awakened.",
+        "order": 1
+      },
+      {
+        "id": "veteran",
+        "label": "Veteran user",
+        "meaning": "Has mastered their ability.",
+        "order": 2
+      },
+      {
+        "id": "bloodline",
+        "label": "Bloodline hero",
+        "meaning": "Heir to a fated family.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Damage to a Stand is felt by its user in the same spot.",
+      "Each Stand has one ability and hard limits like range or timing.",
+      "Strong rule-bending Stands often have tiny time windows.",
+      "Ripple breathing fails if the user's breathing is interrupted."
+    ],
+    "combat_logic": [
+      "Figure out the enemy Stand's rule before you can win.",
+      "Fights are puzzles: a clever trick beats raw power.",
+      "Range matters; close Stands are strong but must get close.",
+      "Bluffing and mind games are as useful as punches."
+    ],
+    "naming_pattern": "Stands are named after songs, bands or tarot cards. OC Stands use invented band-style names. Never canon Stand names.",
+    "rules": [
+      {
+        "id": "see_stands",
+        "text": "Only Stand users can see other Stands; normal people see only the strange effects.",
+        "kind": "hard"
+      },
+      {
+        "id": "one_ability",
+        "text": "Every Stand has exactly one core ability with clear limits.",
+        "kind": "hard"
+      },
+      {
+        "id": "shared_pain",
+        "text": "Damage to a Stand appears on its user's body.",
+        "kind": "hard"
+      },
+      {
+        "id": "sunlight",
+        "text": "Vampires are destroyed by sunlight and by ripple energy.",
+        "kind": "hard"
+      },
+      {
+        "id": "arrow",
+        "text": "A mysterious arrow can awaken a Stand but kills those without the spirit to hold it.",
+        "kind": "hard"
+      },
+      {
+        "id": "range",
+        "text": "Stands have a set range from their user, and power drops with distance.",
+        "kind": "hard"
+      },
+      {
+        "id": "bloodline_rule",
+        "text": "One family's heirs share a star-shaped birthmark and keep facing fate.",
+        "kind": "hard"
+      },
+      {
+        "id": "poses",
+        "text": "Characters strike dramatic, fashion-model poses at key moments.",
+        "kind": "soft"
+      },
+      {
+        "id": "sound",
+        "text": "Sound effects appear as huge stylized letters around tense scenes.",
+        "kind": "soft"
+      },
+      {
+        "id": "bizarre",
+        "text": "Strange, specific powers are celebrated, from shrinking to zipper-making.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "stand_t",
+        "term": "Stand",
+        "meaning": "Spirit partner with one strange ability",
+        "usage": "he's a Stand user too",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "user",
+        "term": "Stand user",
+        "meaning": "Person with a Stand",
+        "usage": "Stand users attract each other",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ripple_t",
+        "term": "ripple",
+        "meaning": "Breathing technique like sunlight energy",
+        "usage": "channel the ripple through your fist",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mask",
+        "term": "stone mask",
+        "meaning": "Ancient mask that makes vampires",
+        "usage": "the stone mask cracked open",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "arrow_t",
+        "term": "the arrow",
+        "meaning": "Artifact awakening Stands",
+        "usage": "the arrow chose him",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "barrage",
+        "term": "barrage",
+        "meaning": "Flurry of punches",
+        "usage": "he unleashed a barrage",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "birthmark",
+        "term": "star birthmark",
+        "meaning": "Sign of the fated family",
+        "usage": "he has the star birthmark",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "menacing",
+        "term": "menacing",
+        "meaning": "Floating letters showing tension",
+        "usage": "the air is menacing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "range_t",
+        "term": "range",
+        "meaning": "How far a Stand can go",
+        "usage": "he's outside its range",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bizarre_t",
+        "term": "bizarre",
+        "meaning": "Something strange and stylish",
+        "usage": "what a bizarre attack",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pose",
+        "term": "pose",
+        "meaning": "Dramatic stance",
+        "usage": "strike a pose before the fight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "vampire_t",
+        "term": "vampire",
+        "meaning": "Undead burned by sunlight",
+        "usage": "a vampire is in the mansion",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "time_stop",
+        "term": "time stop",
+        "meaning": "Freezing time for a moment",
+        "usage": "he can time stop for five seconds",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pillar",
+        "term": "pillar men",
+        "meaning": "Ancient beings above vampires",
+        "usage": "the pillar men awoke",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "speedwagon_t",
+        "term": "Speedwagon Foundation",
+        "meaning": "Group that funds the heroes",
+        "usage": "call the Speedwagon Foundation",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "heir",
+        "term": "heir",
+        "meaning": "Next member of the fated family",
+        "usage": "he is the next heir of the bloodline",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Heavy muscular lines with fashion-inspired poses.",
+    "shading": "Bold shifting color palettes that change scene to scene.",
+    "lighting": "Dramatic theatrical light with color inversions at climaxes.",
+    "atmosphere": "Globe-trotting adventures in seaside towns, deserts and Italian cities.",
+    "palette": [
+      "Stand violet",
+      "sunlight yellow",
+      "sea green",
+      "vampire black"
+    ],
+    "composition": [
+      "hero posing with Stand behind",
+      "villain looming over a staircase",
+      "floating letters around a standoff"
+    ],
+    "vfx_language": [
+      "punch barrages",
+      "onomatopoeia letters",
+      "color inversion"
+    ],
+    "signature_shapes": [
+      "star birthmark",
+      "stone mask",
+      "Stand silhouette"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A colored aura shows a Stand's presence behind its user.",
+    "hero_power_colors": [
+      "violet",
+      "green",
+      "red",
+      "gold",
+      "yellow"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "warm",
+      "neon",
+      "gloomy"
+    ],
+    "backdrops": [
+      "city",
+      "desert",
+      "sea",
+      "houses"
+    ],
+    "floors": [
+      "street",
+      "sand",
+      "tile",
+      "stone"
+    ],
+    "walls": [
+      "purple",
+      "gold",
+      "white",
+      "teal"
+    ],
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "two",
+      "right"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "tall teen in a long coat and cap",
+      "stylish gang leader with a braid",
+      "pompadour teen in a modified uniform"
+    ],
+    "wardrobe": [
+      {
+        "id": "gakuran_w",
+        "who": "Students",
+        "description": "Long school coat with chains and a cap",
+        "renderer_outfit": "varsity",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "gang",
+        "who": "Gangsters",
+        "description": "Stylish suits with cutouts and bold patterns",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "traveler",
+        "who": "Travelers",
+        "description": "Light shirts, scarves and travel bags",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "town",
+        "who": "Townspeople",
+        "description": "Casual shirts and shopping bags",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "pompadour hair",
+      "strong jaw",
+      "star birthmark"
+    ],
+    "gear": [
+      {
+        "id": "mask_g",
+        "name": "stone mask",
+        "looks_like": "a stone mask",
+        "sculpt_hint": "oval face, fangs"
+      },
+      {
+        "id": "arrow_g",
+        "name": "arrow",
+        "looks_like": "an old arrow",
+        "sculpt_hint": "thin shaft, head"
+      },
+      {
+        "id": "cap",
+        "name": "cap",
+        "looks_like": "a school cap",
+        "sculpt_hint": "dome, brim"
+      }
+    ],
+    "species_traits": [
+      "vampires burn in sunlight"
+    ],
+    "faction_marks": [
+      "star birthmark",
+      "gang pins"
+    ],
+    "oc_rules": [
+      "No tall delinquent with a purple punching Stand.",
+      "No blond vampire with a time-stopping Stand.",
+      "OC Stands use new names and rules.",
+      "OC families have new birthmarks."
+    ]
+  },
+  "world": {
+    "regions": [
+      "seaside town",
+      "desert road",
+      "old mansion"
+    ],
+    "institutions": [
+      "research foundation",
+      "street gangs",
+      "police"
+    ],
+    "factions": [
+      "heroic bloodline",
+      "vampire followers",
+      "gangs"
+    ],
+    "hierarchy": [
+      "boss",
+      "capos",
+      "members"
+    ],
+    "everyday_life": [
+      "Students walk past a quiet seaside town's shops after school.",
+      "A Stand user runs an Italian restaurant with healing food.",
+      "Gangsters collect protection money in sunny city squares.",
+      "Travelers share a car across a hot desert road.",
+      "A manga artist sketches neighbors for reference.",
+      "Teens hang out at the town's convenience store.",
+      "A boy delivers newspapers through narrow hillside streets at dawn."
+    ],
+    "environments": [
+      {
+        "id": "town",
+        "name": "Seaside Town",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "pastel",
+        "visual_brief": "Quiet seaside town hiding many Stand users",
+        "architecture": "Small shops, houses, coastline",
+        "lighting": "Bright sunny day",
+        "key_objects": [
+          "shop",
+          "pole",
+          "bench"
+        ],
+        "landmark_hint": "a corner shop"
+      },
+      {
+        "id": "mansion",
+        "name": "Vampire Mansion",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Dark mansion where a vampire waits",
+        "architecture": "Grand staircase, candles, portraits",
+        "lighting": "Candlelight in darkness",
+        "key_objects": [
+          "staircase",
+          "candle",
+          "portrait"
+        ],
+        "landmark_hint": "a grand staircase"
+      },
+      {
+        "id": "desert",
+        "name": "Desert Road",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "gold",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Endless desert road with a broken car",
+        "architecture": "Dunes, road, rocks",
+        "lighting": "Harsh sun",
+        "key_objects": [
+          "car",
+          "rock",
+          "sign"
+        ],
+        "landmark_hint": "a broken car"
+      },
+      {
+        "id": "restaurant",
+        "name": "Italian Restaurant",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Small restaurant run by a Stand chef",
+        "architecture": "Tables, kitchen pass, window",
+        "lighting": "Warm lamps",
+        "key_objects": [
+          "table",
+          "plate",
+          "window"
+        ],
+        "landmark_hint": "a kitchen pass"
+      },
+      {
+        "id": "square",
+        "name": "City Square",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gold",
+        "backdrop": "plaza",
+        "mood": "warm",
+        "visual_brief": "Old European square where gangsters meet",
+        "architecture": "Fountain, cafes, arches",
+        "lighting": "Golden afternoon light",
+        "key_objects": [
+          "fountain",
+          "cafe",
+          "arch"
+        ],
+        "landmark_hint": "a fountain"
+      },
+      {
+        "id": "train",
+        "name": "Speeding Train",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "teal",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Train carriage turned into a battlefield",
+        "architecture": "Seats, aisle, windows",
+        "lighting": "Flickering light",
+        "key_objects": [
+          "seat",
+          "window",
+          "door"
+        ],
+        "landmark_hint": "a carriage door"
+      },
+      {
+        "id": "cliff",
+        "name": "Seaside Cliff",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "white",
+        "backdrop": "sea",
+        "mood": "cool",
+        "visual_brief": "Windy cliff above the sea where a duel begins",
+        "architecture": "Rocks, railings, lighthouse",
+        "lighting": "Cool ocean breeze light",
+        "key_objects": [
+          "rock",
+          "rail",
+          "lighthouse"
+        ],
+        "landmark_hint": "a lighthouse"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Stylish, over-the-top supernatural adventure where every fight is a clever puzzle.",
+    "stakes": "Family fate, friends' lives and defeating vampires or bosses.",
+    "humor": "Absurd villains, dramatic reactions and bizarre Stand powers.",
+    "pacing": "Episodic Stand battles building to a big boss showdown.",
+    "themes": [
+      "fate and family",
+      "courage",
+      "friendship on the road"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A kid's weird Stand wins.",
+      "world_hook": "In this town, some people have ghostly partners only others like them can see."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "An enemy Stand user switches sides.",
+      "world_hook": "In this town, the assassin sent to stop you might become your best friend."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Protecting a town from a hidden killer.",
+      "world_hook": "In this town, a quiet office worker may be hiding a terrible power."
+    }
+  ],
+  "threats": [
+    {
+      "id": "time_vamp",
+      "kind": "vampire lord",
+      "signature": "A vampire with a Stand freezes time and strikes in the gap.",
+      "beats_normal_powers_by": "Nobody can move while time is stopped.",
+      "counter_hint": "Learning to move in stopped time or using the sunrise."
+    },
+    {
+      "id": "hidden_killer",
+      "kind": "hidden killer",
+      "signature": "A quiet man turns everything he touches into a bomb.",
+      "beats_normal_powers_by": "He hides among normal neighbors.",
+      "counter_hint": "Tracking clues across the town."
+    },
+    {
+      "id": "auto_stand",
+      "kind": "automatic Stand",
+      "signature": "A Stand chases heat and won't stop until something burns.",
+      "beats_normal_powers_by": "It can't be scared or reasoned with.",
+      "counter_hint": "Tricking it with a fake heat source."
+    },
+    {
+      "id": "gang_boss",
+      "kind": "gang boss",
+      "signature": "A boss erases seconds from time to dodge attacks.",
+      "beats_normal_powers_by": "He sees the future and skips it.",
+      "counter_hint": "A Stand that reverses every action."
+    },
+    {
+      "id": "mind_stand",
+      "kind": "illusion Stand",
+      "signature": "A Stand traps people in a dream where they die for real.",
+      "beats_normal_powers_by": "Victims can't remember it after waking.",
+      "counter_hint": "Leaving yourself a message inside the dream."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Each Stand has one ability and limits.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon Stand names.",
+      "No real bands or songs used as names."
+    ],
+    "canon_characters": [
+      "Jotaro Kujo",
+      "Dio Brando",
+      "Joseph Joestar",
+      "Jonathan Joestar",
+      "Josuke Higashikata",
+      "Giorno Giovanna",
+      "Bruno Bucciarati",
+      "Jolyne Cujoh",
+      "Jean Pierre Polnareff",
+      "Noriaki Kakyoin",
+      "Muhammad Avdol",
+      "Robert Speedwagon",
+      "Caesar Zeppeli",
+      "Yoshikage Kira",
+      "Rohan Kishibe",
+      "Diavolo"
+    ],
+    "signature_moves": [
+      "Star Platinum",
+      "Za Warudo",
+      "Gold Experience",
+      "Killer Queen",
+      "Crazy Diamond",
+      "Hermit Purple"
+    ],
+    "signature_combos": [
+      "A tall capped teen with a purple Stand punching rapidly",
+      "A blond vampire who freezes time"
+    ],
+    "famous_lines": [
+      "Yare yare daze",
+      "Ora ora ora"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later parts.",
+    "content_limits": [
+      "No gore.",
+      "No real bands or songs."
+    ]
+  }
+}

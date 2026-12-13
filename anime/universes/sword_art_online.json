@@ -1,0 +1,728 @@
+{
+  "id": "sword_art_online",
+  "title": "Sword Art Online",
+  "aliases": [
+    "SAO"
+  ],
+  "subgenres": [
+    "isekai",
+    "scifi_mecha"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Sword Art Online light novel and anime, first arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and game rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Full-dive game skills, levels and sword techniques",
+    "system_kind": "technology",
+    "source": "A full-dive helmet connects players' minds to a virtual world where they fight with swords and skills; in the first game, dying in the game means dying in real life.",
+    "acquisition": "Players level up by fighting monsters, gaining skills and gear; some unlock rare skills.",
+    "awakening_age": null,
+    "visible_signature": "Sword skills glowing with colored light as players dash; health bars and menus floating in the air.",
+    "categories": [
+      {
+        "id": "solo",
+        "name": "Solo player",
+        "description": "A lone player who levels fast and trusts few people.",
+        "everyday_use": "A boy grinds monsters alone at night while others sleep.",
+        "combat_use": "Fast combos and rare dual-sword skills.",
+        "visual": "Two glowing swords in a blur of light.",
+        "color": "black",
+        "counters": [
+          "boss"
+        ]
+      },
+      {
+        "id": "guild",
+        "name": "Guild fighter",
+        "description": "A member of a guild that clears floors together.",
+        "everyday_use": "Guild members meet at a café to plan raids.",
+        "combat_use": "Teamwork, switching and tanking.",
+        "visual": "Matching guild uniforms and banners.",
+        "color": "white",
+        "counters": [
+          "pk"
+        ]
+      },
+      {
+        "id": "rapier",
+        "name": "Rapier fencer",
+        "description": "A fast fencer with lightning thrusts.",
+        "everyday_use": "A girl cooks rare ingredients in her virtual kitchen.",
+        "combat_use": "Rapid thrusts and precise strikes.",
+        "visual": "Flashing rapier and swirling hair.",
+        "color": "red",
+        "counters": [
+          "boss"
+        ]
+      },
+      {
+        "id": "sniper",
+        "name": "Gun player",
+        "description": "A player in a gun-based game using rifles.",
+        "everyday_use": "A girl practices aiming in a virtual desert.",
+        "combat_use": "Long-range sniping and cover.",
+        "visual": "A giant rifle and a red bullet line.",
+        "color": "blue",
+        "counters": [
+          "solo"
+        ]
+      },
+      {
+        "id": "pk",
+        "name": "Player killer",
+        "description": "Players who kill others for fun or loot.",
+        "everyday_use": "Rumors spread about a red guild in the forest.",
+        "combat_use": "Ambushes, poison and traps.",
+        "visual": "Hooded figures with orange cursors.",
+        "color": "orange",
+        "counters": [
+          "guild"
+        ]
+      },
+      {
+        "id": "boss",
+        "name": "Floor boss",
+        "description": "A giant monster guarding each floor.",
+        "everyday_use": "Players study boss patterns in town.",
+        "combat_use": "Massive attacks and phases.",
+        "visual": "Huge monster with health bars.",
+        "color": "violet",
+        "counters": [
+          "guild"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "newbie",
+        "label": "Newbie",
+        "meaning": "Low level.",
+        "order": 0
+      },
+      {
+        "id": "mid",
+        "label": "Mid-level",
+        "meaning": "Can clear lower floors.",
+        "order": 1
+      },
+      {
+        "id": "clearer",
+        "label": "Clearer",
+        "meaning": "Front-line player.",
+        "order": 2
+      },
+      {
+        "id": "top",
+        "label": "Top player",
+        "meaning": "Strongest player.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Dying in the first game kills the player's real body too.",
+      "Sword skills have cooldowns and leave the user open after.",
+      "Gear breaks with use and must be repaired by a smith.",
+      "Players' real bodies weaken while they lie in hospital beds."
+    ],
+    "combat_logic": [
+      "Learn the boss's attack patterns before charging in.",
+      "Switch with teammates so nobody gets overwhelmed.",
+      "Levels and gear matter, but player skill decides the fight.",
+      "Teamwork in raids always beats a lone hero."
+    ],
+    "naming_pattern": "Players use handles; skills are named in English. Never canon names.",
+    "rules": [
+      {
+        "id": "death",
+        "text": "In the first game, when your HP hits zero your real body dies too.",
+        "kind": "hard"
+      },
+      {
+        "id": "logout",
+        "text": "There is no log out button; players are trapped until the game is cleared.",
+        "kind": "hard"
+      },
+      {
+        "id": "floors",
+        "text": "The floating castle has a hundred floors, each guarded by a boss.",
+        "kind": "hard"
+      },
+      {
+        "id": "skills",
+        "text": "Sword skills trigger with a set stance and a glowing, automatic motion.",
+        "kind": "hard"
+      },
+      {
+        "id": "levels",
+        "text": "Players level up by defeating monsters and grow stronger with each level.",
+        "kind": "hard"
+      },
+      {
+        "id": "towns",
+        "text": "Towns are safe zones where no player can be hurt by another.",
+        "kind": "hard"
+      },
+      {
+        "id": "cursors",
+        "text": "Cursors float above players; an orange cursor marks a criminal.",
+        "kind": "hard"
+      },
+      {
+        "id": "games",
+        "text": "Later arcs move to different full-dive games with new rules.",
+        "kind": "hard"
+      },
+      {
+        "id": "romance",
+        "text": "Real romance and friendships grow inside the virtual world.",
+        "kind": "soft"
+      },
+      {
+        "id": "menus",
+        "text": "Floating menus, HP bars and item windows appear in the air.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "hp",
+        "term": "HP",
+        "meaning": "Health points shown as a bar above you",
+        "usage": "my HP is in the red, cover me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "level",
+        "term": "level",
+        "meaning": "Number showing a player's overall strength",
+        "usage": "I'm level ninety, I can solo this floor",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "skill",
+        "term": "sword skill",
+        "meaning": "Special glowing attack from a stance",
+        "usage": "activate your sword skill on my signal",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guild_t",
+        "term": "guild",
+        "meaning": "Group of players who play together",
+        "usage": "join our guild and we'll clear it together",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "floor",
+        "term": "floor",
+        "meaning": "One level of the floating castle",
+        "usage": "we finally cleared the fiftieth floor",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "boss_t",
+        "term": "boss",
+        "meaning": "Giant monster guarding a floor",
+        "usage": "the boss is waiting behind those doors",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "switch",
+        "term": "switch",
+        "meaning": "Swapping the front attacker mid-fight",
+        "usage": "switch now, I'll take its next swing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "log_out",
+        "term": "log out",
+        "meaning": "Leaving the game and waking up",
+        "usage": "there's no log out button anymore",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "safe",
+        "term": "safe zone",
+        "meaning": "Town where no player can be harmed",
+        "usage": "we're in the safe zone, you can relax",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pk_t",
+        "term": "PK",
+        "meaning": "Killing other players on purpose",
+        "usage": "watch out for PKs in the forest",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cursor",
+        "term": "cursor",
+        "meaning": "Colored marker floating over players",
+        "usage": "his cursor is orange, he's a criminal",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "item",
+        "term": "item",
+        "meaning": "Gear or object stored in your inventory",
+        "usage": "that's a rare item, don't sell it",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "crystal",
+        "term": "teleport crystal",
+        "meaning": "Gem that teleports you to a town",
+        "usage": "use your teleport crystal right now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dive",
+        "term": "full dive",
+        "meaning": "Connecting your mind to the game",
+        "usage": "full dive starts in three seconds",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "beater",
+        "term": "beater",
+        "meaning": "Insult for beta testers who know too much",
+        "usage": "they called him a beater and walked away",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "aincrad_t",
+        "term": "Aincrad",
+        "meaning": "Floating castle of the first game",
+        "usage": "welcome to Aincrad",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, sharp lines with glossy highlights.",
+    "shading": "Bright fantasy colors with digital effects.",
+    "lighting": "Golden fields, glowing towns, dark dungeons.",
+    "atmosphere": "Virtual fantasy world where game mechanics shape life and death.",
+    "palette": [
+      "sword black",
+      "skill blue",
+      "boss violet",
+      "town gold"
+    ],
+    "composition": [
+      "boy with two swords",
+      "couple overlooking a sunset",
+      "party facing a giant boss"
+    ],
+    "vfx_language": [
+      "glowing slashes",
+      "floating menus",
+      "shattering polygons"
+    ],
+    "signature_shapes": [
+      "dual swords",
+      "health bar",
+      "floating castle"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show HP bars and player names.",
+    "hero_power_colors": [
+      "black",
+      "white",
+      "red",
+      "blue",
+      "orange"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "pastel",
+      "neon",
+      "cool"
+    ],
+    "backdrops": [
+      "forest_mist",
+      "city",
+      "ruins",
+      "hills"
+    ],
+    "floors": [
+      "grass",
+      "stone",
+      "tile",
+      "sand"
+    ],
+    "walls": [
+      "white",
+      "navy",
+      "gold",
+      "black"
+    ],
+    "cast_style": "slash",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "follow"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "boy in a black coat with two swords",
+      "girl in white and red with a rapier",
+      "girl with a sniper rifle"
+    ],
+    "wardrobe": [
+      {
+        "id": "coat",
+        "who": "Solo players",
+        "description": "Long black coat, gloves and sword belts",
+        "renderer_outfit": "scarf",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "guild_w",
+        "who": "Guild members",
+        "description": "White and red guild uniform with armor",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "gun_w",
+        "who": "Gun players",
+        "description": "Tactical jacket, goggles and combat boots",
+        "renderer_outfit": "hoodie",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "town_w",
+        "who": "Merchants",
+        "description": "Shop aprons and simple brown tunics",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "black hair",
+      "long chestnut hair",
+      "blue short hair"
+    ],
+    "gear": [
+      {
+        "id": "sword",
+        "name": "sword",
+        "looks_like": "a black sword",
+        "sculpt_hint": "long blade"
+      },
+      {
+        "id": "rapier",
+        "name": "rapier",
+        "looks_like": "thin sword",
+        "sculpt_hint": "thin blade"
+      },
+      {
+        "id": "rifle",
+        "name": "rifle",
+        "looks_like": "a sniper rifle",
+        "sculpt_hint": "long barrel"
+      }
+    ],
+    "species_traits": [
+      "fairies in later games"
+    ],
+    "faction_marks": [
+      "guild emblems",
+      "orange cursors"
+    ],
+    "oc_rules": [
+      "No boy in black with two swords trapped in a death game.",
+      "No chestnut-haired fencer who cooks.",
+      "OC games have new names.",
+      "OC skills are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "floating castle",
+      "fairy world",
+      "gun world"
+    ],
+    "institutions": [
+      "guilds",
+      "game company",
+      "hospital"
+    ],
+    "factions": [
+      "clearers",
+      "player killers",
+      "merchants"
+    ],
+    "hierarchy": [
+      "top guilds",
+      "players",
+      "newbies"
+    ],
+    "everyday_life": [
+      "Players buy potions and repair gear at shops in safe towns.",
+      "Guilds meet in taverns to plan the next boss raid.",
+      "A player fishes by a quiet lake on a peaceful floor.",
+      "Merchants sell rare items from stalls in the town square.",
+      "Players cook meals with rare ingredients from monster drops.",
+      "Friends picnic in a sunny field when they need a break.",
+      "Families visit bedridden players wearing helmets in hospital."
+    ],
+    "environments": [
+      {
+        "id": "town",
+        "name": "Starting Town",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Bright town where players gather",
+        "architecture": "Shops, fountain, gate",
+        "lighting": "Sunny",
+        "key_objects": [
+          "fountain",
+          "shop",
+          "gate"
+        ],
+        "landmark_hint": "a fountain"
+      },
+      {
+        "id": "dungeon",
+        "name": "Boss Room",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Dark room with a giant boss",
+        "architecture": "Huge doors, pillars",
+        "lighting": "Blue torches",
+        "key_objects": [
+          "door",
+          "pillar",
+          "torch"
+        ],
+        "landmark_hint": "giant doors"
+      },
+      {
+        "id": "forest",
+        "name": "Forest Floor",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Forest floor full of monsters",
+        "architecture": "Trees, paths, rocks",
+        "lighting": "Misty light",
+        "key_objects": [
+          "tree",
+          "rock",
+          "path"
+        ],
+        "landmark_hint": "a big tree"
+      },
+      {
+        "id": "cabin",
+        "name": "Lakeside Cabin",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy cabin by a lake",
+        "architecture": "Fireplace, table, window",
+        "lighting": "Warm light",
+        "key_objects": [
+          "fireplace",
+          "table",
+          "window"
+        ],
+        "landmark_hint": "a fireplace"
+      },
+      {
+        "id": "desert",
+        "name": "Gun Desert",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "orange",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Desert battlefield in a gun game",
+        "architecture": "Ruins, dunes, cover",
+        "lighting": "Harsh sun",
+        "key_objects": [
+          "ruin",
+          "dune",
+          "rock"
+        ],
+        "landmark_hint": "a ruin"
+      },
+      {
+        "id": "hospital",
+        "name": "Hospital",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Hospital with players in helmets",
+        "architecture": "Beds, monitors, windows",
+        "lighting": "Cold light",
+        "key_objects": [
+          "bed",
+          "monitor",
+          "helmet"
+        ],
+        "landmark_hint": "a helmet"
+      },
+      {
+        "id": "sky",
+        "name": "Fairy Sky",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "blue",
+        "backdrop": "hills",
+        "mood": "neon",
+        "visual_brief": "Sky world where players fly",
+        "architecture": "Floating islands, tree",
+        "lighting": "Bright sky",
+        "key_objects": [
+          "island",
+          "tree",
+          "cloud"
+        ],
+        "landmark_hint": "a world tree"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Action-packed virtual adventure with romance and life-or-death stakes.",
+    "stakes": "Escaping the game and protecting loved ones.",
+    "humor": "Light banter and romantic moments.",
+    "pacing": "Fast arcs with boss battles and quiet slice-of-life.",
+    "themes": [
+      "what is real",
+      "connection",
+      "survival"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "exam_trial",
+      "fit": "Clearing floors.",
+      "world_hook": "In this town, a new game traps every player inside."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Solo and guild team up.",
+      "world_hook": "In this town, a loner joins a guild for the boss fight."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Protecting a friend.",
+      "world_hook": "In this town, a player kills others in the forest."
+    }
+  ],
+  "threats": [
+    {
+      "id": "boss_t",
+      "kind": "floor boss",
+      "signature": "A giant boss with three health bars wipes out half the front line in one sweep.",
+      "beats_normal_powers_by": "Huge HP, surprise attack phases and a locked door.",
+      "counter_hint": "Studying its patterns and switching in perfect rhythm."
+    },
+    {
+      "id": "red",
+      "kind": "red guild",
+      "signature": "Hooded player killers ambush a small party in a forest with poison blades.",
+      "beats_normal_powers_by": "Poison stops healing and the safe zone is far away.",
+      "counter_hint": "Staying in groups and trusting a sharp-eyed scout."
+    },
+    {
+      "id": "admin",
+      "kind": "hidden game master",
+      "signature": "The game's creator hides among players as a famous guild leader.",
+      "beats_normal_powers_by": "He has admin powers and can never truly lose.",
+      "counter_hint": "Exposing his identity in front of everyone."
+    },
+    {
+      "id": "real",
+      "kind": "failing body",
+      "signature": "A trapped player's real body grows weaker every week in the hospital.",
+      "beats_normal_powers_by": "No skill in the game can fix the real world.",
+      "counter_hint": "Clearing floors faster and staying hopeful."
+    },
+    {
+      "id": "glitch",
+      "kind": "game glitch",
+      "signature": "A bug traps players in a zone where the rules suddenly change.",
+      "beats_normal_powers_by": "Normal skills and items stop working.",
+      "counter_hint": "Finding a creative exploit in the code."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Game rules are consistent.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No real game companies.",
+      "No sexual content."
+    ],
+    "canon_characters": [
+      "Kirito",
+      "Asuna Yuuki",
+      "Klein",
+      "Agil",
+      "Lisbeth",
+      "Silica the beast tamer",
+      "Sinon",
+      "Leafa",
+      "Yui the AI",
+      "Heathcliff",
+      "Kayaba Akihiko",
+      "Sugou Nobuyuki",
+      "Alice Zuberg",
+      "Eugeo",
+      "Yuuki Konno",
+      "Argo the Rat"
+    ],
+    "signature_moves": [
+      "Starburst Stream",
+      "Dual Blades",
+      "NerveGear",
+      "Elucidator",
+      "Dark Repulser",
+      "Knights of the Blood Oath"
+    ],
+    "signature_combos": [
+      "A boy in black with two swords",
+      "A chestnut-haired girl with a rapier"
+    ],
+    "famous_lines": [
+      "Link start"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
+    "content_limits": [
+      "No gore.",
+      "No sexual content."
+    ]
+  }
+}

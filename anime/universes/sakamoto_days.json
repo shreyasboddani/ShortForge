@@ -1,0 +1,727 @@
+{
+  "id": "sakamoto_days",
+  "title": "Sakamoto Days",
+  "aliases": [
+    "Sakamoto Deizu"
+  ],
+  "subgenres": [
+    "shonen",
+    "martial_arts"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Sakamoto Days manga, early volumes",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and organizations before review."
+    }
+  ],
+  "power_system": {
+    "name": "Retired assassin skill, everyday weapons and trained instincts",
+    "system_kind": "technique",
+    "source": "An underground world of licensed assassins runs beneath ordinary city life; skill comes from years of training, sharp senses and creative use of anything nearby.",
+    "acquisition": "Kids train at an assassin academy or are raised inside the trade; a few have odd gifts like reading minds.",
+    "awakening_age": null,
+    "visible_signature": "An unremarkable shopkeeper moving so fast that a cloud of flying groceries, pens and receipts becomes a weapon storm.",
+    "categories": [
+      {
+        "id": "improviser",
+        "name": "Improviser",
+        "description": "A retired legend who turns any everyday item into a lethal tool while keeping a promise never to kill.",
+        "everyday_use": "A chubby store owner restocks shelves and catches a falling jar without looking up.",
+        "combat_use": "Using pens, ladles, tape and receipts to disarm a squad without a single death.",
+        "visual": "Ordinary objects flying in arcs around a calm man in an apron.",
+        "color": "orange",
+        "counters": [
+          "sniper"
+        ]
+      },
+      {
+        "id": "mind_reader",
+        "name": "Mind reader",
+        "description": "An esper who hears the surface thoughts of nearby people and predicts their next move.",
+        "everyday_use": "A shop clerk hears a customer secretly wishing for a discount and gives one.",
+        "combat_use": "Dodging attacks by hearing them planned a moment before.",
+        "visual": "Thought bubbles flickering around a young man's head.",
+        "color": "cyan",
+        "counters": [
+          "blade"
+        ]
+      },
+      {
+        "id": "drunken",
+        "name": "Drunken fist",
+        "description": "A loose, swaying martial art that becomes stronger and wilder with a sip of something.",
+        "everyday_use": "A teen girl balances crates on her head while dancing behind the counter.",
+        "combat_use": "Unpredictable kicks and spins that are hard to read.",
+        "visual": "A girl in a qipao swaying while kicking in wide circles.",
+        "color": "red",
+        "counters": [
+          "mind_reader"
+        ]
+      },
+      {
+        "id": "sniper",
+        "name": "Sniper",
+        "description": "A long-range shooter who never misses but freezes if found up close.",
+        "everyday_use": "A quiet guy wins every carnival shooting game in town.",
+        "combat_use": "Picking off targets from rooftops kilometers away.",
+        "visual": "A glint on a distant rooftop and a red laser line.",
+        "color": "green",
+        "counters": [
+          "blade"
+        ]
+      },
+      {
+        "id": "blade",
+        "name": "Blade master",
+        "description": "A swordsman or knife fighter who cuts at blinding speed.",
+        "everyday_use": "A cook slices vegetables so fast they fall into perfect stacks.",
+        "combat_use": "Cutting bullets, cars and doors in one stroke.",
+        "visual": "A silver arc slashing through the air.",
+        "color": "white",
+        "counters": [
+          "improviser"
+        ]
+      },
+      {
+        "id": "order",
+        "name": "Elite enforcer",
+        "description": "Top assassins from the association's elite unit who hunt rule-breakers.",
+        "everyday_use": "A smiling man in a suit takes a selfie, then vanishes.",
+        "combat_use": "Overwhelming skill, tricks and terrifying custom weapons.",
+        "visual": "Tall figures in black with odd weapons and calm smiles.",
+        "color": "black",
+        "counters": [
+          "drunken"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "civilian",
+        "label": "Civilian",
+        "meaning": "Unaware of the hidden world.",
+        "order": 0
+      },
+      {
+        "id": "student",
+        "label": "Academy student",
+        "meaning": "Training to become a licensed assassin.",
+        "order": 1
+      },
+      {
+        "id": "licensed",
+        "label": "Licensed assassin",
+        "meaning": "Takes official jobs.",
+        "order": 2
+      },
+      {
+        "id": "elite",
+        "label": "Elite enforcer",
+        "meaning": "Top of the assassin world.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "A retired assassin gets out of shape and must burn calories to fight.",
+      "Mind reading fails on people who think too fast or not at all.",
+      "A promise not to kill forces creative, harder takedowns.",
+      "Bounties on a retired legend put their family in danger."
+    ],
+    "combat_logic": [
+      "Use what's in reach: the environment is the weapon.",
+      "Read the opponent's habits before their moves.",
+      "Protecting bystanders comes before winning.",
+      "Teamwork between a calm veteran and eager rookies beats solo killers."
+    ],
+    "naming_pattern": "Assassins go by nicknames tied to weapons or habits. Never canon names.",
+    "rules": [
+      {
+        "id": "license",
+        "text": "Assassins are licensed by an association and take jobs through brokers.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_kill",
+        "text": "The hero's family rule is no killing, so every win must be non-lethal.",
+        "kind": "hard"
+      },
+      {
+        "id": "bounty_rule",
+        "text": "Leaving the trade puts a bounty on your head that anyone may collect.",
+        "kind": "hard"
+      },
+      {
+        "id": "academy",
+        "text": "A secret academy trains young assassins and holds deadly exams.",
+        "kind": "hard"
+      },
+      {
+        "id": "hidden",
+        "text": "The assassin world hides inside normal shops, malls and offices.",
+        "kind": "hard"
+      },
+      {
+        "id": "enforcers",
+        "text": "An elite unit punishes assassins who break the association's rules.",
+        "kind": "hard"
+      },
+      {
+        "id": "esp",
+        "text": "Rare espers have one sense-based gift, like hearing thoughts.",
+        "kind": "hard"
+      },
+      {
+        "id": "weight",
+        "text": "The hero slims down dramatically when he fights hard, then gains it back.",
+        "kind": "hard"
+      },
+      {
+        "id": "store",
+        "text": "Fights often end with cleaning up and reopening the store.",
+        "kind": "soft"
+      },
+      {
+        "id": "family",
+        "text": "Family dinners and school events sit between big fights.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "assassin",
+        "term": "assassin",
+        "meaning": "Licensed professional killer",
+        "usage": "he used to be the best assassin",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "retired",
+        "term": "retired",
+        "meaning": "Left the assassin world",
+        "usage": "I'm retired, I run a store now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bounty_t",
+        "term": "bounty",
+        "meaning": "Reward for killing someone",
+        "usage": "there's a billion-yen bounty on him",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "broker",
+        "term": "broker",
+        "meaning": "Middleman who sells jobs",
+        "usage": "the broker sent a new job",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "esper",
+        "term": "esper",
+        "meaning": "Person with a psychic sense",
+        "usage": "he's an esper, he reads minds",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "association",
+        "term": "association",
+        "meaning": "Organization that licenses assassins",
+        "usage": "the association doesn't forgive",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "elite_t",
+        "term": "elite unit",
+        "meaning": "Top enforcers of the association",
+        "usage": "the elite unit is coming",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "academy_t",
+        "term": "academy",
+        "meaning": "School for young assassins",
+        "usage": "she flunked out of the academy",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "store_t",
+        "term": "corner store",
+        "meaning": "The hero's family shop",
+        "usage": "meet me at the corner store",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lab",
+        "term": "weapon lab",
+        "meaning": "Workshop making custom weapons",
+        "usage": "get it from the weapon lab",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hit",
+        "term": "hit",
+        "meaning": "Assassination job",
+        "usage": "the hit is tonight at the mall",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "clean",
+        "term": "cleaner",
+        "meaning": "Person who hides evidence",
+        "usage": "call the cleaner",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "exam",
+        "term": "license exam",
+        "meaning": "Test to become licensed",
+        "usage": "the license exam is a survival game",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "simulation",
+        "term": "simulation",
+        "meaning": "Imagining a fight before it happens",
+        "usage": "he ran a simulation in his head",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "no_kill_t",
+        "term": "no-kill rule",
+        "meaning": "Promise never to kill again",
+        "usage": "remember the no-kill rule",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "jaa",
+        "term": "JAA",
+        "meaning": "Short name of the assassin association",
+        "usage": "the JAA posted a notice",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, punchy lines with comedic expressions.",
+    "shading": "Bright flat colors with sharp action shadows.",
+    "lighting": "Sunny storefronts, mall fluorescents and moody night alleys.",
+    "atmosphere": "Peaceful town hiding a world of assassins in plain sight.",
+    "palette": [
+      "apron orange",
+      "mind-read cyan",
+      "suit black",
+      "mall white"
+    ],
+    "composition": [
+      "calm man behind a store counter",
+      "trio running through a mall",
+      "objects frozen mid-air around a fighter"
+    ],
+    "vfx_language": [
+      "flying objects",
+      "speed lines",
+      "thought bubbles"
+    ],
+    "signature_shapes": [
+      "shop apron",
+      "glasses",
+      "everyday object weapon"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "trail",
+    "mark_meaning": "Trails follow the improvised objects the hero throws.",
+    "hero_power_colors": [
+      "orange",
+      "cyan",
+      "red",
+      "green",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "warm",
+      "pastel",
+      "neon"
+    ],
+    "backdrops": [
+      "city",
+      "suburban",
+      "alley",
+      "houses"
+    ],
+    "floors": [
+      "tile",
+      "street",
+      "concrete",
+      "wood"
+    ],
+    "walls": [
+      "white",
+      "orange",
+      "gray",
+      "cream"
+    ],
+    "cast_style": "slash",
+    "power_style": "sparks",
+    "camera_bias": [
+      "follow",
+      "insert",
+      "low"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "heavy man in an apron and glasses",
+      "lean young man in a store vest",
+      "girl in a qipao with buns"
+    ],
+    "wardrobe": [
+      {
+        "id": "apron",
+        "who": "Store staff",
+        "description": "Store apron over a shirt and slacks",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "suit_w",
+        "who": "Assassins",
+        "description": "Sharp black suits with hidden holsters",
+        "renderer_outfit": "striped",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "qipao",
+        "who": "Martial artists",
+        "description": "Red qipao with slits and flat shoes",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "casual",
+        "who": "Townspeople",
+        "description": "Hoodies, jeans and shopping bags",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "round glasses",
+      "hair buns",
+      "sharp grin"
+    ],
+    "gear": [
+      {
+        "id": "pen",
+        "name": "pen",
+        "looks_like": "a ballpoint pen",
+        "sculpt_hint": "thin cylinder"
+      },
+      {
+        "id": "rifle",
+        "name": "sniper rifle",
+        "looks_like": "a long rifle",
+        "sculpt_hint": "long barrel, scope"
+      },
+      {
+        "id": "ladle",
+        "name": "ladle",
+        "looks_like": "a kitchen ladle",
+        "sculpt_hint": "bowl, handle"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "association badges",
+      "elite unit pins"
+    ],
+    "oc_rules": [
+      "No heavy ex-assassin who runs a corner store with his wife.",
+      "No mind-reading clerk sidekick.",
+      "OC assassins get new nicknames.",
+      "OC organizations are invented."
+    ]
+  },
+  "world": {
+    "regions": [
+      "quiet suburb",
+      "city mall district",
+      "hidden academy"
+    ],
+    "institutions": [
+      "assassin association",
+      "academy",
+      "weapon labs"
+    ],
+    "factions": [
+      "retired assassins",
+      "bounty hunters",
+      "elite enforcers"
+    ],
+    "hierarchy": [
+      "association chairman",
+      "elite unit",
+      "licensed assassins",
+      "students"
+    ],
+    "everyday_life": [
+      "A family runs a corner store and walks their daughter to school.",
+      "Shoppers crowd the mall on weekend sales days.",
+      "Teens buy snacks and comic books at the corner store after class.",
+      "Neighbors chat at the bus stop about the weather.",
+      "Delivery trucks unload boxes behind the shop every morning.",
+      "A dad packs bento lunches before opening the store.",
+      "Kids play tag in the park while parents sit on benches."
+    ],
+    "environments": [
+      {
+        "id": "store",
+        "name": "Corner Store",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Small family store where a legend now works the register",
+        "architecture": "Shelves, counter, fridge",
+        "lighting": "Bright store light",
+        "key_objects": [
+          "shelf",
+          "register",
+          "fridge"
+        ],
+        "landmark_hint": "a register"
+      },
+      {
+        "id": "mall",
+        "name": "Shopping Mall",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Crowded mall where a hit is planned",
+        "architecture": "Escalators, shops, food court",
+        "lighting": "Bright skylights",
+        "key_objects": [
+          "escalator",
+          "bench",
+          "sign"
+        ],
+        "landmark_hint": "an escalator"
+      },
+      {
+        "id": "alley",
+        "name": "Night Alley",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "alley",
+        "mood": "gloomy",
+        "visual_brief": "Back alley where assassins ambush",
+        "architecture": "Dumpsters, fire escapes, pipes",
+        "lighting": "Single streetlight",
+        "key_objects": [
+          "dumpster",
+          "pipe",
+          "ladder"
+        ],
+        "landmark_hint": "a fire escape"
+      },
+      {
+        "id": "academy",
+        "name": "Assassin Academy",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Elite academy hidden behind a normal school",
+        "architecture": "Classrooms, training halls, lockers",
+        "lighting": "Cold overhead light",
+        "key_objects": [
+          "desk",
+          "locker",
+          "target"
+        ],
+        "landmark_hint": "a training target"
+      },
+      {
+        "id": "home",
+        "name": "Family Home",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy family home above the store",
+        "architecture": "Kitchen table, sofa, stairs",
+        "lighting": "Warm evening lamp",
+        "key_objects": [
+          "table",
+          "sofa",
+          "tv"
+        ],
+        "landmark_hint": "a kitchen table"
+      },
+      {
+        "id": "bus",
+        "name": "City Bus",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "blue",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Bus where a fight breaks out between stops",
+        "architecture": "Seats, poles, windows",
+        "lighting": "Daylight through windows",
+        "key_objects": [
+          "seat",
+          "pole",
+          "window"
+        ],
+        "landmark_hint": "a hand pole"
+      },
+      {
+        "id": "amusement",
+        "name": "Amusement Park",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "pink",
+        "backdrop": "plaza",
+        "mood": "neon",
+        "visual_brief": "Theme park where a family outing turns into a battle",
+        "architecture": "Rides, stalls, Ferris wheel",
+        "lighting": "Evening lights",
+        "key_objects": [
+          "ride",
+          "stall",
+          "balloon"
+        ],
+        "landmark_hint": "a Ferris wheel"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Slick, funny action comedy about a retired hitman protecting his peaceful family life.",
+    "stakes": "Family safety, friends and the store, threatened by bounty hunters.",
+    "humor": "Deadpan hero, overreacting sidekicks and ridiculous weapons.",
+    "pacing": "Short punchy fights with creative choreography between slice-of-life gags.",
+    "themes": [
+      "family first",
+      "second chances",
+      "loyalty"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "A retired legend protects his family.",
+      "world_hook": "In this town, the quiet store owner used to be the deadliest assassin alive."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Rookies learn from the old pro.",
+      "world_hook": "In this town, a corner store clerk learns tricks from his boss between shifts."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "A deadly license exam.",
+      "world_hook": "In this town, the assassin academy's exam is a city-wide survival game."
+    }
+  ],
+  "threats": [
+    {
+      "id": "bounty_wave",
+      "kind": "bounty hunters",
+      "signature": "Dozens of hunters swarm the store after a huge bounty goes public.",
+      "beats_normal_powers_by": "Too many to handle without hurting bystanders.",
+      "counter_hint": "Turning the store and its stock into traps."
+    },
+    {
+      "id": "elite_hunter",
+      "kind": "elite enforcer",
+      "signature": "A cheerful elite assassin with a trick weapon is sent to punish the hero.",
+      "beats_normal_powers_by": "Matches the hero's skill and has no restraints.",
+      "counter_hint": "Fighting smart and calling in friends."
+    },
+    {
+      "id": "sniper_threat",
+      "kind": "hidden sniper",
+      "signature": "A sniper targets the family from a rooftop.",
+      "beats_normal_powers_by": "Can't be seen or reached quickly.",
+      "counter_hint": "Mind reading and decoys."
+    },
+    {
+      "id": "mastermind",
+      "kind": "criminal mastermind",
+      "signature": "A mysterious leader wants to destroy the association.",
+      "beats_normal_powers_by": "He knows everyone's history and weaknesses.",
+      "counter_hint": "Old friendships and unexpected alliances."
+    },
+    {
+      "id": "exam_hazard",
+      "kind": "deadly exam",
+      "signature": "A license exam traps students in a building rigged with killers.",
+      "beats_normal_powers_by": "Rules change every hour.",
+      "counter_hint": "Teaming up with rivals."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "The hero never kills.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon organization names.",
+      "No real weapons brands."
+    ],
+    "canon_characters": [
+      "Taro Sakamoto",
+      "Aoi Sakamoto",
+      "Hana Sakamoto",
+      "Shin Asakura",
+      "Lu Xiaotang",
+      "Heisuke Mashimo",
+      "Yoichi Nagumo",
+      "Kei Uzuki",
+      "Natsuki Seba",
+      "Kanaguri",
+      "Shishiba",
+      "Osaragi",
+      "Takamura",
+      "Gaku",
+      "Hyo Shishiba",
+      "Akao Rion"
+    ],
+    "signature_moves": [
+      "Sakamoto Store",
+      "Japan Assassin Association",
+      "JCC Academy",
+      "Asakura mind reading",
+      "Lu Xiaotang drunken fist",
+      "Nagumo disguise"
+    ],
+    "signature_combos": [
+      "A heavy ex-hitman in glasses who runs a corner store",
+      "A mind-reading clerk and a girl in a qipao"
+    ],
+    "famous_lines": [
+      "Sakamoto never kills"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
+    "content_limits": [
+      "No gore.",
+      "No real weapon brands."
+    ]
+  }
+}

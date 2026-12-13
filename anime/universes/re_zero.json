@@ -1,0 +1,732 @@
+{
+  "id": "re_zero",
+  "title": "Re:Zero − Starting Life in Another World",
+  "aliases": [
+    "Re Zero",
+    "Rezero",
+    "Re:Zero kara Hajimeru Isekai Seikatsu"
+  ],
+  "subgenres": [
+    "isekai",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Re:Zero light novel and anime, first arcs",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, factions and rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Elemental magic, spirits, divine protections and a looping return",
+    "system_kind": "supernatural",
+    "source": "Mana flows through gates in every body; mages shape it into six elements, while spirits and divine blessings grant extra gifts. The hero alone returns to a past checkpoint whenever he dies.",
+    "acquisition": "Magic is trained through gate control; spirits form contracts with chosen people; blessings are inborn.",
+    "awakening_age": null,
+    "visible_signature": "Colored magic circles, small glowing spirits, and a black shadow hand squeezing the hero's heart.",
+    "categories": [
+      {
+        "id": "return",
+        "name": "Looping return",
+        "description": "A curse that sends the hero back to a saved moment every time he dies, keeping his memories.",
+        "everyday_use": "A boy wakes up in the same market stall again, remembering a day no one else does.",
+        "combat_use": "Learning the enemy's plan through failure and trying again.",
+        "visual": "A dark shadow covering the world as time rewinds.",
+        "color": "black",
+        "counters": [
+          "cult"
+        ]
+      },
+      {
+        "id": "fire",
+        "name": "Fire and ice magic",
+        "description": "Elemental spells that heat, freeze or shatter.",
+        "everyday_use": "A half-elf warms a cup of tea with a tiny flame.",
+        "combat_use": "Ice spikes, fire walls and frozen battlefields.",
+        "visual": "Shards of ice and flame circles.",
+        "color": "cyan",
+        "counters": [
+          "beast"
+        ]
+      },
+      {
+        "id": "spirit",
+        "name": "Spirit contract",
+        "description": "Bond with a spirit, from tiny fairies to great spirits, who lends power.",
+        "everyday_use": "A small cat spirit sleeps in a girl's hair through the morning.",
+        "combat_use": "Giant spirit forms and freezing blizzards.",
+        "visual": "A floating tiny cat that becomes a huge beast.",
+        "color": "white",
+        "counters": [
+          "cult"
+        ]
+      },
+      {
+        "id": "sword",
+        "name": "Sword saint",
+        "description": "Master swordsman with divine protections that make him nearly unbeatable.",
+        "everyday_use": "A knight helps an old lady carry groceries through the capital.",
+        "combat_use": "One-strike victories with impossible speed.",
+        "visual": "A red-haired knight drawing a blade in a flash of light.",
+        "color": "red",
+        "counters": [
+          "beast"
+        ]
+      },
+      {
+        "id": "cult",
+        "name": "Witch cult",
+        "description": "Fanatics led by sin archbishops who worship a dead witch.",
+        "everyday_use": "Villagers whisper about cloaked figures seen at night.",
+        "combat_use": "Unseen shadow hands, authorities and mass attacks.",
+        "visual": "Black cloaks, wild-eyed leaders and invisible hands.",
+        "color": "violet",
+        "counters": [
+          "fire"
+        ]
+      },
+      {
+        "id": "beast",
+        "name": "Demon beast",
+        "description": "Monsters like wolves, rabbits and whales that curse or devour.",
+        "everyday_use": "A village puts up barriers to keep the wolves out.",
+        "combat_use": "Curse bites, fog that erases people and swarms.",
+        "visual": "Glowing eyes in the forest and giant shapes in fog.",
+        "color": "gold",
+        "counters": [
+          "return"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "commoner",
+        "label": "Commoner",
+        "meaning": "Ordinary townsperson.",
+        "order": 0
+      },
+      {
+        "id": "knight",
+        "label": "Knight",
+        "meaning": "Sworn guard of a noble.",
+        "order": 1
+      },
+      {
+        "id": "candidate",
+        "label": "Royal candidate",
+        "meaning": "Competes for the throne.",
+        "order": 2
+      },
+      {
+        "id": "archbishop",
+        "label": "Archbishop",
+        "meaning": "Leader of a sin within the cult.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Telling anyone about the return triggers crushing pain and danger to others.",
+      "Each loop costs the hero real trauma and memories nobody shares.",
+      "Overusing mana gates damages the body.",
+      "Spirit contracts come with strict rules and conditions."
+    ],
+    "combat_logic": [
+      "Learn the threat by failing, then rewrite the plan.",
+      "Win allies' trust before the big fight.",
+      "Elemental matchups matter in magic duels.",
+      "Cultists win through fear; unity breaks them."
+    ],
+    "naming_pattern": "Knights and nobles use European-style names with long surnames. Never canon names.",
+    "rules": [
+      {
+        "id": "loop",
+        "text": "When the hero dies, he returns to his latest checkpoint with all memories intact.",
+        "kind": "hard"
+      },
+      {
+        "id": "silence",
+        "text": "He cannot tell anyone about the loops without terrible consequences.",
+        "kind": "hard"
+      },
+      {
+        "id": "elements",
+        "text": "Magic comes in fire, water, wind, earth, yin and yang.",
+        "kind": "hard"
+      },
+      {
+        "id": "gates",
+        "text": "Every body has a mana gate; damaging it makes magic painful or impossible.",
+        "kind": "hard"
+      },
+      {
+        "id": "selection",
+        "text": "A royal selection decides which candidate becomes the next ruler.",
+        "kind": "hard"
+      },
+      {
+        "id": "half_elf",
+        "text": "Half-elves are feared because a half-elf witch once swallowed half the world.",
+        "kind": "hard"
+      },
+      {
+        "id": "blessings",
+        "text": "Divine protections are rare inborn gifts with specific effects.",
+        "kind": "hard"
+      },
+      {
+        "id": "cult_rule",
+        "text": "The cult's archbishops each represent a sin and have unique authorities.",
+        "kind": "hard"
+      },
+      {
+        "id": "mansion",
+        "text": "Many arcs revolve around one mansion and its strange maids.",
+        "kind": "soft"
+      },
+      {
+        "id": "growth",
+        "text": "The hero grows through failure, not instant power.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "loop_t",
+        "term": "return by death",
+        "meaning": "Looping back after dying",
+        "usage": "I came back again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "checkpoint",
+        "term": "checkpoint",
+        "meaning": "Moment the hero returns to",
+        "usage": "the checkpoint moved to this morning",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mana",
+        "term": "mana",
+        "meaning": "Magic energy in all things",
+        "usage": "her mana is running low",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gate_t",
+        "term": "gate",
+        "meaning": "Body's channel for mana",
+        "usage": "his gate is damaged",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit_t",
+        "term": "spirit",
+        "meaning": "Magical being that makes contracts",
+        "usage": "my spirit keeps me warm",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "blessing",
+        "term": "divine protection",
+        "meaning": "Inborn gift",
+        "usage": "he has a divine protection of wind",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "selection_t",
+        "term": "royal selection",
+        "meaning": "Contest to choose the next ruler",
+        "usage": "she's a candidate in the royal selection",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "knight_t",
+        "term": "knight",
+        "meaning": "Sworn protector of a candidate",
+        "usage": "I'll be her knight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cult_t",
+        "term": "witch cult",
+        "meaning": "Fanatics serving a witch",
+        "usage": "the witch cult is in the forest",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "archbishop_t",
+        "term": "archbishop",
+        "meaning": "Leader of a sin",
+        "usage": "the archbishop of sloth",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "half_elf_t",
+        "term": "half-elf",
+        "meaning": "Part elf, feared by many",
+        "usage": "don't trust the half-elf, they say",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "witch_scent",
+        "term": "witch scent",
+        "meaning": "Smell that attracts beasts",
+        "usage": "you smell like the witch",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon_beast",
+        "term": "demon beast",
+        "meaning": "Monster cursed by magic",
+        "usage": "demon beasts in the woods",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "maid",
+        "term": "maid",
+        "meaning": "Mansion servant, often a fighter",
+        "usage": "the maids guard the mansion",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "authority",
+        "term": "authority",
+        "meaning": "Cult leader's special power",
+        "usage": "his authority is unseen hands",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lugunica",
+        "term": "Lugunica",
+        "meaning": "Kingdom where the story begins",
+        "usage": "the capital of Lugunica",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, delicate lines with expressive faces.",
+    "shading": "Soft pastels turning dark in tragic scenes.",
+    "lighting": "Sunny capital streets, gloomy forests and candlelit mansion halls.",
+    "atmosphere": "Bright fantasy kingdom hiding cults, curses and endless loops.",
+    "palette": [
+      "spirit white",
+      "witch violet",
+      "ice cyan",
+      "blood red"
+    ],
+    "composition": [
+      "boy kneeling in shock in a market",
+      "half-elf with a cat spirit",
+      "maids in a grand hallway"
+    ],
+    "vfx_language": [
+      "time rewind shadow",
+      "ice shards",
+      "magic circles"
+    ],
+    "signature_shapes": [
+      "shadow hand",
+      "cat spirit",
+      "mansion"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A dark aura shows the loop's curse after each return.",
+    "hero_power_colors": [
+      "cyan",
+      "white",
+      "red",
+      "gold",
+      "black"
+    ],
+    "crowd_color": "white",
+    "threat_color": "violet",
+    "moods": [
+      "pastel",
+      "gloomy",
+      "cool"
+    ],
+    "backdrops": [
+      "plaza",
+      "forest_mist",
+      "houses",
+      "ruins"
+    ],
+    "floors": [
+      "stone",
+      "grass",
+      "carpet",
+      "dirt"
+    ],
+    "walls": [
+      "cream",
+      "navy",
+      "purple",
+      "white"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "two",
+      "shoulder",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "boy in a track jacket",
+      "silver-haired half-elf",
+      "twin maids with short hair"
+    ],
+    "wardrobe": [
+      {
+        "id": "track",
+        "who": "Hero",
+        "description": "Gray track jacket and sneakers",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "maid_w",
+        "who": "Maids",
+        "description": "Black and white maid outfit with ribbons",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "noble_w",
+        "who": "Nobles",
+        "description": "Embroidered coats and gowns",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "knight_w",
+        "who": "Knights",
+        "description": "White uniform and polished armor",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
+      }
+    ],
+    "hair_face": [
+      "silver hair",
+      "blue and pink twins",
+      "tired eyes"
+    ],
+    "gear": [
+      {
+        "id": "sword_g",
+        "name": "sword",
+        "looks_like": "a knight's sword",
+        "sculpt_hint": "long blade"
+      },
+      {
+        "id": "morning_star",
+        "name": "flail",
+        "looks_like": "a spiked ball on a chain",
+        "sculpt_hint": "sphere, chain"
+      },
+      {
+        "id": "book",
+        "name": "gospel",
+        "looks_like": "a black book",
+        "sculpt_hint": "thin box"
+      }
+    ],
+    "species_traits": [
+      "half-elves feared",
+      "demi-humans common"
+    ],
+    "faction_marks": [
+      "candidate crests",
+      "cult robes"
+    ],
+    "oc_rules": [
+      "No boy in a track jacket who loops back when he dies.",
+      "No silver-haired half-elf with a cat spirit.",
+      "OC kingdoms and cults get new names.",
+      "OC loops use different rules."
+    ]
+  },
+  "world": {
+    "regions": [
+      "royal capital",
+      "noble mansion",
+      "sanctuary"
+    ],
+    "institutions": [
+      "royal knights",
+      "witch cult",
+      "noble houses"
+    ],
+    "factions": [
+      "royal candidates",
+      "witch cult",
+      "demi-humans"
+    ],
+    "hierarchy": [
+      "throne",
+      "candidates",
+      "knights",
+      "commoners"
+    ],
+    "everyday_life": [
+      "Shoppers buy fruit at a crowded capital market stall.",
+      "Maids clean the mansion and prepare dinner every evening.",
+      "Kids from the village play tag in the fields.",
+      "Knights patrol the capital's stone streets.",
+      "Merchants transport goods by dragon carriage.",
+      "A shopkeeper argues with a rowdy customer over apple prices.",
+      "Villagers celebrate a harvest festival with music."
+    ],
+    "environments": [
+      {
+        "id": "market",
+        "name": "Capital Market",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "plaza",
+        "mood": "pastel",
+        "visual_brief": "Busy market where the hero first appears",
+        "architecture": "Stalls, fountain, cobblestones",
+        "lighting": "Bright daylight",
+        "key_objects": [
+          "stall",
+          "fruit",
+          "fountain"
+        ],
+        "landmark_hint": "an apple stall"
+      },
+      {
+        "id": "mansion",
+        "name": "Noble Mansion",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Grand mansion with endless corridors",
+        "architecture": "Long halls, library, staircase",
+        "lighting": "Candlelight",
+        "key_objects": [
+          "staircase",
+          "door",
+          "chandelier"
+        ],
+        "landmark_hint": "a grand staircase"
+      },
+      {
+        "id": "forest",
+        "name": "Cursed Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Forest full of demon beasts",
+        "architecture": "Thick trees, fog, barrier stones",
+        "lighting": "Pale moonlight",
+        "key_objects": [
+          "tree",
+          "stone",
+          "fog"
+        ],
+        "landmark_hint": "a barrier stone"
+      },
+      {
+        "id": "village",
+        "name": "Village",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Small village near the mansion",
+        "architecture": "Cottages, fields, well",
+        "lighting": "Warm sunset",
+        "key_objects": [
+          "well",
+          "cottage",
+          "fence"
+        ],
+        "landmark_hint": "a well"
+      },
+      {
+        "id": "library",
+        "name": "Forbidden Library",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Hidden library guarded by a spirit girl",
+        "architecture": "Endless shelves, desk, ladder",
+        "lighting": "Golden lamp light",
+        "key_objects": [
+          "shelf",
+          "desk",
+          "ladder"
+        ],
+        "landmark_hint": "a shelf"
+      },
+      {
+        "id": "cave",
+        "name": "Cult Cave",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Cave where cultists gather",
+        "architecture": "Rocky walls, altar, torches",
+        "lighting": "Torchlight",
+        "key_objects": [
+          "altar",
+          "torch",
+          "robe"
+        ],
+        "landmark_hint": "an altar"
+      },
+      {
+        "id": "tomb",
+        "name": "Sanctuary Tomb",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Tomb where trials test the heart",
+        "architecture": "Stone hall, doors, pillars",
+        "lighting": "Pale glow",
+        "key_objects": [
+          "door",
+          "pillar",
+          "statue"
+        ],
+        "landmark_hint": "a sealed door"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Heartbreaking fantasy survival story about a boy who keeps dying to save the people he loves.",
+    "stakes": "Friends' lives and the hero's sanity across every loop.",
+    "humor": "Hero's goofy bravado and maid banter.",
+    "pacing": "Gentle setup, sudden tragedy, loops of struggle and a hard-won victory.",
+    "themes": [
+      "failure and growth",
+      "love",
+      "self-worth"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "forbidden_power",
+      "fit": "Looping back after death.",
+      "world_hook": "In this town, one boy wakes up at the market every time he dies."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Protecting a feared half-elf.",
+      "world_hook": "In this town, the girl everyone fears is the kindest person alive."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Stopping a demon beast curse.",
+      "world_hook": "In this town, wolves in the woods curse anyone they bite."
+    }
+  ],
+  "threats": [
+    {
+      "id": "cult_threat",
+      "kind": "cult archbishop",
+      "signature": "A madman with invisible hands attacks a village.",
+      "beats_normal_powers_by": "Only those with special sight can see the hands.",
+      "counter_hint": "Loop knowledge and a well-timed ambush."
+    },
+    {
+      "id": "assassin",
+      "kind": "bowel hunter",
+      "signature": "A smiling assassin hunts the hero at night.",
+      "beats_normal_powers_by": "Too fast and too skilled to escape.",
+      "counter_hint": "Bringing a strong knight to the right place."
+    },
+    {
+      "id": "curse",
+      "kind": "beast curse",
+      "signature": "Cursed beasts drain life from bitten people.",
+      "beats_normal_powers_by": "The curse hides until it's too late.",
+      "counter_hint": "Finding the master beast before nightfall."
+    },
+    {
+      "id": "whale",
+      "kind": "giant beast",
+      "signature": "A giant whale in fog erases people from memory.",
+      "beats_normal_powers_by": "Its fog makes armies forget their fallen.",
+      "counter_hint": "A united force and the right bait."
+    },
+    {
+      "id": "trust",
+      "kind": "broken trust",
+      "signature": "The hero's friends stop trusting him.",
+      "beats_normal_powers_by": "He can't explain what he knows.",
+      "counter_hint": "Earning trust without telling the secret."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "The hero can't reveal his loops.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon cult names.",
+      "No torture scenes."
+    ],
+    "canon_characters": [
+      "Subaru Natsuki",
+      "Emilia",
+      "Rem the maid",
+      "Ram the maid",
+      "Beatrice",
+      "Roswaal L Mathers",
+      "Puck the spirit",
+      "Reinhard van Astrea",
+      "Felt the thief",
+      "Crusch Karsten",
+      "Wilhelm van Astrea",
+      "Echidna the Witch of Greed",
+      "Petelgeuse Romanee-Conti",
+      "Otto Suwen",
+      "Garfiel Tinsel",
+      "Elsa Granhiert"
+    ],
+    "signature_moves": [
+      "Return by Death",
+      "Witch of Envy",
+      "Sloth Archbishop",
+      "Roswaal Mansion",
+      "White Whale",
+      "Al Huma"
+    ],
+    "signature_combos": [
+      "A track-jacket boy who loops back after dying",
+      "Twin maids with blue and pink hair"
+    ],
+    "famous_lines": [
+      "Subaru Natsuki loves Emilia"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later arcs.",
+    "content_limits": [
+      "No gore.",
+      "No torture scenes."
+    ]
+  }
+}

@@ -1,0 +1,729 @@
+{
+  "id": "death_note",
+  "title": "Death Note",
+  "aliases": [
+    "Desu Noto"
+  ],
+  "subgenres": [
+    "psychological",
+    "supernatural"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Death Note manga, volumes one to seven",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names and notebook rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Death god notebooks, rules and the eyes trade",
+    "system_kind": "supernatural",
+    "source": "Death gods carry notebooks that kill anyone whose name is written inside while the writer pictures their face; one is dropped into the human world.",
+    "acquisition": "Whoever picks up a dropped notebook owns it and is followed by its death god, who can only watch and comment.",
+    "awakening_age": null,
+    "visible_signature": "A black notebook, a pen scratching a name, and a tall death god shadow laughing behind a student.",
+    "categories": [
+      {
+        "id": "notebook",
+        "name": "Notebook owner",
+        "description": "A human who owns a death god's notebook and can end lives by writing names.",
+        "everyday_use": "A top student hides a notebook inside a secret drawer under a false bottom.",
+        "combat_use": "Writing a target's name with a cause and time of death.",
+        "visual": "A pen moving across a black page by lamp light.",
+        "color": "black",
+        "counters": [
+          "detective"
+        ]
+      },
+      {
+        "id": "detective",
+        "name": "Genius detective",
+        "description": "An eccentric investigator who catches killers by logic, bluffs and traps.",
+        "everyday_use": "A detective crouches on a chair eating cake while reading crime files.",
+        "combat_use": "Narrowing suspects with fake broadcasts and hidden cameras.",
+        "visual": "Screens glowing in a dark room full of sweets.",
+        "color": "white",
+        "counters": [
+          "follower"
+        ]
+      },
+      {
+        "id": "eyes",
+        "name": "Death god eyes",
+        "description": "Eyes traded for half one's lifespan that show everyone's name and remaining life.",
+        "everyday_use": "A girl sees floating names above every stranger on the train.",
+        "combat_use": "Finding a target's real name with only a glance.",
+        "visual": "Red eyes and floating names over heads.",
+        "color": "red",
+        "counters": [
+          "detective"
+        ]
+      },
+      {
+        "id": "follower",
+        "name": "Zealous follower",
+        "description": "A believer who worships the notebook killer as a god of justice.",
+        "everyday_use": "A prosecutor keeps a strict daily routine and judges everyone he meets.",
+        "combat_use": "Acting on the killer's behalf and copying his methods.",
+        "visual": "A man scribbling names with shaking intensity.",
+        "color": "violet",
+        "counters": [
+          "notebook"
+        ]
+      },
+      {
+        "id": "task_force",
+        "name": "Task force",
+        "description": "Police officers risking their lives to catch the notebook killer.",
+        "everyday_use": "Detectives sleep in a hotel suite while working the case.",
+        "combat_use": "Surveillance, stakeouts and arrests coordinated with the genius detective.",
+        "visual": "Tired cops in suits gathered around monitors.",
+        "color": "blue",
+        "counters": [
+          "follower"
+        ]
+      },
+      {
+        "id": "shinigami",
+        "name": "Death god",
+        "description": "A bored immortal from another realm who owns the notebook and follows its user.",
+        "everyday_use": "A death god eats apples and laughs at human drama.",
+        "combat_use": "Mostly watching, but able to write names in its own notebook.",
+        "visual": "Tall skeletal creature with wings and a wide grin.",
+        "color": "gold",
+        "counters": [
+          "eyes"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "civilian",
+        "label": "Civilian",
+        "meaning": "Unaware of the notebooks.",
+        "order": 0
+      },
+      {
+        "id": "officer",
+        "label": "Officer",
+        "meaning": "Police on the case.",
+        "order": 1
+      },
+      {
+        "id": "owner",
+        "label": "Notebook owner",
+        "meaning": "Holds a notebook.",
+        "order": 2
+      },
+      {
+        "id": "god",
+        "label": "Death god",
+        "meaning": "Immortal owner of notebooks.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "The writer must know the target's face and real name.",
+      "The eyes trade costs half of the owner's remaining life.",
+      "Every rule is fixed, and death gods can't help their human directly.",
+      "Users can never go to heaven or hell after using a notebook."
+    ],
+    "combat_logic": [
+      "The battle is information: whoever learns the other's name first wins.",
+      "Bluffs and fake rules can trap a careless user.",
+      "Hidden cameras and alibis matter more than force.",
+      "A single mistake in a broadcast can reveal a location."
+    ],
+    "naming_pattern": "Investigators use letter codenames; death gods have odd short names. Never canon codenames.",
+    "rules": [
+      {
+        "id": "name_face",
+        "text": "A person dies if their name is written while the writer pictures their face.",
+        "kind": "hard"
+      },
+      {
+        "id": "forty",
+        "text": "Without a stated cause, the victim dies of a heart attack in forty seconds.",
+        "kind": "hard"
+      },
+      {
+        "id": "conditions",
+        "text": "Writers can add a cause and circumstances within a few minutes, if physically possible.",
+        "kind": "hard"
+      },
+      {
+        "id": "ownership",
+        "text": "Touching a notebook lets a person see its death god.",
+        "kind": "hard"
+      },
+      {
+        "id": "eyes_rule",
+        "text": "The eyes trade costs half of a human's remaining lifespan.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_help",
+        "text": "Death gods may not directly help or hurt the owner beyond small favors.",
+        "kind": "hard"
+      },
+      {
+        "id": "forfeit",
+        "text": "Giving up a notebook erases all memories of using it.",
+        "kind": "hard"
+      },
+      {
+        "id": "fake_names",
+        "text": "Writing a wrong or fake name has no effect.",
+        "kind": "hard"
+      },
+      {
+        "id": "mind_games",
+        "text": "Most tension comes from inner monologue and mind games.",
+        "kind": "soft"
+      },
+      {
+        "id": "food",
+        "text": "Characters' food habits, like sweets or apples, become signatures.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "notebook_t",
+        "term": "death notebook",
+        "meaning": "Notebook that kills by name",
+        "usage": "he found a death notebook on the ground",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "death_god",
+        "term": "death god",
+        "meaning": "Immortal who owns a notebook",
+        "usage": "the death god only watches",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "eyes_t",
+        "term": "the eyes",
+        "meaning": "Sight showing names and lifespans",
+        "usage": "she made the eyes deal",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "heart_attack",
+        "term": "heart attack",
+        "meaning": "Default cause of death",
+        "usage": "another criminal had a heart attack",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "task_force_t",
+        "term": "task force",
+        "meaning": "Police team hunting the killer",
+        "usage": "the task force met at midnight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "alias",
+        "term": "codename",
+        "meaning": "Fake name hiding a real name",
+        "usage": "he only uses a codename",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "suspect",
+        "term": "suspect",
+        "meaning": "Person under investigation",
+        "usage": "you're my top suspect",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "camera",
+        "term": "hidden camera",
+        "meaning": "Secret surveillance",
+        "usage": "there are hidden cameras in his room",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rules_t",
+        "term": "the rules",
+        "meaning": "Laws written in the notebook",
+        "usage": "read the rules on the inside cover",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "justice",
+        "term": "justice",
+        "meaning": "What the killer believes he brings",
+        "usage": "this is his idea of justice",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "realm",
+        "term": "death god realm",
+        "meaning": "Bleak world of the death gods",
+        "usage": "the death god realm is boring",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lifespan",
+        "term": "lifespan",
+        "meaning": "Time left to live",
+        "usage": "he traded half his lifespan",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "broadcast",
+        "term": "broadcast",
+        "meaning": "TV message used as a trap",
+        "usage": "that broadcast was a trap",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kira_t",
+        "term": "Kira",
+        "meaning": "Public nickname of the notebook killer",
+        "usage": "people worship Kira online",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "fake_rule",
+        "term": "fake rule",
+        "meaning": "Lie written as a notebook rule",
+        "usage": "that thirteen-day rule was a fake rule",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "decoy",
+        "term": "decoy",
+        "meaning": "Person used to trick the other side",
+        "usage": "he sent a decoy on TV",
+        "canon_proper_noun": false
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sharp, elegant lines with dramatic close-ups.",
+    "shading": "Deep shadows and cold highlights.",
+    "lighting": "Desk lamps, monitor glow and gothic church light.",
+    "atmosphere": "Modern city where a hidden killer and a genius detective play cat and mouse.",
+    "palette": [
+      "notebook black",
+      "apple red",
+      "monitor blue",
+      "gothic gold"
+    ],
+    "composition": [
+      "student writing at a desk with a death god behind",
+      "detective crouched before monitors",
+      "two rivals facing across a table"
+    ],
+    "vfx_language": [
+      "floating names",
+      "dramatic wind",
+      "inner monologue text"
+    ],
+    "signature_shapes": [
+      "notebook",
+      "apple",
+      "pen"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Floating labels show names over heads only to those with the eyes.",
+    "hero_power_colors": [
+      "white",
+      "blue",
+      "gold",
+      "red",
+      "violet"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "gloomy",
+      "cool",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "houses",
+      "none",
+      "walls"
+    ],
+    "floors": [
+      "wood",
+      "tile",
+      "carpet",
+      "street"
+    ],
+    "walls": [
+      "navy",
+      "white",
+      "black",
+      "brown"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "insert",
+      "shoulder",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "neat student in a school uniform",
+      "hunched barefoot detective in a white shirt",
+      "tall winged death god"
+    ],
+    "wardrobe": [
+      {
+        "id": "school",
+        "who": "Students",
+        "description": "Neat school blazer, tie and pressed slacks",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "detective_w",
+        "who": "Detectives",
+        "description": "Plain white shirt, jeans and bare feet",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "police",
+        "who": "Police",
+        "description": "Gray suits and tired ties",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "idol",
+        "who": "Idols",
+        "description": "Gothic lace dresses and boots",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "dark eye bags",
+      "neat brown hair",
+      "red eyes"
+    ],
+    "gear": [
+      {
+        "id": "notebook_g",
+        "name": "notebook",
+        "looks_like": "a black notebook",
+        "sculpt_hint": "thin rectangle"
+      },
+      {
+        "id": "apple",
+        "name": "apple",
+        "looks_like": "a red apple",
+        "sculpt_hint": "sphere, stem"
+      },
+      {
+        "id": "monitor",
+        "name": "monitor",
+        "looks_like": "a computer screen",
+        "sculpt_hint": "flat panel"
+      }
+    ],
+    "species_traits": [
+      "death gods are tall and skeletal"
+    ],
+    "faction_marks": [
+      "task force badges",
+      "notebook inscriptions"
+    ],
+    "oc_rules": [
+      "No top student using a killing notebook to become a god.",
+      "No hunched sweet-loving detective with a letter codename.",
+      "OC notebooks follow new rules.",
+      "OC death gods get new names."
+    ]
+  },
+  "world": {
+    "regions": [
+      "city",
+      "police headquarters",
+      "death god realm"
+    ],
+    "institutions": [
+      "national police",
+      "investigation agencies",
+      "television networks"
+    ],
+    "factions": [
+      "notebook owners",
+      "investigators",
+      "followers"
+    ],
+    "hierarchy": [
+      "death god king",
+      "death gods",
+      "owners",
+      "humans"
+    ],
+    "everyday_life": [
+      "Students cram for university exams at night.",
+      "News channels report strange heart attacks among criminals.",
+      "Fans post online praising the mysterious killer.",
+      "Detectives drink coffee in a hotel room full of monitors.",
+      "Families eat dinner while the news plays in the background.",
+      "A death god asks for apples like a spoiled pet.",
+      "Teens record dance videos and argue online about whether the killer is a hero."
+    ],
+    "environments": [
+      {
+        "id": "bedroom",
+        "name": "Student's Bedroom",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Tidy bedroom hiding a deadly notebook",
+        "architecture": "Desk, bed, drawers",
+        "lighting": "Single desk lamp",
+        "key_objects": [
+          "desk",
+          "drawer",
+          "lamp"
+        ],
+        "landmark_hint": "a desk drawer"
+      },
+      {
+        "id": "hq",
+        "name": "Investigation HQ",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Dark room full of monitors and sweets",
+        "architecture": "Monitors, chairs, coffee table",
+        "lighting": "Blue monitor glow",
+        "key_objects": [
+          "monitor",
+          "cake",
+          "chair"
+        ],
+        "landmark_hint": "a wall of monitors"
+      },
+      {
+        "id": "campus",
+        "name": "University Campus",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "pastel",
+        "visual_brief": "Campus where rivals pretend to be friends",
+        "architecture": "Lecture halls, quads, trees",
+        "lighting": "Sunny day",
+        "key_objects": [
+          "bench",
+          "tree",
+          "steps"
+        ],
+        "landmark_hint": "stone steps"
+      },
+      {
+        "id": "police",
+        "name": "Police Office",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Busy police office under pressure",
+        "architecture": "Desks, whiteboards, phones",
+        "lighting": "Fluorescent light",
+        "key_objects": [
+          "desk",
+          "whiteboard",
+          "phone"
+        ],
+        "landmark_hint": "a whiteboard"
+      },
+      {
+        "id": "realm",
+        "name": "Death God Realm",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "black",
+        "backdrop": "desert",
+        "mood": "gloomy",
+        "visual_brief": "Bleak gray realm where death gods gamble",
+        "architecture": "Bones, rocks, a hole to the human world",
+        "lighting": "Dim ashy light",
+        "key_objects": [
+          "bone",
+          "rock",
+          "hole"
+        ],
+        "landmark_hint": "a hole in the ground"
+      },
+      {
+        "id": "warehouse",
+        "name": "Warehouse",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Final showdown in a dusty warehouse",
+        "architecture": "Crates, high windows, doors",
+        "lighting": "Dusty sunbeams",
+        "key_objects": [
+          "crate",
+          "door",
+          "window"
+        ],
+        "landmark_hint": "high windows"
+      },
+      {
+        "id": "church",
+        "name": "Gothic Church",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Empty church where a final confession is staged",
+        "architecture": "Pews, stained glass, bell tower",
+        "lighting": "Colored light through stained glass",
+        "key_objects": [
+          "pew",
+          "window",
+          "bell"
+        ],
+        "landmark_hint": "a bell tower"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Tense psychological thriller of two geniuses trying to expose each other.",
+    "stakes": "Lives, identities and the meaning of justice.",
+    "humor": "Deadpan quirks, a goofy death god and absurdly serious potato chip moments.",
+    "pacing": "Slow-burning plans, sudden twists and monologue-heavy reveals.",
+    "themes": [
+      "justice",
+      "pride",
+      "power corrupts"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "forbidden_power",
+      "fit": "Finding a killing notebook.",
+      "world_hook": "In this town, a black notebook fell from the sky into the schoolyard."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Enemies pretend to be friends.",
+      "world_hook": "In this town, the detective hunting the killer sits next to him in class."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "A battle of wits.",
+      "world_hook": "In this town, one wrong word on live TV can get you caught."
+    }
+  ],
+  "threats": [
+    {
+      "id": "genius_rival",
+      "kind": "genius detective",
+      "signature": "A detective narrows the suspect list with a fake live broadcast.",
+      "beats_normal_powers_by": "He knows the hero's area before the hero knows his name.",
+      "counter_hint": "Patience, an alibi and never reacting on camera."
+    },
+    {
+      "id": "second_owner",
+      "kind": "second owner",
+      "signature": "A reckless fan with the eyes starts killing to get attention.",
+      "beats_normal_powers_by": "She can learn anyone's name at a glance.",
+      "counter_hint": "Controlling her before she exposes everything."
+    },
+    {
+      "id": "surveillance",
+      "kind": "surveillance trap",
+      "signature": "Hidden cameras are placed in every room of the suspect's home.",
+      "beats_normal_powers_by": "Any slip is recorded.",
+      "counter_hint": "Hiding actions in plain sight."
+    },
+    {
+      "id": "successor",
+      "kind": "successors",
+      "signature": "Two young detectives continue the hunt from different sides.",
+      "beats_normal_powers_by": "They combine intuition and teamwork.",
+      "counter_hint": "Turning them against each other."
+    },
+    {
+      "id": "zealot",
+      "kind": "zealous follower",
+      "signature": "A follower acts too eagerly and leaves a trail.",
+      "beats_normal_powers_by": "He can't be told to stop.",
+      "counter_hint": "Letting the detectives catch him as a decoy."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "The notebook's rules are fixed.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No real people's names written as victims.",
+      "No suicide methods."
+    ],
+    "canon_characters": [
+      "Light Yagami",
+      "L Lawliet",
+      "Ryuk",
+      "Misa Amane",
+      "Nate River",
+      "Mello",
+      "Rem the Shinigami",
+      "Soichiro Yagami",
+      "Teru Mikami",
+      "Watari",
+      "Touta Matsuda",
+      "Kiyomi Takada",
+      "Sayu Yagami",
+      "Naomi Misora",
+      "Raye Penber",
+      "Sidoh"
+    ],
+    "signature_moves": [
+      "Shinigami Eyes",
+      "Kira Task Force",
+      "Shinigami King",
+      "Yotsuba Group",
+      "Death Note rules",
+      "Kira worship"
+    ],
+    "signature_combos": [
+      "A top student with a black notebook and an apple-eating death god",
+      "A hunched detective crouching on a chair eating sweets"
+    ],
+    "famous_lines": [
+      "I'll take a potato chip and eat it"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid the second half.",
+    "content_limits": [
+      "No gore.",
+      "No suicide methods."
+    ]
+  }
+}

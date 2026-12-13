@@ -91,6 +91,22 @@
     "file_sha": "9a0dd34b51d38953878d928aeb59f330e042a0f1079ebfb28697155fe070dc68"
   },
   {
+    "id": "berserk",
+    "title": "Berserk",
+    "aliases": [
+      "Beruseruku"
+    ],
+    "subgenres": [
+      "seinen",
+      "dark_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Mercenary steel, cursed brands and apostle transformations",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "0b037031069ff1768a53abedd2f7fdf693ca2862159b4021d8c643c570638e22"
+  },
+  {
     "id": "beyblade",
     "title": "Beyblade",
     "aliases": [
@@ -186,6 +202,22 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "5bd76383f138d1a69e98dc06bc261a16b28ffd390b0db360ef4d10346bc6b5bb"
+  },
+  {
+    "id": "chainsaw_man",
+    "title": "Chainsaw Man",
+    "aliases": [
+      "Chensomen"
+    ],
+    "subgenres": [
+      "shonen",
+      "dark_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Devils born from fear, contracts and hybrid hearts",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "0343631549c27fd5e1b28c1b9a4ac6825a68c448560bccff52689cf3ad43b58f"
   },
   {
     "id": "classroom_elite",
@@ -292,6 +324,22 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "9352dbb4227733c5d34b6bd975f4998cfe787f183c1fab63d783ec62608ba289"
+  },
+  {
+    "id": "death_note",
+    "title": "Death Note",
+    "aliases": [
+      "Desu Noto"
+    ],
+    "subgenres": [
+      "psychological",
+      "supernatural"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Death god notebooks, rules and the eyes trade",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "9b6c7ad62d68a8aad980dead78c5f5b991acd48b7d2220c89d6db7a182fb54e2"
   },
   {
     "id": "delicious_in_dungeon",
@@ -528,6 +576,23 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "cc34f60eeaea65f3dea7e0b9802e285aba3f133898602f4626d1df6e1e26d799"
+  },
+  {
+    "id": "jojo",
+    "title": "JoJo's Bizarre Adventure",
+    "aliases": [
+      "JoJo no Kimyou na Bouken",
+      "JJBA"
+    ],
+    "subgenres": [
+      "shonen",
+      "supernatural"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Stands, ripple breathing and bloodline fate",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "4c033842ed3e3e165d7eedb689e2d409c779e6d395f1ae4b263a2d710072abd3"
   },
   {
     "id": "jujutsu_kaisen",
@@ -846,6 +911,24 @@
     "file_sha": "cba5a1115060003c12eb4e3be4391780269f47ecdd3b6f4f7dcedec05634a844"
   },
   {
+    "id": "re_zero",
+    "title": "Re:Zero − Starting Life in Another World",
+    "aliases": [
+      "Re Zero",
+      "Rezero",
+      "Re:Zero kara Hajimeru Isekai Seikatsu"
+    ],
+    "subgenres": [
+      "isekai",
+      "dark_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Elemental magic, spirits, divine protections and a looping return",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "77ba6d3ccc35b0ab836ba2d163b433c8b03659241a11b4deaa8708541f1ecd1e"
+  },
+  {
     "id": "sailor_moon",
     "title": "Sailor Moon",
     "aliases": [
@@ -859,6 +942,22 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "6a7e0f83a098d3ffac46e8db1510d75b16873336e31b100d1397c24488da9da2"
+  },
+  {
+    "id": "sakamoto_days",
+    "title": "Sakamoto Days",
+    "aliases": [
+      "Sakamoto Deizu"
+    ],
+    "subgenres": [
+      "shonen",
+      "martial_arts"
+    ],
+    "system_kind": "technique",
+    "system_name": "Retired assassin skill, everyday weapons and trained instincts",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "5235c1ccdff9b79a48eb8ff4b240f2de25047e435a256582d144e4625162112d"
   },
   {
     "id": "shaman_king",
@@ -953,6 +1052,22 @@
     "file_sha": "84490a9522f3f958e867a3145b7d4ea3dd07292cdfda4600a5a519b715f77514"
   },
   {
+    "id": "sword_art_online",
+    "title": "Sword Art Online",
+    "aliases": [
+      "SAO"
+    ],
+    "subgenres": [
+      "isekai",
+      "scifi_mecha"
+    ],
+    "system_kind": "technology",
+    "system_name": "Full-dive game skills, levels and sword techniques",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "009f8d0a70b6b8970092cf87f058a7af06de2370e4bf00e43e76edb15dfc4e9a"
+  },
+  {
     "id": "apothecary_diaries",
     "title": "The Apothecary Diaries",
     "aliases": [
@@ -1014,6 +1129,22 @@
     "file_sha": "4f25cee5b623968ab973238d3cbdc598e6d83bebbf454b0a29fd30da2ab2ba8e"
   },
   {
+    "id": "tokyo_ghoul",
+    "title": "Tokyo Ghoul",
+    "aliases": [
+      "Tokyo Guru"
+    ],
+    "subgenres": [
+      "seinen",
+      "dark_fantasy"
+    ],
+    "system_kind": "supernatural",
+    "system_name": "Ghoul predator organs, investigator weapons and half-ghoul hunger",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "2c30682acb4c1a912d559cdd56d7cdbeec0fd0655f6e4bed266fbe3d54a9b18b"
+  },
+  {
     "id": "tomodachi_game",
     "title": "Tomodachi Game",
     "aliases": [
@@ -1042,6 +1173,22 @@
     "status": "draft",
     "depth_score": 90,
     "file_sha": "4bacb5445887033ae91bfada1eced02368bc52e793884d1c38aa9ede829a3a09"
+  },
+  {
+    "id": "vinland_saga",
+    "title": "Vinland Saga",
+    "aliases": [
+      "Vinrando Saga"
+    ],
+    "subgenres": [
+      "seinen",
+      "martial_arts"
+    ],
+    "system_kind": "none",
+    "system_name": "Viking warrior skill, oaths and the choice to stop fighting",
+    "status": "draft",
+    "depth_score": 90,
+    "file_sha": "b1cca1cebe3e4518e14833ab1387654f74f03598061903c2d5572f83e04362c8"
   },
   {
     "id": "yowamushi_pedal",

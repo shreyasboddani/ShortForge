@@ -1,0 +1,730 @@
+{
+  "id": "chainsaw_man",
+  "title": "Chainsaw Man",
+  "aliases": [
+    "Chensomen"
+  ],
+  "subgenres": [
+    "shonen",
+    "dark_fantasy"
+  ],
+  "status": "draft",
+  "confidence": "low",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Chainsaw Man manga, part one",
+      "kind": "primary",
+      "url": "",
+      "note": "Written from general knowledge of the work, not checked against a page. Verify names, ranks and rules before review."
+    }
+  ],
+  "power_system": {
+    "name": "Devils born from fear, contracts and hybrid hearts",
+    "system_kind": "supernatural",
+    "source": "Devils are born from human fears; the more people fear a thing, the stronger its devil. Humans make contracts with devils, trading body parts or years of life for power.",
+    "acquisition": "Hunters sign contracts with devils, and a rare few merge with a devil's heart to become hybrids who transform at will.",
+    "awakening_age": null,
+    "visible_signature": "Blades bursting out of a body, black blood mist, and a devil's shadow looming behind its contractor.",
+    "categories": [
+      {
+        "id": "hybrid",
+        "name": "Devil hybrid",
+        "description": "A human fused with a devil's heart who transforms by pulling a cord or trigger on their body.",
+        "everyday_use": "A broke teen eats bread with jam for the first time and cries because life finally feels normal.",
+        "combat_use": "Blades grow from the head and arms, and the body heals by drinking blood.",
+        "visual": "Saw blades erupting from the skull and forearms in a spray of sparks.",
+        "color": "orange",
+        "counters": [
+          "fiend"
+        ]
+      },
+      {
+        "id": "contract",
+        "name": "Contract hunter",
+        "description": "A devil hunter who borrows a devil's power in exchange for a price paid in flesh or lifespan.",
+        "everyday_use": "A hunter checks the clock nervously because each summon shortened his life a little.",
+        "combat_use": "Summoning a devil's bite, curse or ghost hand for a single decisive strike.",
+        "visual": "A shadowy creature rising behind a hunter with a raised hand.",
+        "color": "violet",
+        "counters": [
+          "devil"
+        ]
+      },
+      {
+        "id": "fiend",
+        "name": "Fiend",
+        "description": "A devil possessing a human corpse, keeping the devil's mind but a weaker body.",
+        "everyday_use": "A loud fiend roommate refuses to flush the toilet and steals everyone's vegetables.",
+        "combat_use": "Shaping its own blood into hammers and spears.",
+        "visual": "Horns on a human head and blood forming weapons.",
+        "color": "red",
+        "counters": [
+          "contract"
+        ]
+      },
+      {
+        "id": "devil",
+        "name": "Wild devil",
+        "description": "A free devil born from a fear like bats, sharks or tomatoes, hunting humans to eat.",
+        "everyday_use": "Neighbors keep their kids inside after a devil sighting is posted at the station.",
+        "combat_use": "Mutated bodies, fear-based powers and swallowing people whole.",
+        "visual": "Grotesque animal-shaped monster with too many eyes.",
+        "color": "black",
+        "counters": [
+          "hybrid"
+        ]
+      },
+      {
+        "id": "primal",
+        "name": "Primal fear devil",
+        "description": "Ancient devils of fears like darkness or falling, never killed and nearly unbeatable.",
+        "everyday_use": "Old hunters refuse to even say its name out loud.",
+        "combat_use": "Rewriting the rules of a room, cutting off limbs in a blink.",
+        "visual": "A silent figure in total darkness with lines of praying hands.",
+        "color": "white",
+        "counters": [
+          "contract"
+        ]
+      },
+      {
+        "id": "safety",
+        "name": "Public safety division",
+        "description": "Government hunters with uniforms, salaries and partners, treating devils as a job.",
+        "everyday_use": "Two partners grab udon after paperwork and argue about overtime.",
+        "combat_use": "Teams with katanas and contracts, planning ambushes on known devils.",
+        "visual": "Black suits, white shirts, katana cases on shoulders.",
+        "color": "blue",
+        "counters": [
+          "devil"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "civilian",
+        "label": "Civilian",
+        "meaning": "No devil contract.",
+        "order": 0
+      },
+      {
+        "id": "private",
+        "label": "Private hunter",
+        "meaning": "Freelance devil hunter paid per kill.",
+        "order": 1
+      },
+      {
+        "id": "public",
+        "label": "Public safety hunter",
+        "meaning": "Government devil hunter.",
+        "order": 2
+      },
+      {
+        "id": "special",
+        "label": "Special division",
+        "meaning": "Elite squad of hybrids and fiends.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Every contract takes something real: an eye, years of life or a body part.",
+      "Hybrids need blood to heal, so a drained hybrid stays wounded.",
+      "Fiends are hard to control and are leashed by their handlers.",
+      "The stronger the fear, the more the devil asks for."
+    ],
+    "combat_logic": [
+      "Learn what a devil is the fear of, then exploit that fear.",
+      "Contracts are single big strikes; save them for the right moment.",
+      "Hybrids win by refusing to stay dead, not by technique.",
+      "Teams pair a human hunter with a fiend or hybrid."
+    ],
+    "naming_pattern": "Devils are named '<Fear> Devil' after an everyday fear. OC devils use new fears. Never canon devil names.",
+    "rules": [
+      {
+        "id": "fear",
+        "text": "Devils grow stronger as more people fear the thing they are named after.",
+        "kind": "hard"
+      },
+      {
+        "id": "contracts_rule",
+        "text": "A devil contract always has a price, and the price is paid whether or not you win.",
+        "kind": "hard"
+      },
+      {
+        "id": "hell",
+        "text": "Devils killed on Earth go to hell, and devils killed in hell are reborn on Earth.",
+        "kind": "hard"
+      },
+      {
+        "id": "blood",
+        "text": "Hybrids and fiends regenerate by drinking blood, not by resting.",
+        "kind": "hard"
+      },
+      {
+        "id": "names",
+        "text": "A devil eaten by the right being is erased, and its fear disappears from memory.",
+        "kind": "hard"
+      },
+      {
+        "id": "bounties",
+        "text": "Private hunters are paid by bounty; public hunters by salary and risk pay.",
+        "kind": "hard"
+      },
+      {
+        "id": "fiend_rule",
+        "text": "Fiends are devils inside corpses and are always weaker than their original devil.",
+        "kind": "hard"
+      },
+      {
+        "id": "guns",
+        "text": "Guns are rare and feared because of a devil that killed millions.",
+        "kind": "hard"
+      },
+      {
+        "id": "normal_life",
+        "text": "Small normal joys like breakfast and dates matter as much as battles.",
+        "kind": "soft"
+      },
+      {
+        "id": "gallows",
+        "text": "Grim jokes and absurd comedy cut through the horror.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "devil_t",
+        "term": "devil",
+        "meaning": "Monster born from a human fear",
+        "usage": "a new devil showed up downtown",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hunter_t",
+        "term": "devil hunter",
+        "meaning": "Person paid to kill devils",
+        "usage": "I'm just a devil hunter trying to eat",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "contract_t",
+        "term": "contract",
+        "meaning": "Deal giving devil power for a price",
+        "usage": "my contract cost me an eye",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fiend_t",
+        "term": "fiend",
+        "meaning": "Devil living in a human corpse",
+        "usage": "she's a fiend, watch your stuff",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hybrid_t",
+        "term": "hybrid",
+        "meaning": "Human fused with a devil heart",
+        "usage": "only a hybrid could survive that",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "public_safety",
+        "term": "public safety",
+        "meaning": "Government devil-hunting bureau",
+        "usage": "public safety is taking the case",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bounty",
+        "term": "bounty",
+        "meaning": "Money for killing a devil",
+        "usage": "this bounty pays rent",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "primal_t",
+        "term": "primal fear",
+        "meaning": "Ancient fear never killed",
+        "usage": "that's a primal fear, run",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hell_t",
+        "term": "hell",
+        "meaning": "Where devils come from and return",
+        "usage": "it went back to hell",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "buddy",
+        "term": "buddy",
+        "meaning": "Hunter's assigned partner",
+        "usage": "my buddy is a fiend",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "leash",
+        "term": "leash",
+        "meaning": "Control over a fiend or hybrid",
+        "usage": "keep her on a short leash",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pull",
+        "term": "starter cord",
+        "meaning": "Cord a hybrid pulls to transform",
+        "usage": "he pulled the starter cord",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "risk_pay",
+        "term": "risk pay",
+        "meaning": "Extra pay for dangerous missions",
+        "usage": "no risk pay, no way",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gun_t",
+        "term": "gun devil",
+        "meaning": "Devil that massacred millions",
+        "usage": "everyone fears the gun devil",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "divison",
+        "term": "special division",
+        "meaning": "Squad of hybrids and fiends",
+        "usage": "welcome to the special division",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pochita",
+        "term": "Pochita",
+        "meaning": "Small chainsaw dog devil",
+        "usage": "Pochita, I'm home",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Rough, scratchy lines with film-like framing.",
+    "shading": "Muted city colors with sudden red.",
+    "lighting": "Gray daylight, flickering fluorescent halls, harsh night streetlights.",
+    "atmosphere": "Run-down modern city where devils are an everyday hazard and hunters are underpaid.",
+    "palette": [
+      "chainsaw orange",
+      "dried blood red",
+      "suit black",
+      "overcast gray"
+    ],
+    "composition": [
+      "teen eating cheap bread on a curb",
+      "hunter pair walking past vending machines",
+      "blades erupting in a narrow hallway"
+    ],
+    "vfx_language": [
+      "spark sprays",
+      "blood mist",
+      "devil shadows"
+    ],
+    "signature_shapes": [
+      "chainsaw blade",
+      "starter cord",
+      "horned silhouette"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A dark aura shows a devil contract; its color hints at the fear behind it.",
+    "hero_power_colors": [
+      "orange",
+      "violet",
+      "red",
+      "blue",
+      "white"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "gloomy",
+      "cool",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "alley",
+      "houses",
+      "none"
+    ],
+    "floors": [
+      "street",
+      "concrete",
+      "tile",
+      "wood"
+    ],
+    "walls": [
+      "gray",
+      "white",
+      "black",
+      "brown"
+    ],
+    "cast_style": "slash",
+    "power_style": "sparks",
+    "camera_bias": [
+      "low",
+      "shoulder",
+      "follow"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "scruffy blond teen in a loose tie",
+      "tall hunter with a topknot",
+      "horned girl with long pink hair"
+    ],
+    "wardrobe": [
+      {
+        "id": "suit",
+        "who": "Public hunters",
+        "description": "Black suit, white shirt, thin tie and a katana case",
+        "renderer_outfit": "striped",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "broke",
+        "who": "Street kids",
+        "description": "Worn hoodie, patched jeans and old sneakers",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "fiend_w",
+        "who": "Fiends",
+        "description": "Oversized hand-me-down suits and sandals",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "civ",
+        "who": "Civilians",
+        "description": "Office clothes, school uniforms and puffy coats",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "sharp shark teeth",
+      "small horns",
+      "ringed eyes"
+    ],
+    "gear": [
+      {
+        "id": "katana",
+        "name": "katana",
+        "looks_like": "a sword in a case",
+        "sculpt_hint": "long blade, guard"
+      },
+      {
+        "id": "cord",
+        "name": "starter cord",
+        "looks_like": "a pull handle on the chest",
+        "sculpt_hint": "t-handle, cord"
+      },
+      {
+        "id": "badge",
+        "name": "hunter badge",
+        "looks_like": "an ID badge",
+        "sculpt_hint": "thin rectangle"
+      }
+    ],
+    "species_traits": [
+      "fiends have horns",
+      "hybrids regenerate"
+    ],
+    "faction_marks": [
+      "public safety suits",
+      "contract scars"
+    ],
+    "oc_rules": [
+      "No blond teen with a chainsaw dog in his heart.",
+      "No horned blood fiend roommate who refuses baths.",
+      "OC devils use new fears.",
+      "OC hunters get new names."
+    ]
+  },
+  "world": {
+    "regions": [
+      "city wards",
+      "public safety headquarters",
+      "devil-infested outskirts"
+    ],
+    "institutions": [
+      "public safety",
+      "private hunter firms",
+      "yakuza"
+    ],
+    "factions": [
+      "public hunters",
+      "private hunters",
+      "devil worshippers"
+    ],
+    "hierarchy": [
+      "division chief",
+      "senior hunters",
+      "rookies",
+      "civilians"
+    ],
+    "everyday_life": [
+      "Commuters read devil warnings posted at train stations each morning.",
+      "Rookie hunters share cheap apartments and split grocery bills.",
+      "Kids trade rumors about which school has a devil in the bathroom.",
+      "A hunter stops at the convenience store for coffee before every mission.",
+      "Families avoid going out after dark when a devil is reported nearby.",
+      "Office workers buy devil insurance at the bank.",
+      "Teens hang out at the arcade and pretend devils are just a news story."
+    ],
+    "environments": [
+      {
+        "id": "apartment",
+        "name": "Shared Apartment",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cramped apartment shared by mismatched hunters",
+        "architecture": "Low table, futons, tiny kitchen",
+        "lighting": "Warm lamp at night",
+        "key_objects": [
+          "table",
+          "futon",
+          "fridge"
+        ],
+        "landmark_hint": "a low table"
+      },
+      {
+        "id": "hq",
+        "name": "Public Safety Office",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Gray government office where hunters get orders",
+        "architecture": "Desks, filing cabinets, a long hallway",
+        "lighting": "Flat fluorescent light",
+        "key_objects": [
+          "desk",
+          "cabinet",
+          "phone"
+        ],
+        "landmark_hint": "a filing cabinet"
+      },
+      {
+        "id": "street",
+        "name": "Night Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "black",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Empty city street where a devil waits",
+        "architecture": "Shuttered shops, vending machines, poles",
+        "lighting": "Harsh streetlights",
+        "key_objects": [
+          "vending machine",
+          "pole",
+          "sign"
+        ],
+        "landmark_hint": "a vending machine"
+      },
+      {
+        "id": "hotel",
+        "name": "Endless Hotel",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Hotel floor trapped in a loop by a devil",
+        "architecture": "Identical doors, stairwell, corridor",
+        "lighting": "Dim yellow sconces",
+        "key_objects": [
+          "door",
+          "stairs",
+          "sign"
+        ],
+        "landmark_hint": "a stairwell door"
+      },
+      {
+        "id": "cafe",
+        "name": "Small Cafe",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Quiet cafe where a strange date happens",
+        "architecture": "Booths, counter, window",
+        "lighting": "Soft rainy daylight",
+        "key_objects": [
+          "booth",
+          "cup",
+          "window"
+        ],
+        "landmark_hint": "a window booth"
+      },
+      {
+        "id": "outskirts",
+        "name": "Ruined Outskirts",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "cool",
+        "visual_brief": "Abandoned outskirts wrecked by a devil",
+        "architecture": "Broken houses, fences, debris",
+        "lighting": "Overcast gray light",
+        "key_objects": [
+          "fence",
+          "debris",
+          "car"
+        ],
+        "landmark_hint": "a wrecked car"
+      },
+      {
+        "id": "school",
+        "name": "Night School",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Empty school at night where a devil hides in the halls",
+        "architecture": "Lockers, classrooms, long corridor",
+        "lighting": "Flickering hall lights",
+        "key_objects": [
+          "locker",
+          "desk",
+          "door"
+        ],
+        "landmark_hint": "a row of lockers"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Grimy, darkly funny devil-hunter story about a broke kid who just wants a normal life.",
+    "stakes": "Survival, rent and the small human joys a devil could take away.",
+    "humor": "Absurd deadpan jokes, crude roommates and ridiculous small dreams.",
+    "pacing": "Sudden violent bursts between quiet, odd slice-of-life moments.",
+    "themes": [
+      "what makes a normal life",
+      "fear",
+      "being used by others"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "forbidden_power",
+      "fit": "A broke teen fuses with a devil.",
+      "world_hook": "In this town, devils are born from what people fear most."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Hunting a fear devil for rent money.",
+      "world_hook": "In this town, devil bounties pay better than any part-time job."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A mysterious boss owns the hero's leash.",
+      "world_hook": "In this town, the government keeps its strongest hunters on a leash."
+    }
+  ],
+  "threats": [
+    {
+      "id": "fear_devil",
+      "kind": "everyday fear devil",
+      "signature": "A devil born from fear of something ordinary, like elevators, attacks a crowded building.",
+      "beats_normal_powers_by": "The more people panic, the stronger it gets mid-fight.",
+      "counter_hint": "Calming the crowd and hitting the weak point tied to its fear."
+    },
+    {
+      "id": "loop_trap",
+      "kind": "loop devil",
+      "signature": "A devil traps a squad on one hotel floor that repeats forever.",
+      "beats_normal_powers_by": "Fighting is useless because the space itself is the devil.",
+      "counter_hint": "Offering it something it wants more than the hunters."
+    },
+    {
+      "id": "rival_hunters",
+      "kind": "rival hunters",
+      "signature": "Assassins from abroad come to steal a hybrid's heart.",
+      "beats_normal_powers_by": "Their contracts are stronger and they don't hesitate.",
+      "counter_hint": "Teamwork and a trap set on home ground."
+    },
+    {
+      "id": "controller",
+      "kind": "manipulative boss",
+      "signature": "A smiling superior uses hunters like dogs for her own plan.",
+      "beats_normal_powers_by": "She controls the hero's paycheck, home and trust.",
+      "counter_hint": "Seeing the leash and choosing to bite it."
+    },
+    {
+      "id": "gun_threat",
+      "kind": "weapon devil",
+      "signature": "A devil of a deadly weapon tears through a city block in seconds.",
+      "beats_normal_powers_by": "Its fear is so huge that normal contracts barely scratch it.",
+      "counter_hint": "Shared sacrifice from many hunters at once."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Contracts always cost something.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore beyond a stylized spark of blood.",
+      "No canon devil names.",
+      "No self-harm instructions."
+    ],
+    "canon_characters": [
+      "Denji",
+      "Makima",
+      "Aki Hayakawa",
+      "Power the Blood Fiend",
+      "Pochita",
+      "Kobeni Higashiyama",
+      "Himeno",
+      "Kishibe",
+      "Reze",
+      "Asa Mitaka",
+      "Yoru the War Devil",
+      "Quanxi",
+      "Angel Devil",
+      "Galgali",
+      "Katana Man",
+      "Nayuta"
+    ],
+    "signature_moves": [
+      "Chainsaw Devil",
+      "Gun Devil",
+      "Control Devil",
+      "Bomb Devil",
+      "Darkness Devil",
+      "Fox Devil"
+    ],
+    "signature_combos": [
+      "A blond teen with chainsaws in his head and a horned blood roommate",
+      "A smiling red-haired boss with ringed eyes"
+    ],
+    "famous_lines": [
+      "Woof woof Makima"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid Makima's true nature.",
+    "content_limits": [
+      "No gore beyond a stylized spark.",
+      "No sexual content."
+    ]
+  }
+}
