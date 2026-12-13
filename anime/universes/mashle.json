@@ -5,12 +5,13 @@
     "Mashle"
   ],
   "subgenres": [
-    "shonen"
+    "shonen",
+    "slice_fantasy"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Mashle: Magic and Muscles · publisher or series page",
@@ -20,594 +21,722 @@
     }
   ],
   "power_system": {
-    "name": "Magic lines and academy merit",
+    "name": "Magic marks and wand magic in a magic-ruled society",
     "system_kind": "supernatural",
-    "source": "Most people use magic",
-    "acquisition": "Students practice a particular talent",
-    "visible_signature": "Tendrils curl",
+    "source": "Almost everyone is born with magic, shown by a mark on the face. Magic decides social rank; people without it are hunted and erased.",
+    "acquisition": "Born with it; trained at a magic academy. The rare person without magic must rely on something else, like training their body.",
+    "awakening_age": null,
+    "visible_signature": "Lines (marks) on the face showing magic level; wands glowing; spells shaped by each family's specialty.",
     "categories": [
       {
-        "id": "plant_magic",
-        "name": "Plant magic",
-        "description": "Control growth",
-        "everyday_use": "I train a vine to hold lunch trays.",
-        "visual": "Tendrils curl",
-        "color": "green",
-        "combat_use": "Follow the original stem"
-      },
-      {
-        "id": "gravity_magic",
-        "name": "Gravity magic",
-        "description": "Alter weight",
-        "everyday_use": "A pupil lightens the school bags.",
-        "visual": "Dust rises",
-        "color": "violet",
-        "combat_use": "Change one tile at a time"
-      },
-      {
-        "id": "sound_magic",
-        "name": "Sound magic",
-        "description": "Project tones",
-        "everyday_use": "Our choir carries announcements.",
-        "visual": "Rippling loops",
+        "id": "wand",
+        "name": "Wand magic",
+        "description": "Basic spells cast through a wand.",
+        "everyday_use": "A shopkeeper floats crates onto shelves with a flick.",
+        "combat_use": "Spells of force, binding and flight.",
+        "visual": "Wand tip glowing, spell shape forms.",
         "color": "cyan",
-        "combat_use": "Choose a silent cue"
+        "counters": []
       },
       {
-        "id": "physical_training",
-        "name": "Physical training",
-        "description": "Ordinary conditioning",
-        "everyday_use": "I sprint between lessons.",
-        "visual": "Heel marks",
-        "color": "yellow",
-        "combat_use": "Observe a slow walker"
+        "id": "specialty",
+        "name": "Family specialty",
+        "description": "Each family masters one magic type, like sand, time or coins.",
+        "everyday_use": "A bakery owner uses dough magic to knead bread.",
+        "combat_use": "Unique attacks based on the specialty.",
+        "visual": "The specialty material swirling.",
+        "color": "gold",
+        "counters": []
+      },
+      {
+        "id": "second_mark",
+        "name": "Second mark",
+        "description": "Rare gifted users with two marks; far stronger.",
+        "everyday_use": "Teachers whisper about a two-mark student.",
+        "combat_use": "Huge spells, summoning.",
+        "visual": "Two glowing lines on the face.",
+        "color": "violet",
+        "counters": []
+      },
+      {
+        "id": "broom",
+        "name": "Broom flight",
+        "description": "Flying on brooms.",
+        "everyday_use": "Students race brooms to class.",
+        "combat_use": "Aerial chases.",
+        "visual": "Wind trail behind a broom.",
+        "color": "white",
+        "counters": []
+      },
+      {
+        "id": "muscles",
+        "name": "Pure muscle",
+        "description": "No magic at all, just insane training.",
+        "everyday_use": "A boy cracks walnuts with one finger.",
+        "combat_use": "Punching spells, out-running magic.",
+        "visual": "No glow, just dust and shockwaves.",
+        "color": "orange",
+        "counters": [
+          "wand"
+        ]
+      },
+      {
+        "id": "curse",
+        "name": "Forbidden magic",
+        "description": "Banned spells that take a heavy price.",
+        "everyday_use": "Never used in public.",
+        "combat_use": "Huge power at a cost.",
+        "visual": "Dark red glow.",
+        "color": "red",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "first_year",
-        "label": "First year",
-        "order": 0,
-        "meaning": "novice"
+        "id": "no_mark",
+        "label": "No mark",
+        "meaning": "No magic; outlawed.",
+        "order": 0
       },
       {
-        "id": "senior",
-        "label": "Senior",
-        "order": 1,
-        "meaning": "experienced student"
+        "id": "one_mark",
+        "label": "One mark",
+        "meaning": "Normal magic user.",
+        "order": 1
       },
       {
-        "id": "instructor",
-        "label": "Instructor",
-        "order": 2,
-        "meaning": "teaches spells"
+        "id": "two_mark",
+        "label": "Two marks",
+        "meaning": "Gifted, rare.",
+        "order": 2
+      },
+      {
+        "id": "three_mark",
+        "label": "Three marks",
+        "meaning": "Elite, top-ranked.",
+        "order": 3
+      },
+      {
+        "id": "divine",
+        "label": "Divine Visionary",
+        "meaning": "The chosen top magician of the generation.",
+        "order": 4
       }
     ],
     "costs_limits": [
-      "Face lines indicate magical potential",
-      "Magicless people face persecution",
-      "Muscle is not a spell",
-      "School coins represent achievement"
+      "Magic users run out of magic and get tired.",
+      "Family specialties have one theme only.",
+      "No-magic people are hunted if discovered.",
+      "Coins (gold) must be earned to be considered for Divine Visionary."
     ],
     "combat_logic": [
-      "Follow the original stem",
-      "Change one tile at a time",
-      "Choose a silent cue",
-      "Observe a slow walker"
+      "Spell vs spell decides most fights.",
+      "Clever use of a specialty beats raw power.",
+      "Pure physical strength can break magic rules in surprising ways.",
+      "Students earn coins for defeating rivals and doing deeds."
     ],
-    "naming_pattern": "<Material> Magic: <motion>",
+    "naming_pattern": "Latin-ish spell name (e.g. an OC's 'Pastelus')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Most people use magic.",
+        "id": "marks",
+        "text": "Almost everyone is born with a mark showing their magic.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Students practice a particular talent.",
+        "id": "no_magic",
+        "text": "People with no magic are erased by the government.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Face lines indicate magical potential.",
+        "id": "academy",
+        "text": "Magic academies sort students into houses.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Magicless people face persecution.",
+        "id": "coins",
+        "text": "Students earn coins for great deeds; enough coins put you in the running for Divine Visionary.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "Muscle is not a spell.",
+        "id": "specialty",
+        "text": "Each person or family usually masters one type of magic.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "School coins represent achievement.",
+        "id": "wands",
+        "text": "Spells are usually cast with a wand.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Divine Visionaries are exceptional.",
+        "id": "forbidden",
+        "text": "Some magic is forbidden by law.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "A student cannot invent extra lines at will.",
+        "id": "houses",
+        "text": "Houses compete for points and pride.",
         "kind": "hard"
+      },
+      {
+        "id": "rank",
+        "text": "Magic level decides your job, home and status.",
+        "kind": "hard"
+      },
+      {
+        "id": "absurd",
+        "text": "Over-the-top deadpan comedy is the genre's tone.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "magic",
-        "term": "magic",
-        "meaning": "supernatural skill",
-        "usage": "My friend explains magic.",
+        "id": "mark",
+        "term": "mark",
+        "meaning": "Line on the face showing magic.",
+        "usage": "I only have one mark.",
         "canon_proper_noun": false
       },
       {
-        "id": "line",
-        "term": "line",
-        "meaning": "facial mark",
-        "usage": "I ask about line.",
+        "id": "wand",
+        "term": "wand",
+        "meaning": "Spell tool.",
+        "usage": "I dropped my wand.",
         "canon_proper_noun": false
       },
       {
         "id": "coin",
-        "term": "coin",
-        "meaning": "school merit",
-        "usage": "I ask about coin.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "silver_coin",
-        "term": "silver coin",
-        "meaning": "achievement token",
-        "usage": "I finally get what they mean by silver coin.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "gold_coin",
         "term": "gold coin",
-        "meaning": "high merit",
-        "usage": "That’s what they call gold coin.",
+        "meaning": "Award for great deeds.",
+        "usage": "I need two more gold coins.",
         "canon_proper_noun": false
       },
       {
-        "id": "dorm",
-        "term": "dorm",
-        "meaning": "school house",
-        "usage": "We call it dorm.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "academy",
-        "term": "academy",
-        "meaning": "magic school",
-        "usage": "We call it academy.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "divine_visionary",
+        "id": "divine",
         "term": "Divine Visionary",
-        "meaning": "exceptional position",
-        "usage": "I finally get what they mean by Divine Visionary.",
+        "meaning": "Top magician chosen each generation.",
+        "usage": "He wants to be Divine Visionary.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "house",
+        "term": "house",
+        "meaning": "Student group at the academy.",
+        "usage": "Which house are you in?",
         "canon_proper_noun": false
       },
       {
-        "id": "plant_magic",
-        "term": "Plant magic",
-        "meaning": "Control growth",
-        "usage": "I train a vine to hold lunch trays.",
+        "id": "specialty",
+        "term": "specialty",
+        "meaning": "Your magic type.",
+        "usage": "My specialty is soap.",
         "canon_proper_noun": false
       },
       {
-        "id": "gravity_magic",
-        "term": "Gravity magic",
-        "meaning": "Alter weight",
-        "usage": "A pupil lightens the school bags.",
+        "id": "second_mark",
+        "term": "second mark",
+        "meaning": "Rare second line, huge power.",
+        "usage": "He has a second mark!",
         "canon_proper_noun": false
       },
       {
-        "id": "sound_magic",
-        "term": "Sound magic",
-        "meaning": "Project tones",
-        "usage": "Our choir carries announcements.",
+        "id": "forbidden",
+        "term": "forbidden magic",
+        "meaning": "Illegal spells.",
+        "usage": "That's forbidden magic.",
         "canon_proper_noun": false
       },
       {
-        "id": "physical_training",
-        "term": "Physical training",
-        "meaning": "Ordinary conditioning",
-        "usage": "I sprint between lessons.",
+        "id": "exam",
+        "term": "entrance exam",
+        "meaning": "Test to join the academy.",
+        "usage": "I failed the entrance exam once.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "broom",
+        "term": "broom",
+        "meaning": "Flying broom.",
+        "usage": "Broom race after lunch.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "defect",
+        "term": "defect",
+        "meaning": "Slur for people without magic.",
+        "usage": "They called him a defect.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cream_puff",
+        "term": "cream puff",
+        "meaning": "A favorite pastry.",
+        "usage": "I'd fight anyone for a cream puff.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bureau",
+        "term": "Magic Bureau",
+        "meaning": "Government office.",
+        "usage": "The Magic Bureau is coming.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "duel",
+        "term": "duel",
+        "meaning": "Official magic fight.",
+        "usage": "I challenge you to a duel.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "prefect",
+        "term": "prefect",
+        "meaning": "Student leader.",
+        "usage": "The prefect hates me.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spell",
+        "term": "spell",
+        "meaning": "A magic attack.",
+        "usage": "Say the spell clearly.",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Rounded reaction faces",
-    "shading": "gold shadow planes with cream trim",
-    "lighting": "Sunny shafts",
-    "atmosphere": "Absurd school pressure",
+    "linework": "Clean lines, deadpan blank faces, exaggerated muscles.",
+    "shading": "Simple bright cel shading.",
+    "lighting": "Bright academy days; purple magic glows.",
+    "atmosphere": "Harry-Potter-ish castle school, forest cottage, magic town.",
     "palette": [
-      "gold",
-      "ink",
-      "plum",
-      "cream"
+      "academy navy",
+      "gold trim",
+      "forest green",
+      "magic purple",
+      "cream-puff yellow"
     ],
     "composition": [
-      "two view at Coin Hall",
-      "follow view at Lesson Tower",
-      "shoulder view at Baking Club",
-      "overhead view at Broom Lawn"
+      "deadpan face in a huge close-up",
+      "muscle punch shattering a spell",
+      "students on brooms in the sky"
     ],
     "vfx_language": [
-      "Tendrils curl",
-      "Dust rises",
-      "Rippling loops",
-      "Heel marks"
+      "spell glows",
+      "shockwave dust",
+      "shattered magic shards",
+      "sparkles"
     ],
     "signature_shapes": [
-      "glass scales",
-      "arched oven",
-      "clock arch"
+      "castle towers",
+      "wands",
+      "cream puffs"
     ]
   },
   "render_map": {
-    "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Magic lines and academy merit status",
+    "mark_kind": "label",
+    "mark_meaning": "A floating tag showing each student's mark count.",
     "hero_power_colors": [
-      "green",
-      "violet",
       "cyan",
-      "yellow"
-    ],
-    "crowd_color": "pink",
-    "threat_color": "orange",
-    "cast_style": "beam",
-    "power_style": "flare",
-    "camera_bias": [
-      "two",
-      "follow",
-      "shoulder",
-      "overhead"
-    ],
-    "floors": [
-      "concrete",
-      "wood",
-      "sand",
-      "dirt",
-      "stone"
-    ],
-    "walls": [
+      "gold",
+      "violet",
       "white",
-      "gray",
-      "brown",
-      "navy",
-      "wood"
+      "orange"
+    ],
+    "crowd_color": "yellow",
+    "threat_color": "red",
+    "moods": [
+      "warm",
+      "pastel",
+      "cool"
     ],
     "backdrops": [
-      "walls",
-      "hills",
       "schoolyard",
       "trees",
       "houses",
-      "yard"
+      "forest_mist",
+      "plaza"
     ],
-    "moods": [
-      "neon",
-      "warm",
-      "cool"
+    "floors": [
+      "stone",
+      "wood",
+      "grass",
+      "tile"
+    ],
+    "walls": [
+      "navy",
+      "cream",
+      "gold",
+      "wood"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "wide",
+      "insert",
+      "low"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "gold black robe",
-      "ink white smock",
-      "plum gold sash",
-      "cream knitted cuffs"
+      "deadpan student in a school robe with huge arms",
+      "thin rich kid with a wand",
+      "teacher in a tall hat"
     ],
     "wardrobe": [
       {
-        "id": "prefect",
-        "who": "prefect",
-        "description": "gold black robe",
+        "id": "robe",
+        "who": "Students",
+        "description": "School robe, tie, house badge.",
         "renderer_outfit": "varsity",
-        "target_outfit": ""
+        "target_outfit": "robe_cape"
       },
       {
-        "id": "baker",
-        "who": "baker",
-        "description": "ink white smock",
-        "renderer_outfit": "varsity",
-        "target_outfit": ""
-      },
-      {
-        "id": "examiner",
-        "who": "examiner",
-        "description": "plum gold sash",
+        "id": "teacher",
+        "who": "Teachers",
+        "description": "Long coats and tall hats.",
         "renderer_outfit": "satchel",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "village",
+        "who": "Villagers",
+        "description": "Simple country clothes.",
+        "renderer_outfit": "overalls",
         "target_outfit": ""
       },
       {
-        "id": "runner",
-        "who": "runner",
-        "description": "cream knitted cuffs",
+        "id": "bureau",
+        "who": "Bureau agents",
+        "description": "Uniforms with capes.",
         "renderer_outfit": "scarf",
         "target_outfit": ""
       }
     ],
     "hair_face": [
-      "Low bun and laugh lines",
-      "Wide cheeks and a blunt fringe",
-      "Black plait with copper bands"
+      "one or two lines on the face",
+      "blank expression for comedy",
+      "fancy hair on rich kids"
     ],
     "gear": [
       {
-        "id": "coin",
-        "name": "coin",
-        "looks_like": "gold coin with a ink edge",
-        "sculpt_hint": "Shape the coin silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "wand",
+        "name": "wand",
+        "looks_like": "a thin wooden wand",
+        "sculpt_hint": "thin tapered cylinder, small handle ring"
       },
       {
-        "id": "quill",
-        "name": "quill",
-        "looks_like": "ink quill with a plum edge",
-        "sculpt_hint": "Shape the quill silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "cream_puff",
+        "name": "cream puff",
+        "looks_like": "a round pastry",
+        "sculpt_hint": "squashed sphere with a slit"
       },
       {
-        "id": "tray",
-        "name": "tray",
-        "looks_like": "plum tray with a cream edge",
-        "sculpt_hint": "Shape the tray silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "dumbbell",
+        "name": "dumbbell",
+        "looks_like": "a heavy iron dumbbell",
+        "sculpt_hint": "short bar, two discs"
       }
     ],
+    "species_traits": [
+      "humans",
+      "magic creatures"
+    ],
+    "faction_marks": [
+      "house badges",
+      "family crests"
+    ],
     "oc_rules": [
-      "Keep the prefect distinct from Mash Burnedead",
-      "Give the baker a unique profile",
-      "Borrow the plum from Baking Club for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No magicless boy with a bowl cut who loves cream puffs and solves everything with muscles.",
+      "No canon house names.",
+      "OC specialties are invented.",
+      "OC rivals are invented."
     ]
   },
   "world": {
     "regions": [
-      "Easton",
-      "Lang district",
-      "Magic Realm"
+      "magic academy castle",
+      "forest cottage",
+      "magic town",
+      "the capital"
     ],
     "institutions": [
-      "Easton Magic Academy",
-      "Bureau of Magic",
-      "School dorms"
+      "magic academies",
+      "the Magic Bureau",
+      "houses"
     ],
     "factions": [
-      "prefect",
-      "baker",
-      "examiner",
-      "runner"
+      "students",
+      "teachers",
+      "the Bureau",
+      "an innocent-zero cult"
     ],
     "hierarchy": [
-      "First year",
-      "Senior",
-      "Instructor"
+      "Divine Visionaries",
+      "three marks",
+      "two marks",
+      "one mark",
+      "no magic"
     ],
     "everyday_life": [
-      "I train a vine to hold lunch trays.",
-      "A pupil lightens the school bags.",
-      "Our choir carries announcements.",
-      "I sprint between lessons.",
-      "A prefect returns the coin to Coin Hall.",
-      "A baker returns the quill to Lesson Tower.",
-      "A examiner returns the tray to Baking Club."
+      "A shopkeeper floats crates onto shelves with a flick.",
+      "A bakery owner kneads bread with dough magic.",
+      "Students race brooms to class.",
+      "Kids check each other's marks on the first day of school.",
+      "A boy cracks walnuts with one finger.",
+      "A guard scans faces for marks at the town gate.",
+      "Houses brag about points at dinner."
     ],
     "environments": [
       {
-        "id": "coin_hall",
-        "name": "Coin Hall",
+        "id": "great_hall",
+        "name": "Great Hall",
         "kind": "interior",
-        "floor": "concrete",
-        "walls": "white",
-        "backdrop": "walls",
-        "mood": "neon",
-        "visual_brief": "Coin beside the glass scales, gold against ink",
-        "architecture": "paneled gallery",
-        "lighting": "Sunny shafts across the glass scales",
-        "key_objects": [
-          "coin",
-          "glass scales"
-        ],
-        "landmark_hint": "Nest glass scales against the paneled gallery"
-      },
-      {
-        "id": "lesson_tower",
-        "name": "Lesson Tower",
-        "kind": "interior",
-        "floor": "concrete",
-        "walls": "gray",
-        "backdrop": "hills",
-        "mood": "neon",
-        "visual_brief": "Quill beside the tilted desk, ink against plum",
-        "architecture": "tilted alcoves",
-        "lighting": "Sunny shafts across the tilted desk",
-        "key_objects": [
-          "quill",
-          "tilted desk"
-        ],
-        "landmark_hint": "Offset tilted desk against the tilted alcoves"
-      },
-      {
-        "id": "baking_club",
-        "name": "Baking Club",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "brown",
-        "backdrop": "schoolyard",
-        "mood": "warm",
-        "visual_brief": "Tray beside the arched oven, plum against cream",
-        "architecture": "paneled ramp",
-        "lighting": "Sunny shafts across the arched oven",
-        "key_objects": [
-          "tray",
-          "arched oven"
-        ],
-        "landmark_hint": "Cluster arched oven against the paneled ramp"
-      },
-      {
-        "id": "broom_lawn",
-        "name": "Broom Lawn",
-        "kind": "exterior",
-        "floor": "sand",
+        "floor": "stone",
         "walls": "navy",
-        "backdrop": "trees",
-        "mood": "cool",
-        "visual_brief": "Bag beside the goal rings, cream against gold",
-        "architecture": "stepped railings",
-        "lighting": "Sunny shafts across the goal rings",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Huge dining hall with house banners",
+        "architecture": "High arches",
+        "lighting": "Floating candles",
         "key_objects": [
-          "bag",
-          "goal rings"
+          "table",
+          "banner",
+          "candle"
         ],
-        "landmark_hint": "Stack goal rings against the stepped railings"
+        "landmark_hint": "giant house banners"
       },
       {
-        "id": "covered_path",
-        "name": "Covered Path",
-        "kind": "exterior",
-        "floor": "dirt",
-        "walls": "wood",
-        "backdrop": "houses",
-        "mood": "cool",
-        "visual_brief": "Bell beside the clock arch, gold against ink",
-        "architecture": "shallow crossing",
-        "lighting": "Sunny shafts across the clock arch",
-        "key_objects": [
-          "bell",
-          "clock arch"
-        ],
-        "landmark_hint": "Cluster clock arch against the shallow crossing"
-      },
-      {
-        "id": "maze_pitch",
-        "name": "Maze Pitch",
+        "id": "courtyard",
+        "name": "Academy Courtyard",
         "kind": "exterior",
         "floor": "stone",
-        "walls": "brown",
-        "backdrop": "yard",
-        "mood": "neon",
-        "visual_brief": "Fan beside the hedge tower, ink against plum",
-        "architecture": "tilted awnings",
-        "lighting": "Sunny shafts across the hedge tower",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Grass courtyard with a fountain",
+        "architecture": "Castle walls",
+        "lighting": "Sun",
         "key_objects": [
-          "fan",
-          "hedge tower"
+          "fountain",
+          "bench",
+          "tree"
         ],
-        "landmark_hint": "Cluster hedge tower against the tilted awnings"
+        "landmark_hint": "a statue fountain"
+      },
+      {
+        "id": "cottage",
+        "name": "Forest Cottage",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "wood",
+        "backdrop": "trees",
+        "mood": "warm",
+        "visual_brief": "Small house in the woods",
+        "architecture": "Wooden cottage",
+        "lighting": "Morning",
+        "key_objects": [
+          "dumbbell",
+          "log",
+          "chimney"
+        ],
+        "landmark_hint": "a pile of training logs"
+      },
+      {
+        "id": "classroom",
+        "name": "Spell Classroom",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Classroom with targets",
+        "architecture": "Rows of desks",
+        "lighting": "Window",
+        "key_objects": [
+          "desk",
+          "target",
+          "chalkboard"
+        ],
+        "landmark_hint": "a scorched target"
+      },
+      {
+        "id": "town",
+        "name": "Magic Town Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Shops with floating signs",
+        "architecture": "Timber houses",
+        "lighting": "Day",
+        "key_objects": [
+          "shop_sign",
+          "stall",
+          "lamp"
+        ],
+        "landmark_hint": "a cream-puff bakery"
+      },
+      {
+        "id": "arena",
+        "name": "Duel Arena",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "gray",
+        "backdrop": "plaza",
+        "mood": "cool",
+        "visual_brief": "Stone duel ring",
+        "architecture": "Stands",
+        "lighting": "Sun",
+        "key_objects": [
+          "stands",
+          "ring",
+          "banner"
+        ],
+        "landmark_hint": "a stone scoreboard"
+      },
+      {
+        "id": "dorm",
+        "name": "House Dorm",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "wood",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy common room",
+        "architecture": "Fireplace",
+        "lighting": "Firelight",
+        "key_objects": [
+          "armchair",
+          "fireplace",
+          "rug"
+        ],
+        "landmark_hint": "a big fireplace"
       }
     ]
   },
   "tone": {
-    "vibe": "Absurd school pressure",
-    "stakes": "Keep a dorm open",
-    "humor": "Overcomplicated chores",
-    "pacing": "Quick first tests and a long decision",
+    "vibe": "Deadpan parody of magic school with sincere heart.",
+    "stakes": "Not getting caught, protecting family, a cream puff.",
+    "humor": "Absurd muscle feats, deadpan reactions.",
+    "pacing": "Problem, absurd muscle solution, someone's shocked face.",
     "themes": [
-      "Keep a dorm open",
-      "Absurd school pressure",
-      "Trust between prefect and baker"
+      "being yourself in a world that rejects you",
+      "family",
+      "effort over talent",
+      "loyalty"
     ]
   },
   "story_shapes": [
     {
       "id": "underdog_reveal",
-      "fit": "hungry hedge tests whether the prefect can follow the original stem",
-      "world_hook": "At our academy, even the cleaning contest earns silver coins."
+      "fit": "A student with no magic hides it.",
+      "world_hook": "In this town, a line on your face says how much magic you have. Mine is drawn on."
     },
     {
-      "id": "mentor_debt",
-      "fit": "heavy ceiling tests whether the baker can change one tile at a time",
-      "world_hook": "A pupil lightens the school bags."
+      "id": "exam_trial",
+      "fit": "The entrance exam.",
+      "world_hook": "In this town, the magic academy tests everyone at fifteen."
     },
     {
       "id": "rival_to_ally",
-      "fit": "late bell tests whether the examiner can choose a silent cue",
-      "world_hook": "Our choir carries announcements."
+      "fit": "A rich rival who becomes a friend.",
+      "world_hook": "In this town, your mark count decides who you can be friends with."
     },
     {
       "id": "protector_secret",
-      "fit": "moving corridor tests whether the runner can observe a slow walker",
-      "world_hook": "I sprint between lessons."
+      "fit": "A student secretly protecting a no-mark kid.",
+      "world_hook": "In this town, the Bureau checks faces at every gate."
     }
   ],
   "threats": [
     {
-      "id": "hungry_hedge",
-      "kind": "hungry hedge",
-      "signature": "Leaves multiply",
-      "beats_normal_powers_by": "Leaves multiply, the exit disappears",
-      "counter_hint": "Follow the original stem"
+      "id": "bureau",
+      "kind": "Bureau inspector",
+      "signature": "Checks everyone's marks.",
+      "beats_normal_powers_by": "The law.",
+      "counter_hint": "A clever trick to pass the check."
     },
     {
-      "id": "heavy_ceiling",
-      "kind": "heavy ceiling",
-      "signature": "Everything moves together",
-      "beats_normal_powers_by": "Everything moves together, the gap stays closed",
-      "counter_hint": "Change one tile at a time"
+      "id": "rival",
+      "kind": "elite rival",
+      "signature": "Two-mark student who hates the hero.",
+      "beats_normal_powers_by": "Huge magic.",
+      "counter_hint": "Use something magic can't predict."
     },
     {
-      "id": "late_bell",
-      "kind": "late bell",
-      "signature": "Sound returns delayed",
-      "beats_normal_powers_by": "Sound returns delayed, classes collide",
-      "counter_hint": "Choose a silent cue"
+      "id": "forbidden",
+      "kind": "forbidden-magic user",
+      "signature": "Uses banned spells.",
+      "beats_normal_powers_by": "Power at any cost.",
+      "counter_hint": "Wait them out."
     },
     {
-      "id": "moving_corridor",
-      "kind": "moving corridor",
-      "signature": "Fast runners miss the side door",
-      "beats_normal_powers_by": "Fast runners miss the side door",
-      "counter_hint": "Observe a slow walker"
+      "id": "creature",
+      "kind": "magic beast",
+      "signature": "Escaped beast from class.",
+      "beats_normal_powers_by": "Ignores spells.",
+      "counter_hint": "Physical strength."
+    },
+    {
+      "id": "cult",
+      "kind": "mark cult",
+      "signature": "Group wanting to purge the weak.",
+      "beats_normal_powers_by": "Many members.",
+      "counter_hint": "Rally the weak."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Face lines indicate magical potential",
-      "Magicless people face persecution",
-      "Muscle is not a spell",
-      "School coins represent achievement",
-      "Divine Visionaries are exceptional",
-      "A student cannot invent extra lines at will"
+      "Marks show magic.",
+      "No-mark people are hunted.",
+      "Specialties have one theme.",
+      "No canon characters on screen or named.",
+      "No canon spell names.",
+      "Do not name the anime in the narration."
     ],
     "canon_characters": [
+      "Mash",
       "Mash Burnedead",
-      "Finn Ames",
-      "Lance Crown",
-      "Dot Barrett",
-      "Lemon Irvine",
-      "Rayne Ames",
+      "Finn",
+      "Lance",
+      "Dot",
+      "Lemon",
       "Wahlberg",
+      "Rayne",
+      "Abel",
       "Innocent Zero",
-      "Abel Walker",
-      "Abyss Razor",
-      "Orter Madl",
-      "Margarette Macaron"
+      "Domina",
+      "Margarette",
+      "Kaldo",
+      "Tsurara",
+      "Orter",
+      "Regro",
+      "Ryoh",
+      "Agito",
+      "Sophina",
+      "Wirth"
     ],
     "signature_moves": [
-      "Muscle Magic",
-      "Graviole",
-      "Explomb",
-      "Marioness",
-      "Partisan",
-      "Sounds"
+      "Gravios",
+      "Lux",
+      "Pastelus",
+      "Bubble Bomb",
+      "Explosion",
+      "Fake Grass"
     ],
     "signature_combos": [
-      "Cream puff fan hides impossible strength",
-      "Gravity student obsessed with little sister"
+      "Magicless bowl-cut boy who loves cream puffs and punches spells",
+      "Sand-magic rival from a rich family who turns friendly"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "Cream puffs"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid Innocent Zero arc reveals.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "Keep violence slapstick.",
+      "No real discrimination parallels made explicit."
     ]
   }
 }

@@ -9,9 +9,9 @@
     "supernatural"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Dandadan · publisher or series page",
@@ -21,592 +21,717 @@
     }
   ],
   "power_system": {
-    "name": "Psychic gifts and uncanny encounters",
+    "name": "Ghosts, aliens and spirit powers (yokai vs UFOs)",
     "system_kind": "supernatural",
-    "source": "Aliens and spirits both exist",
-    "acquisition": "An encounter can awaken latent psychic ability",
-    "visible_signature": "Translucent grip",
+    "source": "Both ghosts and aliens are real. Psychic powers come from spirit lineages, curses or ghosts who share their power with a person.",
+    "acquisition": "Born into a medium family, cursed by a yokai, or partnered with a ghost who lends power.",
+    "awakening_age": null,
+    "visible_signature": "Ghostly hands grabbing things, glowing outlines, alien ships and strange creatures in ordinary streets.",
     "categories": [
       {
         "id": "psychokinesis",
-        "name": "Psychokinesis",
-        "description": "Move something mentally",
-        "everyday_use": "I reel in lost laundry.",
-        "visual": "Translucent grip",
-        "color": "green",
-        "combat_use": "Relax the tension"
-      },
-      {
-        "id": "mediumship",
-        "name": "Mediumship",
-        "description": "Sense the departed",
-        "everyday_use": "I greet the empty swing.",
-        "visual": "Pale handprint",
-        "color": "pink",
-        "combat_use": "Pass one speaking token"
-      },
-      {
-        "id": "alien_technology",
-        "name": "Alien technology",
-        "description": "Strange devices",
-        "everyday_use": "A visitor folds a school desk.",
-        "visual": "Geometric flicker",
-        "color": "violet",
-        "combat_use": "Check which desk is missing"
+        "name": "Spirit hands",
+        "description": "Glowing ghost hands that grab and move things.",
+        "everyday_use": "A girl grabs the top-shelf cereal with a spirit hand.",
+        "combat_use": "Holding enemies, catching falling people.",
+        "visual": "Large translucent hands.",
+        "color": "cyan",
+        "counters": []
       },
       {
         "id": "curse",
-        "name": "Curse",
-        "description": "Conditional influence",
-        "everyday_use": "My shoes squeak near spirits.",
-        "visual": "Bouncing footprints",
-        "color": "white",
-        "combat_use": "Move in time together"
+        "name": "Curse transformation",
+        "description": "A yokai curse that turns the user into a fast, strong ghost form.",
+        "everyday_use": "A boy accidentally sprints to school in seconds.",
+        "combat_use": "Speed and strength bursts.",
+        "visual": "Hair flares, ghostly mask, glowing mouth.",
+        "color": "blue",
+        "counters": []
+      },
+      {
+        "id": "barrier",
+        "name": "Medium barrier",
+        "description": "Spirit walls set up by mediums.",
+        "everyday_use": "A grandma seals the shop door against ghosts at night.",
+        "combat_use": "Holding monsters in place.",
+        "visual": "Glowing paper talismans and lines.",
+        "color": "gold",
+        "counters": [
+          "yokai"
+        ]
+      },
+      {
+        "id": "alien_tech",
+        "name": "Alien tech",
+        "description": "Strange alien gadgets and abilities.",
+        "everyday_use": "A kid finds a cone-shaped gadget that makes anything float.",
+        "combat_use": "Mind control, cloning, beams.",
+        "visual": "Bright shapes and strange glowing patterns.",
+        "color": "green",
+        "counters": []
+      },
+      {
+        "id": "yokai",
+        "name": "Yokai powers",
+        "description": "Powers of folk spirits.",
+        "everyday_use": "A friendly yokai takes the shape of a cat to stay warm.",
+        "combat_use": "Curses, possession, illusions.",
+        "visual": "Red eyes and dark shapes.",
+        "color": "red",
+        "counters": []
+      },
+      {
+        "id": "shared",
+        "name": "Borrowed ghost power",
+        "description": "A ghost possessing someone to lend power.",
+        "everyday_use": "A shy kid borrows a ghost's dance moves at the festival.",
+        "combat_use": "Gaining a ghost's skill instantly.",
+        "visual": "Ghost overlay on the body.",
+        "color": "violet",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "witness",
-        "label": "Witness",
-        "order": 0,
-        "meaning": "first encounter"
+        "id": "normal",
+        "label": "Ordinary person",
+        "meaning": "Doesn't believe in any of it.",
+        "order": 0
       },
       {
-        "id": "helper",
-        "label": "Helper",
-        "order": 1,
-        "meaning": "trusted friend"
+        "id": "sensitive",
+        "label": "Spirit-sensitive",
+        "meaning": "Can see ghosts.",
+        "order": 1
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 2,
-        "meaning": "local expert"
+        "id": "powered",
+        "label": "Powered",
+        "meaning": "Has a curse, ghost partner or medium skill.",
+        "order": 2
+      },
+      {
+        "id": "medium",
+        "label": "Master medium",
+        "meaning": "Can seal powerful yokai.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Yokai have individual histories",
-      "Supernatural sight varies",
-      "Alien machinery is distinct from spiritual talent",
-      "A curse carries particular conditions"
+      "Curse forms last only a short time and leave the user exhausted.",
+      "Spirit hands weaken as stamina drops.",
+      "Ghosts only share power if they trust you.",
+      "Alien tech is unpredictable."
     ],
     "combat_logic": [
-      "Relax the tension",
-      "Pass one speaking token",
-      "Check which desk is missing",
-      "Move in time together"
+      "Ghosts and aliens follow different rules; knowing which one you face matters.",
+      "Many yokai can be beaten by playing along with their legend.",
+      "Friends combine powers: one holds, one strikes.",
+      "Embarrassment and courage both power up the heroes."
     ],
-    "naming_pattern": "<Local rumor> <action>",
+    "naming_pattern": "Short shouted names (e.g. an OC's 'Lantern Grip!')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Aliens and spirits both exist.",
+        "id": "both_real",
+        "text": "Ghosts and aliens both exist, and people who believe in one usually mock the other.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "An encounter can awaken latent psychic ability.",
+        "id": "legends",
+        "text": "Yokai follow their urban legends; beating them often means using the legend.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Yokai have individual histories.",
+        "id": "curse_time",
+        "text": "Curse transformations have a time limit.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Supernatural sight varies.",
+        "id": "mediums",
+        "text": "Medium families seal yokai with talismans and barriers.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "Alien machinery is distinct from spiritual talent.",
+        "id": "aliens",
+        "text": "Alien groups come to Earth for strange reasons, like studying human energy.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "A curse carries particular conditions.",
+        "id": "belief",
+        "text": "Ghosts are stronger where people fear them.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Transformed bodies have limits.",
+        "id": "possession",
+        "text": "A ghost possessing a person can lend them its skills.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "A rumor alone is not proof.",
+        "id": "secret",
+        "text": "Most people never see ghosts or aliens and won't believe it.",
         "kind": "hard"
+      },
+      {
+        "id": "talismans",
+        "text": "Talismans and salt work against spirits, not aliens.",
+        "kind": "hard"
+      },
+      {
+        "id": "romcom",
+        "text": "Awkward teen crushes matter as much as the fights.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
         "id": "yokai",
         "term": "yokai",
-        "meaning": "supernatural being",
-        "usage": "I ask about yokai.",
+        "meaning": "Folk spirit or ghost.",
+        "usage": "It's a yokai, not an alien.",
         "canon_proper_noun": false
       },
       {
         "id": "alien",
         "term": "alien",
-        "meaning": "offworld visitor",
-        "usage": "That’s what they call alien.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "ghost",
-        "term": "ghost",
-        "meaning": "departed spirit",
-        "usage": "My friend explains ghost.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "psychic_power",
-        "term": "psychic power",
-        "meaning": "mental force",
-        "usage": "I finally get what they mean by psychic power.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "possession",
-        "term": "possession",
-        "meaning": "spirit takeover",
-        "usage": "I finally get what they mean by possession.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "aura",
-        "term": "aura",
-        "meaning": "energy trace",
-        "usage": "I finally get what they mean by aura.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "ufo",
-        "term": "UFO",
-        "meaning": "unknown craft",
-        "usage": "That’s what they call UFO.",
+        "meaning": "Being from another planet.",
+        "usage": "Aliens took my bike.",
         "canon_proper_noun": false
       },
       {
         "id": "medium",
         "term": "medium",
-        "meaning": "spiritual intermediary",
-        "usage": "I finally get what they mean by medium.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "psychokinesis",
-        "term": "Psychokinesis",
-        "meaning": "Move something mentally",
-        "usage": "I reel in lost laundry.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "mediumship",
-        "term": "Mediumship",
-        "meaning": "Sense the departed",
-        "usage": "I greet the empty swing.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "alien_technology",
-        "term": "Alien technology",
-        "meaning": "Strange devices",
-        "usage": "A visitor folds a school desk.",
+        "meaning": "Someone who talks to spirits.",
+        "usage": "My grandma's a medium.",
         "canon_proper_noun": false
       },
       {
         "id": "curse",
-        "term": "Curse",
-        "meaning": "Conditional influence",
-        "usage": "My shoes squeak near spirits.",
+        "term": "curse",
+        "meaning": "A spirit's mark on someone.",
+        "usage": "I'm cursed by a ghost.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "talisman",
+        "term": "talisman",
+        "meaning": "Paper charm against spirits.",
+        "usage": "Stick a talisman on it.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "barrier",
+        "term": "barrier",
+        "meaning": "Spirit wall.",
+        "usage": "Grandma's barrier is holding.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ufo",
+        "term": "UFO",
+        "meaning": "Alien ship.",
+        "usage": "There's a UFO over the school.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "urban_legend",
+        "term": "urban legend",
+        "meaning": "Spooky rumor that's actually real.",
+        "usage": "The urban legend was real.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "psychic",
+        "term": "psychic",
+        "meaning": "Someone with spirit powers.",
+        "usage": "Are you psychic or just weird?",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tunnel",
+        "term": "haunted tunnel",
+        "meaning": "Classic ghost spot.",
+        "usage": "Let's check the haunted tunnel.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "possession",
+        "term": "possession",
+        "meaning": "Ghost inside a body.",
+        "usage": "Possession only lasts a minute.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "seal",
+        "term": "seal",
+        "meaning": "Locking a spirit away.",
+        "usage": "We have to seal it before dawn.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "abduction",
+        "term": "abduction",
+        "meaning": "Being taken by aliens.",
+        "usage": "I got abducted, no joke.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "believer",
+        "term": "believer",
+        "meaning": "Someone who believes in the occult.",
+        "usage": "I'm an alien believer, not a ghost believer.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit_hands",
+        "term": "spirit hands",
+        "meaning": "Glowing ghost hands.",
+        "usage": "Her spirit hands caught the bus.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guardian",
+        "term": "guardian spirit",
+        "meaning": "A ghost that protects you.",
+        "usage": "My guardian spirit is a grumpy cat.",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Spiraling perspective",
-    "shading": "vermilion shadow planes with peach trim",
-    "lighting": "Red neon bleed",
-    "atmosphere": "Frantic friendship",
+    "linework": "Energetic, sketchy, detailed creatures; wild camera angles.",
+    "shading": "Bright colors with heavy black shadows on monsters.",
+    "lighting": "Neon pinks and greens for aliens; cold blue for ghosts.",
+    "atmosphere": "Ordinary Japanese suburbs, schools and shrines suddenly full of weird stuff.",
     "palette": [
-      "vermilion",
-      "blue",
-      "black",
-      "peach"
+      "ghost blue",
+      "alien green",
+      "shrine red",
+      "neon pink",
+      "night black"
     ],
     "composition": [
-      "follow view at Club Annex",
-      "insert view at Folding Room",
-      "overhead view at Visitor Cabin",
-      "wide view at Quiet Tunnel"
+      "huge monster behind a small teen",
+      "spirit hands grabbing from off frame",
+      "two teens screaming back to back"
     ],
     "vfx_language": [
-      "Translucent grip",
-      "Pale handprint",
-      "Geometric flicker",
-      "Bouncing footprints"
+      "glowing hands",
+      "psychedelic alien patterns",
+      "talisman bursts",
+      "speed lines"
     ],
     "signature_shapes": [
-      "box TV",
-      "ribbed arch",
-      "giant clock"
+      "UFO saucer",
+      "talisman strips",
+      "school hallway"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Psychic gifts and uncanny encounters status",
+    "mark_meaning": "Ghost-blue or alien-green glow around powered people.",
     "hero_power_colors": [
-      "green",
-      "pink",
+      "cyan",
+      "blue",
+      "gold",
       "violet",
-      "white"
+      "pink"
     ],
-    "crowd_color": "orange",
-    "threat_color": "blue",
-    "cast_style": "orb",
-    "power_style": "ring",
-    "camera_bias": [
-      "follow",
-      "insert",
-      "overhead",
-      "wide"
-    ],
-    "floors": [
-      "stone",
-      "wood",
-      "sand",
-      "grass"
-    ],
-    "walls": [
-      "teal",
-      "navy",
-      "gray"
-    ],
-    "backdrops": [
-      "schoolyard",
-      "houses",
-      "space",
-      "alley",
-      "city",
-      "trees"
-    ],
+    "crowd_color": "yellow",
+    "threat_color": "green",
     "moods": [
+      "neon",
       "gloomy",
       "cool",
-      "neon"
+      "warm"
+    ],
+    "backdrops": [
+      "suburban",
+      "schoolyard",
+      "city",
+      "alley",
+      "houses"
+    ],
+    "floors": [
+      "street",
+      "tile",
+      "wood",
+      "concrete"
+    ],
+    "walls": [
+      "white",
+      "cream",
+      "gray",
+      "pink"
+    ],
+    "cast_style": "orb",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "follow",
+      "two"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "vermilion rolled blazer",
-      "blue festival coat",
-      "black ridged cape",
-      "peach long sleeves"
+      "teen girl with a ponytail and loose socks",
+      "nerdy teen boy with glasses",
+      "grandma medium in a kimono"
     ],
     "wardrobe": [
       {
-        "id": "student",
-        "who": "student",
-        "description": "vermilion rolled blazer",
-        "renderer_outfit": "striped",
-        "target_outfit": ""
-      },
-      {
-        "id": "host",
-        "who": "host",
-        "description": "blue festival coat",
+        "id": "school",
+        "who": "Students",
+        "description": "School uniform with cardigans, loose socks.",
         "renderer_outfit": "varsity",
-        "target_outfit": ""
-      },
-      {
-        "id": "visitor",
-        "who": "visitor",
-        "description": "black ridged cape",
-        "renderer_outfit": "hoodie",
-        "target_outfit": ""
+        "target_outfit": "gakuran"
       },
       {
         "id": "medium",
-        "who": "medium",
-        "description": "peach long sleeves",
+        "who": "Mediums",
+        "description": "Kimono and talisman bags.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "casual",
+        "who": "Teens off duty",
+        "description": "Hoodies and track pants.",
         "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "alien",
+        "who": "Alien agents",
+        "description": "Men in black suits and sunglasses.",
+        "renderer_outfit": "striped",
         "target_outfit": ""
       }
     ],
     "hair_face": [
-      "Wide cheeks and a blunt fringe",
-      "Loose coils swept left",
-      "Pale lashes"
+      "glasses for occult nerds",
+      "ghost masks on cursed forms",
+      "weird alien faces"
     ],
     "gear": [
       {
-        "id": "ruler",
-        "name": "ruler",
-        "looks_like": "vermilion ruler with a blue edge",
-        "sculpt_hint": "Shape the ruler silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "talisman",
+        "name": "talisman",
+        "looks_like": "a paper strip with brush writing",
+        "sculpt_hint": "long thin rectangle with a printed column"
       },
       {
-        "id": "shirt",
-        "name": "shirt",
-        "looks_like": "blue shirt with a black edge",
-        "sculpt_hint": "Shape the shirt silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "tape",
+        "name": "cassette tape",
+        "looks_like": "an old cassette",
+        "sculpt_hint": "flat box, two reel circles"
       },
       {
-        "id": "disc",
-        "name": "disc",
-        "looks_like": "black disc with a peach edge",
-        "sculpt_hint": "Shape the disc silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "lucky",
+        "name": "lucky charm",
+        "looks_like": "a small cloth charm on a string",
+        "sculpt_hint": "small pouch, string loop"
       }
     ],
+    "species_traits": [
+      "humans",
+      "yokai",
+      "aliens",
+      "ghosts"
+    ],
+    "faction_marks": [
+      "medium family crest",
+      "alien insignia"
+    ],
     "oc_rules": [
-      "Keep the student distinct from Momo Ayase",
-      "Give the host a unique profile",
-      "Borrow the black from Visitor Cabin for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No girl with a ponytail and grandma medium who uses spirit hands.",
+      "No glasses boy cursed by a granny-ghost.",
+      "No canon yokai names from the show.",
+      "OC aliens and ghosts are invented."
     ]
   },
   "world": {
     "regions": [
-      "Kamigoe",
-      "Mountain settlement",
-      "School district"
+      "suburban town",
+      "seaside town",
+      "haunted tunnels",
+      "mountain shrine",
+      "alien bases"
     ],
     "institutions": [
-      "Secondary school",
-      "Local shrine",
-      "Occult club"
+      "medium families",
+      "school occult club",
+      "alien organizations"
     ],
     "factions": [
-      "student",
-      "host",
-      "visitor",
-      "medium"
+      "mediums",
+      "yokai",
+      "alien groups",
+      "believers",
+      "skeptics"
     ],
     "hierarchy": [
-      "Witness",
-      "Helper",
-      "Specialist"
+      "master mediums",
+      "powered teens",
+      "spirit-sensitive people",
+      "ordinary people"
     ],
     "everyday_life": [
-      "I reel in lost laundry.",
-      "I greet the empty swing.",
-      "A visitor folds a school desk.",
-      "My shoes squeak near spirits.",
-      "A student returns the ruler to Club Annex.",
-      "A host returns the shirt to Folding Room.",
-      "A visitor returns the disc to Visitor Cabin."
+      "A girl grabs the top-shelf cereal with a spirit hand.",
+      "A grandma seals the shop door against ghosts at night.",
+      "Two classmates argue about ghosts vs aliens at lunch.",
+      "A friendly yokai takes the shape of a cat to stay warm.",
+      "A boy accidentally sprints to school in seconds.",
+      "Mediums sell talismans at the shrine festival.",
+      "A kid finds a cone-shaped gadget that makes anything float."
     ],
     "environments": [
       {
-        "id": "club_annex",
-        "name": "Club Annex",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "teal",
-        "backdrop": "schoolyard",
+        "id": "tunnel",
+        "name": "Haunted Tunnel",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "hills",
         "mood": "gloomy",
-        "visual_brief": "Ruler beside the box TV, vermilion against blue",
-        "architecture": "timber-framed entry",
-        "lighting": "Red neon bleed across the box TV",
+        "visual_brief": "Dark tunnel known for ghosts",
+        "architecture": "Old arch",
+        "lighting": "Flicker",
         "key_objects": [
-          "ruler",
-          "box TV"
+          "tunnel_mouth",
+          "sign",
+          "puddle"
         ],
-        "landmark_hint": "Frame box TV against the timber-framed entry"
+        "landmark_hint": "a faded warning sign"
       },
       {
-        "id": "folding_room",
-        "name": "Folding Room",
+        "id": "school",
+        "name": "School Hallway",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Long hallway with lockers",
+        "architecture": "Windows on one side",
+        "lighting": "Daylight",
+        "key_objects": [
+          "locker",
+          "window",
+          "poster"
+        ],
+        "landmark_hint": "an occult club poster"
+      },
+      {
+        "id": "shrine",
+        "name": "Grandma's Shrine House",
         "kind": "interior",
         "floor": "wood",
-        "walls": "navy",
-        "backdrop": "houses",
-        "mood": "cool",
-        "visual_brief": "Shirt beside the dryer, blue against black",
-        "architecture": "vaulted ramp",
-        "lighting": "Red neon bleed across the dryer",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Old house with an altar and talismans",
+        "architecture": "Sliding doors",
+        "lighting": "Candle",
         "key_objects": [
-          "shirt",
-          "dryer"
+          "altar",
+          "talisman",
+          "low_table"
         ],
-        "landmark_hint": "Nest dryer against the vaulted ramp"
+        "landmark_hint": "a wall of talismans"
       },
       {
-        "id": "visitor_cabin",
-        "name": "Visitor Cabin",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "navy",
-        "backdrop": "space",
-        "mood": "gloomy",
-        "visual_brief": "Disc beside the ribbed arch, black against peach",
-        "architecture": "tilted entry",
-        "lighting": "Red neon bleed across the ribbed arch",
-        "key_objects": [
-          "disc",
-          "ribbed arch"
-        ],
-        "landmark_hint": "Frame ribbed arch against the tilted entry"
-      },
-      {
-        "id": "quiet_tunnel",
-        "name": "Quiet Tunnel",
+        "id": "street",
+        "name": "Suburban Street at Night",
         "kind": "exterior",
-        "floor": "sand",
-        "walls": "teal",
-        "backdrop": "alley",
-        "mood": "gloomy",
-        "visual_brief": "Shoe beside the echo wall, peach against vermilion",
-        "architecture": "sloping terraces",
-        "lighting": "Red neon bleed across the echo wall",
-        "key_objects": [
-          "shoe",
-          "echo wall"
-        ],
-        "landmark_hint": "Stagger echo wall against the sloping terraces"
-      },
-      {
-        "id": "roof_stop",
-        "name": "Roof Stop",
-        "kind": "exterior",
-        "floor": "grass",
+        "floor": "street",
         "walls": "gray",
-        "backdrop": "city",
-        "mood": "cool",
-        "visual_brief": "Bus pass beside the giant clock, vermilion against blue",
-        "architecture": "split canopy",
-        "lighting": "Red neon bleed across the giant clock",
+        "backdrop": "suburban",
+        "mood": "neon",
+        "visual_brief": "Quiet street with a vending machine glow",
+        "architecture": "Houses",
+        "lighting": "Streetlamp",
         "key_objects": [
-          "bus pass",
-          "giant clock"
+          "vending_machine",
+          "streetlamp",
+          "fence"
         ],
-        "landmark_hint": "Frame giant clock against the split canopy"
+        "landmark_hint": "a glowing vending machine"
       },
       {
-        "id": "festival_bend",
-        "name": "Festival Bend",
+        "id": "ufo",
+        "name": "UFO Interior",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Smooth glowing room",
+        "architecture": "Curved walls",
+        "lighting": "Pink neon",
+        "key_objects": [
+          "console",
+          "pod",
+          "light"
+        ],
+        "landmark_hint": "a glowing pod"
+      },
+      {
+        "id": "beach",
+        "name": "Seaside Town",
         "kind": "exterior",
         "floor": "sand",
-        "walls": "navy",
-        "backdrop": "trees",
-        "mood": "neon",
-        "visual_brief": "Fan beside the drum stage, blue against black",
-        "architecture": "arched railings",
-        "lighting": "Red neon bleed across the drum stage",
+        "walls": "blue",
+        "backdrop": "sea",
+        "mood": "warm",
+        "visual_brief": "Small town by the beach",
+        "architecture": "Shacks",
+        "lighting": "Sunset",
         "key_objects": [
-          "fan",
-          "drum stage"
+          "boat",
+          "shack",
+          "rock"
         ],
-        "landmark_hint": "Frame drum stage against the arched railings"
+        "landmark_hint": "a lonely pier"
+      },
+      {
+        "id": "clubroom",
+        "name": "Occult Club Room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Messy room of UFO posters and books",
+        "architecture": "Small classroom",
+        "lighting": "Lamp",
+        "key_objects": [
+          "desk",
+          "poster",
+          "book"
+        ],
+        "landmark_hint": "a big UFO poster"
       }
     ]
   },
   "tone": {
-    "vibe": "Frantic friendship",
-    "stakes": "Get two friends home",
-    "humor": "An alien hates stairs",
-    "pacing": "Slow setup then a sudden reversal",
+    "vibe": "Chaotic, funny, gross and sweet all at once.",
+    "stakes": "A friend's body, a town, a crush.",
+    "humor": "Teen embarrassment, gross-out monsters, ghost vs alien arguments.",
+    "pacing": "Fast, loud, sudden reversals, then a quiet feelings moment.",
     "themes": [
-      "Get two friends home",
-      "Frantic friendship",
-      "Trust between student and host"
+      "believing in each other",
+      "weird kids finding each other",
+      "courage over embarrassment",
+      "protecting family"
     ]
   },
   "story_shapes": [
     {
-      "id": "underdog_reveal",
-      "fit": "elastic phantom tests whether the student can relax the tension",
-      "world_hook": "At my school, the last bus picks up ghosts and aliens."
-    },
-    {
-      "id": "mentor_debt",
-      "fit": "lonely chorus tests whether the host can pass one speaking token",
-      "world_hook": "I greet the empty swing."
-    },
-    {
       "id": "rival_to_ally",
-      "fit": "space pocket tests whether the visitor can check which desk is missing",
-      "world_hook": "A visitor folds a school desk."
+      "fit": "A ghost believer and an alien believer team up.",
+      "world_hook": "In this town, ghost believers and alien believers don't talk to each other."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Beating a yokai by using its own legend.",
+      "world_hook": "In this town, every urban legend is true. Even the dumb ones."
     },
     {
       "id": "protector_secret",
-      "fit": "noise yokai tests whether the medium can move in time together",
-      "world_hook": "My shoes squeak near spirits."
+      "fit": "A grandma secretly protects the town each night.",
+      "world_hook": "In this town, every shop has a paper charm on the door."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "The nerdy kid's curse turns out to be useful.",
+      "world_hook": "In this town, a ghost borrows your body if you walk through the tunnel."
     }
   ],
   "threats": [
     {
-      "id": "elastic_phantom",
-      "kind": "elastic phantom",
-      "signature": "Tugging stretches the line",
-      "beats_normal_powers_by": "Tugging stretches the line, nothing comes free",
-      "counter_hint": "Relax the tension"
+      "id": "legend",
+      "kind": "urban-legend yokai",
+      "signature": "A ghost that follows rumor rules.",
+      "beats_normal_powers_by": "It can't be hurt outside its legend.",
+      "counter_hint": "Use the rules of the legend against it."
     },
     {
-      "id": "lonely_chorus",
-      "kind": "lonely chorus",
-      "signature": "Voices drown each other",
-      "beats_normal_powers_by": "Voices drown each other, names blur",
-      "counter_hint": "Pass one speaking token"
+      "id": "abductor",
+      "kind": "alien abductors",
+      "signature": "Aliens taking people for experiments.",
+      "beats_normal_powers_by": "Talismans don't work on aliens.",
+      "counter_hint": "Psychic power or tricking their tech."
     },
     {
-      "id": "space_pocket",
-      "kind": "space pocket",
-      "signature": "Corridors repeat",
-      "beats_normal_powers_by": "Corridors repeat, maps loop",
-      "counter_hint": "Check which desk is missing"
+      "id": "giant",
+      "kind": "giant yokai",
+      "signature": "A huge spirit attacking the town.",
+      "beats_normal_powers_by": "Too big to grab.",
+      "counter_hint": "Seal it with a medium barrier."
     },
     {
-      "id": "noise_yokai",
-      "kind": "noise yokai",
-      "signature": "Every step adds an echo",
-      "beats_normal_powers_by": "Every step adds an echo, footsteps vanish",
-      "counter_hint": "Move in time together"
+      "id": "possessor",
+      "kind": "possessing ghost",
+      "signature": "Takes over a classmate.",
+      "beats_normal_powers_by": "Fighting would hurt the friend.",
+      "counter_hint": "Give the ghost what it wants."
+    },
+    {
+      "id": "clone",
+      "kind": "alien clones",
+      "signature": "Copies of people.",
+      "beats_normal_powers_by": "Nobody knows who's real.",
+      "counter_hint": "A personal secret only the real one knows."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Yokai have individual histories",
-      "Supernatural sight varies",
-      "Alien machinery is distinct from spiritual talent",
-      "A curse carries particular conditions",
-      "Transformed bodies have limits",
-      "A rumor alone is not proof"
+      "Yokai follow their legends.",
+      "Curse forms have time limits.",
+      "Talismans don't work on aliens.",
+      "No canon characters on screen or named.",
+      "No canon yokai or alien names.",
+      "Do not name the anime in the narration."
     ],
     "canon_characters": [
+      "Momo",
       "Momo Ayase",
       "Okarun",
       "Ken Takakura",
-      "Aira",
-      "Jiji",
       "Seiko",
       "Turbo Granny",
+      "Aira",
+      "Jiji",
+      "Acrobatic Silky",
+      "Serpo",
+      "Turbo",
       "Kinta",
       "Vamola",
-      "Rin Sawaki",
-      "Unji Zuma",
-      "Serpo",
-      "Acrobatic Silky"
+      "Flatwoods",
+      "Unji",
+      "Rin",
+      "Mantis Shrimp"
     ],
     "signature_moves": [
+      "Turbo Granny's curse",
+      "Acrobatic Silky",
+      "Serpoians",
+      "Flatwoods Monster",
       "Evil Eye",
-      "Turbo Granny Curse",
-      "Evil Gun",
-      "Moe Moe Tri-Beam",
-      "Great Kinta",
-      "Kur Lady"
+      "Kinta's Great Kintaro"
     ],
     "signature_combos": [
-      "Alien believer cursed by a racing ghost",
-      "Psychic teen and fast cursed classmate"
+      "A medium's granddaughter and an alien-nerd boy cursed by a speed ghost",
+      "A granny ghost that stole a boy's family jewels"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "Dandadan"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid later arcs and the main ghost's identity.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "Keep it PG; no crude body jokes on screen.",
+      "No graphic gore."
     ]
   }
 }

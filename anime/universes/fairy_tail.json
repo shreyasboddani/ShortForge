@@ -2,15 +2,15 @@
   "id": "fairy_tail",
   "title": "Fairy Tail",
   "aliases": [
-    "FairyTail"
+    "FT"
   ],
   "subgenres": [
     "shonen"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Fairy Tail · publisher or series page",
@@ -20,592 +20,737 @@
     }
   ],
   "power_system": {
-    "name": "Guild magic",
+    "name": "Guild wizard magic (Ethernano and magic power)",
     "system_kind": "supernatural",
-    "source": "Mages channel magic from reserves",
-    "acquisition": "Practice develops spells",
-    "visible_signature": "Whirling shirts",
+    "source": "Ethernano particles fill the air. Wizards take them into an inner container of magic power and release it as spells.",
+    "acquisition": "Some are born with talent, others study one type of magic for years; rare lost magics are taught by a mentor or implanted.",
+    "awakening_age": null,
+    "visible_signature": "Magic circles open in front of the hand; each wizard's magic has its own color and shape.",
     "categories": [
       {
-        "id": "caster_magic",
-        "name": "Caster Magic",
-        "description": "Use internal magic",
-        "everyday_use": "I fold laundry with a breeze.",
-        "visual": "Whirling shirts",
+        "id": "elemental",
+        "name": "Elemental magic",
+        "description": "Direct control of fire, water, wind or lightning.",
+        "everyday_use": "A café owner keeps the soup hot with a small flame circle.",
+        "combat_use": "Blasts, walls, storms.",
+        "visual": "Round magic circle, then a rush of the element.",
+        "color": "orange",
+        "counters": [
+          "maker"
+        ]
+      },
+      {
+        "id": "maker",
+        "name": "Maker magic",
+        "description": "Shaping one material, like ice or wood, into objects.",
+        "everyday_use": "A sculptor makes ice swans for a wedding.",
+        "combat_use": "Weapons, shields, bridges made on the spot.",
+        "visual": "Fist on palm, material grows into shape.",
         "color": "cyan",
-        "combat_use": "Slow the rotation"
+        "counters": []
       },
       {
-        "id": "holder_magic",
-        "name": "Holder Magic",
-        "description": "Use a magical object",
-        "everyday_use": "I light a lantern.",
-        "visual": "Etched glass",
-        "color": "pink",
-        "combat_use": "Follow warm footprints"
-      },
-      {
-        "id": "water_magic",
-        "name": "Water Magic",
-        "description": "Shape currents",
-        "everyday_use": "I wash the guild windows.",
-        "visual": "Blue curtains",
+        "id": "celestial",
+        "name": "Celestial spirit magic",
+        "description": "Opening gate keys to call contracted spirits.",
+        "everyday_use": "A girl calls a tiny dog spirit to cheer up her brother.",
+        "combat_use": "Summoning spirits that fight beside you.",
+        "visual": "A key, a glowing gate, a spirit stepping out.",
         "color": "gold",
-        "combat_use": "Drain one channel"
+        "counters": []
       },
       {
-        "id": "letter_magic",
-        "name": "Letter Magic",
-        "description": "Give words form",
-        "everyday_use": "I hang a floating menu.",
-        "visual": "Bold drifting letters",
+        "id": "requip",
+        "name": "Requip",
+        "description": "Storing weapons and armor in a pocket dimension and swapping them.",
+        "everyday_use": "A courier swaps her raincoat on the second the rain starts.",
+        "combat_use": "Instant weapon and armor changes mid-fight.",
+        "visual": "Sparkle flash as outfits change.",
+        "color": "white",
+        "counters": []
+      },
+      {
+        "id": "script",
+        "name": "Script and rune magic",
+        "description": "Writing letters in the air that create effects or traps.",
+        "everyday_use": "A librarian writes a glowing 'quiet' over the reading room.",
+        "combat_use": "Barriers with rules, word attacks.",
+        "visual": "Glowing letters floating in the air.",
         "color": "blue",
-        "combat_use": "Use pictures"
+        "counters": [
+          "elemental"
+        ]
+      },
+      {
+        "id": "takeover",
+        "name": "Take Over",
+        "description": "Taking on the body and power of a beast or creature.",
+        "everyday_use": "A farm boy takes on bull strength to pull a stuck cart.",
+        "combat_use": "Becoming part beast to fight.",
+        "visual": "Body glows and reshapes.",
+        "color": "pink",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "applicant",
-        "label": "Applicant",
-        "order": 0,
-        "meaning": "seeking entry"
+        "id": "apprentice",
+        "label": "New guild member",
+        "meaning": "Just got the guild mark.",
+        "order": 0
       },
       {
-        "id": "guild_mage",
-        "label": "Guild mage",
-        "order": 1,
-        "meaning": "takes jobs"
+        "id": "member",
+        "label": "Guild wizard",
+        "meaning": "Takes regular jobs from the request board.",
+        "order": 1
       },
       {
-        "id": "s_class_mage",
-        "label": "S class mage",
-        "order": 2,
-        "meaning": "elite work"
+        "id": "s_class",
+        "label": "S-Class wizard",
+        "meaning": "Allowed to take the dangerous S-Class jobs after a trial.",
+        "order": 2
+      },
+      {
+        "id": "master",
+        "label": "Guild master",
+        "meaning": "Leads a guild.",
+        "order": 3
+      },
+      {
+        "id": "wizard_saint",
+        "label": "Wizard Saint",
+        "meaning": "One of the ten strongest wizards in the kingdom.",
+        "order": 4
       }
     ],
     "costs_limits": [
-      "Power drains with use",
-      "Guild jobs have conditions",
-      "A contract matters for summoning",
-      "S class work needs clearance"
+      "Magic power runs out; a drained wizard collapses.",
+      "Using magic too long can make the body sick from too much Ethernano.",
+      "Celestial spirits need contracts and may only come on certain days.",
+      "A wizard usually has one main magic type."
     ],
     "combat_logic": [
-      "Slow the rotation",
-      "Follow warm footprints",
-      "Drain one channel",
-      "Use pictures"
+      "Elements clash: fire melts ice, water douses fire.",
+      "Teams combine spells for unison attacks.",
+      "Emotion and friendship give a last burst of power.",
+      "Runes can trap anyone who breaks their written rule."
     ],
-    "naming_pattern": "<Magic type> Magic: <image>",
+    "naming_pattern": "<Magic type>: <Spell name> (e.g. an OC's 'Glass Make: Mirror Lantern')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Mages channel magic from reserves.",
+        "id": "guild_mark",
+        "text": "Guild members wear the guild mark stamped somewhere on their body.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Practice develops spells.",
+        "id": "legal_guilds",
+        "text": "Legal guilds answer to the Magic Council; dark guilds are banned.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Power drains with use.",
+        "id": "jobs",
+        "text": "Wizards earn money by taking jobs from the guild's request board.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Guild jobs have conditions.",
+        "id": "s_class_jobs",
+        "text": "Only S-Class wizards may take S-Class jobs.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "A contract matters for summoning.",
+        "id": "magic_power",
+        "text": "Magic power is limited and recovers with rest and food.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "S class work needs clearance.",
+        "id": "keys",
+        "text": "Celestial spirit gate keys need a contract; gold keys are rare.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Guild marks show belonging.",
+        "id": "one_type",
+        "text": "Most wizards master one type of magic.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "Different magic types solve different tasks.",
+        "id": "lost_magic",
+        "text": "Lost magics are ancient, rare and taught only by special mentors.",
         "kind": "hard"
+      },
+      {
+        "id": "no_killing",
+        "text": "Legal guilds don't kill; the Council punishes guild wars.",
+        "kind": "hard"
+      },
+      {
+        "id": "family",
+        "text": "The guild is a family; members defend each other no matter what.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
         "id": "guild",
         "term": "guild",
-        "meaning": "wizard association",
-        "usage": "I ask about guild.",
+        "meaning": "A group of wizards who take jobs together.",
+        "usage": "I finally joined a guild.",
         "canon_proper_noun": false
       },
       {
-        "id": "mage",
-        "term": "mage",
-        "meaning": "magic user",
-        "usage": "We call it mage.",
+        "id": "guild_mark",
+        "term": "guild mark",
+        "meaning": "The stamp showing which guild you're in.",
+        "usage": "I put my guild mark on my shoulder.",
         "canon_proper_noun": false
       },
       {
-        "id": "job",
-        "term": "job",
-        "meaning": "paid task",
-        "usage": "We call it job.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "request",
-        "term": "request",
-        "meaning": "client need",
-        "usage": "That’s what they call request.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "guild_master",
-        "term": "guild master",
-        "meaning": "leader",
-        "usage": "That’s what they call guild master.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "s_class",
-        "term": "S class",
-        "meaning": "elite grade",
-        "usage": "I finally get what they mean by S class.",
+        "id": "request_board",
+        "term": "request board",
+        "meaning": "The board where jobs are posted.",
+        "usage": "Nothing good on the request board.",
         "canon_proper_noun": false
       },
       {
         "id": "magic_council",
         "term": "Magic Council",
-        "meaning": "regulator",
-        "usage": "My friend explains Magic Council.",
+        "meaning": "The government body over all guilds.",
+        "usage": "The Magic Council will shut us down.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "dark_guild",
+        "term": "dark guild",
+        "meaning": "An illegal guild.",
+        "usage": "They're from a dark guild.",
         "canon_proper_noun": false
       },
       {
-        "id": "jewel",
-        "term": "Jewel",
-        "meaning": "currency",
-        "usage": "We call it Jewel.",
+        "id": "s_class",
+        "term": "S-Class",
+        "meaning": "Top wizard rank inside a guild.",
+        "usage": "She's S-Class.",
         "canon_proper_noun": false
       },
       {
-        "id": "caster_magic",
-        "term": "Caster Magic",
-        "meaning": "Use internal magic",
-        "usage": "I fold laundry with a breeze.",
+        "id": "master",
+        "term": "guild master",
+        "meaning": "The guild's leader.",
+        "usage": "The master won't like this.",
         "canon_proper_noun": false
       },
       {
-        "id": "holder_magic",
-        "term": "Holder Magic",
-        "meaning": "Use a magical object",
-        "usage": "I light a lantern.",
+        "id": "wizard_saint",
+        "term": "Wizard Saint",
+        "meaning": "One of the ten top wizards.",
+        "usage": "A Wizard Saint showed up.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "gate_key",
+        "term": "gate key",
+        "meaning": "A key that opens a spirit's gate.",
+        "usage": "I only have one gate key.",
         "canon_proper_noun": false
       },
       {
-        "id": "water_magic",
-        "term": "Water Magic",
-        "meaning": "Shape currents",
-        "usage": "I wash the guild windows.",
+        "id": "celestial_spirit",
+        "term": "celestial spirit",
+        "meaning": "A spirit from the spirit world.",
+        "usage": "My celestial spirit is a tiny dog.",
         "canon_proper_noun": false
       },
       {
-        "id": "letter_magic",
-        "term": "Letter Magic",
-        "meaning": "Give words form",
-        "usage": "I hang a floating menu.",
+        "id": "requip",
+        "term": "requip",
+        "meaning": "Swap gear by magic.",
+        "usage": "She requipped a sword in half a second.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "magic_circle",
+        "term": "magic circle",
+        "meaning": "The glowing circle a spell opens from.",
+        "usage": "A magic circle lit up under my feet.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ethernano",
+        "term": "Ethernano",
+        "meaning": "The magic particles in the air.",
+        "usage": "The air is thick with Ethernano here.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "lost_magic",
+        "term": "lost magic",
+        "meaning": "Ancient forgotten magic.",
+        "usage": "That's lost magic.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fiore",
+        "term": "Fiore",
+        "meaning": "The kingdom where the guilds work.",
+        "usage": "The best guild in Fiore.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "unison_raid",
+        "term": "unison raid",
+        "meaning": "Two wizards merging spells.",
+        "usage": "We pulled off a unison raid.",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Heavy curved flourishes",
-    "shading": "wine shadow planes with ivory trim",
-    "lighting": "Lantern haze",
-    "atmosphere": "Noisy found family",
+    "linework": "Clean bold lines, big grins, dramatic hair.",
+    "shading": "Bright cel shading with sparkles on magic.",
+    "lighting": "Sunny harbor towns; glowing magic circles light faces.",
+    "atmosphere": "European-style port towns, rowdy guild halls, forests and ruins.",
     "palette": [
-      "wine",
-      "copper",
-      "moss",
-      "ivory"
+      "guild-hall wood brown",
+      "sea blue",
+      "flame orange",
+      "celestial gold",
+      "grass green"
     ],
     "composition": [
-      "low view at Request Hall",
-      "two view at Canal Inn",
-      "insert view at Platform Office",
-      "overhead view at Spell Market"
+      "whole guild crowded in one hall shot",
+      "wizard pointing at camera with magic circle",
+      "team of four posed in a row"
     ],
     "vfx_language": [
-      "Whirling shirts",
-      "Etched glass",
-      "Blue curtains",
-      "Bold drifting letters"
+      "round magic circles with runes",
+      "element bursts",
+      "sparkle swaps",
+      "glowing letters"
     ],
     "signature_shapes": [
-      "noticeboard",
-      "arched window",
-      "ferry wheel"
+      "guild hall with a flag",
+      "request board",
+      "gate keys on a ring"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Guild magic status",
+    "mark_meaning": "Each wizard glows in their magic's color.",
     "hero_power_colors": [
       "cyan",
-      "pink",
-      "gold",
-      "blue"
+      "white",
+      "blue",
+      "green",
+      "violet"
     ],
-    "crowd_color": "green",
-    "threat_color": "orange",
-    "cast_style": "beam",
-    "power_style": "flare",
-    "camera_bias": [
-      "low",
-      "two",
-      "insert",
-      "overhead"
+    "crowd_color": "gold",
+    "threat_color": "black",
+    "moods": [
+      "warm",
+      "cool",
+      "gloomy"
+    ],
+    "backdrops": [
+      "harbor",
+      "houses",
+      "trees",
+      "ruins",
+      "forest_mist",
+      "plaza"
     ],
     "floors": [
       "wood",
-      "tile",
+      "stone",
+      "grass",
       "dirt"
     ],
     "walls": [
-      "gray",
+      "wood",
+      "cream",
       "brown",
-      "navy"
+      "red"
     ],
-    "backdrops": [
-      "houses",
-      "harbor",
-      "city",
-      "plaza",
-      "sea",
-      "trees"
-    ],
-    "moods": [
-      "gloomy",
-      "pastel",
-      "cool",
-      "warm"
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "low",
+      "wide",
+      "two"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "wine leather vest",
-      "copper rolled cuff blouse",
-      "moss long sash",
-      "ivory layered cape"
+      "teen in an open vest and scarf",
+      "knight in shining armor with a ponytail",
+      "guild master tiny next to huge members"
     ],
     "wardrobe": [
       {
-        "id": "porter",
-        "who": "porter",
-        "description": "wine leather vest",
-        "renderer_outfit": "varsity",
-        "target_outfit": ""
+        "id": "adventurer",
+        "who": "Guild wizards",
+        "description": "Vests, open jackets, short capes, belts with pouches.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
       },
       {
-        "id": "scribe",
-        "who": "scribe",
-        "description": "copper rolled cuff blouse",
-        "renderer_outfit": "varsity",
-        "target_outfit": ""
+        "id": "council",
+        "who": "Magic Council",
+        "description": "Long formal robes with high collars.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "noble_coat"
       },
       {
-        "id": "mage",
-        "who": "mage",
-        "description": "moss long sash",
-        "renderer_outfit": "striped",
-        "target_outfit": ""
-      },
-      {
-        "id": "master",
-        "who": "master",
-        "description": "ivory layered cape",
+        "id": "town",
+        "who": "Townsfolk",
+        "description": "Aprons, simple shirts, sun hats.",
         "renderer_outfit": "overalls",
         "target_outfit": ""
+      },
+      {
+        "id": "armor",
+        "who": "Knights",
+        "description": "Light plate armor over a skirt or trousers.",
+        "renderer_outfit": "striped",
+        "target_outfit": "armor_light"
       }
     ],
     "hair_face": [
-      "Scattered freckles",
-      "Rounded nose and dark lips",
-      "Narrow brows and a heart-shaped jaw"
+      "bright, wild hair colors",
+      "huge grins and tears",
+      "guild mark visible on arm, hand or shoulder"
     ],
     "gear": [
       {
-        "id": "poster",
-        "name": "poster",
-        "looks_like": "wine poster with a copper edge",
-        "sculpt_hint": "Shape the poster silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "gate_key",
+        "name": "gate key",
+        "looks_like": "a small ornate silver key with a star symbol",
+        "sculpt_hint": "thin shaft, round star-shaped bow, two short teeth"
       },
       {
-        "id": "menu",
-        "name": "menu",
-        "looks_like": "copper menu with a moss edge",
-        "sculpt_hint": "Shape the menu silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "job_flyer",
+        "name": "job flyer",
+        "looks_like": "a paper flyer with a reward amount",
+        "sculpt_hint": "flat sheet, curled corner, pin dot"
       },
       {
-        "id": "ticket",
-        "name": "ticket",
-        "looks_like": "moss ticket with a ivory edge",
-        "sculpt_hint": "Shape the ticket silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "mug",
+        "name": "guild mug",
+        "looks_like": "a big wooden mug",
+        "sculpt_hint": "cylinder with a thick ring handle and metal bands"
       }
     ],
+    "species_traits": [
+      "humans",
+      "talking flying cats",
+      "dragons (rare)",
+      "spirits"
+    ],
+    "faction_marks": [
+      "guild marks",
+      "Council crest"
+    ],
     "oc_rules": [
-      "Keep the porter distinct from Natsu",
-      "Give the scribe a unique profile",
-      "Borrow the moss from Platform Office for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "OCs join an invented guild, never the title guild.",
+      "No pink-haired fire teen with a white scale scarf.",
+      "No scarlet-haired knight in armor with a ponytail.",
+      "OC magic and spell names are invented."
     ]
   },
   "world": {
     "regions": [
-      "Fiore",
-      "Magnolia",
-      "Hargeon"
+      "harbor town",
+      "royal capital",
+      "forests",
+      "old ruins",
+      "mountain villages"
     ],
     "institutions": [
+      "legal guilds",
       "Magic Council",
-      "Guild hall",
-      "Station office"
+      "royal army",
+      "rune knights"
     ],
     "factions": [
-      "porter",
-      "scribe",
-      "mage",
-      "master"
+      "legal guilds",
+      "dark guilds",
+      "the Council",
+      "royal family",
+      "merchants"
     ],
     "hierarchy": [
-      "Applicant",
-      "Guild mage",
-      "S class mage"
+      "Wizard Saints",
+      "guild masters",
+      "S-Class wizards",
+      "guild wizards",
+      "new members"
     ],
     "everyday_life": [
-      "I fold laundry with a breeze.",
-      "I light a lantern.",
-      "I wash the guild windows.",
-      "I hang a floating menu.",
-      "A porter returns the poster to Request Hall.",
-      "A scribe returns the menu to Canal Inn.",
-      "A mage returns the ticket to Platform Office."
+      "A café owner keeps the soup hot with a tiny flame circle.",
+      "A sculptor makes ice swans for a wedding.",
+      "A courier swaps on her raincoat the second it rains.",
+      "A librarian writes a glowing 'quiet' over the reading room.",
+      "A girl calls a tiny dog spirit to cheer up her brother.",
+      "Kids crowd the request board pretending to pick jobs.",
+      "A farm boy takes on bull strength to pull a stuck cart."
     ],
     "environments": [
       {
-        "id": "request_hall",
-        "name": "Request Hall",
+        "id": "guild_hall",
+        "name": "Guild Hall",
         "kind": "interior",
         "floor": "wood",
-        "walls": "gray",
-        "backdrop": "houses",
-        "mood": "gloomy",
-        "visual_brief": "Poster beside the noticeboard, wine against copper",
-        "architecture": "arched bays",
-        "lighting": "Lantern haze across the noticeboard",
-        "key_objects": [
-          "poster",
-          "noticeboard"
-        ],
-        "landmark_hint": "Stagger noticeboard against the arched bays"
-      },
-      {
-        "id": "canal_inn",
-        "name": "Canal Inn",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "brown",
-        "backdrop": "harbor",
-        "mood": "gloomy",
-        "visual_brief": "Menu beside the brass counter, copper against moss",
-        "architecture": "arched hall",
-        "lighting": "Lantern haze across the brass counter",
-        "key_objects": [
-          "menu",
-          "brass counter"
-        ],
-        "landmark_hint": "Frame brass counter against the arched hall"
-      },
-      {
-        "id": "platform_office",
-        "name": "Platform Office",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "brown",
-        "backdrop": "city",
-        "mood": "pastel",
-        "visual_brief": "Ticket beside the arched window, moss against ivory",
-        "architecture": "timber-framed loft",
-        "lighting": "Lantern haze across the arched window",
-        "key_objects": [
-          "ticket",
-          "arched window"
-        ],
-        "landmark_hint": "Offset arched window against the timber-framed loft"
-      },
-      {
-        "id": "spell_market",
-        "name": "Spell Market",
-        "kind": "exterior",
-        "floor": "dirt",
-        "walls": "navy",
-        "backdrop": "plaza",
-        "mood": "cool",
-        "visual_brief": "Lantern beside the folding stall, ivory against wine",
-        "architecture": "narrow railings",
-        "lighting": "Lantern haze across the folding stall",
-        "key_objects": [
-          "lantern",
-          "folding stall"
-        ],
-        "landmark_hint": "Frame folding stall against the narrow railings"
-      },
-      {
-        "id": "barge_pier",
-        "name": "Barge Pier",
-        "kind": "exterior",
-        "floor": "dirt",
-        "walls": "gray",
-        "backdrop": "sea",
-        "mood": "pastel",
-        "visual_brief": "Rope beside the ferry wheel, wine against copper",
-        "architecture": "tilted crossing",
-        "lighting": "Lantern haze across the ferry wheel",
-        "key_objects": [
-          "rope",
-          "ferry wheel"
-        ],
-        "landmark_hint": "Nest ferry wheel against the tilted crossing"
-      },
-      {
-        "id": "pine_slope",
-        "name": "Pine Slope",
-        "kind": "exterior",
-        "floor": "dirt",
-        "walls": "brown",
-        "backdrop": "trees",
+        "walls": "wood",
+        "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Pack beside the bell tower, copper against moss",
-        "architecture": "vaulted terraces",
-        "lighting": "Lantern haze across the bell tower",
+        "visual_brief": "Rowdy hall with long tables, a bar and a job board",
+        "architecture": "Timber beams, balcony",
+        "lighting": "Warm lanterns",
         "key_objects": [
-          "pack",
-          "bell tower"
+          "table",
+          "job_board",
+          "bar_counter"
         ],
-        "landmark_hint": "Frame bell tower against the vaulted terraces"
+        "landmark_hint": "a huge guild flag over the bar"
+      },
+      {
+        "id": "harbor",
+        "name": "Harbor Town",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "harbor",
+        "mood": "warm",
+        "visual_brief": "Port with ships and canals",
+        "architecture": "Stone houses, red roofs",
+        "lighting": "Sunny",
+        "key_objects": [
+          "boat",
+          "crate",
+          "lamp_post"
+        ],
+        "landmark_hint": "a lighthouse at the pier"
+      },
+      {
+        "id": "forest",
+        "name": "Mist Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Huge trees and glowing mushrooms",
+        "architecture": "Twisted roots",
+        "lighting": "Green haze",
+        "key_objects": [
+          "tree",
+          "mushroom",
+          "rock"
+        ],
+        "landmark_hint": "a giant hollow trunk"
+      },
+      {
+        "id": "ruins",
+        "name": "Ancient Ruins",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Crumbling temple with rune-carved pillars",
+        "architecture": "Broken columns",
+        "lighting": "Dusk",
+        "key_objects": [
+          "pillar",
+          "altar",
+          "rubble"
+        ],
+        "landmark_hint": "a cracked rune pillar"
+      },
+      {
+        "id": "council",
+        "name": "Council Chamber",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Grand hall with high judges' seats",
+        "architecture": "Tall arches",
+        "lighting": "Cold light from high windows",
+        "key_objects": [
+          "judge_bench",
+          "pillar",
+          "banner"
+        ],
+        "landmark_hint": "a raised judges' bench"
+      },
+      {
+        "id": "arena",
+        "name": "Festival Arena",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "red",
+        "backdrop": "plaza",
+        "mood": "warm",
+        "visual_brief": "Big oval arena with cheering stands",
+        "architecture": "Stone stands",
+        "lighting": "Festival sun",
+        "key_objects": [
+          "stands",
+          "banner_pole",
+          "scoreboard"
+        ],
+        "landmark_hint": "a giant floating scoreboard"
+      },
+      {
+        "id": "train",
+        "name": "Magic Train Car",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Wooden train car with window seats",
+        "architecture": "Bench rows",
+        "lighting": "Window sun",
+        "key_objects": [
+          "bench",
+          "window",
+          "luggage"
+        ],
+        "landmark_hint": "a brass luggage rack"
       }
     ]
   },
   "tone": {
-    "vibe": "Noisy found family",
-    "stakes": "Save a client’s shop",
-    "humor": "Arguments over rent",
-    "pacing": "Two failures then a quiet answer",
+    "vibe": "Loud found-family adventure with big emotional speeches.",
+    "stakes": "The guild, a friend, a town.",
+    "humor": "Bar fights, motion sickness, cats.",
+    "pacing": "Job setup, a twist, a team fight, a big hug.",
     "themes": [
-      "Save a client’s shop",
-      "Noisy found family",
-      "Trust between porter and scribe"
+      "friendship as power",
+      "belonging somewhere",
+      "never abandoning a member",
+      "second chances"
     ]
   },
   "story_shapes": [
     {
       "id": "underdog_reveal",
-      "fit": "spinning stair tests whether the porter can slow the rotation",
-      "world_hook": "In our guild, the smallest job pays the biggest reward."
+      "fit": "A wizard with a useless-looking magic saves the job.",
+      "world_hook": "In this town, every guild wizard wears their guild mark proudly. Mine is still blank."
     },
     {
-      "id": "mentor_debt",
-      "fit": "fog merchant tests whether the scribe can follow warm footprints",
-      "world_hook": "I light a lantern."
+      "id": "exam_trial",
+      "fit": "The S-Class trial on a dangerous island.",
+      "world_hook": "In this town, only S-Class wizards may take the jobs that pay."
     },
     {
       "id": "rival_to_ally",
-      "fit": "flood mimic tests whether the mage can drain one channel",
-      "world_hook": "I wash the guild windows."
+      "fit": "A rival guild member saves you on a shared job.",
+      "world_hook": "In this town, two guilds have hated each other for fifty years."
     },
     {
       "id": "protector_secret",
-      "fit": "ink eater tests whether the master can use pictures",
-      "world_hook": "I hang a floating menu."
+      "fit": "Someone quietly takes the worst jobs to protect the guild.",
+      "world_hook": "In this town, the request board is full every morning and empty every night."
     }
   ],
   "threats": [
     {
-      "id": "spinning_stair",
-      "kind": "spinning stair",
-      "signature": "Air circles higher",
-      "beats_normal_powers_by": "Air circles higher, steps slip away",
-      "counter_hint": "Slow the rotation"
+      "id": "dark_guild",
+      "kind": "dark guild raid",
+      "signature": "Wizards who curse and steal.",
+      "beats_normal_powers_by": "Curses that ignore normal magic.",
+      "counter_hint": "Magic that breaks rules, like runes or keys."
     },
     {
-      "id": "fog_merchant",
-      "kind": "fog merchant",
-      "signature": "Fog drinks light",
-      "beats_normal_powers_by": "Fog drinks light, glass clouds",
-      "counter_hint": "Follow warm footprints"
+      "id": "demon",
+      "kind": "sealed demon",
+      "signature": "Ancient monster released from a book.",
+      "beats_normal_powers_by": "Ordinary spells barely scratch it.",
+      "counter_hint": "The sealing words or lost magic."
     },
     {
-      "id": "flood_mimic",
-      "kind": "flood mimic",
-      "signature": "Reflections rise",
-      "beats_normal_powers_by": "Reflections rise, water doubles them",
-      "counter_hint": "Drain one channel"
+      "id": "rune_trap",
+      "kind": "rune trap",
+      "signature": "A barrier with a deadly written rule.",
+      "beats_normal_powers_by": "Force can't break written rules.",
+      "counter_hint": "Read and rewrite the rule."
     },
     {
-      "id": "ink_eater",
-      "kind": "ink eater",
-      "signature": "Signs disappear",
-      "beats_normal_powers_by": "Signs disappear, orders vanish",
-      "counter_hint": "Use pictures"
+      "id": "drain",
+      "kind": "magic drain",
+      "signature": "A device sucking Ethernano from a town.",
+      "beats_normal_powers_by": "Wizards get weaker the closer they get.",
+      "counter_hint": "A wizard who needs little magic power."
+    },
+    {
+      "id": "beast",
+      "kind": "giant beast",
+      "signature": "A huge creature crushing the harbor.",
+      "beats_normal_powers_by": "Too big for one spell.",
+      "counter_hint": "A unison raid with someone you don't trust."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Power drains with use",
-      "Guild jobs have conditions",
-      "A contract matters for summoning",
-      "S class work needs clearance",
-      "Guild marks show belonging",
-      "Different magic types solve different tasks"
+      "Wizards run out of magic power.",
+      "Dark guilds are illegal.",
+      "Spirits need contracts.",
+      "No canon characters on screen or named.",
+      "No canon spell names.",
+      "Do not name the anime or its title guild in the narration."
     ],
     "canon_characters": [
       "Natsu",
       "Lucy",
-      "Gray Fullbuster",
+      "Gray",
       "Erza",
       "Happy",
       "Wendy",
+      "Carla",
       "Gajeel",
       "Juvia",
       "Makarov",
       "Laxus",
       "Mirajane",
+      "Elfman",
+      "Lisanna",
+      "Levy",
+      "Cana",
+      "Gildarts",
       "Zeref",
-      "Levy"
+      "Acnologia",
+      "Mavis",
+      "Jellal",
+      "Sting",
+      "Rogue",
+      "Igneel",
+      "Loke"
     ],
     "signature_moves": [
-      "Fire Dragon Roar",
+      "Fire Dragon's Roar",
       "Fairy Law",
       "Fairy Glitter",
-      "Fairy Sphere",
-      "Ice-Make",
-      "Gate of the Lion"
+      "Urano Metria",
+      "Satan Soul",
+      "Heaven's Wheel",
+      "Iron Dragon's Club",
+      "Fire Dragon's Iron Fist"
     ],
     "signature_combos": [
-      "Fire eater in a checked scarf",
-      "Blonde celestial key collector"
+      "A pink-haired fire-eating dragon slayer with a blue flying cat",
+      "A scarlet-haired armored requip knight"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "the power of friendship"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid late reveals about dragons and the dark wizard's identity.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No graphic injuries.",
+      "Keep fan service out of scripts."
     ]
   }
 }

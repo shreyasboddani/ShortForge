@@ -2,16 +2,18 @@
   "id": "dragon_ball",
   "title": "Dragon Ball",
   "aliases": [
-    "DBZ"
+    "Dragon Ball Z",
+    "DBZ",
+    "Dragon Ball Super"
   ],
   "subgenres": [
     "shonen",
     "martial_arts"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Dragon Ball · publisher or series page",
@@ -21,593 +23,750 @@
     }
   ],
   "power_system": {
-    "name": "Ki training",
+    "name": "Ki (life energy) martial arts",
     "system_kind": "technique",
-    "source": "Ki reflects life energy",
-    "acquisition": "Practice builds control",
-    "visible_signature": "Pulsing outline",
+    "source": "Every living being has ki, its life energy. Martial arts training raises how much ki a fighter has and how finely they can control it.",
+    "acquisition": "Years of hard training under a master; some alien races are born with far more ki or with racial transformations.",
+    "awakening_age": null,
+    "visible_signature": "A flaring aura around the body, hair and clothes lifting, the ground cracking and pebbles rising when a fighter powers up.",
     "categories": [
       {
-        "id": "ki_sensing",
-        "name": "Ki sensing",
-        "description": "Read a presence",
-        "everyday_use": "I find a friend behind the crowd.",
-        "visual": "Pulsing outline",
-        "color": "violet",
-        "combat_use": "Wait for a heartbeat"
+        "id": "blast",
+        "name": "Ki blasts and beams",
+        "description": "Ki gathered in the hands and fired as balls or beams.",
+        "everyday_use": "A delivery girl pops a tiny ki ball to light her campfire.",
+        "combat_use": "Charged beams, rapid volleys, beam struggles where two attacks push against each other.",
+        "visual": "Bright sphere in cupped hands, then a straight beam with a wide flash.",
+        "color": "cyan",
+        "counters": [
+          "barrier"
+        ]
       },
       {
         "id": "flight",
         "name": "Flight",
-        "description": "Ki supports movement",
-        "everyday_use": "I carry fruit uphill.",
-        "visual": "Bright wake",
-        "color": "orange",
-        "combat_use": "Balance the load"
+        "description": "Ki pushed downward to lift and steer the body.",
+        "everyday_use": "A paper boy flies his route over the rooftops.",
+        "combat_use": "Aerial chases, dive kicks, dodging in three dimensions.",
+        "visual": "Thin aura trail and a dust ring kicked up at take-off.",
+        "color": "white",
+        "counters": []
       },
       {
-        "id": "ki_control",
-        "name": "Ki control",
-        "description": "Regulate output",
-        "everyday_use": "I warm a tea bowl.",
-        "visual": "White halo",
-        "color": "gold",
-        "combat_use": "Let the aura fade"
+        "id": "sensing",
+        "name": "Ki sensing",
+        "description": "Feeling where other beings are and how strong they are.",
+        "everyday_use": "A lifeguard senses a swimmer in trouble behind the rocks.",
+        "combat_use": "Finding hidden enemies, reading a power-up before it lands.",
+        "visual": "Eyes closed, faint ripples spreading from the forehead.",
+        "color": "green",
+        "counters": [
+          "suppression"
+        ]
       },
       {
-        "id": "martial_arts",
-        "name": "Martial arts",
-        "description": "Trained movement",
-        "everyday_use": "I catch a falling tray.",
-        "visual": "Heel skid",
-        "color": "yellow",
-        "combat_use": "Shift weight together"
+        "id": "suppression",
+        "name": "Ki suppression",
+        "description": "Hiding your ki so others cannot sense you.",
+        "everyday_use": "A kid hides from his trainer by dimming his ki to nothing.",
+        "combat_use": "Ambushes, looking weak, slipping past sensors.",
+        "visual": "Aura shrinking to a dim outline.",
+        "color": "white",
+        "counters": [
+          "sensing"
+        ]
+      },
+      {
+        "id": "barrier",
+        "name": "Barriers and ki constructs",
+        "description": "Ki shaped into shields, discs or nets.",
+        "everyday_use": "A grandmother holds a ki umbrella over the market stall in the rain.",
+        "combat_use": "Domes that block blasts, thin cutting discs.",
+        "visual": "Translucent dome or spinning disc.",
+        "color": "pink",
+        "counters": [
+          "blast"
+        ]
+      },
+      {
+        "id": "transform",
+        "name": "Racial transformation",
+        "description": "Some races unlock a stronger form under great emotion or training.",
+        "everyday_use": "Kids at the tournament gossip about who might transform this year.",
+        "combat_use": "A sudden huge jump in power, often with a new aura color.",
+        "visual": "Aura explodes, light pillar, hair or body changes.",
+        "color": "blue",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "novice",
-        "label": "Novice",
-        "order": 0,
-        "meaning": "learning balance"
+        "id": "civilian",
+        "label": "Civilian",
+        "meaning": "Barely any trained ki.",
+        "order": 0
       },
       {
-        "id": "competitor",
-        "label": "Competitor",
-        "order": 1,
-        "meaning": "enters bouts"
+        "id": "martial_artist",
+        "label": "Trained martial artist",
+        "meaning": "Can fight well; may not fly or fire beams yet.",
+        "order": 1
       },
       {
-        "id": "instructor",
-        "label": "Instructor",
-        "order": 2,
-        "meaning": "teaches control"
+        "id": "contender",
+        "label": "Tournament contender",
+        "meaning": "Flies, fires ki, senses others.",
+        "order": 2
+      },
+      {
+        "id": "master",
+        "label": "Ki master",
+        "meaning": "Teaches students; feared across the region.",
+        "order": 3
+      },
+      {
+        "id": "defender",
+        "label": "World-level defender",
+        "meaning": "Fights threats to the whole planet.",
+        "order": 4
       }
     ],
     "costs_limits": [
-      "Distance clouds sensing",
-      "Flying takes energy",
-      "Seven Earth balls call a dragon",
-      "Earth balls scatter after use"
+      "Ki runs out; an exhausted fighter's aura flickers and they drop out of the air.",
+      "Big beams need charging time and leave the fighter open.",
+      "Transformations drain stamina fast and may be hard to control.",
+      "Wounds heal only with rest or rare healing items, unless a healer helps."
     ],
     "combat_logic": [
-      "Wait for a heartbeat",
-      "Balance the load",
-      "Let the aura fade",
-      "Shift weight together"
+      "Power levels matter, but technique, speed and timing beat raw power.",
+      "Fights escalate: each side hides its true strength until needed.",
+      "Beam struggles are won by the will to push harder.",
+      "Sensing ki tells you who is coming before you see them."
     ],
-    "naming_pattern": "<Action> <Natural image>",
+    "naming_pattern": "Short shouted name of the move before firing it (e.g. an OC's 'Tide Lance!')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Ki reflects life energy.",
+        "id": "ki_everyone",
+        "text": "Every living being has ki; training is what makes it usable.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Practice builds control.",
+        "id": "training",
+        "text": "Power grows by training, real fights and recovering from near-defeat.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Distance clouds sensing.",
+        "id": "ki_finite",
+        "text": "Ki runs out; an empty fighter cannot fly or fire.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Flying takes energy.",
+        "id": "dragon_balls",
+        "text": "Seven Dragon Balls summon a wish-granting dragon; after a wish they scatter and turn to stone for a year.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "Seven Earth balls call a dragon.",
+        "id": "wish_limit",
+        "text": "The dragon cannot grant a wish beyond its creator's power.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "Earth balls scatter after use.",
+        "id": "ring_out",
+        "text": "In the tournament, touching the ground outside the ring loses the match.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "A wish depends on its dragon.",
+        "id": "senzu",
+        "text": "A rare healing bean fully restores a fighter's body and stamina.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "A ring out can settle a tournament.",
+        "id": "capsules",
+        "text": "Capsule technology shrinks houses, cars and planes into pocket capsules.",
         "kind": "hard"
+      },
+      {
+        "id": "sensing_dim",
+        "text": "Machines and androids give off no ki and cannot be sensed.",
+        "kind": "hard"
+      },
+      {
+        "id": "rivals",
+        "text": "Defeated enemies often become rivals and later allies.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
         "id": "ki",
         "term": "ki",
-        "meaning": "living energy",
-        "usage": "That’s what they call ki.",
+        "meaning": "Life energy every being has.",
+        "usage": "I could feel his ki spike.",
         "canon_proper_noun": false
       },
       {
-        "id": "aura",
-        "term": "aura",
-        "meaning": "visible output",
-        "usage": "I ask about aura.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "dojo",
-        "term": "dojo",
-        "meaning": "practice hall",
-        "usage": "My friend explains dojo.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "ring_out",
-        "term": "ring out",
-        "meaning": "exit loss",
-        "usage": "My friend explains ring out.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "tournament",
-        "term": "tournament",
-        "meaning": "public contest",
-        "usage": "My friend explains tournament.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "wish",
-        "term": "wish",
-        "meaning": "dragon request",
-        "usage": "I ask about wish.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "capsule",
-        "term": "capsule",
-        "meaning": "portable storage",
-        "usage": "I finally get what they mean by capsule.",
+        "id": "power_level",
+        "term": "power level",
+        "meaning": "A number for how strong someone's ki is.",
+        "usage": "His power level just doubled.",
         "canon_proper_noun": false
       },
       {
         "id": "scouter",
         "term": "scouter",
-        "meaning": "power reader",
-        "usage": "I ask about scouter.",
+        "meaning": "A one-eye device that reads power levels.",
+        "usage": "The scouter blew up.",
         "canon_proper_noun": false
       },
       {
-        "id": "ki_sensing",
-        "term": "Ki sensing",
-        "meaning": "Read a presence",
-        "usage": "I find a friend behind the crowd.",
+        "id": "aura",
+        "term": "aura",
+        "meaning": "The visible glow of ki around a fighter.",
+        "usage": "My aura finally showed up.",
         "canon_proper_noun": false
       },
       {
-        "id": "flight",
-        "term": "Flight",
-        "meaning": "Ki supports movement",
-        "usage": "I carry fruit uphill.",
+        "id": "tournament",
+        "term": "World Martial Arts Tournament",
+        "meaning": "The famous fighting tournament.",
+        "usage": "I made the tournament finals.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "dragon_balls",
+        "term": "Dragon Balls",
+        "meaning": "Seven orbs that summon a wish dragon.",
+        "usage": "We only need one more Dragon Ball.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "senzu",
+        "term": "senzu bean",
+        "meaning": "A healing bean.",
+        "usage": "Toss me a senzu bean!",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "capsule",
+        "term": "capsule",
+        "meaning": "A pocket device that pops out a house or car.",
+        "usage": "She popped a capsule and a plane appeared.",
         "canon_proper_noun": false
       },
       {
-        "id": "ki_control",
-        "term": "Ki control",
-        "meaning": "Regulate output",
-        "usage": "I warm a tea bowl.",
+        "id": "saiyan",
+        "term": "Saiyan",
+        "meaning": "A warrior alien race that gets stronger after every near-death fight.",
+        "usage": "He's half Saiyan.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "namekian",
+        "term": "Namekian",
+        "meaning": "Green alien race that can regrow limbs.",
+        "usage": "The Namekian regrew his arm.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "android",
+        "term": "android",
+        "meaning": "Artificial fighter with no ki to sense.",
+        "usage": "I can't sense the android at all.",
         "canon_proper_noun": false
       },
       {
-        "id": "martial_arts",
-        "term": "Martial arts",
-        "meaning": "Trained movement",
-        "usage": "I catch a falling tray.",
+        "id": "beam_struggle",
+        "term": "beam struggle",
+        "meaning": "Two beams pushing against each other.",
+        "usage": "It turned into a beam struggle.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "power_up",
+        "term": "powering up",
+        "meaning": "Raising your ki on purpose.",
+        "usage": "Stop powering up, you'll crack the floor.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "master",
+        "term": "master",
+        "meaning": "A teacher of a fighting school.",
+        "usage": "My master hates shortcuts.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "otherworld",
+        "term": "Other World",
+        "meaning": "Where the dead go; strong fighters keep training there.",
+        "usage": "I'll see you in Other World.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "weighted",
+        "term": "weighted clothes",
+        "meaning": "Heavy training gear worn all day.",
+        "usage": "I took off my weighted shirt.",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Round speed strokes",
-    "shading": "coral shadow planes with navy trim",
-    "lighting": "Strong noon bounce",
-    "atmosphere": "Sunny rivalry",
+    "linework": "Clean rounded lines, chunky muscles, big expressive eyes.",
+    "shading": "Two-tone cel shading with strong rim light on auras.",
+    "lighting": "Bright midday sun on rocky plains; aura light floods faces in fights.",
+    "atmosphere": "Sunny retro-futurist Earth: domed capsule buildings, open wasteland, tiny islands, tournament crowds.",
     "palette": [
-      "coral",
-      "turquoise",
-      "sand",
-      "navy"
+      "orange gi",
+      "sky blue",
+      "desert tan",
+      "capsule white",
+      "aura gold and blue"
     ],
     "composition": [
-      "shoulder view at Hill Dojo",
-      "wide view at Tea Shack",
-      "two view at Flight School",
-      "insert view at Island Ring"
+      "fighters facing off across a wide wasteland",
+      "low angle on a power-up with rocks rising",
+      "speed lines on a mid-air clash"
     ],
     "vfx_language": [
-      "Pulsing outline",
-      "Bright wake",
-      "White halo",
-      "Heel skid"
+      "exploding auras",
+      "straight beams with wide flash",
+      "craters and dust rings",
+      "afterimages"
     ],
     "signature_shapes": [
-      "training mat",
-      "landing pad",
-      "windmill"
+      "round capsule houses",
+      "tournament stone ring",
+      "floating rocks during power-up"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Ki training status",
+    "mark_meaning": "A fighter's ki aura; brighter means stronger.",
     "hero_power_colors": [
-      "violet",
-      "orange",
-      "gold",
-      "yellow"
+      "cyan",
+      "white",
+      "green",
+      "pink",
+      "blue"
     ],
-    "crowd_color": "white",
-    "threat_color": "blue",
-    "cast_style": "orb",
-    "power_style": "flare",
-    "camera_bias": [
-      "shoulder",
-      "wide",
-      "two",
-      "insert"
+    "crowd_color": "yellow",
+    "threat_color": "violet",
+    "moods": [
+      "warm",
+      "cool",
+      "gloomy"
+    ],
+    "backdrops": [
+      "desert",
+      "canyon",
+      "mountains",
+      "sea",
+      "city",
+      "plaza"
     ],
     "floors": [
+      "dirt",
       "stone",
-      "tile",
       "sand",
       "grass"
     ],
     "walls": [
+      "white",
       "cream",
-      "gray",
-      "navy",
-      "teal"
+      "orange",
+      "blue"
     ],
-    "backdrops": [
-      "hills",
-      "trees",
-      "city",
-      "sea"
-    ],
-    "moods": [
-      "gloomy",
-      "cool",
-      "pastel",
-      "neon"
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "follow"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "coral short vest",
-      "turquoise formal jacket",
-      "sand apron",
-      "navy loose gi"
+      "broad-shouldered fighter in a loose gi and wristbands",
+      "small fast kid with a staff",
+      "tall alien in a cape and turban-like wrap"
     ],
     "wardrobe": [
       {
-        "id": "runner",
-        "who": "runner",
-        "description": "coral short vest",
-        "renderer_outfit": "overalls",
-        "target_outfit": ""
-      },
-      {
-        "id": "referee",
-        "who": "referee",
-        "description": "turquoise formal jacket",
-        "renderer_outfit": "scarf",
-        "target_outfit": ""
-      },
-      {
-        "id": "vendor",
-        "who": "vendor",
-        "description": "sand apron",
-        "renderer_outfit": "striped",
-        "target_outfit": ""
-      },
-      {
-        "id": "tutor",
-        "who": "tutor",
-        "description": "navy loose gi",
+        "id": "gi",
+        "who": "Martial artists",
+        "description": "Loose gi, belt, wristbands, soft boots; school symbol on the chest.",
         "renderer_outfit": "varsity",
+        "target_outfit": "gi"
+      },
+      {
+        "id": "city",
+        "who": "City folk",
+        "description": "Retro jackets, round sunglasses, capsule-brand caps.",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "armor",
+        "who": "Alien soldiers",
+        "description": "Shoulder-padded battle armor over a bodysuit.",
+        "renderer_outfit": "striped",
+        "target_outfit": "armor_light"
+      },
+      {
+        "id": "farmer",
+        "who": "Countryside folk",
+        "description": "Overalls, straw hat, boots.",
+        "renderer_outfit": "overalls",
         "target_outfit": ""
       }
     ],
     "hair_face": [
-      "Uneven bob",
-      "Scattered freckles",
-      "Loose coils swept left"
+      "wild spiky hair for fighters",
+      "bald heads and dots for monks",
+      "sharp eyes and a scar for rivals"
     ],
     "gear": [
       {
-        "id": "towel",
-        "name": "towel",
-        "looks_like": "coral towel with a turquoise edge",
-        "sculpt_hint": "Shape the towel silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "capsule",
+        "name": "capsule",
+        "looks_like": "a small white pill-shaped capsule with a button and a number",
+        "sculpt_hint": "short cylinder with two hemisphere caps, small button disc on top"
       },
       {
-        "id": "bowl",
-        "name": "bowl",
-        "looks_like": "turquoise bowl with a sand edge",
-        "sculpt_hint": "Shape the bowl silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "staff",
+        "name": "training staff",
+        "looks_like": "a red wooden staff with metal caps",
+        "sculpt_hint": "long thin cylinder, two short metal rings at the ends"
       },
       {
-        "id": "badge",
-        "name": "badge",
-        "looks_like": "sand badge with a navy edge",
-        "sculpt_hint": "Shape the badge silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "scouter",
+        "name": "scouter",
+        "looks_like": "a green glass lens on an ear clip",
+        "sculpt_hint": "flat rounded lens plate, ear box, thin arm"
       }
     ],
+    "species_traits": [
+      "humans",
+      "tailed warrior aliens",
+      "green regenerating aliens",
+      "androids"
+    ],
+    "faction_marks": [
+      "school kanji on the gi",
+      "army insignia on armor"
+    ],
     "oc_rules": [
-      "Keep the runner distinct from Goku",
-      "Give the referee a unique profile",
-      "Borrow the sand from Flight School for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "OCs never have gold spiky hair that turns gold in a power-up: that is a canon signature.",
+      "No orange gi with a blue undershirt and a turtle-school symbol.",
+      "OC moves get invented names; no famous beam names.",
+      "OCs may be any race but not a canon royal bloodline."
     ]
   },
   "world": {
     "regions": [
-      "West City",
-      "East City",
-      "South City"
+      "West City-style capsule metropolis",
+      "small tropical islands",
+      "rocky wasteland",
+      "mountain villages",
+      "sky lookout above the clouds"
     ],
     "institutions": [
-      "Tournament committee",
-      "Mountain dojo",
-      "Capsule Corporation"
+      "the martial arts tournament",
+      "fighting schools",
+      "a capsule company",
+      "the planet's guardian lookout"
     ],
     "factions": [
-      "runner",
-      "referee",
-      "vendor",
-      "tutor"
+      "martial arts schools",
+      "alien invaders",
+      "android makers",
+      "city police",
+      "bandit gangs"
     ],
     "hierarchy": [
-      "Novice",
-      "Competitor",
-      "Instructor"
+      "world defenders",
+      "ki masters",
+      "tournament contenders",
+      "trained martial artists",
+      "civilians"
     ],
     "everyday_life": [
-      "I find a friend behind the crowd.",
-      "I carry fruit uphill.",
-      "I warm a tea bowl.",
-      "I catch a falling tray.",
-      "A runner returns the towel to Hill Dojo.",
-      "A referee returns the bowl to Tea Shack.",
-      "A vendor returns the badge to Flight School."
+      "A paper boy flies his route over the rooftops.",
+      "A grandmother holds a ki umbrella over her stall in the rain.",
+      "A family pops a capsule and their whole house appears on the beach.",
+      "Kids spar in the park while their parents bet on who wins.",
+      "A lifeguard senses a swimmer in trouble behind the rocks.",
+      "A farmer lifts his tractor out of the mud with one hand.",
+      "A delivery girl lights a campfire with a tiny ki ball."
     ],
     "environments": [
       {
-        "id": "hill_dojo",
-        "name": "Hill Dojo",
-        "kind": "interior",
+        "id": "ring",
+        "name": "Tournament Ring",
+        "kind": "exterior",
         "floor": "stone",
         "walls": "cream",
-        "backdrop": "hills",
-        "mood": "gloomy",
-        "visual_brief": "Towel beside the training mat, coral against turquoise",
-        "architecture": "narrow aisles",
-        "lighting": "Strong noon bounce across the training mat",
+        "backdrop": "plaza",
+        "mood": "warm",
+        "visual_brief": "Square stone fighting ring surrounded by packed stands",
+        "architecture": "Raised tiled platform, temple-style gates",
+        "lighting": "Bright noon sun",
         "key_objects": [
-          "towel",
-          "training mat"
+          "ring_tiles",
+          "stands",
+          "gong"
         ],
-        "landmark_hint": "Nest training mat against the narrow aisles"
+        "landmark_hint": "a tall temple gate behind the ring"
       },
       {
-        "id": "tea_shack",
-        "name": "Tea Shack",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "gray",
-        "backdrop": "trees",
-        "mood": "cool",
-        "visual_brief": "Bowl beside the kettle, turquoise against sand",
-        "architecture": "narrow gallery",
-        "lighting": "Strong noon bounce across the kettle",
+        "id": "wasteland",
+        "name": "Rocky Wasteland",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "orange",
+        "backdrop": "canyon",
+        "mood": "warm",
+        "visual_brief": "Empty plain of rock spires and craters",
+        "architecture": "Tall mesas",
+        "lighting": "Hard sun, long shadows",
         "key_objects": [
-          "bowl",
-          "kettle"
+          "boulder",
+          "crater",
+          "mesa"
         ],
-        "landmark_hint": "Offset kettle against the narrow gallery"
+        "landmark_hint": "a tall rock spire with a cracked top"
       },
       {
-        "id": "flight_school",
-        "name": "Flight School",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "pastel",
-        "visual_brief": "Badge beside the landing pad, sand against navy",
-        "architecture": "split gallery",
-        "lighting": "Strong noon bounce across the landing pad",
-        "key_objects": [
-          "badge",
-          "landing pad"
-        ],
-        "landmark_hint": "Stagger landing pad against the split gallery"
-      },
-      {
-        "id": "island_ring",
-        "name": "Island Ring",
+        "id": "island",
+        "name": "Island Training Hut",
         "kind": "exterior",
         "floor": "sand",
-        "walls": "gray",
+        "walls": "pink",
         "backdrop": "sea",
-        "mood": "cool",
-        "visual_brief": "Flag beside the arched gate, navy against coral",
-        "architecture": "stepped overlook",
-        "lighting": "Strong noon bounce across the arched gate",
+        "mood": "warm",
+        "visual_brief": "Tiny island with one bright hut and a palm tree",
+        "architecture": "Small round hut",
+        "lighting": "Tropical sun",
         "key_objects": [
-          "flag",
-          "arched gate"
+          "palm_tree",
+          "hut",
+          "beach_chair"
         ],
-        "landmark_hint": "Offset arched gate against the stepped overlook"
+        "landmark_hint": "a single leaning palm tree"
       },
       {
-        "id": "fruit_ridge",
-        "name": "Fruit Ridge",
+        "id": "capsule_city",
+        "name": "Capsule City Street",
         "kind": "exterior",
-        "floor": "sand",
-        "walls": "navy",
-        "backdrop": "hills",
-        "mood": "neon",
-        "visual_brief": "Peach beside the windmill, coral against turquoise",
-        "architecture": "sloping terraces",
-        "lighting": "Strong noon bounce across the windmill",
+        "floor": "street",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Street of round dome buildings and hover cars",
+        "architecture": "Dome houses, curved towers",
+        "lighting": "Clean daylight",
         "key_objects": [
-          "peach",
-          "windmill"
+          "hover_car",
+          "dome_house",
+          "sign"
         ],
-        "landmark_hint": "Stagger windmill against the sloping terraces"
+        "landmark_hint": "a giant dome headquarters"
       },
       {
-        "id": "capsule_block",
-        "name": "Capsule Block",
+        "id": "mountain",
+        "name": "Mountain Training Ground",
         "kind": "exterior",
         "floor": "grass",
-        "walls": "teal",
-        "backdrop": "city",
-        "mood": "pastel",
-        "visual_brief": "Case beside the dome, turquoise against sand",
-        "architecture": "sunken awnings",
-        "lighting": "Strong noon bounce across the dome",
+        "walls": "green",
+        "backdrop": "mountains",
+        "mood": "cool",
+        "visual_brief": "Grassy cliff ledge high in the mountains",
+        "architecture": "Rope bridge, stone steps",
+        "lighting": "Thin cold light",
         "key_objects": [
-          "case",
-          "dome"
+          "boulder",
+          "rope_bridge",
+          "waterfall"
         ],
-        "landmark_hint": "Stagger dome against the sunken awnings"
+        "landmark_hint": "a waterfall falling off the cliff"
+      },
+      {
+        "id": "dojo",
+        "name": "Village Dojo",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Simple wooden dojo with a weight rack and scrolls",
+        "architecture": "Timber beams, sliding doors",
+        "lighting": "Warm window light",
+        "key_objects": [
+          "weights",
+          "scroll",
+          "mat"
+        ],
+        "landmark_hint": "a heavy iron training bell"
+      },
+      {
+        "id": "lab",
+        "name": "Hidden Lab",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Cave lab with pods and blinking machines",
+        "architecture": "Rock walls, steel pods",
+        "lighting": "Green monitor glow",
+        "key_objects": [
+          "pod",
+          "console",
+          "cable"
+        ],
+        "landmark_hint": "a cracked glass pod"
       }
     ]
   },
   "tone": {
-    "vibe": "Sunny rivalry",
-    "stakes": "Keep the village team together",
-    "humor": "Levitating lunch",
-    "pacing": "Two failures then a quiet answer",
+    "vibe": "Bright, goofy and loud until the fight gets serious.",
+    "stakes": "Friends, the tournament title, then the whole planet.",
+    "humor": "Food jokes, slapstick, oblivious heroes.",
+    "pacing": "Banter, then a sudden power jump, then a huge clash.",
     "themes": [
-      "Keep the village team together",
-      "Sunny rivalry",
-      "Trust between runner and referee"
+      "training pays off",
+      "rivals becoming friends",
+      "never stop getting stronger",
+      "protecting home"
     ]
   },
   "story_shapes": [
     {
-      "id": "underdog_reveal",
-      "fit": "false beacon tests whether the runner can wait for a heartbeat",
-      "world_hook": "In this valley, we feel our rivals before they arrive."
+      "id": "tournament_upset",
+      "fit": "A no-name fighter goes deep in the tournament.",
+      "world_hook": "In this town, everyone trains for one tournament every year."
     },
     {
-      "id": "mentor_debt",
-      "fit": "heavy basket tests whether the referee can balance the load",
-      "world_hook": "I carry fruit uphill."
+      "id": "underdog_reveal",
+      "fit": "The kid who can't fly has a hidden kind of ki control.",
+      "world_hook": "In this town, everyone learns to fly by twelve. Everyone but me."
     },
     {
       "id": "rival_to_ally",
-      "fit": "overheated cup tests whether the vendor can let the aura fade",
-      "world_hook": "I warm a tea bowl."
+      "fit": "A rival turns up to help against a bigger threat.",
+      "world_hook": "In this town, if you beat someone, they follow you forever."
     },
     {
-      "id": "protector_secret",
-      "fit": "tilting ring tests whether the tutor can shift weight together",
-      "world_hook": "I catch a falling tray."
+      "id": "monster_hunt",
+      "fit": "An android with no ki stalks fighters who can't sense it.",
+      "world_hook": "In this town, you always know who's coming because you can feel their ki."
     }
   ],
   "threats": [
     {
-      "id": "false_beacon",
-      "kind": "false beacon",
-      "signature": "Echoes overlap",
-      "beats_normal_powers_by": "Echoes overlap, every trace looks familiar",
-      "counter_hint": "Wait for a heartbeat"
+      "id": "android",
+      "kind": "android with no ki",
+      "signature": "Appears out of nowhere and drains fighters.",
+      "beats_normal_powers_by": "Nobody can sense it coming.",
+      "counter_hint": "A power that reads heat, sound or movement instead of ki."
     },
     {
-      "id": "heavy_basket",
-      "kind": "heavy basket",
-      "signature": "Fruit tips out",
-      "beats_normal_powers_by": "Fruit tips out, speed spills more",
-      "counter_hint": "Balance the load"
+      "id": "invader",
+      "kind": "alien invader squad",
+      "signature": "Armored soldiers with scouters reading every power level.",
+      "beats_normal_powers_by": "Their scouters spot every strong fighter first.",
+      "counter_hint": "Someone who can hide their ki until the last moment."
     },
     {
-      "id": "overheated_cup",
-      "kind": "overheated cup",
-      "signature": "Steam covers the rim",
-      "beats_normal_powers_by": "Steam covers the rim, heat feeds it",
-      "counter_hint": "Let the aura fade"
+      "id": "absorber",
+      "kind": "energy-absorbing monster",
+      "signature": "Swallows every blast and grows.",
+      "beats_normal_powers_by": "Every ki attack feeds it.",
+      "counter_hint": "A pure martial art or a power that pushes ki out instead of in."
     },
     {
-      "id": "tilting_ring",
-      "kind": "tilting ring",
-      "signature": "Floor swings back",
-      "beats_normal_powers_by": "Floor swings back, pushing worsens it",
-      "counter_hint": "Shift weight together"
+      "id": "wish",
+      "kind": "bad wish",
+      "signature": "Someone wishes on the dragon for something terrible.",
+      "beats_normal_powers_by": "No punch can undo a wish.",
+      "counter_hint": "Find the Dragon Balls first or outsmart the wording."
+    },
+    {
+      "id": "giant",
+      "kind": "giant beast",
+      "signature": "A towering ape-like beast tears up the town.",
+      "beats_normal_powers_by": "Too big to hurt with normal blasts.",
+      "counter_hint": "Cut the source of its power or climb it."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Distance clouds sensing",
-      "Flying takes energy",
-      "Seven Earth balls call a dragon",
-      "Earth balls scatter after use",
-      "A wish depends on its dragon",
-      "A ring out can settle a tournament"
+      "Ki runs out; no infinite blasting.",
+      "Dragon Ball wishes follow their rules and wait a year.",
+      "Machines cannot be sensed by ki.",
+      "No canon characters on screen or named.",
+      "No famous canon move names.",
+      "Do not name the anime in the narration."
     ],
     "canon_characters": [
       "Goku",
-      "Gohan",
       "Vegeta",
-      "Bulma",
+      "Gohan",
+      "Goten",
+      "Trunks",
       "Piccolo",
       "Krillin",
+      "Bulma",
+      "Chi-Chi",
+      "Yamcha",
+      "Tien",
+      "Chiaotzu",
+      "Master Roshi",
       "Frieza",
       "Cell",
-      "Trunks",
-      "Goten",
-      "Roshi",
-      "Yamcha",
+      "Majin Buu",
+      "Buu",
       "Beerus",
-      "Broly"
+      "Whis",
+      "Android 18",
+      "Android 17",
+      "Videl",
+      "Hercule",
+      "Mr. Satan",
+      "Broly",
+      "Raditz",
+      "Nappa",
+      "Shenron"
     ],
     "signature_moves": [
       "Kamehameha",
       "Spirit Bomb",
       "Final Flash",
+      "Galick Gun",
+      "Special Beam Cannon",
+      "Destructo Disc",
       "Instant Transmission",
-      "Kaio-ken",
-      "Flying Nimbus"
+      "Kaioken",
+      "Solar Flare",
+      "Masenko",
+      "Big Bang Attack",
+      "Fusion Dance",
+      "Super Saiyan"
     ],
     "signature_combos": [
-      "Orange fighter with golden hair",
-      "Royal rival with a widow’s peak"
+      "Spiky-haired Saiyan whose hair turns gold in a power-up",
+      "Two fighters fusing with a dance or earrings"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "over 9000",
+      "it's over nine thousand"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid later god-tier forms and multiverse tournaments.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No graphic injuries; show dust, cracked ground and knockback.",
+      "No killing civilians on screen."
     ]
   }
 }

@@ -2,15 +2,16 @@
   "id": "magi",
   "title": "Magi: The Labyrinth of Magic",
   "aliases": [
-    "Magi The Labyrinth of Magic"
+    "Magi"
   ],
   "subgenres": [
-    "shonen"
+    "shonen",
+    "slice_fantasy"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Magi: The Labyrinth of Magic · publisher or series page",
@@ -20,561 +21,685 @@
     }
   ],
   "power_system": {
-    "name": "Magoi and Rukh",
+    "name": "Rukh, magoi, Djinn Metal Vessels and magic",
     "system_kind": "supernatural",
-    "source": "Rukh connects living things to the world",
-    "acquisition": "Magicians train to guide Rukh",
-    "visible_signature": "Red ribbons",
+    "source": "Everything has rukh, small bird-like particles of life. People turn rukh into magoi, magic power. Djinn wait at the bottom of dungeons for a worthy king candidate.",
+    "acquisition": "Conquer a dungeon to win a Djinn's Metal Vessel; study at a magic academy to become a magician; rare Magi are born.",
+    "awakening_age": null,
+    "visible_signature": "White or black rukh birds swirling around people; a Djinn's power flowing from an engraved metal object.",
     "categories": [
       {
-        "id": "heat_magic",
-        "name": "Heat magic",
-        "description": "Influence heat",
-        "everyday_use": "I warm bread at the docks.",
-        "visual": "Red ribbons",
-        "color": "orange",
-        "combat_use": "Shade the market"
+        "id": "metal_vessel",
+        "name": "Metal Vessel",
+        "description": "An object holding a Djinn's power, granted after clearing a dungeon.",
+        "everyday_use": "A merchant's ring lets him light his tent without matches.",
+        "combat_use": "Magic attacks themed to the Djinn, like wind or fire.",
+        "visual": "Engraved star symbol glowing on a ring or sword.",
+        "color": "gold",
+        "counters": []
       },
       {
-        "id": "water_magic",
-        "name": "Water magic",
-        "description": "Direct water",
-        "everyday_use": "My cousin lifts water from a cistern.",
-        "visual": "Blue loops",
-        "color": "violet",
-        "combat_use": "Catch it beneath the stones"
+        "id": "equip",
+        "name": "Djinn Equip",
+        "description": "Wearing the Djinn's power as armor.",
+        "everyday_use": "Only kings and generals know how.",
+        "combat_use": "Flight, huge elemental power.",
+        "visual": "Body changes into a Djinn-like form.",
+        "color": "blue",
+        "counters": []
       },
       {
-        "id": "light_magic",
-        "name": "Light magic",
-        "description": "Bend illumination",
-        "everyday_use": "I guide the evening ferry.",
-        "visual": "Gold rays",
+        "id": "magician",
+        "name": "Magician magic",
+        "description": "Magic from studying magoi types.",
+        "everyday_use": "A magician heats bath water with a small spell.",
+        "combat_use": "Elemental spells, barriers.",
+        "visual": "Staff glowing, elemental blast.",
+        "color": "cyan",
+        "counters": [
+          "household"
+        ]
+      },
+      {
+        "id": "household",
+        "name": "Household Vessel",
+        "description": "Weapons of trusted followers sharing the king's Djinn.",
+        "everyday_use": "A guard's spear stays sharp without whetstones.",
+        "combat_use": "Bonus power from the king.",
+        "visual": "A faint glow on the weapon.",
         "color": "white",
-        "combat_use": "Look for the shadow"
+        "counters": []
       },
       {
-        "id": "wind_magic",
-        "name": "Wind magic",
-        "description": "Move air",
-        "everyday_use": "I fill a sail.",
-        "visual": "White spiral",
+        "id": "borg",
+        "name": "Borg",
+        "description": "A magician's automatic shield.",
+        "everyday_use": "A student's borg stops a ball in the face.",
+        "combat_use": "Blocks attacks until broken.",
+        "visual": "Transparent sphere.",
         "color": "pink",
-        "combat_use": "Open a channel"
+        "counters": []
+      },
+      {
+        "id": "black_rukh",
+        "name": "Fallen magic",
+        "description": "Power from twisted black rukh.",
+        "everyday_use": "Rare, feared.",
+        "combat_use": "Dark power and corruption.",
+        "visual": "Black birds swirling.",
+        "color": "black",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "apprentice",
-        "label": "Apprentice",
-        "order": 0,
-        "meaning": "learning"
+        "id": "citizen",
+        "label": "Citizen",
+        "meaning": "Normal person with ordinary rukh.",
+        "order": 0
       },
       {
         "id": "magician",
         "label": "Magician",
-        "order": 1,
-        "meaning": "practitioner"
+        "meaning": "Trained magic user.",
+        "order": 1
       },
       {
-        "id": "teacher",
-        "label": "Teacher",
-        "order": 2,
-        "meaning": "school mentor"
+        "id": "household",
+        "label": "Household member",
+        "meaning": "Follower sharing a king's power.",
+        "order": 2
+      },
+      {
+        "id": "king_candidate",
+        "label": "King candidate",
+        "meaning": "Dungeon conqueror with a Metal Vessel.",
+        "order": 3
+      },
+      {
+        "id": "magi",
+        "label": "Magi",
+        "meaning": "Rare magician chosen by rukh to pick kings.",
+        "order": 4
       }
     ],
     "costs_limits": [
-      "Ordinary magoi reserves are finite",
-      "Magi have exceptional access to surrounding Rukh",
-      "A Dungeon contains a Djinn",
-      "A Metal Vessel requires a Djinn bond"
+      "Magoi runs out; overusing it can kill.",
+      "Djinn Equip uses huge magoi.",
+      "A Djinn only answers its chosen master.",
+      "Black rukh corrupts its user."
     ],
     "combat_logic": [
-      "Shade the market",
-      "Catch it beneath the stones",
-      "Look for the shadow",
-      "Open a channel"
+      "Elements counter each other.",
+      "King candidates fight with Djinn; magicians support from range.",
+      "Borgs must be broken before a magician can be hit.",
+      "Fate, choice and the flow of rukh matter."
     ],
-    "naming_pattern": "<Element> Magic: <image>",
+    "naming_pattern": "<Djinn name> + magic (e.g. an OC's Djinn 'Talmira, Sand Weaver')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Rukh connects living things to the world.",
+        "id": "dungeons",
+        "text": "Dungeons appear as giant towers; a Djinn waits at the bottom for a worthy king.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Magicians train to guide Rukh.",
+        "id": "vessel",
+        "text": "Clearing a dungeon earns a Metal Vessel holding the Djinn.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Ordinary magoi reserves are finite.",
+        "id": "rukh",
+        "text": "Every living being has rukh; it flows back into the world at death.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Magi have exceptional access to surrounding Rukh.",
+        "id": "magoi",
+        "text": "Magoi is the energy people make from rukh; it powers all magic.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "A Dungeon contains a Djinn.",
+        "id": "magi",
+        "text": "Magi are rare magicians who lead people to dungeons and choose kings.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "A Metal Vessel requires a Djinn bond.",
+        "id": "household",
+        "text": "A king can share Djinn power with trusted followers through Household Vessels.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Household power derives from a related vessel.",
+        "id": "black",
+        "text": "People who curse their fate can fall, turning their rukh black.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "Not every magician is a Magi.",
+        "id": "borg",
+        "text": "Magicians automatically make a shield called a borg.",
         "kind": "hard"
+      },
+      {
+        "id": "slavery",
+        "text": "Slavery exists in some kingdoms; heroes oppose it.",
+        "kind": "hard"
+      },
+      {
+        "id": "fate",
+        "text": "Choosing your own path against fate is central.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
+        "id": "rukh",
+        "term": "rukh",
+        "meaning": "Bird-like life particles.",
+        "usage": "The rukh are restless today.",
+        "canon_proper_noun": true
+      },
+      {
         "id": "magoi",
         "term": "magoi",
-        "meaning": "personal magical energy",
-        "usage": "My friend explains magoi.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "rukh",
-        "term": "Rukh",
-        "meaning": "guiding flow",
-        "usage": "My friend explains Rukh.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "magician",
-        "term": "magician",
-        "meaning": "trained user",
-        "usage": "That’s what they call magician.",
-        "canon_proper_noun": false
+        "meaning": "Magic power.",
+        "usage": "I'm out of magoi.",
+        "canon_proper_noun": true
       },
       {
         "id": "djinn",
         "term": "Djinn",
-        "meaning": "Dungeon spirit",
-        "usage": "We call it Djinn.",
+        "meaning": "Powerful spirit in a dungeon.",
+        "usage": "A Djinn chose me.",
         "canon_proper_noun": false
       },
       {
         "id": "dungeon",
-        "term": "Dungeon",
-        "meaning": "magical trial",
-        "usage": "That’s what they call Dungeon.",
+        "term": "dungeon",
+        "meaning": "A tower holding a Djinn.",
+        "usage": "A new dungeon appeared overnight.",
         "canon_proper_noun": false
       },
       {
         "id": "metal_vessel",
         "term": "Metal Vessel",
-        "meaning": "Djinn home",
-        "usage": "That’s what they call Metal Vessel.",
+        "meaning": "Object holding a Djinn.",
+        "usage": "My Metal Vessel is this old knife.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "king_candidate",
+        "term": "King Candidate",
+        "meaning": "A dungeon conqueror.",
+        "usage": "He's a King Candidate now.",
         "canon_proper_noun": false
       },
       {
-        "id": "household_vessel",
-        "term": "Household Vessel",
-        "meaning": "linked item",
-        "usage": "My friend explains Household Vessel.",
-        "canon_proper_noun": false
+        "id": "magi",
+        "term": "Magi",
+        "meaning": "A king-chooser magician.",
+        "usage": "She's a Magi.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "djinn_equip",
+        "term": "Djinn Equip",
+        "meaning": "Wearing a Djinn's power.",
+        "usage": "He went into Djinn Equip.",
+        "canon_proper_noun": true
       },
       {
         "id": "borg",
-        "term": "Borg",
-        "meaning": "magical defense",
-        "usage": "That’s what they call Borg.",
+        "term": "borg",
+        "meaning": "Automatic magic shield.",
+        "usage": "My borg cracked.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "household",
+        "term": "Household Vessel",
+        "meaning": "Shared power for followers.",
+        "usage": "I carry a Household Vessel.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "fall",
+        "term": "fall into depravity",
+        "meaning": "Rukh turning black.",
+        "usage": "He fell into depravity.",
         "canon_proper_noun": false
       },
       {
-        "id": "heat_magic",
-        "term": "Heat magic",
-        "meaning": "Influence heat",
-        "usage": "I warm bread at the docks.",
+        "id": "magician",
+        "term": "magician",
+        "meaning": "Magic user.",
+        "usage": "Magicians don't fight up close.",
         "canon_proper_noun": false
       },
       {
-        "id": "water_magic",
-        "term": "Water magic",
-        "meaning": "Direct water",
-        "usage": "My cousin lifts water from a cistern.",
+        "id": "staff",
+        "term": "staff",
+        "meaning": "Magician's tool.",
+        "usage": "Hold your staff tighter.",
         "canon_proper_noun": false
       },
       {
-        "id": "light_magic",
-        "term": "Light magic",
-        "meaning": "Bend illumination",
-        "usage": "I guide the evening ferry.",
+        "id": "bazaar",
+        "term": "bazaar",
+        "meaning": "Market street.",
+        "usage": "Meet me at the bazaar.",
         "canon_proper_noun": false
       },
       {
-        "id": "wind_magic",
-        "term": "Wind magic",
-        "meaning": "Move air",
-        "usage": "I fill a sail.",
+        "id": "fanalis",
+        "term": "Fanalis",
+        "meaning": "A red-haired warrior people with great strength.",
+        "usage": "She's Fanalis, she can kick through walls.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "dungeon_capture",
+        "term": "dungeon capture",
+        "meaning": "Clearing a dungeon.",
+        "usage": "Nobody's survived that dungeon capture.",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Ornamental swirls",
-    "shading": "lapis shadow planes with linen trim",
-    "lighting": "Sun reflected in sand",
-    "atmosphere": "Luminous voyage",
+    "linework": "Clean lines, flowing robes, jewelry.",
+    "shading": "Warm desert tones with bright magic glows.",
+    "lighting": "Hot desert sun; golden glow in dungeons.",
+    "atmosphere": "Arabian Nights-inspired desert cities, bazaars, palaces and tall dungeon towers.",
     "palette": [
-      "lapis",
-      "amber",
-      "rose",
-      "linen"
+      "desert sand",
+      "palace gold",
+      "sky turquoise",
+      "robe red",
+      "rukh white"
     ],
     "composition": [
-      "wide view at Harbor Bakery",
-      "overhead view at Lamp School",
-      "shoulder view at Court Store",
-      "two view at Wind Pier"
+      "tall dungeon tower in the desert",
+      "magician with a staff and swirling rukh",
+      "king in Djinn Equip floating over a city"
     ],
     "vfx_language": [
-      "Red ribbons",
-      "Blue loops",
-      "Gold rays",
-      "White spiral"
+      "white rukh birds",
+      "Djinn star symbols",
+      "elemental blasts",
+      "borg spheres"
     ],
     "signature_shapes": [
-      "tiled oven",
-      "carved chest",
-      "water arch"
+      "eight-pointed star seals",
+      "onion-domed palaces",
+      "floating carpets"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Magoi and Rukh status",
+    "mark_meaning": "Rukh birds swirl around magic users; white for light, black for fallen.",
     "hero_power_colors": [
-      "orange",
-      "violet",
+      "gold",
+      "blue",
+      "cyan",
       "white",
       "pink"
     ],
-    "crowd_color": "gold",
-    "threat_color": "blue",
-    "cast_style": "orb",
-    "power_style": "flare",
-    "camera_bias": [
-      "wide",
-      "overhead",
-      "shoulder",
-      "two"
-    ],
-    "floors": [
-      "stone",
-      "tile",
-      "sand",
-      "street"
-    ],
-    "walls": [
-      "white",
-      "teal",
-      "brown"
+    "crowd_color": "yellow",
+    "threat_color": "black",
+    "moods": [
+      "warm",
+      "cool",
+      "gloomy"
     ],
     "backdrops": [
-      "harbor",
-      "hills",
-      "walls",
-      "sea",
+      "desert",
+      "plaza",
       "houses",
-      "desert"
+      "harbor",
+      "ruins"
     ],
-    "moods": [
-      "gloomy",
-      "neon",
-      "warm",
-      "cool"
+    "floors": [
+      "sand",
+      "stone",
+      "tile",
+      "dirt"
+    ],
+    "walls": [
+      "cream",
+      "gold",
+      "orange",
+      "red"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "wide",
+      "low",
+      "two"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "lapis folded apron",
-      "amber light shawl",
-      "rose trimmed robe",
-      "linen layered sash"
+      "small boy with a long braid and a flute",
+      "teen with a dagger and a turban",
+      "tall king in jewelry"
     ],
     "wardrobe": [
       {
-        "id": "baker",
-        "who": "baker",
-        "description": "lapis folded apron",
+        "id": "traveler",
+        "who": "Travelers",
+        "description": "Light robes, sashes, sandals.",
         "renderer_outfit": "scarf",
-        "target_outfit": ""
+        "target_outfit": "robe_cape"
       },
       {
-        "id": "guide",
-        "who": "guide",
-        "description": "amber light shawl",
-        "renderer_outfit": "hoodie",
-        "target_outfit": ""
-      },
-      {
-        "id": "student",
-        "who": "student",
-        "description": "rose trimmed robe",
-        "renderer_outfit": "hoodie",
-        "target_outfit": ""
+        "id": "royal",
+        "who": "Royals",
+        "description": "Rich robes and jewelry.",
+        "renderer_outfit": "satchel",
+        "target_outfit": "noble_coat"
       },
       {
         "id": "merchant",
-        "who": "merchant",
-        "description": "linen layered sash",
+        "who": "Merchants",
+        "description": "Vests, turbans, pants.",
         "renderer_outfit": "striped",
         "target_outfit": ""
+      },
+      {
+        "id": "soldier",
+        "who": "Soldiers",
+        "description": "Light armor with capes.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
       }
     ],
     "hair_face": [
-      "Wide cheeks and a blunt fringe",
-      "Scattered freckles",
-      "Rounded nose and dark lips"
+      "long braids",
+      "red hair for warrior people",
+      "jewelry on kings"
     ],
     "gear": [
       {
-        "id": "loaf",
-        "name": "loaf",
-        "looks_like": "lapis loaf with a amber edge",
-        "sculpt_hint": "Shape the loaf silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "flute",
+        "name": "flute",
+        "looks_like": "a short metal flute",
+        "sculpt_hint": "thin cylinder with small holes"
       },
       {
-        "id": "lens",
-        "name": "lens",
-        "looks_like": "amber lens with a rose edge",
-        "sculpt_hint": "Shape the lens silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "staff",
+        "name": "magician staff",
+        "looks_like": "a wooden staff with a gem",
+        "sculpt_hint": "long cylinder with a sphere on top"
       },
       {
-        "id": "jar",
-        "name": "jar",
-        "looks_like": "rose jar with a linen edge",
-        "sculpt_hint": "Shape the jar silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "ring",
+        "name": "vessel ring",
+        "looks_like": "a ring with an eight-point star",
+        "sculpt_hint": "small torus with a flat star plate"
       }
     ],
+    "species_traits": [
+      "humans",
+      "Fanalis warrior people",
+      "Djinn",
+      "dark beings"
+    ],
+    "faction_marks": [
+      "kingdom crests",
+      "eight-point star seals"
+    ],
     "oc_rules": [
-      "Keep the baker distinct from Aladdin",
-      "Give the guide a unique profile",
-      "Borrow the rose from Court Store for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No blue-braided boy Magi with a flute holding a giant Djinn.",
+      "No golden-haired prince with a dagger Metal Vessel.",
+      "No purple-haired king with seven Djinn.",
+      "OC Djinn names are invented."
     ]
   },
   "world": {
     "regions": [
-      "Sindria",
-      "Balbadd",
-      "Magnostadt"
+      "desert city",
+      "seaside kingdom",
+      "magic academy city",
+      "palace empire",
+      "dark continent"
     ],
     "institutions": [
-      "Magnostadt Academy",
-      "Sindrian court",
-      "Merchant guilds"
+      "kingdoms",
+      "the magic academy",
+      "trading company",
+      "the merchant alliance"
     ],
     "factions": [
-      "baker",
-      "guide",
-      "student",
-      "merchant"
+      "kings",
+      "magicians",
+      "merchants",
+      "slave traders",
+      "dark organization"
     ],
     "hierarchy": [
-      "Apprentice",
-      "Magician",
-      "Teacher"
+      "Magi",
+      "kings",
+      "household members",
+      "magicians",
+      "citizens",
+      "slaves"
     ],
     "everyday_life": [
-      "I warm bread at the docks.",
-      "My cousin lifts water from a cistern.",
-      "I guide the evening ferry.",
-      "I fill a sail.",
-      "A baker returns the loaf to Harbor Bakery.",
-      "A guide returns the lens to Lamp School.",
-      "A student returns the jar to Court Store."
+      "A merchant's ring lets him light his tent without matches.",
+      "A magician heats bath water with a small spell.",
+      "Kids race floating carpets in the bazaar.",
+      "A new dungeon appears overnight and the whole city stares.",
+      "A guard's spear stays sharp without whetstones.",
+      "A student's borg stops a ball in the face.",
+      "Bards sing about kings who cleared dungeons."
     ],
     "environments": [
       {
-        "id": "harbor_bakery",
-        "name": "Harbor Bakery",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "white",
-        "backdrop": "harbor",
-        "mood": "gloomy",
-        "visual_brief": "Loaf beside the tiled oven, lapis against amber",
-        "architecture": "arched ramp",
-        "lighting": "Sun reflected in sand across the tiled oven",
-        "key_objects": [
-          "loaf",
-          "tiled oven"
-        ],
-        "landmark_hint": "Nest tiled oven against the arched ramp"
-      },
-      {
-        "id": "lamp_school",
-        "name": "Lamp School",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "teal",
-        "backdrop": "hills",
-        "mood": "neon",
-        "visual_brief": "Lens beside the orb stand, amber against rose",
-        "architecture": "tilted aisles",
-        "lighting": "Sun reflected in sand across the orb stand",
-        "key_objects": [
-          "lens",
-          "orb stand"
-        ],
-        "landmark_hint": "Cluster orb stand against the tilted aisles"
-      },
-      {
-        "id": "court_store",
-        "name": "Court Store",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "white",
-        "backdrop": "walls",
-        "mood": "gloomy",
-        "visual_brief": "Jar beside the carved chest, rose against linen",
-        "architecture": "shallow entry",
-        "lighting": "Sun reflected in sand across the carved chest",
-        "key_objects": [
-          "jar",
-          "carved chest"
-        ],
-        "landmark_hint": "Offset carved chest against the shallow entry"
-      },
-      {
-        "id": "wind_pier",
-        "name": "Wind Pier",
+        "id": "bazaar",
+        "name": "Desert Bazaar",
         "kind": "exterior",
         "floor": "sand",
-        "walls": "brown",
-        "backdrop": "sea",
+        "walls": "cream",
+        "backdrop": "desert",
         "mood": "warm",
-        "visual_brief": "Sail beside the mooring tower, linen against lapis",
-        "architecture": "stepped canopy",
-        "lighting": "Sun reflected in sand across the mooring tower",
+        "visual_brief": "Crowded market with awnings",
+        "architecture": "Clay buildings",
+        "lighting": "Hot sun",
         "key_objects": [
-          "sail",
-          "mooring tower"
+          "stall",
+          "rug",
+          "pot"
         ],
-        "landmark_hint": "Stack mooring tower against the stepped canopy"
+        "landmark_hint": "a big striped awning"
       },
       {
-        "id": "cistern_lane",
-        "name": "Cistern Lane",
-        "kind": "exterior",
-        "floor": "street",
-        "walls": "brown",
-        "backdrop": "houses",
+        "id": "dungeon",
+        "name": "Dungeon Hall",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gold",
+        "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Cup beside the water arch, lapis against amber",
-        "architecture": "sloping approach",
-        "lighting": "Sun reflected in sand across the water arch",
+        "visual_brief": "Glowing golden hall deep in a tower",
+        "architecture": "Giant columns",
+        "lighting": "Gold glow",
         "key_objects": [
-          "cup",
-          "water arch"
+          "pillar",
+          "treasure",
+          "door"
         ],
-        "landmark_hint": "Nest water arch against the sloping approach"
+        "landmark_hint": "a giant star door"
       },
       {
-        "id": "dune_market",
-        "name": "Dune Market",
+        "id": "palace",
+        "name": "Palace Courtyard",
+        "kind": "exterior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "plaza",
+        "mood": "warm",
+        "visual_brief": "Courtyard with fountains and domes",
+        "architecture": "Onion domes",
+        "lighting": "Sunset",
+        "key_objects": [
+          "fountain",
+          "pillar",
+          "garden"
+        ],
+        "landmark_hint": "a golden dome"
+      },
+      {
+        "id": "harbor",
+        "name": "Island Kingdom Harbor",
         "kind": "exterior",
         "floor": "stone",
-        "walls": "teal",
-        "backdrop": "desert",
-        "mood": "gloomy",
-        "visual_brief": "Cloth beside the striped canopy, amber against rose",
-        "architecture": "split stairs",
-        "lighting": "Sun reflected in sand across the striped canopy",
+        "walls": "cream",
+        "backdrop": "harbor",
+        "mood": "warm",
+        "visual_brief": "Busy port with ships",
+        "architecture": "White houses",
+        "lighting": "Bright sea light",
         "key_objects": [
-          "cloth",
-          "striped canopy"
+          "ship",
+          "crate",
+          "dock"
         ],
-        "landmark_hint": "Frame striped canopy against the split stairs"
+        "landmark_hint": "a tall lighthouse"
+      },
+      {
+        "id": "academy",
+        "name": "Magic Academy",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Classroom full of floating books",
+        "architecture": "Arches",
+        "lighting": "Magic light",
+        "key_objects": [
+          "desk",
+          "book",
+          "orb"
+        ],
+        "landmark_hint": "a floating globe"
+      },
+      {
+        "id": "desert",
+        "name": "Open Desert",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "orange",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Dunes with a dungeon tower",
+        "architecture": "Tower",
+        "lighting": "Hot",
+        "key_objects": [
+          "dune",
+          "tower",
+          "camel"
+        ],
+        "landmark_hint": "a giant dungeon tower"
+      },
+      {
+        "id": "slums",
+        "name": "City Slums",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "houses",
+        "mood": "gloomy",
+        "visual_brief": "Poor district",
+        "architecture": "Cramped houses",
+        "lighting": "Dusk",
+        "key_objects": [
+          "crate",
+          "laundry",
+          "well"
+        ],
+        "landmark_hint": "an old well"
       }
     ]
   },
   "tone": {
-    "vibe": "Luminous voyage",
-    "stakes": "Bring a ship home",
-    "humor": "A gull steals bread",
-    "pacing": "Quick first tests and a long decision",
+    "vibe": "Adventure fantasy about kings, choice and kindness.",
+    "stakes": "A city, freedom, the path of fate.",
+    "humor": "Food, boyish crushes (keep PG), friendship.",
+    "pacing": "Adventure, dungeon puzzle, Djinn reveal, choice.",
     "themes": [
-      "Bring a ship home",
-      "Luminous voyage",
-      "Trust between baker and guide"
+      "choosing your path",
+      "kindness vs power",
+      "what makes a good king",
+      "freedom"
     ]
   },
   "story_shapes": [
     {
+      "id": "exam_trial",
+      "fit": "A dungeon capture that tests character, not strength.",
+      "world_hook": "In this town, a tower appears in the desert, and whoever reaches the top becomes king."
+    },
+    {
       "id": "underdog_reveal",
-      "fit": "thirst spirit tests whether the baker can shade the market",
-      "world_hook": "In our port, light magic tells ships which way is home."
+      "fit": "A servant clears a dungeon.",
+      "world_hook": "In this town, only nobles are allowed into the towers."
     },
     {
       "id": "mentor_debt",
-      "fit": "porous floor tests whether the guide can catch it beneath the stones",
-      "world_hook": "My cousin lifts water from a cistern."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "mirror maze tests whether the student can look for the shadow",
-      "world_hook": "I guide the evening ferry."
+      "fit": "A magician teaching a kid.",
+      "world_hook": "In this town, the little birds follow you if you're kind."
     },
     {
       "id": "protector_secret",
-      "fit": "breathless bay tests whether the merchant can open a channel",
-      "world_hook": "I fill a sail."
+      "fit": "A merchant secretly freeing slaves.",
+      "world_hook": "In this town, the market sells everything, even people."
     }
   ],
   "threats": [
     {
-      "id": "thirst_spirit",
-      "kind": "thirst spirit",
-      "signature": "Heat dries everything",
-      "beats_normal_powers_by": "Heat dries everything, mist disappears",
-      "counter_hint": "Shade the market"
+      "id": "fallen",
+      "kind": "fallen magician",
+      "signature": "Uses black rukh.",
+      "beats_normal_powers_by": "Twists other people's rukh.",
+      "counter_hint": "Show them a reason to stop cursing fate."
     },
     {
-      "id": "porous_floor",
-      "kind": "porous floor",
-      "signature": "Water drains",
-      "beats_normal_powers_by": "Water drains, the street stays dry",
-      "counter_hint": "Catch it beneath the stones"
+      "id": "dungeon_trap",
+      "kind": "dungeon trial",
+      "signature": "A trap that tests honesty.",
+      "beats_normal_powers_by": "Strength won't solve it.",
+      "counter_hint": "Tell the truth."
     },
     {
-      "id": "mirror_maze",
-      "kind": "mirror maze",
-      "signature": "Each lamp gains doubles",
-      "beats_normal_powers_by": "Each lamp gains doubles, the path splits",
-      "counter_hint": "Look for the shadow"
+      "id": "tyrant",
+      "kind": "tyrant king",
+      "signature": "A king using a Djinn to rule by fear.",
+      "beats_normal_powers_by": "Huge Djinn power.",
+      "counter_hint": "His household turning on him."
     },
     {
-      "id": "breathless_bay",
-      "kind": "breathless bay",
-      "signature": "Gusts swirl back",
-      "beats_normal_powers_by": "Gusts swirl back, the boat stalls",
-      "counter_hint": "Open a channel"
+      "id": "slaver",
+      "kind": "slave trader",
+      "signature": "Chains and money.",
+      "beats_normal_powers_by": "The law is on his side.",
+      "counter_hint": "Rally the people."
+    },
+    {
+      "id": "dark_djinn",
+      "kind": "dark djinn",
+      "signature": "Black creature made from fallen rukh.",
+      "beats_normal_powers_by": "Absorbs magic.",
+      "counter_hint": "White rukh from many people together."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Ordinary magoi reserves are finite",
-      "Magi have exceptional access to surrounding Rukh",
-      "A Dungeon contains a Djinn",
-      "A Metal Vessel requires a Djinn bond",
-      "Household power derives from a related vessel",
-      "Not every magician is a Magi"
+      "Dungeons choose; you can't buy a Djinn.",
+      "Magoi runs out.",
+      "Fallen rukh is a choice, not destiny.",
+      "No canon characters on screen or named.",
+      "No canon Djinn names.",
+      "Do not name the anime in the narration."
     ],
     "canon_characters": [
       "Aladdin",
@@ -582,31 +707,46 @@
       "Morgiana",
       "Sinbad",
       "Judar",
-      "Judal",
       "Hakuryuu",
-      "Kougyoku",
-      "Scheherazade",
+      "Kouen",
       "Ugo",
-      "Yamraiha",
+      "Yamuraiha",
       "Sharrkan",
-      "Ja’far"
+      "Masrur",
+      "Jafar",
+      "Titus",
+      "Kougyoku",
+      "Al-Thamen",
+      "Solomon",
+      "Ithnan",
+      "Arba",
+      "Hakuei",
+      "Kassim"
     ],
     "signature_moves": [
       "Amon",
       "Baal",
+      "Zepar",
+      "Agares",
       "Belial",
-      "Zagan",
-      "Vinea",
-      "Bararaq Saiqa"
+      "Astaroth",
+      "Paimon",
+      "Focalor",
+      "Halphas",
+      "Wisdom of Solomon"
     ],
     "signature_combos": [
-      "Little magician with giant in flute",
-      "King bonded to seven Djinn"
+      "Blue-braided boy Magi with a flute holding a giant blue Djinn",
+      "Golden-haired prince with a flame dagger Djinn"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "Ugo-kun!"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid Solomon and Alma Toran reveals.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "Avoid sexualized content.",
+      "Treat slavery seriously; never joke about it."
     ]
   }
 }

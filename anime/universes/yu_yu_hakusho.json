@@ -2,15 +2,17 @@
   "id": "yu_yu_hakusho",
   "title": "Yu Yu Hakusho",
   "aliases": [
-    "YuYu Hakusho"
+    "YuYu Hakusho",
+    "Ghost Files"
   ],
   "subgenres": [
-    "shonen"
+    "shonen",
+    "supernatural"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Yu Yu Hakusho · publisher or series page",
@@ -20,563 +22,687 @@
     }
   ],
   "power_system": {
-    "name": "Spirit and demon energy",
+    "name": "Spirit energy, demon energy and the three worlds",
     "system_kind": "supernatural",
-    "source": "Humans can harness spirit energy",
-    "acquisition": "Training improves awareness",
-    "visible_signature": "Blue vapor",
+    "source": "Humans carry spirit energy; demons carry demon energy. Near-death, training or contact with spirits wakes it up.",
+    "acquisition": "Some people are born sensitive to spirits; others unlock power through brutal training under a master or after nearly dying.",
+    "awakening_age": null,
+    "visible_signature": "Blue-white spirit energy glowing at the fingertips or around the body; demons give off a heavy dark pressure.",
     "categories": [
       {
-        "id": "spirit_energy",
-        "name": "Spirit energy",
-        "description": "Human spiritual power",
-        "everyday_use": "I warm an old charm.",
-        "visual": "Blue vapor",
-        "color": "gold",
-        "combat_use": "Stop feeding the glow"
-      },
-      {
-        "id": "demon_energy",
-        "name": "Demon energy",
-        "description": "Power of demons",
-        "everyday_use": "A vendor chills our juice.",
-        "visual": "Purple sparks",
-        "color": "white",
-        "combat_use": "Read the cup prints"
-      },
-      {
-        "id": "psychic_ability",
-        "name": "Psychic ability",
-        "description": "Individual mental gift",
-        "everyday_use": "My friend hears lost keys.",
-        "visual": "Silver pulses",
+        "id": "spirit_shot",
+        "name": "Spirit energy projection",
+        "description": "Focusing spirit energy into a shot from the hand.",
+        "everyday_use": "A kid flicks a spark of spirit energy to scare off a stray dog.",
+        "combat_use": "Charged shots, limited uses per day for beginners.",
+        "visual": "Blue sphere at the fingertip, straight blast.",
         "color": "blue",
-        "combat_use": "Ask for the silent key"
+        "counters": []
       },
       {
-        "id": "spirit_awareness",
+        "id": "spirit_weapon",
+        "name": "Spirit weapon",
+        "description": "Shaping spirit energy into a blade or tool.",
+        "everyday_use": "A gardener shapes a glowing trowel when his breaks.",
+        "combat_use": "Swords that stretch and bend.",
+        "visual": "Solid glowing blade from the fist.",
+        "color": "white",
+        "counters": []
+      },
+      {
+        "id": "sense",
         "name": "Spirit awareness",
-        "description": "Sense other beings",
-        "everyday_use": "I save a seat for a ghost.",
-        "visual": "Empty indentation",
+        "description": "Seeing ghosts and feeling energy.",
+        "everyday_use": "A girl saves a bus seat for a ghost only she can see.",
+        "combat_use": "Finding hidden demons and portals.",
+        "visual": "Faint outlines of ghosts.",
+        "color": "cyan",
+        "counters": [
+          "disguise"
+        ]
+      },
+      {
+        "id": "territory",
+        "name": "Territory ability",
+        "description": "A human psychic power that sets rules inside an area.",
+        "everyday_use": "A shopkeeper's store is a territory where nobody can lie.",
+        "combat_use": "Trapping enemies inside rule-based zones.",
+        "visual": "A dome-shaped shimmer with a faint border.",
+        "color": "violet",
+        "counters": [
+          "spirit_shot"
+        ]
+      },
+      {
+        "id": "healing",
+        "name": "Spirit healing",
+        "description": "Pushing spirit energy into wounds.",
+        "everyday_use": "A nurse calms a fever with glowing hands.",
+        "combat_use": "Patching fighters between rounds.",
+        "visual": "Soft pink light over the wound.",
         "color": "pink",
-        "combat_use": "Count spaces instead"
+        "counters": []
+      },
+      {
+        "id": "disguise",
+        "name": "Demon disguise",
+        "description": "Demons hiding their energy to pass as human.",
+        "everyday_use": "A friendly demon runs a ramen stand downtown.",
+        "combat_use": "Ambushes from inside a crowd.",
+        "visual": "A human shape that flickers at the edges.",
+        "color": "green",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "observer",
-        "label": "Observer",
-        "order": 0,
-        "meaning": "first contact"
+        "id": "d_class",
+        "label": "D-class",
+        "meaning": "Weak spirit or demon level.",
+        "order": 0
       },
       {
-        "id": "apprentice",
-        "label": "Apprentice",
-        "order": 1,
-        "meaning": "guided cases"
+        "id": "c_class",
+        "label": "C-class",
+        "meaning": "Strong human or low demon.",
+        "order": 1
       },
       {
-        "id": "specialist",
-        "label": "Specialist",
-        "order": 2,
-        "meaning": "case leader"
+        "id": "b_class",
+        "label": "B-class",
+        "meaning": "Strong demon, dangerous to a whole town.",
+        "order": 2
+      },
+      {
+        "id": "a_class",
+        "label": "A-class",
+        "meaning": "Normally kept out of the human world by the barrier.",
+        "order": 3
+      },
+      {
+        "id": "s_class",
+        "label": "S-class",
+        "meaning": "Legendary demon lords.",
+        "order": 4
       }
     ],
     "costs_limits": [
-      "Most civilians miss spirits",
-      "Demons use demon energy",
-      "Spirit World supervises cases",
-      "Apparitions have motives"
+      "Beginners can only fire a few shots a day before running dry.",
+      "Overusing spirit energy can make the user pass out.",
+      "Territory powers only work inside their area.",
+      "Strong demons can't cross into the human world through the barrier."
     ],
     "combat_logic": [
-      "Stop feeding the glow",
-      "Read the cup prints",
-      "Ask for the silent key",
-      "Count spaces instead"
+      "Energy level matters, but cunning and rule tricks win fights.",
+      "Tournament fights have referees, rounds and teams of five.",
+      "Many demons have one strict weakness tied to their power.",
+      "Ghosts and spirits can't touch the living without help."
     ],
-    "naming_pattern": "Spirit <gesture>",
+    "naming_pattern": "Spirit <noun> (e.g. an OC's 'Spirit Lantern')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Humans can harness spirit energy.",
+        "id": "three_worlds",
+        "text": "There are three worlds: the Human World, the Spirit World and the Demon World.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Training improves awareness.",
+        "id": "barrier",
+        "text": "A barrier keeps the strongest demons out of the Human World.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Most civilians miss spirits.",
+        "id": "detective",
+        "text": "The Spirit World appoints a human detective to handle demon cases on Earth.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Demons use demon energy.",
+        "id": "judgment",
+        "text": "The dead are judged in the Spirit World before they move on.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "Spirit World supervises cases.",
+        "id": "ferry",
+        "text": "A ferry girl on a flying oar guides souls to the Spirit World.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "Apparitions have motives.",
+        "id": "classes",
+        "text": "Demons are ranked by class, from D up to S.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Energy output drains reserves.",
+        "id": "finite",
+        "text": "Spirit energy runs out and recovers with rest.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "A tournament has specific rules.",
+        "id": "territory_rule",
+        "text": "A territory sets one rule that everyone inside must obey, including its owner.",
         "kind": "hard"
+      },
+      {
+        "id": "tournament",
+        "text": "The demon tournament uses teams of five, and the winning team earns a wish.",
+        "kind": "hard"
+      },
+      {
+        "id": "delinquent",
+        "text": "Street toughs with good hearts are the genre's heroes.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "spirit",
-        "term": "spirit",
-        "meaning": "departed soul",
-        "usage": "I finally get what they mean by spirit.",
+        "id": "spirit_energy",
+        "term": "spirit energy",
+        "meaning": "Human spiritual power.",
+        "usage": "My spirit energy's almost gone.",
         "canon_proper_noun": false
       },
       {
-        "id": "demon",
-        "term": "demon",
-        "meaning": "otherworld being",
-        "usage": "I finally get what they mean by demon.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "apparition",
-        "term": "apparition",
-        "meaning": "spirit presence",
-        "usage": "We call it apparition.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "aura",
-        "term": "aura",
-        "meaning": "energy outline",
-        "usage": "I ask about aura.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "medium",
-        "term": "medium",
-        "meaning": "spirit contact",
-        "usage": "We call it medium.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "spirit_detective",
-        "term": "Spirit Detective",
-        "meaning": "case investigator",
-        "usage": "My friend explains Spirit Detective.",
+        "id": "demon_energy",
+        "term": "demon energy",
+        "meaning": "Power demons give off.",
+        "usage": "I can feel its demon energy.",
         "canon_proper_noun": false
       },
       {
         "id": "spirit_world",
         "term": "Spirit World",
-        "meaning": "afterlife administration",
-        "usage": "My friend explains Spirit World.",
-        "canon_proper_noun": false
+        "meaning": "The world of the dead and its office.",
+        "usage": "Spirit World sent me a case.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "demon_world",
+        "term": "Demon World",
+        "meaning": "Where demons live.",
+        "usage": "It crawled out of the Demon World.",
+        "canon_proper_noun": true
       },
       {
         "id": "human_world",
         "term": "Human World",
-        "meaning": "mortal realm",
-        "usage": "I finally get what they mean by Human World.",
+        "meaning": "Our world.",
+        "usage": "Not in the Human World, you don't.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "spirit_detective",
+        "term": "Spirit Detective",
+        "meaning": "The human who solves demon cases.",
+        "usage": "I'm the Spirit Detective now?",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "barrier",
+        "term": "barrier",
+        "meaning": "The wall keeping strong demons out.",
+        "usage": "Something got through the barrier.",
         "canon_proper_noun": false
       },
       {
-        "id": "spirit_energy",
-        "term": "Spirit energy",
-        "meaning": "Human spiritual power",
-        "usage": "I warm an old charm.",
+        "id": "territory",
+        "term": "territory",
+        "meaning": "A zone with a psychic rule.",
+        "usage": "You're in my territory now.",
         "canon_proper_noun": false
       },
       {
-        "id": "demon_energy",
-        "term": "Demon energy",
-        "meaning": "Power of demons",
-        "usage": "A vendor chills our juice.",
+        "id": "ferry_girl",
+        "term": "ferry girl",
+        "meaning": "A guide of souls.",
+        "usage": "The ferry girl waved from her oar.",
         "canon_proper_noun": false
       },
       {
-        "id": "psychic_ability",
-        "term": "Psychic ability",
-        "meaning": "Individual mental gift",
-        "usage": "My friend hears lost keys.",
+        "id": "apparition",
+        "term": "apparition",
+        "meaning": "A demon or ghost in the human world.",
+        "usage": "Another apparition at the school.",
         "canon_proper_noun": false
       },
       {
-        "id": "spirit_awareness",
-        "term": "Spirit awareness",
-        "meaning": "Sense other beings",
-        "usage": "I save a seat for a ghost.",
+        "id": "psychic",
+        "term": "psychic",
+        "meaning": "A human with spirit powers.",
+        "usage": "Half my class turned psychic.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "class",
+        "term": "class",
+        "meaning": "Demon power rank.",
+        "usage": "It's at least B-class.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "artifact",
+        "term": "cursed artifact",
+        "meaning": "A stolen Spirit World treasure.",
+        "usage": "Someone stole a cursed artifact.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spirit_beast",
+        "term": "spirit beast",
+        "meaning": "A creature that hatches from a soul egg.",
+        "usage": "My spirit beast egg is glowing.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "master",
+        "term": "master",
+        "meaning": "A spirit arts teacher.",
+        "usage": "My master nearly killed me training.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "case",
+        "term": "case",
+        "meaning": "A detective assignment.",
+        "usage": "New case: a missing mirror.",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Sharp retro brush",
-    "shading": "indigo shadow planes with rose trim",
-    "lighting": "Cloudy rim",
-    "atmosphere": "Streetwise compassion",
+    "linework": "Sharp 90s lines, slicked hair, school uniforms.",
+    "shading": "Hard cel shading, deep purple shadows in demon scenes.",
+    "lighting": "Orange sunsets over the city; eerie green in the Demon World.",
+    "atmosphere": "Modern Japanese city streets, schools and shrines next to foggy demon forests.",
     "palette": [
-      "indigo",
-      "teal",
-      "rust",
-      "rose"
+      "school-uniform green and blue",
+      "sunset orange",
+      "demon purple",
+      "spirit blue",
+      "bone white"
     ],
     "composition": [
-      "two view at Lost Office",
-      "insert view at Old Gym",
-      "shoulder view at Spirit Desk",
-      "low view at Market Gate"
+      "two delinquents back to back",
+      "finger aimed at the camera",
+      "ghost floating behind a living character"
     ],
     "vfx_language": [
-      "Blue vapor",
-      "Purple sparks",
-      "Silver pulses",
-      "Empty indentation"
+      "blue spirit shots",
+      "dark demon pressure waves",
+      "dome territory shimmer",
+      "ghost outlines"
     ],
     "signature_shapes": [
-      "peg wall",
-      "queue rail",
-      "willow seat"
+      "flying oar",
+      "school rooftop fence",
+      "stone shrine stairs"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Spirit and demon energy status",
+    "mark_meaning": "Spirit energy glows on humans; demons show a dark glow.",
     "hero_power_colors": [
-      "gold",
-      "white",
       "blue",
-      "pink"
+      "white",
+      "cyan",
+      "pink",
+      "violet"
     ],
-    "crowd_color": "cyan",
+    "crowd_color": "gold",
     "threat_color": "green",
+    "moods": [
+      "warm",
+      "gloomy",
+      "cool"
+    ],
+    "backdrops": [
+      "city",
+      "schoolyard",
+      "forest_mist",
+      "alley",
+      "houses"
+    ],
+    "floors": [
+      "street",
+      "tile",
+      "stone",
+      "dirt"
+    ],
+    "walls": [
+      "gray",
+      "green",
+      "blue",
+      "brown"
+    ],
     "cast_style": "beam",
     "power_style": "flare",
     "camera_bias": [
+      "low",
       "two",
-      "insert",
-      "shoulder",
-      "low"
-    ],
-    "floors": [
-      "stone",
-      "tile",
-      "grass",
-      "street"
-    ],
-    "walls": [
-      "white",
-      "navy",
-      "wood",
-      "gray",
-      "brown"
-    ],
-    "backdrops": [
-      "walls",
-      "schoolyard",
-      "moon",
-      "houses",
-      "hills",
-      "alley"
-    ],
-    "moods": [
-      "gloomy",
-      "warm",
-      "neon",
-      "pastel"
+      "shoulder"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "indigo long sash",
-      "teal open jacket",
-      "rust draped tunic",
-      "rose formal coat"
+      "teen in a long school jacket with hands in pockets",
+      "lanky friend with a tall pompadour",
+      "demon in a long cloak"
     ],
     "wardrobe": [
       {
-        "id": "attendant",
-        "who": "attendant",
-        "description": "indigo long sash",
+        "id": "school",
+        "who": "Students",
+        "description": "Dark school uniform, open collar or long jacket.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "demon",
+        "who": "Demons",
+        "description": "Long cloaks, wraps, bandages.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "spirit_staff",
+        "who": "Spirit World staff",
+        "description": "Kimono or office clothes.",
         "renderer_outfit": "satchel",
-        "target_outfit": ""
+        "target_outfit": "kimono"
       },
       {
-        "id": "witness",
-        "who": "witness",
-        "description": "teal open jacket",
-        "renderer_outfit": "overalls",
-        "target_outfit": ""
-      },
-      {
-        "id": "visitor",
-        "who": "visitor",
-        "description": "rust draped tunic",
+        "id": "street",
+        "who": "Townsfolk",
+        "description": "Casual 90s clothes.",
         "renderer_outfit": "hoodie",
-        "target_outfit": ""
-      },
-      {
-        "id": "inspector",
-        "who": "inspector",
-        "description": "rose formal coat",
-        "renderer_outfit": "striped",
         "target_outfit": ""
       }
     ],
     "hair_face": [
-      "Wide cheeks and a blunt fringe",
-      "Rounded nose and dark lips",
-      "Black plait with copper bands"
+      "slick or pompadour hair on delinquents",
+      "demons with horns, third eyes or pale skin",
+      "tired eyes for psychics"
     ],
     "gear": [
       {
-        "id": "key",
-        "name": "key",
-        "looks_like": "indigo key with a teal edge",
-        "sculpt_hint": "Shape the key silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "communicator",
+        "name": "compact communicator",
+        "looks_like": "a pink makeup compact with a tiny screen",
+        "sculpt_hint": "two flat discs on a hinge, small screen square"
       },
       {
-        "id": "towel",
-        "name": "towel",
-        "looks_like": "teal towel with a rust edge",
-        "sculpt_hint": "Shape the towel silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "egg",
+        "name": "spirit beast egg",
+        "looks_like": "a big speckled egg",
+        "sculpt_hint": "stretched sphere with small raised spots"
       },
       {
-        "id": "seal",
-        "name": "seal",
-        "looks_like": "rust seal with a rose edge",
-        "sculpt_hint": "Shape the seal silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "oar",
+        "name": "oar",
+        "looks_like": "a long wooden oar",
+        "sculpt_hint": "long cylinder, flat paddle box at one end"
       }
     ],
+    "species_traits": [
+      "humans",
+      "demons of many shapes",
+      "ghosts",
+      "Spirit World ogres"
+    ],
+    "faction_marks": [
+      "Spirit World badges",
+      "tournament team names"
+    ],
     "oc_rules": [
-      "Keep the attendant distinct from Yusuke",
-      "Give the witness a unique profile",
-      "Borrow the rust from Spirit Desk for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No slick-haired green-uniform detective who fires a spirit shot from his finger.",
+      "No fox demon in a human student body.",
+      "No short swordsman with a third eye under a headband.",
+      "OC detectives and psychics have invented names and powers."
     ]
   },
   "world": {
     "regions": [
-      "Human World",
-      "Demon World",
-      "Spirit World"
+      "Human World city",
+      "Spirit World offices",
+      "Demon World forests",
+      "a tournament island",
+      "old shrine hills"
     ],
     "institutions": [
-      "Spirit World offices",
-      "Local school",
-      "Tournament committee"
+      "Spirit World administration",
+      "the Spirit Detective office",
+      "schools",
+      "the demon tournament committee"
     ],
     "factions": [
-      "attendant",
-      "witness",
-      "visitor",
-      "inspector"
+      "Spirit World officials",
+      "demons",
+      "psychics",
+      "street gangs",
+      "tournament sponsors"
     ],
     "hierarchy": [
-      "Observer",
-      "Apprentice",
-      "Specialist"
+      "S-class demons",
+      "A-class demons",
+      "B-class",
+      "C-class",
+      "D-class",
+      "ordinary humans"
     ],
     "everyday_life": [
-      "I warm an old charm.",
-      "A vendor chills our juice.",
-      "My friend hears lost keys.",
-      "I save a seat for a ghost.",
-      "A attendant returns the key to Lost Office.",
-      "A witness returns the towel to Old Gym.",
-      "A visitor returns the seal to Spirit Desk."
+      "A girl saves a bus seat for a ghost only she can see.",
+      "A friendly demon runs a ramen stand downtown.",
+      "A kid flicks a spark of spirit energy to scare off a stray dog.",
+      "A nurse calms a fever with glowing hands.",
+      "A shopkeeper's store is a territory where nobody can lie.",
+      "An old monk trains kids on the shrine stairs at dawn.",
+      "A ferry girl waves from her oar over the rooftops."
     ],
     "environments": [
       {
-        "id": "lost_office",
-        "name": "Lost Office",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "white",
-        "backdrop": "walls",
-        "mood": "gloomy",
-        "visual_brief": "Key beside the peg wall, indigo against teal",
-        "architecture": "vaulted walkway",
-        "lighting": "Cloudy rim across the peg wall",
-        "key_objects": [
-          "key",
-          "peg wall"
-        ],
-        "landmark_hint": "Offset peg wall against the vaulted walkway"
-      },
-      {
-        "id": "old_gym",
-        "name": "Old Gym",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "navy",
-        "backdrop": "schoolyard",
-        "mood": "warm",
-        "visual_brief": "Towel beside the wood stands, teal against rust",
-        "architecture": "vaulted gallery",
-        "lighting": "Cloudy rim across the wood stands",
-        "key_objects": [
-          "towel",
-          "wood stands"
-        ],
-        "landmark_hint": "Frame wood stands against the vaulted gallery"
-      },
-      {
-        "id": "spirit_desk",
-        "name": "Spirit Desk",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "wood",
-        "backdrop": "moon",
-        "mood": "warm",
-        "visual_brief": "Seal beside the queue rail, rust against rose",
-        "architecture": "open-sided bays",
-        "lighting": "Cloudy rim across the queue rail",
-        "key_objects": [
-          "seal",
-          "queue rail"
-        ],
-        "landmark_hint": "Nest queue rail against the open-sided bays"
-      },
-      {
-        "id": "market_gate",
-        "name": "Market Gate",
+        "id": "rooftop",
+        "name": "School Rooftop",
         "kind": "exterior",
-        "floor": "grass",
-        "walls": "white",
-        "backdrop": "houses",
-        "mood": "neon",
-        "visual_brief": "Cup beside the drinks kiosk, rose against indigo",
-        "architecture": "shallow landing",
-        "lighting": "Cloudy rim across the drinks kiosk",
-        "key_objects": [
-          "cup",
-          "drinks kiosk"
-        ],
-        "landmark_hint": "Offset drinks kiosk against the shallow landing"
-      },
-      {
-        "id": "river_bench",
-        "name": "River Bench",
-        "kind": "exterior",
-        "floor": "street",
+        "floor": "concrete",
         "walls": "gray",
-        "backdrop": "hills",
-        "mood": "pastel",
-        "visual_brief": "Charm beside the willow seat, indigo against teal",
-        "architecture": "narrow landing",
-        "lighting": "Cloudy rim across the willow seat",
+        "backdrop": "city",
+        "mood": "warm",
+        "visual_brief": "Fenced school roof at sunset",
+        "architecture": "Chain-link fence, water tank",
+        "lighting": "Orange sunset",
         "key_objects": [
-          "charm",
-          "willow seat"
+          "fence",
+          "water_tank",
+          "door"
         ],
-        "landmark_hint": "Stack willow seat against the narrow landing"
+        "landmark_hint": "a rusty water tank"
       },
       {
-        "id": "ghost_lane",
-        "name": "Ghost Lane",
+        "id": "shrine",
+        "name": "Mountain Shrine Stairs",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "trees",
+        "mood": "cool",
+        "visual_brief": "Long stone steps through cedar trees",
+        "architecture": "Torii gates",
+        "lighting": "Dawn mist",
+        "key_objects": [
+          "stairs",
+          "torii",
+          "lantern"
+        ],
+        "landmark_hint": "a weathered torii gate"
+      },
+      {
+        "id": "office",
+        "name": "Spirit World Office",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Endless office with stacks of paperwork",
+        "architecture": "Huge desk, tall pillars",
+        "lighting": "Bright flat light",
+        "key_objects": [
+          "desk",
+          "paper_stack",
+          "stamp"
+        ],
+        "landmark_hint": "a giant judging desk"
+      },
+      {
+        "id": "demon_forest",
+        "name": "Demon Forest",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Twisted trees and glowing eyes",
+        "architecture": "Gnarled roots",
+        "lighting": "Sickly green",
+        "key_objects": [
+          "tree",
+          "rock",
+          "bones"
+        ],
+        "landmark_hint": "a split giant tree"
+      },
+      {
+        "id": "arena",
+        "name": "Tournament Arena",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Stone ring in a stadium full of demons",
+        "architecture": "Huge stands",
+        "lighting": "Harsh floodlights",
+        "key_objects": [
+          "ring_tiles",
+          "stands",
+          "referee_mic"
+        ],
+        "landmark_hint": "a cracked stone ring"
+      },
+      {
+        "id": "arcade",
+        "name": "Arcade",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Noisy arcade with fighting cabinets",
+        "architecture": "Rows of machines",
+        "lighting": "Neon screens",
+        "key_objects": [
+          "arcade_cabinet",
+          "stool",
+          "prize_box"
+        ],
+        "landmark_hint": "a blinking claw machine"
+      },
+      {
+        "id": "ramen",
+        "name": "Ramen Stand",
         "kind": "exterior",
         "floor": "street",
-        "walls": "brown",
+        "walls": "red",
         "backdrop": "alley",
-        "mood": "neon",
-        "visual_brief": "Ticket beside the station clock, teal against rust",
-        "architecture": "narrow awnings",
-        "lighting": "Cloudy rim across the station clock",
+        "mood": "warm",
+        "visual_brief": "Small night ramen stall with stools",
+        "architecture": "Cloth curtain, wooden counter",
+        "lighting": "Lantern glow",
         "key_objects": [
-          "ticket",
-          "station clock"
+          "counter",
+          "stool",
+          "pot"
         ],
-        "landmark_hint": "Nest station clock against the narrow awnings"
+        "landmark_hint": "a red paper lantern"
       }
     ]
   },
   "tone": {
-    "vibe": "Streetwise compassion",
-    "stakes": "Return a missing soul",
-    "humor": "Bureaucratic ghosts",
-    "pacing": "Two failures then a quiet answer",
+    "vibe": "Street-tough kids with big hearts dealing with ghosts and demons.",
+    "stakes": "A soul's afterlife, a friend, the barrier between worlds.",
+    "humor": "Delinquent bickering, bureaucratic afterlife jokes.",
+    "pacing": "Case setup, a twisted rule, a brutal fight, a quiet goodbye.",
     "themes": [
-      "Return a missing soul",
-      "Streetwise compassion",
-      "Trust between attendant and witness"
+      "second chances after death",
+      "loyalty between rivals",
+      "what makes someone human",
+      "honor in a fight"
     ]
   },
   "story_shapes": [
     {
-      "id": "underdog_reveal",
-      "fit": "energy sponge tests whether the attendant can stop feeding the glow",
-      "world_hook": "At our station, ghosts queue beside the living every Friday."
-    },
-    {
-      "id": "mentor_debt",
-      "fit": "ice guest tests whether the witness can read the cup prints",
-      "world_hook": "A vendor chills our juice."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "key collector tests whether the visitor can ask for the silent key",
-      "world_hook": "My friend hears lost keys."
-    },
-    {
       "id": "protector_secret",
-      "fit": "invisible crowd tests whether the inspector can count spaces instead",
-      "world_hook": "I save a seat for a ghost."
+      "fit": "A ghost has been quietly protecting someone.",
+      "world_hook": "In this town, ghosts line up at the station every night to be sent on."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "A psychic with a silly territory rule saves the day.",
+      "world_hook": "In this town, half the kids woke up with a psychic power and a rule nobody can break."
+    },
+    {
+      "id": "tournament_upset",
+      "fit": "A human team in a demon tournament.",
+      "world_hook": "In this town, every year five humans are invited to a tournament they can't refuse."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "A detective hunts a demon hiding among people.",
+      "world_hook": "In this town, one kid works for the afterlife."
     }
   ],
   "threats": [
     {
-      "id": "energy_sponge",
-      "kind": "energy sponge",
-      "signature": "Light disappears",
-      "beats_normal_powers_by": "Light disappears, the hall darkens",
-      "counter_hint": "Stop feeding the glow"
+      "id": "disguised",
+      "kind": "disguised demon",
+      "signature": "Lives as a neighbor and feeds at night.",
+      "beats_normal_powers_by": "Nobody can tell it apart from a human.",
+      "counter_hint": "Spirit awareness or a territory rule that forces the truth."
     },
     {
-      "id": "ice_guest",
-      "kind": "ice guest",
-      "signature": "Cold thickens the fog",
-      "beats_normal_powers_by": "Cold thickens the fog, no one sees",
-      "counter_hint": "Read the cup prints"
+      "id": "artifact",
+      "kind": "stolen cursed artifact",
+      "signature": "A mirror or orb that grants wishes for a price.",
+      "beats_normal_powers_by": "Its power works through rules, not force.",
+      "counter_hint": "Paying the price differently or breaking the wish rule."
     },
     {
-      "id": "key_collector",
-      "kind": "key collector",
-      "signature": "A hundred jingles answer",
-      "beats_normal_powers_by": "A hundred jingles answer, we lose the trail",
-      "counter_hint": "Ask for the silent key"
+      "id": "rule_master",
+      "kind": "territory villain",
+      "signature": "Traps people in a zone with a deadly rule.",
+      "beats_normal_powers_by": "Force is useless inside the rule.",
+      "counter_hint": "Obey the rule in a way the villain didn't expect."
     },
     {
-      "id": "invisible_crowd",
-      "kind": "invisible crowd",
-      "signature": "Everyone claims one bench",
-      "beats_normal_powers_by": "Everyone claims one bench, shapes overlap",
-      "counter_hint": "Count spaces instead"
+      "id": "rift",
+      "kind": "barrier rift",
+      "signature": "A hole letting strong demons through.",
+      "beats_normal_powers_by": "Too many demons to fight.",
+      "counter_hint": "Close the rift instead of fighting."
+    },
+    {
+      "id": "insect",
+      "kind": "possessing insects",
+      "signature": "Bugs that make townspeople attack.",
+      "beats_normal_powers_by": "Heroes won't hurt innocent people.",
+      "counter_hint": "Find the one source controlling them."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Most civilians miss spirits",
-      "Demons use demon energy",
-      "Spirit World supervises cases",
-      "Apparitions have motives",
-      "Energy output drains reserves",
-      "A tournament has specific rules"
+      "Spirit energy runs out.",
+      "Strong demons can't cross the barrier freely.",
+      "Territory rules bind their owner too.",
+      "No canon characters on screen or named.",
+      "No canon technique names.",
+      "Do not name the anime in the narration."
     ],
     "canon_characters": [
       "Yusuke",
@@ -587,11 +713,20 @@
       "Botan",
       "Koenma",
       "Genkai",
+      "Keiko",
+      "Yukina",
+      "Shizuru",
       "Toguro",
       "Sensui",
-      "Keiko Yukimura",
-      "Yukina",
-      "Raizen"
+      "Raizen",
+      "Mukuro",
+      "Yomi",
+      "Puu",
+      "Jin",
+      "Chu",
+      "Karasu",
+      "Itsuki",
+      "Shishiwakamaru"
     ],
     "signature_moves": [
       "Spirit Gun",
@@ -599,16 +734,21 @@
       "Dragon of the Darkness Flame",
       "Rose Whip",
       "Spirit Wave",
-      "Sacred Energy"
+      "Shotgun",
+      "Spirit Wave Orb"
     ],
     "signature_combos": [
-      "Delinquent revived as detective",
-      "Fox spirit in human student body"
+      "A delinquent revived as a detective who fires energy from his finger",
+      "A fox demon reborn in a human student body"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "Spirit Gun!"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid the later demon-king arcs and the detective's heritage.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No graphic gore; show glow, dust and knockback.",
+      "No mocking real religions."
     ]
   }
 }

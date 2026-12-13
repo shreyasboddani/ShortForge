@@ -5,12 +5,13 @@
     "Mob Psycho"
   ],
   "subgenres": [
-    "shonen"
+    "shonen",
+    "supernatural"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Mob Psycho 100 · publisher or series page",
@@ -20,560 +21,678 @@
     }
   ],
   "power_system": {
-    "name": "Psychic ability and spirits",
+    "name": "Psychic powers (espers) and evil spirits",
     "system_kind": "supernatural",
-    "source": "Espers possess psychic powers",
-    "acquisition": "Practice improves control",
-    "visible_signature": "Pastel wobble",
+    "source": "Some people are born espers with psychic power. Spirits of the dead and evil spirits feed on fear and grudges.",
+    "acquisition": "Mostly born; a few awaken under stress, and some groups try to force it.",
+    "awakening_age": null,
+    "visible_signature": "Objects float with a shimmering outline, the air ripples, and a strong esper's aura can tear up the street.",
     "categories": [
       {
         "id": "telekinesis",
         "name": "Telekinesis",
-        "description": "Move matter remotely",
-        "everyday_use": "I stack club chairs.",
-        "visual": "Pastel wobble",
+        "description": "Moving things with the mind.",
+        "everyday_use": "A kid floats a spoon to stir his cocoa.",
+        "combat_use": "Throwing cars, blocking blows, flight.",
+        "visual": "Shimmering outline around floating objects.",
         "color": "blue",
-        "combat_use": "Make room for one guest"
+        "counters": []
       },
       {
         "id": "barrier",
-        "name": "Barrier",
-        "description": "Project protection",
-        "everyday_use": "I keep a poster dry.",
-        "visual": "Soft lens",
-        "color": "gold",
-        "combat_use": "Tilt the cover"
+        "name": "Psychic barrier",
+        "description": "A shield of mind power.",
+        "everyday_use": "A girl keeps the rain off her bike with a tiny dome.",
+        "combat_use": "Blocking attacks and spirits.",
+        "visual": "Soft glassy bubble.",
+        "color": "cyan",
+        "counters": [
+          "telekinesis"
+        ]
       },
       {
         "id": "exorcism",
         "name": "Exorcism",
-        "description": "Deal with hostile spirits",
-        "everyday_use": "We clear a noisy cupboard.",
-        "visual": "Prism puff",
+        "description": "Dispelling evil spirits with psychic force.",
+        "everyday_use": "A shopkeeper waves off a sulking ghost from her storefront.",
+        "combat_use": "Destroying spirits in one blast.",
+        "visual": "White burst that scatters dark mist.",
+        "color": "white",
+        "counters": [
+          "possession"
+        ]
+      },
+      {
+        "id": "possession",
+        "name": "Spirit possession",
+        "description": "Spirits taking over bodies.",
+        "everyday_use": "A harmless spirit borrows a grandpa's body to dance once more.",
+        "combat_use": "Controlling people, turning crowds.",
+        "visual": "Dark mist leaking from the eyes.",
         "color": "green",
-        "combat_use": "Ask what it wants"
+        "counters": []
       },
       {
         "id": "telepathy",
-        "name": "Telepathy",
-        "description": "Mental communication",
-        "everyday_use": "I send a silent reminder.",
-        "visual": "Dotted curve",
-        "color": "yellow",
-        "combat_use": "Agree on one image"
+        "name": "Telepathy and sensing",
+        "description": "Sensing spirits and reading minds.",
+        "everyday_use": "A psychic finds lost cats by listening to their thoughts.",
+        "combat_use": "Tracking spirits, predicting moves.",
+        "visual": "Thin rings spreading outward.",
+        "color": "pink",
+        "counters": []
+      },
+      {
+        "id": "special",
+        "name": "Special esper ability",
+        "description": "Rare abilities like curses, plant control or teleporting.",
+        "everyday_use": "A gardener makes her tomatoes ripen overnight.",
+        "combat_use": "Unusual tricks nobody expects.",
+        "visual": "Unique per person.",
+        "color": "violet",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "rookie",
-        "label": "Rookie",
-        "order": 0,
-        "meaning": "first case"
+        "id": "normal",
+        "label": "Ordinary person",
+        "meaning": "No powers.",
+        "order": 0
       },
       {
-        "id": "assistant",
-        "label": "Assistant",
-        "order": 1,
-        "meaning": "client support"
+        "id": "weak_esper",
+        "label": "Weak esper",
+        "meaning": "Spoon-bending level.",
+        "order": 1
       },
       {
-        "id": "consultant",
-        "label": "Consultant",
-        "order": 2,
-        "meaning": "handles cases"
+        "id": "strong_esper",
+        "label": "Strong esper",
+        "meaning": "Can fight and fly.",
+        "order": 2
+      },
+      {
+        "id": "top_esper",
+        "label": "Top-level esper",
+        "meaning": "Can level a city block.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Spiritual power does not confer social maturity",
-      "Spirits may attach to places",
-      "Possession changes behavior",
-      "Strong emotions can disrupt control"
+      "Psychic power drains stamina; overuse causes collapse.",
+      "Strong emotion can make power burst out of control.",
+      "Spirits can't hurt you much if you don't fear them.",
+      "Powers don't make you good at life, sports or friendship."
     ],
     "combat_logic": [
-      "Make room for one guest",
-      "Tilt the cover",
-      "Ask what it wants",
-      "Agree on one image"
+      "Raw psychic power decides most fights, so the weak must be clever.",
+      "Spirits grow stronger from fear and belief.",
+      "Holding back emotion keeps power safe; bottling it too long is dangerous.",
+      "Talking someone down can end a fight."
     ],
-    "naming_pattern": "<Everyday verb> <shape>",
+    "naming_pattern": "Plain, silly technique names said out loud (e.g. an OC's 'Super Spoon Spin')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Espers possess psychic powers.",
+        "id": "born",
+        "text": "Most espers are born with power; it can't be bought.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Practice improves control.",
+        "id": "emotion",
+        "text": "Strong emotion can make an esper's power burst far past its normal level.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Spiritual power does not confer social maturity.",
+        "id": "spirits_fear",
+        "text": "Evil spirits grow on fear, grudges and belief.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Spirits may attach to places.",
+        "id": "exorcise",
+        "text": "A strong enough esper can scatter an evil spirit completely.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "Possession changes behavior.",
+        "id": "possession",
+        "text": "Spirits can possess people but are weakened by a strong will.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "Strong emotions can disrupt control.",
+        "id": "stamina",
+        "text": "Using power burns stamina; exhausted espers faint.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Nonpsychics can solve personal conflicts.",
+        "id": "normal_life",
+        "text": "Psychic power doesn't help with school, sports or love.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "One esper’s percentage cycle is not universal.",
+        "id": "secret",
+        "text": "Most people don't believe in espers and laugh at psychics.",
         "kind": "hard"
+      },
+      {
+        "id": "orgs",
+        "text": "Some groups recruit or force espers to join them.",
+        "kind": "hard"
+      },
+      {
+        "id": "growth",
+        "text": "Being a good person matters more than power.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
         "id": "esper",
         "term": "esper",
-        "meaning": "psychic person",
-        "usage": "I ask about esper.",
+        "meaning": "A person with psychic power.",
+        "usage": "I'm an esper, but I'm bad at running.",
         "canon_proper_noun": false
       },
       {
-        "id": "spirit",
-        "term": "spirit",
-        "meaning": "ghostly being",
-        "usage": "I ask about spirit.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "psychic_power",
-        "term": "psychic power",
-        "meaning": "mental ability",
-        "usage": "My friend explains psychic power.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "possession",
-        "term": "possession",
-        "meaning": "spirit influence",
-        "usage": "We call it possession.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "aura",
-        "term": "aura",
-        "meaning": "psychic outline",
-        "usage": "That’s what they call aura.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "club",
-        "term": "club",
-        "meaning": "school activity",
-        "usage": "I ask about club.",
+        "id": "psychic",
+        "term": "psychic powers",
+        "meaning": "Mind powers.",
+        "usage": "Don't use psychic powers on people.",
         "canon_proper_noun": false
       },
       {
         "id": "evil_spirit",
         "term": "evil spirit",
-        "meaning": "hostile apparition",
-        "usage": "We call it evil spirit.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "consultation",
-        "term": "consultation",
-        "meaning": "client meeting",
-        "usage": "I ask about consultation.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "telekinesis",
-        "term": "Telekinesis",
-        "meaning": "Move matter remotely",
-        "usage": "I stack club chairs.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "barrier",
-        "term": "Barrier",
-        "meaning": "Project protection",
-        "usage": "I keep a poster dry.",
+        "meaning": "A harmful ghost.",
+        "usage": "There's an evil spirit in the tunnel.",
         "canon_proper_noun": false
       },
       {
         "id": "exorcism",
-        "term": "Exorcism",
-        "meaning": "Deal with hostile spirits",
-        "usage": "We clear a noisy cupboard.",
+        "term": "exorcism",
+        "meaning": "Getting rid of a spirit.",
+        "usage": "Exorcism costs extra.",
         "canon_proper_noun": false
       },
       {
-        "id": "telepathy",
-        "term": "Telepathy",
-        "meaning": "Mental communication",
-        "usage": "I send a silent reminder.",
+        "id": "consultation",
+        "term": "spirit consultation office",
+        "meaning": "A small business that handles ghost problems.",
+        "usage": "I work part time at a spirit consultation office.",
         "canon_proper_noun": false
+      },
+      {
+        "id": "salt",
+        "term": "salt",
+        "meaning": "Thrown to scare spirits.",
+        "usage": "He just threw salt at it.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "barrier",
+        "term": "barrier",
+        "meaning": "A psychic shield.",
+        "usage": "Put a barrier up!",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "telekinesis",
+        "term": "telekinesis",
+        "meaning": "Moving objects with your mind.",
+        "usage": "I lifted the bus with telekinesis.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "possessed",
+        "term": "possessed",
+        "meaning": "Controlled by a spirit.",
+        "usage": "My teacher's possessed.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "aura",
+        "term": "aura",
+        "meaning": "The visible power around an esper.",
+        "usage": "His aura cracked the windows.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "meter",
+        "term": "emotion meter",
+        "meaning": "How close someone is to bursting.",
+        "usage": "My meter is at ninety.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "club",
+        "term": "club",
+        "meaning": "A school club.",
+        "usage": "I joined the running club.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cult",
+        "term": "cult",
+        "meaning": "A fake religion led by a spirit.",
+        "usage": "The whole street joined the cult.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "urban_legend",
+        "term": "urban legend",
+        "meaning": "A rumor that becomes a spirit.",
+        "usage": "The urban legend turned real.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "grudge",
+        "term": "grudge",
+        "meaning": "Anger that keeps a spirit around.",
+        "usage": "It's a grudge spirit.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "seasoning_city",
+        "term": "Seasoning City",
+        "meaning": "The ordinary city where it happens.",
+        "usage": "Nothing happens in Seasoning City.",
+        "canon_proper_noun": true
       }
     ]
   },
   "visual_dna": {
-    "linework": "Loose crayon waves",
-    "shading": "mint shadow planes with lemon trim",
-    "lighting": "Flat afternoon glow",
-    "atmosphere": "Tender absurdity",
+    "linework": "Loose, wobbly, sketchy lines that explode into wild hand-painted animation in fights.",
+    "shading": "Flat colors normally; painted, psychedelic colors in power bursts.",
+    "lighting": "Gray suburban days; rainbow light in big psychic moments.",
+    "atmosphere": "Boring suburbs, schools and shopping streets that suddenly warp.",
     "palette": [
-      "mint",
-      "salmon",
-      "grey",
-      "lemon"
+      "school-uniform black",
+      "suburban gray",
+      "psychic blue",
+      "explosion rainbow",
+      "spirit green"
     ],
     "composition": [
-      "insert view at Club Room",
-      "shoulder view at Consultation Desk",
-      "follow view at Laundry Shop",
-      "overhead view at Crossing"
+      "small expressionless kid in a huge frame",
+      "objects floating in a ring",
+      "close-up of a meter rising"
     ],
     "vfx_language": [
-      "Pastel wobble",
-      "Soft lens",
-      "Prism puff",
-      "Dotted curve"
+      "shimmering outlines",
+      "rainbow aura bursts",
+      "dark mist spirits",
+      "cracking ground"
     ],
     "signature_shapes": [
-      "stacked lockers",
-      "round dryer",
-      "garden frame"
+      "bowl haircuts",
+      "telephone poles",
+      "tiny office building"
     ]
   },
   "render_map": {
-    "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Psychic ability and spirits status",
+    "mark_kind": "label",
+    "mark_meaning": "A floating emotion meter over the hero that ticks up toward 100.",
     "hero_power_colors": [
       "blue",
-      "gold",
-      "green",
-      "yellow"
-    ],
-    "crowd_color": "cyan",
-    "threat_color": "orange",
-    "cast_style": "beam",
-    "power_style": "flare",
-    "camera_bias": [
-      "insert",
-      "shoulder",
-      "follow",
-      "overhead"
-    ],
-    "floors": [
-      "tile",
-      "stone",
-      "street"
-    ],
-    "walls": [
+      "cyan",
       "white",
-      "navy",
-      "wood",
-      "gray"
+      "pink",
+      "violet"
     ],
-    "backdrops": [
-      "schoolyard",
-      "city",
-      "houses",
-      "suburban",
-      "yard"
-    ],
+    "crowd_color": "gold",
+    "threat_color": "green",
     "moods": [
       "cool",
       "pastel",
-      "gloomy",
-      "warm"
+      "neon",
+      "gloomy"
+    ],
+    "backdrops": [
+      "suburban",
+      "schoolyard",
+      "city",
+      "alley"
+    ],
+    "floors": [
+      "street",
+      "tile",
+      "concrete",
+      "wood"
+    ],
+    "walls": [
+      "gray",
+      "white",
+      "cream",
+      "blue"
+    ],
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "wide",
+      "low",
+      "insert"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "mint loose tracksuit",
-      "salmon crooked tie",
-      "grey long cardigan",
-      "lemon canvas jacket"
+      "small kid in a black school uniform",
+      "tall adult in a gray suit",
+      "muscular club guys in tank tops"
     ],
     "wardrobe": [
       {
-        "id": "pupil",
-        "who": "pupil",
-        "description": "mint loose tracksuit",
-        "renderer_outfit": "overalls",
-        "target_outfit": ""
+        "id": "school",
+        "who": "Students",
+        "description": "Black high-collar uniform.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "gakuran"
       },
       {
-        "id": "consultant",
-        "who": "consultant",
-        "description": "salmon crooked tie",
+        "id": "suit",
+        "who": "Office adults",
+        "description": "Cheap suit and tie.",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
-        "id": "neighbor",
-        "who": "neighbor",
-        "description": "grey long cardigan",
-        "renderer_outfit": "varsity",
+        "id": "athlete",
+        "who": "Club members",
+        "description": "Tank tops and shorts.",
+        "renderer_outfit": "striped",
         "target_outfit": ""
       },
       {
-        "id": "coach",
-        "who": "coach",
-        "description": "lemon canvas jacket",
-        "renderer_outfit": "hoodie",
-        "target_outfit": ""
+        "id": "cult",
+        "who": "Cult members",
+        "description": "Masks and plain robes.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
       }
     ],
     "hair_face": [
-      "Wide cheeks and a blunt fringe",
-      "Rounded nose and dark lips",
-      "Cropped temple curls"
+      "blank dot eyes",
+      "sweaty nervous faces",
+      "huge eyes when emotions spike"
     ],
     "gear": [
       {
-        "id": "chair",
-        "name": "chair",
-        "looks_like": "mint chair with a salmon edge",
-        "sculpt_hint": "Shape the chair silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "salt",
+        "name": "salt bag",
+        "looks_like": "a small cloth bag of salt",
+        "sculpt_hint": "rounded sack body, tied neck, small spill pile"
       },
       {
-        "id": "stamp",
-        "name": "stamp",
-        "looks_like": "salmon stamp with a grey edge",
-        "sculpt_hint": "Shape the stamp silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "flyer",
+        "name": "office flyer",
+        "looks_like": "a cheap flyer for a ghost office",
+        "sculpt_hint": "flat sheet with a printed box"
       },
       {
-        "id": "basket",
-        "name": "basket",
-        "looks_like": "grey basket with a lemon edge",
-        "sculpt_hint": "Shape the basket silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "spoon",
+        "name": "spoon",
+        "looks_like": "a bent metal spoon",
+        "sculpt_hint": "thin flat handle, shallow oval bowl"
       }
     ],
+    "species_traits": [
+      "humans",
+      "spirits",
+      "rare spirit animals"
+    ],
+    "faction_marks": [
+      "cult symbols",
+      "club logos"
+    ],
     "oc_rules": [
-      "Keep the pupil distinct from Mob",
-      "Give the consultant a unique profile",
-      "Borrow the grey from Laundry Shop for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No bowl-cut quiet middle schooler whose emotion meter hits 100.",
+      "No con-man boss in a gray suit who throws salt.",
+      "No green spirit blob with a red blush.",
+      "OC espers have their own powers and looks."
     ]
   },
   "world": {
     "regions": [
-      "Seasoning City",
-      "Salt Middle School district",
-      "Spice City"
+      "a plain suburb",
+      "middle school",
+      "shopping street",
+      "old tunnels",
+      "the riverside"
     ],
     "institutions": [
-      "Counseling office",
-      "School clubs",
-      "Esper groups"
+      "middle school clubs",
+      "spirit consultation offices",
+      "esper research labs",
+      "cults"
     ],
     "factions": [
-      "pupil",
-      "consultant",
-      "neighbor",
-      "coach"
+      "espers",
+      "spirits",
+      "con artists",
+      "esper groups",
+      "ordinary students"
     ],
     "hierarchy": [
-      "Rookie",
-      "Assistant",
-      "Consultant"
+      "top espers",
+      "strong espers",
+      "weak espers",
+      "ordinary people"
     ],
     "everyday_life": [
-      "I stack club chairs.",
-      "I keep a poster dry.",
-      "We clear a noisy cupboard.",
-      "I send a silent reminder.",
-      "A pupil returns the chair to Club Room.",
-      "A consultant returns the stamp to Consultation Desk.",
-      "A neighbor returns the basket to Laundry Shop."
+      "A kid floats a spoon to stir his cocoa.",
+      "A girl keeps the rain off her bike with a tiny dome.",
+      "A psychic finds lost cats by listening to them.",
+      "A sulking ghost hangs around the corner store.",
+      "Club guys run laps past the haunted tunnel.",
+      "A harmless spirit borrows a grandpa's body to dance.",
+      "A gardener ripens tomatoes overnight."
     ],
     "environments": [
       {
-        "id": "club_room",
-        "name": "Club Room",
+        "id": "office",
+        "name": "Ghost Office",
+        "kind": "interior",
+        "floor": "carpet",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Tiny second-floor office with one desk and a couch",
+        "architecture": "Small room, window sign",
+        "lighting": "Desk lamp",
+        "key_objects": [
+          "desk",
+          "couch",
+          "sign"
+        ],
+        "landmark_hint": "a crooked window sign"
+      },
+      {
+        "id": "school",
+        "name": "Middle School Hallway",
         "kind": "interior",
         "floor": "tile",
         "walls": "white",
-        "backdrop": "schoolyard",
+        "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Chair beside the stacked lockers, mint against salmon",
-        "architecture": "timber-framed loft",
-        "lighting": "Flat afternoon glow across the stacked lockers",
+        "visual_brief": "Long hallway with lockers and club posters",
+        "architecture": "Windows on one side",
+        "lighting": "Daylight",
         "key_objects": [
-          "chair",
-          "stacked lockers"
+          "locker",
+          "poster",
+          "window"
         ],
-        "landmark_hint": "Frame stacked lockers against the timber-framed loft"
+        "landmark_hint": "a club poster wall"
       },
       {
-        "id": "consultation_desk",
-        "name": "Consultation Desk",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "navy",
-        "backdrop": "city",
-        "mood": "pastel",
-        "visual_brief": "Stamp beside the folding screen, salmon against grey",
-        "architecture": "timber-framed gallery",
-        "lighting": "Flat afternoon glow across the folding screen",
-        "key_objects": [
-          "stamp",
-          "folding screen"
-        ],
-        "landmark_hint": "Stagger folding screen against the timber-framed gallery"
-      },
-      {
-        "id": "laundry_shop",
-        "name": "Laundry Shop",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "navy",
-        "backdrop": "houses",
-        "mood": "gloomy",
-        "visual_brief": "Basket beside the round dryer, grey against lemon",
-        "architecture": "sunken aisles",
-        "lighting": "Flat afternoon glow across the round dryer",
-        "key_objects": [
-          "basket",
-          "round dryer"
-        ],
-        "landmark_hint": "Stack round dryer against the sunken aisles"
-      },
-      {
-        "id": "crossing",
-        "name": "Crossing",
-        "kind": "exterior",
-        "floor": "stone",
-        "walls": "wood",
-        "backdrop": "suburban",
-        "mood": "gloomy",
-        "visual_brief": "Bag beside the bus shelter, lemon against mint",
-        "architecture": "open-sided awnings",
-        "lighting": "Flat afternoon glow across the bus shelter",
-        "key_objects": [
-          "bag",
-          "bus shelter"
-        ],
-        "landmark_hint": "Stack bus shelter against the open-sided awnings"
-      },
-      {
-        "id": "vegetable_patch",
-        "name": "Vegetable Patch",
-        "kind": "exterior",
-        "floor": "stone",
-        "walls": "wood",
-        "backdrop": "yard",
-        "mood": "warm",
-        "visual_brief": "Cabbage beside the garden frame, mint against salmon",
-        "architecture": "sloping arcade",
-        "lighting": "Flat afternoon glow across the garden frame",
-        "key_objects": [
-          "cabbage",
-          "garden frame"
-        ],
-        "landmark_hint": "Stack garden frame against the sloping arcade"
-      },
-      {
-        "id": "river_stairs",
-        "name": "River Stairs",
+        "id": "suburb",
+        "name": "Suburban Street",
         "kind": "exterior",
         "floor": "street",
         "walls": "gray",
-        "backdrop": "city",
-        "mood": "gloomy",
-        "visual_brief": "Towel beside the concrete steps, salmon against grey",
-        "architecture": "timber-framed canopy",
-        "lighting": "Flat afternoon glow across the concrete steps",
+        "backdrop": "suburban",
+        "mood": "cool",
+        "visual_brief": "Quiet street with telephone poles",
+        "architecture": "Small houses",
+        "lighting": "Overcast",
         "key_objects": [
-          "towel",
-          "concrete steps"
+          "telephone_pole",
+          "vending_machine",
+          "fence"
         ],
-        "landmark_hint": "Nest concrete steps against the timber-framed canopy"
+        "landmark_hint": "a leaning telephone pole"
+      },
+      {
+        "id": "tunnel",
+        "name": "Old Tunnel",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "hills",
+        "mood": "gloomy",
+        "visual_brief": "Dripping tunnel with a flickering light",
+        "architecture": "Arched concrete",
+        "lighting": "Flicker",
+        "key_objects": [
+          "tunnel_mouth",
+          "puddle",
+          "light"
+        ],
+        "landmark_hint": "a crumbling tunnel arch"
+      },
+      {
+        "id": "track",
+        "name": "School Track",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "green",
+        "backdrop": "schoolyard",
+        "mood": "warm",
+        "visual_brief": "Running track at sunset",
+        "architecture": "Bleachers",
+        "lighting": "Sunset",
+        "key_objects": [
+          "bleachers",
+          "hurdle",
+          "track_line"
+        ],
+        "landmark_hint": "a big school clock"
+      },
+      {
+        "id": "lab",
+        "name": "Esper Lab",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "White lab with test rooms",
+        "architecture": "Glass walls",
+        "lighting": "Harsh white",
+        "key_objects": [
+          "glass_wall",
+          "chair",
+          "console"
+        ],
+        "landmark_hint": "a cracked glass wall"
+      },
+      {
+        "id": "shrine",
+        "name": "Cult Hall",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "purple",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Hall full of masked followers",
+        "architecture": "Stage with banners",
+        "lighting": "Candles",
+        "key_objects": [
+          "stage",
+          "banner",
+          "candle"
+        ],
+        "landmark_hint": "a giant smiling banner"
       }
     ]
   },
   "tone": {
-    "vibe": "Tender absurdity",
-    "stakes": "Show up for a friend",
-    "humor": "Terrible homemade posters",
-    "pacing": "Two failures then a quiet answer",
+    "vibe": "Deadpan, kind and weird, with huge emotional explosions.",
+    "stakes": "A kid's feelings, friends, a neighborhood.",
+    "humor": "Con artists, sincere club guys, awkward teens.",
+    "pacing": "Ordinary scenes, slow pressure, then a sudden explosion.",
     "themes": [
-      "Show up for a friend",
-      "Tender absurdity",
-      "Trust between pupil and consultant"
+      "being a good person matters more than power",
+      "emotions need an outlet",
+      "everyone is special in a small way",
+      "growing up"
     ]
   },
   "story_shapes": [
     {
       "id": "underdog_reveal",
-      "fit": "chair ghost tests whether the pupil can make room for one guest",
-      "world_hook": "In our town, a ghost can ruin a perfectly normal club meeting."
+      "fit": "A shy kid's tiny power is the only one that matters.",
+      "world_hook": "In this town, a number floats over every esper's head, counting how close they are to bursting."
     },
     {
       "id": "mentor_debt",
-      "fit": "rain spirit tests whether the consultant can tilt the cover",
-      "world_hook": "I keep a poster dry."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "lonely rumor tests whether the neighbor can ask what it wants",
-      "world_hook": "We clear a noisy cupboard."
+      "fit": "A fake psychic boss who is actually a good mentor.",
+      "world_hook": "In this town, the only ghost office is run by someone with no powers at all."
     },
     {
       "id": "protector_secret",
-      "fit": "crowded thoughts tests whether the coach can agree on one image",
-      "world_hook": "I send a silent reminder."
+      "fit": "A kid secretly exorcises spirits so nobody gets scared.",
+      "world_hook": "In this town, the tunnel is haunted and nobody ever gets hurt there."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Hunting an urban-legend spirit.",
+      "world_hook": "In this town, rumors turn into real spirits."
     }
   ],
   "threats": [
     {
-      "id": "chair_ghost",
-      "kind": "chair ghost",
-      "signature": "Desks stack themselves",
-      "beats_normal_powers_by": "Desks stack themselves, furniture pins the door",
-      "counter_hint": "Make room for one guest"
+      "id": "cult",
+      "kind": "spirit-led cult",
+      "signature": "A spirit making a crowd worship it.",
+      "beats_normal_powers_by": "Attacking hurts the possessed followers.",
+      "counter_hint": "Make the crowd stop believing."
     },
     {
-      "id": "rain_spirit",
-      "kind": "rain spirit",
-      "signature": "Water pools inside",
-      "beats_normal_powers_by": "Water pools inside, the shell traps it",
-      "counter_hint": "Tilt the cover"
+      "id": "legend",
+      "kind": "urban legend spirit",
+      "signature": "Grows stronger as the rumor spreads.",
+      "beats_normal_powers_by": "Every scared person feeds it.",
+      "counter_hint": "Prove the rumor wrong in public."
     },
     {
-      "id": "lonely_rumor",
-      "kind": "lonely rumor",
-      "signature": "Attention brings it back",
-      "beats_normal_powers_by": "Attention brings it back, noise spreads",
-      "counter_hint": "Ask what it wants"
+      "id": "esper_gang",
+      "kind": "esper gang",
+      "signature": "Teens using powers to rule the school.",
+      "beats_normal_powers_by": "Many espers at once.",
+      "counter_hint": "Refuse to fight and outlast them."
     },
     {
-      "id": "crowded_thoughts",
-      "kind": "crowded thoughts",
-      "signature": "A hundred replies collide",
-      "beats_normal_powers_by": "A hundred replies collide, words blur",
-      "counter_hint": "Agree on one image"
+      "id": "grudge",
+      "kind": "grudge spirit",
+      "signature": "A spirit with unfinished business attacking a family.",
+      "beats_normal_powers_by": "Exorcising it would erase a real person's memory.",
+      "counter_hint": "Help it finish its business."
+    },
+    {
+      "id": "lab",
+      "kind": "esper experiment",
+      "signature": "A lab forcing kids to awaken.",
+      "beats_normal_powers_by": "Adults with power and money.",
+      "counter_hint": "Gentle power used at the right time."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Spiritual power does not confer social maturity",
-      "Spirits may attach to places",
-      "Possession changes behavior",
-      "Strong emotions can disrupt control",
-      "Nonpsychics can solve personal conflicts",
-      "One esper’s percentage cycle is not universal"
+      "Psychic power doesn't solve ordinary life.",
+      "Emotion bursts have consequences.",
+      "Spirits feed on fear.",
+      "No canon characters on screen or named.",
+      "No canon technique names.",
+      "Do not name the anime in the narration."
     ],
     "canon_characters": [
       "Mob",
@@ -581,32 +700,42 @@
       "Kageyama",
       "Reigen",
       "Arataka",
-      "Ritsu",
       "Dimple",
-      "Teruki",
+      "Ritsu",
+      "Teru",
       "Hanazawa",
-      "Serizawa",
-      "Toichiro",
-      "Tsubomi",
       "Tome",
-      "Mogami"
+      "Sho",
+      "Suzuki",
+      "Toichiro",
+      "Musashi",
+      "Goda",
+      "Mogami",
+      "Tsubomi",
+      "Serizawa",
+      "Shimazaki",
+      "Ekubo"
     ],
     "signature_moves": [
       "Salt Splash",
-      "Self-Defense Rush",
-      "Psychic Helmet",
-      "Divine Tree",
-      "Spirits and Such",
-      "100 Percent Courage"
+      "Special Move Salt Splash",
+      "Psycho Helmet",
+      "???%",
+      "Explosion 100%",
+      "Mogami Possession"
     ],
     "signature_combos": [
-      "Bowl cut psychic reaching one hundred",
-      "Fake psychic mentoring a gifted pupil"
+      "A bowl-cut quiet boy whose emotion meter explodes at 100",
+      "A con-man psychic boss with a powerful kid employee"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "Mob 100%"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid the final arc's explosion and its resolution.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No graphic injuries.",
+      "Keep possession scenes eerie, not disturbing."
     ]
   }
 }

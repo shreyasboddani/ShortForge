@@ -2,15 +2,16 @@
   "id": "one_punch_man",
   "title": "One-Punch Man",
   "aliases": [
-    "OPM"
+    "OPM",
+    "Wanpanman"
   ],
   "subgenres": [
     "shonen"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "One-Punch Man · publisher or series page",
@@ -20,598 +21,730 @@
     }
   ],
   "power_system": {
-    "name": "Hero Association classes",
+    "name": "Professional heroes vs monsters (Hero Association ranks)",
     "system_kind": "social",
-    "source": "Heroes register with the Association",
-    "acquisition": "Tests assign initial standing",
-    "visible_signature": "Green arrows",
+    "source": "There is no single power source: heroes get strong through training, cyborg parts, psychic gifts, martial arts or gadgets. Monsters come from people consumed by obsession, experiments or nature.",
+    "acquisition": "Pass the Hero Association exam (a physical test and a written test), get a hero name and a class, then climb by earning points for deeds.",
+    "awakening_age": null,
+    "visible_signature": "Hero costumes and a public rank; monsters are huge, strange and named by what they obsess over.",
     "categories": [
       {
-        "id": "rescue",
-        "name": "Rescue",
-        "description": "Civilian evacuation",
-        "everyday_use": "I carry groceries upstairs.",
-        "visual": "Green arrows",
-        "color": "violet",
-        "combat_use": "Follow window numbers"
-      },
-      {
-        "id": "speed",
-        "name": "Speed",
-        "description": "Rapid travel",
-        "everyday_use": "I race a delivery truck.",
-        "visual": "Streaked curbs",
-        "color": "cyan",
-        "combat_use": "Open a second path"
-      },
-      {
-        "id": "strength",
-        "name": "Strength",
-        "description": "Exceptional lifting",
-        "everyday_use": "I move our office fridge.",
-        "visual": "Buckling tiles",
+        "id": "martial",
+        "name": "Martial artist",
+        "description": "A human trained in a fighting school.",
+        "everyday_use": "An old dojo master catches a falling flowerpot without looking.",
+        "combat_use": "Fast strikes, reading an opponent's flow.",
+        "visual": "Blurring hands, flowing white trails.",
         "color": "white",
-        "combat_use": "Let it roll downhill"
+        "counters": []
       },
       {
-        "id": "engineering",
-        "name": "Engineering",
-        "description": "Hero support tech",
-        "everyday_use": "My cart counts empty seats.",
-        "visual": "Amber display",
+        "id": "esper",
+        "name": "Esper",
+        "description": "A psychic who moves things with their mind.",
+        "everyday_use": "A girl floats groceries up to her balcony.",
+        "combat_use": "Throwing debris, crushing barriers, flight.",
+        "visual": "Green outline around floating objects.",
+        "color": "green",
+        "counters": [
+          "weapon"
+        ]
+      },
+      {
+        "id": "cyborg",
+        "name": "Cyborg",
+        "description": "A hero rebuilt with machine parts.",
+        "everyday_use": "A courier's robot arm carries a fridge up six floors.",
+        "combat_use": "Rocket fists, heat blasts, armor.",
+        "visual": "Glowing seams and exhaust vents.",
         "color": "orange",
-        "combat_use": "Count passengers instead"
+        "counters": [
+          "martial"
+        ]
+      },
+      {
+        "id": "weapon",
+        "name": "Weapon specialist",
+        "description": "A hero trained with one weapon.",
+        "everyday_use": "A sword hero slices a stuck delivery box open in one move.",
+        "combat_use": "Precise cuts, long reach.",
+        "visual": "Sharp arcs of light along the swing.",
+        "color": "cyan",
+        "counters": []
+      },
+      {
+        "id": "tech",
+        "name": "Gadget hero",
+        "description": "A hero using inventions and suits.",
+        "everyday_use": "A kid inventor's drone carries his little sister's lost kite home.",
+        "combat_use": "Drones, shields, robot suits.",
+        "visual": "Blinking lights and holograms.",
+        "color": "blue",
+        "counters": [
+          "esper"
+        ]
+      },
+      {
+        "id": "grit",
+        "name": "Ordinary grit",
+        "description": "A hero with no special power at all.",
+        "everyday_use": "A bike hero stops a runaway stroller on a hill.",
+        "combat_use": "Refusing to quit, protecting people long enough.",
+        "visual": "No glow, just sweat and scrapes.",
+        "color": "pink",
+        "counters": []
       }
     ],
     "tiers": [
       {
-        "id": "class_c",
-        "label": "Class C",
-        "order": 0,
-        "meaning": "entry"
+        "id": "c_class",
+        "label": "C-Class hero",
+        "meaning": "Entry class; must do a heroic deed every week or lose the license.",
+        "order": 0
       },
       {
-        "id": "class_b",
-        "label": "Class B",
-        "order": 1,
-        "meaning": "recognized"
+        "id": "b_class",
+        "label": "B-Class hero",
+        "meaning": "Proven hero with steady deeds.",
+        "order": 1
       },
       {
-        "id": "class_a",
-        "label": "Class A",
-        "order": 2,
-        "meaning": "elite"
+        "id": "a_class",
+        "label": "A-Class hero",
+        "meaning": "Strong, famous, often has fans.",
+        "order": 2
       },
       {
-        "id": "class_s",
-        "label": "Class S",
-        "order": 3,
-        "meaning": "extraordinary"
+        "id": "s_class",
+        "label": "S-Class hero",
+        "meaning": "The handful of heroes called in for the worst disasters.",
+        "order": 3
       }
     ],
     "costs_limits": [
-      "Rank differs from disaster level",
-      "Class C has activity requirements",
-      "Credit may go to the wrong hero",
-      "Monsters have varied origins"
+      "Heroes get hurt like anyone; most are human.",
+      "Rank only goes up with points for deeds the Association records.",
+      "A C-Class hero who does nothing for a week is dropped.",
+      "Cyborg parts break and need repairs."
     ],
     "combat_logic": [
-      "Follow window numbers",
-      "Open a second path",
-      "Let it roll downhill",
-      "Count passengers instead"
+      "Each monster gets a disaster level, and the Association sends heroes to match it.",
+      "Monsters are named after what they are obsessed with, which is also their weakness.",
+      "Stronger heroes arrive late; lower heroes must hold the line.",
+      "Fame matters: heroes fight for rank as much as for people."
     ],
-    "naming_pattern": "<Unlikely object> <action>",
+    "naming_pattern": "Hero name assigned by the Association, two words (e.g. an OC's 'Brick Wall', 'Night Courier')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Heroes register with the Association.",
+        "id": "exam",
+        "text": "Becoming a hero means passing the physical and written exam; you need a passing total to get a class.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Tests assign initial standing.",
+        "id": "classes",
+        "text": "Heroes are ranked in classes C, B, A and S, with a number inside each class.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Rank differs from disaster level.",
+        "id": "weekly",
+        "text": "C-Class heroes must do one heroic deed a week or lose their license.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Class C has activity requirements.",
+        "id": "disaster_levels",
+        "text": "Monster threats are rated Wolf, Tiger, Demon, Dragon or God, from one person in danger up to all humanity.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "Credit may go to the wrong hero.",
+        "id": "names",
+        "text": "The Association gives every hero their hero name.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "Monsters have varied origins.",
+        "id": "cities",
+        "text": "Cities are named by letters, A to Z; the Association headquarters is in A-City.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Technology can support a hero.",
+        "id": "obsession",
+        "text": "Many monsters are people transformed by a single obsession.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "No shared energy system governs heroes.",
+        "id": "shelters",
+        "text": "Citizens go to shelters when the disaster alert sounds.",
         "kind": "hard"
+      },
+      {
+        "id": "points",
+        "text": "Rank goes up with points for deeds that the Association records and judges.",
+        "kind": "hard"
+      },
+      {
+        "id": "public_opinion",
+        "text": "The public praises or hates heroes based on rank and looks, not effort.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "hero",
-        "term": "hero",
-        "meaning": "public protector",
-        "usage": "I finally get what they mean by hero.",
+        "id": "association",
+        "term": "Hero Association",
+        "meaning": "The organization that licenses and ranks heroes.",
+        "usage": "The Hero Association finally called me.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "hero_name",
+        "term": "hero name",
+        "meaning": "The name the Association gives you.",
+        "usage": "They gave me the worst hero name.",
         "canon_proper_noun": false
       },
       {
-        "id": "monster",
-        "term": "monster",
-        "meaning": "abnormal threat",
-        "usage": "That’s what they call monster.",
+        "id": "class",
+        "term": "class",
+        "meaning": "Hero rank group C, B, A or S.",
+        "usage": "I'm still C-Class.",
         "canon_proper_noun": false
       },
       {
         "id": "rank",
         "term": "rank",
-        "meaning": "standing",
-        "usage": "I finally get what they mean by rank.",
+        "meaning": "Your number inside the class.",
+        "usage": "I jumped forty ranks.",
         "canon_proper_noun": false
       },
       {
         "id": "disaster_level",
         "term": "disaster level",
-        "meaning": "threat scale",
-        "usage": "I finally get what they mean by disaster level.",
+        "meaning": "How dangerous a monster is.",
+        "usage": "It's a Tiger-level threat.",
         "canon_proper_noun": false
       },
       {
         "id": "wolf",
-        "term": "Wolf",
-        "meaning": "possible danger",
-        "usage": "We call it Wolf.",
+        "term": "Wolf level",
+        "meaning": "A threat to a few people.",
+        "usage": "Just a Wolf, you've got this.",
         "canon_proper_noun": false
       },
       {
         "id": "tiger",
-        "term": "Tiger",
-        "meaning": "many lives threatened",
-        "usage": "We call it Tiger.",
+        "term": "Tiger level",
+        "meaning": "A threat to many people.",
+        "usage": "Tiger level, clear the street.",
         "canon_proper_noun": false
       },
       {
         "id": "demon",
-        "term": "Demon",
-        "meaning": "city danger",
-        "usage": "I ask about Demon.",
+        "term": "Demon level",
+        "meaning": "A threat to a whole city.",
+        "usage": "Demon level means S-Class only.",
         "canon_proper_noun": false
       },
       {
         "id": "dragon",
-        "term": "Dragon",
-        "meaning": "multiple cities endangered",
-        "usage": "My friend explains Dragon.",
+        "term": "Dragon level",
+        "meaning": "A threat to several cities.",
+        "usage": "The siren said Dragon.",
         "canon_proper_noun": false
       },
       {
-        "id": "rescue",
-        "term": "Rescue",
-        "meaning": "Civilian evacuation",
-        "usage": "I carry groceries upstairs.",
+        "id": "exam",
+        "term": "hero exam",
+        "meaning": "The physical and written test.",
+        "usage": "I failed the written part.",
         "canon_proper_noun": false
       },
       {
-        "id": "speed",
-        "term": "Speed",
-        "meaning": "Rapid travel",
-        "usage": "I race a delivery truck.",
+        "id": "shelter",
+        "term": "shelter",
+        "meaning": "Underground safe zone for citizens.",
+        "usage": "Everyone ran for the shelter.",
         "canon_proper_noun": false
       },
       {
-        "id": "strength",
-        "term": "Strength",
-        "meaning": "Exceptional lifting",
-        "usage": "I move our office fridge.",
+        "id": "esper",
+        "term": "esper",
+        "meaning": "A psychic.",
+        "usage": "She's an esper, don't argue with her.",
         "canon_proper_noun": false
       },
       {
-        "id": "engineering",
-        "term": "Engineering",
-        "meaning": "Hero support tech",
-        "usage": "My cart counts empty seats.",
+        "id": "cyborg",
+        "term": "cyborg",
+        "meaning": "Part machine.",
+        "usage": "His arm is cyborg from the elbow.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "monster",
+        "term": "monster",
+        "meaning": "Any mutated creature or villain.",
+        "usage": "Monster alert in Z-City.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "city_letter",
+        "term": "Z-City",
+        "meaning": "An outer city, often hit by monsters.",
+        "usage": "Nobody lives in Z-City's ghost town anymore.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "deed",
+        "term": "heroic deed",
+        "meaning": "A recorded good act that earns points.",
+        "usage": "I need one deed this week.",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Extreme perspective",
-    "shading": "fuchsia shadow planes with lime trim",
-    "lighting": "White fluorescent wash",
-    "atmosphere": "Dry civic satire",
+    "linework": "Simple flat faces for comedy, then sudden ultra-detailed action frames.",
+    "shading": "Flat light in daily life; heavy shadows and debris in fights.",
+    "lighting": "Gray city daylight; fiery orange skies during disasters.",
+    "atmosphere": "Lettered cities, half-empty ghost towns, giant monster damage everywhere.",
     "palette": [
-      "fuchsia",
-      "cream",
-      "steel",
-      "lime"
+      "concrete gray",
+      "hero yellow",
+      "monster green",
+      "sirens red",
+      "sky blue"
     ],
     "composition": [
-      "two view at License Hall",
-      "shoulder view at Empty Gym",
-      "wide view at Market Basement",
-      "overhead view at Trolley Stop"
+      "tiny hero in front of a giant monster",
+      "bored face then a sudden close-up",
+      "wide shot of a destroyed block"
     ],
     "vfx_language": [
-      "Green arrows",
-      "Streaked curbs",
-      "Buckling tiles",
-      "Amber display"
+      "shockwave rings",
+      "flying debris",
+      "psychic green outlines",
+      "rocket trails"
     ],
     "signature_shapes": [
-      "counter",
-      "freezer",
-      "tilted facade"
+      "Association headquarters tower",
+      "shelter doors",
+      "rank board"
     ]
   },
   "render_map": {
     "mark_kind": "label",
-    "mark_meaning": "Editorial cue for Hero Association classes status",
+    "mark_meaning": "A floating hero rank tag like C-388 over each hero.",
     "hero_power_colors": [
-      "violet",
-      "cyan",
       "white",
-      "orange"
+      "cyan",
+      "blue",
+      "green",
+      "pink"
     ],
-    "crowd_color": "green",
-    "threat_color": "pink",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "two",
-      "shoulder",
-      "wide",
-      "overhead"
-    ],
-    "floors": [
-      "tile",
-      "stone",
-      "sand",
-      "dirt"
-    ],
-    "walls": [
-      "gray",
-      "teal",
-      "wood",
-      "white"
+    "crowd_color": "gold",
+    "threat_color": "red",
+    "moods": [
+      "cool",
+      "gloomy",
+      "warm"
     ],
     "backdrops": [
       "city",
-      "walls",
       "ruins",
-      "plaza"
+      "alley",
+      "plaza",
+      "bank_street"
     ],
-    "moods": [
-      "neon",
-      "pastel",
-      "cool"
+    "floors": [
+      "street",
+      "concrete",
+      "tile"
+    ],
+    "walls": [
+      "gray",
+      "white",
+      "yellow",
+      "blue"
+    ],
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "insert"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "fuchsia puffy vest",
-      "cream numbered tabard",
-      "steel striped bib",
-      "lime short jacket"
+      "skinny hero in a homemade costume and cape",
+      "giant lumpy monster towering over buildings",
+      "sleek cyborg with exposed joints"
     ],
     "wardrobe": [
       {
-        "id": "rookie",
-        "who": "rookie",
-        "description": "fuchsia puffy vest",
-        "renderer_outfit": "striped",
-        "target_outfit": ""
+        "id": "costume",
+        "who": "Heroes",
+        "description": "Homemade suit, gloves, cape or helmet; one strong color.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "hero_suit"
       },
       {
-        "id": "clerk",
-        "who": "clerk",
-        "description": "cream numbered tabard",
+        "id": "staff",
+        "who": "Association staff",
+        "description": "Suits and ID badges.",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
-        "id": "porter",
-        "who": "porter",
-        "description": "steel striped bib",
+        "id": "citizen",
+        "who": "Citizens",
+        "description": "Hoodies, work clothes, shopping bags.",
         "renderer_outfit": "hoodie",
         "target_outfit": ""
       },
       {
-        "id": "runner",
-        "who": "runner",
-        "description": "lime short jacket",
+        "id": "martial",
+        "who": "Dojo fighters",
+        "description": "Gi and headband.",
         "renderer_outfit": "striped",
-        "target_outfit": ""
+        "target_outfit": "gi"
       }
     ],
     "hair_face": [
-      "Cropped temple curls",
-      "Rounded nose and dark lips",
-      "Square reading frames"
+      "plain faces for comedy beats",
+      "dramatic jawlines in action shots",
+      "monsters built around one exaggerated feature"
     ],
     "gear": [
       {
-        "id": "form",
-        "name": "form",
-        "looks_like": "fuchsia form with a cream edge",
-        "sculpt_hint": "Shape the form silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "license",
+        "name": "hero license",
+        "looks_like": "a plastic ID card with a photo and class letter",
+        "sculpt_hint": "thin flat card, raised photo square, letter block"
       },
       {
-        "id": "weight",
-        "name": "weight",
-        "looks_like": "cream weight with a steel edge",
-        "sculpt_hint": "Shape the weight silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "bike",
+        "name": "bicycle",
+        "looks_like": "a dented city bicycle with a basket",
+        "sculpt_hint": "two torus wheels, thin frame bars, box basket"
       },
       {
         "id": "bag",
-        "name": "bag",
-        "looks_like": "steel bag with a lime edge",
-        "sculpt_hint": "Shape the bag silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "name": "grocery bag",
+        "looks_like": "a plastic bag with leeks sticking out",
+        "sculpt_hint": "rounded bag body, two handles, three thin green sticks"
       }
     ],
+    "species_traits": [
+      "humans",
+      "mutated humans",
+      "animal monsters",
+      "alien raiders"
+    ],
+    "faction_marks": [
+      "Association logo on badges",
+      "hero rank boards"
+    ],
     "oc_rules": [
-      "Keep the rookie distinct from Saitama",
-      "Give the clerk a unique profile",
-      "Borrow the steel from Market Basement for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No bald hero in a yellow suit with a white cape and red gloves.",
+      "No blond cyborg teen with black metal arms.",
+      "No tiny green-haired esper in a black dress.",
+      "OC hero names are invented."
     ]
   },
   "world": {
     "regions": [
-      "City A",
-      "City B",
-      "City Z"
+      "A-City headquarters",
+      "Z-City ghost town",
+      "J-City harbor",
+      "the city outskirts",
+      "monster wasteland"
     ],
     "institutions": [
       "Hero Association",
-      "Municipal shelters",
-      "Registration office"
+      "city shelters",
+      "dojos",
+      "rival hero agencies",
+      "the news networks"
     ],
     "factions": [
-      "rookie",
-      "clerk",
-      "porter",
-      "runner"
+      "heroes",
+      "Association staff",
+      "monsters",
+      "rogue heroes",
+      "civilians and fans"
     ],
     "hierarchy": [
-      "Class C",
-      "Class B",
-      "Class A",
-      "Class S"
+      "S-Class",
+      "A-Class",
+      "B-Class",
+      "C-Class",
+      "civilians"
     ],
     "everyday_life": [
-      "I carry groceries upstairs.",
-      "I race a delivery truck.",
-      "I move our office fridge.",
-      "My cart counts empty seats.",
-      "A rookie returns the form to License Hall.",
-      "A clerk returns the weight to Empty Gym.",
-      "A porter returns the bag to Market Basement."
+      "Citizens queue calmly into a shelter as the siren goes off.",
+      "A bike hero stops a runaway stroller on a hill.",
+      "A girl floats her groceries up to her balcony.",
+      "Fans line up for an A-Class hero's autograph.",
+      "A C-Class hero sweeps the street for his weekly deed.",
+      "A sword hero slices a stuck delivery box open in one move.",
+      "A news ticker shows the new hero ranking every morning."
     ],
     "environments": [
       {
-        "id": "license_hall",
-        "name": "License Hall",
+        "id": "hq",
+        "name": "Association Headquarters Lobby",
         "kind": "interior",
         "floor": "tile",
-        "walls": "gray",
-        "backdrop": "city",
-        "mood": "neon",
-        "visual_brief": "Form beside the counter, fuchsia against cream",
-        "architecture": "open-sided aisles",
-        "lighting": "White fluorescent wash across the counter",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Huge clean lobby with a giant rank screen",
+        "architecture": "Glass and steel atrium",
+        "lighting": "Cold white light",
         "key_objects": [
-          "form",
-          "counter"
+          "rank_screen",
+          "reception_desk",
+          "bench"
         ],
-        "landmark_hint": "Offset counter against the open-sided aisles"
+        "landmark_hint": "a giant rank screen on a pillar"
       },
       {
-        "id": "empty_gym",
-        "name": "Empty Gym",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "teal",
-        "backdrop": "walls",
-        "mood": "neon",
-        "visual_brief": "Weight beside the bench rack, cream against steel",
-        "architecture": "stepped entry",
-        "lighting": "White fluorescent wash across the bench rack",
-        "key_objects": [
-          "weight",
-          "bench rack"
-        ],
-        "landmark_hint": "Nest bench rack against the stepped entry"
-      },
-      {
-        "id": "market_basement",
-        "name": "Market Basement",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "gray",
-        "backdrop": "walls",
-        "mood": "pastel",
-        "visual_brief": "Bag beside the freezer, steel against lime",
-        "architecture": "timber-framed entry",
-        "lighting": "White fluorescent wash across the freezer",
-        "key_objects": [
-          "bag",
-          "freezer"
-        ],
-        "landmark_hint": "Stagger freezer against the timber-framed entry"
-      },
-      {
-        "id": "trolley_stop",
-        "name": "Trolley Stop",
+        "id": "ghost_town",
+        "name": "Ghost Town Block",
         "kind": "exterior",
-        "floor": "sand",
-        "walls": "wood",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Empty apartment block with cracked roads",
+        "architecture": "Tall concrete apartments",
+        "lighting": "Flat overcast",
+        "key_objects": [
+          "crack",
+          "streetlamp",
+          "abandoned_car"
+        ],
+        "landmark_hint": "a broken apartment tower"
+      },
+      {
+        "id": "shelter",
+        "name": "Underground Shelter",
+        "kind": "interior",
+        "floor": "concrete",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Crowded bunker with benches and a TV",
+        "architecture": "Thick blast doors",
+        "lighting": "Dim ceiling lights",
+        "key_objects": [
+          "blast_door",
+          "bench",
+          "tv"
+        ],
+        "landmark_hint": "a giant round blast door"
+      },
+      {
+        "id": "street",
+        "name": "Downtown Crossing",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "blue",
         "backdrop": "city",
         "mood": "cool",
-        "visual_brief": "Ticket beside the tram sign, lime against fuchsia",
-        "architecture": "vaulted awnings",
-        "lighting": "White fluorescent wash across the tram sign",
+        "visual_brief": "Busy crossing with screens and shops",
+        "architecture": "Office towers",
+        "lighting": "Clear daylight",
         "key_objects": [
-          "ticket",
-          "tram sign"
+          "crosswalk_stripe",
+          "billboard",
+          "traffic_light"
         ],
-        "landmark_hint": "Frame tram sign against the vaulted awnings"
+        "landmark_hint": "a big news billboard"
       },
       {
-        "id": "abandoned_block",
-        "name": "Abandoned Block",
-        "kind": "exterior",
-        "floor": "stone",
-        "walls": "wood",
-        "backdrop": "ruins",
-        "mood": "neon",
-        "visual_brief": "Cart beside the tilted facade, fuchsia against cream",
-        "architecture": "arched stairs",
-        "lighting": "White fluorescent wash across the tilted facade",
+        "id": "dojo",
+        "name": "Old Dojo",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Quiet dojo with a few students",
+        "architecture": "Sliding doors, scrolls",
+        "lighting": "Warm afternoon",
         "key_objects": [
-          "cart",
-          "tilted facade"
+          "mat",
+          "scroll",
+          "weapon_rack"
         ],
-        "landmark_hint": "Nest tilted facade against the arched stairs"
+        "landmark_hint": "a hanging school scroll"
       },
       {
-        "id": "discount_strip",
-        "name": "Discount Strip",
-        "kind": "exterior",
-        "floor": "dirt",
+        "id": "exam_hall",
+        "name": "Exam Hall",
+        "kind": "interior",
+        "floor": "tile",
         "walls": "white",
-        "backdrop": "plaza",
-        "mood": "neon",
-        "visual_brief": "Coupon beside the price board, cream against steel",
-        "architecture": "sloping awnings",
-        "lighting": "White fluorescent wash across the price board",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Rows of desks and test equipment",
+        "architecture": "Gym with bleachers",
+        "lighting": "Fluorescent",
         "key_objects": [
-          "coupon",
-          "price board"
+          "desk",
+          "weight_machine",
+          "clock"
         ],
-        "landmark_hint": "Stagger price board against the sloping awnings"
+        "landmark_hint": "a punch-test machine"
+      },
+      {
+        "id": "apartment",
+        "name": "Cheap Apartment",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Tiny one-room apartment with a low table",
+        "architecture": "Small room, window to the street",
+        "lighting": "Lamp light",
+        "key_objects": [
+          "low_table",
+          "tv",
+          "futon"
+        ],
+        "landmark_hint": "a crooked wall calendar"
       }
     ]
   },
   "tone": {
-    "vibe": "Dry civic satire",
-    "stakes": "Recognition for a rescue",
-    "humor": "Unpaid overtime",
-    "pacing": "Quick first tests and a long decision",
+    "vibe": "Deadpan comedy that flips into huge serious fights.",
+    "stakes": "A street, a city, a hero's rank and pride.",
+    "humor": "Bureaucracy, bad hero names, ranking obsession.",
+    "pacing": "Slow, dry setup, then a sudden huge action beat.",
     "themes": [
-      "Recognition for a rescue",
-      "Dry civic satire",
-      "Trust between rookie and clerk"
+      "doing the right thing without credit",
+      "rank vs real heroism",
+      "ordinary people being brave",
+      "boredom of strength"
     ]
   },
   "story_shapes": [
     {
       "id": "underdog_reveal",
-      "fit": "elevator monster tests whether the rookie can follow window numbers",
-      "world_hook": "In our city, a rescue only counts if somebody reports it."
+      "fit": "The lowest-ranked hero is the one who holds the line.",
+      "world_hook": "In this town, a number floats over every hero, and mine is the lowest."
     },
     {
-      "id": "mentor_debt",
-      "fit": "traffic jam tests whether the clerk can open a second path",
-      "world_hook": "I race a delivery truck."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "rubber giant tests whether the porter can let it roll downhill",
-      "world_hook": "I move our office fridge."
+      "id": "exam_trial",
+      "fit": "Hero exam day with a twist.",
+      "world_hook": "In this town, you need a hero license to help anyone."
     },
     {
       "id": "protector_secret",
-      "fit": "copy machine beast tests whether the runner can count passengers instead",
-      "world_hook": "My cart counts empty seats."
+      "fit": "Someone has been doing deeds without credit.",
+      "world_hook": "In this town, heroes only get credit for deeds the Association sees."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Two C-Class heroes fighting over one deed.",
+      "world_hook": "In this town, C-Class heroes fight over who gets this week's deed."
     }
   ],
   "threats": [
     {
-      "id": "elevator_monster",
-      "kind": "elevator monster",
-      "signature": "Buttons swap floors",
-      "beats_normal_powers_by": "Buttons swap floors, evacuees return",
-      "counter_hint": "Follow window numbers"
+      "id": "obsession",
+      "kind": "obsession monster",
+      "signature": "A person mutated by one obsession, huge and unstoppable.",
+      "beats_normal_powers_by": "Its obsession makes it ignore pain and pressure.",
+      "counter_hint": "Give it what it wants or turn its obsession against it."
     },
     {
-      "id": "traffic_jam",
-      "kind": "traffic jam",
-      "signature": "Everyone rushes forward",
-      "beats_normal_powers_by": "Everyone rushes forward, streets clog",
-      "counter_hint": "Open a second path"
+      "id": "swarm",
+      "kind": "monster swarm",
+      "signature": "Hundreds of small creatures.",
+      "beats_normal_powers_by": "Strong heroes can't hit them all.",
+      "counter_hint": "A low hero who knows the streets and evacuates people."
     },
     {
-      "id": "rubber_giant",
-      "kind": "rubber giant",
-      "signature": "Weight rebounds",
-      "beats_normal_powers_by": "Weight rebounds, lifting fails",
-      "counter_hint": "Let it roll downhill"
+      "id": "rogue",
+      "kind": "rogue hero",
+      "signature": "A hero who wants rank and stages disasters.",
+      "beats_normal_powers_by": "Everyone trusts his rank.",
+      "counter_hint": "Proof the rank board can't hide."
     },
     {
-      "id": "copy_machine_beast",
-      "kind": "copy machine beast",
-      "signature": "Tickets multiply",
-      "beats_normal_powers_by": "Tickets multiply, the counter overflows",
-      "counter_hint": "Count passengers instead"
+      "id": "giant",
+      "kind": "Dragon-level giant",
+      "signature": "A monster as tall as a tower.",
+      "beats_normal_powers_by": "Normal attacks are too small.",
+      "counter_hint": "Find its single weak point."
+    },
+    {
+      "id": "kaiju_seed",
+      "kind": "experiment escape",
+      "signature": "A lab creature that adapts to every hit.",
+      "beats_normal_powers_by": "It learns every attack.",
+      "counter_hint": "Something it has never seen, like doing nothing."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Rank differs from disaster level",
-      "Class C has activity requirements",
-      "Credit may go to the wrong hero",
-      "Monsters have varied origins",
-      "Technology can support a hero",
-      "No shared energy system governs heroes"
+      "No hero can be one-punch invincible.",
+      "Ranks change only through recorded deeds.",
+      "Monsters follow the disaster-level scale.",
+      "No canon characters on screen or named.",
+      "No famous canon move names.",
+      "Do not name the anime in the narration."
     ],
     "canon_characters": [
       "Saitama",
       "Genos",
-      "Fubuki",
+      "King",
       "Tatsumaki",
-      "Boros",
+      "Fubuki",
+      "Bang",
+      "Silverfang",
       "Garou",
       "Mumen Rider",
       "Sonic",
-      "Bang",
-      "Blast",
-      "Sweet Mask",
       "Metal Bat",
-      "King"
+      "Atomic Samurai",
+      "Child Emperor",
+      "Puri-Puri Prisoner",
+      "Boros",
+      "Zombieman",
+      "Drive Knight",
+      "Metal Knight",
+      "Amai Mask",
+      "Flashy Flash",
+      "Psykos",
+      "Orochi",
+      "Darkshine",
+      "Tanktop Master"
     ],
     "signature_moves": [
       "Serious Punch",
       "Consecutive Normal Punches",
-      "Incineration Cannon",
       "Water Stream Rock Smashing Fist",
-      "Justice Crash",
-      "Serious Series"
+      "Incinerate Cannon",
+      "Hellish Blizzard",
+      "Machine Gun Blow"
     ],
     "signature_combos": [
-      "Bald shopper ends every fight instantly",
-      "Cyborg requests lessons from unbeatable neighbor"
+      "A bald hero who wins every fight with one punch",
+      "A blond cyborg disciple following a bald hero"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "OK.",
+      "I'm just a guy who's a hero for fun"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid Monster Association arc reveals.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No graphic gore; show debris and knockback.",
+      "No mocking real disasters."
     ]
   }
 }

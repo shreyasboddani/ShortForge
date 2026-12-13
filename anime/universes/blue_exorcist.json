@@ -5,12 +5,13 @@
     "Ao no Exorcist"
   ],
   "subgenres": [
-    "shonen"
+    "shonen",
+    "supernatural"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Blue Exorcist · publisher or series page",
@@ -20,594 +21,726 @@
     }
   ],
   "power_system": {
-    "name": "Meister disciplines",
+    "name": "Exorcism meisters vs demons of Gehenna",
     "system_kind": "supernatural",
-    "source": "Demons come from Gehenna",
-    "acquisition": "Exorcists train for Meister specialties",
-    "visible_signature": "Paper wings",
+    "source": "Demons from Gehenna possess things in Assiah, the human world. Exorcists fight them with blessed weapons, chants, summoned familiars and medicine.",
+    "acquisition": "Get a temptaint (a wound from a demon) so you can see demons, then train at an exorcist cram school and earn meister titles.",
+    "awakening_age": null,
+    "visible_signature": "Demons appear as small floating coal tars or possessed objects; exorcists carry rosaries, guns, swords and summoning papers.",
     "categories": [
+      {
+        "id": "knight",
+        "name": "Knight",
+        "description": "Exorcists who fight with blessed swords.",
+        "everyday_use": "A knight trainee trims the monastery hedge with clean sword strokes.",
+        "combat_use": "Close combat against big demons.",
+        "visual": "Silver blade with a faint holy shine.",
+        "color": "white",
+        "counters": []
+      },
+      {
+        "id": "dragoon",
+        "name": "Dragoon",
+        "description": "Exorcists who use guns with holy-water bullets.",
+        "everyday_use": "A dragoon knocks a coal tar off a lamp with one pellet.",
+        "combat_use": "Ranged fire and covering shots.",
+        "visual": "Muzzle flash with water spray.",
+        "color": "cyan",
+        "counters": []
+      },
       {
         "id": "tamer",
         "name": "Tamer",
-        "description": "Work with familiars",
-        "everyday_use": "My familiar sorts mail.",
-        "visual": "Paper wings",
-        "color": "pink",
-        "combat_use": "Signal by colour"
+        "description": "Exorcists who summon contracted familiars with magic circles drawn on paper.",
+        "everyday_use": "A girl summons a tiny green garden spirit to water her plants.",
+        "combat_use": "Familiars fight, scout and shield.",
+        "visual": "Paper circle glowing, creature popping out.",
+        "color": "green",
+        "counters": []
       },
       {
         "id": "aria",
         "name": "Aria",
-        "description": "Recite sacred words",
-        "everyday_use": "I rehearse beside the fountain.",
-        "visual": "Rings on water",
-        "color": "cyan",
-        "combat_use": "Keep one steady rhythm"
+        "description": "Exorcists who chant a demon's Fatal Verse from scripture to kill it.",
+        "everyday_use": "A student memorizes verses walking to the bus.",
+        "combat_use": "Reciting the exact verse that destroys a demon.",
+        "visual": "Glowing words around the chanter.",
+        "color": "gold",
+        "counters": [
+          "possession"
+        ]
       },
       {
         "id": "doctor",
         "name": "Doctor",
-        "description": "Care for the affected",
-        "everyday_use": "I deliver clinic towels.",
-        "visual": "Soft white folds",
-        "color": "violet",
-        "combat_use": "Track the warm bundle"
+        "description": "Exorcists who heal demon wounds and poisons with medicine.",
+        "everyday_use": "A school nurse treats a cut that won't stop itching.",
+        "combat_use": "Curing demon poison mid-fight.",
+        "visual": "Bottles, herbs and soft light.",
+        "color": "pink",
+        "counters": []
       },
       {
-        "id": "exwire",
-        "name": "Exwire",
-        "description": "Supervised field work",
-        "everyday_use": "I log possessed objects.",
-        "visual": "Ink ticks",
-        "color": "green",
-        "combat_use": "Compare chipped edges"
+        "id": "possession",
+        "name": "Demon possession",
+        "description": "Demons riding on objects, animals or people.",
+        "everyday_use": "A possessed umbrella opens by itself on a sunny day.",
+        "combat_use": "Turning objects and people into weapons.",
+        "visual": "Blue-black flames or dark mist around the host.",
+        "color": "blue",
+        "counters": []
       }
     ],
     "tiers": [
       {
         "id": "page",
-        "label": "Page",
-        "order": 0,
-        "meaning": "student"
+        "label": "Exwire (trainee)",
+        "meaning": "Cram school student.",
+        "order": 0
       },
       {
-        "id": "exwire",
-        "label": "Exwire",
-        "order": 1,
-        "meaning": "trainee"
+        "id": "lower",
+        "label": "Lower second class",
+        "meaning": "New qualified exorcist.",
+        "order": 1
       },
       {
-        "id": "exorcist",
-        "label": "Exorcist",
-        "order": 2,
-        "meaning": "qualified professional"
+        "id": "middle",
+        "label": "Middle first class",
+        "meaning": "Experienced exorcist with meister titles.",
+        "order": 2
+      },
+      {
+        "id": "upper",
+        "label": "Upper first class",
+        "meaning": "Elite, leads missions.",
+        "order": 3
+      },
+      {
+        "id": "paladin",
+        "label": "Paladin",
+        "meaning": "The single strongest exorcist of the order.",
+        "order": 4
       }
     ],
     "costs_limits": [
-      "Demons possess material vessels in Assiah",
-      "A familiar requires a pact",
-      "A demon wound can open human sight",
-      "Aria work takes time"
+      "You can't see demons until you get a temptaint.",
+      "Arias must know the exact verse; a wrong verse does nothing.",
+      "Familiars obey only if the tamer stays confident.",
+      "Demon wounds poison and need doctor care."
     ],
     "combat_logic": [
-      "Signal by colour",
-      "Keep one steady rhythm",
-      "Track the warm bundle",
-      "Compare chipped edges"
+      "Each demon has a weakness: a verse, an element or a holy item.",
+      "Teams mix meisters: one chants while the others protect.",
+      "Possessed objects lose power when the demon is removed.",
+      "Higher demons are kings with whole families of weaker demons."
     ],
-    "naming_pattern": "<Rite> of <symbol>",
+    "naming_pattern": "Meister title plus plain move (e.g. an OC's 'Tamer call: Lantern Moth')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Demons come from Gehenna.",
+        "id": "two_worlds",
+        "text": "There are two worlds: Assiah (humans) and Gehenna (demons).",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Exorcists train for Meister specialties.",
+        "id": "possession",
+        "text": "Demons can only enter Assiah by possessing something.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Demons possess material vessels in Assiah.",
+        "id": "temptaint",
+        "text": "Only people with a temptaint, a demon-inflicted wound, can see demons.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "A familiar requires a pact.",
+        "id": "meisters",
+        "text": "Exorcists qualify in one or more meister classes: Knight, Dragoon, Tamer, Aria, Doctor.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "A demon wound can open human sight.",
+        "id": "fatal_verse",
+        "text": "Every demon has a Fatal Verse that destroys it when recited.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "Aria work takes time.",
+        "id": "familiars",
+        "text": "Tamers need a summoning circle and a matching personality to call a familiar.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Students answer to the Order.",
+        "id": "holy",
+        "text": "Holy water and blessed items hurt demons.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "Exwires still need supervision.",
+        "id": "cram",
+        "text": "Trainees study at a cram school hidden inside an ordinary academy.",
         "kind": "hard"
+      },
+      {
+        "id": "keys",
+        "text": "Special keys open any door to fixed places, like the cram school.",
+        "kind": "hard"
+      },
+      {
+        "id": "blood_family",
+        "text": "Demon heritage is feared and kept secret.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "demon",
-        "term": "demon",
-        "meaning": "otherworldly being",
-        "usage": "I ask about demon.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "assiah",
-        "term": "Assiah",
-        "meaning": "material world",
-        "usage": "I ask about Assiah.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "gehenna",
-        "term": "Gehenna",
-        "meaning": "demon realm",
-        "usage": "I ask about Gehenna.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "meister",
-        "term": "Meister",
-        "meaning": "qualification",
-        "usage": "We call it Meister.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "familiar",
-        "term": "familiar",
-        "meaning": "contracted helper",
-        "usage": "We call it familiar.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "page",
-        "term": "Page",
-        "meaning": "beginner",
-        "usage": "My friend explains Page.",
-        "canon_proper_noun": false
-      },
-      {
         "id": "exorcist",
-        "term": "Exorcist",
-        "meaning": "trained specialist",
-        "usage": "My friend explains Exorcist.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "order",
-        "term": "Order",
-        "meaning": "governing body",
-        "usage": "I ask about Order.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "tamer",
-        "term": "Tamer",
-        "meaning": "Work with familiars",
-        "usage": "My familiar sorts mail.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "aria",
-        "term": "Aria",
-        "meaning": "Recite sacred words",
-        "usage": "I rehearse beside the fountain.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "doctor",
-        "term": "Doctor",
-        "meaning": "Care for the affected",
-        "usage": "I deliver clinic towels.",
+        "term": "exorcist",
+        "meaning": "Someone who fights demons.",
+        "usage": "I want to be an exorcist.",
         "canon_proper_noun": false
       },
       {
         "id": "exwire",
         "term": "Exwire",
-        "meaning": "Supervised field work",
-        "usage": "I log possessed objects.",
+        "meaning": "A trainee exorcist.",
+        "usage": "Exwires aren't allowed on that mission.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "meister",
+        "term": "Meister",
+        "meaning": "A specialty title.",
+        "usage": "I'm going for the Tamer Meister.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "temptaint",
+        "term": "temptaint",
+        "meaning": "Demon wound that lets you see demons.",
+        "usage": "You'll get your temptaint today.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "assiah",
+        "term": "Assiah",
+        "meaning": "The human world.",
+        "usage": "It crossed into Assiah.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "gehenna",
+        "term": "Gehenna",
+        "meaning": "The demon world.",
+        "usage": "Send it back to Gehenna.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "coal_tar",
+        "term": "coal tar",
+        "meaning": "Tiny weak floating demons.",
+        "usage": "The dorm is full of coal tars again.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "familiar",
+        "term": "familiar",
+        "meaning": "A summoned helper demon.",
+        "usage": "My familiar's sulking.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fatal_verse",
+        "term": "Fatal Verse",
+        "meaning": "The verse that kills a demon.",
+        "usage": "Read the Fatal Verse!",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "holy_water",
+        "term": "holy water",
+        "meaning": "Blessed water.",
+        "usage": "I'm out of holy water.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cram_school",
+        "term": "cram school",
+        "meaning": "Secret exorcist school.",
+        "usage": "See you at cram school.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "key",
+        "term": "key",
+        "meaning": "Magic key that opens any door to one place.",
+        "usage": "Use your key on any door.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "demon_king",
+        "term": "demon king",
+        "meaning": "One of the ruling demons of Gehenna.",
+        "usage": "That's the work of a demon king.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "possessed",
+        "term": "possessed",
+        "meaning": "Taken over by a demon.",
+        "usage": "The vending machine is possessed.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "order",
+        "term": "the Order",
+        "meaning": "The exorcist organization.",
+        "usage": "The Order will hear about this.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "circle",
+        "term": "summoning circle",
+        "meaning": "A drawn circle for calling familiars.",
+        "usage": "Don't smudge your summoning circle.",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Gothic arches",
-    "shading": "plum shadow planes with honey trim",
-    "lighting": "Violet shadow bounce",
-    "atmosphere": "School mystery",
+    "linework": "Clean sharp lines, priest coats, long tails hidden under coats.",
+    "shading": "Cel shading with deep blue shadows.",
+    "lighting": "Gothic school lit by warm lamps; cold blue light from demon flames.",
+    "atmosphere": "A huge gothic academy town stacked on a hill, monasteries, old shrines and forests.",
     "palette": [
-      "plum",
-      "linen",
-      "ink",
-      "honey"
+      "exorcist coat black",
+      "demon flame blue",
+      "stone gray",
+      "school red tie",
+      "holy gold"
     ],
     "composition": [
-      "wide view at Cram Room",
-      "low view at Clinic Annex",
-      "two view at Chant Chamber",
-      "follow view at Academy Stairs"
+      "student in a long coat drawing a sword",
+      "familiar rising from a paper circle",
+      "towering gothic academy town on a hill"
     ],
     "vfx_language": [
-      "Paper wings",
-      "Rings on water",
-      "Soft white folds",
-      "Ink ticks"
+      "blue flames",
+      "paper circles glowing",
+      "holy-water splashes",
+      "glowing verse letters"
     ],
     "signature_shapes": [
-      "slate board",
-      "choir steps",
-      "stone birdbath"
+      "long black coats with crosses",
+      "stacked academy spires",
+      "magic keys"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Meister disciplines status",
+    "mark_meaning": "Blue flame or holy glow around exorcists and possessed things.",
     "hero_power_colors": [
-      "pink",
+      "white",
       "cyan",
-      "violet",
-      "green"
+      "green",
+      "gold",
+      "pink"
     ],
-    "crowd_color": "blue",
-    "threat_color": "white",
-    "cast_style": "ring",
-    "power_style": "ring",
-    "camera_bias": [
-      "wide",
-      "low",
-      "two",
-      "follow"
+    "crowd_color": "yellow",
+    "threat_color": "blue",
+    "moods": [
+      "gloomy",
+      "cool",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "schoolyard",
+      "forest_mist",
+      "houses",
+      "ruins"
     ],
     "floors": [
-      "tile",
+      "stone",
       "wood",
-      "concrete",
-      "street",
-      "sand"
+      "tile",
+      "grass"
     ],
     "walls": [
       "gray",
-      "white",
-      "wood"
+      "cream",
+      "black",
+      "brown"
     ],
-    "backdrops": [
-      "schoolyard",
-      "trees",
-      "walls",
-      "city",
-      "yard",
-      "forest_mist"
-    ],
-    "moods": [
-      "warm",
-      "cool",
-      "pastel",
-      "gloomy"
+    "cast_style": "orb",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "two",
+      "shoulder"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "plum high linen collar",
-      "linen ink apron",
-      "ink short blazer",
-      "honey loose cuffs"
+      "student in a long exorcist coat with a sword bag",
+      "priest in a black cassock",
+      "small familiar floating by a shoulder"
     ],
     "wardrobe": [
       {
-        "id": "reader",
-        "who": "reader",
-        "description": "plum high linen collar",
-        "renderer_outfit": "varsity",
-        "target_outfit": ""
+        "id": "coat",
+        "who": "Exorcists",
+        "description": "Long black coat with a high collar and a cross pin.",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
       },
       {
-        "id": "porter",
-        "who": "porter",
-        "description": "linen ink apron",
+        "id": "uniform",
+        "who": "Students",
+        "description": "Academy blazer, plaid trousers or skirt, red tie.",
         "renderer_outfit": "varsity",
-        "target_outfit": ""
+        "target_outfit": "gakuran"
       },
       {
-        "id": "student",
-        "who": "student",
-        "description": "ink short blazer",
+        "id": "monk",
+        "who": "Temple families",
+        "description": "Monk robes and prayer beads.",
         "renderer_outfit": "satchel",
-        "target_outfit": ""
+        "target_outfit": "kimono"
       },
       {
-        "id": "tamer",
-        "who": "tamer",
-        "description": "honey loose cuffs",
-        "renderer_outfit": "striped",
+        "id": "town",
+        "who": "Townsfolk",
+        "description": "Shop aprons and casual clothes.",
+        "renderer_outfit": "hoodie",
         "target_outfit": ""
       }
     ],
     "hair_face": [
-      "Black plait with copper bands",
-      "Scattered freckles",
-      "Rounded nose and dark lips"
+      "pointed ears and fangs on demon-blooded characters",
+      "glasses on scholars",
+      "bleached streaks on temple sons"
     ],
     "gear": [
       {
-        "id": "notebook",
-        "name": "notebook",
-        "looks_like": "plum notebook with a linen edge",
-        "sculpt_hint": "Shape the notebook silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "key",
+        "name": "door key",
+        "looks_like": "an old iron key with a crest",
+        "sculpt_hint": "long shaft, round crest bow, square teeth"
       },
       {
-        "id": "towel",
-        "name": "towel",
-        "looks_like": "linen towel with a ink edge",
-        "sculpt_hint": "Shape the towel silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "paper",
+        "name": "summoning paper",
+        "looks_like": "a paper slip with a drawn circle",
+        "sculpt_hint": "thin rectangle with a printed ring"
       },
       {
-        "id": "book",
-        "name": "book",
-        "looks_like": "ink book with a honey edge",
-        "sculpt_hint": "Shape the book silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "rosary",
+        "name": "rosary",
+        "looks_like": "beads with a small cross",
+        "sculpt_hint": "loop of tiny spheres, small cross shape"
       }
     ],
+    "species_traits": [
+      "humans",
+      "demons possessing things",
+      "half-demons",
+      "familiars"
+    ],
+    "faction_marks": [
+      "the Order's cross pin",
+      "temple family crests"
+    ],
     "oc_rules": [
-      "Keep the reader distinct from Rin Okumura",
-      "Give the porter a unique profile",
-      "Borrow the ink from Chant Chamber for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No teen son of the demon king with blue flames and a demon sword.",
+      "No glasses-wearing twin brother dragoon teacher.",
+      "No clown-like headmaster demon.",
+      "OC familiars and verses are invented."
     ]
   },
   "world": {
     "regions": [
-      "Kyoto",
-      "Tokyo",
-      "True Cross Academy Town"
+      "an academy town on a hill",
+      "the Vatican-style headquarters",
+      "old Kyoto-style temples",
+      "mountain forests",
+      "Gehenna (only glimpsed)"
     ],
     "institutions": [
-      "True Cross Order",
-      "True Cross Academy",
-      "Exorcist Cram School"
+      "the exorcist Order",
+      "the cram school",
+      "temple schools",
+      "the monastery"
     ],
     "factions": [
-      "reader",
-      "porter",
-      "student",
-      "tamer"
+      "exorcists",
+      "demons of Gehenna",
+      "old temple families",
+      "secret demon cults"
     ],
     "hierarchy": [
-      "Page",
-      "Exwire",
-      "Exorcist"
+      "Paladin",
+      "upper first class",
+      "middle first class",
+      "lower second class",
+      "Exwires"
     ],
     "everyday_life": [
-      "My familiar sorts mail.",
-      "I rehearse beside the fountain.",
-      "I deliver clinic towels.",
-      "I log possessed objects.",
-      "A reader returns the notebook to Cram Room.",
-      "A porter returns the towel to Clinic Annex.",
-      "A student returns the book to Chant Chamber."
+      "A dragoon knocks a coal tar off a lamp with one pellet.",
+      "A girl summons a tiny garden spirit to water her plants.",
+      "Students memorize verses walking to the bus.",
+      "A possessed umbrella opens by itself on a sunny day.",
+      "A school nurse treats a cut that won't stop itching.",
+      "A monk family runs a temple and an exorcist dojo next door.",
+      "Trainees use one key to reach class from any closet door."
     ],
     "environments": [
       {
-        "id": "cram_room",
-        "name": "Cram Room",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "gray",
-        "backdrop": "schoolyard",
-        "mood": "warm",
-        "visual_brief": "Notebook beside the slate board, plum against linen",
-        "architecture": "tilted entry",
-        "lighting": "Violet shadow bounce across the slate board",
-        "key_objects": [
-          "notebook",
-          "slate board"
-        ],
-        "landmark_hint": "Nest slate board against the tilted entry"
-      },
-      {
-        "id": "clinic_annex",
-        "name": "Clinic Annex",
+        "id": "classroom",
+        "name": "Cram School Classroom",
         "kind": "interior",
         "floor": "wood",
-        "walls": "white",
-        "backdrop": "trees",
-        "mood": "cool",
-        "visual_brief": "Towel beside the arched cabinet, linen against ink",
-        "architecture": "sloping hall",
-        "lighting": "Violet shadow bounce across the arched cabinet",
-        "key_objects": [
-          "towel",
-          "arched cabinet"
-        ],
-        "landmark_hint": "Frame arched cabinet against the sloping hall"
-      },
-      {
-        "id": "chant_chamber",
-        "name": "Chant Chamber",
-        "kind": "interior",
-        "floor": "concrete",
-        "walls": "wood",
-        "backdrop": "walls",
-        "mood": "cool",
-        "visual_brief": "Book beside the choir steps, ink against honey",
-        "architecture": "sunken aisles",
-        "lighting": "Violet shadow bounce across the choir steps",
-        "key_objects": [
-          "book",
-          "choir steps"
-        ],
-        "landmark_hint": "Stack choir steps against the sunken aisles"
-      },
-      {
-        "id": "academy_stairs",
-        "name": "Academy Stairs",
-        "kind": "exterior",
-        "floor": "street",
-        "walls": "white",
-        "backdrop": "city",
-        "mood": "pastel",
-        "visual_brief": "Satchel beside the steep tower, honey against plum",
-        "architecture": "split overlook",
-        "lighting": "Violet shadow bounce across the steep tower",
-        "key_objects": [
-          "satchel",
-          "steep tower"
-        ],
-        "landmark_hint": "Nest steep tower against the split overlook"
-      },
-      {
-        "id": "courier_garden",
-        "name": "Courier Garden",
-        "kind": "exterior",
-        "floor": "street",
-        "walls": "white",
-        "backdrop": "yard",
-        "mood": "gloomy",
-        "visual_brief": "Letter beside the stone birdbath, plum against linen",
-        "architecture": "arched overlook",
-        "lighting": "Violet shadow bounce across the stone birdbath",
-        "key_objects": [
-          "letter",
-          "stone birdbath"
-        ],
-        "landmark_hint": "Frame stone birdbath against the arched overlook"
-      },
-      {
-        "id": "temple_walk",
-        "name": "Temple Walk",
-        "kind": "exterior",
-        "floor": "sand",
-        "walls": "white",
-        "backdrop": "forest_mist",
+        "walls": "cream",
+        "backdrop": "none",
         "mood": "warm",
-        "visual_brief": "Ribbon beside the cedar arch, linen against ink",
-        "architecture": "sloping canopy",
-        "lighting": "Violet shadow bounce across the cedar arch",
+        "visual_brief": "Small old classroom with few desks",
+        "architecture": "Arched windows, old chalkboard",
+        "lighting": "Lamp light",
         "key_objects": [
-          "ribbon",
-          "cedar arch"
+          "desk",
+          "chalkboard",
+          "door"
         ],
-        "landmark_hint": "Stack cedar arch against the sloping canopy"
+        "landmark_hint": "a heavy old door"
+      },
+      {
+        "id": "monastery",
+        "name": "Monastery Garden",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "gray",
+        "backdrop": "houses",
+        "mood": "warm",
+        "visual_brief": "Small church garden behind stone walls",
+        "architecture": "Stone chapel",
+        "lighting": "Afternoon",
+        "key_objects": [
+          "bench",
+          "fountain",
+          "hedge"
+        ],
+        "landmark_hint": "a small bell tower"
+      },
+      {
+        "id": "dorm",
+        "name": "Old Dormitory",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Empty old dorm with dusty halls",
+        "architecture": "Long corridor",
+        "lighting": "Dim bulbs",
+        "key_objects": [
+          "bed",
+          "lamp",
+          "window"
+        ],
+        "landmark_hint": "a cracked window"
+      },
+      {
+        "id": "town",
+        "name": "Academy Town Street",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Steep gothic streets stacked up a hill",
+        "architecture": "Spires and bridges",
+        "lighting": "Evening lamps",
+        "key_objects": [
+          "lamp_post",
+          "stairs",
+          "bridge"
+        ],
+        "landmark_hint": "the academy spires above"
+      },
+      {
+        "id": "forest",
+        "name": "Training Forest",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "gloomy",
+        "visual_brief": "Night forest used for exams",
+        "architecture": "Tall trees",
+        "lighting": "Lantern",
+        "key_objects": [
+          "tree",
+          "lantern",
+          "tent"
+        ],
+        "landmark_hint": "a giant hollow tree"
+      },
+      {
+        "id": "temple",
+        "name": "Mountain Temple",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "mountains",
+        "mood": "cool",
+        "visual_brief": "Temple with gates and stairs",
+        "architecture": "Wooden halls",
+        "lighting": "Dawn",
+        "key_objects": [
+          "gate",
+          "bell",
+          "lantern"
+        ],
+        "landmark_hint": "a big bronze bell"
+      },
+      {
+        "id": "library",
+        "name": "Verse Library",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Shelves of old scripture",
+        "architecture": "Tall shelves and ladders",
+        "lighting": "Candle",
+        "key_objects": [
+          "shelf",
+          "ladder",
+          "table"
+        ],
+        "landmark_hint": "a chained old book"
       }
     ]
   },
   "tone": {
-    "vibe": "School mystery",
-    "stakes": "Protect a class secret",
-    "humor": "Familiar steals lunch",
-    "pacing": "Slow setup then a sudden reversal",
+    "vibe": "Gothic school adventure with family secrets and warm friendships.",
+    "stakes": "A town, a classmate, a secret heritage.",
+    "humor": "Classmate rivalry, sibling squabbles, the class pet familiar.",
+    "pacing": "School scene, a possession, a team plan, a verse or blade finish.",
     "themes": [
-      "Protect a class secret",
-      "School mystery",
-      "Trust between reader and porter"
+      "family you choose",
+      "hiding who you are",
+      "trust between classmates",
+      "fighting your own nature"
     ]
   },
   "story_shapes": [
     {
+      "id": "exam_trial",
+      "fit": "The Exwire exam night in the forest.",
+      "world_hook": "In this town, you can only see demons after one of them hurts you."
+    },
+    {
       "id": "underdog_reveal",
-      "fit": "nest demon tests whether the reader can signal by colour",
-      "world_hook": "At our school, seeing demons means something already touched you."
-    },
-    {
-      "id": "mentor_debt",
-      "fit": "echo hall tests whether the porter can keep one steady rhythm",
-      "world_hook": "I rehearse beside the fountain."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "laundry imp tests whether the student can track the warm bundle",
-      "world_hook": "I deliver clinic towels."
+      "fit": "A shy tamer's tiny familiar saves the team.",
+      "world_hook": "In this town, every student's familiar says something about them. Mine is a moth."
     },
     {
       "id": "protector_secret",
-      "fit": "switching jars tests whether the tamer can compare chipped edges",
-      "world_hook": "I log possessed objects."
+      "fit": "Someone hides demon blood to protect the class.",
+      "world_hook": "In this town, anyone with demon blood is hunted by the Order."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Two classmates from rival temples team up.",
+      "world_hook": "In this town, the temple families have hated each other for generations."
     }
   ],
   "threats": [
     {
-      "id": "nest_demon",
-      "kind": "nest demon",
-      "signature": "It copies calls",
-      "beats_normal_powers_by": "It copies calls, helpers lose direction",
-      "counter_hint": "Signal by colour"
+      "id": "object",
+      "kind": "possessed object",
+      "signature": "A doll, umbrella or car taken over by a demon.",
+      "beats_normal_powers_by": "Breaking it releases the demon elsewhere.",
+      "counter_hint": "Recite its Fatal Verse first."
     },
     {
-      "id": "echo_hall",
-      "kind": "echo hall",
-      "signature": "Voices overlap",
-      "beats_normal_powers_by": "Voices overlap, verses fall apart",
-      "counter_hint": "Keep one steady rhythm"
+      "id": "king",
+      "kind": "demon king's servant",
+      "signature": "A strong demon spreading rot or fire.",
+      "beats_normal_powers_by": "Too strong for trainees.",
+      "counter_hint": "A familiar or ally from the same demon family."
     },
     {
-      "id": "laundry_imp",
-      "kind": "laundry imp",
-      "signature": "Cloth floats off",
-      "beats_normal_powers_by": "Cloth floats off, supplies scatter",
-      "counter_hint": "Track the warm bundle"
+      "id": "swarm",
+      "kind": "coal tar swarm",
+      "signature": "Thousands of tiny demons forming a cloud.",
+      "beats_normal_powers_by": "Swords and guns can't hit them all.",
+      "counter_hint": "Holy water spread wide or a gentle chant."
     },
     {
-      "id": "switching_jars",
-      "kind": "switching jars",
-      "signature": "Labels slide around",
-      "beats_normal_powers_by": "Labels slide around, tallies fail",
-      "counter_hint": "Compare chipped edges"
+      "id": "cult",
+      "kind": "heretic cult",
+      "signature": "Humans summoning demons for power.",
+      "beats_normal_powers_by": "They're humans, not demons.",
+      "counter_hint": "Break their summoning circle."
+    },
+    {
+      "id": "plant",
+      "kind": "possessed plant",
+      "signature": "A tree demon taking over a garden.",
+      "beats_normal_powers_by": "Regrows from its roots.",
+      "counter_hint": "A doctor who knows the poison."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Demons possess material vessels in Assiah",
-      "A familiar requires a pact",
-      "A demon wound can open human sight",
-      "Aria work takes time",
-      "Students answer to the Order",
-      "Exwires still need supervision"
+      "Demons need a host in Assiah.",
+      "Only temptaint holders see demons.",
+      "Verses must be exact.",
+      "No canon characters on screen or named.",
+      "No canon sword or familiar names.",
+      "Do not name the anime in the narration."
     ],
     "canon_characters": [
+      "Rin",
       "Rin Okumura",
       "Yukio",
-      "Shiemi",
-      "Mephisto",
-      "Suguro",
-      "Izumo",
-      "Kuro",
-      "Shura",
       "Shiro Fujimoto",
+      "Mephisto",
       "Amaimon",
+      "Shiemi",
+      "Bon",
+      "Ryuji Suguro",
+      "Shima",
+      "Konekomaru",
+      "Izumo",
+      "Shura",
+      "Arthur Auguste Angel",
+      "Kuro",
+      "Lucifer",
       "Satan",
-      "Renzou",
-      "Konekomaru"
+      "Takara",
+      "Nemu",
+      "Lightning"
     ],
     "signature_moves": [
       "Kurikara",
-      "Blue Flames",
-      "Satan Bomb",
-      "Kuro the Cat",
-      "Satan Slash",
-      "Greenman Nee"
+      "Ni-chan",
+      "Uke and Mike",
+      "Kurikara sword",
+      "Gehenna Gate",
+      "Blue flames of Satan"
     ],
     "signature_combos": [
-      "Demonic twin with blue flames",
-      "Glasses wearing twin teacher"
+      "Son of the demon king with blue flames and a sealed demon sword",
+      "Twin brother who teaches the class with two guns"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "I'll beat Satan"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid the twins' origin arc.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No graphic gore; demons burst into dark mist.",
+      "Respect real religious symbols; use invented scripture."
     ]
   }
 }

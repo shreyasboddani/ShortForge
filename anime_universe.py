@@ -294,6 +294,33 @@ def duplicates(profiles):
             yield a,b,round(share*100,2)
 
 
+def phrases(p):
+    """Five-word phrases from the descriptive text. Sources and guardrails may legitimately repeat."""
+    def strings(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k not in ('sources','guardrails','id','title','aliases'):
+                    yield from strings(v)
+        elif isinstance(x, list):
+            for v in x:
+                yield from strings(v)
+        elif isinstance(x, str):
+            yield x
+    grams = set()
+    for s in strings(p.model_dump()):
+        words = re.findall(r"[a-z']+", s.casefold())
+        grams |= {' '.join(words[k:k+5]) for k in range(len(words)-4)}
+    return grams
+
+
+def templated(profiles, limit=6):
+    """Pairs written from one fill-in template: researched profiles share at most one phrase."""
+    sets = {p.id:phrases(p) for p in profiles}
+    for a,b in combinations(sets,2):
+        if len(shared := sets[a]&sets[b]) >= limit:
+            yield a,b,len(shared)
+
+
 def estimate(text):
     return (len(text)+3)//4
 

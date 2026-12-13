@@ -11,7 +11,7 @@ import anime_universe as u
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('new','check','score','index','packet','dupes'))
+    parser.add_argument('command', choices=('new','check','score','index','packet','dupes','templated'))
     parser.add_argument('id', nargs='?', type=lambda v: v if re.fullmatch('[a-z0-9_]{2,40}', v)
                         else parser.error('Expected a lowercase snake_case id'))
     parser.add_argument('--level', type=int, choices=(0,1,2), default=1)
@@ -26,7 +26,7 @@ def main():
                            last_verified=u.date.today().isoformat(), sources=[], aliases=[]), f, indent=2)
         print(path)
         return
-    if args.id and args.command in ('index','dupes'):
+    if args.id and args.command in ('index','dupes','templated'):
         parser.error('Indexing and duplicate checks always cover the entire library')
     profiles = [u.load_profile(args.id)] if args.id else [
         u.read_profile(path) for path in sorted(u.DIRECTORY.glob('*.json'))]
@@ -35,6 +35,13 @@ def main():
     if args.command=='packet':
         print(u.universe_packet(profiles[0],args.level))
         return
+    if args.command=='templated':
+        # shortcut: reports only; fold into check once every profile is rewritten
+        pairs = list(u.templated(profiles))
+        flagged = sorted({i for a,b,_ in pairs for i in (a,b)})
+        print('\n'.join(flagged))
+        print(f'templated: {len(flagged)} of {len(profiles)} profiles share 6+ five-word phrases with another')
+        sys.exit(1 if flagged else 0)
     for profile in profiles:
         tokens = u.estimate(u.universe_packet(profile))
         if args.command=='score':

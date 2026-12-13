@@ -2,16 +2,17 @@
   "id": "kaiju_no_8",
   "title": "Kaiju No. 8",
   "aliases": [
-    "Kaiju No 8"
+    "Kaiju 8",
+    "Kaijuu 8-gou"
   ],
   "subgenres": [
     "shonen",
     "scifi_mecha"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Kaiju No. 8 · publisher or series page",
@@ -21,595 +22,718 @@
     }
   ],
   "power_system": {
-    "name": "Suit compatibility and response",
+    "name": "Defense Force combat suits vs kaiju",
     "system_kind": "technology",
-    "source": "Defense suits derive power from kaiju material",
-    "acquisition": "Training improves compatibility",
-    "visible_signature": "Suit bars glow",
+    "source": "Japan is attacked by kaiju all the time. The Defense Force fights them with combat suits that unlock a percentage of a soldier's hidden strength.",
+    "acquisition": "Pass the Defense Force officer exam, get a suit fitted, and train to raise your unleashed percentage.",
+    "awakening_age": null,
+    "visible_signature": "Suit lines glow when activated; kaiju are giant, glowing-cored monsters that leave huge bodies to clean up.",
     "categories": [
       {
-        "id": "released_force",
-        "name": "Released force",
-        "description": "Suit output",
-        "everyday_use": "I move a practice block.",
-        "visual": "Suit bars glow",
-        "color": "pink",
-        "combat_use": "Lift from both sides"
+        "id": "rifle",
+        "name": "Rifle and cannon units",
+        "description": "Long-range soldiers with heavy guns.",
+        "everyday_use": "A soldier on leave wins every stuffed animal at the shooting stall.",
+        "combat_use": "Ranged barrages, sniping cores.",
+        "visual": "Big muzzle flash and tracer lines.",
+        "color": "orange",
+        "counters": []
+      },
+      {
+        "id": "blade",
+        "name": "Blade units",
+        "description": "Close-range fighters with swords.",
+        "everyday_use": "A cadet slices sandwiches for the whole squad in one move.",
+        "combat_use": "Cutting through armor joints.",
+        "visual": "Bright arcs along the blade.",
+        "color": "cyan",
+        "counters": []
+      },
+      {
+        "id": "suit",
+        "name": "Suit power",
+        "description": "The suit unlocks a percentage of the soldier's strength.",
+        "everyday_use": "A trainee jumps over the barracks fence at 10 percent.",
+        "combat_use": "Super speed and strength.",
+        "visual": "Glowing lines along the suit.",
+        "color": "blue",
+        "counters": []
+      },
+      {
+        "id": "recon",
+        "name": "Recon and command",
+        "description": "Operators who read kaiju data.",
+        "everyday_use": "An operator spots a rain cloud before the forecast does.",
+        "combat_use": "Tracking fortitude and weak points.",
+        "visual": "Holographic screens.",
+        "color": "white",
+        "counters": []
       },
       {
         "id": "cleanup",
-        "name": "Cleanup",
-        "description": "Clear damaged sites",
-        "everyday_use": "I roll up a stained tarp.",
-        "visual": "Grey dust",
+        "name": "Cleanup crew",
+        "description": "Workers who take apart dead kaiju.",
+        "everyday_use": "A cleaner hoses a giant kaiju claw off the street.",
+        "combat_use": "Know kaiju insides better than soldiers.",
+        "visual": "Hazmat suits and saws.",
         "color": "green",
-        "combat_use": "Locate the empty husk"
+        "counters": []
       },
       {
-        "id": "operations",
-        "name": "Operations",
-        "description": "Coordinate reports",
-        "everyday_use": "I sort district requests.",
-        "visual": "Split display",
+        "id": "kaiju_weapon",
+        "name": "Kaiju-made weapon",
+        "description": "Rare gear built from defeated big kaiju.",
+        "everyday_use": "Kids line up to see a captured weapon at the museum.",
+        "combat_use": "Huge special powers with heavy strain.",
+        "visual": "Organic-looking armor with glowing veins.",
         "color": "violet",
-        "combat_use": "Match the footprints"
-      },
-      {
-        "id": "survey",
-        "name": "Survey",
-        "description": "Map creature traces",
-        "everyday_use": "I measure a print.",
-        "visual": "Amber outline",
-        "color": "white",
-        "combat_use": "Mark the moving ridge"
+        "counters": []
       }
     ],
     "tiers": [
       {
+        "id": "cleaner",
+        "label": "Cleanup worker",
+        "meaning": "Civilian who removes kaiju bodies.",
+        "order": 0
+      },
+      {
+        "id": "candidate",
+        "label": "Officer candidate",
+        "meaning": "New recruit after the exam.",
+        "order": 1
+      },
+      {
         "id": "officer",
         "label": "Officer",
-        "order": 0,
-        "meaning": "division member"
+        "meaning": "Fights kaiju in a unit.",
+        "order": 2
       },
       {
         "id": "platoon_leader",
         "label": "Platoon leader",
-        "order": 1,
-        "meaning": "small team"
+        "meaning": "Leads a squad in the field.",
+        "order": 3
       },
       {
         "id": "captain",
-        "label": "Captain",
-        "order": 2,
-        "meaning": "division command"
+        "label": "Division captain",
+        "meaning": "Commands a whole division.",
+        "order": 4
       }
     ],
     "costs_limits": [
-      "Suit output varies by wearer",
-      "A percentage is not a monster rating",
-      "Kaiju can have smaller accompanying creatures",
-      "Cleanup follows the response"
+      "Raising the unleashed percentage strains muscles and can break bones.",
+      "Suits need repairs and must fit the user.",
+      "Kaiju-made weapons push the body to its limit.",
+      "Big kaiju come with many smaller ones."
     ],
     "combat_logic": [
-      "Lift from both sides",
-      "Locate the empty husk",
-      "Match the footprints",
-      "Mark the moving ridge"
+      "Kill the core, or the kaiju keeps going.",
+      "Big kaiju are rated by a fortitude number; higher means harder.",
+      "Main bodies spawn small kaiju around them.",
+      "Teams cover each other: ranged pin, blades cut."
     ],
-    "naming_pattern": "<Duty> <call sign>",
+    "naming_pattern": "Short unit call signs and attack calls (e.g. an OC's 'Core Strike, now!')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Defense suits derive power from kaiju material.",
+        "id": "core",
+        "text": "A kaiju only dies when its core is destroyed.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Training improves compatibility.",
+        "id": "fortitude",
+        "text": "Kaiju strength is rated by a fortitude number; above six is a giant-class kaiju.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Suit output varies by wearer.",
+        "id": "percentage",
+        "text": "Combat suits unlock a percentage of the soldier's hidden strength.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "A percentage is not a monster rating.",
+        "id": "exam",
+        "text": "Officers must pass a physical and field exam.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "Kaiju can have smaller accompanying creatures.",
+        "id": "strain",
+        "text": "Using a higher percentage than your body is ready for causes injury.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "Cleanup follows the response.",
+        "id": "spawn",
+        "text": "Large kaiju often release swarms of smaller kaiju.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Identified kaiju receive numbers.",
+        "id": "cleanup",
+        "text": "Every dead kaiju must be taken apart by cleanup crews.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "Ordinary recruits cannot transform into kaiju.",
+        "id": "evacuation",
+        "text": "Citizens evacuate to shelters when the kaiju alarm rings.",
         "kind": "hard"
+      },
+      {
+        "id": "numbered",
+        "text": "The most dangerous kaiju get official numbers.",
+        "kind": "hard"
+      },
+      {
+        "id": "dream",
+        "text": "Chasing a childhood dream late in life is the heart of the genre.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
         "id": "kaiju",
         "term": "kaiju",
-        "meaning": "large creature",
-        "usage": "That’s what they call kaiju.",
+        "meaning": "A giant monster.",
+        "usage": "Another kaiju in the bay.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "defense_force",
+        "term": "Defense Force",
+        "meaning": "The army that fights kaiju.",
+        "usage": "I'm joining the Defense Force.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "suit",
+        "term": "combat suit",
+        "meaning": "Armor that unlocks strength.",
+        "usage": "My combat suit only hit 6 percent.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "unleashed",
+        "term": "unleashed percentage",
+        "meaning": "How much strength the suit is using.",
+        "usage": "I'm at 20 percent.",
         "canon_proper_noun": false
       },
       {
         "id": "fortitude",
         "term": "fortitude",
-        "meaning": "kaiju rating",
-        "usage": "We call it fortitude.",
+        "meaning": "A kaiju's strength rating.",
+        "usage": "Fortitude 8.3!",
         "canon_proper_noun": false
       },
       {
-        "id": "yoju",
-        "term": "yoju",
-        "meaning": "smaller attendant",
-        "usage": "We call it yoju.",
+        "id": "core",
+        "term": "core",
+        "meaning": "The kaiju's weak point.",
+        "usage": "Hit the core!",
         "canon_proper_noun": false
       },
       {
         "id": "honju",
-        "term": "honju",
-        "meaning": "main creature",
-        "usage": "I finally get what they mean by honju.",
+        "term": "main body",
+        "meaning": "The big kaiju.",
+        "usage": "Ignore the small ones, find the main body.",
         "canon_proper_noun": false
       },
       {
-        "id": "division",
-        "term": "division",
-        "meaning": "assigned unit",
-        "usage": "I finally get what they mean by division.",
+        "id": "yoju",
+        "term": "small kaiju",
+        "meaning": "Minions around the main body.",
+        "usage": "Small kaiju everywhere.",
         "canon_proper_noun": false
       },
       {
-        "id": "captain",
-        "term": "captain",
-        "meaning": "division head",
-        "usage": "I finally get what they mean by captain.",
+        "id": "cleanup",
+        "term": "cleanup crew",
+        "meaning": "Workers who remove kaiju corpses.",
+        "usage": "I'm just cleanup crew.",
         "canon_proper_noun": false
       },
       {
         "id": "officer",
         "term": "officer",
-        "meaning": "field member",
-        "usage": "My friend explains officer.",
+        "meaning": "A Defense Force soldier.",
+        "usage": "Officer candidates line up!",
         "canon_proper_noun": false
       },
       {
-        "id": "suit",
-        "term": "suit",
-        "meaning": "powered uniform",
-        "usage": "My friend explains suit.",
+        "id": "exam",
+        "term": "officer exam",
+        "meaning": "The entrance test.",
+        "usage": "I'm thirty and taking the officer exam.",
         "canon_proper_noun": false
       },
       {
-        "id": "released_force",
-        "term": "Released force",
-        "meaning": "Suit output",
-        "usage": "I move a practice block.",
+        "id": "alarm",
+        "term": "kaiju alarm",
+        "meaning": "City-wide warning siren.",
+        "usage": "The kaiju alarm went off at lunch.",
         "canon_proper_noun": false
       },
       {
-        "id": "cleanup",
-        "term": "Cleanup",
-        "meaning": "Clear damaged sites",
-        "usage": "I roll up a stained tarp.",
+        "id": "shelter",
+        "term": "shelter",
+        "meaning": "Underground safe zone.",
+        "usage": "Get to the shelter!",
         "canon_proper_noun": false
       },
       {
-        "id": "operations",
-        "term": "Operations",
-        "meaning": "Coordinate reports",
-        "usage": "I sort district requests.",
+        "id": "division",
+        "term": "division",
+        "meaning": "A Defense Force unit for a region.",
+        "usage": "Third Division's on the way.",
         "canon_proper_noun": false
       },
       {
-        "id": "survey",
-        "term": "Survey",
-        "meaning": "Map creature traces",
-        "usage": "I measure a print.",
+        "id": "operator",
+        "term": "operator",
+        "meaning": "Command center analyst.",
+        "usage": "The operator called the weak point.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "numbered",
+        "term": "numbered kaiju",
+        "meaning": "A kaiju dangerous enough to get an official number.",
+        "usage": "It's a numbered kaiju.",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Chunky industrial cuts",
-    "shading": "petrol shadow planes with ash trim",
-    "lighting": "Blue work lamps",
-    "atmosphere": "Workplace suspense",
+    "linework": "Clean, detailed mechanical lines on suits; organic textures on kaiju.",
+    "shading": "Realistic shading, glowing cores and suit lines.",
+    "lighting": "Gray city daylight, orange fire at night attacks.",
+    "atmosphere": "Modern Japanese cities, bases and wrecked streets.",
     "palette": [
-      "petrol",
-      "cyan",
-      "orange",
-      "ash"
+      "suit black and white",
+      "kaiju green",
+      "core red",
+      "alarm orange",
+      "base gray"
     ],
     "composition": [
-      "two view at Aptitude Hall",
-      "insert view at Dispatch Room",
-      "overhead view at Wash Bay",
-      "follow view at Bay Works"
+      "tiny soldiers facing a towering kaiju",
+      "suit lines lighting up in close-up",
+      "wide shot of a cleanup crew on a carcass"
     ],
     "vfx_language": [
-      "Suit bars glow",
-      "Grey dust",
-      "Split display",
-      "Amber outline"
+      "glowing cores",
+      "suit line pulses",
+      "muzzle flashes",
+      "blood-free burst clouds"
     ],
     "signature_shapes": [
-      "raised lane",
-      "rolling drum",
-      "collapsed arcade"
+      "Defense Force base walls",
+      "kaiju carcass mountains",
+      "command center screens"
     ]
   },
   "render_map": {
     "mark_kind": "label",
-    "mark_meaning": "Editorial cue for Suit compatibility and response status",
+    "mark_meaning": "A floating unleashed-percentage number over each soldier.",
     "hero_power_colors": [
-      "pink",
+      "cyan",
+      "blue",
+      "white",
       "green",
-      "violet",
-      "white"
+      "violet"
     ],
-    "crowd_color": "cyan",
-    "threat_color": "blue",
-    "cast_style": "orb",
-    "power_style": "sparks",
-    "camera_bias": [
-      "two",
-      "insert",
-      "overhead",
-      "follow"
-    ],
-    "floors": [
-      "stone",
-      "tile",
-      "dirt"
-    ],
-    "walls": [
-      "navy",
-      "cream",
-      "teal",
-      "wood",
-      "white"
+    "crowd_color": "gold",
+    "threat_color": "red",
+    "moods": [
+      "cool",
+      "gloomy",
+      "warm"
     ],
     "backdrops": [
-      "schoolyard",
       "city",
-      "walls",
-      "harbor",
       "ruins",
-      "yard"
+      "harbor",
+      "plaza"
     ],
-    "moods": [
-      "neon",
-      "pastel",
-      "gloomy",
-      "cool",
-      "warm"
+    "floors": [
+      "street",
+      "concrete",
+      "tile"
+    ],
+    "walls": [
+      "gray",
+      "white",
+      "black",
+      "navy"
+    ],
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "follow"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "petrol padded sleeves",
-      "cyan wide bib",
-      "orange buttoned tunic",
-      "ash high collar"
+      "soldier in a sleek black-and-white suit",
+      "tired cleaner in a hazmat suit",
+      "towering kaiju with a glowing chest"
     ],
     "wardrobe": [
       {
-        "id": "cadet",
-        "who": "cadet",
-        "description": "petrol padded sleeves",
-        "renderer_outfit": "scarf",
+        "id": "suit",
+        "who": "Officers",
+        "description": "Tight black combat suit with white panels and glowing lines.",
+        "renderer_outfit": "varsity",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "hazmat",
+        "who": "Cleanup crew",
+        "description": "Baggy hazmat suit and boots.",
+        "renderer_outfit": "overalls",
         "target_outfit": ""
       },
       {
-        "id": "cleaner",
-        "who": "cleaner",
-        "description": "cyan wide bib",
+        "id": "uniform",
+        "who": "Base staff",
+        "description": "Defense Force uniform jacket.",
         "renderer_outfit": "satchel",
         "target_outfit": ""
       },
       {
-        "id": "analyst",
-        "who": "analyst",
-        "description": "orange buttoned tunic",
-        "renderer_outfit": "scarf",
-        "target_outfit": ""
-      },
-      {
-        "id": "supervisor",
-        "who": "supervisor",
-        "description": "ash high collar",
-        "renderer_outfit": "overalls",
+        "id": "civilian",
+        "who": "Citizens",
+        "description": "Everyday city clothes.",
+        "renderer_outfit": "hoodie",
         "target_outfit": ""
       }
     ],
     "hair_face": [
-      "Wide cheeks and a blunt fringe",
-      "Cropped temple curls",
-      "Loose coils swept left"
+      "tired adult faces",
+      "sharp young rookies",
+      "kaiju with no clear face, just a core"
     ],
     "gear": [
       {
-        "id": "block",
-        "name": "block",
-        "looks_like": "petrol block with a cyan edge",
-        "sculpt_hint": "Shape the block silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "rifle",
+        "name": "anti-kaiju rifle",
+        "looks_like": "a long heavy rifle",
+        "sculpt_hint": "long box body, thin barrel cylinder, short stock"
       },
       {
-        "id": "headset",
-        "name": "headset",
-        "looks_like": "cyan headset with a orange edge",
-        "sculpt_hint": "Shape the headset silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "saw",
+        "name": "cleanup saw",
+        "looks_like": "a big power saw",
+        "sculpt_hint": "disc blade, box motor, handle bar"
       },
       {
-        "id": "bucket",
-        "name": "bucket",
-        "looks_like": "orange bucket with a ash edge",
-        "sculpt_hint": "Shape the bucket silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "badge",
+        "name": "officer badge",
+        "looks_like": "a metal badge with a shield",
+        "sculpt_hint": "small flat shield shape with a raised rim"
       }
     ],
+    "species_traits": [
+      "humans",
+      "kaiju of many sizes"
+    ],
+    "faction_marks": [
+      "division patches",
+      "cleanup company logo"
+    ],
     "oc_rules": [
-      "Keep the cadet distinct from Kafka",
-      "Give the cleaner a unique profile",
-      "Borrow the orange from Wash Bay for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No 32-year-old cleaner who secretly turns into a humanoid kaiju.",
+      "No captain who copies a kaiju-weapon signature.",
+      "OCs may be cleaners, cadets or operators with their own story.",
+      "Kaiju designs and numbers are invented."
     ]
   },
   "world": {
     "regions": [
-      "Tokyo",
-      "Tachikawa",
-      "Yokohama"
+      "Tokyo-like city",
+      "coastal towns",
+      "Defense Force bases",
+      "kaiju-wrecked districts"
     ],
     "institutions": [
-      "Japan Defense Force",
-      "Cleanup companies",
-      "Operations branch"
+      "Defense Force divisions",
+      "cleanup companies",
+      "the officer exam",
+      "research labs"
     ],
     "factions": [
-      "cadet",
-      "cleaner",
-      "analyst",
-      "supervisor"
+      "Defense Force",
+      "cleanup crews",
+      "citizens",
+      "kaiju"
     ],
     "hierarchy": [
-      "Officer",
-      "Platoon leader",
-      "Captain"
+      "division captains",
+      "vice captains",
+      "platoon leaders",
+      "officers",
+      "candidates",
+      "cleanup crew"
     ],
     "everyday_life": [
-      "I move a practice block.",
-      "I roll up a stained tarp.",
-      "I sort district requests.",
-      "I measure a print.",
-      "A cadet returns the block to Aptitude Hall.",
-      "A cleaner returns the headset to Dispatch Room.",
-      "A analyst returns the bucket to Wash Bay."
+      "A cleaner hoses a giant kaiju claw off the street.",
+      "Office workers walk past a kaiju carcass on their commute.",
+      "Kids line up to see a captured weapon at the museum.",
+      "The kaiju alarm rings and everyone calmly heads underground.",
+      "A trainee jumps over the barracks fence at 10 percent.",
+      "A noodle stand reopens an hour after an attack.",
+      "An operator spots a storm before the forecast does."
     ],
     "environments": [
       {
-        "id": "aptitude_hall",
-        "name": "Aptitude Hall",
-        "kind": "interior",
-        "floor": "stone",
-        "walls": "navy",
-        "backdrop": "schoolyard",
-        "mood": "neon",
-        "visual_brief": "Block beside the raised lane, petrol against cyan",
-        "architecture": "paneled entry",
-        "lighting": "Blue work lamps across the raised lane",
-        "key_objects": [
-          "block",
-          "raised lane"
-        ],
-        "landmark_hint": "Stagger raised lane against the paneled entry"
-      },
-      {
-        "id": "dispatch_room",
-        "name": "Dispatch Room",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "cream",
+        "id": "base",
+        "name": "Defense Base Yard",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "gray",
         "backdrop": "city",
-        "mood": "pastel",
-        "visual_brief": "Headset beside the console, cyan against orange",
-        "architecture": "split hall",
-        "lighting": "Blue work lamps across the console",
+        "mood": "cool",
+        "visual_brief": "Training yard with suits racked",
+        "architecture": "Hangars and walls",
+        "lighting": "Morning",
         "key_objects": [
-          "headset",
-          "console"
+          "suit_rack",
+          "barrier",
+          "hangar"
         ],
-        "landmark_hint": "Nest console against the split hall"
+        "landmark_hint": "a giant hangar door"
       },
       {
-        "id": "wash_bay",
-        "name": "Wash Bay",
+        "id": "command",
+        "name": "Command Center",
         "kind": "interior",
         "floor": "tile",
-        "walls": "teal",
-        "backdrop": "walls",
-        "mood": "gloomy",
-        "visual_brief": "Bucket beside the rolling drum, orange against ash",
-        "architecture": "narrow hall",
-        "lighting": "Blue work lamps across the rolling drum",
-        "key_objects": [
-          "bucket",
-          "rolling drum"
-        ],
-        "landmark_hint": "Cluster rolling drum against the narrow hall"
-      },
-      {
-        "id": "bay_works",
-        "name": "Bay Works",
-        "kind": "exterior",
-        "floor": "dirt",
-        "walls": "teal",
-        "backdrop": "harbor",
-        "mood": "pastel",
-        "visual_brief": "Tarp beside the dock crane, ash against petrol",
-        "architecture": "narrow crossing",
-        "lighting": "Blue work lamps across the dock crane",
-        "key_objects": [
-          "tarp",
-          "dock crane"
-        ],
-        "landmark_hint": "Offset dock crane against the narrow crossing"
-      },
-      {
-        "id": "ruined_strip",
-        "name": "Ruined Strip",
-        "kind": "exterior",
-        "floor": "dirt",
-        "walls": "wood",
-        "backdrop": "ruins",
+        "walls": "navy",
+        "backdrop": "none",
         "mood": "cool",
-        "visual_brief": "Tile beside the collapsed arcade, petrol against cyan",
-        "architecture": "narrow arcade",
-        "lighting": "Blue work lamps across the collapsed arcade",
+        "visual_brief": "Dark room of glowing screens",
+        "architecture": "Tiered desks",
+        "lighting": "Screen glow",
         "key_objects": [
-          "tile",
-          "collapsed arcade"
+          "screen",
+          "console",
+          "chair"
         ],
-        "landmark_hint": "Nest collapsed arcade against the narrow arcade"
+        "landmark_hint": "a huge map screen"
       },
       {
-        "id": "track_course",
-        "name": "Track Course",
+        "id": "street",
+        "name": "Wrecked Street",
         "kind": "exterior",
-        "floor": "stone",
-        "walls": "white",
-        "backdrop": "yard",
-        "mood": "warm",
-        "visual_brief": "Cone beside the relay wall, cyan against orange",
-        "architecture": "open-sided awnings",
-        "lighting": "Blue work lamps across the relay wall",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "ruins",
+        "mood": "gloomy",
+        "visual_brief": "Street torn up by a kaiju",
+        "architecture": "Broken buildings",
+        "lighting": "Fire glow",
         "key_objects": [
-          "cone",
-          "relay wall"
+          "rubble",
+          "car",
+          "streetlamp"
         ],
-        "landmark_hint": "Stack relay wall against the open-sided awnings"
+        "landmark_hint": "a snapped skyscraper"
+      },
+      {
+        "id": "carcass",
+        "name": "Kaiju Carcass Site",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "green",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Giant dead kaiju with workers on ladders",
+        "architecture": "Scaffolds",
+        "lighting": "Floodlights",
+        "key_objects": [
+          "ladder",
+          "saw",
+          "tarp"
+        ],
+        "landmark_hint": "a giant kaiju claw"
+      },
+      {
+        "id": "exam",
+        "name": "Exam Ground",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "white",
+        "backdrop": "hills",
+        "mood": "warm",
+        "visual_brief": "Test field with obstacles",
+        "architecture": "Bleachers",
+        "lighting": "Sun",
+        "key_objects": [
+          "hurdle",
+          "target",
+          "bleachers"
+        ],
+        "landmark_hint": "a fitness test tower"
+      },
+      {
+        "id": "bay",
+        "name": "Harbor Defense Line",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "harbor",
+        "mood": "gloomy",
+        "visual_brief": "Sea wall with cannons facing the bay",
+        "architecture": "Concrete wall",
+        "lighting": "Storm light",
+        "key_objects": [
+          "cannon",
+          "sea_wall",
+          "crane"
+        ],
+        "landmark_hint": "a huge cannon"
+      },
+      {
+        "id": "barracks",
+        "name": "Barracks Room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Bunk room with lockers",
+        "architecture": "Bunks",
+        "lighting": "Lamp",
+        "key_objects": [
+          "bunk",
+          "locker",
+          "desk"
+        ],
+        "landmark_hint": "a dented locker"
       }
     ]
   },
   "tone": {
-    "vibe": "Workplace suspense",
-    "stakes": "Locate a missing cleaner",
-    "humor": "Laundry duty",
-    "pacing": "Two failures then a quiet answer",
+    "vibe": "Big monster action with a grounded, never-too-late dream.",
+    "stakes": "A city, a promise, a career.",
+    "humor": "Older rookie jokes, squad banter.",
+    "pacing": "Alarm, chaos, a hard choice, a core strike.",
     "themes": [
-      "Locate a missing cleaner",
-      "Workplace suspense",
-      "Trust between cadet and cleaner"
+      "it's never too late",
+      "teamwork",
+      "ordinary jobs matter",
+      "keeping a promise"
     ]
   },
   "story_shapes": [
     {
+      "id": "exam_trial",
+      "fit": "An older cleaner takes the officer exam.",
+      "world_hook": "In this town, the kaiju alarm rings every week, and everyone knows where to run."
+    },
+    {
       "id": "underdog_reveal",
-      "fit": "rubbery rubble tests whether the cadet can lift from both sides",
-      "world_hook": "In my unit, every suit shows how much power we can draw."
-    },
-    {
-      "id": "mentor_debt",
-      "fit": "molting remnant tests whether the cleaner can locate the empty husk",
-      "world_hook": "I roll up a stained tarp."
-    },
-    {
-      "id": "rival_to_ally",
-      "fit": "double alarm tests whether the analyst can match the footprints",
-      "world_hook": "I sort district requests."
+      "fit": "A soldier stuck at a tiny percentage finds a different strength.",
+      "world_hook": "In this town, a number floats over every soldier showing how much power they've unlocked. Mine says two."
     },
     {
       "id": "protector_secret",
-      "fit": "burrowing juvenile tests whether the supervisor can mark the moving ridge",
-      "world_hook": "I measure a print."
+      "fit": "A cleanup worker has been stopping small kaiju before anyone notices.",
+      "world_hook": "In this town, cleanup crews clean up after the soldiers."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A captain who once saved the hero.",
+      "world_hook": "In this town, every kid dreams of joining the Defense Force."
     }
   ],
   "threats": [
     {
-      "id": "rubbery_rubble",
-      "kind": "rubbery rubble",
-      "signature": "Pressure squeezes the gap shut",
-      "beats_normal_powers_by": "Pressure squeezes the gap shut",
-      "counter_hint": "Lift from both sides"
+      "id": "swarm",
+      "kind": "main body with swarm",
+      "signature": "A giant kaiju spawning hundreds of small ones.",
+      "beats_normal_powers_by": "Soldiers get buried in small kaiju.",
+      "counter_hint": "Find the main body's core first."
     },
     {
-      "id": "molting_remnant",
-      "kind": "molting remnant",
-      "signature": "Old shell shifts",
-      "beats_normal_powers_by": "Old shell shifts, new debris appears",
-      "counter_hint": "Locate the empty husk"
+      "id": "hidden_core",
+      "kind": "moving-core kaiju",
+      "signature": "Its core moves around inside it.",
+      "beats_normal_powers_by": "Every shot misses the core.",
+      "counter_hint": "Someone who knows kaiju insides from cleanup work."
     },
     {
-      "id": "double_alarm",
-      "kind": "double alarm",
-      "signature": "One shadow crosses two zones",
-      "beats_normal_powers_by": "One shadow crosses two zones, calls repeat",
-      "counter_hint": "Match the footprints"
+      "id": "intelligent",
+      "kind": "intelligent kaiju",
+      "signature": "Plans and talks.",
+      "beats_normal_powers_by": "It predicts tactics.",
+      "counter_hint": "Do something unplanned."
     },
     {
-      "id": "burrowing_juvenile",
-      "kind": "burrowing juvenile",
-      "signature": "Tracks end suddenly",
-      "beats_normal_powers_by": "Tracks end suddenly, the road rises",
-      "counter_hint": "Mark the moving ridge"
+      "id": "sea",
+      "kind": "sea kaiju",
+      "signature": "Attacks from the bay in a storm.",
+      "beats_normal_powers_by": "Guns can't see it underwater.",
+      "counter_hint": "Lure it onto land."
+    },
+    {
+      "id": "revived",
+      "kind": "revived carcass",
+      "signature": "A dead kaiju that wakes up during cleanup.",
+      "beats_normal_powers_by": "No soldiers are there, only cleaners.",
+      "counter_hint": "Cleanup tools and knowledge."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Suit output varies by wearer",
-      "A percentage is not a monster rating",
-      "Kaiju can have smaller accompanying creatures",
-      "Cleanup follows the response",
-      "Identified kaiju receive numbers",
-      "Ordinary recruits cannot transform into kaiju"
+      "Kaiju die only when the core is destroyed.",
+      "Suit percentages strain the body.",
+      "Big kaiju spawn smaller ones.",
+      "No canon characters on screen or named.",
+      "No canon numbered kaiju.",
+      "Do not name the anime in the narration."
     ],
     "canon_characters": [
       "Kafka",
       "Hibino",
-      "Mina Ashiro",
+      "Mina",
+      "Ashiro",
       "Reno",
       "Ichikawa",
       "Kikoru",
       "Shinomiya",
       "Hoshina",
+      "Soshiro",
       "Narumi",
+      "Gen Narumi",
       "Isao",
       "Iharu",
-      "Aoi Kaguragi",
-      "Konomi"
+      "Furuhashi",
+      "Haruichi",
+      "Izumo",
+      "Okonogi"
     ],
     "signature_moves": [
-      "Numbers 1",
-      "Numbers 2",
-      "Numbers 4",
-      "Numbers 6",
-      "Numbers 10",
-      "Kaiju No. 9"
+      "Kaiju No. 8",
+      "Kaiju No. 9",
+      "Kaiju No. 10",
+      "Kaiju No. 6",
+      "Kaiju No. 4",
+      "Kaiju No. 1"
     ],
     "signature_combos": [
-      "Older cleaner becomes a numbered monster",
-      "Prodigy inheriting a parent’s numbered suit"
+      "A 32-year-old cleaner who turns into a humanoid kaiju",
+      "A childhood friend who became captain with a giant cannon"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "I'll stand beside you"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid the numbered kaiju's identities and later war arcs.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No graphic gore; kaiju burst into dust and smoke.",
+      "No real-world disaster imagery."
     ]
   }
 }

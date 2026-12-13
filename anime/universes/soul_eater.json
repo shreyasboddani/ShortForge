@@ -1,16 +1,15 @@
 {
   "id": "soul_eater",
   "title": "Soul Eater",
-  "aliases": [
-    "Soul Eater NOT!"
-  ],
+  "aliases": [],
   "subgenres": [
-    "shonen"
+    "shonen",
+    "supernatural"
   ],
   "status": "draft",
-  "confidence": "low",
+  "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Soul Eater · publisher or series page",
@@ -20,594 +19,736 @@
     }
   ],
   "power_system": {
-    "name": "Soul wavelength resonance",
+    "name": "Weapons and meisters (soul resonance)",
     "system_kind": "supernatural",
-    "source": "Souls have wavelengths",
-    "acquisition": "Pairs learn to synchronize",
-    "visible_signature": "Floating dots",
+    "source": "Souls are visible to trained meisters. Some humans are born able to turn into weapons; meisters wield them by matching soul wavelengths.",
+    "acquisition": "Weapon-born kids and meisters enroll at the academy, pair up, and train their resonance.",
+    "awakening_age": null,
+    "visible_signature": "A partner transforms into a scythe, blade or gun in a flash of light; souls appear as floating blue orbs to a meister.",
     "categories": [
       {
-        "id": "soul_perception",
-        "name": "Soul Perception",
-        "description": "Read soul qualities",
-        "everyday_use": "I count students behind a curtain.",
-        "visual": "Floating dots",
-        "color": "green",
-        "combat_use": "Recognize a missed beat"
-      },
-      {
-        "id": "soul_resonance",
-        "name": "Soul Resonance",
-        "description": "Combine compatible waves",
-        "everyday_use": "We light the class meter together.",
-        "visual": "Twin loops",
-        "color": "cyan",
-        "combat_use": "Match the quietest tick"
-      },
-      {
-        "id": "meister",
-        "name": "Meister",
-        "description": "Partner coordination",
-        "everyday_use": "I call the practice count.",
-        "visual": "Heel taps",
+        "id": "blade",
+        "name": "Blade weapon",
+        "description": "A partner who becomes a scythe, sword or axe.",
+        "everyday_use": "A boy turns his arm into a blade to cut a birthday cake.",
+        "combat_use": "Close-range slashes, resonance-powered giant cuts.",
+        "visual": "Silver blade with a glowing edge.",
         "color": "white",
-        "combat_use": "Count with shadows"
+        "counters": []
+      },
+      {
+        "id": "gun",
+        "name": "Gun weapon",
+        "description": "A partner who becomes a pistol or cannon firing soul wavelength.",
+        "everyday_use": "Twin sisters turn into pistols to pop balloons at a fair.",
+        "combat_use": "Rapid soul shots, a charged cannon blast.",
+        "visual": "Pistols with glowing muzzles.",
+        "color": "pink",
+        "counters": [
+          "blade"
+        ]
+      },
+      {
+        "id": "chain",
+        "name": "Chain and tool weapon",
+        "description": "A partner who becomes a chain, staff or shield.",
+        "everyday_use": "A girl turns into a chain to tie down a runaway cart.",
+        "combat_use": "Binding, defense, tricks.",
+        "visual": "Linked glowing chain.",
+        "color": "gold",
+        "counters": [
+          "gun"
+        ]
+      },
+      {
+        "id": "perception",
+        "name": "Soul perception",
+        "description": "A meister's ability to see souls.",
+        "everyday_use": "A kid can tell who's lying by how their soul shakes.",
+        "combat_use": "Spotting hidden witches and fakes.",
+        "visual": "Floating blue soul orbs with faces.",
+        "color": "cyan",
+        "counters": [
+          "soul_protect"
+        ]
+      },
+      {
+        "id": "wavelength",
+        "name": "Soul wavelength attack",
+        "description": "Pushing your soul's wavelength into an enemy.",
+        "everyday_use": "A teacher stuns a raging bull with one palm.",
+        "combat_use": "Disrupting the enemy's soul directly.",
+        "visual": "Ripples of light from the palm.",
+        "color": "blue",
+        "counters": []
       },
       {
         "id": "soul_protect",
-        "name": "Soul Protect",
-        "description": "Hide a witch wavelength",
-        "everyday_use": "A visitor blends into the queue.",
-        "visual": "Fading halo",
-        "color": "yellow",
-        "combat_use": "Check the invitation"
+        "name": "Soul hiding",
+        "description": "A witch's spell that hides their soul.",
+        "everyday_use": "A shy witch hides her soul to blend in at school.",
+        "combat_use": "Infiltration and surprise.",
+        "visual": "Soul orb shrinking to nothing.",
+        "color": "violet",
+        "counters": [
+          "perception"
+        ]
       }
     ],
     "tiers": [
       {
-        "id": "new_pair",
-        "label": "New pair",
-        "order": 0,
-        "meaning": "testing rhythm"
+        "id": "student",
+        "label": "New student",
+        "meaning": "Just paired with a partner.",
+        "order": 0
       },
       {
-        "id": "field_pair",
-        "label": "Field pair",
-        "order": 1,
-        "meaning": "assigned work"
+        "id": "one_star",
+        "label": "One-star meister",
+        "meaning": "Can take simple missions.",
+        "order": 1
       },
       {
-        "id": "instructor",
-        "label": "Instructor",
-        "order": 2,
-        "meaning": "pair mentor"
+        "id": "two_star",
+        "label": "Two-star meister",
+        "meaning": "Trusted with dangerous missions.",
+        "order": 2
+      },
+      {
+        "id": "three_star",
+        "label": "Three-star meister",
+        "meaning": "Elite; may wield a top weapon.",
+        "order": 3
+      },
+      {
+        "id": "death_weapon",
+        "label": "Death Scythe",
+        "meaning": "A weapon that reached the goal and serves the academy's master.",
+        "order": 4
       }
     ],
     "costs_limits": [
-      "Forcing a mismatch breaks rhythm",
-      "Soul perception is a talent",
-      "Witches can hide their wavelength",
-      "Madness can distort judgment"
+      "A weapon needs a meister to fight at full power.",
+      "Partners with clashing souls can't resonate.",
+      "Resonance tires both partners fast.",
+      "Madness spreads when someone grows too strong too fast."
     ],
     "combat_logic": [
-      "Recognize a missed beat",
-      "Match the quietest tick",
-      "Count with shadows",
-      "Check the invitation"
+      "Matching wavelengths multiplies power; fighting partners fail.",
+      "Weapons collect evil souls to grow.",
+      "Witches are dangerous because they can hide their souls.",
+      "Fear and madness are as dangerous as blades."
     ],
-    "naming_pattern": "Soul <musical metaphor>",
+    "naming_pattern": "<Team name>: <short attack name> (e.g. an OC's 'Lantern Cut')",
     "rules": [
       {
-        "id": "law1",
-        "text": "Souls have wavelengths.",
+        "id": "pairs",
+        "text": "Weapons and meisters fight in pairs; neither reaches full power alone.",
         "kind": "hard"
       },
       {
-        "id": "law2",
-        "text": "Pairs learn to synchronize.",
+        "id": "goal",
+        "text": "A weapon becomes a Death Scythe by taking ninety-nine evil human souls and one witch's soul.",
         "kind": "hard"
       },
       {
-        "id": "law3",
-        "text": "Forcing a mismatch breaks rhythm.",
+        "id": "evil_souls",
+        "text": "Humans who do great evil leave kishin eggs, red souls that weapons can collect.",
         "kind": "hard"
       },
       {
-        "id": "law4",
-        "text": "Soul perception is a talent.",
+        "id": "innocent",
+        "text": "Taking an innocent soul is forbidden.",
         "kind": "hard"
       },
       {
-        "id": "law5",
-        "text": "Witches can hide their wavelength.",
+        "id": "resonance",
+        "text": "Soul resonance only works when partners' wavelengths match.",
         "kind": "hard"
       },
       {
-        "id": "law6",
-        "text": "Madness can distort judgment.",
+        "id": "perception",
+        "text": "Meisters can see souls; ordinary people can't.",
         "kind": "hard"
       },
       {
-        "id": "law7",
-        "text": "Academy assignments have rules.",
+        "id": "witches",
+        "text": "Witches use magic and can hide their souls with a spell.",
         "kind": "hard"
       },
       {
-        "id": "law8",
-        "text": "Resonance depends on compatibility.",
+        "id": "madness",
+        "text": "Madness spreads from great fear and power and can turn anyone.",
         "kind": "hard"
+      },
+      {
+        "id": "academy",
+        "text": "The academy in Death City trains every pair and sends them on missions.",
+        "kind": "hard"
+      },
+      {
+        "id": "style",
+        "text": "Cool poses and style matter to everyone here.",
+        "kind": "soft"
       }
     ],
     "terminology": [
       {
-        "id": "soul",
-        "term": "soul",
-        "meaning": "inner essence",
-        "usage": "My friend explains soul.",
+        "id": "meister",
+        "term": "meister",
+        "meaning": "The one who wields a weapon partner.",
+        "usage": "I'm a meister without a weapon.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "weapon",
+        "term": "weapon",
+        "meaning": "A person who turns into a weapon.",
+        "usage": "My partner's a weapon, not a tool.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "resonance",
+        "term": "soul resonance",
+        "meaning": "Matching wavelengths for power.",
+        "usage": "We finally hit soul resonance.",
         "canon_proper_noun": false
       },
       {
         "id": "wavelength",
-        "term": "wavelength",
-        "meaning": "soul pattern",
-        "usage": "I ask about wavelength.",
+        "term": "soul wavelength",
+        "meaning": "The vibration of your soul.",
+        "usage": "Our wavelengths don't match.",
         "canon_proper_noun": false
       },
       {
-        "id": "witch",
-        "term": "witch",
-        "meaning": "magic user",
-        "usage": "I finally get what they mean by witch.",
-        "canon_proper_noun": false
+        "id": "kishin_egg",
+        "term": "kishin egg",
+        "meaning": "An evil human soul.",
+        "usage": "That's my ninety-eighth kishin egg.",
+        "canon_proper_noun": true
       },
       {
-        "id": "madness",
-        "term": "madness",
-        "meaning": "distorting influence",
-        "usage": "I finally get what they mean by madness.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "partner",
-        "term": "partner",
-        "meaning": "resonance companion",
-        "usage": "My friend explains partner.",
-        "canon_proper_noun": false
+        "id": "death_scythe",
+        "term": "Death Scythe",
+        "meaning": "The top rank a weapon can reach.",
+        "usage": "He wants to be a Death Scythe.",
+        "canon_proper_noun": true
       },
       {
         "id": "dwma",
         "term": "DWMA",
-        "meaning": "academy",
-        "usage": "I finally get what they mean by DWMA.",
-        "canon_proper_noun": false
+        "meaning": "The weapon and meister academy.",
+        "usage": "Back to the DWMA.",
+        "canon_proper_noun": true
       },
       {
         "id": "death_city",
         "term": "Death City",
-        "meaning": "academy town",
-        "usage": "We call it Death City.",
-        "canon_proper_noun": false
+        "meaning": "The desert city around the academy.",
+        "usage": "Nobody sleeps in Death City.",
+        "canon_proper_noun": true
       },
       {
-        "id": "kishin",
-        "term": "Kishin",
-        "meaning": "catastrophic being",
-        "usage": "My friend explains Kishin.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "soul_perception",
-        "term": "Soul Perception",
-        "meaning": "Read soul qualities",
-        "usage": "I count students behind a curtain.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "soul_resonance",
-        "term": "Soul Resonance",
-        "meaning": "Combine compatible waves",
-        "usage": "We light the class meter together.",
-        "canon_proper_noun": false
-      },
-      {
-        "id": "meister",
-        "term": "Meister",
-        "meaning": "Partner coordination",
-        "usage": "I call the practice count.",
+        "id": "witch",
+        "term": "witch",
+        "meaning": "A magic user, the academy's old enemy.",
+        "usage": "There's a witch in my class.",
         "canon_proper_noun": false
       },
       {
         "id": "soul_protect",
         "term": "Soul Protect",
-        "meaning": "Hide a witch wavelength",
-        "usage": "A visitor blends into the queue.",
+        "meaning": "A witch spell hiding the soul.",
+        "usage": "She used Soul Protect.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "madness",
+        "term": "madness",
+        "meaning": "Fear and power twisting the mind.",
+        "usage": "The madness is getting to him.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kishin",
+        "term": "kishin",
+        "meaning": "A god-like monster born from evil souls.",
+        "usage": "He's turning into a kishin.",
+        "canon_proper_noun": true
+      },
+      {
+        "id": "mission",
+        "term": "mission",
+        "meaning": "A soul-collecting assignment.",
+        "usage": "We got a mission in Italy.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "partner",
+        "term": "partner",
+        "meaning": "Your weapon or meister.",
+        "usage": "I need a new partner.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "black_blood",
+        "term": "black blood",
+        "meaning": "Corrupted blood that resists cuts and feeds madness.",
+        "usage": "He's got black blood.",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "stars",
+        "term": "star rank",
+        "meaning": "A meister's rank.",
+        "usage": "I'm only one-star.",
         "canon_proper_noun": false
       }
     ]
   },
   "visual_dna": {
-    "linework": "Crooked checker edges",
-    "shading": "black shadow planes with cream trim",
-    "lighting": "Hard theatrical spots",
-    "atmosphere": "Gothic slapstick",
+    "linework": "Spiky gothic lines, skinny limbs, big stylized eyes.",
+    "shading": "High-contrast black shadows, flat bright colors.",
+    "lighting": "A grinning sun by day and a grinning moon by night.",
+    "atmosphere": "Spooky Halloween desert city with crooked buildings, candles and skulls.",
     "palette": [
-      "black",
-      "lime",
-      "lilac",
-      "cream"
+      "skull white",
+      "blood red",
+      "night black",
+      "mustard yellow",
+      "soul blue"
     ],
     "composition": [
-      "insert view at Beat Lab",
-      "follow view at Pair Hall",
-      "low view at Music Loft",
-      "overhead view at Clock Hill"
+      "meister holding a scythe against the moon",
+      "partners posed back to back",
+      "crooked city on a cliff"
     ],
     "vfx_language": [
-      "Floating dots",
-      "Twin loops",
-      "Heel taps",
-      "Fading halo"
+      "glowing soul orbs",
+      "weapon transformation flash",
+      "wavelength ripples",
+      "black madness smoke"
     ],
     "signature_shapes": [
-      "spiral dial",
-      "crooked organ",
-      "zigzag stands"
+      "skull masks and skull ornaments",
+      "crooked spires",
+      "grinning sun and moon"
     ]
   },
   "render_map": {
     "mark_kind": "aura",
-    "mark_meaning": "Editorial cue for Soul wavelength resonance status",
+    "mark_meaning": "A meister sees each person's soul glow.",
     "hero_power_colors": [
-      "green",
-      "cyan",
       "white",
-      "yellow"
+      "cyan",
+      "blue",
+      "pink",
+      "gold"
     ],
-    "crowd_color": "orange",
-    "threat_color": "violet",
-    "cast_style": "orb",
-    "power_style": "flare",
-    "camera_bias": [
-      "insert",
-      "follow",
-      "low",
-      "overhead"
-    ],
-    "floors": [
-      "tile",
-      "wood",
-      "grass",
-      "dirt",
-      "stone"
-    ],
-    "walls": [
-      "wood",
-      "navy",
-      "brown",
-      "teal"
+    "crowd_color": "yellow",
+    "threat_color": "red",
+    "moods": [
+      "gloomy",
+      "warm",
+      "neon"
     ],
     "backdrops": [
-      "walls",
+      "desert",
       "city",
-      "moon",
-      "houses",
-      "schoolyard",
-      "desert"
+      "ruins",
+      "alley",
+      "moon"
     ],
-    "moods": [
-      "neon",
-      "pastel",
-      "warm"
+    "floors": [
+      "stone",
+      "sand",
+      "street",
+      "tile"
+    ],
+    "walls": [
+      "black",
+      "gray",
+      "cream",
+      "red"
+    ],
+    "cast_style": "slash",
+    "power_style": "ring",
+    "camera_bias": [
+      "low",
+      "wide",
+      "two"
     ]
   },
   "character_design": {
     "silhouettes": [
-      "black short plaid coat",
-      "lime flared jacket",
-      "lilac striped waistcoat",
-      "cream round shawl"
+      "skinny meister in a long coat with a scythe",
+      "tall partner with spiky hair",
+      "witch with a pointed hat"
     ],
     "wardrobe": [
       {
-        "id": "conductor",
-        "who": "conductor",
-        "description": "black short plaid coat",
-        "renderer_outfit": "scarf",
-        "target_outfit": ""
-      },
-      {
-        "id": "partner",
-        "who": "partner",
-        "description": "lime flared jacket",
+        "id": "academy",
+        "who": "Students",
+        "description": "Sweater vests, plaid skirts, long coats, skull pins.",
         "renderer_outfit": "varsity",
-        "target_outfit": ""
+        "target_outfit": "gakuran"
       },
       {
-        "id": "tutor",
-        "who": "tutor",
-        "description": "lilac striped waistcoat",
-        "renderer_outfit": "overalls",
-        "target_outfit": ""
-      },
-      {
-        "id": "visitor",
-        "who": "visitor",
-        "description": "cream round shawl",
+        "id": "witch",
+        "who": "Witches",
+        "description": "Long dark dresses, pointed hats with animal themes.",
         "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "teacher",
+        "who": "Teachers",
+        "description": "Lab coats with stitches, suits.",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "townsfolk",
+        "who": "Death City residents",
+        "description": "Dark hoodies, scarves.",
+        "renderer_outfit": "hoodie",
         "target_outfit": ""
       }
     ],
     "hair_face": [
-      "Square reading frames",
-      "Scattered freckles",
-      "Wide cheeks and a blunt fringe"
+      "sharp teeth for weapons",
+      "pigtails, spiky or stitched looks",
+      "skull motifs on gloves and boots"
     ],
     "gear": [
       {
-        "id": "meter",
-        "name": "meter",
-        "looks_like": "black meter with a lime edge",
-        "sculpt_hint": "Shape the meter silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "scythe",
+        "name": "scythe",
+        "looks_like": "a red-and-black scythe with a long silver blade",
+        "sculpt_hint": "long cylinder handle, curved flat blade on top, ring joint"
       },
       {
-        "id": "badge",
-        "name": "badge",
-        "looks_like": "lime badge with a lilac edge",
-        "sculpt_hint": "Shape the badge silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "mirror",
+        "name": "call mirror",
+        "looks_like": "a hand mirror used to call the headmaster",
+        "sculpt_hint": "round flat disc in a frame, short handle"
       },
       {
-        "id": "drum",
-        "name": "drum",
-        "looks_like": "lilac drum with a cream edge",
-        "sculpt_hint": "Shape the drum silhouette in three masses. Separate edge, small worn patch and two contrasting accents."
+        "id": "lantern",
+        "name": "pumpkin lantern",
+        "looks_like": "a carved pumpkin with a candle",
+        "sculpt_hint": "squashed sphere, small stem cylinder, cut-out face"
       }
     ],
+    "species_traits": [
+      "humans",
+      "weapon-born humans",
+      "witches",
+      "monsters from evil souls"
+    ],
+    "faction_marks": [
+      "skull emblem of the academy",
+      "witch animal motifs"
+    ],
     "oc_rules": [
-      "Keep the conductor distinct from Maka",
-      "Give the partner a unique profile",
-      "Borrow the lilac from Music Loft for a sleeve seam",
-      "Avoid canon insignia or a recognizable face"
+      "No pigtailed girl meister with a red-eyed scythe boy.",
+      "No loud blue-haired assassin with a ninja-blade partner.",
+      "No reaper's son with three white stripes in his hair and twin pistols.",
+      "OC weapons transform into original forms."
     ]
   },
   "world": {
     "regions": [
       "Death City",
-      "Nevada",
-      "Italy"
+      "the desert around it",
+      "old European cities",
+      "witch hideouts",
+      "the moon"
     ],
     "institutions": [
-      "DWMA",
-      "Academy infirmary",
-      "Witch community"
+      "the weapon and meister academy",
+      "the headmaster's Death Room",
+      "the witch order"
     ],
     "factions": [
-      "conductor",
-      "partner",
-      "tutor",
-      "visitor"
+      "meisters and weapons",
+      "witches",
+      "evil soul hunters",
+      "madness cults"
     ],
     "hierarchy": [
-      "New pair",
-      "Field pair",
-      "Instructor"
+      "Death Scythes",
+      "three-star meisters",
+      "two-star",
+      "one-star",
+      "new students"
     ],
     "everyday_life": [
-      "I count students behind a curtain.",
-      "We light the class meter together.",
-      "I call the practice count.",
-      "A visitor blends into the queue.",
-      "A conductor returns the meter to Beat Lab.",
-      "A partner returns the badge to Pair Hall.",
-      "A tutor returns the drum to Music Loft."
+      "A boy turns his arm into a blade to cut a birthday cake.",
+      "Twin sisters turn into pistols to pop balloons at the fair.",
+      "A kid can tell who's lying by how their soul shakes.",
+      "Students post mission slips on the academy board.",
+      "A shy witch hides her soul to blend in at school.",
+      "The grinning moon rises and shops light skull candles.",
+      "A teacher stuns a raging bull with one palm."
     ],
     "environments": [
       {
-        "id": "beat_lab",
-        "name": "Beat Lab",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "wood",
-        "backdrop": "walls",
-        "mood": "neon",
-        "visual_brief": "Meter beside the spiral dial, black against lime",
-        "architecture": "open-sided ramp",
-        "lighting": "Hard theatrical spots across the spiral dial",
-        "key_objects": [
-          "meter",
-          "spiral dial"
-        ],
-        "landmark_hint": "Nest spiral dial against the open-sided ramp"
-      },
-      {
-        "id": "pair_hall",
-        "name": "Pair Hall",
-        "kind": "interior",
-        "floor": "wood",
-        "walls": "navy",
-        "backdrop": "city",
-        "mood": "pastel",
-        "visual_brief": "Badge beside the twin podiums, lime against lilac",
-        "architecture": "open-sided bays",
-        "lighting": "Hard theatrical spots across the twin podiums",
-        "key_objects": [
-          "badge",
-          "twin podiums"
-        ],
-        "landmark_hint": "Nest twin podiums against the open-sided bays"
-      },
-      {
-        "id": "music_loft",
-        "name": "Music Loft",
-        "kind": "interior",
-        "floor": "tile",
-        "walls": "brown",
-        "backdrop": "moon",
-        "mood": "warm",
-        "visual_brief": "Drum beside the crooked organ, lilac against cream",
-        "architecture": "tilted walkway",
-        "lighting": "Hard theatrical spots across the crooked organ",
-        "key_objects": [
-          "drum",
-          "crooked organ"
-        ],
-        "landmark_hint": "Nest crooked organ against the tilted walkway"
-      },
-      {
-        "id": "clock_hill",
-        "name": "Clock Hill",
-        "kind": "exterior",
-        "floor": "grass",
-        "walls": "teal",
-        "backdrop": "houses",
-        "mood": "pastel",
-        "visual_brief": "Ticket beside the leaning clock, cream against black",
-        "architecture": "sloping overlook",
-        "lighting": "Hard theatrical spots across the leaning clock",
-        "key_objects": [
-          "ticket",
-          "leaning clock"
-        ],
-        "landmark_hint": "Stack leaning clock against the sloping overlook"
-      },
-      {
-        "id": "tile_court",
-        "name": "Tile Court",
-        "kind": "exterior",
-        "floor": "dirt",
-        "walls": "brown",
-        "backdrop": "schoolyard",
-        "mood": "neon",
-        "visual_brief": "Mat beside the zigzag stands, black against lime",
-        "architecture": "split terraces",
-        "lighting": "Hard theatrical spots across the zigzag stands",
-        "key_objects": [
-          "mat",
-          "zigzag stands"
-        ],
-        "landmark_hint": "Stagger zigzag stands against the split terraces"
-      },
-      {
-        "id": "dune_stop",
-        "name": "Dune Stop",
+        "id": "academy",
+        "name": "Academy Steps",
         "kind": "exterior",
         "floor": "stone",
-        "walls": "wood",
-        "backdrop": "desert",
-        "mood": "pastel",
-        "visual_brief": "Cup beside the bent awning, lime against lilac",
-        "architecture": "timber-framed crossing",
-        "lighting": "Hard theatrical spots across the bent awning",
+        "walls": "cream",
+        "backdrop": "city",
+        "mood": "warm",
+        "visual_brief": "Endless stairs up to a skull-faced academy",
+        "architecture": "Gothic spires with candle spikes",
+        "lighting": "Grinning sun",
         "key_objects": [
-          "cup",
-          "bent awning"
+          "stairs",
+          "candle_spike",
+          "skull_ornament"
         ],
-        "landmark_hint": "Frame bent awning against the timber-framed crossing"
+        "landmark_hint": "the skull-faced academy front"
+      },
+      {
+        "id": "classroom",
+        "name": "Lecture Hall",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Tiered classroom with a big chalkboard",
+        "architecture": "Curved desks",
+        "lighting": "Window light",
+        "key_objects": [
+          "desk",
+          "chalkboard",
+          "lectern"
+        ],
+        "landmark_hint": "a stitched-up teacher's chair"
+      },
+      {
+        "id": "death_room",
+        "name": "Mirror Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Sky-painted room with crosses and a giant mirror",
+        "architecture": "Guillotine-shaped arches",
+        "lighting": "Soft blue",
+        "key_objects": [
+          "mirror",
+          "arch",
+          "cross"
+        ],
+        "landmark_hint": "a row of arch gates"
+      },
+      {
+        "id": "street",
+        "name": "Crooked Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "gray",
+        "backdrop": "alley",
+        "mood": "gloomy",
+        "visual_brief": "Bent buildings and pumpkin lamps",
+        "architecture": "Crooked houses",
+        "lighting": "Grinning moon",
+        "key_objects": [
+          "lamp",
+          "pumpkin",
+          "crate"
+        ],
+        "landmark_hint": "a leaning clock tower"
+      },
+      {
+        "id": "desert",
+        "name": "Desert Outskirts",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "orange",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Red desert with cacti and skulls",
+        "architecture": "Rock arches",
+        "lighting": "Hot sun",
+        "key_objects": [
+          "cactus",
+          "rock",
+          "skull"
+        ],
+        "landmark_hint": "a giant cow skull"
+      },
+      {
+        "id": "church",
+        "name": "Ruined Church",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Broken church with moonlight through the roof",
+        "architecture": "Broken arches, pews",
+        "lighting": "Moon shaft",
+        "key_objects": [
+          "pew",
+          "altar",
+          "rubble"
+        ],
+        "landmark_hint": "a shattered rose window"
+      },
+      {
+        "id": "cafe",
+        "name": "Late-Night Café",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Diner with skull-shaped mugs",
+        "architecture": "Booths and counter",
+        "lighting": "Neon sign",
+        "key_objects": [
+          "booth",
+          "counter",
+          "mug"
+        ],
+        "landmark_hint": "a skull neon sign"
       }
     ]
   },
   "tone": {
-    "vibe": "Gothic slapstick",
-    "stakes": "Repair trust",
-    "humor": "Out of tune applause",
-    "pacing": "Quick first tests and a long decision",
+    "vibe": "Spooky, stylish and goofy, with real fear underneath.",
+    "stakes": "A partner's trust, a soul, the city's sanity.",
+    "humor": "Show-offs, symmetry obsession, slapstick.",
+    "pacing": "Mission intro, a creepy reveal, a resonance climax.",
     "themes": [
-      "Repair trust",
-      "Gothic slapstick",
-      "Trust between conductor and partner"
+      "trusting your partner",
+      "courage over fear",
+      "not letting power make you mad",
+      "finding where you belong"
     ]
   },
   "story_shapes": [
     {
       "id": "underdog_reveal",
-      "fit": "copy choir tests whether the conductor can recognize a missed beat",
-      "world_hook": "At our academy, the loudest soul can drown out a partner."
-    },
-    {
-      "id": "mentor_debt",
-      "fit": "broken duet tests whether the partner can match the quietest tick",
-      "world_hook": "We light the class meter together."
+      "fit": "A weapon who can't transform properly.",
+      "world_hook": "In this town, half the kids at school can turn into weapons."
     },
     {
       "id": "rival_to_ally",
-      "fit": "empty classroom tests whether the tutor can count with shadows",
-      "world_hook": "I call the practice count."
+      "fit": "Two mismatched partners forced together.",
+      "world_hook": "In this town, you can't fight unless your soul matches someone else's."
     },
     {
       "id": "protector_secret",
-      "fit": "masked guest tests whether the visitor can check the invitation",
-      "world_hook": "A visitor blends into the queue."
+      "fit": "A witch hiding at school is protecting someone.",
+      "world_hook": "In this town, every witch is an enemy, so nobody checks the new girl."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Hunting an evil soul in a spooky town.",
+      "world_hook": "In this town, bad people leave red souls behind."
     }
   ],
   "threats": [
     {
-      "id": "copy_choir",
-      "kind": "copy choir",
-      "signature": "Echoes impersonate friends",
-      "beats_normal_powers_by": "Echoes impersonate friends, counts double",
-      "counter_hint": "Recognize a missed beat"
+      "id": "hidden_witch",
+      "kind": "hidden witch",
+      "signature": "Hides her soul and sabotages from inside.",
+      "beats_normal_powers_by": "Soul perception can't find her.",
+      "counter_hint": "Notice something other than her soul, like a habit."
     },
     {
-      "id": "broken_duet",
-      "kind": "broken duet",
-      "signature": "The faster pulse leads",
-      "beats_normal_powers_by": "The faster pulse leads, the slower falls away",
-      "counter_hint": "Match the quietest tick"
+      "id": "madness",
+      "kind": "madness outbreak",
+      "signature": "A sound or symbol driving people mad.",
+      "beats_normal_powers_by": "The stronger you are, the faster it spreads into you.",
+      "counter_hint": "A calm, low-power soul that keeps others steady."
     },
     {
-      "id": "empty_classroom",
-      "kind": "empty classroom",
-      "signature": "Voices return late",
-      "beats_normal_powers_by": "Voices return late, steps scatter",
-      "counter_hint": "Count with shadows"
+      "id": "evil_soul",
+      "kind": "pre-kishin killer",
+      "signature": "A human eating souls, getting monstrous.",
+      "beats_normal_powers_by": "Grows with each soul.",
+      "counter_hint": "Perfect resonance at the right moment."
     },
     {
-      "id": "masked_guest",
-      "kind": "masked guest",
-      "signature": "Everyone seems ordinary",
-      "beats_normal_powers_by": "Everyone seems ordinary, a disguise holds",
-      "counter_hint": "Check the invitation"
+      "id": "black_blood",
+      "kind": "black blood fighter",
+      "signature": "Blood hardens into armor against blades.",
+      "beats_normal_powers_by": "Cuts don't land.",
+      "counter_hint": "Wavelength attacks that hit the soul, not the body."
+    },
+    {
+      "id": "golem",
+      "kind": "magic golem",
+      "signature": "A stone giant built by witch magic.",
+      "beats_normal_powers_by": "No soul to perceive.",
+      "counter_hint": "Break the magic seal powering it."
     }
   ],
   "guardrails": {
     "never_break": [
-      "Forcing a mismatch breaks rhythm",
-      "Soul perception is a talent",
-      "Witches can hide their wavelength",
-      "Madness can distort judgment",
-      "Academy assignments have rules",
-      "Resonance depends on compatibility"
+      "No innocent souls taken.",
+      "Weapons need meisters to fight at full strength.",
+      "Witches can hide their souls.",
+      "No canon characters on screen or named.",
+      "No canon attack names.",
+      "Do not name the anime in the narration."
     ],
     "canon_characters": [
       "Maka",
-      "Albarn",
       "Soul Evans",
       "Black Star",
       "Tsubaki",
       "Death the Kid",
-      "Liz Thompson",
-      "Patty Thompson",
+      "Kid",
+      "Liz",
+      "Patty",
       "Crona",
       "Medusa",
       "Stein",
+      "Spirit",
+      "Lord Death",
       "Asura",
-      "Blair"
+      "Excalibur",
+      "Blair",
+      "Marie",
+      "Arachne",
+      "Ragnarok",
+      "Sid",
+      "Free",
+      "Eruka",
+      "Justin",
+      "Giriko"
     ],
     "signature_moves": [
       "Witch Hunter",
-      "Demon Hunter",
       "Kishin Hunter",
-      "Black Blood",
-      "Vector Arrow",
-      "Madness of Order"
+      "Genie Hunter",
+      "Death Cannon",
+      "Black Star Big Wave",
+      "Screech Alpha",
+      "Shadow Star"
     ],
     "signature_combos": [
-      "Symmetry obsessed child of Death",
-      "Pigtail student and white-haired jazz partner"
+      "Pigtailed meister with a red-eyed scythe boy partner",
+      "Reaper's son with twin pistol sisters"
     ],
-    "spoiler_policy": "Stay in the introductory setting. Avoid identity twists and final outcomes.",
+    "famous_lines": [
+      "Excalibur!"
+    ],
+    "canon_noun_budget": 2,
+    "spoiler_policy": "Avoid the final moon arc and the kishin's fate.",
     "content_limits": [
-      "Avoid graphic injuries",
-      "Keep peril stylised and rescues legible"
+      "No graphic gore; souls leave as glowing orbs.",
+      "Keep madness scary but not disturbing."
     ]
   }
 }

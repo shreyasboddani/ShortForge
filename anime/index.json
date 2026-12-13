@@ -146,13 +146,14 @@
       "Ao no Exorcist"
     ],
     "subgenres": [
-      "shonen"
+      "shonen",
+      "supernatural"
     ],
     "system_kind": "supernatural",
-    "system_name": "Meister disciplines",
+    "system_name": "Exorcism meisters vs demons of Gehenna",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "911366eaefb0f43453975f55276bb036d32d5adc93468408ddf046e45a302a77"
+    "depth_score": 90,
+    "file_sha": "a8e9ef33d2d8a6a580e2587d4c6ac7b40f1a6a0a8faa7e2d72e5e7d5c3628b52"
   },
   {
     "id": "blue_lock",
@@ -257,10 +258,10 @@
       "supernatural"
     ],
     "system_kind": "supernatural",
-    "system_name": "Psychic gifts and uncanny encounters",
+    "system_name": "Ghosts, aliens and spirit powers (yokai vs UFOs)",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "f4831c9778987178ac2ee967d3e9acca202f82e52bb4f9a8fda3fe78aa89e391"
+    "depth_score": 90,
+    "file_sha": "e042b1715ee46d5ff7f64d507f99674499464d489cd418eb733ee5a906675296"
   },
   {
     "id": "danganronpa",
@@ -344,17 +345,19 @@
     "id": "dragon_ball",
     "title": "Dragon Ball",
     "aliases": [
-      "DBZ"
+      "Dragon Ball Z",
+      "DBZ",
+      "Dragon Ball Super"
     ],
     "subgenres": [
       "shonen",
       "martial_arts"
     ],
     "system_kind": "technique",
-    "system_name": "Ki training",
+    "system_name": "Ki (life energy) martial arts",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "8adc5488d333250dcd9168dfdb8671e0e7c5a67ad2bd4abf160c61556c513b72"
+    "depth_score": 90,
+    "file_sha": "741b5630642fbfaecdc110ca2c52dc6a6b2d40e630b5503ff49c75a9bb094289"
   },
   {
     "id": "erased",
@@ -375,16 +378,16 @@
     "id": "fairy_tail",
     "title": "Fairy Tail",
     "aliases": [
-      "FairyTail"
+      "FT"
     ],
     "subgenres": [
       "shonen"
     ],
     "system_kind": "supernatural",
-    "system_name": "Guild magic",
+    "system_name": "Guild wizard magic (Ethernano and magic power)",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "00f52f6566dff6c73669c724af033b6a6e11c19df1b816730a030d14ef5d4663"
+    "depth_score": 90,
+    "file_sha": "6dcc1e7e9e925a4c60bbc92b2abe8af7a17b1aae71fc7cc8554fa8b65e4eb58e"
   },
   {
     "id": "fire_force",
@@ -393,13 +396,14 @@
       "Enen no Shouboutai"
     ],
     "subgenres": [
-      "shonen"
+      "shonen",
+      "supernatural"
     ],
     "system_kind": "supernatural",
-    "system_name": "Ignition generations",
+    "system_name": "Pyrokinesis and Infernals (Special Fire Force)",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "f1151ad1ba18ef5db80f8cd9107629ac4a323f4236cb37d1c49b686e17b8caf4"
+    "depth_score": 90,
+    "file_sha": "865882f77ed5f74021cad8a902ed520f4c900d9f2c511f10098c36e9e486af29"
   },
   {
     "id": "food_wars",
@@ -546,17 +550,18 @@
     "id": "kaiju_no_8",
     "title": "Kaiju No. 8",
     "aliases": [
-      "Kaiju No 8"
+      "Kaiju 8",
+      "Kaijuu 8-gou"
     ],
     "subgenres": [
       "shonen",
       "scifi_mecha"
     ],
     "system_kind": "technology",
-    "system_name": "Suit compatibility and response",
+    "system_name": "Defense Force combat suits vs kaiju",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "f1845108b0954e2884d03b43dbde7dad5eed0d11c0d0121fcec87e54a3537353"
+    "depth_score": 90,
+    "file_sha": "d591c87b5d51556265b4de3c92ddebecde02a93afba7a35643593f3f580336dd"
   },
   {
     "id": "kuroko",
@@ -607,16 +612,17 @@
     "id": "magi",
     "title": "Magi: The Labyrinth of Magic",
     "aliases": [
-      "Magi The Labyrinth of Magic"
+      "Magi"
     ],
     "subgenres": [
-      "shonen"
+      "shonen",
+      "slice_fantasy"
     ],
     "system_kind": "supernatural",
-    "system_name": "Magoi and Rukh",
+    "system_name": "Rukh, magoi, Djinn Metal Vessels and magic",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "49d795541461c2b54eeda28f909013e666f7340826b1fe08f01f44cdb15a969e"
+    "depth_score": 90,
+    "file_sha": "577f916cce8f656ad718f6f37a7646d8745e255ebb508ba1a262e73e8e0001c8"
   },
   {
     "id": "mashle",
@@ -625,13 +631,14 @@
       "Mashle"
     ],
     "subgenres": [
-      "shonen"
+      "shonen",
+      "slice_fantasy"
     ],
     "system_kind": "supernatural",
-    "system_name": "Magic lines and academy merit",
+    "system_name": "Magic marks and wand magic in a magic-ruled society",
     "status": "draft",
-    "depth_score": 74,
-    "file_sha": "a54f649f9915cf5747228c5330903961953fe1d391440085284d1a5f789d8f14"
+    "depth_score": 90,
+    "file_sha": "20123584e546fe17068be2655f99fdffdcb26a14e3519a5a10bb6e847541e83d"
   },
   {
     "id": "megalo_box",
@@ -656,13 +663,14 @@
       "Mob Psycho"
     ],
     "subgenres": [
-      "shonen"
+      "shonen",
+      "supernatural"
     ],
     "system_kind": "supernatural",
-    "system_name": "Psychic ability and spirits",
+    "system_name": "Psychic powers (espers) and evil spirits",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "4aa7839bae1be8121a88622959ee0cf53d3bc0d8e84e21727c96715ce5352528"
+    "depth_score": 90,
+    "file_sha": "419732bdb68f955632f998f5b24d7a16288fc1b93f5454f47647e0e50b7c8e64"
   },
   {
     "id": "gundam_uc",
@@ -763,16 +771,17 @@
     "id": "one_punch_man",
     "title": "One-Punch Man",
     "aliases": [
-      "OPM"
+      "OPM",
+      "Wanpanman"
     ],
     "subgenres": [
       "shonen"
     ],
     "system_kind": "social",
-    "system_name": "Hero Association classes",
+    "system_name": "Professional heroes vs monsters (Hero Association ranks)",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "6a308e2e1bb9e96ebae483079ae468adc096eee484af5098cf52fd3f8ce44f42"
+    "depth_score": 90,
+    "file_sha": "4f2ceff887ed4214f442c737281fb64e7b1988edbeea50434c3b9d77d9d9cd4a"
   },
   {
     "id": "pokemon",
@@ -900,17 +909,16 @@
   {
     "id": "soul_eater",
     "title": "Soul Eater",
-    "aliases": [
-      "Soul Eater NOT!"
-    ],
+    "aliases": [],
     "subgenres": [
-      "shonen"
+      "shonen",
+      "supernatural"
     ],
     "system_kind": "supernatural",
-    "system_name": "Soul wavelength resonance",
+    "system_name": "Weapons and meisters (soul resonance)",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "fd76ac84e87e9aecf489de564b97221038e9a919a4053088a618cf0ec2a24b92"
+    "depth_score": 90,
+    "file_sha": "30b1de8770a437fd13c2bf58fb42455e4ab29ce7bad76df85d44bbc9e564c394"
   },
   {
     "id": "spy_x_family",
@@ -1054,16 +1062,18 @@
     "id": "yu_yu_hakusho",
     "title": "Yu Yu Hakusho",
     "aliases": [
-      "YuYu Hakusho"
+      "YuYu Hakusho",
+      "Ghost Files"
     ],
     "subgenres": [
-      "shonen"
+      "shonen",
+      "supernatural"
     ],
     "system_kind": "supernatural",
-    "system_name": "Spirit and demon energy",
+    "system_name": "Spirit energy, demon energy and the three worlds",
     "status": "draft",
-    "depth_score": 75,
-    "file_sha": "4419c26c4f76146896056ca1c976800163c67d56204428639f3f60f0198a25da"
+    "depth_score": 90,
+    "file_sha": "98a7e9b16bb963927d89ab5f23df1a1a2d6391d198c9dba8429e087aef9139bd"
   },
   {
     "id": "yu_gi_oh",
