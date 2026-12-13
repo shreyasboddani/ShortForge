@@ -54,10 +54,10 @@
       "isekai"
     ],
     "system_kind": "supernatural",
-    "system_name": "mana devouring, class society",
+    "system_name": "Mana devouring fever, noble magic tools and modern know-how",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "fd54149a8bbaedf71bb24b518eba34406786b116b6759fb18e5592d8b892f7ca"
+    "depth_score": 90,
+    "file_sha": "0b8ece693b1be4831e8dc2d98ddd6b7a080c99baf040d07f144cb603e9b2ff6c"
   },
   {
     "id": "assassination_classroom",
@@ -101,10 +101,10 @@
       "sports"
     ],
     "system_kind": "technology",
-    "system_name": "bit-beasts, spinning tops",
+    "system_name": "Spinning tops, launch technique and bit-beast spirits",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "a7c6e80f72008faa5275c1c25bd87680bf2bfacab17eda589d7bb5d2b159b18e"
+    "depth_score": 90,
+    "file_sha": "2cf874e45a6652f068c6e2baa9b49f865e9f085ae97ef62f8ec66e6883bf8b6b"
   },
   {
     "id": "black_clover",
@@ -273,10 +273,10 @@
       "psychological"
     ],
     "system_kind": "social",
-    "system_name": "killing game, class trials",
+    "system_name": "Ultimate talents, class trials and a robot headmaster's killing game",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "02f5a357267d9fb8a92db5708482803d1106960ded3e9f37802ba823c3d2702e"
+    "depth_score": 90,
+    "file_sha": "abe678fc50bdf8d05b93c5ed6661f779537d0599cb588428fe23a6fbb2529a09"
   },
   {
     "id": "darling_franxx",
@@ -303,10 +303,10 @@
       "slice_fantasy"
     ],
     "system_kind": "supernatural",
-    "system_name": "dungeon ecology, magic",
+    "system_name": "Dungeon ecology, monster cooking and ancient magic",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "35eeab521196e0c6b29b516dc8d4679106804ed69799a86a9dd5a04f59666c57"
+    "depth_score": 90,
+    "file_sha": "628564d9fa9cc14766efeb6758a88eebe5865e3a6aa67febc53aa8d4020754fd"
   },
   {
     "id": "demon_slayer",
@@ -336,10 +336,10 @@
       "creature"
     ],
     "system_kind": "technology",
-    "system_name": "Digivolution, Digital World",
+    "system_name": "Digital monster partners, digivolution and chosen-child devices",
     "status": "draft",
-    "depth_score": 79,
-    "file_sha": "625f0bb2ca50a4228939129848c4dc8f99657fb90294afb32613cb976a6a1d2c"
+    "depth_score": 90,
+    "file_sha": "c39df5db59dfa6536d3b130d4c2350f39892636e898432dee6d38ce6a03547f1"
   },
   {
     "id": "dragon_ball",
@@ -369,10 +369,10 @@
       "psychological"
     ],
     "system_kind": "supernatural",
-    "system_name": "revival time-slip",
+    "system_name": "Revival: short time rewinds triggered by danger nearby",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "d50fa0b02a8dfa08468ae702618e173c7ccf881f6fef0e4b714bce6c523f900e"
+    "depth_score": 90,
+    "file_sha": "3c6ba4401b3041a89b8cb04042e18b52037f10a83c04b5ab2f480c418b6a123b"
   },
   {
     "id": "fairy_tail",
@@ -588,10 +588,10 @@
       "magical_girl"
     ],
     "system_kind": "supernatural",
-    "system_name": "witch academy, wands",
+    "system_name": "Witch academy spells, ley lines and belief-powered magic",
     "status": "draft",
-    "depth_score": 79,
-    "file_sha": "99ba67635b559a88639bca87e0a908fe7d8a42de8d689c413a91c30fbabc59ca"
+    "depth_score": 90,
+    "file_sha": "13c127e0ce6efe76155ff0d8c49894d63ce5ad7d737141a23086b73b5f9d1044"
   },
   {
     "id": "macross",
@@ -962,10 +962,10 @@
       "psychological"
     ],
     "system_kind": "none",
-    "system_name": "court mysteries, medicine",
+    "system_name": "Herbal medicine, poison knowledge and palace intrigue",
     "status": "draft",
-    "depth_score": 77,
-    "file_sha": "73b40313785fb6fdd3f474c2992fd73df626ec1f5a71e12e8efdd4ddadc2926a"
+    "depth_score": 90,
+    "file_sha": "ce8623bfcf31ba59930e6b72eb29e287d42b63b72b986bafa8556acd5959c7b4"
   },
   {
     "id": "prince_of_tennis",
@@ -1086,9 +1086,9 @@
       "creature"
     ],
     "system_kind": "social",
-    "system_name": "Duel Monsters, card rules",
+    "system_name": "Card duels, summoned monsters and ancient game spirits",
     "status": "draft",
-    "depth_score": 78,
-    "file_sha": "aed57124714a9bb2c7f48ef9f1b78554db7f3bc983b592663cc8809c16f5de8f"
+    "depth_score": 90,
+    "file_sha": "ba8dd89591a7e50848f67c74b9054e8398d4019a7f02bd524ff4bae1a47065da"
   }
 ]

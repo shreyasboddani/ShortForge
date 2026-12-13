@@ -1,616 +1,726 @@
 {
- "id": "apothecary_diaries",
- "title": "The Apothecary Diaries",
- "aliases": [
-  "Kusuriya no Hitorigoto"
- ],
- "subgenres": [
-  "psychological"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "The Apothecary Diaries · squareenixmangaandbooks.square-enix-games.com",
-   "kind": "official",
-   "url": "https://squareenixmangaandbooks.square-enix-games.com/en-us/series/the-apothecary-diaries",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "apothecary_diaries",
+  "title": "The Apothecary Diaries",
+  "aliases": [
+    "Kusuriya no Hitorigoto"
+  ],
+  "subgenres": [
+    "psychological"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "The Apothecary Diaries · squareenixmangaandbooks.square-enix-games.com",
+      "kind": "official",
+      "url": "https://squareenixmangaandbooks.square-enix-games.com/en-us/series/the-apothecary-diaries",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Herbal medicine, poison knowledge and palace intrigue",
+    "system_kind": "none",
+    "source": "There is no magic: power comes from knowing herbs, poisons, rank and secrets inside an imperial inner palace full of consorts and eunuchs.",
+    "acquisition": "An apothecary girl learned medicine from her foster father in the pleasure district before being sold into palace service.",
+    "awakening_age": null,
+    "visible_signature": "A sharp-eyed maid sniffs a dish, notices a rash or a strange color and solves a mystery nobody else saw.",
+    "categories": [
+      {
+        "id": "apothecary",
+        "name": "Apothecary",
+        "description": "A medicine expert who identifies herbs, poisons and illnesses by smell, taste and careful observation.",
+        "everyday_use": "A maid treats a palace servant's headache with a tea brewed from garden weeds.",
+        "combat_use": "Tasting food to detect poison and solving deaths others call curses.",
+        "visual": "Herb bundles, a mortar and pestle, and a sharp glance.",
+        "color": "green",
+        "counters": [
+          "poisoner"
+        ]
+      },
+      {
+        "id": "eunuch",
+        "name": "Palace eunuch official",
+        "description": "A powerful official who manages the inner palace and its many secrets.",
+        "everyday_use": "A beautiful official charms gossiping maids to learn about a missing hairpin.",
+        "combat_use": "Using rank and authority to order investigations and protect witnesses.",
+        "visual": "Flowing official robes and an unsettlingly perfect smile.",
+        "color": "violet",
+        "counters": [
+          "schemer"
+        ]
+      },
+      {
+        "id": "consort",
+        "name": "Imperial consort",
+        "description": "A noble lady competing for the emperor's favor and her child's future.",
+        "everyday_use": "A consort hosts a tea party to show off her new silk gowns.",
+        "combat_use": "Political influence, alliances and rumors among maids.",
+        "visual": "Layered silk robes and golden hairpins.",
+        "color": "pink",
+        "counters": [
+          "eunuch"
+        ]
+      },
+      {
+        "id": "poisoner",
+        "name": "Poisoner",
+        "description": "A hidden enemy who uses poisons, cosmetics or food to harm rivals.",
+        "everyday_use": "A cook quietly swaps a spice in one dish at a banquet.",
+        "combat_use": "Slow poisoning disguised as illness or curse.",
+        "visual": "A tiny vial and a dish with a faint odd tint.",
+        "color": "black",
+        "counters": [
+          "consort"
+        ]
+      },
+      {
+        "id": "schemer",
+        "name": "Court schemer",
+        "description": "A noble or official plotting for power behind smiles.",
+        "everyday_use": "A minister donates generously to temples while hiding debts.",
+        "combat_use": "Framing others, hiding evidence and manipulating rank.",
+        "visual": "A fan hiding a smirk in a dim hallway.",
+        "color": "red",
+        "counters": [
+          "apothecary"
+        ]
+      },
+      {
+        "id": "guard",
+        "name": "Palace guard",
+        "description": "A soldier who protects the palace and follows orders.",
+        "everyday_use": "A guard patrols the walls and complains about night shifts.",
+        "combat_use": "Arresting suspects and protecting consorts.",
+        "visual": "Armor, spear and lantern at night.",
+        "color": "orange",
+        "counters": []
+      }
+    ],
+    "tiers": [
+      {
+        "id": "maid",
+        "label": "Lowly maid",
+        "meaning": "Bottom of the palace ladder.",
+        "order": 0
+      },
+      {
+        "id": "lady",
+        "label": "Lady-in-waiting",
+        "meaning": "Serves a consort directly.",
+        "order": 1
+      },
+      {
+        "id": "official",
+        "label": "Official",
+        "meaning": "Manages part of the palace.",
+        "order": 2
+      },
+      {
+        "id": "consort_t",
+        "label": "Upper consort",
+        "meaning": "One of the emperor's top consorts.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Speaking too much can get a lowly maid punished or killed.",
+      "Medicine tests sometimes mean tasting dangerous poisons yourself.",
+      "Without rank, even the right answer may be ignored.",
+      "Every secret uncovered creates new enemies in the court."
+    ],
+    "combat_logic": [
+      "Observe closely: color, smell and timing reveal what really happened.",
+      "Use the right person's authority to act on what you've learned.",
+      "Most curses are poisons, illness or human tricks.",
+      "Keep your head down until speaking up will truly help."
+    ],
+    "naming_pattern": "Palaces and pavilions are named after jewels or flowers: '<Jewel> Pavilion'. Never canon palace names.",
+    "rules": [
+      {
+        "id": "no_magic",
+        "text": "There is no magic; ghosts, curses and miracles always have a natural or human explanation.",
+        "kind": "hard"
+      },
+      {
+        "id": "rank",
+        "text": "Strict rank decides who may speak, eat, enter and live, from maids up to the emperor.",
+        "kind": "hard"
+      },
+      {
+        "id": "inner_palace",
+        "text": "The inner palace houses consorts, maids and eunuchs, closed to most men.",
+        "kind": "hard"
+      },
+      {
+        "id": "food_taster",
+        "text": "Food tasters test meals for poison before consorts eat them.",
+        "kind": "hard"
+      },
+      {
+        "id": "heir",
+        "text": "Bearing the emperor's child raises a consort's power and makes her a target.",
+        "kind": "hard"
+      },
+      {
+        "id": "two_years",
+        "text": "Maids serve fixed terms and can be released, dismissed or sold.",
+        "kind": "hard"
+      },
+      {
+        "id": "secret_birth",
+        "text": "Many official identities hide secrets about birth and family.",
+        "kind": "hard"
+      },
+      {
+        "id": "herbs",
+        "text": "Herbs, minerals and cosmetics can heal or poison, depending on dose and use.",
+        "kind": "hard"
+      },
+      {
+        "id": "reward",
+        "text": "Solving mysteries earns favor, gifts or promotion, but also attention.",
+        "kind": "soft"
+      },
+      {
+        "id": "slow_romance",
+        "text": "Romance moves slowly and awkwardly under layers of rank and secrets.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "inner_palace_t",
+        "term": "inner palace",
+        "meaning": "Women's quarters of the imperial palace",
+        "usage": "the inner palace is full of whispers",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "consort_term",
+        "term": "consort",
+        "meaning": "Wife or partner of the emperor",
+        "usage": "the consort's baby is ill",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "eunuch_t",
+        "term": "eunuch",
+        "meaning": "Male official serving the inner palace",
+        "usage": "the eunuch wants to see you",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "taster",
+        "term": "food taster",
+        "meaning": "Servant who tests meals for poison",
+        "usage": "she's the new food taster",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lady_t",
+        "term": "lady-in-waiting",
+        "meaning": "Maid serving a consort personally",
+        "usage": "I'm only a lady-in-waiting",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pleasure",
+        "term": "pleasure district",
+        "meaning": "Entertainment quarter outside the palace",
+        "usage": "I grew up in the pleasure district",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lead_powder",
+        "term": "white powder",
+        "meaning": "Beauty makeup that can secretly poison",
+        "usage": "that white powder is toxic",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "remedy",
+        "term": "remedy",
+        "meaning": "Medicine made from herbs and minerals",
+        "usage": "I'll brew a remedy tonight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "curse",
+        "term": "curse rumor",
+        "meaning": "Story blaming deaths on spirits",
+        "usage": "they call it a curse rumor",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hairpin",
+        "term": "hairpin",
+        "meaning": "Gift showing favor or rank",
+        "usage": "he gave her a hairpin",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "garden",
+        "term": "herb garden",
+        "meaning": "Secret patch where medicine grows",
+        "usage": "meet me by the herb garden",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "banquet",
+        "term": "banquet",
+        "meaning": "Formal feast with poison risks",
+        "usage": "the banquet is tomorrow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rank_t",
+        "term": "rank",
+        "meaning": "Position in the strict palace order",
+        "usage": "know your rank, maid",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mystery",
+        "term": "palace mystery",
+        "meaning": "Strange event needing investigation",
+        "usage": "another palace mystery for you",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "foster",
+        "term": "foster father",
+        "meaning": "Apothecary who raised the heroine",
+        "usage": "my foster father taught me herbs",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "jade",
+        "term": "Jade Pavilion",
+        "meaning": "Residence of a top consort",
+        "usage": "report to the Jade Pavilion",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Elegant, fine lines with detailed costumes.",
+    "shading": "Soft painted tones.",
+    "lighting": "Lantern-lit courtyards and bright garden days.",
+    "atmosphere": "Lavish imperial palace hiding cruelty and secrets.",
+    "palette": [
+      "jade green",
+      "imperial red",
+      "silk pink",
+      "lantern gold"
+    ],
+    "composition": [
+      "maid examining a dish",
+      "official and maid in a courtyard",
+      "consorts in silk at a banquet"
+    ],
+    "vfx_language": [
+      "floating herb labels",
+      "soft blossom petals",
+      "suspicious color tints"
+    ],
+    "signature_shapes": [
+      "mortar and pestle",
+      "hairpin",
+      "palace roof"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show rank and role; they highlight when someone hides a secret.",
+    "hero_power_colors": [
+      "green",
+      "violet",
+      "pink",
+      "orange",
+      "yellow"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "warm",
+      "pastel",
+      "gloomy"
+    ],
+    "backdrops": [
+      "walls",
+      "plaza",
+      "trees",
+      "houses"
+    ],
+    "floors": [
+      "stone",
+      "wood",
+      "grass",
+      "tile"
+    ],
+    "walls": [
+      "red",
+      "cream",
+      "gold",
+      "green"
+    ],
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "insert",
+      "two",
+      "shoulder"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "plain maid with freckles and a herb basket",
+      "tall beautiful official in long robes",
+      "consort in layered silk"
+    ],
+    "wardrobe": [
+      {
+        "id": "maid_w",
+        "who": "Maids",
+        "description": "Simple layered maid robe with an apron and hair tie",
+        "renderer_outfit": "overalls",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "official_w",
+        "who": "Officials",
+        "description": "Long dark official robes with a formal hat",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "consort_w",
+        "who": "Consorts",
+        "description": "Layered silk robes with golden hairpins",
+        "renderer_outfit": "striped",
+        "target_outfit": "kimono"
+      },
+      {
+        "id": "guard_w",
+        "who": "Guards",
+        "description": "Lacquered armor with a spear and lantern",
+        "renderer_outfit": "varsity",
+        "target_outfit": "armor_light"
+      }
+    ],
+    "hair_face": [
+      "freckles painted on purpose",
+      "elegant hair buns",
+      "calm sharp eyes"
+    ],
+    "gear": [
+      {
+        "id": "mortar",
+        "name": "mortar and pestle",
+        "looks_like": "a stone bowl",
+        "sculpt_hint": "bowl, short rod"
+      },
+      {
+        "id": "basket",
+        "name": "herb basket",
+        "looks_like": "a basket of herbs",
+        "sculpt_hint": "woven bowl, leaves"
+      },
+      {
+        "id": "pin",
+        "name": "hairpin",
+        "looks_like": "a jeweled pin",
+        "sculpt_hint": "thin rod, flower"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "consort pavilions",
+      "official ranks"
+    ],
+    "oc_rules": [
+      "No freckled apothecary maid who tastes poison for fun.",
+      "No beautiful eunuch official who teases her.",
+      "OC palaces and pavilions are new.",
+      "OC poisons are described by symptoms, not canon cases."
+    ]
+  },
+  "world": {
+    "regions": [
+      "imperial inner palace",
+      "outer court",
+      "capital pleasure district"
+    ],
+    "institutions": [
+      "imperial court",
+      "inner palace",
+      "medical office"
+    ],
+    "factions": [
+      "consorts",
+      "officials",
+      "maids",
+      "guards"
+    ],
+    "hierarchy": [
+      "emperor",
+      "upper consorts",
+      "officials",
+      "ladies-in-waiting",
+      "maids"
+    ],
+    "everyday_life": [
+      "Maids wash laundry by the well and gossip about consorts.",
+      "A cook prepares banquet dishes under a taster's watch.",
+      "Consorts host tea parties to show off new silks.",
+      "An apothecary girl dries herbs on the roof of the servants' quarters.",
+      "Guards patrol lantern-lit walls at night.",
+      "Officials carry stacks of reports through long corridors.",
+      "Visitors from the capital bring gifts and rumors."
+    ],
+    "environments": [
+      {
+        "id": "courtyard",
+        "name": "Palace Courtyard",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "red",
+        "backdrop": "walls",
+        "mood": "warm",
+        "visual_brief": "Elegant courtyard where maids gossip and consorts stroll",
+        "architecture": "Red pillars, curved roofs, stone paths",
+        "lighting": "Warm afternoon sun",
+        "key_objects": [
+          "pillar",
+          "well",
+          "tree"
+        ],
+        "landmark_hint": "a well"
+      },
+      {
+        "id": "pavilion",
+        "name": "Consort Pavilion",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Lavish pavilion where a top consort lives",
+        "architecture": "Silk screens, low tables, a carved bed",
+        "lighting": "Soft lantern glow",
+        "key_objects": [
+          "screen",
+          "table",
+          "vase"
+        ],
+        "landmark_hint": "a silk screen"
+      },
+      {
+        "id": "garden",
+        "name": "Herb Garden",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Hidden herb garden behind the medical office",
+        "architecture": "Garden beds, a stone wall, a small shed",
+        "lighting": "Bright morning light",
+        "key_objects": [
+          "herb",
+          "shed",
+          "basket"
+        ],
+        "landmark_hint": "a medicine shed"
+      },
+      {
+        "id": "office",
+        "name": "Medical Office",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Medical office full of drawers of herbs",
+        "architecture": "Drawer walls, work table, books",
+        "lighting": "Daylight through paper windows",
+        "key_objects": [
+          "drawer",
+          "table",
+          "scale"
+        ],
+        "landmark_hint": "a wall of drawers"
+      },
+      {
+        "id": "banquet",
+        "name": "Banquet Hall",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Grand banquet hall where poison could be anywhere",
+        "architecture": "Long tables, raised dais, lanterns",
+        "lighting": "Golden lantern light",
+        "key_objects": [
+          "table",
+          "dish",
+          "lantern"
+        ],
+        "landmark_hint": "a raised dais"
+      },
+      {
+        "id": "district",
+        "name": "Pleasure District",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "pink",
+        "backdrop": "houses",
+        "mood": "neon",
+        "visual_brief": "Lively entertainment district where the heroine grew up",
+        "architecture": "Lantern-lined streets, teahouses, balconies",
+        "lighting": "Red lantern glow at night",
+        "key_objects": [
+          "lantern",
+          "balcony",
+          "sign"
+        ],
+        "landmark_hint": "a teahouse"
+      },
+      {
+        "id": "wall",
+        "name": "Outer Wall",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "walls",
+        "mood": "gloomy",
+        "visual_brief": "Moonlit palace wall where secrets are exchanged",
+        "architecture": "High walls, watchtower, gate",
+        "lighting": "Moonlight and torchlight",
+        "key_objects": [
+          "gate",
+          "torch",
+          "tower"
+        ],
+        "landmark_hint": "a watchtower"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Clever palace mystery where a blunt apothecary solves deadly puzzles with science.",
+    "stakes": "Consorts' lives, an heir's safety and the heroine's own survival.",
+    "humor": "Deadpan heroine, dramatic officials and awkward flirting.",
+    "pacing": "Case-by-case mysteries tied together by court politics.",
+    "themes": [
+      "knowledge vs superstition",
+      "class and rank",
+      "quiet courage"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A lowly maid solves what experts couldn't.",
+      "world_hook": "In this town, the palace says it's a curse, but the maid says it's makeup."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Protecting a consort's baby from poison.",
+      "world_hook": "In this town, babies in the palace keep getting sick."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "Honoring a foster father's teaching.",
+      "world_hook": "In this town, an old apothecary taught a girl how to read poison."
+    }
+  ],
+  "threats": [
+    {
+      "id": "poison_plot",
+      "kind": "banquet poisoning",
+      "signature": "Someone slips poison into one consort's dish at a banquet.",
+      "beats_normal_powers_by": "The cooks and tasters all look innocent.",
+      "counter_hint": "Tracing which dish changed and when."
+    },
+    {
+      "id": "cosmetic",
+      "kind": "toxic makeup",
+      "signature": "Babies fall ill after their mothers use fashionable white powder.",
+      "beats_normal_powers_by": "Doctors blame a curse and do nothing.",
+      "counter_hint": "Warning the consorts anonymously."
+    },
+    {
+      "id": "framing",
+      "kind": "framed maid",
+      "signature": "A maid is blamed for a death she didn't cause.",
+      "beats_normal_powers_by": "Her rank means nobody listens.",
+      "counter_hint": "Evidence brought to the right official."
+    },
+    {
+      "id": "ghost",
+      "kind": "ghost rumor",
+      "signature": "A ghostly figure dances on the palace walls at night.",
+      "beats_normal_powers_by": "Fear spreads faster than truth.",
+      "counter_hint": "Following the ghost to find a real person."
+    },
+    {
+      "id": "schemer_threat",
+      "kind": "court conspiracy",
+      "signature": "A noble family plots to weaken the emperor's heirs.",
+      "beats_normal_powers_by": "They're protected by rank and money.",
+      "counter_hint": "Connecting small clues into proof."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "No magic explanations.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon pavilion names.",
+      "No sexual content."
+    ],
+    "canon_characters": [
+      "Maomao",
+      "Jinshi",
+      "Gaoshun",
+      "Gyokuyou",
+      "Lihua",
+      "Rifa",
+      "Lishu",
+      "Ah-Duo",
+      "Luomen",
+      "Lakan",
+      "Xiaolan",
+      "Suiren",
+      "Basen",
+      "Lou-lan",
+      "Fengxian",
+      "Hongniang"
+    ],
+    "signature_moves": [
+      "Jade Pavilion",
+      "Crystal Pavilion",
+      "Garnet Pavilion",
+      "Diamond Pavilion",
+      "Verdigris House",
+      "Maomao apothecary"
+    ],
+    "signature_combos": [
+      "A freckled apothecary maid and a too-beautiful eunuch",
+      "A maid who tastes poison for fun"
+    ],
+    "famous_lines": [
+      "Maomao tasted the poison"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid identity reveals.",
+    "content_limits": [
+      "No gore.",
+      "No sexual content."
+    ]
   }
- ],
- "power_system": {
-  "name": "court mysteries, medicine",
-  "system_kind": "none",
-  "source": "Evidence travels through servants",
-  "acquisition": "Learn court routines through an assigned service post.",
-  "visible_signature": "green thread",
-  "categories": [
-   {
-    "id": "laundress",
-    "name": "Laundress",
-    "description": "Reads changes in fabric.",
-    "everyday_use": "Sort robes by room.",
-    "combat_use": "Check the repaired cuff.",
-    "visual": "green thread",
-    "color": "green"
-   },
-   {
-    "id": "clerk",
-    "name": "Clerk",
-    "description": "Tracks deliveries.",
-    "everyday_use": "List tea trays.",
-    "combat_use": "Compare the dinner bell.",
-    "visual": "gold seal",
-    "color": "gold"
-   },
-   {
-    "id": "attendant",
-    "name": "Attendant",
-    "description": "Knows etiquette.",
-    "everyday_use": "Prepare guest cushions.",
-    "combat_use": "Ask about the seating.",
-    "visual": "folded white fan",
-    "color": "white"
-   },
-   {
-    "id": "florist",
-    "name": "Florist",
-    "description": "Remembers arrangements.",
-    "everyday_use": "Replace wilted flowers.",
-    "combat_use": "Find the indoor vase.",
-    "visual": "pink petals",
-    "color": "pink"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "attendant",
-    "label": "attendant",
-    "meaning": "Learn court routines through an assigned service post.",
-    "order": 0
-   },
-   {
-    "id": "senior_attendant",
-    "label": "senior attendant",
-    "meaning": "Servants have assigned duties",
-    "order": 1
-   },
-   {
-    "id": "steward",
-    "label": "steward",
-    "meaning": "A minor breach can cost employment",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Court rank limits access",
-   "Servants have assigned duties",
-   "A rumor needs corroboration",
-   "The rear palace has restricted entry"
-  ],
-  "combat_logic": [
-   "Color alone misleads.",
-   "The ledger counts one trip twice.",
-   "A direct question embarrasses her.",
-   "The garden calendar seems wrong."
-  ],
-  "naming_pattern": "Invent a short court mysteries nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Court rank limits access.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Servants have assigned duties.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "A rumor needs corroboration.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "The rear palace has restricted entry.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "A minor breach can cost employment.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "A clerk can misrecord a date.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Keep clues domestic.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Protect witnesses.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "rear_palace",
-    "term": "rear palace",
-    "meaning": "restricted household",
-    "usage": "rear palace — restricted household",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "consort",
-    "term": "consort",
-    "meaning": "royal partner",
-    "usage": "consort — royal partner",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "attendant",
-    "term": "attendant",
-    "meaning": "household aide",
-    "usage": "attendant — household aide",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "pavilion",
-    "term": "pavilion",
-    "meaning": "residential compound",
-    "usage": "pavilion — residential compound",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "ledger",
-    "term": "ledger",
-    "meaning": "written account",
-    "usage": "ledger — written account",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "seal",
-    "term": "seal",
-    "meaning": "official impression",
-    "usage": "seal — official impression",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "steward",
-    "term": "steward",
-    "meaning": "household officer",
-    "usage": "steward — household officer",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "court",
-    "term": "court",
-    "meaning": "royal community",
-    "usage": "court — royal community",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "maid",
-    "term": "maid",
-    "meaning": "domestic worker",
-    "usage": "maid — domestic worker",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "robe",
-    "term": "robe",
-    "meaning": "ceremonial garment",
-    "usage": "robe — ceremonial garment",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "audience",
-    "term": "audience",
-    "meaning": "formal meeting",
-    "usage": "audience — formal meeting",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "etiquette",
-    "term": "etiquette",
-    "meaning": "rules of conduct",
-    "usage": "etiquette — rules of conduct",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "laundress",
-    "term": "Laundress",
-    "meaning": "Reads changes in fabric.",
-    "usage": "Our laundress has a plan."
-   },
-   {
-    "id": "clerk",
-    "term": "Clerk",
-    "meaning": "Tracks deliveries.",
-    "usage": "Our clerk has a plan."
-   },
-   {
-    "id": "florist",
-    "term": "Florist",
-    "meaning": "Remembers arrangements.",
-    "usage": "Our florist has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against plum embroidery",
-  "shading": "Two tones under the basket",
-  "lighting": "Sunbeams across the flower",
-  "atmosphere": "Dry humor beneath formal ceremony",
-  "palette": [
-   "green",
-   "gold",
-   "white",
-   "pink"
-  ],
-  "composition": [
-   "low past fan",
-   "overhead at Archive",
-   "tight on seal"
-  ],
-  "vfx_language": [
-   "green thread",
-   "gold seal",
-   "folded white fan",
-   "pink petals"
-  ],
-  "signature_shapes": [
-   "pleated paper arc",
-   "carved square block",
-   "woven oval"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for evidence travels through servants",
-  "hero_power_colors": [
-   "green",
-   "gold",
-   "white",
-   "pink"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "pastel",
-   "neon",
-   "cool"
-  ],
-  "backdrops": [
-   "none",
-   "trees",
-   "plaza",
-   "houses"
-  ],
-  "floors": [
-   "wood",
-   "grass",
-   "stone",
-   "carpet"
-  ],
-  "walls": [
-   "cream",
-   "green",
-   "brown",
-   "navy",
-   "gray"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "green cropped jacket with plum embroidery trim",
-   "gold loose overshirt with plum embroidery trim",
-   "white rolled cuffs with plum embroidery trim",
-   "pink layered vest with plum embroidery trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "attendant",
-    "who": "attendant",
-    "description": "green cropped jacket with plum embroidery trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "clerk",
-    "who": "clerk",
-    "description": "gold loose overshirt with plum embroidery trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "florist",
-    "who": "florist",
-    "description": "white rolled cuffs with plum embroidery trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "steward",
-    "who": "steward",
-    "description": "pink layered vest with plum embroidery trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "fan",
-    "name": "fan",
-    "looks_like": "pleated paper arc",
-    "sculpt_hint": "Block the fan silhouette, split the pleated paper arc into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "seal",
-    "name": "seal",
-    "looks_like": "carved square block",
-    "sculpt_hint": "Block the seal silhouette, split the carved square block into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "basket",
-    "name": "basket",
-    "looks_like": "woven oval",
-    "sculpt_hint": "Block the basket silhouette, split the woven oval into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with plum embroidery",
-   "short uneven fringe",
-   "an expressive brow beneath a white band"
-  ],
-  "oc_rules": [
-   "Invent a local attendant outside the central cast.",
-   "Use plum embroidery as an original motif.",
-   "Leave insignia blank.",
-   "Never combine freckled green-haired palace taster."
-  ]
- },
- "world": {
-  "regions": [
-   "rear palace",
-   "outer court",
-   "capital district"
-  ],
-  "institutions": [
-   "palace household",
-   "records office",
-   "laundry service"
-  ],
-  "factions": [
-   "maids",
-   "clerks",
-   "consorts"
-  ],
-  "hierarchy": [
-   "attendant",
-   "senior attendant",
-   "steward"
-  ],
-  "everyday_life": [
-   "Sort robes by room.",
-   "List tea trays.",
-   "Prepare guest cushions.",
-   "Replace wilted flowers.",
-   "A attendant checks the fan before leaving Laundry.",
-   "A clerk checks the seal before leaving Garden.",
-   "A florist checks the basket before leaving Archive."
-  ],
-  "environments": [
-   {
-    "id": "laundry",
-    "name": "Laundry",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Laundry, basket framed by lintels with cloth in the foreground.",
-    "architecture": "Lintels along the wood approach to the basket",
-    "lighting": "Candles across the cloth",
-    "key_objects": [
-     "basket",
-     "cloth"
-    ],
-    "landmark_hint": "Oversize basket in silhouette above the cloth"
-   },
-   {
-    "id": "garden",
-    "name": "Garden",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Garden, vase framed by canopies with flower in the foreground.",
-    "architecture": "Canopies along the grass approach to the vase",
-    "lighting": "Sunbeams across the flower",
-    "key_objects": [
-     "vase",
-     "flower"
-    ],
-    "landmark_hint": "Oversize vase in silhouette above the flower"
-   },
-   {
-    "id": "archive",
-    "name": "Archive",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Archive, ledger framed by cubbies with seal in the foreground.",
-    "architecture": "Cubbies along the wood approach to the ledger",
-    "lighting": "Sidelights across the seal",
-    "key_objects": [
-     "ledger",
-     "seal"
-    ],
-    "landmark_hint": "Oversize ledger in silhouette above the seal"
-   },
-   {
-    "id": "courtyard",
-    "name": "Courtyard",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "cream",
-    "backdrop": "plaza",
-    "mood": "pastel",
-    "visual_brief": "Courtyard, arch framed by balconies with fan in the foreground.",
-    "architecture": "Balconies along the stone approach to the arch",
-    "lighting": "Daylight across the fan",
-    "key_objects": [
-     "arch",
-     "fan"
-    ],
-    "landmark_hint": "Oversize arch in silhouette above the fan"
-   },
-   {
-    "id": "pavilion",
-    "name": "Pavilion",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Pavilion, screen framed by curtains with cushion in the foreground.",
-    "architecture": "Curtains along the carpet approach to the screen",
-    "lighting": "Spotlights across the cushion",
-    "key_objects": [
-     "screen",
-     "cushion"
-    ],
-    "landmark_hint": "Oversize screen in silhouette above the cushion"
-   },
-   {
-    "id": "market",
-    "name": "Market",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "brown",
-    "backdrop": "houses",
-    "mood": "warm",
-    "visual_brief": "Market, stall framed by porticos with tray in the foreground.",
-    "architecture": "Porticos along the stone approach to the stall",
-    "lighting": "Sunset across the tray",
-    "key_objects": [
-     "stall",
-     "tray"
-    ],
-    "landmark_hint": "Oversize stall in silhouette above the tray"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Dry humor beneath formal ceremony",
-  "stakes": "Two sleeves match.",
-  "humor": "List tea trays.",
-  "pacing": "Pause at a page appears twice. before the choice.",
-  "themes": [
-   "Evidence travels through servants",
-   "attendant,senior attendant,steward",
-   "Rank pressure"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Reads changes in fabric. Check the repaired cuff.",
-   "world_hook": "In this palace, even the laundry knows who stayed up late."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Tracks deliveries. Compare the dinner bell.",
-   "world_hook": "In this town, court rank limits access."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Knows etiquette. Ask about the seating.",
-   "world_hook": "In this town, servants have assigned duties."
-  }
- ],
- "threats": [
-  {
-   "id": "mixed_baskets",
-   "kind": "Mixed baskets",
-   "signature": "Two sleeves match.",
-   "beats_normal_powers_by": "Color alone misleads.",
-   "counter_hint": "Check the repaired cuff."
-  },
-  {
-   "id": "switched_date",
-   "kind": "Switched date",
-   "signature": "A page appears twice.",
-   "beats_normal_powers_by": "The ledger counts one trip twice.",
-   "counter_hint": "Compare the dinner bell."
-  },
-  {
-   "id": "rank_pressure",
-   "kind": "Rank pressure",
-   "signature": "A guest stays silent.",
-   "beats_normal_powers_by": "A direct question embarrasses her.",
-   "counter_hint": "Ask about the seating."
-  },
-  {
-   "id": "false_season",
-   "kind": "False season",
-   "signature": "A blossom opens early.",
-   "beats_normal_powers_by": "The garden calendar seems wrong.",
-   "counter_hint": "Find the indoor vase."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Court rank limits access",
-   "Servants have assigned duties",
-   "A rumor needs corroboration",
-   "The rear palace has restricted entry",
-   "A minor breach can cost employment",
-   "A clerk can misrecord a date"
-  ],
-  "canon_characters": [
-   "Maomao",
-   "Jinshi",
-   "Gaoshun",
-   "Gyokuyou",
-   "Lihua",
-   "Lishu",
-   "Ah-Duo",
-   "Xiaolan",
-   "Lakan",
-   "Luomen",
-   "Suirei",
-   "Shisui"
-  ],
-  "signature_moves": [
-   "Jade Pavilion",
-   "Crystal Pavilion",
-   "Garnet Pavilion",
-   "Diamond Pavilion",
-   "Verdigris House",
-   "Wood Sorrel Hairpin"
-  ],
-  "signature_combos": [
-   "freckled green-haired palace taster",
-   "beautiful court official courts apothecary"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

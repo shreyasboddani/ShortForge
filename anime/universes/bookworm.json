@@ -1,618 +1,727 @@
 {
- "id": "bookworm",
- "title": "Ascendance of a Bookworm",
- "aliases": [
-  "Honzuki no Gekokujou"
- ],
- "subgenres": [
-  "isekai"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Ascendance of a Bookworm · j-novel.club",
-   "kind": "official",
-   "url": "https://j-novel.club/series/ascendance-of-a-bookworm?buy=volume-15",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "bookworm",
+  "title": "Ascendance of a Bookworm",
+  "aliases": [
+    "Honzuki no Gekokujou"
+  ],
+  "subgenres": [
+    "isekai"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Ascendance of a Bookworm · j-novel.club",
+      "kind": "official",
+      "url": "https://j-novel.club/series/ascendance-of-a-bookworm?buy=volume-15",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Mana devouring fever, noble magic tools and modern know-how",
+    "system_kind": "supernatural",
+    "source": "A book-loving woman is reborn as a sickly commoner girl in a medieval world with almost no books; her body holds a dangerous surplus of mana that only nobles' tools can drain.",
+    "acquisition": "Mana is inborn; nobles train it with feystones and magic tools, while commoners with mana usually die of the fever.",
+    "awakening_age": 5,
+    "visible_signature": "Glowing feystones changing color as they absorb mana; golden light when blessings are given.",
+    "categories": [
+      {
+        "id": "devouring",
+        "name": "Devouring mana",
+        "description": "A dangerous surplus of mana in a commoner body that causes fevers.",
+        "everyday_use": "A small girl collapses with fever every time she gets too excited about books.",
+        "combat_use": "Huge raw mana bursts when she's angry or desperate.",
+        "visual": "Rainbow light flaring around a tiny frail girl.",
+        "color": "violet",
+        "counters": [
+          "noble"
+        ]
+      },
+      {
+        "id": "noble",
+        "name": "Noble magic",
+        "description": "Trained mana use with wands, feystones and magic circles.",
+        "everyday_use": "A noble lights a lamp with a flick of a wand.",
+        "combat_use": "Shields, attack spells and summoning mana beasts.",
+        "visual": "Golden magic circles and glowing wands.",
+        "color": "gold",
+        "counters": [
+          "devouring"
+        ]
+      },
+      {
+        "id": "blessing",
+        "name": "Blessings",
+        "description": "Prayers to the gods that release mana as a blessing.",
+        "everyday_use": "A shrine maiden blesses a farmer's fields at the spring festival.",
+        "combat_use": "Boosting allies and purifying land.",
+        "visual": "Golden sparkles raining down.",
+        "color": "yellow",
+        "counters": []
+      },
+      {
+        "id": "merchant",
+        "name": "Merchant know-how",
+        "description": "Business skill turning inventions into profit and influence.",
+        "everyday_use": "A merchant boy sells shampoo recipes to rich ladies.",
+        "combat_use": "Contracts, deals and money that move nobles.",
+        "visual": "Coins and signed contracts glowing.",
+        "color": "green",
+        "counters": [
+          "noble"
+        ]
+      },
+      {
+        "id": "craft",
+        "name": "Modern crafting",
+        "description": "Rebuilding modern things like paper, ink and printing from memory.",
+        "everyday_use": "A girl tries to make paper from tree bark in her family's kitchen.",
+        "combat_use": "Changing the economy and earning noble attention.",
+        "visual": "Wooden frames, wet paper sheets drying in the sun.",
+        "color": "orange",
+        "counters": [
+          "merchant"
+        ]
+      },
+      {
+        "id": "trombe",
+        "name": "Magic plant",
+        "description": "A fast-growing magic tree that's harvested for paper.",
+        "everyday_use": "Kids cut sprouting trees before they swallow the forest.",
+        "combat_use": "Spreading vines and sudden growth.",
+        "visual": "Vines bursting from the ground.",
+        "color": "red",
+        "counters": [
+          "blessing"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "commoner",
+        "label": "Commoner",
+        "meaning": "Born without power or rank.",
+        "order": 0
+      },
+      {
+        "id": "blue_shrine",
+        "label": "Shrine maiden",
+        "meaning": "Serves the temple with mana.",
+        "order": 1
+      },
+      {
+        "id": "noble_t",
+        "label": "Noble",
+        "meaning": "Born or adopted into nobility.",
+        "order": 2
+      },
+      {
+        "id": "archduke",
+        "label": "Archduke's family",
+        "meaning": "Top rank in a duchy.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Untreated devouring fever kills commoners young.",
+      "Feystones and magic tools are expensive and controlled by nobles.",
+      "Using too much mana in one go leaves the user bedridden.",
+      "Commoners who show mana can be taken or used by nobles."
+    ],
+    "combat_logic": [
+      "Nobles out-rank everyone, so legal power matters more than strength.",
+      "Mana must be drained or controlled, or it explodes.",
+      "Inventions win allies faster than fights.",
+      "A commoner's survival depends on the right noble protector."
+    ],
+    "naming_pattern": "Duchies are named with German-like words: '<Name>feld'. Gods have formal titles. Never canon names.",
+    "rules": [
+      {
+        "id": "no_books",
+        "text": "Books are rare and costly; most commoners can't read, and paper is a luxury.",
+        "kind": "hard"
+      },
+      {
+        "id": "fever",
+        "text": "The devouring fever kills commoners who have too much mana and no tools.",
+        "kind": "hard"
+      },
+      {
+        "id": "nobles_mana",
+        "text": "Nobles train mana from childhood and use it for magic, land and politics.",
+        "kind": "hard"
+      },
+      {
+        "id": "temple",
+        "text": "The temple takes in children and uses shrine maidens' mana for rituals.",
+        "kind": "hard"
+      },
+      {
+        "id": "gods",
+        "text": "Gods of seasons and elements are worshipped with long prayers and offerings.",
+        "kind": "hard"
+      },
+      {
+        "id": "class",
+        "text": "Class divides are strict; crossing them needs adoption, contracts or power.",
+        "kind": "hard"
+      },
+      {
+        "id": "contracts",
+        "text": "Magic contracts bind people to promises they cannot break.",
+        "kind": "hard"
+      },
+      {
+        "id": "memories",
+        "text": "The heroine remembers her past life's knowledge but not its technology.",
+        "kind": "hard"
+      },
+      {
+        "id": "seasons",
+        "text": "Winter is harsh, and families prepare for months in advance.",
+        "kind": "soft"
+      },
+      {
+        "id": "slow",
+        "text": "Progress is slow and practical, built step by step.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "devouring_t",
+        "term": "devouring",
+        "meaning": "Illness from too much mana in a body",
+        "usage": "she has the devouring, she needs a feystone",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "feystone",
+        "term": "feystone",
+        "meaning": "Gem that absorbs and stores mana",
+        "usage": "the feystone turned gold",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "mana_t",
+        "term": "mana",
+        "meaning": "Magical energy inside a person",
+        "usage": "her mana is overflowing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shrine_maiden",
+        "term": "shrine maiden",
+        "meaning": "Temple girl serving the gods",
+        "usage": "she's an apprentice shrine maiden",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "noble_term",
+        "term": "noble",
+        "meaning": "Person with mana and high rank",
+        "usage": "a noble's carriage is coming",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "guild",
+        "term": "merchant guild",
+        "meaning": "Organization that licenses trade",
+        "usage": "the merchant guild approved it",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "contract_t",
+        "term": "magic contract",
+        "meaning": "Unbreakable bound promise",
+        "usage": "sign the magic contract",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "blessing_t",
+        "term": "blessing",
+        "meaning": "Prayer releasing mana as divine favor",
+        "usage": "give a blessing to the field",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "paper",
+        "term": "plant paper",
+        "meaning": "Paper made from bark and fibers",
+        "usage": "the plant paper finally worked",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "printing",
+        "term": "printing press",
+        "meaning": "Machine to mass-produce books",
+        "usage": "we're building a printing press",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "winter_prep",
+        "term": "winter prep",
+        "meaning": "Gathering food for long winters",
+        "usage": "winter prep starts tomorrow",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "gate",
+        "term": "city gate",
+        "meaning": "Gate where soldiers check visitors",
+        "usage": "my dad guards the city gate",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "wand",
+        "term": "noble wand",
+        "meaning": "Personal magic wand only nobles can summon",
+        "usage": "she summoned her noble wand",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "orphanage",
+        "term": "temple orphanage",
+        "meaning": "Where orphans serve the temple",
+        "usage": "the temple orphanage is starving",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "highbeast",
+        "term": "highbeast",
+        "meaning": "Magical mount made of mana",
+        "usage": "ride my highbeast to the castle",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ehrenfest",
+        "term": "Ehrenfest",
+        "meaning": "Duchy where the story takes place",
+        "usage": "the archduke of Ehrenfest",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Soft, simple lines with cozy detail.",
+    "shading": "Warm painted colors.",
+    "lighting": "Candle-lit homes, bright temple halls, snowy winters.",
+    "atmosphere": "Medieval town with strict classes, guilds and a grand temple.",
+    "palette": [
+      "parchment cream",
+      "feystone gold",
+      "temple blue",
+      "winter white"
+    ],
+    "composition": [
+      "girl hugging a book",
+      "temple ceremony",
+      "family at a small dinner table"
+    ],
+    "vfx_language": [
+      "rainbow mana bursts",
+      "golden blessing sparkles",
+      "glowing feystones"
+    ],
+    "signature_shapes": [
+      "book",
+      "feystone",
+      "temple spire"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "A soft aura shows mana level; commoners with rainbow glow are in danger.",
+    "hero_power_colors": [
+      "violet",
+      "gold",
+      "yellow",
+      "green",
+      "orange"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "moods": [
+      "warm",
+      "pastel",
+      "cool"
+    ],
+    "backdrops": [
+      "houses",
+      "plaza",
+      "forest_mist",
+      "walls"
+    ],
+    "floors": [
+      "wood",
+      "stone",
+      "dirt",
+      "snow"
+    ],
+    "walls": [
+      "cream",
+      "brown",
+      "blue",
+      "white"
+    ],
+    "cast_style": "orb",
+    "power_style": "ring",
+    "camera_bias": [
+      "two",
+      "insert",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "tiny girl with dark blue hair and a hairpin",
+      "stern tall priest in robes",
+      "merchant boy with a bag"
+    ],
+    "wardrobe": [
+      {
+        "id": "commoner_w",
+        "who": "Commoners",
+        "description": "Patched wool dress, apron and shawl",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      },
+      {
+        "id": "temple_w",
+        "who": "Shrine maidens",
+        "description": "Blue temple robes with long sleeves",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "noble_w",
+        "who": "Nobles",
+        "description": "Embroidered noble coats and gowns with capes",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "merchant_w",
+        "who": "Merchants",
+        "description": "Neat tunic and vest with a coin pouch",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "dark blue hair",
+      "flower hairpin",
+      "golden eyes"
+    ],
+    "gear": [
+      {
+        "id": "book",
+        "name": "handmade book",
+        "looks_like": "a small book",
+        "sculpt_hint": "box, thin cover"
+      },
+      {
+        "id": "stone",
+        "name": "feystone",
+        "looks_like": "a glowing gem",
+        "sculpt_hint": "oval, facets"
+      },
+      {
+        "id": "frame",
+        "name": "paper frame",
+        "looks_like": "a wooden frame",
+        "sculpt_hint": "square, mesh"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "noble crests",
+      "temple robes"
+    ],
+    "oc_rules": [
+      "No dark blue-haired girl reborn as a book lover.",
+      "No stern priest who scolds her for being overexcited.",
+      "OC duchies and gods get new names.",
+      "OC inventions are new."
+    ]
+  },
+  "world": {
+    "regions": [
+      "commoner lower city",
+      "noble quarter",
+      "temple"
+    ],
+    "institutions": [
+      "temple",
+      "merchant guild",
+      "nobility",
+      "royal academy"
+    ],
+    "factions": [
+      "commoners",
+      "merchants",
+      "temple",
+      "nobles"
+    ],
+    "hierarchy": [
+      "king",
+      "archduke",
+      "nobles",
+      "priests",
+      "commoners"
+    ],
+    "everyday_life": [
+      "Families gather firewood and berries to survive the long winter.",
+      "Kids collect bark and plants in the forest for crafts.",
+      "Merchants haggle in the guild hall over new products.",
+      "Shrine maidens pray and copy holy texts at the temple.",
+      "Soldiers check carts at the city gate each morning.",
+      "A mother sews and dyes cloth to sell at market.",
+      "Children make paper by soaking bark in a big tub."
+    ],
+    "environments": [
+      {
+        "id": "home",
+        "name": "Commoner Home",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Tiny family home where a sick girl dreams of books",
+        "architecture": "Small table, hearth, narrow beds",
+        "lighting": "Candle and hearth glow",
+        "key_objects": [
+          "hearth",
+          "table",
+          "bed"
+        ],
+        "landmark_hint": "a hearth"
+      },
+      {
+        "id": "temple",
+        "name": "Grand Temple",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Grand temple hall where blessings are given",
+        "architecture": "Pillars, altar, stained windows",
+        "lighting": "Bright cool light through stained glass",
+        "key_objects": [
+          "altar",
+          "pillar",
+          "window"
+        ],
+        "landmark_hint": "an altar"
+      },
+      {
+        "id": "guild",
+        "name": "Merchant Guild",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Busy guild hall where deals are made",
+        "architecture": "Counters, tables, shelves",
+        "lighting": "Warm lamps",
+        "key_objects": [
+          "counter",
+          "contract",
+          "coin"
+        ],
+        "landmark_hint": "a counter"
+      },
+      {
+        "id": "forest",
+        "name": "Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "pastel",
+        "visual_brief": "Forest where kids gather bark and berries",
+        "architecture": "Trees, stream, paths",
+        "lighting": "Soft morning light",
+        "key_objects": [
+          "tree",
+          "basket",
+          "stream"
+        ],
+        "landmark_hint": "a stream"
+      },
+      {
+        "id": "noble_hall",
+        "name": "Noble Hall",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "Noble hall where politics decide everything",
+        "architecture": "Long table, tapestries, chandeliers",
+        "lighting": "Chandelier light",
+        "key_objects": [
+          "table",
+          "tapestry",
+          "chair"
+        ],
+        "landmark_hint": "a tapestry"
+      },
+      {
+        "id": "workshop",
+        "name": "Paper Workshop",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Workshop where paper and ink are made",
+        "architecture": "Tubs, frames, drying racks",
+        "lighting": "Warm daylight",
+        "key_objects": [
+          "tub",
+          "frame",
+          "rack"
+        ],
+        "landmark_hint": "a drying rack"
+      },
+      {
+        "id": "gate",
+        "name": "City Gate",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gray",
+        "backdrop": "walls",
+        "mood": "cool",
+        "visual_brief": "Stone city gate where soldiers check visitors",
+        "architecture": "Walls, gate tower, guard post",
+        "lighting": "Cool daylight",
+        "key_objects": [
+          "gate",
+          "post",
+          "cart"
+        ],
+        "landmark_hint": "a gate tower"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Cozy, determined isekai about a book lover building a library from nothing.",
+    "stakes": "Surviving the fever, protecting family and making books.",
+    "humor": "Book-obsessed heroine, exasperated guardians and family warmth.",
+    "pacing": "Slow, practical progress punctuated by political danger.",
+    "themes": [
+      "love of books",
+      "family",
+      "class and power"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A sick commoner girl changes the world.",
+      "world_hook": "In this town, books cost more than a house."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A stern priest protects her.",
+      "world_hook": "In this town, the strict priest is the only one who can save her life."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "Too much mana for a commoner.",
+      "world_hook": "In this town, kids with too much magic die young."
+    }
+  ],
+  "threats": [
+    {
+      "id": "fever_threat",
+      "kind": "devouring fever",
+      "signature": "Mana overflows and the girl falls into a deadly fever.",
+      "beats_normal_powers_by": "Medicine and rest can't drain mana.",
+      "counter_hint": "A feystone or noble tool to absorb it."
+    },
+    {
+      "id": "noble_threat",
+      "kind": "greedy noble",
+      "signature": "A noble wants to buy or steal a commoner with mana.",
+      "beats_normal_powers_by": "Rank lets him take what he wants.",
+      "counter_hint": "A protective contract with a stronger noble."
+    },
+    {
+      "id": "famine",
+      "kind": "harsh winter",
+      "signature": "Winter food runs low and families freeze.",
+      "beats_normal_powers_by": "No invention fixes hunger overnight.",
+      "counter_hint": "Shared preparation and new products to trade."
+    },
+    {
+      "id": "guild_rival",
+      "kind": "rival merchant",
+      "signature": "A rival steals and copies an invention.",
+      "beats_normal_powers_by": "Money and connections block her.",
+      "counter_hint": "Guild contracts and patents."
+    },
+    {
+      "id": "temple_politics",
+      "kind": "corrupt priest",
+      "signature": "A high priest wants to use her mana.",
+      "beats_normal_powers_by": "He controls the temple and its rituals.",
+      "counter_hint": "Allies among nobles and loyal servants."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Mana has costs.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon duchy names.",
+      "No modern tech magically appearing."
+    ],
+    "canon_characters": [
+      "Myne",
+      "Rozemyne",
+      "Ferdinand",
+      "Lutz",
+      "Tuuli",
+      "Gunther",
+      "Effa",
+      "Benno",
+      "Sylvester",
+      "Karstedt",
+      "Elvira",
+      "Damuel",
+      "Brigitte",
+      "Fran",
+      "Gil",
+      "Wilma"
+    ],
+    "signature_moves": [
+      "Rozemyne",
+      "Ehrenfest",
+      "Myne's devouring",
+      "Ferdinand potion",
+      "Rozemyne schtappe",
+      "Highbeast Lessy"
+    ],
+    "signature_combos": [
+      "A dark blue-haired girl reborn to make books",
+      "A stern priest scolding an overexcited girl"
+    ],
+    "famous_lines": [
+      "Myne wants books"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid later noble parts.",
+    "content_limits": [
+      "No gore.",
+      "No child cruelty shown."
+    ]
   }
- ],
- "power_system": {
-  "name": "mana devouring, class society",
-  "system_kind": "supernatural",
-  "source": "Access to written knowledge",
-  "acquisition": "Learn a trade under a master after the local baptism ceremony.",
-  "visible_signature": "gold fibers",
-  "categories": [
-   {
-    "id": "papermaker",
-    "name": "Papermaker",
-    "description": "Understands scarce materials.",
-    "everyday_use": "Stack unfinished sheets.",
-    "combat_use": "Reserve scraps for labels.",
-    "visual": "gold fibers",
-    "color": "gold"
-   },
-   {
-    "id": "merchant",
-    "name": "Merchant",
-    "description": "Negotiates trade.",
-    "everyday_use": "Count guild receipts.",
-    "combat_use": "Find the duplicate ledger.",
-    "visual": "blue ink",
-    "color": "blue"
-   },
-   {
-    "id": "scribe",
-    "name": "Scribe",
-    "description": "Reads and copies.",
-    "everyday_use": "Label storage crates.",
-    "combat_use": "Add a picture key.",
-    "visual": "green marker",
-    "color": "green"
-   },
-   {
-    "id": "temple_aide",
-    "name": "Temple aide",
-    "description": "Keeps service records.",
-    "everyday_use": "Arrange ceremonial seats.",
-    "combat_use": "Bring the message to the gate.",
-    "visual": "white cloth",
-    "color": "white"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "apprentice",
-    "label": "apprentice",
-    "meaning": "Learn a trade under a master after the local baptism ceremony.",
-    "order": 0
-   },
-   {
-    "id": "journeyman",
-    "label": "journeyman",
-    "meaning": "Commoners have uneven access to literacy",
-    "order": 1
-   },
-   {
-    "id": "master",
-    "label": "master",
-    "meaning": "Mana affects social status",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Books are costly",
-   "Commoners have uneven access to literacy",
-   "Apprentices answer to masters",
-   "Guild rules constrain commerce"
-  ],
-  "combat_logic": [
-   "Large orders consume the stock.",
-   "Goods cannot be released.",
-   "Writing alone excludes her.",
-   "A title opens the wrong door."
-  ],
-  "naming_pattern": "Invent a short mana devouring nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Books are costly.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Commoners have uneven access to literacy.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Apprentices answer to masters.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "Guild rules constrain commerce.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "Mana affects social status.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "The Devouring is dangerous.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Show patient craft.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Keep economic consequences visible.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "mana",
-    "term": "mana",
-    "meaning": "magical energy",
-    "usage": "mana — magical energy",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "devouring",
-    "term": "Devouring",
-    "meaning": "mana affliction",
-    "usage": "Devouring — mana affliction",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "guild",
-    "term": "guild",
-    "meaning": "trade association",
-    "usage": "guild — trade association",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "temple",
-    "term": "temple",
-    "meaning": "religious institution",
-    "usage": "temple — religious institution",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "baptism",
-    "term": "baptism",
-    "meaning": "childhood ceremony",
-    "usage": "baptism — childhood ceremony",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "apprentice",
-    "term": "apprentice",
-    "meaning": "trade learner",
-    "usage": "apprentice — trade learner",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "master",
-    "term": "master",
-    "meaning": "workshop head",
-    "usage": "master — workshop head",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "parchment",
-    "term": "parchment",
-    "meaning": "writing surface",
-    "usage": "parchment — writing surface",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "merchant",
-    "term": "merchant",
-    "meaning": "trader",
-    "usage": "merchant — trader",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "lower_city",
-    "term": "lower city",
-    "meaning": "common district",
-    "usage": "lower city — common district",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "workshop",
-    "term": "workshop",
-    "meaning": "production room",
-    "usage": "workshop — production room",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "ledger",
-    "term": "ledger",
-    "meaning": "account book",
-    "usage": "ledger — account book",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "papermaker",
-    "term": "Papermaker",
-    "meaning": "Understands scarce materials.",
-    "usage": "Our papermaker has a plan."
-   },
-   {
-    "id": "scribe",
-    "term": "Scribe",
-    "meaning": "Reads and copies.",
-    "usage": "Our scribe has a plan."
-   },
-   {
-    "id": "temple_aide",
-    "term": "Temple aide",
-    "meaning": "Keeps service records.",
-    "usage": "Our temple aide has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against linen bands",
-  "shading": "Two tones under the cart",
-  "lighting": "Sidelights across the paper",
-  "atmosphere": "Patient work and the joy of a readable page",
-  "palette": [
-   "gold",
-   "blue",
-   "green",
-   "white"
-  ],
-  "composition": [
-   "low past slate",
-   "overhead at Guild",
-   "tight on ledger"
-  ],
-  "vfx_language": [
-   "gold fibers",
-   "blue ink",
-   "green marker",
-   "white cloth"
-  ],
-  "signature_shapes": [
-   "framed gray tile",
-   "bound paper stack",
-   "brass stamp"
-  ]
- },
- "render_map": {
-  "mark_kind": "aura",
-  "mark_meaning": "Visible cue for access to written knowledge",
-  "hero_power_colors": [
-   "gold",
-   "blue",
-   "green",
-   "white"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "pastel",
-   "gloomy",
-   "cool"
-  ],
-  "backdrops": [
-   "houses",
-   "none",
-   "plaza",
-   "hills",
-   "trees"
-  ],
-  "floors": [
-   "stone",
-   "wood",
-   "tile",
-   "grass"
-  ],
-  "walls": [
-   "brown",
-   "white",
-   "black",
-   "cream",
-   "green",
-   "gray"
-  ],
-  "cast_style": "ring",
-  "power_style": "flare",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "gold cropped jacket with linen bands trim",
-   "blue loose overshirt with linen bands trim",
-   "green rolled cuffs with linen bands trim",
-   "white layered vest with linen bands trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "scribe",
-    "who": "scribe",
-    "description": "gold cropped jacket with linen bands trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "merchant",
-    "who": "merchant",
-    "description": "blue loose overshirt with linen bands trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "worker",
-    "who": "worker",
-    "description": "green rolled cuffs with linen bands trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "aide",
-    "who": "aide",
-    "description": "white layered vest with linen bands trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "slate",
-    "name": "slate",
-    "looks_like": "framed gray tile",
-    "sculpt_hint": "Block the slate silhouette, split the framed gray tile into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "ledger",
-    "name": "ledger",
-    "looks_like": "bound paper stack",
-    "sculpt_hint": "Block the ledger silhouette, split the bound paper stack into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "seal",
-    "name": "seal",
-    "looks_like": "brass stamp",
-    "sculpt_hint": "Block the seal silhouette, split the brass stamp into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with linen bands",
-   "short uneven fringe",
-   "an expressive brow beneath a green band"
-  ],
-  "oc_rules": [
-   "Invent a local scribe outside the central cast.",
-   "Use linen bands as an original motif.",
-   "Leave insignia blank.",
-   "Never combine reincarnated librarian in frail child body."
-  ]
- },
- "world": {
-  "regions": [
-   "Ehrenfest",
-   "lower city",
-   "noble district"
-  ],
-  "institutions": [
-   "merchant guild",
-   "temple",
-   "craft workshop"
-  ],
-  "factions": [
-   "masters",
-   "apprentices",
-   "temple attendants"
-  ],
-  "hierarchy": [
-   "apprentice",
-   "journeyman",
-   "master"
-  ],
-  "everyday_life": [
-   "Stack unfinished sheets.",
-   "Count guild receipts.",
-   "Label storage crates.",
-   "Arrange ceremonial seats.",
-   "A scribe checks the slate before leaving Lower street.",
-   "A merchant checks the ledger before leaving Workshop.",
-   "A worker checks the seal before leaving Guild."
-  ],
-  "environments": [
-   {
-    "id": "lower_street",
-    "name": "Lower street",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "brown",
-    "backdrop": "houses",
-    "mood": "warm",
-    "visual_brief": "Lower street, cart framed by porticos with basket in the foreground.",
-    "architecture": "Porticos along the stone approach to the cart",
-    "lighting": "Sunset across the basket",
-    "key_objects": [
-     "cart",
-     "basket"
-    ],
-    "landmark_hint": "Oversize cart in silhouette above the basket"
-   },
-   {
-    "id": "workshop",
-    "name": "Workshop",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Workshop, rack framed by cubbies with paper in the foreground.",
-    "architecture": "Cubbies along the wood approach to the rack",
-    "lighting": "Sidelights across the paper",
-    "key_objects": [
-     "rack",
-     "paper"
-    ],
-    "landmark_hint": "Oversize rack in silhouette above the paper"
-   },
-   {
-    "id": "guild",
-    "name": "Guild",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "white",
-    "backdrop": "none",
-    "mood": "pastel",
-    "visual_brief": "Guild, counter framed by shelves with seal in the foreground.",
-    "architecture": "Shelves along the tile approach to the counter",
-    "lighting": "Pendants across the seal",
-    "key_objects": [
-     "counter",
-     "seal"
-    ],
-    "landmark_hint": "Oversize counter in silhouette above the seal"
-   },
-   {
-    "id": "temple",
-    "name": "Temple",
-    "kind": "interior",
-    "floor": "stone",
-    "walls": "black",
-    "backdrop": "none",
-    "mood": "gloomy",
-    "visual_brief": "Temple, pillar framed by columns with cloth in the foreground.",
-    "architecture": "Columns along the stone approach to the pillar",
-    "lighting": "Lanterns across the cloth",
-    "key_objects": [
-     "pillar",
-     "cloth"
-    ],
-    "landmark_hint": "Oversize pillar in silhouette above the cloth"
-   },
-   {
-    "id": "market",
-    "name": "Market",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "cream",
-    "backdrop": "plaza",
-    "mood": "pastel",
-    "visual_brief": "Market, booth framed by balconies with slate in the foreground.",
-    "architecture": "Balconies along the stone approach to the booth",
-    "lighting": "Daylight across the slate",
-    "key_objects": [
-     "booth",
-     "slate"
-    ],
-    "landmark_hint": "Oversize booth in silhouette above the slate"
-   },
-   {
-    "id": "riverside",
-    "name": "Riverside",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "hills",
-    "mood": "pastel",
-    "visual_brief": "Riverside, bridge framed by terraces with bucket in the foreground.",
-    "architecture": "Terraces along the grass approach to the bridge",
-    "lighting": "Dawn across the bucket",
-    "key_objects": [
-     "bridge",
-     "bucket"
-    ],
-    "landmark_hint": "Oversize bridge in silhouette above the bucket"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Patient work and the joy of a readable page",
-  "stakes": "A rack stands empty.",
-  "humor": "Count guild receipts.",
-  "pacing": "Pause at a seal is missing. before the choice.",
-  "themes": [
-   "Access to written knowledge",
-   "apprentice,journeyman,master",
-   "Illiteracy"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Understands scarce materials. Reserve scraps for labels.",
-   "world_hook": "In this city, a single book costs more than our workshop earns."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Negotiates trade. Find the duplicate ledger.",
-   "world_hook": "In this town, books are costly."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Reads and copies. Add a picture key.",
-   "world_hook": "In this town, commoners have uneven access to literacy."
-  }
- ],
- "threats": [
-  {
-   "id": "short_supply",
-   "kind": "Short supply",
-   "signature": "A rack stands empty.",
-   "beats_normal_powers_by": "Large orders consume the stock.",
-   "counter_hint": "Reserve scraps for labels."
-  },
-  {
-   "id": "missed_order",
-   "kind": "Missed order",
-   "signature": "A seal is missing.",
-   "beats_normal_powers_by": "Goods cannot be released.",
-   "counter_hint": "Find the duplicate ledger."
-  },
-  {
-   "id": "illiteracy",
-   "kind": "Illiteracy",
-   "signature": "A customer turns the page upside down.",
-   "beats_normal_powers_by": "Writing alone excludes her.",
-   "counter_hint": "Add a picture key."
-  },
-  {
-   "id": "status_divide",
-   "kind": "Status divide",
-   "signature": "One family waits outside.",
-   "beats_normal_powers_by": "A title opens the wrong door.",
-   "counter_hint": "Bring the message to the gate."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Books are costly",
-   "Commoners have uneven access to literacy",
-   "Apprentices answer to masters",
-   "Guild rules constrain commerce",
-   "Mana affects social status",
-   "The Devouring is dangerous"
-  ],
-  "canon_characters": [
-   "Myne",
-   "Rozemyne",
-   "Ferdinand",
-   "Lutz",
-   "Benno",
-   "Tuuli",
-   "Gunther",
-   "Effa",
-   "Corinna",
-   "Otto",
-   "Mark",
-   "Sylvester"
-  ],
-  "signature_moves": [
-   "Gutenberg Group",
-   "Myne Workshop",
-   "Rozemyne Workshop",
-   "High Bishop Bible",
-   "Lessy",
-   "Pandabus"
-  ],
-  "signature_combos": [
-   "reincarnated librarian in frail child body",
-   "blue-haired book inventor and temple mentor"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

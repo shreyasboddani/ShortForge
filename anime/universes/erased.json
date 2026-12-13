@@ -1,619 +1,724 @@
 {
- "id": "erased",
- "title": "Erased",
- "aliases": [
-  "Boku dake ga Inai Machi"
- ],
- "subgenres": [
-  "psychological"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Erased · erasedusa.com",
-   "kind": "official",
-   "url": "https://erasedusa.com/story/01/",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "erased",
+  "title": "Erased",
+  "aliases": [
+    "Boku dake ga Inai Machi"
+  ],
+  "subgenres": [
+    "psychological"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Erased · erasedusa.com",
+      "kind": "official",
+      "url": "https://erasedusa.com/story/01/",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Revival: short time rewinds triggered by danger nearby",
+    "system_kind": "supernatural",
+    "source": "A young man has an uncontrollable ability that rewinds time a few minutes when something terrible is about to happen near him.",
+    "acquisition": "The ability simply appeared; it can't be learned, given away or summoned on purpose.",
+    "awakening_age": null,
+    "visible_signature": "The world flickers and colors flash blue as time snaps back; the hero suddenly feels something is wrong.",
+    "categories": [
+      {
+        "id": "revival",
+        "name": "Revival",
+        "description": "Time rewinds a few minutes before a nearby tragedy, giving one chance to stop it.",
+        "everyday_use": "A pizza delivery driver suddenly rewinds and notices a truck about to hit a kid.",
+        "combat_use": "Spotting what's wrong in a scene and changing it before disaster strikes.",
+        "visual": "Blue flash, a sense of déjà vu, a pounding heartbeat.",
+        "color": "blue",
+        "counters": [
+          "killer"
+        ]
+      },
+      {
+        "id": "long_revival",
+        "name": "Deep revival",
+        "description": "A rare, huge rewind that sends the hero back years into his childhood body.",
+        "everyday_use": "A grown man wakes up as an eleven-year-old in his old classroom.",
+        "combat_use": "Changing events years before a crime happens.",
+        "visual": "Snow falling as the world shrinks into the past.",
+        "color": "white",
+        "counters": [
+          "killer"
+        ]
+      },
+      {
+        "id": "friend",
+        "name": "Childhood friend",
+        "description": "A brave kid who helps the hero protect a classmate.",
+        "everyday_use": "A boy builds a secret base out of an old bus with his friends.",
+        "combat_use": "Keeping watch, gathering info and covering for the hero.",
+        "visual": "Kids huddled in snow gear with flashlights.",
+        "color": "green",
+        "counters": [
+          "bully"
+        ]
+      },
+      {
+        "id": "mom",
+        "name": "Perceptive mother",
+        "description": "A sharp, loving mother who notices more than she says.",
+        "everyday_use": "A mom spots her son's lie from one glance at his shoes.",
+        "combat_use": "Investigating, protecting and supporting the hero.",
+        "visual": "Warm kitchen light and a knowing smile.",
+        "color": "orange",
+        "counters": [
+          "bully"
+        ]
+      },
+      {
+        "id": "killer",
+        "name": "Hidden killer",
+        "description": "A trusted adult who secretly preys on children.",
+        "everyday_use": "A popular teacher who gives rides home and remembers every birthday.",
+        "combat_use": "Manipulating clues and framing others.",
+        "visual": "Kind smile hiding cold eyes.",
+        "color": "black",
+        "counters": [
+          "friend"
+        ]
+      },
+      {
+        "id": "bully",
+        "name": "Abusive guardian",
+        "description": "An adult who neglects or hurts a child at home.",
+        "everyday_use": "A mother who sends her daughter to school without lunch.",
+        "combat_use": "Hiding the child away and lying to teachers.",
+        "visual": "A closed door and a dark apartment.",
+        "color": "red",
+        "counters": [
+          "revival"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "bystander",
+        "label": "Bystander",
+        "meaning": "Sees but doesn't act.",
+        "order": 0
+      },
+      {
+        "id": "helper",
+        "label": "Helper",
+        "meaning": "Joins the effort to protect.",
+        "order": 1
+      },
+      {
+        "id": "protector",
+        "label": "Protector",
+        "meaning": "Risks everything to save someone.",
+        "order": 2
+      },
+      {
+        "id": "reviver",
+        "label": "Reviver",
+        "meaning": "The one with the rewind.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Revival can't be triggered on purpose; it only happens when danger is near.",
+      "Each rewind gives just one chance, and failing means living with the result.",
+      "Changing the past can create new dangers nobody expected.",
+      "The hero can't tell anyone without sounding crazy."
+    ],
+    "combat_logic": [
+      "Look for what's 'off' in the scene after a rewind.",
+      "Protect the target by never leaving them alone.",
+      "Gather allies rather than playing hero alone.",
+      "The real culprit is often the most trusted adult."
+    ],
+    "naming_pattern": "Towns are named with plain words: '<Season> <Hill or River>'. OC cases use new victims. Never canon names.",
+    "rules": [
+      {
+        "id": "trigger",
+        "text": "Revival triggers only when something terrible is about to happen near the hero.",
+        "kind": "hard"
+      },
+      {
+        "id": "short",
+        "text": "Usually, time rewinds only a few minutes, just enough to change one thing.",
+        "kind": "hard"
+      },
+      {
+        "id": "deep",
+        "text": "Very rarely, time rewinds years, and the hero relives his childhood with adult memories.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_control",
+        "text": "The hero can't choose when, where or how far time rewinds.",
+        "kind": "hard"
+      },
+      {
+        "id": "one_mind",
+        "text": "Only the hero remembers the old timeline.",
+        "kind": "hard"
+      },
+      {
+        "id": "crime",
+        "text": "Each deep revival centers on preventing a crime against a child.",
+        "kind": "hard"
+      },
+      {
+        "id": "snow",
+        "text": "Winter and snow frame the most important days in the hero's childhood town.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic",
+        "text": "There is no other magic; the rest of the world works normally.",
+        "kind": "hard"
+      },
+      {
+        "id": "kids_matter",
+        "text": "Children's friendships and courage drive the story.",
+        "kind": "soft"
+      },
+      {
+        "id": "gentle",
+        "text": "Abuse and crime are implied rather than shown.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "revival_t",
+        "term": "Revival",
+        "meaning": "Sudden rewind of time before a tragedy",
+        "usage": "Revival kicked in again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "deja",
+        "term": "déjà vu",
+        "meaning": "Feeling of living a moment twice",
+        "usage": "major déjà vu right now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "something_wrong",
+        "term": "something's off",
+        "meaning": "Sign the hero must find the danger",
+        "usage": "something's off about this street",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "secret_base",
+        "term": "secret base",
+        "meaning": "Kids' hideout in an old bus",
+        "usage": "meet at the secret base",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "birthday",
+        "term": "birthday party",
+        "meaning": "Plan to protect a lonely girl",
+        "usage": "let's throw her a birthday party",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "town",
+        "term": "hometown",
+        "meaning": "Snowy town where it all started",
+        "usage": "I'm back in my hometown",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "manga",
+        "term": "manga artist",
+        "meaning": "Hero's struggling grown-up dream",
+        "usage": "I'm a failed manga artist",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "pizza",
+        "term": "pizza delivery",
+        "meaning": "Hero's part-time job as an adult",
+        "usage": "I deliver pizza for a living",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kidnapping",
+        "term": "disappearance",
+        "meaning": "Child vanishing in the snow",
+        "usage": "another disappearance in town",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "timeline",
+        "term": "timeline",
+        "meaning": "One version of how events turn out",
+        "usage": "this timeline is different",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "glove",
+        "term": "mittens",
+        "meaning": "Gift that becomes a symbol of care",
+        "usage": "I bought her mittens",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "journal",
+        "term": "class essay",
+        "meaning": "Kid's essay revealing a hidden pain",
+        "usage": "her class essay broke my heart",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bus",
+        "term": "old bus",
+        "meaning": "Abandoned bus kids turn into a hideout",
+        "usage": "we fixed up the old bus",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "suspect",
+        "term": "suspect",
+        "meaning": "Person the town blames",
+        "usage": "they arrested the wrong suspect",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hero_t",
+        "term": "hero of justice",
+        "meaning": "What the hero wanted to be as a kid",
+        "usage": "I wanted to be a hero of justice",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hokkaido",
+        "term": "Hokkaido",
+        "meaning": "Snowy northern region of the hometown",
+        "usage": "winter in Hokkaido",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Realistic, soft lines.",
+    "shading": "Muted wintry tones with warm interiors.",
+    "lighting": "Snowy blue days, warm kitchen light, cold night streets.",
+    "atmosphere": "Quiet snowy small town hiding a dark secret.",
+    "palette": [
+      "snow white",
+      "rewind blue",
+      "kitchen orange",
+      "night navy"
+    ],
+    "composition": [
+      "kid alone in a snowy park",
+      "adult and child versions overlapping",
+      "friends in a hideout bus"
+    ],
+    "vfx_language": [
+      "blue rewind flashes",
+      "falling snow",
+      "film-strip transitions"
+    ],
+    "signature_shapes": [
+      "snowy swing",
+      "red mittens",
+      "old bus"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "trail",
+    "mark_meaning": "A blue trail marks each rewind; it shows the hero's path in the old timeline.",
+    "hero_power_colors": [
+      "blue",
+      "white",
+      "green",
+      "orange",
+      "cyan"
+    ],
+    "crowd_color": "gold",
+    "threat_color": "black",
+    "moods": [
+      "cool",
+      "warm",
+      "gloomy"
+    ],
+    "backdrops": [
+      "suburban",
+      "schoolyard",
+      "city",
+      "trees"
+    ],
+    "floors": [
+      "snow",
+      "street",
+      "wood",
+      "tile"
+    ],
+    "walls": [
+      "white",
+      "navy",
+      "cream",
+      "brown"
+    ],
+    "cast_style": "ring",
+    "power_style": "ring",
+    "camera_bias": [
+      "wide",
+      "two",
+      "insert"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "skinny man in a delivery jacket",
+      "small boy in a winter coat",
+      "quiet girl alone on a swing"
+    ],
+    "wardrobe": [
+      {
+        "id": "winter",
+        "who": "Kids",
+        "description": "Puffy winter coats, scarves, mittens and boots",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "delivery",
+        "who": "Adult hero",
+        "description": "Pizza delivery jacket and cap",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "teacher_w",
+        "who": "Teachers",
+        "description": "Sweater, slacks and a scarf",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "mom_w",
+        "who": "Parents",
+        "description": "Warm cardigans and aprons",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "messy dark hair",
+      "tired adult eyes",
+      "rosy cold cheeks"
+    ],
+    "gear": [
+      {
+        "id": "mittens",
+        "name": "mittens",
+        "looks_like": "red mittens",
+        "sculpt_hint": "two rounded mitts"
+      },
+      {
+        "id": "scooter",
+        "name": "delivery scooter",
+        "looks_like": "a scooter with a box",
+        "sculpt_hint": "small bike, box"
+      },
+      {
+        "id": "notebook",
+        "name": "sketchbook",
+        "looks_like": "a sketchbook",
+        "sculpt_hint": "thin box, spiral"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "school badges"
+    ],
+    "oc_rules": [
+      "No failed manga artist who rewinds to fifth grade.",
+      "No lonely girl on a swing in the snow.",
+      "OC towns and cases are new.",
+      "OC rewinds follow the same strict rules."
+    ]
+  },
+  "world": {
+    "regions": [
+      "snowy hometown",
+      "big city",
+      "school district"
+    ],
+    "institutions": [
+      "elementary school",
+      "police",
+      "families"
+    ],
+    "factions": [
+      "kids",
+      "adults",
+      "the hidden killer"
+    ],
+    "hierarchy": [
+      "teachers",
+      "parents",
+      "kids"
+    ],
+    "everyday_life": [
+      "Kids walk to school through deep snow every morning.",
+      "A mom cooks hot curry when her son comes home late.",
+      "Classmates build snow forts during recess.",
+      "An adult delivers pizza across the city on a scooter.",
+      "Kids play in an old bus they turned into a hideout.",
+      "Teachers drive students home in snowy weather.",
+      "Families watch TV news about missing children."
+    ],
+    "environments": [
+      {
+        "id": "park",
+        "name": "Snowy Park",
+        "kind": "exterior",
+        "floor": "snow",
+        "walls": "white",
+        "backdrop": "suburban",
+        "mood": "cool",
+        "visual_brief": "Snowy park where a lonely girl waits on a swing",
+        "architecture": "Swings, benches, bare trees",
+        "lighting": "Blue winter evening light",
+        "key_objects": [
+          "swing",
+          "bench",
+          "tree"
+        ],
+        "landmark_hint": "a swing"
+      },
+      {
+        "id": "classroom",
+        "name": "Fifth Grade Classroom",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Old classroom where the hero returns as a child",
+        "architecture": "Desks, chalkboard, heater",
+        "lighting": "Warm heater glow and window light",
+        "key_objects": [
+          "desk",
+          "board",
+          "heater"
+        ],
+        "landmark_hint": "a heater"
+      },
+      {
+        "id": "home",
+        "name": "Mom's Kitchen",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Warm kitchen where mom makes dinner",
+        "architecture": "Small table, stove, sliding door",
+        "lighting": "Warm overhead lamp",
+        "key_objects": [
+          "table",
+          "stove",
+          "pot"
+        ],
+        "landmark_hint": "a stove"
+      },
+      {
+        "id": "bus",
+        "name": "Hideout Bus",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Abandoned bus turned into a kids' secret base",
+        "architecture": "Seats, heater, comic books",
+        "lighting": "Flashlight and heater glow",
+        "key_objects": [
+          "seat",
+          "heater",
+          "comic"
+        ],
+        "landmark_hint": "a heater"
+      },
+      {
+        "id": "city",
+        "name": "City Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "gloomy",
+        "visual_brief": "Busy city street where the hero delivers pizza",
+        "architecture": "Crosswalks, shops, apartment blocks",
+        "lighting": "Gray daylight",
+        "key_objects": [
+          "scooter",
+          "sign",
+          "crosswalk"
+        ],
+        "landmark_hint": "a crosswalk"
+      },
+      {
+        "id": "apartment",
+        "name": "Dark Apartment",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Cold apartment hiding a child's suffering",
+        "architecture": "Messy rooms, closed doors",
+        "lighting": "Dim light through curtains",
+        "key_objects": [
+          "door",
+          "table",
+          "curtain"
+        ],
+        "landmark_hint": "a closed door"
+      },
+      {
+        "id": "river",
+        "name": "Frozen River",
+        "kind": "exterior",
+        "floor": "snow",
+        "walls": "white",
+        "backdrop": "trees",
+        "mood": "cool",
+        "visual_brief": "Frozen riverbank where an important event happens",
+        "architecture": "Ice, bridge, bare trees",
+        "lighting": "Cold moonlight",
+        "key_objects": [
+          "bridge",
+          "tree",
+          "ice"
+        ],
+        "landmark_hint": "a bridge"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Tense, emotional mystery about a man reliving childhood to save a classmate.",
+    "stakes": "A child's life, a mother's safety and the hero's second chance.",
+    "humor": "Gentle kid banter and awkward adult thoughts in a child's body.",
+    "pacing": "Slow build, clever kid plans, and sudden heartbreaking twists.",
+    "themes": [
+      "second chances",
+      "courage",
+      "protecting the vulnerable"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "protector_secret",
+      "fit": "Protecting a classmate in secret.",
+      "world_hook": "In this town, a boy remembers a future where his classmate disappeared."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "A rewind that changes everything.",
+      "world_hook": "In this town, time rewinds whenever something terrible is about to happen."
+    },
+    {
+      "id": "mentor_debt",
+      "fit": "A mother's support.",
+      "world_hook": "In this town, the hero's mom seems to know more than she says."
+    }
+  ],
+  "threats": [
+    {
+      "id": "killer_threat",
+      "kind": "hidden killer",
+      "signature": "A trusted adult targets lonely kids in a snowy town.",
+      "beats_normal_powers_by": "Nobody suspects him, and he hides every trace.",
+      "counter_hint": "Never letting the target be alone."
+    },
+    {
+      "id": "abuse",
+      "kind": "neglectful parent",
+      "signature": "A child is hurt and hidden at home.",
+      "beats_normal_powers_by": "Teachers and neighbors look away.",
+      "counter_hint": "Friends and adults stepping in together."
+    },
+    {
+      "id": "framed",
+      "kind": "framing",
+      "signature": "The hero is accused of a crime he tried to stop.",
+      "beats_normal_powers_by": "Police and the public believe the evidence.",
+      "counter_hint": "Allies who trust him and dig deeper."
+    },
+    {
+      "id": "timeline_change",
+      "kind": "changed timeline",
+      "signature": "Saving one person puts another in danger.",
+      "beats_normal_powers_by": "The hero's knowledge becomes outdated.",
+      "counter_hint": "Watching everyone, not just one target."
+    },
+    {
+      "id": "lost_chance",
+      "kind": "missed revival",
+      "signature": "Revival doesn't trigger when it's needed.",
+      "beats_normal_powers_by": "No rewind means no second chance.",
+      "counter_hint": "Planning so the rewind isn't needed."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Rewinds can't be controlled.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "Child harm implied only.",
+      "No canon town names."
+    ],
+    "canon_characters": [
+      "Satoru Fujinuma",
+      "Kayo Hinazuki",
+      "Sachiko Fujinuma",
+      "Airi Katagiri",
+      "Kenya Kobayashi",
+      "Hiromi Sugita",
+      "Osamu Odai",
+      "Kazu Kobayashi",
+      "Gaku Yashiro",
+      "Jun Shiratori",
+      "Misato Yashiro",
+      "Yuuki Shiratori",
+      "Satoru",
+      "Kayo",
+      "Kenya",
+      "Airi"
+    ],
+    "signature_moves": [
+      "Satoru Revival",
+      "Bokumachi",
+      "Yashiro",
+      "Hinazuki",
+      "Sachiko",
+      "Satoru Fujinuma"
+    ],
+    "signature_combos": [
+      "A failed manga artist rewinding to fifth grade",
+      "A lonely girl on a swing in the snow"
+    ],
+    "famous_lines": [
+      "Kayo Hinazuki mittens"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid killer identity.",
+    "content_limits": [
+      "No gore.",
+      "No child harm shown."
+    ]
   }
- ],
- "power_system": {
-  "name": "revival time-slip",
-  "system_kind": "supernatural",
-  "source": "The small clue missed twice",
-  "acquisition": "A brief involuntary replay offers one chance to notice danger.",
-  "visible_signature": "clock flips back",
-  "categories": [
-   {
-    "id": "witness",
-    "name": "Witness",
-    "description": "Remembers a detail.",
-    "everyday_use": "Wait for a bus.",
-    "combat_use": "Count the seats.",
-    "visual": "clock flips back",
-    "color": "blue"
-   },
-   {
-    "id": "neighbor",
-    "name": "Neighbor",
-    "description": "Knows the block.",
-    "everyday_use": "Sweep snow.",
-    "combat_use": "Ask a trusted adult.",
-    "visual": "door opens early",
-    "color": "white"
-   },
-   {
-    "id": "friend",
-    "name": "Friend",
-    "description": "Notices silence.",
-    "everyday_use": "Save a seat.",
-    "combat_use": "Stay beside the child.",
-    "visual": "hand stops waving",
-    "color": "cyan"
-   },
-   {
-    "id": "courier",
-    "name": "Courier",
-    "description": "Knows delivery times.",
-    "everyday_use": "Deliver letters.",
-    "combat_use": "Compare postmarks.",
-    "visual": "bicycle bell repeats",
-    "color": "orange"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "witness",
-    "label": "witness",
-    "meaning": "A brief involuntary replay offers one chance to notice danger.",
-    "order": 0
-   },
-   {
-    "id": "helper",
-    "label": "helper",
-    "meaning": "A replay changes no fact by itself",
-    "order": 1
-   },
-   {
-    "id": "advocate",
-    "label": "advocate",
-    "meaning": "Help needs a concrete action",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Revival is involuntary",
-   "A replay changes no fact by itself",
-   "Memory guides the next choice",
-   "Bystanders have limited information"
-  ],
-  "combat_logic": [
-   "Habit hides a change.",
-   "Everyone assumes a trip.",
-   "The class hurries on.",
-   "A schedule seems normal."
-  ],
-  "naming_pattern": "Invent a short revival time-slip nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Revival is involuntary.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "A replay changes no fact by itself.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Memory guides the next choice.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "Bystanders have limited information.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "Help needs a concrete action.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "No one can demand another reset.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Keep the interval short.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Show trusted adult support.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "revival",
-    "term": "Revival",
-    "meaning": "unexpected time return",
-    "usage": "Revival — unexpected time return",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "replay",
-    "term": "replay",
-    "meaning": "repeated interval",
-    "usage": "replay — repeated interval",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "clue",
-    "term": "clue",
-    "meaning": "small discrepancy",
-    "usage": "clue — small discrepancy",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "memory",
-    "term": "memory",
-    "meaning": "recalled event",
-    "usage": "memory — recalled event",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "witness",
-    "term": "witness",
-    "meaning": "present observer",
-    "usage": "witness — present observer",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "classmate",
-    "term": "classmate",
-    "meaning": "school peer",
-    "usage": "classmate — school peer",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "homeroom",
-    "term": "homeroom",
-    "meaning": "morning meeting",
-    "usage": "homeroom — morning meeting",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "route",
-    "term": "route",
-    "meaning": "usual path",
-    "usage": "route — usual path",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "absence",
-    "term": "absence",
-    "meaning": "missing person signal",
-    "usage": "absence — missing person signal",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "snowfall",
-    "term": "snowfall",
-    "meaning": "weather marker",
-    "usage": "snowfall — weather marker",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "promise",
-    "term": "promise",
-    "meaning": "commitment",
-    "usage": "promise — commitment",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "delay",
-    "term": "delay",
-    "meaning": "lost time",
-    "usage": "delay — lost time",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "neighbor",
-    "term": "Neighbor",
-    "meaning": "Knows the block.",
-    "usage": "Our neighbor has a plan."
-   },
-   {
-    "id": "friend",
-    "term": "Friend",
-    "meaning": "Notices silence.",
-    "usage": "Our friend has a plan."
-   },
-   {
-    "id": "courier",
-    "term": "Courier",
-    "meaning": "Knows delivery times.",
-    "usage": "Our courier has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against snow flecks",
-  "shading": "Two tones under the bench",
-  "lighting": "Glare across the boot",
-  "atmosphere": "Winter quiet broken by a repeated sound",
-  "palette": [
-   "blue",
-   "white",
-   "cyan",
-   "orange"
-  ],
-  "composition": [
-   "low past scarf",
-   "overhead at Classroom",
-   "tight on letter"
-  ],
-  "vfx_language": [
-   "clock flips back",
-   "door opens early",
-   "hand stops waving",
-   "bicycle bell repeats"
-  ],
-  "signature_shapes": [
-   "looped knit",
-   "folded envelope",
-   "small square dial"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for the small clue missed twice",
-  "hero_power_colors": [
-   "blue",
-   "white",
-   "cyan",
-   "orange"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "cool",
-   "warm",
-   "pastel"
-  ],
-  "backdrops": [
-   "city",
-   "mountains",
-   "none",
-   "trees",
-   "houses",
-   "plaza"
-  ],
-  "floors": [
-   "street",
-   "snow",
-   "wood",
-   "grass",
-   "tile",
-   "stone"
-  ],
-  "walls": [
-   "gray",
-   "brown",
-   "cream",
-   "green",
-   "white"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "blue cropped jacket with snow flecks trim",
-   "white loose overshirt with snow flecks trim",
-   "cyan rolled cuffs with snow flecks trim",
-   "orange layered vest with snow flecks trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "friend",
-    "who": "friend",
-    "description": "blue cropped jacket with snow flecks trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "courier",
-    "who": "courier",
-    "description": "white loose overshirt with snow flecks trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "neighbor",
-    "who": "neighbor",
-    "description": "cyan rolled cuffs with snow flecks trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "teacher",
-    "who": "teacher",
-    "description": "orange layered vest with snow flecks trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "scarf",
-    "name": "scarf",
-    "looks_like": "looped knit",
-    "sculpt_hint": "Block the scarf silhouette, split the looped knit into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "letter",
-    "name": "letter",
-    "looks_like": "folded envelope",
-    "sculpt_hint": "Block the letter silhouette, split the folded envelope into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "clock",
-    "name": "clock",
-    "looks_like": "small square dial",
-    "sculpt_hint": "Block the clock silhouette, split the small square dial into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with snow flecks",
-   "short uneven fringe",
-   "an expressive brow beneath a cyan band"
-  ],
-  "oc_rules": [
-   "Invent a local friend outside the central cast.",
-   "Use snow flecks as an original motif.",
-   "Leave insignia blank.",
-   "Never combine adult artist in childhood body."
-  ]
- },
- "world": {
-  "regions": [
-   "Hokkaido",
-   "school district",
-   "shopping lane"
-  ],
-  "institutions": [
-   "school",
-   "post office",
-   "community center"
-  ],
-  "factions": [
-   "neighbors",
-   "teachers",
-   "classmates"
-  ],
-  "hierarchy": [
-   "witness",
-   "helper",
-   "advocate"
-  ],
-  "everyday_life": [
-   "Wait for a bus.",
-   "Sweep snow.",
-   "Save a seat.",
-   "Deliver letters.",
-   "A friend checks the scarf before leaving Bus stop.",
-   "A courier checks the letter before leaving Snow lane.",
-   "A neighbor checks the clock before leaving Classroom."
-  ],
-  "environments": [
-   {
-    "id": "bus_stop",
-    "name": "Bus stop",
-    "kind": "exterior",
-    "floor": "street",
-    "walls": "gray",
-    "backdrop": "city",
-    "mood": "cool",
-    "visual_brief": "Bus stop, bench framed by steps with scarf in the foreground.",
-    "architecture": "Steps along the street approach to the bench",
-    "lighting": "Headlights across the scarf",
-    "key_objects": [
-     "bench",
-     "scarf"
-    ],
-    "landmark_hint": "Oversize bench in silhouette above the scarf"
-   },
-   {
-    "id": "snow_lane",
-    "name": "Snow lane",
-    "kind": "exterior",
-    "floor": "snow",
-    "walls": "gray",
-    "backdrop": "mountains",
-    "mood": "cool",
-    "visual_brief": "Snow lane, mailbox framed by ridges with boot in the foreground.",
-    "architecture": "Ridges along the snow approach to the mailbox",
-    "lighting": "Glare across the boot",
-    "key_objects": [
-     "mailbox",
-     "boot"
-    ],
-    "landmark_hint": "Oversize mailbox in silhouette above the boot"
-   },
-   {
-    "id": "classroom",
-    "name": "Classroom",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Classroom, desk framed by cubbies with lunch in the foreground.",
-    "architecture": "Cubbies along the wood approach to the desk",
-    "lighting": "Sidelights across the lunch",
-    "key_objects": [
-     "desk",
-     "lunch"
-    ],
-    "landmark_hint": "Oversize desk in silhouette above the lunch"
-   },
-   {
-    "id": "kitchen",
-    "name": "Kitchen",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Kitchen, bowl framed by lintels with clock in the foreground.",
-    "architecture": "Lintels along the wood approach to the bowl",
-    "lighting": "Candles across the clock",
-    "key_objects": [
-     "bowl",
-     "clock"
-    ],
-    "landmark_hint": "Oversize bowl in silhouette above the clock"
-   },
-   {
-    "id": "park",
-    "name": "Park",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Park, swing framed by canopies with bag in the foreground.",
-    "architecture": "Canopies along the grass approach to the swing",
-    "lighting": "Sunbeams across the bag",
-    "key_objects": [
-     "swing",
-     "bag"
-    ],
-    "landmark_hint": "Oversize swing in silhouette above the bag"
-   },
-   {
-    "id": "shop",
-    "name": "Shop",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "white",
-    "backdrop": "none",
-    "mood": "pastel",
-    "visual_brief": "Shop, register framed by shelves with letter in the foreground.",
-    "architecture": "Shelves along the tile approach to the register",
-    "lighting": "Pendants across the letter",
-    "key_objects": [
-     "register",
-     "letter"
-    ],
-    "landmark_hint": "Oversize register in silhouette above the letter"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Winter quiet broken by a repeated sound",
-  "stakes": "A scarf passes twice.",
-  "humor": "Sweep snow.",
-  "pacing": "Pause at a light stays dark. before the choice.",
-  "themes": [
-   "The small clue missed twice",
-   "witness,helper,advocate",
-   "Isolation"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Remembers a detail. Count the seats.",
-   "world_hook": "In this town, the same bus just came past twice."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Knows the block. Ask a trusted adult.",
-   "world_hook": "In this town, revival is involuntary."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Notices silence. Stay beside the child.",
-   "world_hook": "In this town, a replay changes no fact by itself."
-  }
- ],
- "threats": [
-  {
-   "id": "routine",
-   "kind": "Routine",
-   "signature": "A scarf passes twice.",
-   "beats_normal_powers_by": "Habit hides a change.",
-   "counter_hint": "Count the seats."
-  },
-  {
-   "id": "absence",
-   "kind": "Absence",
-   "signature": "A light stays dark.",
-   "beats_normal_powers_by": "Everyone assumes a trip.",
-   "counter_hint": "Ask a trusted adult."
-  },
-  {
-   "id": "isolation",
-   "kind": "Isolation",
-   "signature": "A lunch sits untouched.",
-   "beats_normal_powers_by": "The class hurries on.",
-   "counter_hint": "Stay beside the child."
-  },
-  {
-   "id": "wrong_day",
-   "kind": "Wrong day",
-   "signature": "A date repeats.",
-   "beats_normal_powers_by": "A schedule seems normal.",
-   "counter_hint": "Compare postmarks."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Revival is involuntary",
-   "A replay changes no fact by itself",
-   "Memory guides the next choice",
-   "Bystanders have limited information",
-   "Help needs a concrete action",
-   "No one can demand another reset"
-  ],
-  "canon_characters": [
-   "Satoru",
-   "Fujinuma",
-   "Kayo",
-   "Hinazuki",
-   "Sachiko",
-   "Airi",
-   "Katagiri",
-   "Kenya",
-   "Hiromi",
-   "Yashiro",
-   "Gaku",
-   "Osamu"
-  ],
-  "signature_moves": [
-   "Blue Butterfly",
-   "Christmas Tree Promise",
-   "Revival Butterfly",
-   "Red Scarf Scene",
-   "Fox Park Scene",
-   "Satoru Revival"
-  ],
-  "signature_combos": [
-   "adult artist in childhood body",
-   "red scarf and solitary girl"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

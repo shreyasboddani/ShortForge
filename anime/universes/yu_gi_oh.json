@@ -1,626 +1,726 @@
 {
- "id": "yu_gi_oh",
- "title": "Yu-Gi-Oh!",
- "aliases": [
-  "Yu Gi Oh",
-  "Yugioh"
- ],
- "subgenres": [
-  "creature"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Yu-Gi-Oh! · www.yugioh.com",
-   "kind": "official",
-   "url": "https://www.yugioh.com/shows",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "yu_gi_oh",
+  "title": "Yu-Gi-Oh!",
+  "aliases": [
+    "Yu Gi Oh",
+    "Yugioh"
+  ],
+  "subgenres": [
+    "creature"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Yu-Gi-Oh! · www.yugioh.com",
+      "kind": "official",
+      "url": "https://www.yugioh.com/shows",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Card duels, summoned monsters and ancient game spirits",
+    "system_kind": "social",
+    "source": "A card game where monsters, spells and traps clash is taken deadly seriously; ancient spirits in mystic items turn duels into real shadow games.",
+    "acquisition": "Duelists build decks from booster packs and family heirlooms; a few inherit mystic items with ancient spirits.",
+    "awakening_age": null,
+    "visible_signature": "Holograms of monsters rising from cards; ancient items glowing with an eye symbol during shadow games.",
+    "categories": [
+      {
+        "id": "warrior",
+        "name": "Warrior deck",
+        "description": "A deck built around brave fighters and equipment cards.",
+        "everyday_use": "A kid shows off his favorite knight card at lunch.",
+        "combat_use": "Steady attacks and equip spells to boost power.",
+        "visual": "Armored knight hologram raising a sword.",
+        "color": "orange",
+        "counters": [
+          "dragon"
+        ]
+      },
+      {
+        "id": "spellcaster",
+        "name": "Spellcaster deck",
+        "description": "A deck using magicians and spell combos.",
+        "everyday_use": "A boy shuffles cards with magician art on his desk.",
+        "combat_use": "Surprising combos and magic attacks.",
+        "visual": "Purple-robed magician casting a dark circle.",
+        "color": "violet",
+        "counters": [
+          "warrior"
+        ]
+      },
+      {
+        "id": "dragon",
+        "name": "Dragon deck",
+        "description": "A deck full of huge dragons with massive attack power.",
+        "everyday_use": "A rich kid collects rare dragon cards in a briefcase.",
+        "combat_use": "Overwhelming attacks with three-headed fusions.",
+        "visual": "White dragon roaring with blue light.",
+        "color": "white",
+        "counters": [
+          "spellcaster"
+        ]
+      },
+      {
+        "id": "trap",
+        "name": "Trap specialist",
+        "description": "A duelist who wins with face-down traps and counters.",
+        "everyday_use": "A sly kid sets traps in board games too.",
+        "combat_use": "Turning attacks back on the attacker.",
+        "visual": "Face-down card flipping up with a flash.",
+        "color": "red",
+        "counters": [
+          "dragon"
+        ]
+      },
+      {
+        "id": "shadow",
+        "name": "Shadow game",
+        "description": "Ancient magic that makes duels risk minds and souls.",
+        "everyday_use": "A shop owner sells an old puzzle nobody can finish.",
+        "combat_use": "Real damage and sealed souls for losers.",
+        "visual": "Purple fog and a glowing eye symbol.",
+        "color": "black",
+        "counters": [
+          "heart"
+        ]
+      },
+      {
+        "id": "heart",
+        "name": "Heart of the cards",
+        "description": "Trust in one's deck that brings the needed draw.",
+        "everyday_use": "A boy trusts his deck before a big test and stays calm.",
+        "combat_use": "Drawing the perfect card at the last moment.",
+        "visual": "Golden light around a drawn card.",
+        "color": "gold",
+        "counters": [
+          "shadow"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "newbie",
+        "label": "Newbie duelist",
+        "meaning": "Just started collecting.",
+        "order": 0
+      },
+      {
+        "id": "duelist",
+        "label": "Duelist",
+        "meaning": "Plays in local tournaments.",
+        "order": 1
+      },
+      {
+        "id": "finalist",
+        "label": "Finalist",
+        "meaning": "Reached a big tournament final.",
+        "order": 2
+      },
+      {
+        "id": "king",
+        "label": "King of games",
+        "meaning": "Unbeaten top duelist.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "A deck is only as good as the cards you own.",
+      "Shadow games can trap the loser's mind.",
+      "Life points run out fast against big monsters.",
+      "Trusting the deck doesn't help if you never built it well."
+    ],
+    "combat_logic": [
+      "Set traps before your opponent attacks.",
+      "Sacrifice small monsters to summon big ones.",
+      "Fusion and combo cards turn the tide.",
+      "Read your opponent's strategy from their face-down cards."
+    ],
+    "naming_pattern": "OC cards are named '<Adjective> <Creature> of <Place>'. Never canon card names.",
+    "rules": [
+      {
+        "id": "life_points",
+        "text": "Each duelist starts with life points, and losing them all loses the duel.",
+        "kind": "hard"
+      },
+      {
+        "id": "tribute",
+        "text": "Strong monsters need sacrifices of weaker monsters to summon.",
+        "kind": "hard"
+      },
+      {
+        "id": "turns",
+        "text": "Duelists take turns drawing, summoning and attacking.",
+        "kind": "hard"
+      },
+      {
+        "id": "traps",
+        "text": "Spell and trap cards can be set face down and triggered later.",
+        "kind": "hard"
+      },
+      {
+        "id": "holograms",
+        "text": "Duel disks project monsters as life-size holograms.",
+        "kind": "hard"
+      },
+      {
+        "id": "shadow_rule",
+        "text": "Mystic items can turn duels into shadow games with real consequences.",
+        "kind": "hard"
+      },
+      {
+        "id": "spirits",
+        "text": "Some items hold ancient spirits who duel through their owners.",
+        "kind": "hard"
+      },
+      {
+        "id": "tournaments",
+        "text": "Tournaments decide rare cards and fame.",
+        "kind": "hard"
+      },
+      {
+        "id": "friends",
+        "text": "Friendship gives duelists strength in the toughest duels.",
+        "kind": "soft"
+      },
+      {
+        "id": "speeches",
+        "text": "Duelists give dramatic speeches as they play cards.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "duel",
+        "term": "duel",
+        "meaning": "Card battle between two players",
+        "usage": "I challenge you to a duel",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "deck",
+        "term": "deck",
+        "meaning": "Set of cards a duelist builds",
+        "usage": "I believe in my deck",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "lp",
+        "term": "life points",
+        "meaning": "Score that decides who loses",
+        "usage": "my life points are down to 500",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "summon",
+        "term": "summon",
+        "meaning": "Play a monster onto the field",
+        "usage": "I summon my strongest monster",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tribute_t",
+        "term": "tribute",
+        "meaning": "Sacrifice monsters to summon bigger ones",
+        "usage": "I tribute two monsters",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "trap_t",
+        "term": "trap card",
+        "meaning": "Face-down card triggered later",
+        "usage": "you activated my trap card",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spell",
+        "term": "spell card",
+        "meaning": "Card with magic effects",
+        "usage": "I play a spell card",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "fusion",
+        "term": "fusion",
+        "meaning": "Combining monsters into one",
+        "usage": "fusion summon, go",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "duel_disk",
+        "term": "duel disk",
+        "meaning": "Arm device projecting holograms",
+        "usage": "activate your duel disk",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "shadow_t",
+        "term": "shadow game",
+        "meaning": "Duel with real magical stakes",
+        "usage": "this is a shadow game",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "heart_t",
+        "term": "heart of the cards",
+        "meaning": "Trust in your deck",
+        "usage": "believe in the heart of the cards",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "face_down",
+        "term": "face-down",
+        "meaning": "Card set hidden on the field",
+        "usage": "one card face-down",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "booster",
+        "term": "booster pack",
+        "meaning": "Pack of random new cards",
+        "usage": "I got a rare in my booster pack",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "millennium",
+        "term": "mystic item",
+        "meaning": "Ancient item with spirit power",
+        "usage": "the mystic item is glowing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "field",
+        "term": "field",
+        "meaning": "Play area for monsters",
+        "usage": "three monsters on the field",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "kaiba_corp",
+        "term": "Kaiba Corp",
+        "meaning": "Company that built duel disks",
+        "usage": "Kaiba Corp's tournament",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Sharp angular hair and bold shapes.",
+    "shading": "Bold contrast colors.",
+    "lighting": "Hologram glow, dramatic shadows, ancient gold.",
+    "atmosphere": "City tournaments mixed with ancient Egyptian mystery.",
+    "palette": [
+      "hologram blue",
+      "ancient gold",
+      "shadow purple",
+      "card brown"
+    ],
+    "composition": [
+      "duelist pointing at the opponent",
+      "giant monster hologram",
+      "face-down cards on the field"
+    ],
+    "vfx_language": [
+      "holograms",
+      "shadow fog",
+      "glowing eye symbol"
+    ],
+    "signature_shapes": [
+      "card",
+      "duel disk",
+      "puzzle pendant"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show life points; they flash red when damage is taken.",
+    "hero_power_colors": [
+      "orange",
+      "violet",
+      "white",
+      "red",
+      "gold"
+    ],
+    "crowd_color": "cyan",
+    "threat_color": "black",
+    "moods": [
+      "neon",
+      "gloomy",
+      "warm"
+    ],
+    "backdrops": [
+      "city",
+      "plaza",
+      "desert",
+      "neon"
+    ],
+    "floors": [
+      "street",
+      "tile",
+      "sand",
+      "stone"
+    ],
+    "walls": [
+      "navy",
+      "purple",
+      "gold",
+      "red"
+    ],
+    "cast_style": "beam",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "insert",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "short boy with spiky multicolor hair",
+      "tall rich boy in a long coat",
+      "blonde brawler friend"
+    ],
+    "wardrobe": [
+      {
+        "id": "school_w",
+        "who": "Students",
+        "description": "Blue school uniform with jacket open",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "coat",
+        "who": "Rich duelists",
+        "description": "Long white coat with high collar",
+        "renderer_outfit": "scarf",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "street",
+        "who": "Street duelists",
+        "description": "T-shirt, jeans and a duel disk",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "ancient",
+        "who": "Ancient spirits",
+        "description": "Egyptian robes and gold jewelry",
+        "renderer_outfit": "striped",
+        "target_outfit": "robe_cape"
+      }
+    ],
+    "hair_face": [
+      "spiky multicolor hair",
+      "sharp eyes",
+      "gold pendant"
+    ],
+    "gear": [
+      {
+        "id": "disk",
+        "name": "duel disk",
+        "looks_like": "an arm-mounted device",
+        "sculpt_hint": "curved panel on arm"
+      },
+      {
+        "id": "card_g",
+        "name": "card",
+        "looks_like": "a card",
+        "sculpt_hint": "thin rectangle"
+      },
+      {
+        "id": "puzzle",
+        "name": "puzzle pendant",
+        "looks_like": "an upside-down pyramid",
+        "sculpt_hint": "pyramid, chain"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "deck symbols",
+      "mystic item eye"
+    ],
+    "oc_rules": [
+      "No spiky-haired boy with an ancient puzzle pendant.",
+      "No rich rival with a white three-headed dragon.",
+      "OC cards are new.",
+      "OC tournaments are invented."
+    ]
+  },
+  "world": {
+    "regions": [
+      "city",
+      "tournament islands",
+      "ancient desert"
+    ],
+    "institutions": [
+      "game shops",
+      "card company",
+      "tournaments"
+    ],
+    "factions": [
+      "duelists",
+      "ancient spirits",
+      "shadow cults"
+    ],
+    "hierarchy": [
+      "king of games",
+      "champions",
+      "duelists"
+    ],
+    "everyday_life": [
+      "Kids trade cards in the school courtyard at lunch.",
+      "A grandfather runs a small game shop.",
+      "Fans line up for new booster packs.",
+      "Duelists battle in the street with duel disks.",
+      "A rich kid's company builds a tournament tower.",
+      "Friends cheer from the sidelines at tournaments.",
+      "A museum displays ancient artifacts with strange power."
+    ],
+    "environments": [
+      {
+        "id": "shop",
+        "name": "Game Shop",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Small family game shop full of cards",
+        "architecture": "Display cases, counter, shelves",
+        "lighting": "Warm shop light",
+        "key_objects": [
+          "case",
+          "counter",
+          "pack"
+        ],
+        "landmark_hint": "a glass case"
+      },
+      {
+        "id": "arena",
+        "name": "Tournament Arena",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Huge arena with dueling platforms",
+        "architecture": "Platforms, stands, screens",
+        "lighting": "Spotlights and holograms",
+        "key_objects": [
+          "platform",
+          "screen",
+          "stand"
+        ],
+        "landmark_hint": "a platform"
+      },
+      {
+        "id": "street",
+        "name": "City Street",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "red",
+        "backdrop": "city",
+        "mood": "warm",
+        "visual_brief": "Street duel in the city",
+        "architecture": "Shops, crosswalk, buildings",
+        "lighting": "Sunset glow",
+        "key_objects": [
+          "crosswalk",
+          "sign",
+          "car"
+        ],
+        "landmark_hint": "a crosswalk"
+      },
+      {
+        "id": "tomb",
+        "name": "Ancient Tomb",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Ancient tomb with carvings of monsters",
+        "architecture": "Stone tablets, pillars, sarcophagus",
+        "lighting": "Torchlight",
+        "key_objects": [
+          "tablet",
+          "pillar",
+          "sarcophagus"
+        ],
+        "landmark_hint": "a stone tablet"
+      },
+      {
+        "id": "island",
+        "name": "Tournament Island",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "gray",
+        "backdrop": "sea",
+        "mood": "cool",
+        "visual_brief": "Island hosting a duel tournament",
+        "architecture": "Castle, beach, cliffs",
+        "lighting": "Cloudy sky",
+        "key_objects": [
+          "castle",
+          "rock",
+          "pier"
+        ],
+        "landmark_hint": "a castle"
+      },
+      {
+        "id": "school",
+        "name": "School Courtyard",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "cream",
+        "backdrop": "schoolyard",
+        "mood": "pastel",
+        "visual_brief": "School courtyard where kids trade cards",
+        "architecture": "Benches, trees, school building",
+        "lighting": "Bright midday light",
+        "key_objects": [
+          "bench",
+          "tree",
+          "bag"
+        ],
+        "landmark_hint": "a bench"
+      },
+      {
+        "id": "tower",
+        "name": "Company Tower",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "city",
+        "mood": "cool",
+        "visual_brief": "Corporate tower top floor",
+        "architecture": "Glass walls, big desk, view",
+        "lighting": "Cold daylight",
+        "key_objects": [
+          "desk",
+          "window",
+          "screen"
+        ],
+        "landmark_hint": "a big desk"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Dramatic card-battle adventure where friendship beats dark magic.",
+    "stakes": "Friends' souls, rare cards and the fate of ancient spirits.",
+    "humor": "Over-the-top villains and loyal friend banter.",
+    "pacing": "Long duels with cliffhangers and big reveals.",
+    "themes": [
+      "friendship",
+      "believing in yourself",
+      "destiny"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "tournament_upset",
+      "fit": "An underdog wins a big tournament.",
+      "world_hook": "In this town, card games are serious business with holograms."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "A rich rival respects the hero.",
+      "world_hook": "In this town, the richest kid owns the tournament and wants to win it."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "An ancient item with a spirit.",
+      "world_hook": "In this town, an old puzzle holds a spirit who loves games."
+    }
+  ],
+  "threats": [
+    {
+      "id": "shadow_duelist",
+      "kind": "shadow duelist",
+      "signature": "A duelist with a mystic item traps losers' minds.",
+      "beats_normal_powers_by": "Real damage and soul stakes.",
+      "counter_hint": "A friend's support and the heart of the cards."
+    },
+    {
+      "id": "rich_rival",
+      "kind": "rich rival",
+      "signature": "A rival with the rarest dragon cards.",
+      "beats_normal_powers_by": "Huge attack monsters.",
+      "counter_hint": "Combos and trap cards."
+    },
+    {
+      "id": "cheater",
+      "kind": "cheating duelist",
+      "signature": "A duelist marks cards and rigs the game.",
+      "beats_normal_powers_by": "Rules are bent in his favor.",
+      "counter_hint": "Exposing the trick in front of judges."
+    },
+    {
+      "id": "stolen",
+      "kind": "stolen card",
+      "signature": "A precious card is stolen before a tournament.",
+      "beats_normal_powers_by": "The deck is weaker without it.",
+      "counter_hint": "Winning it back in a duel."
+    },
+    {
+      "id": "ancient",
+      "kind": "ancient spirit",
+      "signature": "An ancient evil wakes from a mystic item.",
+      "beats_normal_powers_by": "It knows forbidden cards.",
+      "counter_hint": "Spirits of light and friends uniting."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Duels follow card rules.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon card names.",
+      "No gambling."
+    ],
+    "canon_characters": [
+      "Yugi Muto",
+      "Yami Yugi",
+      "Seto Kaiba",
+      "Joey Wheeler",
+      "Tea Gardner",
+      "Tristan Taylor",
+      "Mai Valentine",
+      "Bakura",
+      "Pegasus",
+      "Marik Ishtar",
+      "Mokuba Kaiba",
+      "Solomon Muto",
+      "Ishizu Ishtar",
+      "Atem",
+      "Yugi",
+      "Kaiba"
+    ],
+    "signature_moves": [
+      "Blue-Eyes White Dragon",
+      "Dark Magician",
+      "Exodia",
+      "Red-Eyes Black Dragon",
+      "Millennium Puzzle",
+      "Kuriboh"
+    ],
+    "signature_combos": [
+      "A spiky-haired boy with an ancient puzzle",
+      "A rich rival with a white dragon deck"
+    ],
+    "famous_lines": [
+      "It's time to duel"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid pharaoh's past.",
+    "content_limits": [
+      "No gore.",
+      "No gambling."
+    ]
   }
- ],
- "power_system": {
-  "name": "Duel Monsters, card rules",
-  "system_kind": "social",
-  "source": "A promise written in a deck",
-  "acquisition": "Join a school exhibition using an announced Duel Monsters format.",
-  "visible_signature": "violet outline",
-  "categories": [
-   {
-    "id": "summoner",
-    "name": "Summoner",
-    "description": "Introduces a creature.",
-    "everyday_use": "Arrange a puppet show.",
-    "combat_use": "Use a companion effect.",
-    "visual": "violet outline",
-    "color": "violet"
-   },
-   {
-    "id": "defender",
-    "name": "Defender",
-    "description": "Protects a turn.",
-    "everyday_use": "Guard a model display.",
-    "combat_use": "Declare the objective early.",
-    "visual": "blue shield icon",
-    "color": "blue"
-   },
-   {
-    "id": "collector",
-    "name": "Collector",
-    "description": "Knows card text.",
-    "everyday_use": "Catalog a binder.",
-    "combat_use": "Ask the judge to read it.",
-    "visual": "gold text flashes",
-    "color": "gold"
-   },
-   {
-    "id": "designer",
-    "name": "Designer",
-    "description": "Builds a theme.",
-    "everyday_use": "Sketch school emblems.",
-    "combat_use": "Show the printed sequence.",
-    "visual": "cyan patterns connect",
-    "color": "cyan"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "novice",
-    "label": "novice",
-    "meaning": "Join a school exhibition using an announced Duel Monsters format.",
-    "order": 0
-   },
-   {
-    "id": "club_regular",
-    "label": "club regular",
-    "meaning": "Each player takes turns",
-    "order": 1
-   },
-   {
-    "id": "exhibitor",
-    "label": "exhibitor",
-    "meaning": "Effects need legal timing",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Card text sets conditions",
-   "Each player takes turns",
-   "Life points track the duel",
-   "A set card conceals information"
-  ],
-  "combat_logic": [
-   "One summon lacks support.",
-   "Waiting uses the last turn.",
-   "A nickname hides the condition.",
-   "Order matters."
-  ],
-  "naming_pattern": "Invent a short Duel Monsters nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Card text sets conditions.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Each player takes turns.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Life points track the duel.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A set card conceals information.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "Effects need legal timing.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "The judge resolves disputes.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Keep the event free.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Use invented cards.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "duel",
-    "term": "duel",
-    "meaning": "card contest",
-    "usage": "duel — card contest",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "deck",
-    "term": "deck",
-    "meaning": "selected cards",
-    "usage": "deck — selected cards",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "hand",
-    "term": "hand",
-    "meaning": "held cards",
-    "usage": "hand — held cards",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "field",
-    "term": "field",
-    "meaning": "play area",
-    "usage": "field — play area",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "summon",
-    "term": "summon",
-    "meaning": "bring into play",
-    "usage": "summon — bring into play",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "turn",
-    "term": "turn",
-    "meaning": "player interval",
-    "usage": "turn — player interval",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "phase",
-    "term": "phase",
-    "meaning": "part of turn",
-    "usage": "phase — part of turn",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "effect",
-    "term": "effect",
-    "meaning": "card ability",
-    "usage": "effect — card ability",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "monster",
-    "term": "monster",
-    "meaning": "creature card",
-    "usage": "monster — creature card",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "spell",
-    "term": "spell",
-    "meaning": "magic card",
-    "usage": "spell — magic card",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "trap",
-    "term": "trap",
-    "meaning": "conditional card",
-    "usage": "trap — conditional card",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "life_points",
-    "term": "life points",
-    "meaning": "duel total",
-    "usage": "life points — duel total",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "summoner",
-    "term": "Summoner",
-    "meaning": "Introduces a creature.",
-    "usage": "Our summoner has a plan."
-   },
-   {
-    "id": "defender",
-    "term": "Defender",
-    "meaning": "Protects a turn.",
-    "usage": "Our defender has a plan."
-   },
-   {
-    "id": "collector",
-    "term": "Collector",
-    "meaning": "Knows card text.",
-    "usage": "Our collector has a plan."
-   },
-   {
-    "id": "designer",
-    "term": "Designer",
-    "meaning": "Builds a theme.",
-    "usage": "Our designer has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against geometric foil",
-  "shading": "Two tones under the table",
-  "lighting": "Spotlights across the screen",
-  "atmosphere": "Theater lights over a friendship puzzle",
-  "palette": [
-   "violet",
-   "blue",
-   "gold",
-   "cyan"
-  ],
-  "composition": [
-   "low past card",
-   "overhead at Card shop",
-   "tight on binder"
-  ],
-  "vfx_language": [
-   "violet outline",
-   "blue shield icon",
-   "gold text flashes",
-   "cyan patterns connect"
-  ],
-  "signature_shapes": [
-   "bordered rectangle",
-   "ringed folder",
-   "glass pebble"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for a promise written in a deck",
-  "hero_power_colors": [
-   "violet",
-   "blue",
-   "gold",
-   "cyan"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "neon",
-   "pastel",
-   "cool"
-  ],
-  "backdrops": [
-   "none",
-   "plaza",
-   "yard",
-   "trees",
-   "houses"
-  ],
-  "floors": [
-   "wood",
-   "carpet",
-   "tile",
-   "stone",
-   "concrete"
-  ],
-  "walls": [
-   "brown",
-   "navy",
-   "white",
-   "cream",
-   "teal",
-   "gray"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "violet cropped jacket with geometric foil trim",
-   "blue loose overshirt with geometric foil trim",
-   "gold rolled cuffs with geometric foil trim",
-   "cyan layered vest with geometric foil trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "duelist",
-    "who": "duelist",
-    "description": "violet cropped jacket with geometric foil trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "collector",
-    "who": "collector",
-    "description": "blue loose overshirt with geometric foil trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "designer",
-    "who": "designer",
-    "description": "gold rolled cuffs with geometric foil trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "judge",
-    "who": "judge",
-    "description": "cyan layered vest with geometric foil trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "card",
-    "name": "card",
-    "looks_like": "bordered rectangle",
-    "sculpt_hint": "Block the card silhouette, split the bordered rectangle into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "binder",
-    "name": "binder",
-    "looks_like": "ringed folder",
-    "sculpt_hint": "Block the binder silhouette, split the ringed folder into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "marker",
-    "name": "marker",
-    "looks_like": "glass pebble",
-    "sculpt_hint": "Block the marker silhouette, split the glass pebble into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with geometric foil",
-   "short uneven fringe",
-   "an expressive brow beneath a gold band"
-  ],
-  "oc_rules": [
-   "Invent a local duelist outside the central cast.",
-   "Use geometric foil as an original motif.",
-   "Leave insignia blank.",
-   "Never combine spiky-haired puzzle host."
-  ]
- },
- "world": {
-  "regions": [
-   "Domino City",
-   "school campus",
-   "exhibition district"
-  ],
-  "institutions": [
-   "game club",
-   "event committee",
-   "card shop"
-  ],
-  "factions": [
-   "duelists",
-   "designers",
-   "judges"
-  ],
-  "hierarchy": [
-   "novice",
-   "club regular",
-   "exhibitor"
-  ],
-  "everyday_life": [
-   "Arrange a puppet show.",
-   "Guard a model display.",
-   "Catalog a binder.",
-   "Sketch school emblems.",
-   "A duelist checks the card before leaving Clubroom.",
-   "A collector checks the binder before leaving Exhibit.",
-   "A designer checks the marker before leaving Card shop."
-  ],
-  "environments": [
-   {
-    "id": "clubroom",
-    "name": "Clubroom",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Clubroom, table framed by cubbies with binder in the foreground.",
-    "architecture": "Cubbies along the wood approach to the table",
-    "lighting": "Sidelights across the binder",
-    "key_objects": [
-     "table",
-     "binder"
-    ],
-    "landmark_hint": "Oversize table in silhouette above the binder"
-   },
-   {
-    "id": "exhibit",
-    "name": "Exhibit",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Exhibit, platform framed by curtains with screen in the foreground.",
-    "architecture": "Curtains along the carpet approach to the platform",
-    "lighting": "Spotlights across the screen",
-    "key_objects": [
-     "platform",
-     "screen"
-    ],
-    "landmark_hint": "Oversize platform in silhouette above the screen"
-   },
-   {
-    "id": "card_shop",
-    "name": "Card shop",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "white",
-    "backdrop": "none",
-    "mood": "pastel",
-    "visual_brief": "Card shop, shelf framed by shelves with sleeve in the foreground.",
-    "architecture": "Shelves along the tile approach to the shelf",
-    "lighting": "Pendants across the sleeve",
-    "key_objects": [
-     "shelf",
-     "sleeve"
-    ],
-    "landmark_hint": "Oversize shelf in silhouette above the sleeve"
-   },
-   {
-    "id": "square",
-    "name": "Square",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "cream",
-    "backdrop": "plaza",
-    "mood": "pastel",
-    "visual_brief": "Square, sign framed by balconies with booth in the foreground.",
-    "architecture": "Balconies along the stone approach to the sign",
-    "lighting": "Daylight across the booth",
-    "key_objects": [
-     "sign",
-     "booth"
-    ],
-    "landmark_hint": "Oversize sign in silhouette above the booth"
-   },
-   {
-    "id": "school_roof",
-    "name": "School roof",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "teal",
-    "backdrop": "yard",
-    "mood": "cool",
-    "visual_brief": "School roof, bench framed by fences with bag in the foreground.",
-    "architecture": "Fences along the concrete approach to the bench",
-    "lighting": "Floodlights across the bag",
-    "key_objects": [
-     "bench",
-     "bag"
-    ],
-    "landmark_hint": "Oversize bench in silhouette above the bag"
-   },
-   {
-    "id": "projection_hall",
-    "name": "Projection hall",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Projection hall, console framed by partitions with tile in the foreground.",
-    "architecture": "Partitions along the tile approach to the console",
-    "lighting": "Fluorescents across the tile",
-    "key_objects": [
-     "console",
-     "tile"
-    ],
-    "landmark_hint": "Oversize console in silhouette above the tile"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Theater lights over a friendship puzzle",
-  "stakes": "A platform goes dark.",
-  "humor": "Guard a model display.",
-  "pacing": "Pause at the clock changes. before the choice.",
-  "themes": [
-   "A promise written in a deck",
-   "novice,club regular,exhibitor",
-   "Misread effect"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Introduces a creature. Use a companion effect.",
-   "world_hook": "In this town, even a face-down card has a job."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Protects a turn. Declare the objective early.",
-   "world_hook": "In this town, card text sets conditions."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Knows card text. Ask the judge to read it.",
-   "world_hook": "In this town, each player takes turns."
-  }
- ],
- "threats": [
-  {
-   "id": "empty_field",
-   "kind": "Empty field",
-   "signature": "A platform goes dark.",
-   "beats_normal_powers_by": "One summon lacks support.",
-   "counter_hint": "Use a companion effect."
-  },
-  {
-   "id": "turn_limit",
-   "kind": "Turn limit",
-   "signature": "The clock changes.",
-   "beats_normal_powers_by": "Waiting uses the last turn.",
-   "counter_hint": "Declare the objective early."
-  },
-  {
-   "id": "misread_effect",
-   "kind": "Misread effect",
-   "signature": "A line lights twice.",
-   "beats_normal_powers_by": "A nickname hides the condition.",
-   "counter_hint": "Ask the judge to read it."
-  },
-  {
-   "id": "conflicting_effects",
-   "kind": "Conflicting effects",
-   "signature": "Icons cancel.",
-   "beats_normal_powers_by": "Order matters.",
-   "counter_hint": "Show the printed sequence."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Card text sets conditions",
-   "Each player takes turns",
-   "Life points track the duel",
-   "A set card conceals information",
-   "Effects need legal timing",
-   "The judge resolves disputes"
-  ],
-  "canon_characters": [
-   "Yugi",
-   "Kaiba",
-   "Joey",
-   "Wheeler",
-   "Tea",
-   "Tristan",
-   "Bakura",
-   "Mokuba",
-   "Pegasus",
-   "Marik",
-   "Ishizu",
-   "Atem"
-  ],
-  "signature_moves": [
-   "Dark Magician",
-   "Blue Eyes White Dragon",
-   "Exodia",
-   "Millennium Puzzle",
-   "Red Eyes Black Dragon",
-   "Pot of Greed"
-  ],
-  "signature_combos": [
-   "spiky-haired puzzle host",
-   "white-coated dragon rival"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

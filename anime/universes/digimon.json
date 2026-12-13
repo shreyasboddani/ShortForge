@@ -1,635 +1,728 @@
 {
- "id": "digimon",
- "title": "Digimon Adventure",
- "aliases": [
-  "Digimon Adventure 1999"
- ],
- "subgenres": [
-  "creature"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Digimon Adventure · lineup.toei-anim.co.jp",
-   "kind": "official",
-   "url": "https://lineup.toei-anim.co.jp/ja/tv/dejimon/story/",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "digimon",
+  "title": "Digimon Adventure",
+  "aliases": [
+    "Digimon Adventure 1999"
+  ],
+  "subgenres": [
+    "creature"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Digimon Adventure · lineup.toei-anim.co.jp",
+      "kind": "official",
+      "url": "https://lineup.toei-anim.co.jp/ja/tv/dejimon/story/",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Digital monster partners, digivolution and chosen-child devices",
+    "system_kind": "technology",
+    "source": "A digital world parallel to ours is home to creatures made of data; chosen kids receive devices that let their partners digivolve into stronger forms.",
+    "acquisition": "Kids are pulled into the digital world at summer camp and bond with partner creatures who were waiting for them.",
+    "awakening_age": null,
+    "visible_signature": "Devices glow and beep as a partner digivolves in a swirl of data rings and light.",
+    "categories": [
+      {
+        "id": "rookie",
+        "name": "Rookie form",
+        "description": "A partner's everyday small form, cute but able to fight.",
+        "everyday_use": "A small orange dinosaur partner eats a whole picnic lunch in one bite.",
+        "combat_use": "Fireballs, bubbles or sparks against small enemies.",
+        "visual": "A small creature puffing out a little attack.",
+        "color": "orange",
+        "counters": [
+          "virus"
+        ]
+      },
+      {
+        "id": "champion",
+        "name": "Champion form",
+        "description": "A bigger, fiercer form reached through digivolution.",
+        "everyday_use": "A partner digivolves to carry its kid across a river.",
+        "combat_use": "Big blasts and physical strength in serious fights.",
+        "visual": "Data rings swirling as the creature grows huge.",
+        "color": "red",
+        "counters": [
+          "virus"
+        ]
+      },
+      {
+        "id": "crest",
+        "name": "Crest power",
+        "description": "A child's core virtue unlocking higher digivolution.",
+        "everyday_use": "A shy kid's crest glows when she stands up for a friend.",
+        "combat_use": "Ultimate forms with massive power.",
+        "visual": "A glowing tag on a chain shining with a symbol.",
+        "color": "gold",
+        "counters": [
+          "dark_master"
+        ]
+      },
+      {
+        "id": "virus",
+        "name": "Virus monster",
+        "description": "Corrupted creatures controlled by dark gears or evil.",
+        "everyday_use": "A gentle monster in a village suddenly turns wild.",
+        "combat_use": "Attacking kids and partners blindly.",
+        "visual": "Black gears spinning in a monster's back.",
+        "color": "black",
+        "counters": [
+          "rookie"
+        ]
+      },
+      {
+        "id": "dark_master",
+        "name": "Dark ruler",
+        "description": "Powerful evil creatures who want to rule both worlds.",
+        "everyday_use": "Villagers whisper about a dark castle on the mountain.",
+        "combat_use": "Overwhelming power and twisted plans.",
+        "visual": "Shadowy throne and a giant silhouette.",
+        "color": "violet",
+        "counters": [
+          "champion"
+        ]
+      },
+      {
+        "id": "tamer",
+        "name": "Chosen child",
+        "description": "A kid who supports and strengthens their partner.",
+        "everyday_use": "A boy keeps a pocket device that beeps when trouble is near.",
+        "combat_use": "Shouting encouragement and powering digivolution.",
+        "visual": "A child holding up a glowing device.",
+        "color": "cyan",
+        "counters": [
+          "virus"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "baby",
+        "label": "Baby form",
+        "meaning": "Newborn creature.",
+        "order": 0
+      },
+      {
+        "id": "rookie_t",
+        "label": "Rookie",
+        "meaning": "Everyday partner form.",
+        "order": 1
+      },
+      {
+        "id": "champion_t",
+        "label": "Champion",
+        "meaning": "First digivolution.",
+        "order": 2
+      },
+      {
+        "id": "ultimate",
+        "label": "Ultimate",
+        "meaning": "Unlocked by a crest.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Digivolving uses energy, and a hungry partner can't digivolve.",
+      "Bigger forms last only so long before returning to rookie.",
+      "Crests only work when the child shows their true virtue.",
+      "Kids can't return home until their mission is done."
+    ],
+    "combat_logic": [
+      "Feed and rest your partner before battle.",
+      "Higher forms beat lower ones, but teamwork beats both.",
+      "A child's courage or kindness unlocks new forms.",
+      "Destroying a dark gear frees a corrupted monster."
+    ],
+    "naming_pattern": "OC creatures are named '<Animal>-mon' style with new words. Never canon creature names.",
+    "rules": [
+      {
+        "id": "partners",
+        "text": "Each chosen child has one partner creature who is bonded to them for life.",
+        "kind": "hard"
+      },
+      {
+        "id": "digivolve",
+        "text": "Partners digivolve into stronger forms when the child is in danger and the device glows.",
+        "kind": "hard"
+      },
+      {
+        "id": "devices",
+        "text": "Devices let kids trigger digivolution and sense danger.",
+        "kind": "hard"
+      },
+      {
+        "id": "crests",
+        "text": "Crests symbolize virtues like courage, friendship and love, unlocking ultimate forms.",
+        "kind": "hard"
+      },
+      {
+        "id": "data",
+        "text": "Defeated creatures turn into data and are reborn as eggs.",
+        "kind": "hard"
+      },
+      {
+        "id": "two_worlds",
+        "text": "The digital world and the real world are linked and can bleed into each other.",
+        "kind": "hard"
+      },
+      {
+        "id": "food",
+        "text": "Partners need food and rest to keep fighting.",
+        "kind": "hard"
+      },
+      {
+        "id": "villains",
+        "text": "Evil creatures corrupt others with dark gears or viruses.",
+        "kind": "hard"
+      },
+      {
+        "id": "growth",
+        "text": "Each kid's growth shapes their partner's power.",
+        "kind": "soft"
+      },
+      {
+        "id": "camp",
+        "text": "Stories often start with kids pulled away from ordinary life.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "digital_world",
+        "term": "digital world",
+        "meaning": "World of data where creatures live",
+        "usage": "we're in the digital world",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "partner",
+        "term": "partner",
+        "meaning": "Creature bonded to a chosen child",
+        "usage": "my partner is hungry again",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "digivolve_t",
+        "term": "digivolution",
+        "meaning": "Transformation into a stronger form",
+        "usage": "digivolution, now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "device",
+        "term": "digivice",
+        "meaning": "Device that powers digivolution",
+        "usage": "my digivice is glowing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "crest_t",
+        "term": "crest",
+        "meaning": "Virtue symbol unlocking ultimate forms",
+        "usage": "my crest of courage",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tag",
+        "term": "tag",
+        "meaning": "Holder for a crest",
+        "usage": "put the crest in the tag",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "chosen",
+        "term": "chosen children",
+        "meaning": "Kids picked to save the digital world",
+        "usage": "we're the chosen children",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dark_gear",
+        "term": "dark gear",
+        "meaning": "Device corrupting creatures",
+        "usage": "there's a dark gear in its back",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "egg",
+        "term": "digi-egg",
+        "meaning": "Egg a creature is reborn from",
+        "usage": "it became a digi-egg",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "village",
+        "term": "primary village",
+        "meaning": "Place where eggs hatch",
+        "usage": "take it to the primary village",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "file",
+        "term": "file island",
+        "meaning": "First island in the digital world",
+        "usage": "we're stranded on file island",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "virus_t",
+        "term": "virus",
+        "meaning": "Corrupted type of creature",
+        "usage": "that one's a virus type",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "vaccine",
+        "term": "vaccine",
+        "meaning": "Good type of creature",
+        "usage": "my partner's a vaccine type",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "rookie_term",
+        "term": "rookie",
+        "meaning": "Normal partner form",
+        "usage": "he's back to rookie",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ultimate_term",
+        "term": "ultimate",
+        "meaning": "Form unlocked by crests",
+        "usage": "it reached ultimate",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "digimon_t",
+        "term": "Digimon",
+        "meaning": "The creatures of the digital world",
+        "usage": "I love my Digimon",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Clean, round creature shapes.",
+    "shading": "Bright, flat colors.",
+    "lighting": "Sunny islands, glowing data, dark castles.",
+    "atmosphere": "Strange digital world mixing jungles, telephone poles and odd machines.",
+    "palette": [
+      "data cyan",
+      "courage orange",
+      "crest gold",
+      "virus black"
+    ],
+    "composition": [
+      "kids and partners in a row",
+      "partner digivolving in data rings",
+      "kids holding glowing devices"
+    ],
+    "vfx_language": [
+      "data rings",
+      "digital sparks",
+      "glowing tags"
+    ],
+    "signature_shapes": [
+      "digivice",
+      "crest tag",
+      "creature silhouette"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "aura",
+    "mark_meaning": "Partners glow in their crest's color when digivolving.",
+    "hero_power_colors": [
+      "orange",
+      "red",
+      "gold",
+      "cyan",
+      "green"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "pastel",
+      "warm",
+      "gloomy"
+    ],
+    "backdrops": [
+      "trees",
+      "hills",
+      "ruins",
+      "city"
+    ],
+    "floors": [
+      "grass",
+      "sand",
+      "dirt",
+      "street"
+    ],
+    "walls": [
+      "green",
+      "orange",
+      "blue",
+      "purple"
+    ],
+    "cast_style": "orb",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "wide",
+      "two"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "goggle-wearing boy",
+      "girl with a pink hat",
+      "small orange dinosaur partner"
+    ],
+    "wardrobe": [
+      {
+        "id": "camp_w",
+        "who": "Kids",
+        "description": "Summer camp clothes, goggles and sneakers",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "school_w",
+        "who": "Students",
+        "description": "School uniform with a backpack",
+        "renderer_outfit": "satchel",
+        "target_outfit": ""
+      },
+      {
+        "id": "tech_w",
+        "who": "Tech kids",
+        "description": "Glasses, vest and a laptop bag",
+        "renderer_outfit": "striped",
+        "target_outfit": ""
+      },
+      {
+        "id": "villain_w",
+        "who": "Evil tamers",
+        "description": "Dark capes and masks",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      }
+    ],
+    "hair_face": [
+      "goggles on hair",
+      "big eyes",
+      "messy hair"
+    ],
+    "gear": [
+      {
+        "id": "digivice_g",
+        "name": "digivice",
+        "looks_like": "a small handheld device",
+        "sculpt_hint": "oval, screen"
+      },
+      {
+        "id": "tag_g",
+        "name": "crest tag",
+        "looks_like": "a tag on a chain",
+        "sculpt_hint": "square, chain"
+      },
+      {
+        "id": "laptop_g",
+        "name": "laptop",
+        "looks_like": "a laptop",
+        "sculpt_hint": "thin hinged box"
+      }
+    ],
+    "species_traits": [
+      "creatures made of data"
+    ],
+    "faction_marks": [
+      "crests",
+      "dark gears"
+    ],
+    "oc_rules": [
+      "No goggle-wearing boy with an orange dinosaur partner.",
+      "No eight kids at summer camp pulled into a digital world.",
+      "OC creatures get new names and forms.",
+      "OC crests use new virtues."
+    ]
+  },
+  "world": {
+    "regions": [
+      "real-world city",
+      "file island",
+      "digital continent"
+    ],
+    "institutions": [
+      "chosen children",
+      "village elders",
+      "dark masters"
+    ],
+    "factions": [
+      "chosen children",
+      "partners",
+      "dark rulers"
+    ],
+    "hierarchy": [
+      "dark masters",
+      "ultimates",
+      "champions",
+      "rookies"
+    ],
+    "everyday_life": [
+      "Kids go to summer camp and get pulled into another world.",
+      "Partners hunt for fruit and fish in the jungle.",
+      "Baby creatures hatch in a village of soft eggs.",
+      "Families in the real world worry about missing kids.",
+      "A tech kid analyzes data on a laptop at night.",
+      "Kids sleep in an abandoned trolley car.",
+      "Creatures run shops and restaurants in odd villages."
+    ],
+    "environments": [
+      {
+        "id": "island",
+        "name": "Jungle Island",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Jungle island where kids first meet partners",
+        "architecture": "Palms, telephone poles, a beach",
+        "lighting": "Bright tropical sun",
+        "key_objects": [
+          "palm",
+          "pole",
+          "rock"
+        ],
+        "landmark_hint": "a telephone pole"
+      },
+      {
+        "id": "village",
+        "name": "Egg Village",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "pink",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Village of soft eggs and baby creatures",
+        "architecture": "Cribs, toy blocks, soft hills",
+        "lighting": "Soft warm light",
+        "key_objects": [
+          "egg",
+          "crib",
+          "block"
+        ],
+        "landmark_hint": "a giant egg"
+      },
+      {
+        "id": "castle",
+        "name": "Dark Castle",
+        "kind": "interior",
+        "floor": "stone",
+        "walls": "purple",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Dark ruler's castle on a mountain",
+        "architecture": "Throne, black pillars, gates",
+        "lighting": "Purple glow",
+        "key_objects": [
+          "throne",
+          "pillar",
+          "gate"
+        ],
+        "landmark_hint": "a throne"
+      },
+      {
+        "id": "city",
+        "name": "Real City",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "blue",
+        "backdrop": "city",
+        "mood": "warm",
+        "visual_brief": "Real-world city where monsters appear",
+        "architecture": "Towers, bridges, apartments",
+        "lighting": "Sunny afternoon",
+        "key_objects": [
+          "bridge",
+          "car",
+          "sign"
+        ],
+        "landmark_hint": "a big bridge"
+      },
+      {
+        "id": "desert",
+        "name": "Data Desert",
+        "kind": "exterior",
+        "floor": "sand",
+        "walls": "orange",
+        "backdrop": "desert",
+        "mood": "warm",
+        "visual_brief": "Desert with strange data glitches",
+        "architecture": "Dunes, rusted machines, poles",
+        "lighting": "Harsh sunlight",
+        "key_objects": [
+          "machine",
+          "dune",
+          "pole"
+        ],
+        "landmark_hint": "a rusted machine"
+      },
+      {
+        "id": "camp",
+        "name": "Summer Camp",
+        "kind": "exterior",
+        "floor": "dirt",
+        "walls": "brown",
+        "backdrop": "forest_mist",
+        "mood": "pastel",
+        "visual_brief": "Summer camp where the adventure begins",
+        "architecture": "Cabins, campfire, forest",
+        "lighting": "Dim evening light",
+        "key_objects": [
+          "cabin",
+          "fire",
+          "tent"
+        ],
+        "landmark_hint": "a cabin"
+      },
+      {
+        "id": "trolley",
+        "name": "Abandoned Trolley",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Old trolley car used as a shelter",
+        "architecture": "Seats, windows, aisle",
+        "lighting": "Moonlight through windows",
+        "key_objects": [
+          "seat",
+          "window",
+          "bag"
+        ],
+        "landmark_hint": "a trolley seat"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Heartfelt adventure about kids growing up with monster partners.",
+    "stakes": "Getting home, saving both worlds and protecting partners.",
+    "humor": "Partner antics, kid bickering and food jokes.",
+    "pacing": "Episode-by-episode adventures building to big villains.",
+    "themes": [
+      "courage",
+      "friendship",
+      "growing up"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A shy kid unlocks a crest.",
+      "world_hook": "In this town, a strange device fell from the sky at summer camp."
+    },
+    {
+      "id": "monster_hunt",
+      "fit": "Hunting a corrupted monster.",
+      "world_hook": "In this town, a giant creature appeared on the bridge overnight."
+    },
+    {
+      "id": "protector_secret",
+      "fit": "Hiding a partner from parents.",
+      "world_hook": "In this town, a kid hides a monster partner in her room."
+    }
+  ],
+  "threats": [
+    {
+      "id": "corrupt",
+      "kind": "corrupted monster",
+      "signature": "A gentle creature goes wild with a dark gear in its back.",
+      "beats_normal_powers_by": "It's too strong for rookie forms.",
+      "counter_hint": "Destroying the gear to free it."
+    },
+    {
+      "id": "dark_lord",
+      "kind": "dark ruler",
+      "signature": "A powerful evil creature rules from a mountain castle.",
+      "beats_normal_powers_by": "Champion forms barely scratch it.",
+      "counter_hint": "Crest-powered ultimate forms."
+    },
+    {
+      "id": "hunger_threat",
+      "kind": "hungry partner",
+      "signature": "Partners can't digivolve after days without food.",
+      "beats_normal_powers_by": "No energy means no transformation.",
+      "counter_hint": "Finding food before the fight."
+    },
+    {
+      "id": "split",
+      "kind": "team split",
+      "signature": "The kids argue and split up.",
+      "beats_normal_powers_by": "Alone, nobody can win.",
+      "counter_hint": "Friendship's crest bringing them back."
+    },
+    {
+      "id": "world_bleed",
+      "kind": "monster in the city",
+      "signature": "A monster crosses into the real world.",
+      "beats_normal_powers_by": "Adults panic and the city is in danger.",
+      "counter_hint": "Partners digivolving to protect people."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Partners are reborn as eggs.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon creature names.",
+      "No real companies."
+    ],
+    "canon_characters": [
+      "Tai Kamiya",
+      "Matt Ishida",
+      "Sora Takenouchi",
+      "Izzy Izumi",
+      "Mimi Tachikawa",
+      "Joe Kido",
+      "T.K. Takaishi",
+      "Kari Kamiya",
+      "Agumon",
+      "Gabumon",
+      "Biyomon",
+      "Tentomon",
+      "Palmon",
+      "Gomamon",
+      "Patamon",
+      "Gatomon"
+    ],
+    "signature_moves": [
+      "Greymon",
+      "WarGreymon",
+      "Omnimon",
+      "Devimon",
+      "Myotismon",
+      "Digivolve to"
+    ],
+    "signature_combos": [
+      "A goggle-wearing boy with an orange dinosaur partner",
+      "Eight kids at summer camp pulled into a digital world"
+    ],
+    "famous_lines": [
+      "Digivolve to"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "No major spoilers.",
+    "content_limits": [
+      "No gore.",
+      "No real companies."
+    ]
   }
- ],
- "power_system": {
-  "name": "Digivolution, Digital World",
-  "system_kind": "technology",
-  "source": "Courage links two worlds",
-  "acquisition": "An original child meets a digital partner during a network disturbance.",
-  "visible_signature": "cyan grid",
-  "categories": [
-   {
-    "id": "scout",
-    "name": "Scout",
-    "description": "Surveys changing terrain.",
-    "everyday_use": "Map the schoolyard.",
-    "combat_use": "Watch the repeating edge.",
-    "visual": "cyan grid",
-    "color": "cyan"
-   },
-   {
-    "id": "carrier",
-    "name": "Carrier",
-    "description": "Supports small partners.",
-    "everyday_use": "Share a lunch pack.",
-    "combat_use": "Pause and share supplies.",
-    "visual": "orange pulse",
-    "color": "orange"
-   },
-   {
-    "id": "translator",
-    "name": "Translator",
-    "description": "Reads fragmented data.",
-    "everyday_use": "Sort puzzle pieces.",
-    "combat_use": "Compare a second fragment.",
-    "visual": "purple glyphs",
-    "color": "violet"
-   },
-   {
-    "id": "guardian",
-    "name": "Guardian",
-    "description": "Protects the group.",
-    "everyday_use": "Lead a crossing.",
-    "combat_use": "Trust the smallest partner.",
-    "visual": "green rings",
-    "color": "green"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "new_partner",
-    "label": "new partner",
-    "meaning": "An original child meets a digital partner during a network disturbance.",
-    "order": 0
-   },
-   {
-    "id": "guide",
-    "label": "guide",
-    "meaning": "Digivolution changes form",
-    "order": 1
-   },
-   {
-    "id": "team_anchor",
-    "label": "team anchor",
-    "meaning": "The Digital World has physical consequences",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "A child has a distinct partner",
-   "Digivolution changes form",
-   "Higher forms can be temporary",
-   "Exhaustion affects transformation"
-  ],
-  "combat_logic": [
-   "Old paths disappear.",
-   "Extra effort costs food.",
-   "A partial word misleads.",
-   "A large form cannot fit."
-  ],
-  "naming_pattern": "Invent a short Digivolution nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "A child has a distinct partner.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "Digivolution changes form.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Higher forms can be temporary.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "Exhaustion affects transformation.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "The Digital World has physical consequences.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "Partners make their own choices.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Keep teamwork central.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Use original digital creatures.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "digital_world",
-    "term": "Digital World",
-    "meaning": "realm of living data",
-    "usage": "Digital World — realm of living data",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "partner",
-    "term": "partner",
-    "meaning": "linked companion",
-    "usage": "partner — linked companion",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "digivolution",
-    "term": "Digivolution",
-    "meaning": "change in form",
-    "usage": "Digivolution — change in form",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "data",
-    "term": "data",
-    "meaning": "world substance",
-    "usage": "data — world substance",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rookie",
-    "term": "Rookie",
-    "meaning": "early stage",
-    "usage": "Rookie — early stage",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "champion",
-    "term": "Champion",
-    "meaning": "advanced stage",
-    "usage": "Champion — advanced stage",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "ultimate",
-    "term": "Ultimate",
-    "meaning": "higher stage",
-    "usage": "Ultimate — higher stage",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "mega",
-    "term": "Mega",
-    "meaning": "high stage",
-    "usage": "Mega — high stage",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "signal",
-    "term": "signal",
-    "meaning": "communication pulse",
-    "usage": "signal — communication pulse",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "gate",
-    "term": "gate",
-    "meaning": "world crossing",
-    "usage": "gate — world crossing",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "device",
-    "term": "device",
-    "meaning": "connection focus",
-    "usage": "device — connection focus",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "crest",
-    "term": "crest",
-    "meaning": "personal emblem",
-    "usage": "crest — personal emblem",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "scout",
-    "term": "Scout",
-    "meaning": "Surveys changing terrain.",
-    "usage": "Our scout has a plan."
-   },
-   {
-    "id": "carrier",
-    "term": "Carrier",
-    "meaning": "Supports small partners.",
-    "usage": "Our carrier has a plan."
-   },
-   {
-    "id": "translator",
-    "term": "Translator",
-    "meaning": "Reads fragmented data.",
-    "usage": "Our translator has a plan."
-   },
-   {
-    "id": "guardian",
-    "term": "Guardian",
-    "meaning": "Protects the group.",
-    "usage": "Our guardian has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against pixel bands",
-  "shading": "Two tones under the tent",
-  "lighting": "Starlight across the orb",
-  "atmosphere": "Playful exploration with sudden digital shifts",
-  "palette": [
-   "cyan",
-   "orange",
-   "violet",
-   "green"
-  ],
-  "composition": [
-   "low past tile",
-   "overhead at Beach",
-   "tight on pack"
-  ],
-  "vfx_language": [
-   "cyan grid",
-   "orange pulse",
-   "purple glyphs",
-   "green rings"
-  ],
-  "signature_shapes": [
-   "glass hexagon",
-   "square rucksack",
-   "layered sphere"
-  ]
- },
- "render_map": {
-  "mark_kind": "aura",
-  "mark_meaning": "Visible cue for courage links two worlds",
-  "hero_power_colors": [
-   "cyan",
-   "orange",
-   "violet",
-   "green"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "pastel",
-   "neon",
-   "cool",
-   "gloomy",
-   "warm"
-  ],
-  "backdrops": [
-   "hills",
-   "space",
-   "harbor",
-   "none",
-   "forest_mist",
-   "neon",
-   "trees",
-   "houses",
-   "plaza"
-  ],
-  "floors": [
-   "grass",
-   "concrete",
-   "wood",
-   "tile",
-   "dirt",
-   "street",
-   "stone"
-  ],
-  "walls": [
-   "green",
-   "purple",
-   "blue",
-   "gray",
-   "wood",
-   "navy",
-   "cream"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "cyan cropped jacket with pixel bands trim",
-   "orange loose overshirt with pixel bands trim",
-   "violet rolled cuffs with pixel bands trim",
-   "green layered vest with pixel bands trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "child",
-    "who": "child",
-    "description": "cyan cropped jacket with pixel bands trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "guide",
-    "who": "guide",
-    "description": "orange loose overshirt with pixel bands trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "scout",
-    "who": "scout",
-    "description": "violet rolled cuffs with pixel bands trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "caretaker",
-    "who": "caretaker",
-    "description": "green layered vest with pixel bands trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "tile",
-    "name": "tile",
-    "looks_like": "glass hexagon",
-    "sculpt_hint": "Block the tile silhouette, split the glass hexagon into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "pack",
-    "name": "pack",
-    "looks_like": "square rucksack",
-    "sculpt_hint": "Block the pack silhouette, split the square rucksack into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "orb",
-    "name": "orb",
-    "looks_like": "layered sphere",
-    "sculpt_hint": "Block the orb silhouette, split the layered sphere into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with pixel bands",
-   "short uneven fringe",
-   "an expressive brow beneath a violet band"
-  ],
-  "oc_rules": [
-   "Invent a local child outside the central cast.",
-   "Use pixel bands as an original motif.",
-   "Leave insignia blank.",
-   "Never combine goggled leader and orange dinosaur."
-  ]
- },
- "world": {
-  "regions": [
-   "summer camp",
-   "digital island",
-   "server district"
-  ],
-  "institutions": [
-   "camp staff",
-   "relay station",
-   "partner village"
-  ],
-  "factions": [
-   "children",
-   "partners",
-   "village guides"
-  ],
-  "hierarchy": [
-   "new partner",
-   "guide",
-   "team anchor"
-  ],
-  "everyday_life": [
-   "Map the schoolyard.",
-   "Share a lunch pack.",
-   "Sort puzzle pieces.",
-   "Lead a crossing.",
-   "A child checks the tile before leaving Camp.",
-   "A guide checks the pack before leaving Data bridge.",
-   "A scout checks the orb before leaving Beach."
-  ],
-  "environments": [
-   {
-    "id": "camp",
-    "name": "Camp",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "hills",
-    "mood": "pastel",
-    "visual_brief": "Camp, tent framed by terraces with pack in the foreground.",
-    "architecture": "Terraces along the grass approach to the tent",
-    "lighting": "Dawn across the pack",
-    "key_objects": [
-     "tent",
-     "pack"
-    ],
-    "landmark_hint": "Oversize tent in silhouette above the pack"
-   },
-   {
-    "id": "data_bridge",
-    "name": "Data bridge",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "purple",
-    "backdrop": "space",
-    "mood": "neon",
-    "visual_brief": "Data bridge, tile framed by platforms with orb in the foreground.",
-    "architecture": "Platforms along the concrete approach to the tile",
-    "lighting": "Starlight across the orb",
-    "key_objects": [
-     "tile",
-     "orb"
-    ],
-    "landmark_hint": "Oversize tile in silhouette above the orb"
-   },
-   {
-    "id": "beach",
-    "name": "Beach",
-    "kind": "exterior",
-    "floor": "wood",
-    "walls": "blue",
-    "backdrop": "harbor",
-    "mood": "cool",
-    "visual_brief": "Beach, pier framed by docks with shell in the foreground.",
-    "architecture": "Docks along the wood approach to the pier",
-    "lighting": "Glints across the shell",
-    "key_objects": [
-     "pier",
-     "shell"
-    ],
-    "landmark_hint": "Oversize pier in silhouette above the shell"
-   },
-   {
-    "id": "relay_room",
-    "name": "Relay room",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Relay room, screen framed by partitions with cable in the foreground.",
-    "architecture": "Partitions along the tile approach to the screen",
-    "lighting": "Fluorescents across the cable",
-    "key_objects": [
-     "screen",
-     "cable"
-    ],
-    "landmark_hint": "Oversize screen in silhouette above the cable"
-   },
-   {
-    "id": "circuit_forest",
-    "name": "Circuit forest",
-    "kind": "exterior",
-    "floor": "dirt",
-    "walls": "wood",
-    "backdrop": "forest_mist",
-    "mood": "gloomy",
-    "visual_brief": "Circuit forest, tree framed by trunks with cube in the foreground.",
-    "architecture": "Trunks along the dirt approach to the tree",
-    "lighting": "Moonlight across the cube",
-    "key_objects": [
-     "tree",
-     "cube"
-    ],
-    "landmark_hint": "Oversize tree in silhouette above the cube"
-   },
-   {
-    "id": "city",
-    "name": "City",
-    "kind": "exterior",
-    "floor": "street",
-    "walls": "navy",
-    "backdrop": "neon",
-    "mood": "neon",
-    "visual_brief": "City, tower framed by billboards with sign in the foreground.",
-    "architecture": "Billboards along the street approach to the tower",
-    "lighting": "Reflections across the sign",
-    "key_objects": [
-     "tower",
-     "sign"
-    ],
-    "landmark_hint": "Oversize tower in silhouette above the sign"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Playful exploration with sudden digital shifts",
-  "stakes": "Tiles change color.",
-  "humor": "Share a lunch pack.",
-  "pacing": "Pause at a larger form shrinks. before the choice.",
-  "themes": [
-   "Courage links two worlds",
-   "new partner,guide,team anchor",
-   "Broken message"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Surveys changing terrain. Watch the repeating edge.",
-   "world_hook": "In this world, my partner changes when I keep a promise."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Supports small partners. Pause and share supplies.",
-   "world_hook": "In this town, a child has a distinct partner."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Reads fragmented data. Compare a second fragment.",
-   "world_hook": "In this town, digivolution changes form."
-  }
- ],
- "threats": [
-  {
-   "id": "terrain_refresh",
-   "kind": "Terrain refresh",
-   "signature": "Tiles change color.",
-   "beats_normal_powers_by": "Old paths disappear.",
-   "counter_hint": "Watch the repeating edge."
-  },
-  {
-   "id": "low_energy",
-   "kind": "Low energy",
-   "signature": "A larger form shrinks.",
-   "beats_normal_powers_by": "Extra effort costs food.",
-   "counter_hint": "Pause and share supplies."
-  },
-  {
-   "id": "broken_message",
-   "kind": "Broken message",
-   "signature": "The same symbol repeats.",
-   "beats_normal_powers_by": "A partial word misleads.",
-   "counter_hint": "Compare a second fragment."
-  },
-  {
-   "id": "split_path",
-   "kind": "Split path",
-   "signature": "A bridge divides.",
-   "beats_normal_powers_by": "A large form cannot fit.",
-   "counter_hint": "Trust the smallest partner."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "A child has a distinct partner",
-   "Digivolution changes form",
-   "Higher forms can be temporary",
-   "Exhaustion affects transformation",
-   "The Digital World has physical consequences",
-   "Partners make their own choices"
-  ],
-  "canon_characters": [
-   "Tai",
-   "Taichi",
-   "Matt",
-   "Yamato",
-   "Sora",
-   "Izzy",
-   "Koushiro",
-   "Mimi",
-   "Joe",
-   "Kari",
-   "Hikari",
-   "Agumon",
-   "Gabumon",
-   "Patamon"
-  ],
-  "signature_moves": [
-   "Pepper Breath",
-   "Terra Force",
-   "Garuru Cannon",
-   "Brave Shield",
-   "Crest of Courage",
-   "Omnimon"
-  ],
-  "signature_combos": [
-   "goggled leader and orange dinosaur",
-   "blue wolf and harmonica player"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

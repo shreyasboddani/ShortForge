@@ -1,622 +1,740 @@
 {
- "id": "little_witch_academia",
- "title": "Little Witch Academia",
- "aliases": [
-  "LWA"
- ],
- "subgenres": [
-  "magical_girl"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Little Witch Academia · yenpress.com",
-   "kind": "official",
-   "url": "https://yenpress.com/series/little-witch-academia",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "little_witch_academia",
+  "title": "Little Witch Academia",
+  "aliases": [
+    "LWA"
+  ],
+  "subgenres": [
+    "magical_girl"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Little Witch Academia · yenpress.com",
+      "kind": "official",
+      "url": "https://yenpress.com/series/little-witch-academia",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Witch academy spells, ley lines and belief-powered magic",
+    "system_kind": "supernatural",
+    "source": "Witches draw magic from ley lines and the belief of others; as people stop believing, magic fades, so witches study hard to keep it alive.",
+    "acquisition": "Girls with a spark of magic enroll at an old witch academy and learn spells, potions and broom flight.",
+    "awakening_age": 12,
+    "visible_signature": "Wand tips glowing as spells form; brooms leaving sparkle trails; ley lines glowing under the ground.",
+    "categories": [
+      {
+        "id": "transformation",
+        "name": "Transformation magic",
+        "description": "Turning people or things into animals or objects for a short time.",
+        "everyday_use": "A witch turns a classmate into a mushroom by accident during homework.",
+        "combat_use": "Turning enemies into harmless animals to stop them.",
+        "visual": "Puff of colored smoke and a surprised frog.",
+        "color": "pink",
+        "counters": [
+          "curse"
+        ]
+      },
+      {
+        "id": "flight",
+        "name": "Broom flight",
+        "description": "Riding brooms through the sky, a basic witch skill.",
+        "everyday_use": "Witches deliver letters across town by broom.",
+        "combat_use": "Racing, chasing and dodging spells in the air.",
+        "visual": "Sparkling trails behind fast brooms.",
+        "color": "cyan",
+        "counters": [
+          "beast"
+        ]
+      },
+      {
+        "id": "potion",
+        "name": "Potion making",
+        "description": "Brewing potions that heal, grow or change things.",
+        "everyday_use": "A shy witch brews a potion to grow giant vegetables.",
+        "combat_use": "Smoke bombs, healing draughts and sleep potions.",
+        "visual": "Bubbling cauldrons and colorful steam.",
+        "color": "green",
+        "counters": [
+          "curse"
+        ]
+      },
+      {
+        "id": "legend",
+        "name": "Legendary words",
+        "description": "Ancient words of power that can change the world.",
+        "everyday_use": "A girl chants an old word that makes a tree bloom in winter.",
+        "combat_use": "Unleashing huge spells at the right moment.",
+        "visual": "Golden runes flying from a magic staff.",
+        "color": "gold",
+        "counters": [
+          "missile"
+        ]
+      },
+      {
+        "id": "curse",
+        "name": "Curse magic",
+        "description": "Dark spells that spread bad luck or anger.",
+        "everyday_use": "A rumor of a cursed mirror that makes people fight.",
+        "combat_use": "Spreading anger and corrupting magical creatures.",
+        "visual": "Red-black smoke and crackling sigils.",
+        "color": "red",
+        "counters": [
+          "flight"
+        ]
+      },
+      {
+        "id": "beast",
+        "name": "Magical beast",
+        "description": "Creatures like dragons and griffons living near the academy.",
+        "everyday_use": "Students feed a cranky dragon in the forest.",
+        "combat_use": "Charging, breathing fire or guarding treasures.",
+        "visual": "Wings, horns and glowing eyes.",
+        "color": "orange",
+        "counters": [
+          "transformation"
+        ]
+      },
+      {
+        "id": "missile",
+        "name": "Modern weapons",
+        "description": "Non-magic tech that can threaten witches when magic fades.",
+        "everyday_use": "Townspeople prefer cars and phones over spells.",
+        "combat_use": "Missiles and machines that ignore magic.",
+        "visual": "Metal rockets and military drones.",
+        "color": "black",
+        "counters": [
+          "legend"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "first",
+        "label": "First-year",
+        "meaning": "New witch apprentice.",
+        "order": 0
+      },
+      {
+        "id": "student",
+        "label": "Student witch",
+        "meaning": "Passed early exams.",
+        "order": 1
+      },
+      {
+        "id": "top",
+        "label": "Top student",
+        "meaning": "Excels in class and competitions.",
+        "order": 2
+      },
+      {
+        "id": "legendary_witch",
+        "label": "Legendary witch",
+        "meaning": "Inspires belief worldwide.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Magic weakens when people stop believing in it.",
+      "Ley lines must be active to power strong spells.",
+      "Messy spells backfire in funny or dangerous ways.",
+      "Legendary words need courage and understanding to unlock."
+    ],
+    "combat_logic": [
+      "Believing in yourself and others makes magic stronger.",
+      "Combine witches' strengths for big spells.",
+      "Clever transformations beat brute force.",
+      "Ancient magic needs the right words at the right moment."
+    ],
+    "naming_pattern": "Spells are short Latin-ish phrases: '<Verb>-o <Noun>-a'. Witches use fancy surnames. Never canon spell names.",
+    "rules": [
+      {
+        "id": "belief",
+        "text": "Magic's strength grows with people's belief in it; doubt weakens it.",
+        "kind": "hard"
+      },
+      {
+        "id": "ley_lines",
+        "text": "Ley lines under the academy supply magic and can be turned on or off.",
+        "kind": "hard"
+      },
+      {
+        "id": "wands",
+        "text": "Witches cast through wands or staffs, and losing one weakens them.",
+        "kind": "hard"
+      },
+      {
+        "id": "brooms",
+        "text": "Brooms are the main way witches travel, and races are a big sport.",
+        "kind": "hard"
+      },
+      {
+        "id": "academy",
+        "text": "The old academy teaches spells, potions and magical history to young witches.",
+        "kind": "hard"
+      },
+      {
+        "id": "words",
+        "text": "Legendary words of power are hidden and unlock one by one.",
+        "kind": "hard"
+      },
+      {
+        "id": "fading",
+        "text": "The world is losing interest in magic, so witches must prove it matters.",
+        "kind": "hard"
+      },
+      {
+        "id": "non_witch",
+        "text": "Some students come from non-magic families and must work harder to fit in.",
+        "kind": "hard"
+      },
+      {
+        "id": "festival",
+        "text": "Festivals and competitions bring witches together to show off.",
+        "kind": "soft"
+      },
+      {
+        "id": "silly",
+        "text": "Spells often go hilariously wrong before they go right.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "wand",
+        "term": "wand",
+        "meaning": "Stick witches use to cast spells",
+        "usage": "raise your wand and focus",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ley",
+        "term": "ley line",
+        "meaning": "Underground river of magic energy",
+        "usage": "the ley line is waking up",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "broom",
+        "term": "broom",
+        "meaning": "Witch's flying transport",
+        "usage": "grab your broom, we're late",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "potion",
+        "term": "potion",
+        "meaning": "Magic brew with special effects",
+        "usage": "drink this potion and shrink",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "word",
+        "term": "word of power",
+        "meaning": "Ancient magic phrase",
+        "usage": "say the word of power",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "staff",
+        "term": "shiny staff",
+        "meaning": "Legendary staff that chooses its owner",
+        "usage": "the shiny staff glowed",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "academy",
+        "term": "witch academy",
+        "meaning": "School where witches learn magic",
+        "usage": "welcome to the witch academy",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "race",
+        "term": "broom race",
+        "meaning": "Competition on flying brooms",
+        "usage": "the broom race starts at noon",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "festival",
+        "term": "witch festival",
+        "meaning": "Celebration showing off magic",
+        "usage": "the witch festival is tonight",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "detention",
+        "term": "detention",
+        "meaning": "Punishment for breaking school rules",
+        "usage": "detention again, cleaning the library",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "transform",
+        "term": "transformation spell",
+        "meaning": "Spell to turn things into others",
+        "usage": "a transformation spell gone wrong",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "cauldron",
+        "term": "cauldron",
+        "meaning": "Pot for brewing potions",
+        "usage": "stir the cauldron slowly",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "believe",
+        "term": "believing heart",
+        "meaning": "Faith that powers magic",
+        "usage": "a believing heart is your magic",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "tower",
+        "term": "sorcerer's stone",
+        "meaning": "Gem powering the academy",
+        "usage": "the sorcerer's stone is dimming",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "show",
+        "term": "magic show",
+        "meaning": "Performance amazing non-witches",
+        "usage": "her magic show inspired me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "luna_nova",
+        "term": "Luna Nova",
+        "meaning": "The witch academy",
+        "usage": "Luna Nova Academy",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Bouncy, rubbery cartoon lines.",
+    "shading": "Bright flat colors.",
+    "lighting": "Sunny campus days, glowing night spells.",
+    "atmosphere": "Old castle academy in the countryside full of magic and mishaps.",
+    "palette": [
+      "witch purple",
+      "star gold",
+      "broom brown",
+      "spell pink"
+    ],
+    "composition": [
+      "girl flying on a broom over the castle",
+      "classroom spell disaster",
+      "witch with a staff glowing"
+    ],
+    "vfx_language": [
+      "sparkle trails",
+      "smoke puffs",
+      "glowing runes"
+    ],
+    "signature_shapes": [
+      "pointy hat",
+      "broom",
+      "star staff"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "trail",
+    "mark_meaning": "Witches leave sparkle trails in their magic color when they fly or cast.",
+    "hero_power_colors": [
+      "pink",
+      "cyan",
+      "green",
+      "gold",
+      "orange"
+    ],
+    "crowd_color": "white",
+    "threat_color": "red",
+    "moods": [
+      "pastel",
+      "warm",
+      "neon"
+    ],
+    "backdrops": [
+      "hills",
+      "forest_mist",
+      "houses",
+      "city"
+    ],
+    "floors": [
+      "stone",
+      "grass",
+      "wood",
+      "tile"
+    ],
+    "walls": [
+      "purple",
+      "cream",
+      "brown",
+      "navy"
+    ],
+    "cast_style": "orb",
+    "power_style": "sparks",
+    "camera_bias": [
+      "low",
+      "follow",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "energetic brunette with a pointy hat",
+      "pale quiet witch with mushrooms",
+      "elegant blonde witch with a wand"
+    ],
+    "wardrobe": [
+      {
+        "id": "uniform",
+        "who": "Students",
+        "description": "Purple-lined witch robe with a pointy hat and belt",
+        "renderer_outfit": "scarf",
+        "target_outfit": "robe_cape"
+      },
+      {
+        "id": "elite",
+        "who": "Top students",
+        "description": "Polished robes with a gold sash",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "town",
+        "who": "Townspeople",
+        "description": "Modern casual clothes, jeans and jackets",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      },
+      {
+        "id": "teacher",
+        "who": "Teachers",
+        "description": "Long robes and tall hats",
+        "renderer_outfit": "satchel",
+        "target_outfit": "robe_cape"
+      }
+    ],
+    "hair_face": [
+      "red eyes and wild hair",
+      "pale skin with dark circles",
+      "neat blonde curls"
+    ],
+    "gear": [
+      {
+        "id": "wand_g",
+        "name": "wand",
+        "looks_like": "a thin wand",
+        "sculpt_hint": "thin rod, gem"
+      },
+      {
+        "id": "broom_g",
+        "name": "broom",
+        "looks_like": "a broom",
+        "sculpt_hint": "pole, bristles"
+      },
+      {
+        "id": "staff_g",
+        "name": "star staff",
+        "looks_like": "a staff",
+        "sculpt_hint": "rod, star tip"
+      }
+    ],
+    "species_traits": [
+      "magical beasts live nearby"
+    ],
+    "faction_marks": [
+      "academy crest",
+      "house colors"
+    ],
+    "oc_rules": [
+      "No brunette girl from a non-magic family idolizing a stage witch.",
+      "No shiny star staff that chooses its owner.",
+      "OC spells and academies are new.",
+      "OC witches get new names."
+    ]
+  },
+  "world": {
+    "regions": [
+      "witch academy",
+      "nearby town",
+      "magical forest"
+    ],
+    "institutions": [
+      "academy",
+      "witch council",
+      "town council"
+    ],
+    "factions": [
+      "witches",
+      "non-magic townspeople",
+      "rogue sorcerers"
+    ],
+    "hierarchy": [
+      "headmistress",
+      "teachers",
+      "top students",
+      "students"
+    ],
+    "everyday_life": [
+      "Witches practice brooms over the castle courtyard every morning.",
+      "Students study potions in dusty classrooms.",
+      "Townspeople buy fresh bread at the bakery and ignore magic.",
+      "A witch sneaks out at night to explore the forest.",
+      "Witches race brooms around the academy towers.",
+      "The library is filled with talking books.",
+      "Festivals light up the castle with floating lanterns."
+    ],
+    "environments": [
+      {
+        "id": "academy",
+        "name": "Castle Academy",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "purple",
+        "backdrop": "hills",
+        "mood": "pastel",
+        "visual_brief": "Old castle academy on a hill with flying witches",
+        "architecture": "Towers, courtyard, bridges",
+        "lighting": "Sunny morning",
+        "key_objects": [
+          "tower",
+          "bridge",
+          "statue"
+        ],
+        "landmark_hint": "a tall tower"
+      },
+      {
+        "id": "classroom",
+        "name": "Spell Classroom",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Classroom where spells go wrong",
+        "architecture": "Desks, cauldrons, bookshelves",
+        "lighting": "Warm window light",
+        "key_objects": [
+          "cauldron",
+          "desk",
+          "book"
+        ],
+        "landmark_hint": "a cauldron"
+      },
+      {
+        "id": "forest",
+        "name": "Magical Forest",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "forest_mist",
+        "mood": "cool",
+        "visual_brief": "Forest full of magical beasts and secrets",
+        "architecture": "Giant trees, mushrooms, ruins",
+        "lighting": "Misty green light",
+        "key_objects": [
+          "mushroom",
+          "tree",
+          "ruin"
+        ],
+        "landmark_hint": "a ruin"
+      },
+      {
+        "id": "town",
+        "name": "Nearby Town",
+        "kind": "exterior",
+        "floor": "street",
+        "walls": "cream",
+        "backdrop": "houses",
+        "mood": "pastel",
+        "visual_brief": "Modern town where non-witches live",
+        "architecture": "Shops, cars, phone booths",
+        "lighting": "Bright daylight",
+        "key_objects": [
+          "shop",
+          "car",
+          "booth"
+        ],
+        "landmark_hint": "a bakery"
+      },
+      {
+        "id": "library",
+        "name": "Academy Library",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "navy",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Vast library with talking books",
+        "architecture": "Tall shelves, ladders, reading desks",
+        "lighting": "Candlelight",
+        "key_objects": [
+          "book",
+          "ladder",
+          "desk"
+        ],
+        "landmark_hint": "a ladder"
+      },
+      {
+        "id": "dorm",
+        "name": "Witch Dorm",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "cream",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Cozy dorm room shared by three witches",
+        "architecture": "Bunk beds, desk, window seat",
+        "lighting": "Lamp light",
+        "key_objects": [
+          "bed",
+          "desk",
+          "plant"
+        ],
+        "landmark_hint": "a window seat"
+      },
+      {
+        "id": "stage",
+        "name": "Festival Stage",
+        "kind": "exterior",
+        "floor": "stone",
+        "walls": "gold",
+        "backdrop": "plaza",
+        "mood": "neon",
+        "visual_brief": "Festival stage for magic shows",
+        "architecture": "Stage, banners, crowd",
+        "lighting": "Floating lanterns",
+        "key_objects": [
+          "stage",
+          "lantern",
+          "banner"
+        ],
+        "landmark_hint": "a lantern"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Bright, bouncy magic school comedy about believing in yourself.",
+    "stakes": "Saving magic from fading and proving a non-witch kid belongs.",
+    "humor": "Slapstick spell disasters and rival bickering.",
+    "pacing": "Fast episodic adventures building to a big finale.",
+    "themes": [
+      "belief",
+      "friendship",
+      "perseverance"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "underdog_reveal",
+      "fit": "A non-magic kid becomes a great witch.",
+      "world_hook": "In this town, a witch academy sits on the hill, and the new girl can't even fly."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Rival witches team up.",
+      "world_hook": "In this town, the top student and the worst student must work together."
+    },
+    {
+      "id": "exam_trial",
+      "fit": "Witch exam.",
+      "world_hook": "In this town, every witch must pass a test to stay at the academy."
+    }
+  ],
+  "threats": [
+    {
+      "id": "beast_rampage",
+      "kind": "rampaging beast",
+      "signature": "A cursed dragon smashes the academy during a festival.",
+      "beats_normal_powers_by": "Student spells bounce off its scales.",
+      "counter_hint": "Calming it by removing the curse."
+    },
+    {
+      "id": "fading_magic",
+      "kind": "fading belief",
+      "signature": "The town no longer believes in magic and the academy weakens.",
+      "beats_normal_powers_by": "Spells fail without belief.",
+      "counter_hint": "A magic show that inspires people."
+    },
+    {
+      "id": "rival_threat",
+      "kind": "rival witch",
+      "signature": "An elite student mocks and sabotages the hero.",
+      "beats_normal_powers_by": "She's better trained in everything.",
+      "counter_hint": "Teamwork and a creative spell."
+    },
+    {
+      "id": "missile_threat",
+      "kind": "military missile",
+      "signature": "A missile powered by anger heads for the town.",
+      "beats_normal_powers_by": "Normal magic can't stop it.",
+      "counter_hint": "Legendary words and everyone's belief."
+    },
+    {
+      "id": "exam_threat",
+      "kind": "failing exam",
+      "signature": "A student will be expelled if she fails.",
+      "beats_normal_powers_by": "She can't do basic spells.",
+      "counter_hint": "Friends' tutoring and a breakthrough."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Belief powers magic.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon spell names.",
+      "No real military forces."
+    ],
+    "canon_characters": [
+      "Akko Kagari",
+      "Diana Cavendish",
+      "Lotte Jansson",
+      "Sucy Manbavaran",
+      "Shiny Chariot",
+      "Ursula Callistis",
+      "Amanda O'Neill",
+      "Constanze",
+      "Jasminka",
+      "Hannah England",
+      "Barbara Parker",
+      "Croix Meridies",
+      "Andrew Hanbridge",
+      "Professor Finnelan",
+      "Akko",
+      "Sucy"
+    ],
+    "signature_moves": [
+      "Shiny Rod",
+      "Shiny Arc",
+      "Noctu Orfei",
+      "Shiny Chariot",
+      "Grand Triskelion",
+      "Luna Nova Academy"
+    ],
+    "signature_combos": [
+      "A brunette girl idolizing a stage witch with a star staff",
+      "A pale mushroom-loving witch roommate"
+    ],
+    "famous_lines": [
+      "A believing heart is your magic"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid Chariot reveal.",
+    "content_limits": [
+      "No gore.",
+      "No real military forces."
+    ]
   }
- ],
- "power_system": {
-  "name": "witch academy, wands",
-  "system_kind": "supernatural",
-  "source": "Learning a small spell properly",
-  "acquisition": "Study practical magic in a residential witch academy.",
-  "visible_signature": "violet wake",
-  "categories": [
-   {
-    "id": "flier",
-    "name": "Flier",
-    "description": "Balances a magical broom.",
-    "everyday_use": "Deliver a stack of towels.",
-    "combat_use": "Land before the turn.",
-    "visual": "violet wake",
-    "color": "violet"
-   },
-   {
-    "id": "botanist",
-    "name": "Botanist",
-    "description": "Knows enchanted plants.",
-    "everyday_use": "Water greenhouse pots.",
-    "combat_use": "Invite the vine toward sunlight.",
-    "visual": "green buds unfold",
-    "color": "green"
-   },
-   {
-    "id": "brewer",
-    "name": "Brewer",
-    "description": "Follows classroom recipes.",
-    "everyday_use": "Label lesson jars.",
-    "combat_use": "Compare the jar shapes.",
-    "visual": "orange bubbles",
-    "color": "orange"
-   },
-   {
-    "id": "scribe",
-    "name": "Scribe",
-    "description": "Reads old inscriptions.",
-    "everyday_use": "Repair a book index.",
-    "combat_use": "View the reflection.",
-    "visual": "cyan letters glint",
-    "color": "cyan"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "first_year",
-    "label": "first year",
-    "meaning": "Study practical magic in a residential witch academy.",
-    "order": 0
-   },
-   {
-    "id": "club_mentor",
-    "label": "club mentor",
-    "meaning": "A broom needs a trained rider",
-    "order": 1
-   },
-   {
-    "id": "instructor",
-    "label": "instructor",
-    "meaning": "An exam has a stated task",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Magic requires practice",
-   "A broom needs a trained rider",
-   "A school spell has limits",
-   "A potion follows classroom rules"
-  ],
-  "combat_logic": [
-   "Speed scatters parcels.",
-   "Extra growth crowds the room.",
-   "More stirring spreads foam.",
-   "Reading louder repeats the error."
-  ],
-  "naming_pattern": "Invent a short witch academy nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Magic requires practice.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "A broom needs a trained rider.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "A school spell has limits.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A potion follows classroom rules.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "An exam has a stated task.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "A nonmagical family does not forbid study.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Use school mishaps.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Keep mentors fallible.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "witch",
-    "term": "witch",
-    "meaning": "magic student or practitioner",
-    "usage": "witch — magic student or practitioner",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "academy",
-    "term": "academy",
-    "meaning": "school of magic",
-    "usage": "academy — school of magic",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "broom",
-    "term": "broom",
-    "meaning": "flight tool",
-    "usage": "broom — flight tool",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "spell",
-    "term": "spell",
-    "meaning": "learned magic",
-    "usage": "spell — learned magic",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "wand",
-    "term": "wand",
-    "meaning": "casting focus",
-    "usage": "wand — casting focus",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "potion",
-    "term": "potion",
-    "meaning": "magical mixture",
-    "usage": "potion — magical mixture",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "familiar",
-    "term": "familiar",
-    "meaning": "magical companion",
-    "usage": "familiar — magical companion",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "incantation",
-    "term": "incantation",
-    "meaning": "spoken formula",
-    "usage": "incantation — spoken formula",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rune",
-    "term": "rune",
-    "meaning": "inscribed symbol",
-    "usage": "rune — inscribed symbol",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "dormitory",
-    "term": "dormitory",
-    "meaning": "student home",
-    "usage": "dormitory — student home",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "exam",
-    "term": "exam",
-    "meaning": "skill assessment",
-    "usage": "exam — skill assessment",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "festival",
-    "term": "festival",
-    "meaning": "school celebration",
-    "usage": "festival — school celebration",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "flier",
-    "term": "Flier",
-    "meaning": "Balances a magical broom.",
-    "usage": "Our flier has a plan."
-   },
-   {
-    "id": "botanist",
-    "term": "Botanist",
-    "meaning": "Knows enchanted plants.",
-    "usage": "Our botanist has a plan."
-   },
-   {
-    "id": "brewer",
-    "term": "Brewer",
-    "meaning": "Follows classroom recipes.",
-    "usage": "Our brewer has a plan."
-   },
-   {
-    "id": "scribe",
-    "term": "Scribe",
-    "meaning": "Reads old inscriptions.",
-    "usage": "Our scribe has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against brass stars",
-  "shading": "Two tones under the trellis",
-  "lighting": "Skylights across the broom",
-  "atmosphere": "Cheerful academic disaster and patient practice",
-  "palette": [
-   "violet",
-   "green",
-   "orange",
-   "cyan"
-  ],
-  "composition": [
-   "low past broom",
-   "overhead at Dorm",
-   "tight on scroll"
-  ],
-  "vfx_language": [
-   "violet wake",
-   "green buds unfold",
-   "orange bubbles",
-   "cyan letters glint"
-  ],
-  "signature_shapes": [
-   "bound straw fan",
-   "rolled parchment",
-   "round glass pot"
-  ]
- },
- "render_map": {
-  "mark_kind": "aura",
-  "mark_meaning": "Visible cue for learning a small spell properly",
-  "hero_power_colors": [
-   "violet",
-   "green",
-   "orange",
-   "cyan"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "cool",
-   "pastel"
-  ],
-  "backdrops": [
-   "trees",
-   "none",
-   "plaza",
-   "houses"
-  ],
-  "floors": [
-   "grass",
-   "wood",
-   "tile",
-   "stone"
-  ],
-  "walls": [
-   "green",
-   "cream",
-   "brown",
-   "gray"
-  ],
-  "cast_style": "ring",
-  "power_style": "flare",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "violet cropped jacket with brass stars trim",
-   "green loose overshirt with brass stars trim",
-   "orange rolled cuffs with brass stars trim",
-   "cyan layered vest with brass stars trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "student",
-    "who": "student",
-    "description": "violet cropped jacket with brass stars trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "scribe",
-    "who": "scribe",
-    "description": "green loose overshirt with brass stars trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "botanist",
-    "who": "botanist",
-    "description": "orange rolled cuffs with brass stars trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "instructor",
-    "who": "instructor",
-    "description": "cyan layered vest with brass stars trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "broom",
-    "name": "broom",
-    "looks_like": "bound straw fan",
-    "sculpt_hint": "Block the broom silhouette, split the bound straw fan into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "scroll",
-    "name": "scroll",
-    "looks_like": "rolled parchment",
-    "sculpt_hint": "Block the scroll silhouette, split the rolled parchment into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "jar",
-    "name": "jar",
-    "looks_like": "round glass pot",
-    "sculpt_hint": "Block the jar silhouette, split the round glass pot into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with brass stars",
-   "short uneven fringe",
-   "an expressive brow beneath a orange band"
-  ],
-  "oc_rules": [
-   "Invent a local student outside the central cast.",
-   "Use brass stars as an original motif.",
-   "Leave insignia blank.",
-   "Never combine show fan inherits idol’s artifact."
-  ]
- },
- "world": {
-  "regions": [
-   "Luna Nova",
-   "nearby town",
-   "academy forest"
-  ],
-  "institutions": [
-   "academy",
-   "faculty",
-   "library"
-  ],
-  "factions": [
-   "first years",
-   "club mentors",
-   "townsfolk"
-  ],
-  "hierarchy": [
-   "first year",
-   "club mentor",
-   "instructor"
-  ],
-  "everyday_life": [
-   "Deliver a stack of towels.",
-   "Water greenhouse pots.",
-   "Label lesson jars.",
-   "Repair a book index.",
-   "A student checks the broom before leaving Greenhouse.",
-   "A scribe checks the scroll before leaving Hall.",
-   "A botanist checks the jar before leaving Dorm."
-  ],
-  "environments": [
-   {
-    "id": "greenhouse",
-    "name": "Greenhouse",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Greenhouse, trellis framed by canopies with pot in the foreground.",
-    "architecture": "Canopies along the grass approach to the trellis",
-    "lighting": "Sunbeams across the pot",
-    "key_objects": [
-     "trellis",
-     "pot"
-    ],
-    "landmark_hint": "Oversize trellis in silhouette above the pot"
-   },
-   {
-    "id": "hall",
-    "name": "Hall",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Hall, banner framed by bleachers with broom in the foreground.",
-    "architecture": "Bleachers along the wood approach to the banner",
-    "lighting": "Skylights across the broom",
-    "key_objects": [
-     "banner",
-     "broom"
-    ],
-    "landmark_hint": "Oversize banner in silhouette above the broom"
-   },
-   {
-    "id": "dorm",
-    "name": "Dorm",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Dorm, bunk framed by lintels with blanket in the foreground.",
-    "architecture": "Lintels along the wood approach to the bunk",
-    "lighting": "Candles across the blanket",
-    "key_objects": [
-     "bunk",
-     "blanket"
-    ],
-    "landmark_hint": "Oversize bunk in silhouette above the blanket"
-   },
-   {
-    "id": "library",
-    "name": "Library",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Library, shelf framed by cubbies with scroll in the foreground.",
-    "architecture": "Cubbies along the wood approach to the shelf",
-    "lighting": "Sidelights across the scroll",
-    "key_objects": [
-     "shelf",
-     "scroll"
-    ],
-    "landmark_hint": "Oversize shelf in silhouette above the scroll"
-   },
-   {
-    "id": "lab",
-    "name": "Lab",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Lab, jar framed by partitions with ladle in the foreground.",
-    "architecture": "Partitions along the tile approach to the jar",
-    "lighting": "Fluorescents across the ladle",
-    "key_objects": [
-     "jar",
-     "ladle"
-    ],
-    "landmark_hint": "Oversize jar in silhouette above the ladle"
-   },
-   {
-    "id": "clock_court",
-    "name": "Clock court",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "cream",
-    "backdrop": "plaza",
-    "mood": "pastel",
-    "visual_brief": "Clock court, tower framed by balconies with clock in the foreground.",
-    "architecture": "Balconies along the stone approach to the tower",
-    "lighting": "Daylight across the clock",
-    "key_objects": [
-     "tower",
-     "clock"
-    ],
-    "landmark_hint": "Oversize tower in silhouette above the clock"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Cheerful academic disaster and patient practice",
-  "stakes": "Hats fly backward.",
-  "humor": "Water greenhouse pots.",
-  "pacing": "Pause at roots lift desks. before the choice.",
-  "themes": [
-   "Learning a small spell properly",
-   "first year,club mentor,instructor",
-   "Foam spill"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Balances a magical broom. Land before the turn.",
-   "world_hook": "At our academy, even the brooms have an exam."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Knows enchanted plants. Invite the vine toward sunlight.",
-   "world_hook": "In this town, magic requires practice."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Follows classroom recipes. Compare the jar shapes.",
-   "world_hook": "In this town, a broom needs a trained rider."
-  }
- ],
- "threats": [
-  {
-   "id": "crossdraft",
-   "kind": "Crossdraft",
-   "signature": "Hats fly backward.",
-   "beats_normal_powers_by": "Speed scatters parcels.",
-   "counter_hint": "Land before the turn."
-  },
-  {
-   "id": "vine_rush",
-   "kind": "Vine rush",
-   "signature": "Roots lift desks.",
-   "beats_normal_powers_by": "Extra growth crowds the room.",
-   "counter_hint": "Invite the vine toward sunlight."
-  },
-  {
-   "id": "foam_spill",
-   "kind": "Foam spill",
-   "signature": "Bubbles cover labels.",
-   "beats_normal_powers_by": "More stirring spreads foam.",
-   "counter_hint": "Compare the jar shapes."
-  },
-  {
-   "id": "mistranslation",
-   "kind": "Mistranslation",
-   "signature": "A chalk word reverses.",
-   "beats_normal_powers_by": "Reading louder repeats the error.",
-   "counter_hint": "View the reflection."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Magic requires practice",
-   "A broom needs a trained rider",
-   "A school spell has limits",
-   "A potion follows classroom rules",
-   "An exam has a stated task",
-   "A nonmagical family does not forbid study"
-  ],
-  "canon_characters": [
-   "Akko",
-   "Atsuko",
-   "Kagari",
-   "Lotte",
-   "Sucy",
-   "Diana",
-   "Cavendish",
-   "Amanda",
-   "Constanze",
-   "Jasminka",
-   "Ursula",
-   "Croix",
-   "Chariot",
-   "Andrew"
-  ],
-  "signature_moves": [
-   "Shiny Rod",
-   "Shiny Arc",
-   "Grand Triskellion",
-   "Seven Words",
-   "Shiny Chariot",
-   "Arcturus Rod"
-  ],
-  "signature_combos": [
-   "show fan inherits idol’s artifact",
-   "mushroom collector with poison hobby"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

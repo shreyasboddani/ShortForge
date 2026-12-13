@@ -1,621 +1,725 @@
 {
- "id": "beyblade",
- "title": "Beyblade",
- "aliases": [
-  "Bakuten Shoot"
- ],
- "subgenres": [
-  "creature",
-  "sports"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Beyblade · beyblade.com",
-   "kind": "official",
-   "url": "https://beyblade.com/25thanniversary/",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "beyblade",
+  "title": "Beyblade",
+  "aliases": [
+    "Bakuten Shoot"
+  ],
+  "subgenres": [
+    "creature",
+    "sports"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Beyblade · beyblade.com",
+      "kind": "official",
+      "url": "https://beyblade.com/25thanniversary/",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Spinning tops, launch technique and bit-beast spirits",
+    "system_kind": "technology",
+    "source": "Competitive spinning tops are launched into dish-shaped stadiums; some tops house ancient beast spirits that awaken in battle.",
+    "acquisition": "Kids build and tune their tops, train launches and sometimes inherit a top carrying a beast spirit.",
+    "awakening_age": null,
+    "visible_signature": "A top spinning so fast it glows; a giant spirit beast roaring out of the top when its blader shouts its name.",
+    "categories": [
+      {
+        "id": "attack",
+        "name": "Attack type",
+        "description": "Tops built to slam opponents hard and knock them out of the stadium.",
+        "everyday_use": "A kid smashes every top at the playground stadium during recess.",
+        "combat_use": "Charging rushes and ring-out finishes.",
+        "visual": "Sharp blades sparking against rivals.",
+        "color": "red",
+        "counters": [
+          "stamina"
+        ]
+      },
+      {
+        "id": "defense",
+        "name": "Defense type",
+        "description": "Heavy tops that absorb hits and stay grounded.",
+        "everyday_use": "A quiet kid's top never moves no matter who hits it.",
+        "combat_use": "Holding the center and bouncing attackers away.",
+        "visual": "Wide round shields and a low stance.",
+        "color": "blue",
+        "counters": [
+          "attack"
+        ]
+      },
+      {
+        "id": "stamina",
+        "name": "Stamina type",
+        "description": "Tops built to spin longer than anyone else.",
+        "everyday_use": "A girl's top keeps spinning on her desk all through class.",
+        "combat_use": "Outlasting attackers until they stop.",
+        "visual": "A smooth spin with a gentle glow.",
+        "color": "green",
+        "counters": [
+          "defense"
+        ]
+      },
+      {
+        "id": "balance",
+        "name": "Balance type",
+        "description": "All-around tops mixing attack, defense and stamina.",
+        "everyday_use": "A team captain trains new kids with a reliable all-round top.",
+        "combat_use": "Adapting to any opponent mid-battle.",
+        "visual": "A shifting color glow.",
+        "color": "yellow",
+        "counters": [
+          "attack"
+        ]
+      },
+      {
+        "id": "bit_beast",
+        "name": "Bit-beast",
+        "description": "Ancient beast spirit living inside a special top's chip.",
+        "everyday_use": "A boy's top glows during thunderstorms in his grandfather's dojo.",
+        "combat_use": "Special attacks summoning giant dragons, tigers, phoenixes or turtles.",
+        "visual": "Huge glowing beast rising from the spinning top.",
+        "color": "cyan",
+        "counters": [
+          "dark_beast"
+        ]
+      },
+      {
+        "id": "dark_beast",
+        "name": "Dark bit-beast",
+        "description": "Artificial or corrupted beast spirits built to dominate.",
+        "everyday_use": "A shady lab offers kids free tops that make them angry.",
+        "combat_use": "Stealing other bit-beasts and shredding tops.",
+        "visual": "Black and red beast with glowing eyes.",
+        "color": "black",
+        "counters": [
+          "defense"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "street",
+        "label": "Street blader",
+        "meaning": "Plays in local stadiums.",
+        "order": 0
+      },
+      {
+        "id": "team",
+        "label": "Team blader",
+        "meaning": "On a tournament team.",
+        "order": 1
+      },
+      {
+        "id": "champion",
+        "label": "National champion",
+        "meaning": "Won a national tournament.",
+        "order": 2
+      },
+      {
+        "id": "world",
+        "label": "World champion",
+        "meaning": "Best blader in the world.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "Tops wear out and break, so bladers repair and rebuild constantly.",
+      "Calling a bit-beast too long exhausts the blader.",
+      "Bad launches mean an early loss.",
+      "Dark bit-beasts can steal or corrupt your partner."
+    ],
+    "combat_logic": [
+      "Attack beats stamina, stamina beats defense, defense beats attack.",
+      "Launch angle and timing decide the first clash.",
+      "Trust your bit-beast and it answers your call.",
+      "Team strategy wins tournaments, not just one ace."
+    ],
+    "naming_pattern": "Tops are named '<Beast> <Element> <Model Letter>'. Never canon top or bit-beast names.",
+    "rules": [
+      {
+        "id": "launch",
+        "text": "Battles start with a countdown and a launch using a ripcord launcher.",
+        "kind": "hard"
+      },
+      {
+        "id": "win",
+        "text": "A top wins when the other stops spinning or is knocked out of the stadium.",
+        "kind": "hard"
+      },
+      {
+        "id": "parts",
+        "text": "Tops are built from swappable parts that change their type and stats.",
+        "kind": "hard"
+      },
+      {
+        "id": "bit_beast_rule",
+        "text": "Bit-beasts live in chips inside special tops and awaken through a strong bond.",
+        "kind": "hard"
+      },
+      {
+        "id": "tournaments",
+        "text": "Regional, national and world tournaments decide the best teams.",
+        "kind": "hard"
+      },
+      {
+        "id": "teams",
+        "text": "Bladers compete in teams, with substitutes and strategy.",
+        "kind": "hard"
+      },
+      {
+        "id": "stadiums",
+        "text": "Stadiums vary in shape and hazards, from bowls to ice rinks.",
+        "kind": "hard"
+      },
+      {
+        "id": "corruption",
+        "text": "Villain organizations build dark bit-beasts and try to steal real ones.",
+        "kind": "hard"
+      },
+      {
+        "id": "shouts",
+        "text": "Bladers shout their launches and special attacks loudly.",
+        "kind": "soft"
+      },
+      {
+        "id": "friendship",
+        "text": "Rivals often become friends after a tough match.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "blader",
+        "term": "blader",
+        "meaning": "Person who battles with spinning tops",
+        "usage": "I'm the best blader in town",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "launcher",
+        "term": "launcher",
+        "meaning": "Device that spins and releases a top",
+        "usage": "pull the launcher cord hard",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "stadium",
+        "term": "stadium",
+        "meaning": "Dish-shaped arena where tops fight",
+        "usage": "the stadium is slippery today",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bit_beast_t",
+        "term": "bit-beast",
+        "meaning": "Spirit beast living in a top's chip",
+        "usage": "my bit-beast heard me",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "let_it_rip",
+        "term": "launch call",
+        "meaning": "Shout at the start of every battle",
+        "usage": "three, two, one, launch call",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "ring_out",
+        "term": "ring out",
+        "meaning": "Win by knocking a top out of the stadium",
+        "usage": "ring out, we win",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "spin_finish",
+        "term": "spin finish",
+        "meaning": "Win when the other top stops spinning",
+        "usage": "it's a spin finish",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "attack_ring",
+        "term": "attack ring",
+        "meaning": "Part deciding a top's hitting power",
+        "usage": "swap the attack ring",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "blade_base",
+        "term": "blade base",
+        "meaning": "Bottom part affecting movement",
+        "usage": "my blade base is worn",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "team_t",
+        "term": "team",
+        "meaning": "Group of bladers in tournaments",
+        "usage": "our team needs a fourth",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "special_move",
+        "term": "special move",
+        "meaning": "Bit-beast's signature attack",
+        "usage": "use your special move now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dish",
+        "term": "dish",
+        "meaning": "Another word for stadium",
+        "usage": "meet me at the dish",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "workshop",
+        "term": "tuning workshop",
+        "meaning": "Place to fix and upgrade tops",
+        "usage": "the tuning workshop is open",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "dark_org",
+        "term": "dark organization",
+        "meaning": "Group stealing bit-beasts",
+        "usage": "the dark organization is back",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "commentator",
+        "term": "commentator",
+        "meaning": "Loud tournament announcer",
+        "usage": "the commentator went wild",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "bbaa",
+        "term": "BBA",
+        "meaning": "Beyblade tournament association",
+        "usage": "the BBA tournament",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Bold, dynamic action lines.",
+    "shading": "Bright saturated colors.",
+    "lighting": "Stadium spotlights and glowing beast auras.",
+    "atmosphere": "Neighborhood stadiums to world arenas full of cheering crowds.",
+    "palette": [
+      "launcher red",
+      "dragon blue",
+      "stadium gray",
+      "spirit cyan"
+    ],
+    "composition": [
+      "launch pose with ripcord",
+      "beast rising over stadium",
+      "two tops clashing in sparks"
+    ],
+    "vfx_language": [
+      "spin trails",
+      "spark bursts",
+      "spirit beasts"
+    ],
+    "signature_shapes": [
+      "spinning top",
+      "launcher",
+      "dish stadium"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "trail",
+    "mark_meaning": "Trails show a top's spin and type color.",
+    "hero_power_colors": [
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "cyan"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "neon",
+      "warm",
+      "cool"
+    ],
+    "backdrops": [
+      "city",
+      "neon",
+      "plaza",
+      "schoolyard"
+    ],
+    "floors": [
+      "concrete",
+      "tile",
+      "street"
+    ],
+    "walls": [
+      "red",
+      "blue",
+      "navy",
+      "yellow"
+    ],
+    "cast_style": "ring",
+    "power_style": "flare",
+    "camera_bias": [
+      "low",
+      "insert",
+      "overhead"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "kid with a cap and scarf holding a launcher",
+      "cool rival with face paint",
+      "nerdy kid with a laptop"
+    ],
+    "wardrobe": [
+      {
+        "id": "street_w",
+        "who": "Bladers",
+        "description": "Cap, scarf, fingerless gloves and sneakers",
+        "renderer_outfit": "scarf",
+        "target_outfit": ""
+      },
+      {
+        "id": "team_w",
+        "who": "Team bladers",
+        "description": "Matching team jackets with logos",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "dark_w",
+        "who": "Villain bladers",
+        "description": "Dark coats and masks",
+        "renderer_outfit": "striped",
+        "target_outfit": "combat_suit"
+      },
+      {
+        "id": "tech_w",
+        "who": "Mechanics",
+        "description": "Glasses and a vest with tools",
+        "renderer_outfit": "overalls",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "spiky hair",
+      "face paint",
+      "determined grin"
+    ],
+    "gear": [
+      {
+        "id": "top",
+        "name": "spinning top",
+        "looks_like": "a battle top",
+        "sculpt_hint": "disk, tip below"
+      },
+      {
+        "id": "launcher_g",
+        "name": "launcher",
+        "looks_like": "a ripcord launcher",
+        "sculpt_hint": "box, cord"
+      },
+      {
+        "id": "laptop",
+        "name": "laptop",
+        "looks_like": "a laptop",
+        "sculpt_hint": "thin hinged box"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "team logos",
+      "bit-beast chips"
+    ],
+    "oc_rules": [
+      "No red-capped kid with a blue dragon spirit.",
+      "No cool rival with a red phoenix spirit.",
+      "OC tops and beasts get new names.",
+      "OC tournaments are invented."
+    ]
+  },
+  "world": {
+    "regions": [
+      "home neighborhood",
+      "national arenas",
+      "world championship cities"
+    ],
+    "institutions": [
+      "tournament association",
+      "teams",
+      "villain organizations"
+    ],
+    "factions": [
+      "bladers",
+      "villains",
+      "team sponsors"
+    ],
+    "hierarchy": [
+      "world champion",
+      "national teams",
+      "local bladers"
+    ],
+    "everyday_life": [
+      "Kids battle tops in the neighborhood park every day after school.",
+      "A grandpa runs an old dojo where a family top is kept on the shrine.",
+      "Hobby shops sell new attack rings and bases every weekend.",
+      "Teams train launching tops at the riverbank until sunset.",
+      "Fans line up overnight for national tournament tickets.",
+      "Commentators shout themselves hoarse on TV during big matches.",
+      "A nerdy kid analyzes every battle frame by frame on his laptop."
+    ],
+    "environments": [
+      {
+        "id": "park",
+        "name": "Neighborhood Stadium",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "yellow",
+        "backdrop": "suburban",
+        "mood": "warm",
+        "visual_brief": "Small outdoor stadium in a neighborhood park",
+        "architecture": "Dish stadium, benches, trees",
+        "lighting": "Afternoon sun",
+        "key_objects": [
+          "dish",
+          "bench",
+          "tree"
+        ],
+        "landmark_hint": "a dish stadium"
+      },
+      {
+        "id": "arena",
+        "name": "Tournament Arena",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "blue",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Huge indoor arena with giant screens",
+        "architecture": "Central stadium, stands, commentator booth",
+        "lighting": "Spotlights and screens",
+        "key_objects": [
+          "dish",
+          "screen",
+          "booth"
+        ],
+        "landmark_hint": "a giant screen"
+      },
+      {
+        "id": "dojo",
+        "name": "Grandpa's Dojo",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "brown",
+        "backdrop": "none",
+        "mood": "warm",
+        "visual_brief": "Old dojo where a family top is kept",
+        "architecture": "Tatami floor, shrine, sliding doors",
+        "lighting": "Warm lantern light",
+        "key_objects": [
+          "shrine",
+          "mat",
+          "scroll"
+        ],
+        "landmark_hint": "a shrine"
+      },
+      {
+        "id": "shop",
+        "name": "Hobby Shop",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "red",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Hobby shop full of tops and parts",
+        "architecture": "Glass cases, shelves, a test stadium",
+        "lighting": "Bright shop light",
+        "key_objects": [
+          "case",
+          "shelf",
+          "dish"
+        ],
+        "landmark_hint": "a glass case"
+      },
+      {
+        "id": "river",
+        "name": "Riverbank",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "trees",
+        "mood": "pastel",
+        "visual_brief": "Riverbank where bladers train",
+        "architecture": "Grass slope, bridge, river",
+        "lighting": "Sunset glow",
+        "key_objects": [
+          "bridge",
+          "rock",
+          "river"
+        ],
+        "landmark_hint": "a bridge"
+      },
+      {
+        "id": "lab",
+        "name": "Dark Lab",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Villain lab building dark bit-beasts",
+        "architecture": "Machines, tubes, glowing tanks",
+        "lighting": "Red warning lights",
+        "key_objects": [
+          "tank",
+          "console",
+          "top"
+        ],
+        "landmark_hint": "a glowing tank"
+      },
+      {
+        "id": "rooftop",
+        "name": "City Rooftop",
+        "kind": "exterior",
+        "floor": "concrete",
+        "walls": "navy",
+        "backdrop": "city",
+        "mood": "neon",
+        "visual_brief": "Rooftop showdown between rivals",
+        "architecture": "Water tank, railing, makeshift stadium",
+        "lighting": "City neon at night",
+        "key_objects": [
+          "tank",
+          "dish",
+          "rail"
+        ],
+        "landmark_hint": "a water tank"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Loud, energetic battle sports about friendship and spinning tops.",
+    "stakes": "Tournament glory, saving bit-beasts and team pride.",
+    "humor": "Boastful kids, wild commentators and team banter.",
+    "pacing": "Training, battle, tournament arc after tournament arc.",
+    "themes": [
+      "friendship",
+      "teamwork",
+      "never give up"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "tournament_upset",
+      "fit": "An unknown team wins.",
+      "world_hook": "In this town, kids battle spinning tops in every park."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Rival bladers team up.",
+      "world_hook": "In this town, the coolest kid has a top with a spirit inside."
+    },
+    {
+      "id": "forbidden_power",
+      "fit": "A dark bit-beast tempts a kid.",
+      "world_hook": "In this town, a lab is giving away tops that make kids angry."
+    }
+  ],
+  "threats": [
+    {
+      "id": "dark_team",
+      "kind": "villain team",
+      "signature": "A team with dark bit-beasts shreds every top they face.",
+      "beats_normal_powers_by": "Their tops are stronger and corrupt opponents.",
+      "counter_hint": "A real bit-beast's bond with its blader."
+    },
+    {
+      "id": "thief",
+      "kind": "bit-beast thief",
+      "signature": "Villains steal a hero's bit-beast after a battle.",
+      "beats_normal_powers_by": "Without the spirit the top is weak.",
+      "counter_hint": "Teammates winning it back in a rematch."
+    },
+    {
+      "id": "champion",
+      "kind": "world champion",
+      "signature": "A legendary blader who has never lost.",
+      "beats_normal_powers_by": "Perfect skill and a powerful spirit.",
+      "counter_hint": "An unexpected tuning trick."
+    },
+    {
+      "id": "broken_top",
+      "kind": "broken top",
+      "signature": "A top cracks before the final.",
+      "beats_normal_powers_by": "No time to rebuild.",
+      "counter_hint": "A mechanic friend working all night."
+    },
+    {
+      "id": "weird_stadium",
+      "kind": "hazard stadium",
+      "signature": "An icy or rocky stadium that wrecks tops.",
+      "beats_normal_powers_by": "Normal tactics fail.",
+      "counter_hint": "Swapping parts for the terrain."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Battles are sport, not war.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon top names.",
+      "No gambling."
+    ],
+    "canon_characters": [
+      "Tyson Granger",
+      "Kai Hiwatari",
+      "Ray Kon",
+      "Max Tate",
+      "Kenny the Chief",
+      "Hilary Tachibana",
+      "Daichi Sumeragi",
+      "Gingka Hagane",
+      "Kyoya Tategami",
+      "Valt Aoi",
+      "Shu Kurenai",
+      "Tala Valkov",
+      "Mr. Dickenson",
+      "Boris Balkov",
+      "Tyson",
+      "Gingka"
+    ],
+    "signature_moves": [
+      "Dragoon",
+      "Dranzer",
+      "Driger",
+      "Draciel",
+      "Pegasus",
+      "Let It Rip"
+    ],
+    "signature_combos": [
+      "A red-capped kid with a blue dragon top",
+      "A cool loner with a phoenix spirit"
+    ],
+    "famous_lines": [
+      "Let it rip"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "No spoilers.",
+    "content_limits": [
+      "No gore.",
+      "No gambling."
+    ]
   }
- ],
- "power_system": {
-  "name": "bit-beasts, spinning tops",
-  "system_kind": "technology",
-  "source": "A partner in every spinning top",
-  "acquisition": "Enter a school spinning-top exhibition with a trusted Bit-Beast.",
-  "visible_signature": "orange streak",
-  "categories": [
-   {
-    "id": "attack",
-    "name": "Attack",
-    "description": "Favors active movement.",
-    "everyday_use": "Spin through chalk rings.",
-    "combat_use": "Wait for the return.",
-    "visual": "orange streak",
-    "color": "orange"
-   },
-   {
-    "id": "defense",
-    "name": "Defense",
-    "description": "Resists displacement.",
-    "everyday_use": "Balance a tray",
-    "combat_use": "Read the curve.",
-    "visual": "blue circle",
-    "color": "blue"
-   },
-   {
-    "id": "stamina",
-    "name": "Stamina",
-    "description": "Preserves rotation.",
-    "everyday_use": "Time a practice spin.",
-    "combat_use": "Watch the final tilt.",
-    "visual": "green spiral",
-    "color": "green"
-   },
-   {
-    "id": "balance",
-    "name": "Balance",
-    "description": "Changes rhythm.",
-    "everyday_use": "Compare two practice tops.",
-    "combat_use": "Notice the seam.",
-    "visual": "violet wave",
-    "color": "violet"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "new_blader",
-    "label": "new blader",
-    "meaning": "Enter a school spinning-top exhibition with a trusted Bit-Beast.",
-    "order": 0
-   },
-   {
-    "id": "regular",
-    "label": "regular",
-    "meaning": "The stadium defines bounds",
-    "order": 1
-   },
-   {
-    "id": "team_leader",
-    "label": "team leader",
-    "meaning": "A team order matters",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "A top needs spin to remain active",
-   "The stadium defines bounds",
-   "Bit-Beasts can manifest visually",
-   "A round ends by announced rules"
-  ],
-  "combat_logic": [
-   "Wide movement wastes energy.",
-   "Staying still fails.",
-   "A wobble drains speed.",
-   "An old prediction fails."
-  ],
-  "naming_pattern": "Invent a short bit-beasts nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "A top needs spin to remain active.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "The stadium defines bounds.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Bit-Beasts can manifest visually.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A round ends by announced rules.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "A team order matters.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "A spirit cannot erase a loss.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Keep the sport supervised.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Celebrate a fair rival.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "blader",
-    "term": "blader",
-    "meaning": "competitor",
-    "usage": "blader — competitor",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "top",
-    "term": "top",
-    "meaning": "spinning toy",
-    "usage": "top — spinning toy",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "stadium",
-    "term": "stadium",
-    "meaning": "playing surface",
-    "usage": "stadium — playing surface",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "launch",
-    "term": "launch",
-    "meaning": "opening release",
-    "usage": "launch — opening release",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "spin",
-    "term": "spin",
-    "meaning": "rotation",
-    "usage": "spin — rotation",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "bit_beast",
-    "term": "Bit-Beast",
-    "meaning": "partner spirit",
-    "usage": "Bit-Beast — partner spirit",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "round",
-    "term": "round",
-    "meaning": "single contest",
-    "usage": "round — single contest",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "ring_out",
-    "term": "ring out",
-    "meaning": "exit from arena",
-    "usage": "ring out — exit from arena",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "stamina",
-    "term": "stamina",
-    "meaning": "lasting spin",
-    "usage": "stamina — lasting spin",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "team",
-    "term": "team",
-    "meaning": "group of players",
-    "usage": "team — group of players",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "judge",
-    "term": "judge",
-    "meaning": "event official",
-    "usage": "judge — event official",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "practice",
-    "term": "practice",
-    "meaning": "training session",
-    "usage": "practice — training session",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "attack",
-    "term": "Attack",
-    "meaning": "Favors active movement.",
-    "usage": "Our attack has a plan."
-   },
-   {
-    "id": "defense",
-    "term": "Defense",
-    "meaning": "Resists displacement.",
-    "usage": "Our defense has a plan."
-   },
-   {
-    "id": "balance",
-    "term": "Balance",
-    "meaning": "Changes rhythm.",
-    "usage": "Our balance has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Angular movement cuts around painted swirls",
-  "shading": "Two tones under the bowl",
-  "lighting": "Sidelights across the cloth",
-  "atmosphere": "Loud play and a quiet final wobble",
-  "palette": [
-   "orange",
-   "blue",
-   "green",
-   "violet"
-  ],
-  "composition": [
-   "low past top",
-   "overhead at Stage",
-   "tight on case"
-  ],
-  "vfx_language": [
-   "orange streak",
-   "blue circle",
-   "green spiral",
-   "violet wave"
-  ],
-  "signature_shapes": [
-   "stacked color disks",
-   "lidded box",
-   "shallow bowl"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for a partner in every spinning top",
-  "hero_power_colors": [
-   "orange",
-   "blue",
-   "green",
-   "violet"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "cool",
-   "warm",
-   "neon",
-   "pastel"
-  ],
-  "backdrops": [
-   "yard",
-   "none",
-   "trees",
-   "plaza",
-   "houses"
-  ],
-  "floors": [
-   "concrete",
-   "wood",
-   "carpet",
-   "grass",
-   "stone"
-  ],
-  "walls": [
-   "teal",
-   "brown",
-   "navy",
-   "green",
-   "cream",
-   "gray"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "follow",
-   "low",
-   "two"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "orange cropped jacket with painted swirls trim",
-   "blue loose overshirt with painted swirls trim",
-   "green rolled cuffs with painted swirls trim",
-   "violet layered vest with painted swirls trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "blader",
-    "who": "blader",
-    "description": "orange cropped jacket with painted swirls trim",
-    "renderer_outfit": "varsity"
-   },
-   {
-    "id": "coach",
-    "who": "coach",
-    "description": "blue loose overshirt with painted swirls trim",
-    "renderer_outfit": "hoodie"
-   },
-   {
-    "id": "judge",
-    "who": "judge",
-    "description": "green rolled cuffs with painted swirls trim",
-    "renderer_outfit": "striped"
-   },
-   {
-    "id": "helper",
-    "who": "helper",
-    "description": "violet layered vest with painted swirls trim",
-    "renderer_outfit": "satchel"
-   }
-  ],
-  "gear": [
-   {
-    "id": "top",
-    "name": "top",
-    "looks_like": "stacked color disks",
-    "sculpt_hint": "Block the top silhouette, split the stacked color disks into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "case",
-    "name": "case",
-    "looks_like": "lidded box",
-    "sculpt_hint": "Block the case silhouette, split the lidded box into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "arena",
-    "name": "arena",
-    "looks_like": "shallow bowl",
-    "sculpt_hint": "Block the arena silhouette, split the shallow bowl into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with painted swirls",
-   "short uneven fringe",
-   "an expressive brow beneath a green band"
-  ],
-  "oc_rules": [
-   "Invent a local blader outside the central cast.",
-   "Use painted swirls as an original motif.",
-   "Leave insignia blank.",
-   "Never combine blue dragon and backward cap."
-  ]
- },
- "world": {
-  "regions": [
-   "school district",
-   "park circuit",
-   "regional venue"
-  ],
-  "institutions": [
-   "blading club",
-   "event board",
-   "community hall"
-  ],
-  "factions": [
-   "bladers",
-   "partners",
-   "officials"
-  ],
-  "hierarchy": [
-   "new blader",
-   "regular",
-   "team leader"
-  ],
-  "everyday_life": [
-   "Spin through chalk rings.",
-   "Balance a tray",
-   "Time a practice spin.",
-   "Compare two practice tops.",
-   "A blader checks the top before leaving Playground.",
-   "A coach checks the case before leaving Workshop.",
-   "A judge checks the arena before leaving Stage."
-  ],
-  "environments": [
-   {
-    "id": "playground",
-    "name": "Playground",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "teal",
-    "backdrop": "yard",
-    "mood": "cool",
-    "visual_brief": "Playground, bowl framed by fences with bench in the foreground.",
-    "architecture": "Fences along the concrete approach to the bowl",
-    "lighting": "Floodlights across the bench",
-    "key_objects": [
-     "bowl",
-     "bench"
-    ],
-    "landmark_hint": "Oversize bowl in silhouette above the bench"
-   },
-   {
-    "id": "workshop",
-    "name": "Workshop",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Workshop, case framed by cubbies with cloth in the foreground.",
-    "architecture": "Cubbies along the wood approach to the case",
-    "lighting": "Sidelights across the cloth",
-    "key_objects": [
-     "case",
-     "cloth"
-    ],
-    "landmark_hint": "Oversize case in silhouette above the cloth"
-   },
-   {
-    "id": "stage",
-    "name": "Stage",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Stage, platform framed by curtains with flag in the foreground.",
-    "architecture": "Curtains along the carpet approach to the platform",
-    "lighting": "Spotlights across the flag",
-    "key_objects": [
-     "platform",
-     "flag"
-    ],
-    "landmark_hint": "Oversize platform in silhouette above the flag"
-   },
-   {
-    "id": "park",
-    "name": "Park",
-    "kind": "exterior",
-    "floor": "grass",
-    "walls": "green",
-    "backdrop": "trees",
-    "mood": "warm",
-    "visual_brief": "Park, path framed by canopies with bag in the foreground.",
-    "architecture": "Canopies along the grass approach to the path",
-    "lighting": "Sunbeams across the bag",
-    "key_objects": [
-     "path",
-     "bag"
-    ],
-    "landmark_hint": "Oversize path in silhouette above the bag"
-   },
-   {
-    "id": "stadium",
-    "name": "Stadium",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Stadium, board framed by bleachers with clock in the foreground.",
-    "architecture": "Bleachers along the wood approach to the board",
-    "lighting": "Skylights across the clock",
-    "key_objects": [
-     "board",
-     "clock"
-    ],
-    "landmark_hint": "Oversize board in silhouette above the clock"
-   },
-   {
-    "id": "hall",
-    "name": "Hall",
-    "kind": "exterior",
-    "floor": "stone",
-    "walls": "cream",
-    "backdrop": "plaza",
-    "mood": "pastel",
-    "visual_brief": "Hall, arch framed by balconies with trophy in the foreground.",
-    "architecture": "Balconies along the stone approach to the arch",
-    "lighting": "Daylight across the trophy",
-    "key_objects": [
-     "arch",
-     "trophy"
-    ],
-    "landmark_hint": "Oversize arch in silhouette above the trophy"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Loud play and a quiet final wobble",
-  "stakes": "A top waits outside.",
-  "humor": "Balance a tray",
-  "pacing": "Pause at the middle shifts. before the choice.",
-  "themes": [
-   "A partner in every spinning top",
-   "new blader,regular,team leader",
-   "Long round"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "tournament_upset",
-   "fit": "Favors active movement. Wait for the return.",
-   "world_hook": "In this arena, the last top spinning wins."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Resists displacement. Read the curve.",
-   "world_hook": "In this town, a top needs spin to remain active."
-  },
-  {
-   "id": "mentor_debt",
-   "fit": "Preserves rotation. Watch the final tilt.",
-   "world_hook": "In this town, the stadium defines bounds."
-  }
- ],
- "threats": [
-  {
-   "id": "empty_center",
-   "kind": "Empty center",
-   "signature": "A top waits outside.",
-   "beats_normal_powers_by": "Wide movement wastes energy.",
-   "counter_hint": "Wait for the return."
-  },
-  {
-   "id": "sloped_arena",
-   "kind": "Sloped arena",
-   "signature": "The middle shifts.",
-   "beats_normal_powers_by": "Staying still fails.",
-   "counter_hint": "Read the curve."
-  },
-  {
-   "id": "long_round",
-   "kind": "Long round",
-   "signature": "The hum softens.",
-   "beats_normal_powers_by": "A wobble drains speed.",
-   "counter_hint": "Watch the final tilt."
-  },
-  {
-   "id": "unexpected_drift",
-   "kind": "Unexpected drift",
-   "signature": "Two trails cross.",
-   "beats_normal_powers_by": "An old prediction fails.",
-   "counter_hint": "Notice the seam."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "A top needs spin to remain active",
-   "The stadium defines bounds",
-   "Bit-Beasts can manifest visually",
-   "A round ends by announced rules",
-   "A team order matters",
-   "A spirit cannot erase a loss"
-  ],
-  "canon_characters": [
-   "Tyson",
-   "Takao",
-   "Kai",
-   "Ray",
-   "Rei",
-   "Max",
-   "Kenny",
-   "Daichi",
-   "Hilary",
-   "Brooklyn",
-   "Tala",
-   "Ryuga",
-   "Gingka"
-  ],
-  "signature_moves": [
-   "Dragoon",
-   "Dranzer",
-   "Driger",
-   "Draciel",
-   "Black Dranzer",
-   "Bladebreakers"
-  ],
-  "signature_combos": [
-   "blue dragon and backward cap",
-   "red phoenix and scarf"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }

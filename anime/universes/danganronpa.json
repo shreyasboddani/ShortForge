@@ -1,623 +1,723 @@
 {
- "id": "danganronpa",
- "title": "Danganronpa",
- "aliases": [
-  "Trigger Happy Havoc"
- ],
- "subgenres": [
-  "psychological"
- ],
- "status": "draft",
- "confidence": "medium",
- "last_verified": "2026-12-13",
- "sources": [
-  {
-   "title": "Danganronpa · store.steampowered.com",
-   "kind": "official",
-   "url": "https://store.steampowered.com/app/413410/",
-   "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+  "id": "danganronpa",
+  "title": "Danganronpa",
+  "aliases": [
+    "Trigger Happy Havoc"
+  ],
+  "subgenres": [
+    "psychological"
+  ],
+  "status": "draft",
+  "confidence": "medium",
+  "last_verified": "2026-12-13",
+  "version": 1,
+  "sources": [
+    {
+      "title": "Danganronpa · store.steampowered.com",
+      "kind": "official",
+      "url": "https://store.steampowered.com/app/413410/",
+      "note": "Premise reference only. Locations, role ladders, conflicts and visual cues include original staging proposals."
+    }
+  ],
+  "power_system": {
+    "name": "Ultimate talents, class trials and a robot headmaster's killing game",
+    "system_kind": "social",
+    "source": "Students with world-class 'ultimate' talents are trapped in a sealed school by a mascot robot who forces them to play a killing game with trials.",
+    "acquisition": "Each student was scouted for one ultimate talent, like detective, baseball star or programmer.",
+    "awakening_age": null,
+    "visible_signature": "Bright pink-splatter style, truth bullets that shatter lies and a mascot bear cackling on screens.",
+    "categories": [
+      {
+        "id": "detective",
+        "name": "Ultimate detective",
+        "description": "A student whose talent is solving mysteries from tiny clues.",
+        "everyday_use": "A student finds a missing cafeteria spoon by noticing a wet footprint.",
+        "combat_use": "Gathering evidence and leading arguments in class trials.",
+        "visual": "Magnifying glass flare and highlighted clues.",
+        "color": "blue",
+        "counters": [
+          "liar"
+        ]
+      },
+      {
+        "id": "athlete",
+        "name": "Ultimate athlete",
+        "description": "A sports star whose body and nerve are world-class.",
+        "everyday_use": "A swimmer trains laps in the sealed school's pool every morning.",
+        "combat_use": "Physical feats that prove or disprove a theory.",
+        "visual": "Speed lines and gym gear.",
+        "color": "orange",
+        "counters": [
+          "liar"
+        ]
+      },
+      {
+        "id": "liar",
+        "name": "Ultimate deceiver",
+        "description": "A student who lies, manipulates and stirs chaos for fun.",
+        "everyday_use": "A con artist convinces classmates he's the ultimate everything.",
+        "combat_use": "Twisting trials with false testimony.",
+        "visual": "Shifting expressions and a mischievous grin.",
+        "color": "violet",
+        "counters": [
+          "detective"
+        ]
+      },
+      {
+        "id": "analyst",
+        "name": "Ultimate analyst",
+        "description": "A genius of logic, programming or science.",
+        "everyday_use": "A programmer fixes the school's broken laptop with a borrowed screwdriver.",
+        "combat_use": "Hacking systems and testing tricks scientifically.",
+        "visual": "Code windows and glowing graphs.",
+        "color": "green",
+        "counters": [
+          "mastermind"
+        ]
+      },
+      {
+        "id": "mastermind",
+        "name": "Mastermind",
+        "description": "The hidden person behind the killing game.",
+        "everyday_use": "A friendly classmate who seems too calm about everything.",
+        "combat_use": "Controlling cameras, rules and motives.",
+        "visual": "A shadow behind a robot bear's grin.",
+        "color": "black",
+        "counters": [
+          "analyst"
+        ]
+      },
+      {
+        "id": "heart",
+        "name": "Ultimate hope",
+        "description": "A student whose talent is optimism and keeping others going.",
+        "everyday_use": "A lucky guy keeps winning raffles nobody else wins.",
+        "combat_use": "Rallying classmates when despair spreads.",
+        "visual": "Bright light and a determined stare.",
+        "color": "yellow",
+        "counters": [
+          "mastermind"
+        ]
+      }
+    ],
+    "tiers": [
+      {
+        "id": "student",
+        "label": "Student",
+        "meaning": "Trapped ultimate.",
+        "order": 0
+      },
+      {
+        "id": "survivor",
+        "label": "Survivor",
+        "meaning": "Lived through a trial.",
+        "order": 1
+      },
+      {
+        "id": "leader",
+        "label": "Trial leader",
+        "meaning": "Drives discussions to the truth.",
+        "order": 2
+      },
+      {
+        "id": "graduate",
+        "label": "Graduate",
+        "meaning": "Escaped the school.",
+        "order": 3
+      }
+    ],
+    "costs_limits": [
+      "A wrong vote in a trial punishes everyone except the culprit.",
+      "Motives from the headmaster push students to break.",
+      "Lies in trials cost trust that never fully returns.",
+      "Evidence fades fast once the investigation period ends."
+    ],
+    "combat_logic": [
+      "Collect every clue during investigation before the trial starts.",
+      "Shoot down contradictions with evidence, not feelings.",
+      "The obvious suspect is usually wrong.",
+      "Hope spreads as fast as despair, if someone starts it."
+    ],
+    "naming_pattern": "Talents follow 'Ultimate <Skill>'. OC schools are named 'Hope's Peak'-style with new words. Never canon names.",
+    "rules": [
+      {
+        "id": "sealed",
+        "text": "Students are sealed inside a school with no way out except winning the killing game.",
+        "kind": "hard"
+      },
+      {
+        "id": "graduate_rule",
+        "text": "A student who commits a crime and isn't caught in the trial gets to leave.",
+        "kind": "hard"
+      },
+      {
+        "id": "trial",
+        "text": "After each incident, a class trial votes on the culprit.",
+        "kind": "hard"
+      },
+      {
+        "id": "wrong_vote",
+        "text": "If the class votes wrong, everyone else is punished and the culprit escapes.",
+        "kind": "hard"
+      },
+      {
+        "id": "investigation",
+        "text": "An investigation period comes before every trial, and clues become truth bullets.",
+        "kind": "hard"
+      },
+      {
+        "id": "mascot",
+        "text": "A robot bear headmaster enforces the rules and announces motives.",
+        "kind": "hard"
+      },
+      {
+        "id": "talents",
+        "text": "Every student has an ultimate talent that matters in the game.",
+        "kind": "hard"
+      },
+      {
+        "id": "nighttime",
+        "text": "Nighttime rules restrict where students can go.",
+        "kind": "hard"
+      },
+      {
+        "id": "no_magic",
+        "text": "There is no magic; only talent, tech and psychology.",
+        "kind": "hard"
+      },
+      {
+        "id": "oc_safe",
+        "text": "OC stories focus on mysteries, alibis and trials, not shown violence.",
+        "kind": "soft"
+      }
+    ],
+    "terminology": [
+      {
+        "id": "ultimate",
+        "term": "ultimate",
+        "meaning": "Title for a world-class student talent",
+        "usage": "she's the ultimate swimmer",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "trial_t",
+        "term": "class trial",
+        "meaning": "Debate and vote to find the culprit",
+        "usage": "the class trial starts now",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "truth_bullet",
+        "term": "truth bullet",
+        "meaning": "Clue used to break false testimony",
+        "usage": "that's a truth bullet",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "motive",
+        "term": "motive",
+        "meaning": "Temptation the headmaster gives students",
+        "usage": "the new motive is terrifying",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "blackened",
+        "term": "blackened",
+        "meaning": "Student who committed the crime",
+        "usage": "one of us is the blackened",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "investigation_t",
+        "term": "investigation",
+        "meaning": "Time spent gathering clues",
+        "usage": "investigation time is over",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "nighttime_t",
+        "term": "nighttime",
+        "meaning": "Period with restricted movement",
+        "usage": "it's nighttime, stay in your room",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "headmaster",
+        "term": "headmaster bear",
+        "meaning": "Robot mascot running the game",
+        "usage": "the headmaster bear is laughing",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "despair_t",
+        "term": "despair",
+        "meaning": "Hopelessness the game spreads",
+        "usage": "despair is contagious",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "hope_t",
+        "term": "hope",
+        "meaning": "Belief that pushes students on",
+        "usage": "hope will get us out",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "nonstop",
+        "term": "nonstop debate",
+        "meaning": "Rapid argument in a trial",
+        "usage": "nonstop debate, go",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "alibi",
+        "term": "alibi",
+        "meaning": "Proof of where someone was",
+        "usage": "your alibi has a hole",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "student_handbook",
+        "term": "e-handbook",
+        "meaning": "Device with rules and clues",
+        "usage": "check your e-handbook",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "vote_t",
+        "term": "vote",
+        "meaning": "Final decision on the culprit",
+        "usage": "time to vote",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "locked",
+        "term": "locked room",
+        "meaning": "Puzzle with no obvious way in",
+        "usage": "it's a locked room case",
+        "canon_proper_noun": false
+      },
+      {
+        "id": "monokuma",
+        "term": "Monokuma",
+        "meaning": "Black and white robot bear",
+        "usage": "Monokuma is on every screen",
+        "canon_proper_noun": true
+      }
+    ]
+  },
+  "visual_dna": {
+    "linework": "Bold, graphic lines with stylish poses.",
+    "shading": "High contrast pop-art colors.",
+    "lighting": "Neon pinks, cold school hallways, spotlighted trial room.",
+    "atmosphere": "School sealed with metal plates and cameras everywhere.",
+    "palette": [
+      "neon pink",
+      "black and white",
+      "trial gold",
+      "hallway teal"
+    ],
+    "composition": [
+      "circle of students at podiums",
+      "clue spotlight",
+      "bear on a throne"
+    ],
+    "vfx_language": [
+      "truth bullets shattering text",
+      "pink splatter",
+      "spotlights"
+    ],
+    "signature_shapes": [
+      "robot bear",
+      "podium circle",
+      "sealed windows"
+    ]
+  },
+  "render_map": {
+    "mark_kind": "label",
+    "mark_meaning": "Labels show each student's ultimate talent; they flash during trials.",
+    "hero_power_colors": [
+      "blue",
+      "orange",
+      "green",
+      "yellow",
+      "violet"
+    ],
+    "crowd_color": "white",
+    "threat_color": "black",
+    "moods": [
+      "neon",
+      "gloomy",
+      "cool"
+    ],
+    "backdrops": [
+      "walls",
+      "none",
+      "neon",
+      "schoolyard"
+    ],
+    "floors": [
+      "tile",
+      "wood",
+      "stone"
+    ],
+    "walls": [
+      "pink",
+      "teal",
+      "black",
+      "white"
+    ],
+    "cast_style": "beam",
+    "power_style": "ring",
+    "camera_bias": [
+      "insert",
+      "overhead",
+      "wide"
+    ]
+  },
+  "character_design": {
+    "silhouettes": [
+      "boy with ahoge in a hoodie",
+      "tall rich girl with glasses",
+      "small girl with a laptop"
+    ],
+    "wardrobe": [
+      {
+        "id": "uniform",
+        "who": "Students",
+        "description": "Mixed school uniforms customized to match each talent",
+        "renderer_outfit": "satchel",
+        "target_outfit": "gakuran"
+      },
+      {
+        "id": "sport",
+        "who": "Athletes",
+        "description": "Track suits, team jerseys and sneakers",
+        "renderer_outfit": "varsity",
+        "target_outfit": ""
+      },
+      {
+        "id": "fancy",
+        "who": "Rich students",
+        "description": "Gothic lace dresses and tailored designer suits",
+        "renderer_outfit": "striped",
+        "target_outfit": "noble_coat"
+      },
+      {
+        "id": "casual",
+        "who": "Others",
+        "description": "Hoodies, t-shirts and worn jeans",
+        "renderer_outfit": "hoodie",
+        "target_outfit": ""
+      }
+    ],
+    "hair_face": [
+      "ahoge",
+      "glasses",
+      "wild hair colors"
+    ],
+    "gear": [
+      {
+        "id": "handbook",
+        "name": "e-handbook",
+        "looks_like": "a tablet",
+        "sculpt_hint": "thin box, screen"
+      },
+      {
+        "id": "podium",
+        "name": "trial podium",
+        "looks_like": "a podium",
+        "sculpt_hint": "tall box"
+      },
+      {
+        "id": "bear",
+        "name": "bear mascot",
+        "looks_like": "a robot bear",
+        "sculpt_hint": "round body, ears"
+      }
+    ],
+    "species_traits": [],
+    "faction_marks": [
+      "talent badges"
+    ],
+    "oc_rules": [
+      "No half-black half-white robot bear headmaster.",
+      "No lucky boy with an ahoge as the protagonist.",
+      "OC talents and schools are new.",
+      "OC cases are invented with fair clues."
+    ]
+  },
+  "world": {
+    "regions": [
+      "sealed academy",
+      "dorms",
+      "outside world"
+    ],
+    "institutions": [
+      "elite academy",
+      "headmaster",
+      "student council"
+    ],
+    "factions": [
+      "students",
+      "mastermind",
+      "outside rescuers"
+    ],
+    "hierarchy": [
+      "headmaster",
+      "student leaders",
+      "students"
+    ],
+    "everyday_life": [
+      "Students meet in the cafeteria every morning to check everyone is alive.",
+      "A baseball star practices swings in the gym.",
+      "A programmer fixes the school's broken terminals.",
+      "Classmates hold a party to keep spirits up.",
+      "Students explore newly unlocked floors.",
+      "The headmaster bear pops out to tease people at meals.",
+      "Friends trade presents found in vending machines."
+    ],
+    "environments": [
+      {
+        "id": "trial",
+        "name": "Trial Room",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "gold",
+        "backdrop": "none",
+        "mood": "neon",
+        "visual_brief": "Circular trial room with podiums facing each other",
+        "architecture": "Ring of podiums, a judge's throne, giant screen",
+        "lighting": "Spotlights and colored panels",
+        "key_objects": [
+          "podium",
+          "throne",
+          "screen"
+        ],
+        "landmark_hint": "a throne"
+      },
+      {
+        "id": "hallway",
+        "name": "Sealed Hallway",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "teal",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "School hallway with bolted windows and cameras",
+        "architecture": "Classroom doors, metal plates, cameras",
+        "lighting": "Cold fluorescent light",
+        "key_objects": [
+          "camera",
+          "door",
+          "plate"
+        ],
+        "landmark_hint": "a camera"
+      },
+      {
+        "id": "cafeteria",
+        "name": "Cafeteria",
+        "kind": "interior",
+        "floor": "tile",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "pastel",
+        "visual_brief": "Cafeteria where students meet every morning",
+        "architecture": "Long tables, kitchen, vending machines",
+        "lighting": "Bright overhead light",
+        "key_objects": [
+          "table",
+          "vending",
+          "tray"
+        ],
+        "landmark_hint": "a vending machine"
+      },
+      {
+        "id": "dorm",
+        "name": "Dorm Room",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "pink",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Locked dorm room with a hidden clue",
+        "architecture": "Bed, desk, shower room",
+        "lighting": "Dim lamp light",
+        "key_objects": [
+          "bed",
+          "desk",
+          "lock"
+        ],
+        "landmark_hint": "a lock"
+      },
+      {
+        "id": "gym",
+        "name": "Gym",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "white",
+        "backdrop": "none",
+        "mood": "cool",
+        "visual_brief": "School gym where announcements happen",
+        "architecture": "Stage, bleachers, hoops",
+        "lighting": "Bright gym lights",
+        "key_objects": [
+          "stage",
+          "hoop",
+          "bleacher"
+        ],
+        "landmark_hint": "a stage"
+      },
+      {
+        "id": "library",
+        "name": "Library",
+        "kind": "interior",
+        "floor": "wood",
+        "walls": "black",
+        "backdrop": "none",
+        "mood": "gloomy",
+        "visual_brief": "Library with hidden documents",
+        "architecture": "Tall shelves, reading desks, a locked room",
+        "lighting": "Dim lamps",
+        "key_objects": [
+          "shelf",
+          "desk",
+          "book"
+        ],
+        "landmark_hint": "a locked door"
+      },
+      {
+        "id": "garden",
+        "name": "Rooftop Garden",
+        "kind": "exterior",
+        "floor": "grass",
+        "walls": "green",
+        "backdrop": "walls",
+        "mood": "pastel",
+        "visual_brief": "Indoor garden under a sealed dome",
+        "architecture": "Planters, shed, chicken coop",
+        "lighting": "Artificial sunlight",
+        "key_objects": [
+          "planter",
+          "shed",
+          "coop"
+        ],
+        "landmark_hint": "a shed"
+      }
+    ]
+  },
+  "tone": {
+    "vibe": "Twisted, stylish mystery where talented students face despair and logic duels.",
+    "stakes": "Survival, finding the truth and escaping the school.",
+    "humor": "Dark absurd comedy from eccentric students and the mascot.",
+    "pacing": "Daily life, a shocking incident, investigation, then a trial.",
+    "themes": [
+      "hope vs despair",
+      "trust",
+      "truth"
+    ]
+  },
+  "story_shapes": [
+    {
+      "id": "exam_trial",
+      "fit": "A class trial to find the culprit.",
+      "world_hook": "In this school, the windows are bolted and a robot bear runs every class."
+    },
+    {
+      "id": "underdog_reveal",
+      "fit": "An ordinary student solves the case.",
+      "world_hook": "In this school, everyone has a world-class talent except the new kid."
+    },
+    {
+      "id": "rival_to_ally",
+      "fit": "Rival ultimates team up.",
+      "world_hook": "In this school, the smartest student refuses to trust anyone."
+    }
+  ],
+  "threats": [
+    {
+      "id": "motive_threat",
+      "kind": "new motive",
+      "signature": "The headmaster reveals secrets or offers rewards to trigger a crime.",
+      "beats_normal_powers_by": "Fear makes friends turn on each other.",
+      "counter_hint": "Sharing secrets openly before the motive works."
+    },
+    {
+      "id": "false_lead",
+      "kind": "false lead",
+      "signature": "Evidence points at an innocent friend.",
+      "beats_normal_powers_by": "The class wants an easy answer.",
+      "counter_hint": "One truth bullet breaking the fake clue."
+    },
+    {
+      "id": "liar_threat",
+      "kind": "chaotic liar",
+      "signature": "A student lies in the trial just for fun.",
+      "beats_normal_powers_by": "Every statement becomes doubtful.",
+      "counter_hint": "Logic that doesn't depend on his words."
+    },
+    {
+      "id": "mastermind_threat",
+      "kind": "hidden mastermind",
+      "signature": "Someone among the students runs the game.",
+      "beats_normal_powers_by": "They control the cameras and rules.",
+      "counter_hint": "Analysts tracing the system's signal."
+    },
+    {
+      "id": "despair_spread",
+      "kind": "spreading despair",
+      "signature": "Students lose hope after a friend's betrayal.",
+      "beats_normal_powers_by": "Nobody wants to investigate anymore.",
+      "counter_hint": "An optimist pulling them back."
+    }
+  ],
+  "guardrails": {
+    "never_break": [
+      "Fair clues in mysteries.",
+      "No canon characters.",
+      "Do not name the anime in narration.",
+      "No gore.",
+      "No canon school names.",
+      "No real crimes."
+    ],
+    "canon_characters": [
+      "Makoto Naegi",
+      "Kyoko Kirigiri",
+      "Byakuya Togami",
+      "Junko Enoshima",
+      "Aoi Asahina",
+      "Sakura Ogami",
+      "Hifumi Yamada",
+      "Celestia Ludenberg",
+      "Toko Fukawa",
+      "Yasuhiro Hagakure",
+      "Chihiro Fujisaki",
+      "Kiyotaka Ishimaru",
+      "Mondo Owada",
+      "Leon Kuwata",
+      "Sayaka Maizono",
+      "Mukuro Ikusaba"
+    ],
+    "signature_moves": [
+      "Monokuma",
+      "Hope's Peak Academy",
+      "Ultimate Despair",
+      "Monokuma Theater",
+      "Ultimate Lucky Student",
+      "Ultimate Despair Sisters"
+    ],
+    "signature_combos": [
+      "A lucky boy and a cool detective girl versus a robot bear",
+      "Students with world-class talents in a sealed school"
+    ],
+    "famous_lines": [
+      "Upupupu"
+    ],
+    "canon_noun_budget": 1,
+    "spoiler_policy": "Avoid mastermind identity.",
+    "content_limits": [
+      "No gore.",
+      "No real crimes."
+    ]
   }
- ],
- "power_system": {
-  "name": "killing game, class trials",
-  "system_kind": "social",
-  "source": "Consensus must survive contradiction",
-  "acquisition": "Enter a sealed campus with an exceptional talent.",
-  "visible_signature": "cards slide together",
-  "categories": [
-   {
-    "id": "archivist",
-    "name": "Archivist",
-    "description": "Orders testimony.",
-    "everyday_use": "Sort library slips.",
-    "combat_use": "Compare a dated notice.",
-    "visual": "cards slide together",
-    "color": "pink"
-   },
-   {
-    "id": "illustrator",
-    "name": "Illustrator",
-    "description": "Draws a reconstruction.",
-    "everyday_use": "Sketch school halls.",
-    "combat_use": "Show the blind spot.",
-    "visual": "pen traces doorway",
-    "color": "violet"
-   },
-   {
-    "id": "debater",
-    "name": "Debater",
-    "description": "Tests a claim.",
-    "everyday_use": "Rehearse speeches.",
-    "combat_use": "Read the dissent.",
-    "visual": "word tiles collide",
-    "color": "cyan"
-   },
-   {
-    "id": "custodian",
-    "name": "Custodian",
-    "description": "Knows room layouts.",
-    "everyday_use": "Fold spare chairs.",
-    "combat_use": "Restore the seating chart.",
-    "visual": "keys sway",
-    "color": "white"
-   }
-  ],
-  "tiers": [
-   {
-    "id": "newcomer",
-    "label": "newcomer",
-    "meaning": "Enter a sealed campus with an exceptional talent.",
-    "order": 0
-   },
-   {
-    "id": "investigator",
-    "label": "investigator",
-    "meaning": "A trial tests testimony",
-    "order": 1
-   },
-   {
-    "id": "spokesperson",
-    "label": "spokesperson",
-    "meaning": "Knowledge is limited by observation",
-    "order": 2
-   }
-  ],
-  "costs_limits": [
-   "Each student has a talent",
-   "A trial tests testimony",
-   "Evidence can contradict claims",
-   "A vote resolves the accusation"
-  ],
-  "combat_logic": [
-   "Statements rely on the wrong hour.",
-   "A witness guessed.",
-   "The last doubt goes unheard.",
-   "Memory no longer fits."
-  ],
-  "naming_pattern": "Invent a short killing game nickname tied to one visible effect.",
-  "rules": [
-   {
-    "id": "rule_1",
-    "text": "Each student has a talent.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_2",
-    "text": "A trial tests testimony.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_3",
-    "text": "Evidence can contradict claims.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_4",
-    "text": "A vote resolves the accusation.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_5",
-    "text": "Knowledge is limited by observation.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_6",
-    "text": "The host sets rules.",
-    "kind": "hard"
-   },
-   {
-    "id": "rule_7",
-    "text": "Use a mock dispute.",
-    "kind": "soft"
-   },
-   {
-    "id": "rule_8",
-    "text": "Make contradictions visible.",
-    "kind": "soft"
-   }
-  ],
-  "terminology": [
-   {
-    "id": "ultimate",
-    "term": "Ultimate",
-    "meaning": "recognized talent",
-    "usage": "Ultimate — recognized talent",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "class_trial",
-    "term": "class trial",
-    "meaning": "group inquiry",
-    "usage": "class trial — group inquiry",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "evidence",
-    "term": "evidence",
-    "meaning": "recorded clue",
-    "usage": "evidence — recorded clue",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "testimony",
-    "term": "testimony",
-    "meaning": "witness account",
-    "usage": "testimony — witness account",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "contradiction",
-    "term": "contradiction",
-    "meaning": "incompatible facts",
-    "usage": "contradiction — incompatible facts",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "verdict",
-    "term": "verdict",
-    "meaning": "group decision",
-    "usage": "verdict — group decision",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "alibi",
-    "term": "alibi",
-    "meaning": "account of whereabouts",
-    "usage": "alibi — account of whereabouts",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "investigation",
-    "term": "investigation",
-    "meaning": "clue gathering",
-    "usage": "investigation — clue gathering",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "academy",
-    "term": "academy",
-    "meaning": "school",
-    "usage": "academy — school",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "vote",
-    "term": "vote",
-    "meaning": "decision mechanism",
-    "usage": "vote — decision mechanism",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "dorm",
-    "term": "dorm",
-    "meaning": "student housing",
-    "usage": "dorm — student housing",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "rule",
-    "term": "rule",
-    "meaning": "announced condition",
-    "usage": "rule — announced condition",
-    "canon_proper_noun": false
-   },
-   {
-    "id": "archivist",
-    "term": "Archivist",
-    "meaning": "Orders testimony.",
-    "usage": "Our archivist has a plan."
-   },
-   {
-    "id": "illustrator",
-    "term": "Illustrator",
-    "meaning": "Draws a reconstruction.",
-    "usage": "Our illustrator has a plan."
-   },
-   {
-    "id": "debater",
-    "term": "Debater",
-    "meaning": "Tests a claim.",
-    "usage": "Our debater has a plan."
-   },
-   {
-    "id": "custodian",
-    "term": "Custodian",
-    "meaning": "Knows room layouts.",
-    "usage": "Our custodian has a plan."
-   }
-  ]
- },
- "visual_dna": {
-  "linework": "Contour silhouettes against broken checker",
-  "shading": "Two tones under the stage",
-  "lighting": "Candles across the clock",
-  "atmosphere": "Bright absurdity and careful reasoning",
-  "palette": [
-   "pink",
-   "violet",
-   "cyan",
-   "white"
-  ],
-  "composition": [
-   "low past card",
-   "overhead at Archive",
-   "tight on clock"
-  ],
-  "vfx_language": [
-   "cards slide together",
-   "pen traces doorway",
-   "word tiles collide",
-   "keys sway"
-  ],
-  "signature_shapes": [
-   "creased rectangle",
-   "split dial",
-   "spiral pad"
-  ]
- },
- "render_map": {
-  "mark_kind": "label",
-  "mark_meaning": "Editorial status for consensus must survive contradiction",
-  "hero_power_colors": [
-   "pink",
-   "violet",
-   "cyan",
-   "white"
-  ],
-  "crowd_color": "white",
-  "threat_color": "red",
-  "moods": [
-   "warm",
-   "cool",
-   "neon"
-  ],
-  "backdrops": [
-   "none",
-   "yard",
-   "trees",
-   "houses",
-   "plaza"
-  ],
-  "floors": [
-   "wood",
-   "tile",
-   "concrete",
-   "carpet",
-   "stone"
-  ],
-  "walls": [
-   "cream",
-   "brown",
-   "gray",
-   "teal",
-   "navy"
-  ],
-  "cast_style": "orb",
-  "power_style": "sparks",
-  "camera_bias": [
-   "shoulder",
-   "insert",
-   "wide"
-  ]
- },
- "character_design": {
-  "silhouettes": [
-   "pink cropped jacket with broken checker trim",
-   "violet loose overshirt with broken checker trim",
-   "cyan rolled cuffs with broken checker trim",
-   "white layered vest with broken checker trim"
-  ],
-  "wardrobe": [
-   {
-    "id": "archivist",
-    "who": "archivist",
-    "description": "pink cropped jacket with broken checker trim",
-    "renderer_outfit": "scarf"
-   },
-   {
-    "id": "artist",
-    "who": "artist",
-    "description": "violet loose overshirt with broken checker trim",
-    "renderer_outfit": "satchel"
-   },
-   {
-    "id": "debater",
-    "who": "debater",
-    "description": "cyan rolled cuffs with broken checker trim",
-    "renderer_outfit": "overalls"
-   },
-   {
-    "id": "custodian",
-    "who": "custodian",
-    "description": "white layered vest with broken checker trim",
-    "renderer_outfit": "hoodie"
-   }
-  ],
-  "gear": [
-   {
-    "id": "card",
-    "name": "card",
-    "looks_like": "creased rectangle",
-    "sculpt_hint": "Block the card silhouette, split the creased rectangle into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "clock",
-    "name": "clock",
-    "looks_like": "split dial",
-    "sculpt_hint": "Block the clock silhouette, split the split dial into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   },
-   {
-    "id": "notebook",
-    "name": "notebook",
-    "looks_like": "spiral pad",
-    "sculpt_hint": "Block the notebook silhouette, split the spiral pad into distinct volumes, add its inset, rim and two asymmetrical wear marks."
-   }
-  ],
-  "hair_face": [
-   "tied back with broken checker",
-   "short uneven fringe",
-   "an expressive brow beneath a cyan band"
-  ],
-  "oc_rules": [
-   "Invent a local archivist outside the central cast.",
-   "Use broken checker as an original motif.",
-   "Leave insignia blank.",
-   "Never combine black and white bear host."
-  ]
- },
- "world": {
-  "regions": [
-   "dorm floor",
-   "academy wing",
-   "trial level"
-  ],
-  "institutions": [
-   "academy",
-   "library committee",
-   "student council"
-  ],
-  "factions": [
-   "students",
-   "investigators",
-   "moderators"
-  ],
-  "hierarchy": [
-   "newcomer",
-   "investigator",
-   "spokesperson"
-  ],
-  "everyday_life": [
-   "Sort library slips.",
-   "Sketch school halls.",
-   "Rehearse speeches.",
-   "Fold spare chairs.",
-   "A archivist checks the card before leaving Assembly gym.",
-   "A artist checks the clock before leaving Dorm.",
-   "A debater checks the notebook before leaving Archive."
-  ],
-  "environments": [
-   {
-    "id": "assembly_gym",
-    "name": "Assembly gym",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Assembly gym, stage framed by bleachers with chair in the foreground.",
-    "architecture": "Bleachers along the wood approach to the stage",
-    "lighting": "Skylights across the chair",
-    "key_objects": [
-     "stage",
-     "chair"
-    ],
-    "landmark_hint": "Oversize stage in silhouette above the chair"
-   },
-   {
-    "id": "dorm",
-    "name": "Dorm",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "cream",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Dorm, desk framed by lintels with clock in the foreground.",
-    "architecture": "Lintels along the wood approach to the desk",
-    "lighting": "Candles across the clock",
-    "key_objects": [
-     "desk",
-     "clock"
-    ],
-    "landmark_hint": "Oversize desk in silhouette above the clock"
-   },
-   {
-    "id": "archive",
-    "name": "Archive",
-    "kind": "interior",
-    "floor": "wood",
-    "walls": "brown",
-    "backdrop": "none",
-    "mood": "warm",
-    "visual_brief": "Archive, shelf framed by cubbies with file in the foreground.",
-    "architecture": "Cubbies along the wood approach to the shelf",
-    "lighting": "Sidelights across the file",
-    "key_objects": [
-     "shelf",
-     "file"
-    ],
-    "landmark_hint": "Oversize shelf in silhouette above the file"
-   },
-   {
-    "id": "lab",
-    "name": "Lab",
-    "kind": "interior",
-    "floor": "tile",
-    "walls": "gray",
-    "backdrop": "none",
-    "mood": "cool",
-    "visual_brief": "Lab, screen framed by partitions with calendar in the foreground.",
-    "architecture": "Partitions along the tile approach to the screen",
-    "lighting": "Fluorescents across the calendar",
-    "key_objects": [
-     "screen",
-     "calendar"
-    ],
-    "landmark_hint": "Oversize screen in silhouette above the calendar"
-   },
-   {
-    "id": "courtyard",
-    "name": "Courtyard",
-    "kind": "exterior",
-    "floor": "concrete",
-    "walls": "teal",
-    "backdrop": "yard",
-    "mood": "cool",
-    "visual_brief": "Courtyard, bench framed by fences with fence in the foreground.",
-    "architecture": "Fences along the concrete approach to the bench",
-    "lighting": "Floodlights across the fence",
-    "key_objects": [
-     "bench",
-     "fence"
-    ],
-    "landmark_hint": "Oversize bench in silhouette above the fence"
-   },
-   {
-    "id": "trial_hall",
-    "name": "Trial hall",
-    "kind": "interior",
-    "floor": "carpet",
-    "walls": "navy",
-    "backdrop": "none",
-    "mood": "neon",
-    "visual_brief": "Trial hall, podium framed by curtains with tile in the foreground.",
-    "architecture": "Curtains along the carpet approach to the podium",
-    "lighting": "Spotlights across the tile",
-    "key_objects": [
-     "podium",
-     "tile"
-    ],
-    "landmark_hint": "Oversize podium in silhouette above the tile"
-   }
-  ]
- },
- "tone": {
-  "vibe": "Bright absurdity and careful reasoning",
-  "stakes": "Two clocks disagree.",
-  "humor": "Sketch school halls.",
-  "pacing": "Pause at a pillar hides the desk. before the choice.",
-  "themes": [
-   "Consensus must survive contradiction",
-   "newcomer,investigator,spokesperson",
-   "Consensus"
-  ]
- },
- "story_shapes": [
-  {
-   "id": "protector_secret",
-   "fit": "Orders testimony. Compare a dated notice.",
-   "world_hook": "In this school, our class has to agree on one truth."
-  },
-  {
-   "id": "rival_to_ally",
-   "fit": "Draws a reconstruction. Show the blind spot.",
-   "world_hook": "In this town, each student has a talent."
-  },
-  {
-   "id": "underdog_reveal",
-   "fit": "Tests a claim. Read the dissent.",
-   "world_hook": "In this town, a trial tests testimony."
-  }
- ],
- "threats": [
-  {
-   "id": "false_timeline",
-   "kind": "False timeline",
-   "signature": "Two clocks disagree.",
-   "beats_normal_powers_by": "Statements rely on the wrong hour.",
-   "counter_hint": "Compare a dated notice."
-  },
-  {
-   "id": "missing_angle",
-   "kind": "Missing angle",
-   "signature": "A pillar hides the desk.",
-   "beats_normal_powers_by": "A witness guessed.",
-   "counter_hint": "Show the blind spot."
-  },
-  {
-   "id": "consensus",
-   "kind": "Consensus",
-   "signature": "Every hand rises.",
-   "beats_normal_powers_by": "The last doubt goes unheard.",
-   "counter_hint": "Read the dissent."
-  },
-  {
-   "id": "changed_room",
-   "kind": "Changed room",
-   "signature": "A chair sits backward.",
-   "beats_normal_powers_by": "Memory no longer fits.",
-   "counter_hint": "Restore the seating chart."
-  }
- ],
- "guardrails": {
-  "never_break": [
-   "Each student has a talent",
-   "A trial tests testimony",
-   "Evidence can contradict claims",
-   "A vote resolves the accusation",
-   "Knowledge is limited by observation",
-   "The host sets rules"
-  ],
-  "canon_characters": [
-   "Makoto",
-   "Naegi",
-   "Kyoko",
-   "Kirigiri",
-   "Byakuya",
-   "Togami",
-   "Aoi",
-   "Asahina",
-   "Toko",
-   "Fukawa",
-   "Junko",
-   "Monokuma"
-  ],
-  "signature_moves": [
-   "Truth Bullet",
-   "Nonstop Debate",
-   "Closing Argument",
-   "Hope’s Peak Academy",
-   "Ultimate Despair",
-   "Monokuma File"
-  ],
-  "signature_combos": [
-   "black and white bear host",
-   "lucky student and detective"
-  ],
-  "spoiler_policy": "Use the early premise. Do not reveal late identities or final outcomes.",
-  "content_limits": [
-   "No graphic harm or sexualized scenes.",
-   "No recognizable franchise designs, mascots or logos."
-  ]
- }
 }
