@@ -1548,13 +1548,20 @@ def backdrop(kind, night, rng):
             box('Shopfront beam', (x, 7.4, 2.3), (1.6, .08, .25), paint('gold' if kind == 'bank_street' else 'navy', .4), 0)
 
 
-def build(spec, phase, seed):
-    """Build one story set. Returns True when it is enclosed (dimmer exterior lights)."""
+def build(spec, phase, seed, arch=None, accent='red'):
+    """Build one story set. Returns True when it is enclosed (dimmer exterior lights). arch (anime only) swaps
+    the Classic room shells and skylines for the universe's own architecture."""
     rng = random.Random(seed)
     night = phase == 'night'
     interior = spec['kind'] == 'interior'
     floor(spec['floor'], interior)
-    if interior:
+    if arch:
+        import anime_sets  # anime only; keeps Classic imports unchanged
+        if interior:
+            anime_sets.interior(arch, spec.get('walls') or 'cream', night, rng, accent)
+        else:
+            anime_sets.exterior(arch, spec.get('backdrop', 'none'), night, rng, accent, spec.get('name', ''))
+    elif interior:
         shell(spec.get('walls') or 'cream', rng, spec.get('name', ''))
     else:
         backdrop(spec.get('backdrop', 'none'), night, rng)
@@ -1586,7 +1593,7 @@ def build(spec, phase, seed):
             custom_piece(kind, x, y, piece.get('color', 'wood'), piece.get('text', ''), rng)
         for obj in set(bpy.data.objects) - before:
             obj['piece'] = number
-    if interior:
+    if interior and not arch:
         dress_room(spec, night, rng)
     mood = spec.get('mood', 'warm')
     tint ={'warm': (1, .7, .45), 'cool': (.55, .7, 1), 'neon': (.8, .3, 1), 'pastel': (1, .82, .86),

@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Kohei Horikoshi, My Hero Academia, volume 1 and the provisional license arc",
@@ -314,7 +314,8 @@
       "coat": "white",
       "trim": "orange",
       "accessory": "goggles"
-    }
+    },
+    "architecture": "japanese_school"
   },
   "character_design": {
     "silhouettes": [

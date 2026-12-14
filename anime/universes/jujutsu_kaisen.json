@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Gege Akutami, Jujutsu Kaisen, vols. 1–3",
@@ -325,7 +325,8 @@
       "coat": "ink",
       "trim": "gold",
       "accessory": "none"
-    }
+    },
+    "architecture": "modern_japan"
   },
   "character_design": {
     "silhouettes": [

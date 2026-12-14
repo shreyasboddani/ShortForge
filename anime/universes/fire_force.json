@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 3,
+  "version": 4,
   "sources": [
     {
       "title": "Fire Force · publisher or series page",
@@ -378,7 +378,8 @@
       "coat": "sand",
       "trim": "yellow",
       "accessory": "goggles"
-    }
+    },
+    "architecture": "victorian_industrial"
   },
   "character_design": {
     "silhouettes": [

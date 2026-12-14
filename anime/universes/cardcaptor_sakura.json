@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Cardcaptor Sakura · ccsakura-official.com",
@@ -383,7 +383,8 @@
       "coat": "coral",
       "trim": "white",
       "accessory": "hair_flower"
-    }
+    },
+    "architecture": "japanese_school"
   },
   "character_design": {
     "silhouettes": [

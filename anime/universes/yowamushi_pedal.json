@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Yowamushi Pedal · yenpress.com",
@@ -378,7 +378,8 @@
       "coat": "green",
       "trim": "white",
       "accessory": "goggles"
-    }
+    },
+    "architecture": "japanese_school"
   },
   "character_design": {
     "silhouettes": [

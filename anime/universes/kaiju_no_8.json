@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 3,
+  "version": 4,
   "sources": [
     {
       "title": "Kaiju No. 8 · publisher or series page",
@@ -379,7 +379,8 @@
       "coat": "slate",
       "trim": "teal",
       "accessory": "headset"
-    }
+    },
+    "architecture": "modern_japan"
   },
   "character_design": {
     "silhouettes": [

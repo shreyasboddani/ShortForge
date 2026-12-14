@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Inuyasha manga, complete run",
@@ -384,7 +384,8 @@
       "coat": "purple",
       "trim": "cream",
       "accessory": "katana_hip"
-    }
+    },
+    "architecture": "feudal_japan"
   },
   "character_design": {
     "silhouettes": [

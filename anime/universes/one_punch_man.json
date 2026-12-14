@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 3,
+  "version": 4,
   "sources": [
     {
       "title": "One-Punch Man · publisher or series page",
@@ -379,7 +379,8 @@
       "coat": "green",
       "trim": "white",
       "accessory": "goggles"
-    }
+    },
+    "architecture": "modern_japan"
   },
   "character_design": {
     "silhouettes": [

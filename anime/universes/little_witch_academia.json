@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Little Witch Academia · yenpress.com",
@@ -394,7 +394,8 @@
       "coat": "navy",
       "trim": "coral",
       "accessory": "witch_hat"
-    }
+    },
+    "architecture": "medieval_fantasy"
   },
   "character_design": {
     "silhouettes": [

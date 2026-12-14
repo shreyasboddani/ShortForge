@@ -127,7 +127,10 @@ def snapshot(s,p):
                 story_shape=b.story_shape,axes=b.axes,wardrobe=b.hero.wardrobe,
                 colors=[c.color for c in p.power_system.categories],
                 cast_style=p.render_map.cast_style,power_style=p.render_map.power_style,
-                hero_model=p.render_map.hero_model.model_dump() if p.render_map.hero_model else {})
+                hero_model=p.render_map.hero_model.model_dump() if p.render_map.hero_model else {},
+                architecture=p.render_map.architecture or '',accent=p.render_map.crowd_color,
+                # the other speaker wears the world's first faction uniform, as in the show
+                other_outfit=next((w.target_outfit for w in p.character_design.wardrobe if w.target_outfit),''))
 
 
 def validate_anime_package(pkg,profile,history,seconds=120):

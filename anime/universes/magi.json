@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 3,
+  "version": 4,
   "sources": [
     {
       "title": "Magi: The Labyrinth of Magic · publisher or series page",
@@ -382,7 +382,8 @@
       "coat": "cream",
       "trim": "teal",
       "accessory": "circlet"
-    }
+    },
+    "architecture": "medieval_fantasy"
   },
   "character_design": {
     "silhouettes": [

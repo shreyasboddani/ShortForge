@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Sword Art Online light novel and anime, first arcs",
@@ -383,7 +383,8 @@
       "coat": "slate",
       "trim": "white",
       "accessory": "katana_hip"
-    }
+    },
+    "architecture": "medieval_fantasy"
   },
   "character_design": {
     "silhouettes": [

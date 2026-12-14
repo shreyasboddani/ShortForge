@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Tokyo Ghoul manga, first part",
@@ -383,7 +383,8 @@
       "coat": "charcoal",
       "trim": "purple",
       "accessory": "side_mask"
-    }
+    },
+    "architecture": "modern_japan"
   },
   "character_design": {
     "silhouettes": [

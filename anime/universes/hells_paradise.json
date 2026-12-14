@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Hell's Paradise manga, island arcs",
@@ -384,7 +384,8 @@
       "coat": "charcoal",
       "trim": "orange",
       "accessory": "kasa"
-    }
+    },
+    "architecture": "feudal_japan"
   },
   "character_design": {
     "silhouettes": [

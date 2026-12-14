@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 3,
+  "version": 4,
   "sources": [
     {
       "title": "Blue Exorcist · publisher or series page",
@@ -382,7 +382,8 @@
       "coat": "ink",
       "trim": "gold",
       "accessory": "necktie"
-    }
+    },
+    "architecture": "victorian_industrial"
   },
   "character_design": {
     "silhouettes": [

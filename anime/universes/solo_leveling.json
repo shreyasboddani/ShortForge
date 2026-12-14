@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -347,7 +347,8 @@
       "coat": "charcoal",
       "trim": "teal",
       "accessory": "blade_back"
-    }
+    },
+    "architecture": "modern_japan"
   },
   "character_design": {
     "silhouettes": [

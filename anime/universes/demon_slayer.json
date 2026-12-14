@@ -13,7 +13,7 @@
  "status": "reviewed",
  "confidence": "medium",
  "last_verified": "2026-12-13",
- "version": 2,
+ "version": 3,
  "sources": [
   {
    "title": "TV anime episode 4",
@@ -450,7 +450,8 @@
    "coat": "ink",
    "trim": "teal",
    "accessory": "katana_hip"
-  }
+  },
+  "architecture": "feudal_japan"
  },
  "character_design": {
   "silhouettes": [

@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Masashi Kishimoto, Naruto, vols. 1–5 and 35",
@@ -346,7 +346,8 @@
       "coat": "slate",
       "trim": "green",
       "accessory": "headband"
-    }
+    },
+    "architecture": "feudal_japan"
   },
   "character_design": {
     "silhouettes": [

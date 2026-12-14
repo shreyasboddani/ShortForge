@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Bungo Stray Dogs manga, early arcs",
@@ -384,7 +384,8 @@
       "coat": "sand",
       "trim": "ink",
       "accessory": "necktie"
-    }
+    },
+    "architecture": "modern_japan"
   },
   "character_design": {
     "silhouettes": [

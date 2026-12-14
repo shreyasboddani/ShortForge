@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Yu-Gi-Oh! · www.yugioh.com",
@@ -383,7 +383,8 @@
       "coat": "navy",
       "trim": "gold",
       "accessory": "armband"
-    }
+    },
+    "architecture": "modern_japan"
   },
   "character_design": {
     "silhouettes": [

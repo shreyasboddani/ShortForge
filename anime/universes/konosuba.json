@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "KonoSuba light novel and anime, first seasons",
@@ -384,7 +384,8 @@
       "coat": "wood",
       "trim": "red",
       "accessory": "long_scarf"
-    }
+    },
+    "architecture": "medieval_fantasy"
   },
   "character_design": {
     "silhouettes": [

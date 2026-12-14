@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Vinland Saga manga, prologue and farm arcs",
@@ -383,7 +383,8 @@
       "coat": "wood",
       "trim": "brick",
       "accessory": "katana_hip"
-    }
+    },
+    "architecture": "wild_frontier"
   },
   "character_design": {
     "silhouettes": [

@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "The Promised Neverland · www.viz.com",
@@ -380,7 +380,8 @@
       "coat": "white",
       "trim": "navy",
       "accessory": "none"
-    }
+    },
+    "architecture": "victorian_industrial"
   },
   "character_design": {
     "silhouettes": [

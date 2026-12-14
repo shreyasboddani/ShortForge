@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Mushoku Tensei light novel and anime, childhood and journey arcs",
@@ -383,7 +383,8 @@
       "coat": "cream",
       "trim": "blue",
       "accessory": "circlet"
-    }
+    },
+    "architecture": "medieval_fantasy"
   },
   "character_design": {
     "silhouettes": [

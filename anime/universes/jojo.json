@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "JoJo's Bizarre Adventure manga, parts one to five",
@@ -384,7 +384,8 @@
       "coat": "purple",
       "trim": "gold",
       "accessory": "necktie"
-    }
+    },
+    "architecture": "modern_japan"
   },
   "character_design": {
     "silhouettes": [

@@ -13,7 +13,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Re:Zero light novel and anime, first arcs",
@@ -385,7 +385,8 @@
       "coat": "white",
       "trim": "gold",
       "accessory": "katana_hip"
-    }
+    },
+    "architecture": "medieval_fantasy"
   },
   "character_design": {
     "silhouettes": [

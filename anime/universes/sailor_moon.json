@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Sailor Moon · www.viz.com",
@@ -394,7 +394,8 @@
       "coat": "white",
       "trim": "coral",
       "accessory": "circlet"
-    }
+    },
+    "architecture": "japanese_school"
   },
   "character_design": {
     "silhouettes": [

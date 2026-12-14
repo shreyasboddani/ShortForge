@@ -70,7 +70,7 @@ class Wardrobe(Strict):
     who: str                       # faction/role wearing it
     description: str               # silhouette, layers, colors, insignia
     renderer_outfit: Literal['varsity','satchel','overalls','hoodie','striped','scarf']  # closest today
-    target_outfit: Literal['','robe_cape','noble_coat','haori','kimono','gakuran','hero_suit','combat_suit','armor_light','gi'] = ''  # anime-only Blender costume
+    target_outfit: Literal['','robe_cape','noble_coat','haori','kimono','gakuran','hero_suit','combat_suit','armor_light','gi','tunic','waistcoat'] = ''  # anime-only Blender costume
 
 class Gear(Strict):
     id: str = Id
@@ -140,6 +140,8 @@ class RenderMap(Strict):          # VisualDNA translated into what the renderer 
     power_style: Literal['sparks','ring','flare'] = 'sparks'
     camera_bias: list[str] = []    # from CLOUD_ALLOWED camera
     hero_model: HeroModel | None = None  # world flavour for the lead's block rig
+    architecture: Literal['medieval_fantasy','feudal_japan','modern_japan','japanese_school','scifi_city',
+                          'victorian_industrial','imperial_china','wild_frontier'] | None = None  # set style (anime only)
 
 class Threat(Strict):
     id: str = Id

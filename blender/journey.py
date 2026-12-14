@@ -382,7 +382,21 @@ def cliff(m, rng, phase, state):
 
 
 ANIME_OUTFITS = ('robe_cape', 'noble_coat', 'haori', 'kimono', 'gakuran', 'hero_suit', 'combat_suit', 'armor_light',
-                 'gi')
+                 'gi', 'tunic', 'waistcoat')
+CIVILIAN = {'medieval_fantasy': 'tunic', 'feudal_japan': 'kimono', 'imperial_china': 'kimono',  # townsfolk by world
+            'victorian_industrial': 'waistcoat', 'wild_frontier': 'tunic', 'japanese_school': 'gakuran',
+            'modern_japan': 'hoodie', 'scifi_city': 'combat_suit'}
+ACCENT = {'cyan': 'teal', 'violet': 'purple', 'silver': 'white'}
+UNIFORMS = {  # what the other speaker's uniform is dyed in each kind of world; one fixed pick per universe
+    'medieval_fantasy': ('ink', 'navy', 'red', 'green', 'slate', 'wood'), 'feudal_japan': ('ink', 'charcoal', 'navy'),
+    'modern_japan': ('charcoal', 'navy', 'slate', 'ink', 'red'), 'japanese_school': ('navy', 'ink', 'charcoal', 'slate'),
+    'scifi_city': ('charcoal', 'white', 'slate', 'navy'), 'victorian_industrial': ('navy', 'ink', 'wood', 'charcoal'),
+    'imperial_china': ('teal', 'coral', 'navy', 'gold'), 'wild_frontier': ('wood', 'orange', 'green', 'sand')}
+
+
+def uniform_color(anime):
+    colors = UNIFORMS.get(anime.get('architecture'), ('ink',))
+    return colors[sum(map(ord, anime.get('universe_id', ''))) % len(colors)]
 WIDE_SLEEVES = ('robe_cape', 'haori', 'kimono')
 
 
@@ -435,6 +449,17 @@ def anime_outfit(outfit, torso, coat, trim, m):
             ellipsoid('Pauldron', (s * .36, 0, .60), (.17, .20, .09), m['silver'], torso)
             box('Tasset', (s * .16, -.19, -.06), (.22, .05, .16), m['silver'], .02, torso)
         box('Sword belt', (0, 0, .07), (.71, .41, .07), m['wood'], .015, torso)
+    elif outfit == 'tunic':
+        box('Tunic skirt', (0, 0, -.13), (.72, .42, .26), coat, .025, torso)
+        box('Tunic belt', (0, 0, .07), (.71, .41, .08), m['wood'], .015, torso)
+        box('Belt pouch', (.22, -.22, .02), (.12, .05, .13), m['wood'], .015, torso)
+        box('Laced collar', (0, -.212, .52), (.12, .025, .22), trim, .006, torso)
+    elif outfit == 'waistcoat':
+        box('Waistcoat', (0, -.208, .30), (.50, .03, .58), trim, .01, torso)
+        for z in (.12, .24, .36):
+            disk('Vest button', (0, -.226, z), .02, .012, m['brass'], torso, front=True)
+        box('Cravat', (0, -.226, .58), (.12, .02, .12), m['white'], .006, torso)
+        box('Coat tails', (0, .03, -.12), (.71, .38, .26), coat, .02, torso)
     elif outfit == 'gi':
         for s in (-1, 1):
             box('Gi lapel', (s * .07, -.212, .44), (.08, .025, .40), trim, .008, torso).rotation_euler.y = s * .45
@@ -1934,7 +1959,10 @@ def main(job):
                         'swing_door': ('door',), 'count_doors': ('door','panel')}[b['gesture']]
             story_set = {**story_set,'pieces':[p for p in story_set['pieces']
                                               if not any(term in p['kind'] for term in replaced)]}
-        kit.build(story_set, phase, job['seed'] ^ kit.zlib.crc32(place_key))
+        anime = job.get('anime') or {}
+        kit.build(story_set, phase, job['seed'] ^ kit.zlib.crc32(place_key), anime.get('architecture') or None,
+                  ACCENT.get(anime.get('accent'), anime.get('accent')) if anime.get('accent') in {*kit.KIT_COLORS, *ACCENT}
+                  else 'red')
     elif setting in BUILDERS:
         BUILDERS[setting](loc, phase, rng, m)
     elif loc == 'pier':
@@ -1970,9 +1998,14 @@ def main(job):
         anchor, scale = landmark_fit(detail)
         shape_design(pivot(detail['name'], anchor), detail, m, scale)
     cast_look = dict(job.get('cast_look') or {})
-    costume = (job.get('anime') or {}).get('target_outfit')
-    if costume in ANIME_OUTFITS:  # anime only: the hero wears the universe's costume
+    anime = job.get('anime') or {}
+    civilian = CIVILIAN.get(anime.get('architecture'))
+    costume = anime.get('target_outfit') or civilian
+    if costume:  # anime only: the hero wears the universe's costume, or its townsfolk clothes
         cast_look['left'] = dict(cast_look.get('left') or {}, outfit=costume)
+    if anime.get('other_outfit') or civilian:  # the other speaker in the world's uniform, never Classic varsity
+        cast_look['right'] = dict(cast_look.get('right') or {}, outfit=anime.get('other_outfit') or civilian,
+                                  jacket=uniform_color(anime))
     model = (job.get('anime') or {}).get('hero_model')
     if model:  # anime only: the universe's hero model (hair, eyes, colours, signature item)
         cast_look['left'] = dict(cast_look.get('left') or {}, silhouette=model['hair'], jacket=model['coat'],
@@ -1991,7 +2024,7 @@ def main(job):
         looks = [look for look in looks if look['jacket'] not in (lead.get('jacket'), other.get('jacket'))
                  and look['silhouette'] not in (lead.get('silhouette'), other.get('silhouette'))] or looks
         cast_look[stranger] = dict(looks[(job['seed'] + 7 * extra_id) % len(looks)],
-                                   outfit=('satchel', 'striped', 'varsity', 'hoodie')[extra_id % 4])
+                                   outfit=civilian or ('satchel', 'striped', 'varsity', 'hoodie')[extra_id % 4])
     actors = {side: rig(side, m, job['seed'] + (97 * extra_id if side == stranger else 0),
                         setting, cast_look.get(side))
               for side in ('left', 'right') if b['cast'] in (side, 'both')}

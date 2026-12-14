@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 3,
+  "version": 4,
   "sources": [
     {
       "kind": "official",
@@ -380,7 +380,8 @@
       "coat": "white",
       "trim": "blue",
       "accessory": "headset"
-    }
+    },
+    "architecture": "scifi_city"
   },
   "character_design": {
     "silhouettes": [

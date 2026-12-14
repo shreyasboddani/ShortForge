@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 3,
+  "version": 4,
   "sources": [
     {
       "title": "Mashle: Magic and Muscles · publisher or series page",
@@ -382,7 +382,8 @@
       "coat": "ink",
       "trim": "yellow",
       "accessory": "none"
-    }
+    },
+    "architecture": "medieval_fantasy"
   },
   "character_design": {
     "silhouettes": [

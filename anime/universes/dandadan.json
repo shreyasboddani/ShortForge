@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 3,
+  "version": 4,
   "sources": [
     {
       "title": "Dandadan · publisher or series page",
@@ -377,7 +377,8 @@
       "coat": "navy",
       "trim": "red",
       "accessory": "side_mask"
-    }
+    },
+    "architecture": "modern_japan"
   },
   "character_design": {
     "silhouettes": [

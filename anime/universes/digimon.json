@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Digimon Adventure · lineup.toei-anim.co.jp",
@@ -382,7 +382,8 @@
       "coat": "orange",
       "trim": "white",
       "accessory": "armband"
-    }
+    },
+    "architecture": "wild_frontier"
   },
   "character_design": {
     "silhouettes": [

@@ -11,7 +11,7 @@
  "status": "reviewed",
  "confidence": "medium",
  "last_verified": "2026-12-13",
- "version": 2,
+ "version": 3,
  "sources": [
   {
    "title": "TV anime world guide",
@@ -470,7 +470,8 @@
    "coat": "cream",
    "trim": "gold",
    "accessory": "grimoire_hip"
-  }
+  },
+  "architecture": "medieval_fantasy"
  },
  "character_design": {
   "silhouettes": [

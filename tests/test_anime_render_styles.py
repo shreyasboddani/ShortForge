@@ -1,5 +1,7 @@
 """Phase 5: anime costumes and power styles reach Blender only through the anime snapshot."""
 import ast
+import re
+import typing
 from pathlib import Path
 import unittest
 
@@ -58,6 +60,19 @@ class AnimeRenderStyles(unittest.TestCase):
         models = [p.render_map.hero_model for p in map(u.read_profile, u.DIRECTORY.glob('*.json'))]
         self.assertTrue(all(models))
         self.assertEqual(len({tuple(m.model_dump().values()) for m in models}), len(models))
+
+    def test_every_universe_builds_its_own_world(self):
+        styles = typing.get_args(typing.get_args(u.RenderMap.model_fields['architecture'].annotation)[0])
+        sets = (BLENDER / 'anime_sets.py').read_text(encoding='utf8')
+        journey = (BLENDER / 'journey.py').read_text(encoding='utf8')
+        for style in styles:  # each style has a street, a far landmark, a room branch or default, and townsfolk clothes
+            self.assertIn(f"'{style}':", sets.split('EXTERIOR = ')[1].split('SKYLINE')[0])
+            self.assertIn(f"'{style}':", sets.split('SKYLINE = ')[1])
+            self.assertIn(f"'{style}':", journey.split('CIVILIAN = ')[1].split('ACCENT')[0])
+            self.assertIn(f"'{style}':", journey.split('UNIFORMS = ')[1].split('def ')[0])
+        self.assertEqual(set(styles), set(re.findall(r"'(\w+)'", sets.split('STYLES = ')[1].split(')')[0])))
+        self.assertTrue(all(p.render_map.architecture for p in map(u.read_profile, u.DIRECTORY.glob('*.json'))))
+        self.assertIn('        import anime_sets', (BLENDER / 'kit.py').read_text(encoding='utf8'))  # lazy: Classic never loads it
 
     def test_library_uses_the_costumes(self):
         used = {d.target_outfit for p in map(u.read_profile, u.DIRECTORY.glob('*.json')) for d in p.character_design.wardrobe}

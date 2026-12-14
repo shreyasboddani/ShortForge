@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "The Apothecary Diaries · squareenixmangaandbooks.square-enix-games.com",
@@ -380,7 +380,8 @@
       "coat": "teal",
       "trim": "coral",
       "accessory": "hair_flower"
-    }
+    },
+    "architecture": "imperial_china"
   },
   "character_design": {
     "silhouettes": [

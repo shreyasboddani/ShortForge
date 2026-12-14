@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Noragami manga, early arcs",
@@ -383,7 +383,8 @@
       "coat": "teal",
       "trim": "white",
       "accessory": "side_mask"
-    }
+    },
+    "architecture": "modern_japan"
   },
   "character_design": {
     "silhouettes": [

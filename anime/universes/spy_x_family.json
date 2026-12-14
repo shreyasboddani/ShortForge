@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Spy x Family · www.viz.com",
@@ -381,7 +381,8 @@
       "coat": "navy",
       "trim": "gold",
       "accessory": "necktie"
-    }
+    },
+    "architecture": "victorian_industrial"
   },
   "character_design": {
     "silhouettes": [

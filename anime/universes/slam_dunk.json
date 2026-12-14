@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Slam Dunk · www.viz.com",
@@ -381,7 +381,8 @@
       "coat": "white",
       "trim": "navy",
       "accessory": "armband"
-    }
+    },
+    "architecture": "japanese_school"
   },
   "character_design": {
     "silhouettes": [

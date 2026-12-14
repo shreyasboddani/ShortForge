@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Yoshihiro Togashi, Hunter x Hunter, volumes 6 and 7",
@@ -340,7 +340,8 @@
       "coat": "sand",
       "trim": "brick",
       "accessory": "goggles"
-    }
+    },
+    "architecture": "wild_frontier"
   },
   "character_design": {
     "silhouettes": [
