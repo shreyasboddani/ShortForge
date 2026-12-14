@@ -1,5 +1,33 @@
 # ShortForge handoff
 
+## 2026-12-14 Anime hair rebuild, tag declutter and proof music
+
+- **Hair (`blender/anime_avatar.py`, anime only).**
+  - Owner feedback: "that hair is very bad".
+  - Spiky and wild hair grew long, thin fronds that splayed sideways like a palm, side locks flared out as flaps, every cap looked like a ribbed jelly mould from behind, and twin tails were thin wires arcing outward.
+  - Now:
+    - Spiky and wild get eight or ten chunky spikes rooted inside the hair mass, swept up and back.
+    - The cap's crown is smooth and gains a little volume. The locks part only toward their ends, with less flare.
+    - Twin tails hang as full clumps.
+    - Curls are puffs over the crown, sides and back, leaving the face clear, instead of a pie-crust rim of puffs.
+    - Headband: `fit_items` made it a hoop standing well off the hair, which read as a pie tin on pale hair. It is now a sports band sunk into the hair, tilted low on the brow and up behind the crown, with the bangs spilling under it.
+  - Checked on a hair bench of every style (front, three-quarter, back and side) and on full-scene stills.
+- **Head tags never stack (`anime_motion.declutter`, anime only).**
+  - Group shots showed "TEAM TEAM" and "PS12" tags over crowd members side by side or on top of each other.
+  - After the camera is final, every frame projects each visible head tag to the screen. Where two tags come within 3% of the frame of each other, the cast's tag beats a crowd member's and the nearer tag beats the farther one. The loser is hidden for those frames.
+  - The render log prints `DECLUTTER {tag: hidden frames}`.
+- **Schema:** none of this, nor the part-1 and part-2 revisions, changes the anime-1 contract GPT writes to. Events, arena rooms and tags all derive from existing story fields.
+- **Proof music (`scripts/anime_proof.py`).**
+  - The proof harness joined the clips without the soundtrack. Real episodes always mixed it in `media.render`.
+  - The harness now merges each shot's sound into `dialogue.wav` and masters it with `media.master_audio`. It reads the configured `background.mp3` from the live home; the file is never written.
+  - The music is ducked under dialogue and loudness-normalised, as in the real cut.
+- **Lessons from the owner's genre reference video (anime only; genre-level, no characters, names or symbols copied).**
+  - Captions: `sound.captions(..., anime=True)` shows one heavy uppercase word at a time (Arial Black, yellow with a dark violet outline, a small pop, 58% of the height, 70% on detail shots) instead of the Classic two-word groups. `media.render` passes `anime=bool(episode.anime)`; Classic captions are unchanged (tested).
+  - Framing: anime `left` and `right` shots that aren't holding a prop are chest-up (`journey.camera_view`, the face in the upper third, the same angle about 0.63× as far; 0.74× when a head tag needs headroom). `cam['anime']` marks anime jobs.
+  - Rim light: `anime_motion.rim_lights` adds a two-tone back light per actor (the hero colour on one side, violet on the other). It is subtle in the bright school rooms.
+  - Arena fans are mini avatars: block heads, a hair slab with a back, and two eyes (`anime_sets.arena_hall`), not peg people.
+  - Not done: block heads for the cast (the hair cap is fitted to the capsule head), the reference's dark coloured-light sets, magic-circle and lightning effects as a storyboard fx.
+
 ## 2026-12-14 Anime render revision (Blender mission, part 2)
 
 A deeper pass on the frames of the full proof, measured against the Codex cinematography and physical-events notes. Every fix is in the engine, is anime only, and applies to every future anime render:

@@ -1801,6 +1801,14 @@ def camera_view(cam, shot, actors, parts, t):
         if kind in ('left', 'right') and actor:
             # The taller the actor the more headroom the label needs.
             origin = target + (origin - target) * max(1, actor[0].scale.z * 1.10)
+    if cam.get('anime') and kind in ('left', 'right') and actor and not (parts and b['object'] != 'none' and
+                                                                     shot['actor'] == kind):
+        # anime dialogue is chest-up: the frame about 1.2 m wide, the face in the upper third (a tag keeps headroom)
+        tag = cam.get('rule_kind') == 'label'
+        drop = anchor.z + ((1.16 if shot['action'] == 'run' else face) - (.13 if tag else .31)) * actor[0].scale.z - target.z
+        target.z += drop
+        origin.z += drop - .06  # the same angle, a touch lower: eye level or just under it
+        origin = target + (origin - target) * (.74 if tag else .63)
     if kind != 'insert':
         origin = origin + Vector((.018 * math.sin(t * math.tau * .7), .01 * math.sin(t * math.tau * .45),
                                   .013 * math.cos(t * math.tau * .55)))
@@ -2087,6 +2095,7 @@ def main(job):
     cam.data.sensor_fit = 'HORIZONTAL'
     cam['shot_index'] = job.get('index', 0) + job['seed'] % 4
     cam['rule_kind'] = (job.get('rule') or {}).get('kind', '')
+    cam['anime'] = int(job.get('index', 0) < len(plans))
     cam.data.dof.use_dof = True
     cam.data.dof.aperture_fstop = (4.0 if shot['camera'] == 'insert' else 1.8 if shot['camera'] in ('left', 'right', 'shoulder') else
                                    2.8 if shot['camera'] in ('low', 'two', 'follow') else 5.6)
@@ -2230,6 +2239,7 @@ def main(job):
         import events
         events.unblock(scene, cam, actors, frames)
         anime_motion.crisp(scene, cam, frames)
+        print('DECLUTTER', anime_motion.declutter(scene, cam, actors, frames))
     scene.frame_start = job.get('start', 1)
     scene.frame_end = job.get('end', frames)
     scene.render.filepath = str(Path(job['output']) / 'frame-')

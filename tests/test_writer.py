@@ -919,6 +919,11 @@ class WriterTest(unittest.TestCase):
         ev_times = [line.split(',')[1:3] for line in ass_text.splitlines() if line.startswith('Dialogue: 0,')]
         for (_, prev_end), (next_start, _) in zip(ev_times, ev_times[1:]):
             self.assertLessEqual(prev_end, next_start)
+        anime_ass = sound.captions(s_obj, [['In', .05, .13], ['this', .13, .26], ['town,', .21, .79]], 432, 768, anime=True)
+        lines = [line for line in anime_ass.splitlines() if line.startswith('Dialogue: 0,')]
+        self.assertEqual([line.rsplit('}', 1)[1] for line in lines], ['IN', 'THIS', 'TOWN'])  # one word, caps, no comma
+        self.assertIn('Style: Caption,Arial Black,', anime_ass)
+        self.assertNotIn('Arial Black', ass_text)  # Classic keeps its caption
         num_prod = writer.sanitize_production({
             'title': 'Count Fix', 'lead': "Leo's Friend", 'other': 'Leo',
             'rule': {'kind': 'label', 'left': {'text': '10YRS', 'color': 'red'},

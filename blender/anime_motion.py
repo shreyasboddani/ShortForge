@@ -291,6 +291,68 @@ def crisp(scene, cam, frames, jump=.35, turn=.3):
     return cuts
 
 
+def overlaps(a, b, pad=.03):  # tags closer than this read as one stacked clutter
+    return a[0] < b[2] + pad and b[0] < a[2] + pad and a[1] < b[3] + pad and b[1] < a[3] + pad
+
+
+def declutter(scene, cam, actors, frames):
+    """Head tags never stack on screen: where two visible tags overlap in a frame, the cast's tag beats a
+    crowd member's and the nearer beats the farther; the loser is hidden for that frame. Returns hidden counts."""
+    from bpy_extras.object_utils import world_to_camera_view
+    signs = [o for o in scene.objects if o.type == 'FONT' and any(
+        c.type == 'TRACK_TO' and c.target == cam for c in o.constraints)]
+    if len(signs) < 2:
+        return {}
+    cast = {a[0] for a in actors.values()}
+
+    def root(ob):
+        while ob.parent:
+            ob = ob.parent
+        return ob
+    rank = {s: root(s) not in cast for s in signs}
+    shown, hidden = {s: [] for s in signs}, {s: set() for s in signs}
+    for f in range(1, frames + 1):
+        scene.frame_set(f)
+        boxes = []
+        for s in signs:
+            shown[s].append(not s.hide_render)
+            if s.hide_render:
+                continue
+            pts = [world_to_camera_view(scene, cam, s.matrix_world @ Vector(c)) for c in s.bound_box]
+            if min(p.z for p in pts) <= 0:
+                continue
+            box2 = (min(p.x for p in pts), min(p.y for p in pts), max(p.x for p in pts), max(p.y for p in pts))
+            boxes.append(((rank[s], pts[0].z), s, box2))
+        kept = []
+        for _, s, b in sorted(boxes, key=lambda x: x[0]):
+            if any(overlaps(b, k) for k in kept):
+                hidden[s].add(f)
+            else:
+                kept.append(b)
+    for s in signs:
+        if hidden[s]:
+            for f in range(1, frames + 1):  # every frame keyed: replaces the tag's own pop-in keys
+                for ob in (s, *s.children):
+                    ob.hide_render = not shown[s][f - 1] or f in hidden[s]
+                    key(ob, f, 'hide_render')
+    scene.frame_set(1)
+    return {s.name: len(h) for s, h in hidden.items() if h}
+
+
+def rim_lights(cam, actors, rgb):
+    """The genre's two-tone edge light: the hero's colour on one side of each actor and a cool violet on the other,
+    both from behind, so heads and shoulders separate from a dark set without lighting the faces flat."""
+    tone = tuple(.35 + .65 * c for c in rgb)
+    for name, (rig, *_) in actors.items():
+        for side, color in ((-1, tone), (1, (.55, .35, 1))):
+            data = bpy.data.lights.new(f'Anime rim {name} {side}', 'AREA')
+            data.energy, data.color, data.size = 220 * rig.scale.z ** 2, color, .4
+            lamp = bpy.data.objects.new(data.name, data)
+            bpy.context.collection.objects.link(lamp)
+            lamp.location = rig.location + Vector((side * 1.0, 1.1, 1.9)) * rig.scale.z
+            lamp.rotation_euler = (rig.location + Vector((0, 0, 1.3)) * rig.scale.z - lamp.location).to_track_quat('-Z', 'Y').to_euler()
+
+
 def direct(scene, cam, actors, shot, job, frames, plan):
     """Apply one shot's direction: motion blur, the camera move, hits and effects."""
     finish(scene, job)
@@ -308,6 +370,7 @@ def direct(scene, cam, actors, shot, job, frames, plan):
         for c in curves(cam.data, 'lens'):
             reshape(c, lambda f, v: v * 1.4)
     move_camera(cam, plan.get('move') or 'static', frames, center)
+    rim_lights(cam, actors, rgb)
     if actor and not plan.get('events'):  # the speaker's face is sharp, not the wall behind them (f/1.8 close-ups)
         cam.data.dof.focus_object = actor[2]
     fx = plan.get('fx') or []

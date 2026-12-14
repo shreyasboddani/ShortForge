@@ -359,6 +359,7 @@ def arena_hall(night, rng, accent):
     riser = paint('black', .8)
     skins = [material('Fan skin', tone, 0, .7) for tone in ((.96, .80, .66), (.85, .64, .48), (.62, .44, .30), (.98, .86, .74))]
     shirts = (accent, 'white', 'navy', 'red', 'yellow', accent, 'gray')
+    eye = paint('navy', .3)
     fans = 0
     for tier in range(4):  # stands rise against the back wall behind the far court, one row per tier
         y, z = 2.62 + tier * .1, .55 + tier * .42
@@ -368,7 +369,13 @@ def arena_hall(night, rng, accent):
                 continue  # an empty seat now and then reads as a real crowd
             x = -3.0 + k * .43 + rng.uniform(-.06, .06)
             body = box('Fan', (x, y - .02, z + .17), (.24, .1, .32), paint(rng.choice(shirts), .8), .02)
-            ellipsoid('Fan head', (x, y - .02, z + .43), (.1, .1, .11), rng.choice(skins))
+            # a mini avatar, not a peg: a rounded block head, a hair slab with a back, two dark eyes toward the court
+            box('Fan head', (x, y - .02, z + .44), (.2, .18, .2), rng.choice(skins), .04)
+            hair = paint(rng.choice(('black', 'black', 'brown', 'brown', 'yellow', 'orange', 'white', accent)), .9)
+            box('Fan hair', (x, y - .02, z + .545), (.22, .2, .07), hair, .02)
+            box('Fan hair', (x, y + .055, z + .47), (.22, .06, .17), hair, .02)
+            for dx in (-.045, .045):
+                box('Fan eye', (x + dx, y - .112, z + .44), (.035, .01, .055), eye, 0)
             if rng.random() < .25:
                 rod('Cheering arm', (x + .1, y - .02, z + .3), (x + .16, y - .05, z + .58), .03, body.active_material)
             fans += 1

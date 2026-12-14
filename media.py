@@ -392,7 +392,7 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
             (part / 'captions.ass').write_text(captions(
                 shot, caption_words, width, height, episode.title if i == 0 and episode.version == 1 else None,
                 brand['name'].upper() if brand else chapter.get(episode.setting, 'SHORTFORGE ORIGINAL'),
-            ), encoding='utf-8')
+                anime=bool(episode.anime)), encoding='utf-8')
             with progress_lock:
                 done_count += 1
                 progress(f'Encoding · shot {i + 1}/{total_shots} ({done_count}/{total_shots})')

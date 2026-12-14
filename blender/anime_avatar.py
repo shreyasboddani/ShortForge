@@ -81,7 +81,7 @@ def smoothstep(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def cap(head, mat, locks, tooth, hairline, d=.05, point=1.3, flare=.05, sweep=0.0, ridge=.014):
+def cap(head, mat, locks, tooth, hairline, d=.05, point=1.3, flare=.02, sweep=0.0, ridge=.012):
     """The hair mass: one shell over the whole skull, split into locks with grooves between them, each lock
     ending in a point. No gaps on the crown or the back. tooth(front) and hairline(front) give each lock's
     length past the hairline and the hairline height; front is 0 at the nape and 1 over the face."""
@@ -98,7 +98,8 @@ def cap(head, mat, locks, tooth, hairline, d=.05, point=1.3, flare=.05, sweep=0.
             t = i / rows
             s = (base + tip) * t
             past = max(0, s - base) / max(1e-6, tooth(front))
-            r, z = profile(s, d + ridge * (1 - u * u) + flare * past * past)
+            part = smoothstep(.12, base, s)  # a smooth crown; the locks part only toward their ends
+            r, z = profile(s, d + .016 * (1 - part) + ridge * (1 - u * u) * (.3 + .7 * part) + flare * past * past)
             turn = a + sweep * front * front * past
             verts.append((r * math.sin(turn), -.013 + r * math.cos(turn), z))
     for j in range(cols):
@@ -129,21 +130,28 @@ def hairdo(head, mat, style):
     line = {'long': lambda f: lerp3(f, .02, .22, .44), 'bob': lambda f: lerp3(f, .05, .18, .44)}.get(
         style, lambda f: lerp3(f, .02, .20, .43))
     if style in ('spiky', 'wild'):
-        big = 1.3 if style == 'wild' else 1.0
-        cap(head, mat, 11, lambda f: lerp3(f, .16, .14, .15) * big, line, flare=.12 * big, point=1.1)
-        for k in range(9):  # shonen spikes rising up and back from the crown; the face stays clear
-            a = math.pi * (.35 + 1.3 * k / 8)
-            out = Vector((math.sin(a), math.cos(a), 0))
-            strand(head, mat, Vector((0, .02, .47)) + out * .14, out * .55 + Vector((0, .25, 1)),
-                   (math.cos(a), -math.sin(a), 0), (.30 + .06 * (k % 3)) * big, .13, .06,
-                   out * .9 + Vector((0, .5, -.2)))
+        big = 1.2 if style == 'wild' else 1.0
+        cap(head, mat, 11, lambda f: lerp3(f, .14, .12, .15) * big, line, point=1.1, flare=.03 * big)
+        spikes = [(-.09, .00, .45, (-.25, .45, 1), .30), (.09, .00, .45, (.25, .45, 1), .30),
+                  (0, .05, .47, (0, .55, 1), .34), (-.15, .14, .40, (-.45, .45, .85), .30),
+                  (.15, .14, .40, (.45, .45, .85), .30), (0, .20, .38, (0, .55, .85), .30),
+                  (-.22, .06, .36, (-.6, .6, .55), .22), (.22, .06, .36, (.6, .6, .55), .22)]
+        if style == 'wild':
+            spikes += [(-.14, .20, .32, (-.65, .45, .6), .25), (.14, .20, .32, (.65, .45, .6), .25)]
+        for x, y, z, way, length in spikes:  # rooted inside the hair mass so each spike grows out of it
+            way = Vector(way).normalized()
+            strand(head, mat, (x, y - .013, z), way, way.cross(Vector((0, 0, 1))) if abs(way.z) < .99 else (1, 0, 0),
+                   length * big, .12, .085, Vector((0, .35, -.25)) * .5)
         return
     if style == 'curls':
         cap(head, mat, 18, lambda f: .05, line, point=.5, ridge=.02)
-        for k in range(16):
-            a = k / 16 * math.tau
-            ellipsoid('Curl puff', (.31 * math.sin(a), .29 * math.cos(a) - .013, .31 - .11 * math.cos(a)),
-                      (.085, .085, .085), mat, head)
+        for ring, (s_, n) in enumerate(((.10, 4), (.26, 7), (.40, 9), (.54, 10))):
+            r, z = profile(s_, .045)
+            for k in range(n):
+                a = (k + .5 * ring) / n * math.tau
+                if ring and math.cos(a) > (.55 if ring < 3 else .2):
+                    continue  # the face stays clear
+                ellipsoid('Curl puff', (r * math.sin(a), -r * math.cos(a) - .013, z), (.11, .11, .10), mat, head)
         return
     if style == 'long':
         cap(head, mat, 15, lambda f: lerp3(f, .62, .28, .12), line, flare=.10, point=.9)
@@ -157,13 +165,13 @@ def hairdo(head, mat, style):
     if style == 'ponytail':
         ellipsoid('Ponytail tie', (0, .33, .40), (.06, .06, .06), shine, head)
         for x, dz in ((-.05, 0), (.05, 0), (0, .025), (-.02, -.02), (.02, -.02)):  # hangs down the back
-            strand(head, mat, (x, .35, .40 + dz), (x * 2, .5, -.7), (1, 0, 0), .58, .13, .07, (0, -.2, -.35))
+            strand(head, mat, (x, .35, .40 + dz), (x * 2, .5, -.7), (1, 0, 0), .58, .14, .09, (0, -.2, -.35))
     elif style == 'twin_tails':
         for side in (-1, 1):
             ellipsoid('Tail tie', (side * .30, .10, .40), (.055, .055, .055), shine, head)
-            for dy in (-.03, .03):
-                strand(head, mat, (side * .32, .10 + dy, .40), (side * .5, .1, -.3), (0, 1, 0), .66, .13, .06,
-                       (side * .1, 0, -1.0))
+            for dy, dx in ((-.03, 0), (.03, 0), (0, .02)):
+                strand(head, mat, (side * (.31 + dx), .10 + dy, .40), (side * .45, .12, -1), (0, 1, 0), .52, .15,
+                       .10, (side * .18, .05, .05))
     elif style == 'bun':
         ellipsoid('Hair bun', (0, .17, .58), (.14, .14, .13), mat, head)
         ellipsoid('Bun tie', (0, .13, .51), (.08, .05, .04), shine, head)
@@ -180,7 +188,8 @@ def fit_items(head):
         if name in ('Headband', 'Goggle strap'):  # a box band hides in round hair: a ring round the hair instead
             z = ob.location.z
             ob.hide_render = True
-            torus(name, (0, -.013, z), .338 if z < .42 else .315, .03, mat, head)
+            band = torus(name, (0, -.013, z), profile(reach(z + .03, .05), .05)[0] + .01, .024, mat, head)
+            band.scale.z, band.rotation_euler.x = 1.4, -.2  # a sports band: low on the brow, up behind the crown
         elif name == 'Headband tail':
             ob.location.y += .07
         elif name in ('Goggle rim', 'Goggle lens'):

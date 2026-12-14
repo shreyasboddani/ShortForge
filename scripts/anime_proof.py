@@ -126,7 +126,7 @@ def main():
         if args.still:
             continue
         (part / 'captions.ass').write_text(captions(shot, timeline['words'], args.width, args.height, None,
-                                                    'SHORTFORGE ORIGINAL'), encoding='utf-8')
+                                                    'SHORTFORGE ORIGINAL', anime=True), encoding='utf-8')
         cut = media.anime_cut(plans[i], int(frames), i == 0) if i < len(plans) else ''
         with wave.open(str(part / 'mix.wav'), 'rb') as src, wave.open(str(part / 'sfx.wav'), 'wb') as dst:
             dst.setparams(src.getparams())  # storyboard effects and the staged events' sounds, as the real cut mixes them
@@ -142,7 +142,20 @@ def main():
     if clips:
         (out / 'clips.txt').write_text(''.join(f"file '{c.as_posix()}'\n" for c in clips), encoding='utf-8')
         subprocess.run([ff, '-hide_banner', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'clips.txt',
-                        '-c', 'copy', 'proof.mp4'], cwd=out, check=True)
+                        '-c', 'copy', 'picture.mp4'], cwd=out, check=True)
+        with wave.open(str(out / 'dialogue.wav'), 'wb') as merged:  # the real cut's mix: dialogue + ducked music
+            for i, clip in enumerate(clips):
+                with wave.open(str(clip.parent / 'sfx.wav'), 'rb') as part:
+                    if i == 0:
+                        merged.setparams(part.getparams())
+                    merged.writeframes(part.readframes(part.getnframes()))
+        total = float(subprocess.run([media.tool('ffprobe'), '-v', 'error', '-show_entries', 'format=duration',
+                                      '-of', 'csv=p=0', 'picture.mp4'], cwd=out, check=True, capture_output=True,
+                                     text=True).stdout)
+        inputs, filters, meta['soundtrack'] = media.master_audio(REAL_HOME / 'music/background.mp3', total)
+        subprocess.run([ff, '-hide_banner', '-v', 'error', '-y', '-i', 'picture.mp4', '-i', 'dialogue.wav', *inputs,
+                        '-map', '0:v:0', *filters, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-ac', '2',
+                        '-movflags', '+faststart', 'proof.mp4'], cwd=out, check=True)
     (out / 'meta.json').write_text(json.dumps(meta, indent=1), encoding='utf-8')
     print(json.dumps({k: meta[k] for k in ('git', 'compile_seconds')} |
                      {'shots': {n: {k: v for k, v in s.items() if k != 'events'} for n, s in meta['shots'].items()}}))

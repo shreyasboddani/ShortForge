@@ -541,7 +541,7 @@ def ass_time(value):
     return f'{hours}:{minutes:02}:{seconds:02}.{centi:02}'
 
 
-def captions(shot, words, width, height, title=None, chapter=None):
+def captions(shot, words, width, height, title=None, chapter=None, anime=False):
     accent = {'narrator': '9DEDD8', 'left': 'FFD380', 'right': '9DEDD8', 'none': 'FFD380'}[shot.speaker]
     if shot.blocking:
         accent = 'FFD380' if shot.speaker in ('narrator', 'left', 'none') else 'A1DCEB'
@@ -577,6 +577,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         label = r'{\c&H' + color + r'&\fs' + str(round(heading_size * .7)) + '}'
         line = tag + label + prefix + r'\N{\rChapter}' + title
         events.append(f'Dialogue: 1,0:00:00.00,0:00:02.70,Chapter,,0,0,0,,{line}')
+    if anime:  # the genre's caption: one heavy uppercase word at a time, yellow with a dark outline, mid-frame
+        y = round(height * (.70 if detail else .58))
+        big = max(6, round(width * .016))
+        header = header.replace(
+            'Style: Caption,Arial,' + str(text_size) + ',&H00F5F3EE,&H00FFFFFF,&H00171413,&H66171413,-1,0,0,0,100,100,0,0,1,'
+            + f'{stroke},{stroke // 2}',
+            'Style: Caption,Arial Black,' + str(round(width * .085)) + ',&H0038E4FF,&H00FFFFFF,&H00401430,&H90200A18,'
+            + f'-1,0,0,0,100,100,1,0,1,{big},{max(2, big // 3)}')
+        for i, (word, start, end) in enumerate(words):
+            until = words[i + 1][1] - .002 if i + 1 < len(words) else end + .12
+            text = escape_ass(word.strip('.,!?;:"“”…()').upper())
+            if not text or until - start < .018:
+                continue
+            pop = r'{\pos(' + f'{start_x},{y}' + r')\fscx128\fscy128\t(0,80,\fscx100\fscy100)}'
+            events.append(f'Dialogue: 0,{ass_time(start)},{ass_time(until)},Caption,,0,0,0,,{pop}{text}')
+        return header + '\n'.join(events) + '\n'
     groups = list(caption_groups(words))
     for g_idx, group in enumerate(groups):
         next_start = groups[g_idx + 1][0][1] if g_idx + 1 < len(groups) else None
