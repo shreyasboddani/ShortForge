@@ -308,6 +308,8 @@ def direct(scene, cam, actors, shot, job, frames, plan):
         for c in curves(cam.data, 'lens'):
             reshape(c, lambda f, v: v * 1.4)
     move_camera(cam, plan.get('move') or 'static', frames, center)
+    if actor and not plan.get('events'):  # the speaker's face is sharp, not the wall behind them (f/1.8 close-ups)
+        cam.data.dof.focus_object = actor[2]
     fx = plan.get('fx') or []
     if 'shake' in fx or 'impact_frame' in fx:
         shake(cam, cue, 12, .10, 2.5)

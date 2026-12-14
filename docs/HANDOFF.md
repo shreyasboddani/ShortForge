@@ -1,5 +1,22 @@
 # ShortForge handoff
 
+## 2026-12-14 Anime render revision (Blender mission, part 2)
+
+A deeper pass on the frames of the full proof, measured against the Codex cinematography and physical-events notes. Every fix is in the engine, is anime only, and applies to every future anime render:
+- **Smeared frames (shots 7, 16, 17, 18).** An in-shot angle change had motion blur spanning both camera positions. `anime_motion.crisp` turns any frame-to-frame camera jump (over 0.35 m or 0.3 rad) into a hard cut, and the shutter now opens on the frame (`motion_blur_position = 'START'`).
+- **Ball.**
+  - Look: a faint glow, plus four fading afterimages while it moves faster than about 2 m/s (`events.trail`).
+  - Contact: the serve is struck at arm's reach, clear of the hair.
+  - Camera checks: `project(size=)` rejects a ball under 3% of the frame wide at landing (2.5% at contact) and points under 1.5 m from the lens. The `clear` rule rejects any view the flight passes within 1.6 m of. A strike tries three-quarter and profile orbits first, and the search pushes in before it backs off. When nothing passes, the fallback keeps contact and landing (they count double) ahead of overall share.
+  - See-through: speed lines and trails are not occluders.
+- **Foreground crowd.** `events.unblock` leaves out, for the whole shot, any crowd member nearer the lens than the cast and inside the frame.
+- **Court furniture.** In a gym or arena, a non-court piece on a mid, front or centre spot moves to the side wall. If it is wider than it is deep, it is turned lengthwise (`kit.line_wall`).
+- **Arena.** `anime_sets.arena_hall` (arena, stadium, dome, tournament, nationals) is a dark hall with four tiers of seated fans behind the far court, dark courtside boards with a glowing stripe, a hanging scoreboard and spot lamps. Loose bleacher blocks are skipped there.
+- **Focus.** A shot without an event focuses on the speaker's head (`dof.focus_object`), not on the aim point beyond them. f/1.8 close-ups (shots 3 and 10) were soft on the face.
+- **Effects.** Aura sparks rim the back of the body instead of crossing the face. Speed lines are focus lines from the real frame edge (`view_frame`); a driver tracks the lens and keeps the centre clear.
+- **Checks.** 248 tests pass and Classic digests are identical (6/6). Full 1080×1920 re-proof of *Nine Steps Behind the Line*: 35/35 shots exit 0, 126.4 s, no smeared or blob frames on the per-shot sheet. Shots 3 and 10 were re-rendered after the focus fix.
+- **Open:** shot 28's dig still frames the server from behind (the flight reads, contact is hidden by hair), and other items from part 1 below.
+
 ## 2026-12-14 Anime world events (Blender mission, part 1)
 
 Lines that make the world do something now show it, in every future anime compile. The fix is not by title or shot. A typed event track sits beside the actor's verb:
@@ -18,8 +35,6 @@ Lines that make the world do something now show it, in every future anime compil
 - **Coverage.** Recompiling the 10 anime sources plans 8 Haikyuu ball shots, 4 Apothecary chain shots and 1 Food Wars portions shot; the other 7 plan none. Classic scene digests are identical (6/6); 248 tests pass. No writer schema change.
 - **Full proof (d56edbc).** *Nine Steps Behind the Line* is a new original Haikyuu-world story that was never imported or queued. It passes full anime-1 validation. Rendered at 1080×1920, balanced (40 samples with the finish), 35 shots: 126.4 s h264 + aac in about 65 min of render time. It planned 8 ball events, with event in-frame shares between 0.59 (shot 28) and 1.0.
 - **Open:**
-  - In wide arena shots the ball reads small. Shot 28 frames 59% of its event points, and a spectator's head crowds the ace in shot 31.
-  - The arena and school gym look alike.
   - Shot 20's third-player block is staged on the shot actor.
   - The fold hand is a box hand.
   - The proof harness clips are under verify-cut's minimum length, so they were checked with ffprobe and frames.
