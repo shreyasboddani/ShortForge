@@ -604,7 +604,18 @@
           "action": "draw",
           "camera": "low",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "crash_zoom",
+          "fx": [
+            "speed_lines",
+            "sparkles"
+          ],
+          "sfx": [
+            "boom",
+            "whoosh"
+          ],
+          "transition": "flash",
+          "intensity": 5
         },
         {
           "line": "She's already wearing a squad robe, and I'm next in line.",
@@ -612,7 +623,12 @@
           "action": "look",
           "camera": "shoulder",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "static",
+          "fx": [],
+          "sfx": [],
+          "transition": "cut",
+          "intensity": 2
         },
         {
           "line": "A kid floats his laundry home with wind magic.",
@@ -620,7 +636,16 @@
           "action": "power",
           "camera": "two",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "orbit",
+          "fx": [
+            "sparkles"
+          ],
+          "sfx": [
+            "shimmer"
+          ],
+          "transition": "cut",
+          "intensity": 3
         },
         {
           "line": "Instead, one little green puff goes straight through her shoe.",
@@ -628,7 +653,17 @@
           "action": "cast",
           "camera": "low",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "push_in",
+          "fx": [
+            "burst"
+          ],
+          "sfx": [
+            "charge",
+            "whoosh"
+          ],
+          "transition": "smash",
+          "intensity": 4
         },
         {
           "line": "Kit laughs too, and somehow that's the part that sticks.",
@@ -636,7 +671,14 @@
           "action": "recoil",
           "camera": "left",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "static",
+          "fx": [],
+          "sfx": [
+            "heartbeat"
+          ],
+          "transition": "cut",
+          "intensity": 2
         },
         {
           "line": "A wet flag hangs right above the fountain.",
@@ -644,7 +686,16 @@
           "action": "look",
           "camera": "wide",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "crane_up",
+          "fx": [
+            "petals"
+          ],
+          "sfx": [
+            "crowd"
+          ],
+          "transition": "whip",
+          "intensity": 2
         },
         {
           "line": "I try again, and my puff slips through the cloth.",
@@ -652,7 +703,16 @@
           "action": "cast",
           "camera": "insert",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "push_in",
+          "fx": [
+            "burst"
+          ],
+          "sfx": [
+            "whoosh"
+          ],
+          "transition": "cut",
+          "intensity": 3
         },
         {
           "line": "Kit comes running down the steps with my entrance exam number.",
@@ -660,7 +720,16 @@
           "action": "shake",
           "camera": "two",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "tracking",
+          "fx": [
+            "speed_lines"
+          ],
+          "sfx": [
+            "footsteps"
+          ],
+          "transition": "cut",
+          "intensity": 3
         },
         {
           "line": "Then every fountain in the square starts running backward.",
@@ -668,7 +737,18 @@
           "action": "recoil",
           "camera": "overhead",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "dutch",
+          "fx": [
+            "shake",
+            "debris"
+          ],
+          "sfx": [
+            "thunder",
+            "riser"
+          ],
+          "transition": "smash",
+          "intensity": 4
         },
         {
           "line": "A noble's cleaning spell is sucking everything into a spinning bubble.",
@@ -676,7 +756,18 @@
           "action": "look",
           "camera": "wide",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "crane_up",
+          "fx": [
+            "shockwave",
+            "debris"
+          ],
+          "sfx": [
+            "boom",
+            "whoosh"
+          ],
+          "transition": "whip",
+          "intensity": 4
         },
         {
           "line": "Flame magic hits the bubble and turns the water to steam.",
@@ -684,7 +775,18 @@
           "action": "cast",
           "camera": "low",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "crash_zoom",
+          "fx": [
+            "burst",
+            "embers"
+          ],
+          "sfx": [
+            "impact",
+            "boom"
+          ],
+          "transition": "smash",
+          "intensity": 5
         },
         {
           "line": "Water magic pours in and makes the bubble even bigger.",
@@ -692,7 +794,18 @@
           "action": "power",
           "camera": "two",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "handheld",
+          "fx": [
+            "shockwave",
+            "shake"
+          ],
+          "sfx": [
+            "charge",
+            "impact"
+          ],
+          "transition": "cut",
+          "intensity": 5
         },
         {
           "line": "Kit grabs my collar and pulls me inside the squad hideout.",
@@ -700,7 +813,17 @@
           "action": "recoil",
           "camera": "shoulder",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "whip_pan",
+          "fx": [
+            "impact_frame"
+          ],
+          "sfx": [
+            "impact",
+            "whoosh"
+          ],
+          "transition": "whip",
+          "intensity": 4
         },
         {
           "line": "Kit holds out her hand for my book so I can climb.",
@@ -708,7 +831,14 @@
           "action": "reach",
           "camera": "two",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "static",
+          "fx": [],
+          "sfx": [
+            "heartbeat"
+          ],
+          "transition": "cut",
+          "intensity": 2
         },
         {
           "line": "I see his wet coat and remember that dry stone.",
@@ -716,7 +846,16 @@
           "action": "ponder",
           "camera": "left",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "push_in",
+          "fx": [
+            "aura_flare"
+          ],
+          "sfx": [
+            "riser"
+          ],
+          "transition": "cut",
+          "intensity": 4
         },
         {
           "line": "I open my grimoire. I aim. He takes a breath.",
@@ -724,7 +863,18 @@
           "action": "cast",
           "camera": "low",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "crash_zoom",
+          "fx": [
+            "aura_flare",
+            "speed_lines"
+          ],
+          "sfx": [
+            "charge",
+            "riser"
+          ],
+          "transition": "smash",
+          "intensity": 5
         },
         {
           "line": "I send my last puff through the stitching in his sleeve.",
@@ -732,7 +882,18 @@
           "action": "cast",
           "camera": "insert",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "push_in",
+          "fx": [
+            "burst",
+            "shockwave"
+          ],
+          "sfx": [
+            "whoosh",
+            "impact"
+          ],
+          "transition": "cut",
+          "intensity": 5
         },
         {
           "line": "Kit pulls him inside as the empty coat spins away.",
@@ -740,7 +901,16 @@
           "action": "celebrate",
           "camera": "two",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "pull_out",
+          "fx": [
+            "sparkles"
+          ],
+          "sfx": [
+            "swell"
+          ],
+          "transition": "cut",
+          "intensity": 4
         },
         {
           "line": "Back at the fountain, Kit sits down beside me.",
@@ -748,7 +918,14 @@
           "action": "sit",
           "camera": "wide",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "static",
+          "fx": [
+            "petals"
+          ],
+          "sfx": [],
+          "transition": "fade_white",
+          "intensity": 2
         },
         {
           "line": "I sign the front instead and pin it to my shirt.",
@@ -756,7 +933,16 @@
           "action": "press",
           "camera": "insert",
           "actor": "left",
-          "cast": "both"
+          "cast": "both",
+          "move": "push_in",
+          "fx": [
+            "sparkles"
+          ],
+          "sfx": [
+            "sting"
+          ],
+          "transition": "cut",
+          "intensity": 3
         }
       ],
       "script": "In this kingdom, a grimoire chooses you at fifteen. My name is Nel, and mine keeps drying people's socks. That's the first spell on my very first page. I'm standing in the grimoire tower with my big sister Kit. She's already wearing a squad robe, and I'm next in line. Through the window, a baker uses flame magic to toast buns. A farmer uses water magic to fill six troughs at once. A kid floats his laundry home with wind magic. That's my magic attribute too, so I open my book. I want to lift Kit clean off the ground. Instead, one little green puff goes straight through her shoe. She doesn't move an inch, but her damp sock dries. Half the tower starts calling me the laundry boy. Kit laughs too, and somehow that's the part that sticks. I shut my book and head down to the village square. A wet flag hangs right above the fountain. I try again, and my puff slips through the cloth. Only this time, the stone behind the flag turns dry too. Kit comes running down the steps with my entrance exam number. I tell her to give it to somebody else. Then every fountain in the square starts running backward. We follow the water uphill to the capital plaza. A noble's cleaning spell is sucking everything into a spinning bubble. Even the guards slide across the stones toward it. Flame magic hits the bubble and turns the water to steam. Now nobody can see where the edge is. Water magic pours in and makes the bubble even bigger. Kit grabs my collar and pulls me inside the squad hideout. There's a little boy pressed against the outside of our window. His coat's caught in the spin, and he can't breathe. Kit holds out her hand for my book so I can climb. I tuck it under my arm instead and squeeze outside. I've got enough mana left for maybe three little puffs. I see his wet coat and remember that dry stone. My wind doesn't dry things. It pushes air through tiny gaps. I can't lift him, but I can get air through his coat. I open my grimoire. I aim. He takes a breath. Kit reaches out. He grabs on. I send my last puff through the stitching in his sleeve. The cloth balloons just enough for his arm to slip free. Kit pulls him inside as the empty coat spins away. The noble finally stops his spell and the plaza goes quiet. Back at the fountain, Kit sits down beside me. “Can I get the laundry boy's autograph?” She turns over my exam number and hands me a pencil. I sign the front instead and pin it to my shirt.",

@@ -18,7 +18,7 @@ class Contract(unittest.TestCase):
                 self.assertIn(key+':',a.ANIME_SETUP_PROMPT)
         for key,vals in a.C.CLOUD_ALLOWED.items():
             self.assertEqual(set(a.ENUMS[key]),vals|({'cast','power'} if key=='action' else set()))
-        self.assertLessEqual(a.U.estimate(a.ANIME_SETUP_PROMPT),6000)
+        self.assertLessEqual(a.U.estimate(a.ANIME_SETUP_PROMPT),7000)  # owner: ask the writer for full storyboards
         self.assertLessEqual(a.U.estimate(a.build_anime_batch_prompt(self.p,{},[])),3500)
         self.assertIn(a.U.universe_packet(self.p),writer.anime_packet('BC'))
         with self.assertRaisesRegex(ValueError,'Anime Studio'):

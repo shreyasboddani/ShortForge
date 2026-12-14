@@ -9,6 +9,7 @@ import warnings
 
 from pydantic import Field, ConfigDict, ValidationError
 import anime_universe as U
+import anime_direction as D
 from anime_universe import Strict, Color
 import cloud_story as C
 from cloud_story import CloudStory
@@ -62,8 +63,18 @@ class AnimeBlock(Strict):
     axes: dict[str, str]                                  # power_category, story_shape, threat, setting_anchor,
                                                           # other_person_role, ending_image
     not_canon: str                                        # one sentence: why this is not a canon plot
+    hero_look: U.HeroModel | None = None                  # optional per-story lead look; default: the universe's
+    other_look: U.HeroModel | None = None                 # optional look for the other speaker (hair, eyes, item)
+
+class AnimeBeat(C.CloudBeat):                             # a storyboard beat: Classic cues plus anime direction
+    move: Literal[('',)+D.MOVES] = ''
+    fx: list[Literal[D.FX]] = Field(default_factory=list, max_length=3)
+    sfx: list[Literal[D.SFX]] = Field(default_factory=list, max_length=3)
+    transition: Literal[('',)+D.TRANSITIONS] = ''
+    intensity: int = Field(0, ge=0, le=5)
 
 class AnimeStory(CloudStory):                             # inherits every Classic field and its validation
+    beats: list[AnimeBeat] = Field(default_factory=list)
     anime: AnimeBlock
 
 class AnimePackage(Strict):
@@ -122,12 +133,16 @@ def inherit(s,p):
 
 def snapshot(s,p):
     b=s.anime
+    look,other=b.hero_look,b.other_look
     dress=next((x for x in p.character_design.wardrobe if x.id==b.hero.wardrobe),None)
     return dict(target_outfit=dress.target_outfit if dress else '',universe_id=p.id,profile_version=p.version,profile_sha=U.profile_sha(p),
                 story_shape=b.story_shape,axes=b.axes,wardrobe=b.hero.wardrobe,
                 colors=[c.color for c in p.power_system.categories],
                 cast_style=p.render_map.cast_style,power_style=p.render_map.power_style,
-                hero_model=p.render_map.hero_model.model_dump() if p.render_map.hero_model else {},
+                hero_model=(look or p.render_map.hero_model).model_dump() if look or p.render_map.hero_model else {},
+                other_model=other.model_dump() if other else {},
+                direction={x.line: x.model_dump(include=set(D.KEYS)) for x in getattr(s, 'beats', ()) if isinstance(x, AnimeBeat)},
+                reveal_line=b.hero.power.reveal_line,hero_color=b.hero.power.color,
                 architecture=p.render_map.architecture or '',accent=p.render_map.crowd_color,
                 # the other speaker wears the world's first faction uniform, as in the show
                 other_outfit=next((w.target_outfit for w in p.character_design.wardrobe if w.target_outfit),''))
@@ -335,6 +350,14 @@ Show two named normal categories beaten before the reveal. Quote clue_line by 40
 Provide 4–8 motivated places, each with a landmark, all extra prop geometry and hero_geometry.
 Only Me left and other_person right speak. Use ordinary nouns for bystanders. Two for exchanges,
 shoulder for dialogue, insert for evidence, follow for travel. Use cast and power for visible effects.
+Storyboard every beat like an anime episode: move, fx (0-3), sfx (0-3), transition, intensity 1-5.
+Beat 1 is the hook: intensity 5, crash_zoom, speed_lines or burst, flash, and something hits the screen in the first
+second while the rule is spoken. Escalate intensity to the climax. Give the reveal_line beat push_in, aura_flare
+and sting. Whip on every place change, smash into a shock. impact_frame and shake only on real hits. Quiet beats:
+static or handheld, intensity 1-2, heartbeat or silence-like sparse sfx. Never use one move three beats in a row.
+Set a place's weather with petals, embers, rain, snow or sparkles on its beats.
+Optional hero_look and other_look give this story's lead and other speaker a fitting world look (hair, hair
+colour, eyes, coat, trim, accessory); never copy a canon character's hair, colour and item combination.
 """+VARIETY+'\nAllowed values '+compact(ENUMS)+'\n'+schema_guide()
 
 ANIME_SETUP_PROMPT = """Head writer and anime-universe director for Plot Misprint vertical 9:16 stylised 3D shorts.

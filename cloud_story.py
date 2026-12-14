@@ -1364,12 +1364,14 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
         'sets': [s.model_dump() for s in production.sets], 'creature': creature,
     }
     if mode == 'anime_drama' and anime:
-        ep_dict['anime'] = anime
+        import anime_direction
         for shot,(hint,first) in zip(shots,aligned):
             if first and hint and hint.action in ('cast','power'):
                 shot['action'] = hint.action
                 shot['actor'] = hint.actor or 'left'
                 shot['blocking']['cast'] = hint.cast or 'both'
+        ep_dict['anime'] = {**anime, 'shot_direction': anime_direction.plan(
+            shots, aligned, anime.get('direction') or {}, anime.get('reveal_line', ''))}
     episode = Episode.model_validate(ep_dict)
     digest = blake2s(f'{episode.title}\n{episode.logline}'.encode(), digest_size=4).digest()
     episode = episode.model_copy(update={'seed': int.from_bytes(digest, 'big') & 0x7fffffff})

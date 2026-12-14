@@ -1,0 +1,229 @@
+"""Anime only: play a shot's storyboard direction in Blender. Camera moves and hits reshape the existing camera
+keys, so blocking and framing logic stay as they are; effects are extra objects. Classic never imports this."""
+import math
+import random
+
+import bpy
+from mathutils import Vector
+
+from scene import box, cone, ellipsoid, key, material, torus
+
+COLORS = {'red': (1, .05, .04), 'blue': (.08, .35, 1), 'green': (.10, 1, .30), 'gold': (1, .58, .08),
+          'yellow': (1, .88, .06), 'orange': (1, .34, .03), 'pink': (1, .24, .65), 'cyan': (.06, .88, 1),
+          'white': (.92, .95, 1), 'violet': (.62, .18, 1), 'black': (.25, .05, .35)}
+
+
+def curves(idblock, path, index=None):
+    ad = idblock.animation_data
+    if not ad or not ad.action:
+        return []
+    found = list(getattr(ad.action, 'fcurves', ()) or ())
+    for layer in getattr(ad.action, 'layers', ()) or ():
+        for strip in getattr(layer, 'strips', ()) or ():
+            for bag in getattr(strip, 'channelbags', ()) or ():
+                found.extend(bag.fcurves)
+    return [c for c in found if c.data_path == path and (index is None or c.array_index == index)]
+
+
+def smooth(t):
+    return t * t * (3 - 2 * t)
+
+
+def reshape(curve, change):
+    for kp in curve.keyframe_points:
+        kp.co.y = change(kp.co.x, kp.co.y)
+    curve.update()
+
+
+def move_camera(cam, move, frames, target):
+    span = max(1, frames - 1)
+    lens = {'crash_zoom': lambda f: .42 + .58 * (1 - (1 - min(1, (f - 1) / 9)) ** 3),
+            'push_in': lambda f: 1 + .24 * smooth((f - 1) / span),
+            'pull_out': lambda f: 1.24 - .24 * smooth((f - 1) / span)}.get(move)
+    if lens:
+        for c in curves(cam.data, 'lens'):
+            reshape(c, lambda f, v: v * lens(f))
+    if move == 'dutch':  # roll about the view axis (camera looks along +y)
+        for c in curves(cam, 'rotation_euler', 1):
+            reshape(c, lambda f, v: v + .17)
+    elif move == 'whip_pan':  # the last frames whip sideways; motion blur smears them into the next shot
+        for c in curves(cam, 'rotation_euler', 2):
+            reshape(c, lambda f, v: v + 1.15 * max(0, (f - frames + 7) / 7) ** 2)
+    elif move == 'crane_up':
+        for c in curves(cam, 'location', 2):
+            reshape(c, lambda f, v: v + .45 * smooth((f - 1) / span))
+        for c in curves(cam, 'rotation_euler', 0):
+            reshape(c, lambda f, v: v - .14 * smooth((f - 1) / span))
+    elif move in ('orbit', 'tracking'):
+        orbit(cam, target, .42 if move == 'orbit' else 0, .55 if move == 'tracking' else 0, span)
+    if move == 'handheld':
+        shake(cam, 1, frames, .022, 16)
+
+
+def orbit(cam, target, angle, slide, span):
+    """Swing the camera round the actor (orbit) or slide it sideways (tracking), turning with it."""
+    xs, ys, yaw = curves(cam, 'location', 0), curves(cam, 'location', 1), curves(cam, 'rotation_euler', 2)
+    if not (xs and ys):
+        return
+    for kx, ky in zip(xs[0].keyframe_points, ys[0].keyframe_points):
+        t = smooth((kx.co.x - 1) / span) - .5
+        a, dx, dy = angle * t, kx.co.y - target.x, ky.co.y - target.y
+        kx.co.y = target.x + dx * math.cos(a) - dy * math.sin(a) + slide * t
+        ky.co.y = target.y + dx * math.sin(a) + dy * math.cos(a)
+    for c in yaw:
+        reshape(c, lambda f, v: v + angle * (smooth((f - 1) / span) - .5))
+    xs[0].update(), ys[0].update()
+
+
+def shake(cam, start, length, strength, scale):
+    for index in (0, 2):
+        for c in curves(cam, 'rotation_euler', index):
+            noise = c.modifiers.new('NOISE')
+            noise.strength, noise.scale, noise.phase = strength, scale, random.uniform(0, 50)
+            noise.use_restricted_range = True
+            noise.frame_start, noise.frame_end = start, start + length
+            noise.blend_out = length * .6
+
+
+def glow(name, rgb, strength):
+    return material(name, rgb, roughness=.3, glow=strength)
+
+
+def pop(ob, start, end, size, grow=1.0):
+    """Hidden until start, grow from size to size*grow by end, then gone. Relative to the object's own scale."""
+    base = ob.scale.copy()
+    for f, k in ((max(1, start - 1), .001), (start, size), (end, size * grow), (end + 1, .001)):
+        ob.scale = base * k
+        key(ob, f, 'scale')
+
+
+def shockwave(center, rgb, start):
+    for delay, height in ((0, .12), (4, .5)):
+        ring = torus('Shockwave', (center.x, center.y, center.z + height), 1, .03, glow('Shock glow', rgb, 14))
+        pop(ring, start + delay, start + delay + 12, .15, 22)
+
+
+def burst(center, rgb, start, rng, count=26, colour=None):
+    mat = colour or glow('Burst glow', rgb, 10)
+    for i in range(count):
+        a, up = rng.uniform(0, math.tau), rng.uniform(-.2, .9)
+        way = Vector((math.cos(a), math.sin(a) * .6 - .3, up)).normalized()
+        shard = cone('Burst shard', center, .05, .42, mat, vertices=6)
+        shard.rotation_euler = way.to_track_quat('Z', 'Y').to_euler()
+        end = start + rng.randint(10, 16)
+        shard.location = center
+        key(shard, start, 'location')
+        shard.location = center + way * rng.uniform(1.1, 1.9)
+        key(shard, end, 'location')
+        pop(shard, start, end, 1, .2)
+
+
+def debris(center, start, rng):
+    stone = material('Debris stone', (.30, .27, .24), roughness=.9)
+    for i in range(12):
+        chunk = box('Debris', center, (.09, .08, .07), stone, .01)
+        vx, vy, vz = rng.uniform(-1.6, 1.6), rng.uniform(-1.2, .4), rng.uniform(2.2, 3.6)
+        for step in range(0, 25, 3):
+            t = step / 30
+            chunk.location = (center.x + vx * t, center.y + vy * t, max(.04, center.z + vz * t - 4.9 * t * t))
+            chunk.rotation_euler = (step * .4, step * .3, 0)
+            key(chunk, start + step, 'location', 'rotation_euler')
+        pop(chunk, start, start + 24, 1)
+
+
+def aura(actor, rgb, start, frames):
+    light = bpy.data.lights.new('Aura flare', 'POINT')
+    light.color, light.shadow_soft_size = rgb, .6
+    lamp = bpy.data.objects.new('Aura flare', light)
+    bpy.context.collection.objects.link(lamp)
+    lamp.parent, lamp.location = actor, (0, -.5, 1.0)
+    for f, energy in ((1, 0), (start, 0), (start + 4, 1400), (start + 16, 500), (frames, 380)):
+        light.energy = energy
+        light.keyframe_insert('energy', frame=f)
+    rng = random.Random(start)
+    mat = glow('Aura spark', rgb, 12)
+    for i in range(16):
+        a, r = rng.uniform(0, math.tau), rng.uniform(.35, .6)
+        spark = ellipsoid('Aura spark', (0, 0, 0), (.025, .025, .06), mat, actor)
+        begin = start + rng.randint(0, 20)
+        for step in range(0, 31, 6):
+            spark.location = (r * math.cos(a + step * .08), r * math.sin(a + step * .08) * .6, .2 + step * .055)
+            key(spark, begin + step, 'location')
+        pop(spark, begin, begin + 30, 1, .3)
+
+
+WEATHER = {  # colour, glow, size, fall speed per frame, sway
+    'petals': ((1, .55, .72), 0, (.035, .012, .028), -.012, .02),
+    'embers': ((1, .38, .06), 9, (.016, .016, .016), .016, .012),
+    'sparkles': ((1, .86, .45), 12, (.014, .014, .014), .004, .006),
+    'snow': ((.95, .97, 1), .4, (.022, .022, .022), -.014, .01),
+    'rain': ((.70, .80, 1), .6, (.006, .006, .12), -.12, 0),
+}
+
+
+def weather(kind, target, frames, rng):
+    rgb, strength, size, fall, sway = WEATHER[kind]
+    mat = glow(f'{kind} fleck', rgb, strength) if strength else material(f'{kind} fleck', rgb, roughness=.5)
+    for i in range(70 if kind != 'rain' else 110):
+        fleck = ellipsoid(kind.title(), (0, 0, 0), size, mat)
+        x, y, z = target.x + rng.uniform(-2.4, 2.4), target.y + rng.uniform(-2.2, 2.2), rng.uniform(0, 3.2)
+        phase = rng.uniform(0, math.tau)
+        for f in range(1, frames + 1, 6):
+            h = (z + fall * f) % 3.2
+            fleck.location = (x + sway * 6 * math.sin(f * .07 + phase), y, h)
+            fleck.rotation_euler = (f * .05, f * .03, 0)
+            key(fleck, f, 'location', 'rotation_euler')
+            if kind == 'sparkles':
+                fleck.scale = Vector(size) * (1 + math.sin(f * .4 + phase))
+                key(fleck, f, 'scale')
+
+
+def speed_lines(cam, start, end, rng):
+    """Radial streaks fixed to the lens, flickering like hand-drawn anime speed lines."""
+    mat = glow('Speed line', (1, 1, 1), 6)
+    for i in range(40):
+        a = i / 40 * math.tau + rng.uniform(-.05, .05)
+        way = Vector((math.cos(a) * .42, math.sin(a) * .75, 0))
+        line = cone('Speed line', (0, 0, 0), .007, .42, mat, cam, 4)  # tapered like an ink stroke
+        line.location = way * rng.uniform(1.0, 1.25) + Vector((0, 0, -1))
+        line.rotation_euler = (-way).to_track_quat('Z', 'Y').to_euler()  # tip points at the centre
+        for f in range(start, end + 1, 2):
+            line.scale = (1, 1, 1) if rng.random() < .7 else (.001,) * 3
+            key(line, f, 'scale')
+        line.scale = (.001,) * 3
+        key(line, end + 2, 'scale')
+        if start > 1:
+            key(line, start - 1, 'scale')
+        for c in curves(line, 'scale'):
+            for kp in c.keyframe_points:
+                kp.interpolation = 'CONSTANT'
+
+
+def direct(scene, cam, actors, shot, job, frames, plan):
+    """Apply one shot's direction: motion blur, the camera move, hits and effects."""
+    scene.render.use_motion_blur = True
+    scene.render.motion_blur_shutter = .5
+    rng = random.Random(job['seed'] * 31 + job.get('index', 0))
+    first = job.get('index', 0) == 0
+    cue = 6 if first else max(2, round(frames * .38))
+    actor = actors.get(shot['actor']) or next(iter(actors.values()), None)
+    center = (actor[0].location + Vector((0, -.25, 1.0))) if actor else Vector((0, 0, 1.0))
+    color = (job.get('anime') or {}).get('hero_color') or 'white'
+    rgb = COLORS.get(color, COLORS['white'])
+    move_camera(cam, plan.get('move') or 'static', frames, center)
+    fx = plan.get('fx') or []
+    if 'shake' in fx or 'impact_frame' in fx:
+        shake(cam, cue, 12, .10, 2.5)
+    if 'shockwave' in fx:
+        shockwave(center - Vector((0, 0, .9)), rgb, cue)
+    if 'burst' in fx:
+        burst(center, rgb, cue, rng)
+    if 'debris' in fx:
+        debris(center - Vector((0, 0, .9)), cue, rng)
+    if 'aura_flare' in fx and actor:
+        aura(actor[0], rgb, cue, frames)
+    if 'speed_lines' in fx:
+        speed_lines(cam, 1, min(frames, 26) if first else frames, rng)
+    for kind in WEATHER:
+        if kind in fx:
+            weather(kind, center, frames, rng)

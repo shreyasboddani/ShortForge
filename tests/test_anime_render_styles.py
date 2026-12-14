@@ -38,8 +38,9 @@ class AnimeRenderStyles(unittest.TestCase):
         p = u.load_profile('black_clover')
         dress = next(x for x in p.character_design.wardrobe if x.target_outfit)
 
-        class Hero: wardrobe = dress.id
-        class Brief: hero, story_shape, axes = Hero, 'underdog_reveal', {}
+        class Power: reveal_line, color = '', 'green'
+        class Hero: wardrobe, power = dress.id, Power
+        class Brief: hero, story_shape, axes, hero_look, other_look = Hero, 'underdog_reveal', {}, None, None
         class Story: anime = Brief
         snap = ac.snapshot(Story, p)
         self.assertEqual(snap['target_outfit'], dress.target_outfit)

@@ -2028,6 +2028,10 @@ def main(job):
     actors = {side: rig(side, m, job['seed'] + (97 * extra_id if side == stranger else 0),
                         setting, cast_look.get(side))
               for side in ('left', 'right') if b['cast'] in (side, 'both')}
+    if anime:  # anime only: R15-style avatars with layered hair, same pivots and animation
+        import anime_avatar
+        for side, actor in actors.items():
+            anime_avatar.avatarize(actor, cast_look.get(side))
     sketch = actors.get(shot['actor']) if b.get('gesture') == 'sketch' else None
     if sketch:
         board = pivot('Sketch slate', (0, -.26, .36), sketch[1])
@@ -2176,6 +2180,10 @@ def main(job):
                     kp.interpolation = 'BEZIER'
                     kp.handle_left_type = 'AUTO_CLAMPED'
                     kp.handle_right_type = 'AUTO_CLAMPED'
+    plans = anime.get('shot_direction') or []
+    if job.get('index', 0) < len(plans):  # anime only: the storyboard's camera move, hits and effects
+        import anime_motion
+        anime_motion.direct(scene, cam, actors, shot, job, frames, plans[job.get('index', 0)])
     scene.frame_start = job.get('start', 1)
     scene.frame_end = job.get('end', frames)
     scene.render.filepath = str(Path(job['output']) / 'frame-')
