@@ -1372,7 +1372,8 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
                 shot['blocking']['cast'] = hint.cast or 'both'
         anime_direction.perform(shots, aligned, production.other, anime.get('universe_id'))
         plan = anime_direction.plan(shots, aligned, anime.get('direction') or {}, anime.get('reveal_line', ''))
-        if anime_direction.stage(shots, aligned, plan, anime) and not creature:  # the threat on screen, not only told
+        shown = anime_direction.stage(shots, aligned, plan, anime)  # the threat on screen, not only told
+        if anime.get('threat_look') and (shown or creature):  # the profile's form beats the Classic word guess
             look = anime['threat_look']
             ep_dict['creature'] = {k: look[k] for k in ('name', 'shape', 'color')}
         ep_dict['anime'] = {**anime, 'shot_direction': plan}

@@ -35,6 +35,16 @@ class ThreatTest(unittest.TestCase):
         self.assertIn('bubble', snap['threat_look']['words'])
         self.assertEqual(snap['villain']['name'], 'the noble')
 
+    def test_profile_form_wins_over_the_classic_word_guess(self):
+        from unittest import mock
+        p = U.load_profile(A.GOLD['universe_id'])
+        s = A.inherit(A.AnimePackage.model_validate(A.GOLD).stories[0], p)
+        snap = A.snapshot(s, p)
+        guess = {'name': 'the monster', 'shape': 'blob', 'color': 'black'}  # "black magic beast" read as a blob
+        with mock.patch.object(A.C.W, 'show_threat', return_value=guess):
+            ep, _ = A.C.compile_cloud_story(s, mode='anime_drama', anime=snap, use_local_art=False)
+        self.assertEqual(ep.creature.shape, snap['threat_look']['shape'])
+
     def test_stage_shows_threat_until_beaten_and_lets_the_villain_act(self):
         lines = ['We walk to the plaza.', "A noble's spell makes a huge bubble.", 'Everything slides toward it.',
                  'I aim at the stitching.', 'The noble stops his spell.', 'We walk home.']
