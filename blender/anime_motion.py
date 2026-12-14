@@ -199,8 +199,64 @@ def speed_lines(cam, start, end, rng):
                 kp.interpolation = 'CONSTANT'
 
 
+def finish(scene, job):
+    """Anime-only render finish, about 1.6x the per-frame time of the plain EEVEE setup: double samples, full-resolution
+    screen-space ray traced reflections, horizon-scan ambient occlusion (full GI washed out contact shadows), soft
+    ray-marched shadows, then a bloom and vignette grade. Classic jobs never call this."""
+    e = scene.eevee
+    e.taa_render_samples = job['samples'] * 2
+    e.use_raytracing = True
+    e.ray_tracing_method = 'SCREEN'
+    o = e.ray_tracing_options
+    o.resolution_scale = '1'
+    o.trace_max_roughness = .6
+    o.screen_trace_quality = .5
+    e.use_fast_gi = True
+    e.fast_gi_method = 'AMBIENT_OCCLUSION_ONLY'
+    e.fast_gi_resolution = '2'
+    e.fast_gi_quality = .5
+    e.fast_gi_step_count = 12
+    e.shadow_ray_count = 2
+    e.shadow_step_count = 8
+    e.use_overscan = True  # screen effects keep data past the frame edge: no dark rims on moving cameras
+    e.clamp_surface_indirect = 6  # no fireflies from bright fixtures
+    grade(scene)
+
+
+def grade(scene):
+    """Compositor finish: a soft bloom on lamps, sparks and sunlit highlights, and a gentle vignette that pulls the eye in."""
+    tree = bpy.data.node_groups.new('Anime finish', 'CompositorNodeTree')
+    tree.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+    nodes, link = tree.nodes, tree.links.new
+    layers = nodes.new('CompositorNodeRLayers')
+    glow = nodes.new('CompositorNodeGlare')
+    for key, value in (('Type', 'Bloom'), ('Quality', 'High'), ('Threshold', 1.6), ('Smoothness', .3),
+                       ('Strength', .3), ('Size', .6)):
+        glow.inputs[key].default_value = value
+    mask = nodes.new('CompositorNodeEllipseMask')
+    mask.inputs['Size'].default_value = (1.05, 1.15)
+    soft = nodes.new('CompositorNodeBlur')
+    width = scene.render.resolution_x * scene.render.resolution_percentage // 100
+    soft.inputs['Size'].default_value = (width * .15, width * .15)
+    soft.inputs['Type'].default_value = 'Fast Gaussian'  # a plain gaussian this wide costs seconds a frame
+    shade = nodes.new('ShaderNodeMapRange')
+    shade.inputs['To Min'].default_value = .72  # the corners keep 72% of their light
+    tint = nodes.new('ShaderNodeMix')
+    tint.data_type, tint.blend_type = 'RGBA', 'MULTIPLY'
+    out = nodes.new('NodeGroupOutput')
+    link(layers.outputs['Image'], glow.inputs['Image'])
+    link(mask.outputs['Mask'], soft.inputs['Image'])
+    link(soft.outputs['Image'], shade.inputs['Value'])
+    link(glow.outputs['Image'], tint.inputs[6])
+    link(shade.outputs['Result'], tint.inputs[7])
+    tint.inputs['Factor'].default_value = 1
+    link(tint.outputs[2], out.inputs['Image'])
+    scene.compositing_node_group = tree
+
+
 def direct(scene, cam, actors, shot, job, frames, plan):
     """Apply one shot's direction: motion blur, the camera move, hits and effects."""
+    finish(scene, job)
     scene.render.use_motion_blur = True
     scene.render.motion_blur_shutter = .5
     rng = random.Random(job['seed'] * 31 + job.get('index', 0))

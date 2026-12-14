@@ -621,6 +621,20 @@ def _tone(n, start, end):
 def sfx_sound(kind, rng):
     """One effect as float samples, peak about 1; the mixer sets its level."""
     s = lambda seconds: int(seconds * RATE)
+    if kind in ('ball_hit', 'ball_land'):  # a forearm slap; the floor answers lower and longer
+        n = s(.18 if kind == 'ball_hit' else .3)
+        low = (210, 150) if kind == 'ball_hit' else (130, 70)
+        return _tone(n, *low) * _env(n, .001, .05) + _noise(n, rng, 1) * _env(n, .0005, .012) * .8
+    if kind == 'bell':  # inharmonic bronze partials, the hum outliving the strike
+        n = s(2.4); t = np.arange(n) / RATE
+        return sum(a * np.sin(2 * np.pi * 587 * r * t) * np.exp(-t / d)
+                   for r, a, d in ((.5, .35, 1.6), (1, 1, 1.1), (2.0, .5, .6), (2.76, .35, .35), (5.4, .2, .12))) / 2.2
+    if kind == 'door':  # wood leaf on a hinge
+        n = s(.5)
+        return _tone(n, 150, 95) * _env(n, .03, .2) * .5 + _noise(n, rng, 12) * _env(n, .02, .25) * .5
+    if kind == 'tap':
+        n = s(.12)
+        return _tone(n, 320, 180) * _env(n, .001, .03) + _noise(n, rng, 1) * _env(n, .0005, .008) * .4
     if kind == 'whoosh':
         n = s(.55); t = np.linspace(0, 1, n)
         return _noise(n, rng, 6) * np.sin(np.pi * t) ** 2 * .6
@@ -677,8 +691,26 @@ LEVEL = {'boom': .26, 'impact': .30, 'thunder': .20, 'whoosh': .24, 'slash': .20
          'riser': .16, 'shimmer': .10, 'heartbeat': .30, 'swell': .10, 'crowd': .10, 'footsteps': .16}
 
 
-def anime_sfx(raw, plan, seed, first):
-    """Mix a shot's storyboard sound effects into its 16-bit mono mix bytes; returns new bytes of the same length."""
+def event_sounds(events):
+    """(kind, frame, level) for what blender/events.py staged, read from its events.json: the sound plays on the frame
+    the picture shows it, from the same solved times."""
+    out = []
+    for e in events or ():
+        t = e.get('times') or {}
+        if e.get('id', '').endswith('-ball'):
+            out += [('ball_hit', t['contact'], .30)] if t.get('contact') else []
+            out += [('ball_land', t['land'], .34)] if t.get('land') else []
+        elif e.get('id', '').endswith('-chain'):
+            out += [('door', t['open'] + 2 * k, .16) for k in range(e.get('doors_open') or 0) if t.get('open')]
+            out += [('bell', f, (.06 if e.get('weak') else .22) * .7 ** k) for k, f in enumerate(e.get('strikes') or ())]
+        elif e.get('id', '').endswith('-portions') and t.get('finish'):
+            out.append(('tap', t['finish'], .18))
+    return [(k, int(f), level) for k, f, level in out if isinstance(f, (int, float)) and f >= 1]
+
+
+def anime_sfx(raw, plan, seed, first, events=None):
+    """Mix a shot's storyboard sound effects and its staged world events (events.json rows) into its 16-bit mono
+    mix bytes; returns new bytes of the same length."""
     mix = np.frombuffer(raw, '<i2').astype(np.float32) / 32767
     rng = np.random.default_rng(seed)
     frames = len(mix) // (RATE // FPS)
@@ -692,6 +724,12 @@ def anime_sfx(raw, plan, seed, first):
             max(0, cue - len(sound)) if kind in LEADS else cue
         end = min(len(mix), at + len(sound))
         mix[at:end] += sound[:end - at]
+    for kind, frame, level in event_sounds(events):
+        sound = sfx_sound(kind, rng) * level
+        at = (frame - 1) * (RATE // FPS)
+        end = min(len(mix), at + len(sound))
+        if at < end:
+            mix[at:end] += sound[:end - at]
     over = np.abs(mix) > .8  # soft knee above -2 dB only, so dialogue level is untouched
     mix[over] = np.sign(mix[over]) * (.8 + .2 * np.tanh((np.abs(mix[over]) - .8) / .2))
     return (mix * 32767).astype('<i2').tobytes()

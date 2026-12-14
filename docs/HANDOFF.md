@@ -1,5 +1,28 @@
 # ShortForge handoff
 
+## 2026-12-14 Anime world events (Blender mission, part 1)
+
+Lines that make the world do something now show it, in every future anime compile. The fix is not by title or shot. A typed event track sits beside the actor's verb:
+- `anime_events.py` (stdlib) plans `ball`, `chain` (door, screen, bell) and `portions` events from the line during `compile_cloud_story`. It strips quoted speech, and negated, modal, habitual and reported clauses ("never pushes", "if it lands", "every dropped ball", "admitting that") stage nothing. It handles counts, ordinals, sides of the net, repeated cue words, and a ball already in play in the same story place. It rejects counts above 8 into `anime.event_issues`. `times()` turns cue words into frames, with a wind-up floor so early words still get their reach or flight.
+- `blender/events.py` stages each event after the body, camera and storyboard (hook in `journey.main`, anime only):
+  - **Ball:** a painted court and net with a solved flight that clears the net, a braced two-arm receive with logged hand-to-ball contact, landing lane picked by ray test, bounces, and delayed head-and-body turns.
+  - **Chain:** hinged doors and an outside light, a tipping 3-panel screen, a flared bell that swings only on contact, a 7° sway as the failed control, faint bell for "barely".
+  - **Portions:** worktop, N plates, the last fold done by an IK hand on camera.
+  - **Camera:** blends to the event view and searches dolly, side and orbit offsets until each required point (ball, contact, landing, net, witness) meets its in-frame and not-hidden quota. It falls back to the smallest near-best move and holds the result to the cut.
+  - **Output:** writes `events.json` per shot.
+- **Sound.** `sound.event_sounds` plays the ball hit and landing, door, bell strikes and fold tap on the frames in `events.json`. `media` and the proof harness both mix it.
+- **Cache.** `media.ANIME_HELPERS` puts anime Blender helper hashes in the picture signature only; resume still works. An event shot drops `aura_flare` and its generic prop.
+- **Render finish (anime only).** `anime_motion.finish`, called from `direct`, doubles TAA samples and turns on full-resolution screen-space ray tracing, horizon-scan ambient occlusion, soft ray-marched shadows, overscan and an indirect clamp. `grade` adds a compositor bloom (lamps and highlights only) and a soft vignette. Measured on a 1080×1920 shot at balanced: about 1.6× the per-frame time. Global illumination mode was tried and rejected because it washed out contact shadows. Classic never calls it.
+- **Proofs.** `scripts/anime_proof.py --job ID|story.json --shots 18,33 --out DIR [--patch JSON] [--still .5]` recompiles a saved cloud source, or one never-imported anime-1 story file, in a disposable home and renders isolated clips. It refuses the live home.
+- **Scoring sets.** "We lose that practice set" and "win the set" are the scoring unit, not a touch (`SCORE_SET`). "Into the stands" is out, and a ball knocked out off "their" player came from our side.
+- **Coverage.** Recompiling the 10 anime sources plans 8 Haikyuu ball shots, 4 Apothecary chain shots and 1 Food Wars portions shot; the other 7 plan none. Classic scene digests are identical (6/6); 248 tests pass. No writer schema change.
+- **Open:**
+  - Shot 20's third-player block is staged on the shot actor.
+  - The fold hand is a box hand.
+  - The proof harness clips are under verify-cut's minimum length, so they were checked with ffprobe and frames.
+  - Reflection, wind, audience, flight and cycling events are not built yet.
+  - Changing `sound.py` re-voices cached anime and Classic shots once, because it is part of the audio key.
+
 ## 2026-12-14 Anime tags, sets and villains
 
 From the review of the batch of 10. All changes are anime-only. The Classic digest is unchanged (6/6) and 228 tests pass.

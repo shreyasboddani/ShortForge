@@ -2221,6 +2221,9 @@ def main(job):
     if job.get('index', 0) < len(plans):  # anime only: the storyboard's camera move, hits and effects
         import anime_motion
         anime_motion.direct(scene, cam, actors, shot, job, frames, plans[job.get('index', 0)])
+    if job.get('index', 0) < len(plans) and plans[job.get('index', 0)].get('events'):  # anime only: world events
+        import events
+        events.stage(scene, cam, actors, shot, job, frames, plans[job.get('index', 0)]['events'], reach_with_arm)
     if villain:  # after the storyboard move, so the spot is judged through the final lens
         frame_villain(scene, cam, actors, villain, frames)
     scene.frame_start = job.get('start', 1)

@@ -34,6 +34,8 @@ WORLDS_SCENE = ROOT / 'blender/worlds.py'
 DETAILED_LOOK = ROOT / 'blender/look.py'
 RULES = ROOT / 'blender/rules.py'
 KIT = ROOT / 'blender/kit.py'
+# anime-only picture code journey/kit import lazily; a change here must re-render the picture, not the voice
+ANIME_HELPERS = tuple(ROOT / f'blender/{name}.py' for name in ('anime_motion', 'anime_sets', 'anime_avatar', 'creature', 'events'))
 ENCODE_VERSION = 2
 
 
@@ -201,6 +203,7 @@ def shot_signature(episode, shot, index, preset, encoder):
              len(episode.shots), preset, PRESETS[preset], encoder, shot.model_dump(), pieces]
     if episode.anime:
         value.append(episode.anime)
+        value.append([hashlib.sha256(p.read_bytes()).hexdigest() for p in ANIME_HELPERS if p.is_file()])
     if episode.staging is not None:
         manifest = episode.staging
         beat = manifest.beats[index]
@@ -447,7 +450,8 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
                     merged.setparams(audio.getparams())
                 samples = audio.readframes(audio.getnframes())
                 if i < len(plans):  # anime: storyboard sound effects on top of the voice and bed
-                    samples = anime_sfx(samples, plans[i], episode.seed + i, i == 0)
+                    staged = read_json(part / 'events.json') if (part / 'events.json').is_file() else None
+                    samples = anime_sfx(samples, plans[i], episode.seed + i, i == 0, staged)
                 merged.writeframes(samples)
     master = folder / 'episode.pending.mp4'
     soundtrack = HOME / 'music/background.mp3'

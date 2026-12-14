@@ -1377,7 +1377,16 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
         if anime.get('threat_look') and (shown or creature):  # the profile's form beats the Classic word guess
             look = anime['threat_look']
             ep_dict['creature'] = {k: look[k] for k in ('name', 'shape', 'color')}
-        ep_dict['anime'] = {**anime, 'shot_direction': plan}
+        import anime_events
+        places = [(hint.place or '').strip().casefold() if hint else '' for hint, _ in aligned]
+        events, event_issues = anime_events.plan(shots, places)  # the world's track: ball, door-screen-bell, portions
+        for row, shot, found in zip(plan, shots, events):
+            if found:  # a physical event is the shot's spectacle: no power aura tinting the hero over it
+                row['events'] = found
+                row['fx'] = [f for f in row.get('fx') or [] if f != 'aura_flare']
+            if any(e['type'] == 'portions' for e in found):  # the portions are the props; no generic piece on top
+                shot['blocking']['object'] = 'none'
+        ep_dict['anime'] = {**anime, 'shot_direction': plan, **({'event_issues': event_issues} if event_issues else {})}
     episode = Episode.model_validate(ep_dict)
     digest = blake2s(f'{episode.title}\n{episode.logline}'.encode(), digest_size=4).digest()
     episode = episode.model_copy(update={'seed': int.from_bytes(digest, 'big') & 0x7fffffff})
