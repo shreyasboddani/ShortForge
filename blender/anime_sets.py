@@ -99,8 +99,8 @@ def flagstones():
 
 def cobbles(rng):
     tones = [paint(t, .95) for t in ('gray', 'cream', 'gray')]
-    for i in range(-9, 10):
-        for j in range(-4, 11):
+    for i in range(-11, 12):
+        for j in range(-12, 11):  # reaches past the high wide cameras, so no bare ground shows
             box('Cobble', (i * .44 + (j % 2) * .22, j * .44, .005), (.4, .4, .03), tones[(i * 7 + j * 3) % 3], .04)
 
 

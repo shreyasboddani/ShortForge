@@ -98,9 +98,9 @@ def pop(ob, start, end, size, grow=1.0):
 
 
 def shockwave(center, rgb, start):
-    for delay, height in ((0, .12), (4, .5)):
-        ring = torus('Shockwave', (center.x, center.y, center.z + height), 1, .03, glow('Shock glow', rgb, 14))
-        pop(ring, start + delay, start + delay + 12, .15, 22)
+    for delay in (0, 3):  # flat on the ground, born wider than the body and gone fast, so it never hangs round the waist
+        ring = torus('Shockwave', (center.x, center.y, center.z + .04), 1, .025, glow('Shock glow', rgb, 14))
+        pop(ring, start + delay, start + delay + 8, .6, 8)
 
 
 def burst(center, rgb, start, rng, count=26, colour=None):
@@ -210,6 +210,9 @@ def direct(scene, cam, actors, shot, job, frames, plan):
     center = (actor[0].location + Vector((0, -.25, 1.0))) if actor else Vector((0, 0, 1.0))
     color = (job.get('anime') or {}).get('hero_color') or 'white'
     rgb = COLORS.get(color, COLORS['white'])
+    if shot.get('camera') == 'shoulder':  # the avatars are smaller than Classic figures: frame the face, not the wall
+        for c in curves(cam.data, 'lens'):
+            reshape(c, lambda f, v: v * 1.4)
     move_camera(cam, plan.get('move') or 'static', frames, center)
     fx = plan.get('fx') or []
     if 'shake' in fx or 'impact_frame' in fx:

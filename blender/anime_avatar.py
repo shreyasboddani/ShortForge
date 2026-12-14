@@ -5,7 +5,7 @@ import math
 import bpy
 from mathutils import Vector
 
-from scene import ellipsoid, material
+from scene import box, ellipsoid, material, torus
 
 FACE = ('Eye white', 'Iris', 'Pupil', 'Upper eyelid', 'Brow', 'Brow outer', 'Mouth', 'Teeth', 'Tear stream',
         'Sweat drop', 'Glass', 'Hair band')
@@ -15,6 +15,8 @@ OLD_HAIR = {'Squared curl cap', 'Curl', 'Low ponytail', 'Dark hair', 'Short swep
             'Slick crown', 'Topknot', 'Shoulder-length back', 'Side lock', 'Center part', 'Hair band', 'Ponytail tie',
             'Tail tie', 'Knot tie'}
 HATS = {'cap', 'beanie', 'fedora', 'hood', 'mohawk', 'custom'}
+CROWD_HAIR = ('short', 'swept', 'long', 'bob', 'ponytail', 'bun', 'curls', 'spiky', 'topknot', 'twin_tails')
+CROWD_COLORS = ('black', 'black', 'brown', 'brown', 'chestnut', 'blonde', 'ash', 'red', 'blue', 'white')
 WIDER = {'Upper sleeve': .27, 'Lower sleeve': .25, 'Palm': .17, 'Upper trouser leg': .29, 'Lower trouser leg': .28,
          'Laced boot': .31, 'Boot sole': .315, 'Armband': .285}
 
@@ -55,74 +57,176 @@ def strand(head, mat, root, way, side, length, width, thick=.04, bend=(0, 0, 0),
     return ob
 
 
-def crown(head, mat, count, length, width, droop=1.4, flare=-.3, start=0.0, sweep=0.0):
-    """Clumps that start at the top of the head and wrap round it, outside the skull, to the nape and ears.
-    The front ones stop at the hairline so the fringe and face stay clear. droop < 0 makes them spike upward."""
-    for k in range(count):
-        a = start + k / count * math.tau
-        out = Vector((math.sin(a), math.cos(a), 0))
-        front = math.cos(a) < -.55
-        reach = (.17 if front else length) * (.88 + .24 * ((k * 7) % 5) / 4)  # uneven lengths look hand-styled
-        strand(head, mat, Vector((0, .03, .565)) + out * .11, out + Vector((sweep, 0, .12)),
-               (math.cos(a), -math.sin(a), 0), reach, width, .05, out * flare + Vector((0, 0, -droop)))
+def profile(s, d):
+    """(radius, z) at arc length s from the crown, on the head capsule pushed out by d."""
+    k = .12 + d  # the capsule's rounded edge: radius .12 around (r .148, z .34)
+    if s < .148:
+        return s, .46 + d
+    if s < .148 + k * math.pi / 2:
+        u = (s - .148) / k
+        return .148 + k * math.sin(u), .34 + k * math.cos(u)
+    return .268 + d, .34 - (s - .148 - k * math.pi / 2)
 
 
-def fringe(head, mat, xs, lengths, swept=0.0, width=.10):
-    """Front bangs from the hairline: short over the eyes, longer framing locks at the sides."""
-    for x, length in zip(xs, lengths):
-        strand(head, mat, (x, -.2, .53), (x * .9 + swept, -.7, -1), (1, 0, 0), length, width, .04,
-               (swept * .5, -.25, 0))
+def reach(z, d):
+    """Arc length from the crown down to height z."""
+    k = .12 + d
+    if z >= .34:
+        return .148 + k * math.acos(min(1, (z - .34) / k))
+    return .148 + k * math.pi / 2 + .34 - z
+
+
+def smoothstep(a, b, x):
+    t = min(1, max(0, (x - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+def cap(head, mat, locks, tooth, hairline, d=.05, point=1.3, flare=.05, sweep=0.0, ridge=.014):
+    """The hair mass: one shell over the whole skull, split into locks with grooves between them, each lock
+    ending in a point. No gaps on the crown or the back. tooth(front) and hairline(front) give each lock's
+    length past the hairline and the hairline height; front is 0 at the nape and 1 over the face."""
+    rows, sub = 18, 6
+    cols = locks * sub
+    verts, faces = [(0, -.013, .46 + d)], []
+    for j in range(cols):
+        a = (j + .5 * sub) / cols * math.tau + math.pi / locks  # a lock centre faces straight forward
+        u = ((j % sub) / sub) * 2 - 1  # -1..1 across the lock
+        front = (1 - math.cos(a)) / 2
+        base = reach(hairline(front), d)
+        tip = tooth(front) * (1 - abs(u)) ** point
+        for i in range(1, rows + 1):
+            t = i / rows
+            s = (base + tip) * t
+            past = max(0, s - base) / max(1e-6, tooth(front))
+            r, z = profile(s, d + ridge * (1 - u * u) + flare * past * past)
+            turn = a + sweep * front * front * past
+            verts.append((r * math.sin(turn), -.013 + r * math.cos(turn), z))
+    for j in range(cols):
+        n = (j + 1) % cols
+        faces.append((0, 1 + n * rows, 1 + j * rows))
+        for i in range(rows - 1):
+            faces.append((1 + j * rows + i, 1 + n * rows + i, 1 + n * rows + i + 1, 1 + j * rows + i + 1))
+    mesh = bpy.data.meshes.new('Hair cap')
+    mesh.from_pydata(verts, [], faces)
+    mesh.materials.append(mat)
+    for face in mesh.polygons:
+        face.use_smooth = True
+    ob = bpy.data.objects.new('Hair cap', mesh)
+    bpy.context.collection.objects.link(ob)
+    ob.parent = head
+    shell = ob.modifiers.new('Hair thickness', 'SOLIDIFY')
+    shell.thickness, shell.offset = .035, -1
+    return ob
+
+
+def lerp3(front, back, side, face):
+    """A value by direction: back of the head, side, and over the face."""
+    return back + (side - back) * smoothstep(0, .5, front) + (face - side) * smoothstep(.55, 1, front)
 
 
 def hairdo(head, mat, style):
     shine = material('Hair tie', (.85, .72, .30), metallic=.6, roughness=.3)
-    ellipsoid('Hair crown', (0, .03, .40), (.30, .30, .15), mat, head)
-    ellipsoid('Hair back', (0, .10, .31), (.29, .21, .21), mat, head)
-    if style == 'curls':
-        for k in range(18):
-            a = k / 18 * math.tau
-            ellipsoid('Curl puff', (.27 * math.sin(a), .25 * math.cos(a) + .03, .41 + .05 * math.cos(a)),
-                      (.09, .09, .09), mat, head)
-        return
-    if style == 'topknot':
-        crown(head, mat, 12, .26, .15)
-        ellipsoid('Topknot bun', (0, .08, .62), (.11, .11, .10), mat, head)
-        ellipsoid('Topknot tie', (0, .08, .55), (.06, .06, .03), shine, head)
-        return
+    line = {'long': lambda f: lerp3(f, .02, .22, .44), 'bob': lambda f: lerp3(f, .05, .18, .44)}.get(
+        style, lambda f: lerp3(f, .02, .20, .43))
     if style in ('spiky', 'wild'):
         big = 1.3 if style == 'wild' else 1.0
-        crown(head, mat, 12, .28, .15, start=.26)  # a short base layer, then shonen spikes rising up and back
-        for k in range(9):
-            a = math.pi * (.35 + 1.3 * k / 8)  # from one side over the back to the other; the face stays clear
+        cap(head, mat, 11, lambda f: lerp3(f, .16, .14, .15) * big, line, flare=.12 * big, point=1.1)
+        for k in range(9):  # shonen spikes rising up and back from the crown; the face stays clear
+            a = math.pi * (.35 + 1.3 * k / 8)
             out = Vector((math.sin(a), math.cos(a), 0))
-            strand(head, mat, Vector((0, .05, .50)) + out * .16, out * .55 + Vector((0, .25, 1)),
-                   (math.cos(a), -math.sin(a), 0), (.30 + .06 * (k % 3)) * big, .12, .05, out * .9 + Vector((0, .5, -.2)))
-        fringe(head, mat, (-.2, -.1, 0, .1, .2), (.24, .17, .15, .17, .24), width=.11)
+            strand(head, mat, Vector((0, .02, .47)) + out * .14, out * .55 + Vector((0, .25, 1)),
+                   (math.cos(a), -math.sin(a), 0), (.30 + .06 * (k % 3)) * big, .13, .06,
+                   out * .9 + Vector((0, .5, -.2)))
         return
-    long = style in ('long', 'twin_tails', 'bob')
-    crown(head, mat, 14, .36 if long else .30, .16, start=.22)
-    swept = .45 if style == 'swept' else 0
-    fringe(head, mat, (-.21, -.11, 0, .11, .21), (.30, .18, .15, .18, .30), swept, .11)
-    for side in (-1, 1):  # sidelocks past the ears
-        strand(head, mat, (side * .27, -.06, .42), (side * .2, -.15, -1), (0, 1, 0), .44 if long else .27, .10,
-               .04, (side * .05, -.1, 0))
-    if style in ('long', 'bob'):
-        for x in (-.2, -.1, 0, .1, .2):
-            strand(head, mat, (x, .24, .40), (x * .6, .25, -1), (1, 0, 0), .72 if style == 'long' else .30, .13,
-                   .045, (0, .1, 0))
-    elif style == 'ponytail':
-        ellipsoid('Ponytail tie', (0, .31, .40), (.06, .06, .06), shine, head)
-        for x in (-.04, 0, .04):
-            strand(head, mat, (x, .33, .41), (x, .7, -.4), (1, 0, 0), .62, .12, .05, (0, -.3, -.5))
+    if style == 'curls':
+        cap(head, mat, 18, lambda f: .05, line, point=.5, ridge=.02)
+        for k in range(16):
+            a = k / 16 * math.tau
+            ellipsoid('Curl puff', (.31 * math.sin(a), .29 * math.cos(a) - .013, .31 - .11 * math.cos(a)),
+                      (.085, .085, .085), mat, head)
+        return
+    if style == 'long':
+        cap(head, mat, 15, lambda f: lerp3(f, .62, .28, .12), line, flare=.10, point=.9)
+    elif style == 'bob':
+        cap(head, mat, 16, lambda f: lerp3(f, .10, .12, .10), line, point=.6, flare=.03)
+    elif style in ('ponytail', 'topknot', 'bun', 'twin_tails'):  # sleek, pulled back
+        cap(head, mat, 14, lambda f: lerp3(f, .05, .09, .12), line, ridge=.008, flare=.02)
+    else:  # short, swept and the rest
+        cap(head, mat, 14, lambda f: lerp3(f, .11, .12, .13), line, flare=.06,
+            sweep=.9 if style == 'swept' else 0)
+    if style == 'ponytail':
+        ellipsoid('Ponytail tie', (0, .33, .40), (.06, .06, .06), shine, head)
+        for x, dz in ((-.05, 0), (.05, 0), (0, .025), (-.02, -.02), (.02, -.02)):  # hangs down the back
+            strand(head, mat, (x, .35, .40 + dz), (x * 2, .5, -.7), (1, 0, 0), .58, .13, .07, (0, -.2, -.35))
     elif style == 'twin_tails':
         for side in (-1, 1):
-            ellipsoid('Tail tie', (side * .30, .08, .44), (.055, .055, .055), shine, head)
+            ellipsoid('Tail tie', (side * .30, .10, .40), (.055, .055, .055), shine, head)
             for dy in (-.03, .03):
-                strand(head, mat, (side * .32, .08 + dy, .44), (side * .8, 0, .2), (0, 1, 0), .70, .13, .05,
-                       (-side * .45, 0, -1.2))
+                strand(head, mat, (side * .32, .10 + dy, .40), (side * .5, .1, -.3), (0, 1, 0), .66, .13, .06,
+                       (side * .1, 0, -1.0))
     elif style == 'bun':
-        ellipsoid('Hair bun', (0, .18, .56), (.13, .13, .12), mat, head)
-        ellipsoid('Bun tie', (0, .14, .50), (.08, .05, .04), shine, head)
+        ellipsoid('Hair bun', (0, .17, .58), (.14, .14, .13), mat, head)
+        ellipsoid('Bun tie', (0, .13, .51), (.08, .05, .04), shine, head)
+    elif style == 'topknot':
+        ellipsoid('Topknot bun', (0, .06, .62), (.11, .11, .10), mat, head)
+        ellipsoid('Topknot tie', (0, .06, .54), (.06, .06, .03), shine, head)
+
+
+def fit_items(head):
+    """Head items were placed on the Classic box head; seat them on the rounder hair instead of inside it."""
+    for ob in list(head.children):
+        name = ob.name.split('.')[0]
+        mat = ob.data.materials[0] if ob.type == 'MESH' and ob.data.materials else None
+        if name in ('Headband', 'Goggle strap'):  # a box band hides in round hair: a ring round the hair instead
+            z = ob.location.z
+            ob.hide_render = True
+            torus(name, (0, -.013, z), .338 if z < .42 else .315, .03, mat, head)
+        elif name == 'Headband tail':
+            ob.location.y += .07
+        elif name in ('Goggle rim', 'Goggle lens'):
+            ob.location.y -= .07
+        elif name == 'Circlet':
+            ob.scale = (1.04, 1.04, 1)
+        elif name == 'Circlet gem':
+            ob.location.y -= .02
+        elif name == 'Earpiece':
+            ob.location.x *= 1.25
+        elif name in ('Mic boom', 'Mic tip'):
+            ob.location.x += .04
+        elif name == 'Cap crown':  # a rounded crown over the hair, not a box floating on it
+            ob.hide_render = True
+            ellipsoid('Cap crown', (0, -.013, .43), (.35, .35, .17), mat, head)
+        elif name == 'Cap bill':
+            ob.location.y, ob.location.z = -.37, .45
+
+
+def lash(eye, mat, side):
+    """An anime upper lash on the eye white: it rides the eye's own scale, so blinks and wide eyes carry it."""
+    sx, sy, sz = eye.scale
+    w, h = .0775 + .006, .0864 + .002
+    verts = []
+    for k in range(13):
+        th = math.radians(8 + 164 * k / 12)
+        x, z = w * math.cos(th), h * math.sin(th)
+        outer = max(0, x * side) / w  # thicker toward the outer corner
+        thick = .008 + .010 * outer
+        verts += [(x, -.022, z - .002), (x * 1.04 + side * .012 * outer ** 3, -.022, z + thick)]
+    faces = [(2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1) for k in range(12)]
+    mesh = bpy.data.meshes.new('Lash ink')
+    mesh.from_pydata([(x / sx, y / sy, z / sz) for x, y, z in verts], [], faces)
+    mesh.materials.append(mat)
+    ob = bpy.data.objects.new('Lash ink', mesh)
+    bpy.context.collection.objects.link(ob)
+    ob.parent = eye
+
+
+def sparkle(pupil, mat):
+    """The white catch-light that makes anime eyes read as alive; it rides the pupil through blinks and glances."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=1)
+    dot = bpy.context.object
+    dot.name = 'Eye sparkle'
+    dot.data.materials.append(mat)
+    dot.parent, dot.location, dot.scale = pupil, (.55, -1.3, .75), (.6, .5, .5)
 
 
 def avatarize(rig, look):
@@ -144,6 +248,8 @@ def avatarize(rig, look):
                 face.use_smooth = True
             capsule.data.materials.append(skin)
             capsule.parent, capsule.location = head, (0, -.013, .225)
+        elif name.startswith(('Glass', 'Glasses')) and (look or {}).get('anime_hair'):
+            ob.hide_render = True  # Classic bob and bun bring glasses; an anime model wears only its own item
         elif name in ('Ear', 'Nose', 'Lower eyelid'):
             ob.hide_render = True
         elif style not in HATS and name in OLD_HAIR:
@@ -152,7 +258,8 @@ def avatarize(rig, look):
             ob.hide_render = True
         elif name.startswith(FACE):
             ob.location.y -= .032  # sit the face on the rounder, deeper head
-    lash = material('Lash ink', (.02, .018, .03), roughness=.6)
+    ink = material('Lash ink', (.02, .018, .03), roughness=.6)
+    catch = material('Eye catch-light', (1, 1, 1), roughness=.2, glow=1.5)
     centers = [ob.location.copy() for ob in head.children if ob.name.startswith('Eye white')]
     for ob in head.children:  # tall anime eyes, baked into the mesh: blinks key the object scale absolutely
         name = ob.name.split('.')[0]
@@ -165,16 +272,22 @@ def avatarize(rig, look):
                 v.co.x *= 1.25
                 v.co.z *= 1.65 if name in ('Iris', 'Pupil') else 1.6
         elif name == 'Upper eyelid':
-            ob.data.materials[0] = lash
-            for v in ob.data.vertices:
-                v.co.z *= .55
-                v.co.x *= 1.2
+            ob.hide_render = True  # the lash rides the eye instead; a skin lid across the iris read as sleepy
+        elif name in ('Brow', 'Brow outer'):
+            for v in ob.data.vertices:  # brows sit clear of the taller eyes (act keys their location absolutely)
+                v.co.z += .036
+    for ob in list(head.children):
+        if ob.name.startswith('Eye white'):
+            lash(ob, ink, 1 if ob.location.x > 0 else -1)
+        elif ob.name.startswith('Pupil'):
+            sparkle(ob, catch)
     if hair:
         glossy = hair.copy()
         node = glossy.node_tree.nodes.get('Principled BSDF')
         if node:
             node.inputs['Roughness'].default_value = .34
         hairdo(head, glossy, style)
+        fit_items(head)
     head.scale *= .9  # less chibi: an R15-like head to body ratio
     for side, leg in zip((-1, 1), legs):
         leg.location.x = side * .152  # R15 legs fill the tapered hips

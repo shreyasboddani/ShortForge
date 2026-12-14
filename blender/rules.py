@@ -235,7 +235,7 @@ def at(t, frames):
     return max(1, min(frames, round(1 + t * (frames - 1))))
 
 
-def styled_fx(root, color, move, style, frames):
+def styled_fx(root, color, move, style, frames, target=None):
     """Anime-universe variants of power_fx: slash, beam or ring casts, and ring or flare power-ups."""
     light = bpy.data.lights.new(f'Power {style}', 'POINT')
     light.color, light.shadow_soft_size = GLOW[color], .5
@@ -245,7 +245,26 @@ def styled_fx(root, color, move, style, frames):
     for t, energy in ((0, 0), (.34, 0), (.4, 420), (.75, 220), (1, 0) if move == 'cast' else (1, 200)):
         light.energy = energy
         light.keyframe_insert('energy', frame=at(t, frames))
-    if move == 'cast' and style == 'slash':  # a tilted crescent that flies out of the swing
+    if move == 'cast' and style == 'orb':  # a tight glowing shot from the hands to the other person, never into the lens
+        aim = root.matrix_basis.inverted() @ (target + Vector((0, 0, 1.0)) if target is not None
+                                              else root.matrix_basis @ Vector((0, -1.4, 2.4)))
+        hands = Vector((0, -.45, 1.0))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=.09)
+        orb = bpy.context.object
+        orb.name = 'Power orb'
+        orb.data.materials.append(glow(color, 18))
+        bpy.ops.object.shade_smooth()
+        orb.parent = root
+        lamp.parent, lamp.location = orb, (0, 0, 0)
+        for t, where, size in ((0, hands, .001), (.34, hands, .001), (.38, hands, 1.0), (.56, aim, 1.3),
+                               (.6, aim, .001), (1, aim, .001)):
+            orb.location, orb.scale = where, (size,) * 3
+            key(orb, at(t, frames), 'location', 'scale')
+        flash = torus('Power hit ring', aim, .2, .03, glow(color, 12), root, front=True)
+        for t, size in ((0, .001), (.55, .001), (.57, .6), (.68, 2.4), (.7, .001), (1, .001)):
+            flash.scale = (size,) * 3
+            key(flash, at(t, frames), 'scale')
+    elif move == 'cast' and style == 'slash':  # a tilted crescent that flies out of the swing
         arc = pivot('Power slash', (0, -.6, 1.0), root)
         arc.rotation_euler.y = .55
         edge = glow(color, 14)
@@ -273,7 +292,7 @@ def styled_fx(root, color, move, style, frames):
         for i in range(3):
             ring = torus('Power climb ring', (0, 0, .1), .5, .03, glow(color, 10), root)
             start = .1 + .18 * i
-            for t, z, size in ((0, .1, .001), (start, .1, .001), (start + .05, .1, 1), (start + .45, 2.4, 1.4),
+            for t, z, size in ((0, .1, .001), (start, .1, .001), (start + .05, .1, 1.3), (start + .45, 2.4, 2.6),
                                (min(1, start + .5), 2.4, .001), (1, 2.4, .001)):
                 ring.location.z = z
                 ring.scale = (size,) * 3
@@ -287,13 +306,13 @@ def styled_fx(root, color, move, style, frames):
                 key(obj, at(t, frames), 'scale')
 
 
-def power_fx(actor, mark, move, frames, style=None):
+def power_fx(actor, mark, move, frames, style=None, target=None):
     """Anime drama effects: a glowing blast that leaves the hands (cast) or a power rising (power).
     style comes from the anime universe (cast_style or power_style); orb and sparks keep the original look."""
     color = power_color(mark)
     root = actor[0]
-    if style in (('slash', 'beam', 'ring') if move == 'cast' else ('ring', 'flare') if move == 'power' else ()):
-        styled_fx(root, color, move, style, frames)
+    if style in (('slash', 'beam', 'ring', 'orb') if move == 'cast' else ('ring', 'flare') if move == 'power' else ()):
+        styled_fx(root, color, move, style, frames, target)
         return
     if move == 'cast':
         bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=.17)
@@ -424,7 +443,8 @@ def dress(rig, m, job, actors, paths, camera):
     if shot['action'] in ('cast', 'power') and shot['actor'] in actors:
         styles = job.get('anime') or {}
         power_fx(actors[shot['actor']], mark_for(rule, shot['actor'], shot) if kind else None, shot['action'],
-                 job['frames'], styles.get('cast_style' if shot['action'] == 'cast' else 'power_style'))
+                 job['frames'], styles.get('cast_style' if shot['action'] == 'cast' else 'power_style'),
+                 next((a[0].location for s, a in actors.items() if s != shot['actor']), None))
     count = shot['blocking'].get('crowd', 0)
     if count and shot['camera'] != 'insert':
         townsfolk(rig, m, job['seed'], job['setting'], rule, job['frames'], min(6, count), camera,

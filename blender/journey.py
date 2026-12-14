@@ -2030,6 +2030,12 @@ def main(job):
                  and look['silhouette'] not in (lead.get('silhouette'), other.get('silhouette'))] or looks
         cast_look[stranger] = dict(looks[(job['seed'] + 7 * extra_id) % len(looks)],
                                    outfit=civilian or ('satchel', 'striped', 'varsity', 'hoodie')[extra_id % 4])
+        if anime:  # anime townsperson: anime hair, never a Classic hat
+            import anime_avatar
+            pick = random.Random(job['seed'] + 7 * extra_id)
+            cast_look[stranger].update(silhouette=pick.choice(anime_avatar.CROWD_HAIR),
+                                       anime_hair=ANIME_HAIR[pick.choice(anime_avatar.CROWD_COLORS)],
+                                       eye_rgb=ANIME_EYES[pick.choice(sorted(ANIME_EYES))])
     actors = {side: rig(side, m, job['seed'] + (97 * extra_id if side == stranger else 0),
                         setting, cast_look.get(side))
               for side in ('left', 'right') if b['cast'] in (side, 'both')}
@@ -2164,7 +2170,23 @@ def main(job):
         key(cam, frame, 'location', 'rotation_euler')
         key(cam.data, frame, 'lens')
         key(cam.data.dof, frame, 'focus_distance')
-    dress(rig, m, job, actors, paths, cam)
+    crowd_rig = rig
+    if anime:  # anime only: the crowd are avatars too, in the world's everyday clothes with anime hair
+        import anime_avatar
+
+        def crowd_rig(side, m, seed, setting, look=None):
+            pick = random.Random(seed)
+            look = dict(look or {}, silhouette=pick.choice(anime_avatar.CROWD_HAIR), outfit=civilian or 'tunic',
+                        anime_hair=ANIME_HAIR[pick.choice(anime_avatar.CROWD_COLORS)],
+                        eye_rgb=ANIME_EYES[pick.choice(sorted(ANIME_EYES))])
+            actor = rig(side, m, seed, setting, look)
+            anime_avatar.avatarize(actor, look)
+            return actor
+    dress(crowd_rig, m, job, actors, paths, cam)
+    if anime:  # the rule's floor hoops read as game selection rings on anime avatars; the rim light stays
+        for ob in bpy.data.objects:
+            if ob.name.startswith('Aura ring'):
+                ob.hide_render = True
     clear_view(scene, cam, actors, parts, shot, frames, (cut - 1, cut) if cut else ())
     # Smooth all actor/prop F-curves with AUTO_CLAMPED Bezier handles while keeping camera cuts crisp
     cam_actions = {a for obj in (cam, cam.data, cam.data.dof)
