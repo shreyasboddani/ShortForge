@@ -22,6 +22,15 @@ class StoryTests(unittest.TestCase):
     def setUp(self):
         self.episode = Episode.model_validate(read_json(ROOT / 'episodes/two-tickets.json'))
 
+    def test_parallel_originality_preserves_order_and_scores(self):
+        from concurrent.futures import ProcessPoolExecutor
+        previous = [self.episode.model_copy(update={'title': name}) for name in ('First','Second')]
+        with ProcessPoolExecutor(max_workers=2) as pool:
+            for history in (previous, previous+[self.episode], []):
+                self.assertEqual(originality(self.episode, history, pool=pool),
+                                 originality(self.episode, history))
+            self.assertEqual(originality(self.episode, previous, pool=pool)['closest'], 'First')
+
     def test_samples_are_valid_and_distinct(self):
         samples = [Episode.model_validate(read_json(path)) for path in (ROOT / 'episodes').glob('*.json')]
         self.assertEqual({episode.setting for episode in samples}, {'station', 'roof', 'archive', 'coast', 'metro'})

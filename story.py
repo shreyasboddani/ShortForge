@@ -647,23 +647,33 @@ def normalize(value):
     return ' '.join(re.findall(r'\w+', value.casefold()))
 
 
-def originality(episode, history):
-    script = normalize(' '.join(shot.text for shot in episode.shots))
-    hook = next((shot.text for shot in episode.shots if shot.text), '')
+def comparison_text(episode):
+    return (normalize(episode.logline),
+            normalize(' '.join(shot.text for shot in episode.shots)),
+            normalize(next((shot.text for shot in episode.shots if shot.text), '')))
+
+
+def _compare_scripts(pair):
+    new, old = pair
+    return max(SequenceMatcher(None, new[0], old[0]).ratio(),
+               SequenceMatcher(None, new[1], old[1], autojunk=False).ratio(),
+               SequenceMatcher(None, new[2], old[2]).ratio())
+
+
+def originality(episode, history, pool=None):
+    title = normalize(episode.title)
+    duplicate = next((old for old in history if normalize(old.title) == title), None)
     score, match = 0.0, None
-    for old in history:
-        if normalize(episode.title) == normalize(old.title):
-            score, match = 1.0, old.title
-            break
-        old_script = normalize(' '.join(shot.text for shot in old.shots))
-        similarity = max(
-            SequenceMatcher(None, normalize(episode.logline), normalize(old.logline)).ratio(),
-            SequenceMatcher(None, script, old_script, autojunk=False).ratio(),
-            SequenceMatcher(None, normalize(hook),
-                            normalize(next((shot.text for shot in old.shots if shot.text), ''))).ratio(),
-        )
-        if similarity > score:
-            score, match = similarity, old.title
+    if duplicate is not None:
+        score, match = 1.0, duplicate.title
+    else:
+        new = comparison_text(episode)
+        pairs = ((new, comparison_text(old)) for old in history)
+        # Ordered results preserve the earliest match on ties. Only text crosses processes.
+        scores = pool.map(_compare_scripts, pairs, chunksize=2) if pool else map(_compare_scripts, pairs)
+        for old, similarity in zip(history, scores):
+            if similarity > score:
+                score, match = similarity, old.title
     return {'method': 'Normalized hook, logline and script comparison', 'score': round(score, 3),
             'closest': match, 'rejected': score >= .83, 'library_size': len(history)}
 

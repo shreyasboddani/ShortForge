@@ -1171,7 +1171,7 @@ def audit_cloud_story(cloud_story, episode):
 
 
 def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS, history=(), world='coast',
-                        notify=None, use_local_art=None, anime=None):
+                        notify=None, use_local_art=None, anime=None, comparison_pool=None):
     """Compile a CloudStory (written by ChatGPT) into a verified Episode using Gemma 26B unseen sculptor + Blender."""
     say = notify or (lambda msg: None)
     if isinstance(cloud_story, CloudManifestV2):
@@ -1379,7 +1379,7 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
     episode = Episode.model_validate(ep_dict)
     digest = blake2s(f'{episode.title}\n{episode.logline}'.encode(), digest_size=4).digest()
     episode = episode.model_copy(update={'seed': int.from_bytes(digest, 'big') & 0x7fffffff})
-    report = originality(episode, history)
+    report = originality(episode, history, pool=comparison_pool)
     report.update(writer='chatgpt-cloud', writer_path='cloud-hybrid', premise=premise.model_dump(),
                   script=script, target_seconds=seconds, production=production.model_dump(mode='json'),
                   staging_audit=audit_cloud_story(cloud_story, episode),
@@ -1442,6 +1442,13 @@ def enqueue_cloud_batch(raw_or_path, mode='block_story', preset='balanced', seco
         rows = jobs(batch)
         past = studio_history()
         with ExitStack() as stack:
+            # Amortize Windows process startup across the batch. Leave cores for Qt and audio.
+            comparison_pool = None
+            if len(past) >= 16:
+                from concurrent.futures import ProcessPoolExecutor
+                from os import cpu_count
+                comparison_pool = stack.enter_context(ProcessPoolExecutor(
+                    max_workers=max(1, min(3, (cpu_count() or 2) - 1))))
             if use_local_writer:
                 try:
                     stack.enter_context(local_writer(Limits()))
@@ -1457,7 +1464,8 @@ def enqueue_cloud_batch(raw_or_path, mode='block_story', preset='balanced', seco
                     message = f'Staging cloud story {idx}/{len(stories)}: {item.title}'
                     say(message)
                     set_job(jid, 'writing', message)
-                    past.append(stage_cloud_job(row, item, past, say, use_local_art=use_local_writer))
+                    past.append(stage_cloud_job(row, item, past, say, use_local_art=use_local_writer,
+                                                comparison_pool=comparison_pool))
                 except Exception as error:
                     set_job(jid, 'queued', 'Retry staging from saved JSON', error=str(error)[:900])
                     say(f'{item.title} queued for recovery ({str(error)[:160]})')
@@ -1470,7 +1478,7 @@ def enqueue_cloud_batch(raw_or_path, mode='block_story', preset='balanced', seco
     return batch, len(stories)
 
 
-def stage_cloud_job(row, item, past, notify, *, use_local_art, saved_design=None):
+def stage_cloud_job(row, item, past, notify, *, use_local_art, saved_design=None, comparison_pool=None):
     """Commit a complete, checked plan last. A failed write leaves its source resumable."""
     from story import visual_preflight
     cfg = row['config']
@@ -1479,7 +1487,8 @@ def stage_cloud_job(row, item, past, notify, *, use_local_art, saved_design=None
         from anime_cloud import snapshot, U
         extra['anime'] = snapshot(item,U.load_profile(item.anime.universe_id))
     episode, report = compile_cloud_story(item, mode=cfg['mode'], seconds=cfg['seconds'],
-                                          history=past, notify=notify, use_local_art=use_local_art, **extra)
+                                          history=past, notify=notify, use_local_art=use_local_art,
+                                          comparison_pool=comparison_pool, **extra)
     if saved_design is not None:
         episode.design = saved_design
         episode = Episode.model_validate(episode.model_dump())

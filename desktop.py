@@ -638,7 +638,9 @@ class StudioWindow(QMainWindow):
         self.titles = {row['id']: row['title'] for row in rows if row['title']}
         was_outside = self.outside is not None
         self.look_outside(rows)
-        self.refresh_queue(rows)
+        # go(1) refreshes on entry. Avoid rebuilding a hidden tree on every staging update.
+        if self.pages.currentIndex() == 1:
+            self.refresh_queue(rows)
         self.update_progress(rows)
         to_review = sum(row['status'] == 'review' for row in rows)
         active = sum(row['status'] in ('writing', 'rendering') for row in rows) if self.producing() else 0

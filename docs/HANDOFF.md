@@ -356,3 +356,7 @@ anime_cloud.parse_batch validates each world separately before queue creation an
 ## Draft-world auto-upload · 2026-12-14
 
 Supersedes the mixed import note above. Draft lore still defaults to manual review. The new batch-only public YouTube checkbox explicitly includes draft profiles and resets when input changes. Existing soundtrack and post-render QA checks remain. Verified in an isolated Qt run with ten worlds and simulated render dispatch. No live upload.
+
+## Staging responsiveness · 2026-12-14
+
+Studio already runs staging on a thread. For cloud-source imports with at least 16 earlier episodes, cloud_story.enqueue_cloud_batch now shares up to three comparison processes across the batch. story.originality sends normalized text only and preserves order, exact title precedence and thresholds. Queue tree updates defer while hidden. An isolated ten-story staging run with 16 comparison fixtures took 8.26 s, with a 27 ms maximum interval on a 20 ms Qt timer. This is not a full desktop or render benchmark. 225 tests passed.
