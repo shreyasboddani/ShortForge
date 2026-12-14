@@ -244,3 +244,30 @@ Cloud Auto defaults to five 120-second stories. Restart Studio, copy the full wr
 e8949dd added antagonist staging. 60010d5 applies anime_direction.perform during cloud compilation, resolving actions, actor, camera and featured power users from line cues. Use anime_cloud.py and tests/test_anime_performance.py for the writer contract and regressions. Recompile source JSON to refresh older plans. Existing videos stay unchanged.
 
 218 tests passed including Classic compatibility checks. Laundry Boy local Blender preview passed verify-cut at 124.9 seconds, 432×768, 30 fps. The 39 shots use 14 action labels and 8 camera labels. Sampled frames show the noble and vortex, separate orange and blue casts in shots 20–21 and Kit offering in 25. Shot 20 previously showed the lead's green magic. Sparks still read weakly as flame and steam. A cast cue cannot simulate water turning to steam. Repeated two-shots remain. Prioritize persistent supporting actors, cloth contact and state changes across cuts in blender/journey.py and blender/rules.py. Verify each outcome in motion before release. Technical QA does not certify story fidelity.
+
+## 2026-12-14 Anime engine revision · d56edbc..518e8d7
+
+Five local commits after be9cad5 change only anime renders. Classic scene digests are identical, and 248 tests pass.
+- **World events on cue** (d56edbc): an anime-only finish at about twice the render time. It adds double samples, ray-traced reflections, AO, soft shadows, bloom and a vignette.
+- **Render revision** (3d43f06, 5e3f1e3):
+  - Clean in-shot cuts.
+  - A readable ball with a glow and afterimages, and camera checks for it.
+  - Foreground crowd left out of the lens.
+  - Court furniture moved to the side wall.
+  - An arena hall of its own.
+  - Focus on the speaker.
+- **Owner feedback and a genre reference video** (518e8d7):
+  - Rebuilt hair: chunky spikes, a smooth crown, full twin tails, curls, a sports headband.
+  - Head-tag declutter, so no more "TEAM TEAM" stacks.
+  - One-word ALL-CAPS yellow captions.
+  - Chest-up dialogue close-ups and a two-tone rim light.
+  - Arena fans as mini avatars.
+  - Proofs now carry the mixed soundtrack.
+- **Proof:** *Nine Steps Behind the Line*, a new story, rendered in full. 35/35 shots, 1080×1920, 126.4 s, about 70 min.
+- **Schema:** the anime-1 contract is unchanged, so no GPT prompt update is needed.
+- **Open:**
+  - Block heads for the cast.
+  - Dark coloured-light sets.
+  - Magic-circle, lightning and white-flash effects.
+  - Shot 28's dig is framed from behind.
+  - Shot 17's opening frame sits off-centre.

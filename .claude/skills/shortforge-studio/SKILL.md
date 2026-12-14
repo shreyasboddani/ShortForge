@@ -181,6 +181,13 @@ The Anime page now also drives a ChatGPT writer from researched universe profile
   - `blender/rules.py` `styled_fx` draws slash, beam and ring casts and ring and flare power-ups. Orb and sparks stay the default.
   - Classic jobs carry no `anime` key, so none of this runs for them. Scene-graph digests of six Classic jobs are identical before and after the change.
   - `tests/test_anime_render_styles.py` locks the costume list to the schema.
+  - **Anime finish (December 14, all anime only, Classic digests identical).** Read before touching anime looks:
+    - Hair: `cap()` has a smooth crown and parts its locks only toward the ends. Spiky and wild hair is 8-10 chunky spikes rooted inside the mass. Curls are puffs that keep the face (-y) clear. A headband is a tilted sports band sunk into the hair (`fit_items`). Check any hair change on every style before a full render.
+    - Head tags: `anime_motion.declutter` runs after the final camera. It hides any tag within 3% of the frame of a stronger one (the cast beats the crowd, nearer beats farther) and logs `DECLUTTER`.
+    - Captions: `sound.captions(..., anime=True)` shows one ALL-CAPS Arial Black word at a time, yellow with a dark violet outline, at 58% of the height. `media.render` passes `anime=bool(episode.anime)`. The Classic two-word captions are untouched.
+    - Framing: anime `left`/`right` shots that don't hold a prop are chest-up (`camera_view`, `cam['anime']`). `anime_motion.rim_lights` adds a two-tone back rim per actor.
+    - Arena fans are mini avatars: a block head, a hair slab and eyes.
+    - Proof harness: `scripts/anime_proof.py` mixes the configured soundtrack with `media.master_audio`, so proofs sound like real cuts.
 - **Verify offline.** Parse the package, `inherit`, `compile_cloud_story(..., mode='anime_drama', use_local_art=False, anime=snapshot(...))`, save the Episode JSON outside Git, then run `shortforge.py render <episode.json>` and `shortforge.py verify-cut <folder>`. Don't use `enqueue_anime` for tests, because it appends to the owner's anime history.
 
 ## Model roles
