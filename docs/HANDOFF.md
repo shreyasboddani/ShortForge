@@ -1,5 +1,23 @@
 # ShortForge handoff
 
+## December 13 · Anime Universe Studio (anime-1) complete
+
+- **100 hand-written universe profiles** in `anime/universes/`, indexed in `anime/index.json`. `tools/anime_profiles.py check` validates the schema, denylists, depth and the templated-prose gate (0 of 100 flagged). Status stays `draft` until two sources are verified; see `anime/RESEARCH_TODO.md`.
+- **Denylist gotcha.** Canon names are matched case-insensitively at word boundaries across the title, the aliases, characters, moves, famous lines and combos. A common word in a denylist ("Hope", "Light", "Demon Slayer" as an alias) rejects every story that uses it. Keep canon denylists to proper nouns.
+- **Costumes and powers (Phase 5).** Anime jobs choose one of the outfits robe_cape, noble_coat, haori, kimono, gakuran, hero_suit, combat_suit or armor_light, and one of the power styles slash, beam, ring or flare. These are gated on `job.anime`, and Classic scene digests are unchanged.
+- **Hero models.** Every universe has a `render_map.hero_model`, a distinct original lead design that avoids the canon look. It sets hair (11 shapes), hair and eye colour, coat, trim and one of 16 accessories built in `journey.anime_accessory`. Look sheets are in `%LOCALAPPDATA%\ShortForge\lookdev\anime-models`.
+- **Profile writer.** `tools/anime_profiles.py writer [id] [--fetch]` prints the ChatGPT setup or request and, with `--fetch`, saves `anime/<id>.draft.json`. Drafts are gitignored; gate them with `check` first.
+- **Offline end-to-end benchmark (Phase 6):**
+  - Black Clover: *The Laundry Boy*, from `anime/gold.json`.
+  - Demon Slayer: *Little Fish*, a local test package.
+  - Both went through compile, Blender, assembly and `verify-cut`. Timings and the frames checked are in [the anime audit](../anime/AUDIT.md).
+- **Prompts.** The setup prompt, update prompt and an example Black Clover batch prompt come from `anime_cloud.py`. The owner's vault keeps a printed copy.
+- **Not yet done.** No live ChatGPT anime batch has run. Profiles are unverified drafts. A 2D renderer is planned in the vault but not started.
+
+## December 13 · Local review and context
+
+The owner's local vault now has a Studio Desk, Film Atlas, shot-level review briefs, and a separate manual review workflow. Start with CURRENT STATE and Vault Refresh. Use a film ID and shot number for an issue, then verify against the actual cut. A saved plan, a finished file, approval and publication are separate observations. The vault, source transcripts, runtime data and previews stay outside this repository. No Studio behavior changed in this documentation pass.
+
 ## December 12 · Performances, authored 3D models, render retries
 
 - Beats accept an optional `performance` (play_drums, piano, chess, pull_chair, swing_door, readout, sing, bow, aside). `cloud_direction.performances` also reads concrete verbs (pins, deposits, counts doors, taps, scans). Blender stages each with its own equipment and camera. `blender/stride.py` matches walk steps to distance.

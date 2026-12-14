@@ -214,3 +214,23 @@ Owner rejected the Godot visual preview. Godot engine sources, setup controls an
 ## Follow-up to the December 9 local validation
 
 Base `c6ab6cca3d74b763afb483bee02118a1d1fcbe50` incorporates the four local fixes and the reported 140 passing tests. The new changes address the observed clipped face: actual head/eye, acting-hand, prop and label projections are checked over the full frame grid. An explicitly opted-in `framing=fit` computes one constant FOV bounded by `max_fit_fov`; it never changes camera position or invents camera motion. `required_ids` adds exact subject IDs. Geometry failures cannot be overridden by a vision pass. Camera fit and diagnostics are recorded in the sync report. New strict set lighting fields and subtle surface finishes preserve original detailed assets; the porch fixture adds exact native sconce, mat and flower-planter geometry. The Studio preview adds reversible suppression of default template objects, an exact-frame inspection mode and callback timing counters. Editor capture resolution and actual delivered video FPS are still not established. The original local fixes are preserved. The new changes have not run on Windows yet; do not claim a fresh pass.
+
+
+## Anime Universe Studio, contract anime-1 (December 13, 2026)
+
+- Anime is a separate line. Its profiles, writer packets, validators and render context are gated on `job.anime`.
+- Classic prompts, schema and shot plans are SHA-256 locked by `tests/test_main_path_locked.py`. Classic Blender scene digests were compared before and after every render change.
+- **Profiles.** 100 hand-written profiles, 0 templated. `tools/anime_profiles.py` provides `check`, `index`, `templated` and `writer`.
+- **Writer and validation.** The writer is `anime_cloud.py`, with `ANIME_SETUP_PROMPT`, `ANIME_UPDATE_PROMPT` and `build_anime_batch_prompt`. `validate_anime_package` checks:
+  - the rule sentence and "My name is";
+  - clue at or before 40% and reveal at or after 60%;
+  - at least 4 universe terms, and canon nouns within budget;
+  - threat beats seen before the reveal;
+  - the power colour and authored geometry;
+  - 444–472 words for 120 s.
+- **Rendering.**
+  - 8 anime outfits and 4 power styles.
+  - A per-universe hero model with 3 new hair shapes and 16 accessories.
+  - Power colours follow each universe's palette.
+- **Verification.** 206 unit tests pass. Two offline 120 s anime films were rendered and passed `verify-cut`. The benchmark is in `anime/AUDIT.md`.
+- **Limits.** The renderer is stylised 3D, not 2D anime linework. Profiles are drafts until verified. The first live ChatGPT batch still needs the owner.

@@ -158,6 +158,29 @@ grabs the king; my book holds a black sword that cuts through magic; the king cr
   (`varied=job['mode'] == 'anime_drama'`); the narrator's empty power is black and its effects show violet.
 - `studio.run_batch` skips the world direction and story arc for anime jobs.
 
+### Anime Universe Studio (contract `anime-1`, December 2026)
+
+The Anime page now also drives a ChatGPT writer from researched universe profiles. Classic prompts are hash-locked by `tests/test_main_path_locked.py`, so never edit them for anime work.
+
+- **Profiles.** `anime/universes/<id>.json` holds 100 profiles typed by `anime_universe.UniverseProfile`, with `anime/index.json` as the directory. Every profile is depth ≥70, and none is duplicated or templated.
+  - `tools/anime_profiles.py` provides `check`, `score`, `dupes`, `templated`, `packet <id> --level 1` and `index`. `check` fails on templated prose.
+  - Status `draft` keeps a universe off auto-upload. `anime/RESEARCH_TODO.md` lists the source checks that are still open.
+- **Profile writer.** `tools/anime_profiles.py writer` prints the ChatGPT setup (schema, enums, depth and prose floors). `writer <id>` prints a new-or-revise request. `writer <id> --fetch` sends it to the owner's "ShortForge Profile Writer" chat through `cloud_browser.fetch_stories_from_chatgpt(profile_request=...)` and saves `anime/<id>.draft.json`. Gate the draft with `check` before installing.
+- **Denylist gotcha.** `guardrails.canon_characters`, `signature_moves` and `famous_lines` are matched case-insensitively at word boundaries against the script and metadata. Never list a bare common word such as "Coco" or "Caiman". Qualify it ("Coco the apprentice") or it bans ordinary narration.
+- **Writer contract.** `anime_cloud.ANIME_SETUP_PROMPT` is sent once per chat, and `ANIME_UPDATE_PROMPT` switches an old chat over. `build_anime_batch_prompt(profile, builder, history)` builds each batch. `parse()` then `validate_anime_package()` check:
+  - sentence 1 is the rule and sentence 2 is "My name is X,";
+  - the clue comes in the first 40% and the reveal in the last 40%;
+  - four spoken terms, four lore rules and two named normal categories appear before the reveal;
+  - the hero colour, 4–8 places with landmarks, all geometry, and no canon names, aliases or moves.
+  `anime/gold.json` is the worked example.
+- **Render.** `snapshot()` puts `anime` on the Episode, including `target_outfit` from the hero's wardrobe and `cast_style`/`power_style` from `render_map`.
+  - `blender/journey.py` `ANIME_OUTFITS`/`anime_outfit` dress the hero in robe_cape, noble_coat, haori, kimono, gakuran, hero_suit, combat_suit, armor_light or gi.
+  - `render_map.hero_model` (`HeroModel`) gives every universe its own lead look: one of 11 hair shapes (including the anime-only wild, twin_tails and topknot), a hair and eye colour, coat and trim swatches, and one of 16 accessories in `journey.anime_accessory`. Examples are a kasa, a witch hat, horns, a hip katana, a grimoire and a pushed-up mask. `main()` applies it to the left actor only. Each design must avoid the canon lead's look, and a test keeps all 100 distinct.
+  - `blender/rules.py` `styled_fx` draws slash, beam and ring casts and ring and flare power-ups. Orb and sparks stay the default.
+  - Classic jobs carry no `anime` key, so none of this runs for them. Scene-graph digests of six Classic jobs are identical before and after the change.
+  - `tests/test_anime_render_styles.py` locks the costume list to the schema.
+- **Verify offline.** Parse the package, `inherit`, `compile_cloud_story(..., mode='anime_drama', use_local_art=False, anime=snapshot(...))`, save the Episode JSON outside Git, then run `shortforge.py render <episode.json>` and `shortforge.py verify-cut <folder>`. Don't use `enqueue_anime` for tests, because it appends to the owner's anime history.
+
 ## Model roles
 
 - Story writer: `qwen3.6:35b-a3b` (strongest, default) — picked on Create in the app.
