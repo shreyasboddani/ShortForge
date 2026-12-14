@@ -45,6 +45,14 @@ class AnimeThreat(Strict):
     kind: str                                             # profile threat id
     beats: list[str] = Field(min_length=2)                # category ids it defeats ON SCREEN
     weakness_link: str                                    # why the hero's power answers it under the rules
+    form: Literal[('',)+D.FORMS] = ''                     # how it looks on screen; '' = from the profile threat
+    color: Literal[('',)+D.COLORS] = ''
+    words: list[str] = Field(default_factory=list, max_length=4)  # nouns the script calls it ("bubble")
+
+class AnimeVillain(Strict):                               # the person behind the threat, or the threat itself
+    name: str                                             # as the script names them ("the noble")
+    look: U.HeroModel | None = None                       # hair, eyes, coat; any colours, unlike the world uniform
+    aura: Literal[('',)+D.COLORS] = ''
 
 class LoreCheck(Strict):
     rule: str                                             # profile rule id
@@ -65,6 +73,7 @@ class AnimeBlock(Strict):
     not_canon: str                                        # one sentence: why this is not a canon plot
     hero_look: U.HeroModel | None = None                  # optional per-story lead look; default: the universe's
     other_look: U.HeroModel | None = None                 # optional look for the other speaker (hair, eyes, item)
+    villain: AnimeVillain | None = None                   # a person the audience must see (a rival, noble, boss)
 
 class AnimeBeat(C.CloudBeat):                             # a storyboard beat: Classic cues plus anime direction
     move: Literal[('',)+D.MOVES] = ''
@@ -72,6 +81,7 @@ class AnimeBeat(C.CloudBeat):                             # a storyboard beat: C
     sfx: list[Literal[D.SFX]] = Field(default_factory=list, max_length=3)
     transition: Literal[('',)+D.TRANSITIONS] = ''
     intensity: int = Field(0, ge=0, le=5)
+    on_screen: list[Literal[D.ON_SCREEN]] = Field(default_factory=list, max_length=3)  # who else is in the shot
 
 class AnimeStory(CloudStory):                             # inherits every Classic field and its validation
     beats: list[AnimeBeat] = Field(default_factory=list)
@@ -131,6 +141,41 @@ def inherit(s,p):
     return s
 
 
+def cast_threat(s, p):
+    """The threat's on-screen look and its villain. A blank form or colour comes from the profile threat; a threat
+    that is a person (a rival, a noble) is a villain on screen, not a creature; "a noble's cleaning spell" in the
+    script makes the noble the villain and "spell" a name for the threat."""
+    import writer as W
+    b, t = s.anime, s.anime.threat
+    row = next((x for x in p.threats if x.id == t.kind), None)
+    text = ' '.join(filter(None, (t.kind, row and row.kind, row and row.signature, t.name)))
+    person = D.is_person(' '.join(filter(None, (t.kind, row and row.kind))))
+    form = t.form or ('none' if person else D.form_for(' '.join(filter(None, (t.kind, row and row.kind, t.name))),
+                                                     text))
+    words = [*t.words, *D.FORM_NOUNS.get(form, ())]
+    lines = [x.line for x in s.beats] or re.split(r'(?<=[.!?])\s+', s.script)
+    who, noun = D.find_villain(lines, [*words, *re.findall(r'[A-Za-z]{4,}', t.name)])
+    who = who or D.find_villain([row.kind] if row else [], None)[0]
+    out = {}
+    if form != 'none':
+        color = t.color or next((c for c, pat in W.CREATURE_COLORS if re.search(pat, text, re.I)), 'purple')
+        out['threat_look'] = dict(name=t.name[:44], shape=form, color=color, words='|'.join(map(re.escape, words)),
+                                  later=re.escape(noun or ''))  # "his spell" means the threat once it is on screen
+    v = b.villain or (AnimeVillain(name=t.name) if person else AnimeVillain(name=who) if who else None)
+    if v:
+        out['villain'] = dict(name=v.name, look=(v.look or villain_look(v.name)).model_dump(), aura=v.aura or 'purple')
+    return out
+
+
+def villain_look(name):
+    """A default villain model when the writer gave none: dark coat, its own hair, fixed per name."""
+    h = sum(map(ord, name))
+    return U.HeroModel(hair=('swept', 'long', 'spiky', 'wild', 'ponytail', 'bob')[h % 6],
+                       hair_color=('black', 'white', 'ash', 'purple', 'red', 'blue')[h // 6 % 6],
+                       eyes=('red', 'violet', 'gold', 'gray')[h // 36 % 4],
+                       coat=('ink', 'charcoal', 'purple', 'red')[h // 144 % 4], trim='gold', accessory='none')
+
+
 def snapshot(s,p):
     b=s.anime
     look,other=b.hero_look,b.other_look
@@ -141,7 +186,8 @@ def snapshot(s,p):
                 cast_style=p.render_map.cast_style,power_style=p.render_map.power_style,
                 hero_model=(look or p.render_map.hero_model).model_dump() if look or p.render_map.hero_model else {},
                 other_model=other.model_dump() if other else {},
-                direction={x.line: x.model_dump(include=set(D.KEYS)) for x in getattr(s, 'beats', ()) if isinstance(x, AnimeBeat)},
+                direction={x.line: x.model_dump(include={*D.KEYS, 'on_screen'}) for x in getattr(s, 'beats', ()) if isinstance(x, AnimeBeat)},
+                **cast_threat(s, p),
                 reveal_line=b.hero.power.reveal_line,hero_color=b.hero.power.color,
                 architecture=p.render_map.architecture or '',accent=p.render_map.crowd_color,
                 # the other speaker wears the world's first faction uniform, as in the show

@@ -1370,8 +1370,11 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
                 shot['action'] = hint.action
                 shot['actor'] = hint.actor or 'left'
                 shot['blocking']['cast'] = hint.cast or 'both'
-        ep_dict['anime'] = {**anime, 'shot_direction': anime_direction.plan(
-            shots, aligned, anime.get('direction') or {}, anime.get('reveal_line', ''))}
+        plan = anime_direction.plan(shots, aligned, anime.get('direction') or {}, anime.get('reveal_line', ''))
+        if anime_direction.stage(shots, aligned, plan, anime) and not creature:  # the threat on screen, not only told
+            look = anime['threat_look']
+            ep_dict['creature'] = {k: look[k] for k in ('name', 'shape', 'color')}
+        ep_dict['anime'] = {**anime, 'shot_direction': plan}
     episode = Episode.model_validate(ep_dict)
     digest = blake2s(f'{episode.title}\n{episode.logline}'.encode(), digest_size=4).digest()
     episode = episode.model_copy(update={'seed': int.from_bytes(digest, 'big') & 0x7fffffff})

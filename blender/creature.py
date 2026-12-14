@@ -10,7 +10,7 @@ import math
 import bpy
 from mathutils import Vector
 
-from scene import box, ellipsoid, key, material, pivot, rod
+from scene import box, ellipsoid, key, material, pivot, rod, torus
 
 SKINS = {  # body color, metal, roughness, eye/glow color
     'silver': ((.62, .64, .68), .95, .12, (1, .25, .15)),
@@ -33,7 +33,7 @@ def glow(name, color, power):
 def build(look, state, interior, frames, still_skin='stone', where=(.35, 2.5)):
     """Make the creature and key its motion over the shot. Returns the root object."""
     color, metal, rough, eye = SKINS.get(look.get('color'), SKINS['purple'])
-    if state == 'still':
+    if state == 'still' and look.get('shape') != 'vortex':
         color, metal, rough = STILL.get(still_skin, STILL['stone']), .1, .9
     elif sum(color) < .3:  # a black monster is a deep bruise purple, or it disappears into the night
         color = (.1, .06, .14)
@@ -45,8 +45,35 @@ def build(look, state, interior, frames, still_skin='stone', where=(.35, 2.5)):
     height = 2.75 if interior else 4.4
     root = pivot('Creature', (where[0], where[1], 0))
     shape = look.get('shape', 'blob')
-    limbs = []
-    if shape == 'blob':  # one towering, heaving body with a glowing maw, spines and thick reaching tendrils
+    limbs, spin = [], []
+    if shape == 'vortex':  # anime: a runaway spell, a spinning bubble that drags the air and debris round it
+        h = height * .82
+        import rules  # the aura's rim-only shell: clear in the middle so the cast behind it still reads
+        tint = {'purple': 'violet', 'silver': 'white', 'black': 'violet'}.get(look.get('color'), look.get('color'))
+        shell = rules.veil(tint if tint in rules.GLOW else 'violet', .9, 6)
+        ellipsoid('Vortex bubble', (0, 0, h * .55), (h * .5, h * .5, h * .5), shell, root)
+        ellipsoid('Vortex core', (0, 0, h * .55), (h * .12,) * 3, glow('Vortex core glow', eye, 25), root)
+        band = glow('Vortex band', eye, 3.5)
+        for k in range(4):  # tilted swirl bands, each spinning at its own speed
+            ring = pivot('Vortex swirl', (0, 0, h * .55), root)
+            ring.rotation_euler = (.5 + .35 * k, .3 * k, 0)
+            torus('Vortex band', (0, 0, 0), h * (.42 + .05 * k), .025, band, ring)
+            spin.append((ring, 1.6 + .7 * k))
+        orbit = pivot('Vortex debris', (0, 0, h * .3), root)  # socks, a bucket, a shingle swept round the base
+        junk = material('Vortex debris', (.7, .66, .58), 0, .6)
+        for k in range(9):
+            a = k * 2.4
+            box('Debris', (math.cos(a) * h * (.62 + .05 * (k % 3)), math.sin(a) * h * .62, (k % 4) * .3),
+                (.18, .1, .06 + .04 * (k % 2)), junk, .02, orbit).rotation_euler = (a, a * .5, a)
+        spin.append((orbit, 2.4))
+        floor = torus('Vortex ground swirl', (0, 0, .05), h * .7, .05, band, root)
+        floor.scale.z = .2
+        if state == 'still':  # a stopped spell pops: the bubble shrinks away over the first half of the shot
+            root.scale = (1, 1, 1)
+            key(root, 1, 'scale')
+            root.scale = (.01, .01, .01)
+            key(root, max(2, frames // 2), 'scale')
+    elif shape == 'blob':  # one towering, heaving body with a glowing maw, spines and thick reaching tendrils
         h = height
         ellipsoid('Creature body', (0, 0, h * .42), (h * .34, h * .28, h * .44), skin, root)
         ellipsoid('Creature base', (0, .05, h * .1), (h * .46, h * .38, h * .14), skin, root)
@@ -113,8 +140,11 @@ def build(look, state, interior, frames, still_skin='stone', where=(.35, 2.5)):
         obj.location = (0, -1.1, height * .55)
     for frame in range(1, frames + 1, 3):  # breathing, looming and reaching; a beaten creature does not move
         t = frame / 30
-        if state == 'still':
-            break
+        for ring, speed in spin:
+            ring.rotation_euler.z = t * speed * (1 if state != 'still' else .3)
+            key(ring, frame, 'rotation_euler')
+        if state == 'still' or shape == 'vortex':
+            continue
         root.scale = (1 + .025 * math.sin(t * 3.1), 1, 1 + .05 * math.sin(t * 3.1 + .6))
         root.rotation_euler.x = -.06 - .04 * math.sin(t * 1.7)
         key(root, frame, 'scale', 'rotation_euler')

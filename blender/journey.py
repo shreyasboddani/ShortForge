@@ -472,6 +472,8 @@ ANIME_HAIR = {'black': (.025, .022, .03), 'brown': (.12, .055, .03), 'chestnut':
               'ash': (.38, .37, .36), 'white': (.80, .80, .82), 'red': (.50, .05, .04), 'orange': (.75, .25, .05),
               'pink': (.80, .30, .45), 'blue': (.06, .15, .55), 'teal': (.04, .38, .38), 'green': (.08, .35, .10),
               'purple': (.25, .08, .45)}
+ANIME_AURA = {'silver': (.8, .85, 1), 'black': (.5, .2, .9), 'red': (1, .25, .1), 'blue': (.3, .6, 1),
+              'green': (.4, 1, .3), 'purple': (.7, .3, 1), 'gold': (1, .8, .3), 'white': (.9, .95, 1)}
 ANIME_EYES = {'brown': (.26, .16, .08), 'blue': (.12, .32, .62), 'green': (.14, .48, .26), 'gold': (.70, .48, .08),
               'red': (.60, .06, .05), 'violet': (.36, .14, .60), 'gray': (.35, .37, .40)}
 
@@ -1870,9 +1872,9 @@ def clear_view(scene, cam, actors, parts, shot, frames, extra=()):
                   lambda a=actor: a[2].matrix_world.translation + Vector((-.24, 0, .05)),
                   lambda a=actor: a[2].matrix_world.translation + Vector((.24, 0, .05)),
                   lambda a=actor: a[1].matrix_world.translation]
-    mine.update(o for o in scene.objects if o.get('performance'))
+    mine.update(o for o in scene.objects if o.get('performance') or o.get('villain'))
     hidden = set()
-    ignore_names = ('Ground', 'Floor', 'Asphalt', 'Sidewalk', 'Rug', 'Back wall', 'Ceiling', 'Aura', 'Glowing')
+    ignore_names = ('Ground', 'Floor', 'Asphalt', 'Sidewalk', 'Rug', 'Back wall', 'Ceiling', 'Aura', 'Glowing', 'Vortex')
     for frame in sorted({1, max(1, frames // 4), max(1, frames // 2), max(1, 3 * frames // 4), frames, *extra}):
         scene.frame_set(frame)
         depsgraph = bpy.context.evaluated_depsgraph_get()
@@ -1918,6 +1920,8 @@ def clear_view(scene, cam, actors, parts, shot, frames, extra=()):
 
 
 def main(job):
+    global CREATURE_HEAD
+    CREATURE_HEAD = None  # one Blender may render several jobs (preview.py): never frame last shot's monster
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = 'BLENDER_EEVEE'
@@ -1981,7 +1985,6 @@ def main(job):
     if b.get('creature', 'none') != 'none' and job.get('creature'):
         import creature
 
-        global CREATURE_HEAD
         words = shot.get('text', '').casefold()
         inside = (story_set or {}).get('kind') == 'interior'
         # behind and between two people, or beside one person, so it is never hidden behind a body
@@ -1992,7 +1995,7 @@ def main(job):
         creature.clear_spot(monster)
         CREATURE_HEAD = creature.head(monster, inside)
     detail = focal_landmark(design, loc, b)
-    if detail:
+    if detail and not (CREATURE_HEAD is not None and job.get('anime')):  # anime: the threat takes its spot
         # A vertical frame sees roughly +-1.2 units at this depth. The old +-2.45 side spots put every landmark
         # out of shot. Stand it at the kit's back-center spot, behind and between the actors.
         anchor, scale = landmark_fit(detail)
@@ -2036,6 +2039,11 @@ def main(job):
             cast_look[stranger].update(silhouette=pick.choice(anime_avatar.CROWD_HAIR),
                                        anime_hair=ANIME_HAIR[pick.choice(anime_avatar.CROWD_COLORS)],
                                        eye_rgb=ANIME_EYES[pick.choice(sorted(ANIME_EYES))])
+    plans = anime.get('shot_direction') or []
+    seen = plans[job.get('index', 0)].get('on_screen') or [] if job.get('index', 0) < len(plans) else []
+    if stranger and 'villain' in seen and anime.get('villain'):  # the line is the villain's: they play the part
+        cast_look[stranger] = villain_look(anime['villain'])
+    villain = None
     actors = {side: rig(side, m, job['seed'] + (97 * extra_id if side == stranger else 0),
                         setting, cast_look.get(side))
               for side in ('left', 'right') if b['cast'] in (side, 'both')}
@@ -2043,6 +2051,8 @@ def main(job):
         import anime_avatar
         for side, actor in actors.items():
             anime_avatar.avatarize(actor, cast_look.get(side))
+        if 'villain' in seen and anime.get('villain') and not stranger:  # behind the threat, on screen when named
+            villain = villain_figure(anime['villain'], m, job, setting, b, actors, frames=job['frames'])
     sketch = actors.get(shot['actor']) if b.get('gesture') == 'sketch' else None
     if sketch:
         board = pivot('Sketch slate', (0, -.26, .36), sketch[1])
@@ -2211,10 +2221,86 @@ def main(job):
     if job.get('index', 0) < len(plans):  # anime only: the storyboard's camera move, hits and effects
         import anime_motion
         anime_motion.direct(scene, cam, actors, shot, job, frames, plans[job.get('index', 0)])
+    if villain:  # after the storyboard move, so the spot is judged through the final lens
+        frame_villain(scene, cam, actors, villain, frames)
     scene.frame_start = job.get('start', 1)
     scene.frame_end = job.get('end', frames)
     scene.render.filepath = str(Path(job['output']) / 'frame-')
     bpy.ops.render.render(animation=True)
+
+
+def villain_look(villain):
+    model = villain['look']
+    return dict(silhouette=model['hair'], jacket=model['coat'], trim=model['trim'], outfit='noble_coat',
+                anime_hair=ANIME_HAIR[model['hair_color']], eye_rgb=ANIME_EYES[model['eyes']],
+                accessory=model['accessory'], body_scale=1.08)
+
+
+def villain_figure(villain, m, job, setting, b, actors, frames):
+    """Anime only: the villain stands at the back on the far side, casting at the threat, lit in their aura."""
+    global CREATURE_HEAD
+    import anime_avatar
+    look = villain_look(villain)
+    actor = rig('right', m, job['seed'] + 4049, setting, look)
+    anime_avatar.avatarize(actor, look)
+    root, arms = actor[0], actor[7]
+    side = -1 if b.get('cast') == 'right' else 1  # the far side from the lead, who stands camera left
+    if CREATURE_HEAD is not None:  # at the threat's edge, pushing the spell into it, clear of the cast in front
+        root.location = (CREATURE_HEAD.x + side * 1.75, CREATURE_HEAD.y - .55, 0)
+        root.rotation_euler.z = side * -.9
+    else:  # alone: at the back on the far side, facing the cast
+        root.location = (side * 1.45, 1.2, 0)
+        root.rotation_euler.z = side * -.45  # turned toward the middle, where the threat looms
+    aura = bpy.data.lights.new('Villain aura', 'POINT')
+    aura.energy, aura.color, aura.shadow_soft_size = 160, ANIME_AURA.get(villain.get('aura'), (.7, .3, 1)), .5
+    light = bpy.data.objects.new('Villain aura', aura)
+    bpy.context.collection.objects.link(light)
+    light.parent, light.location = root, (0, -.6, 1.4)
+    for ob in (root, *root.children_recursive):
+        ob['villain'] = True
+    if CREATURE_HEAD is None:  # framing: a wide keeps the villain in the picture
+        CREATURE_HEAD = root.location + Vector((0, 0, 1.6))
+    return actor
+
+
+def frame_villain(scene, cam, actors, villain, frames):
+    """Once the camera is keyed: move the villain to the closest spot the lens sees at mid-shot without covering
+    or hiding behind the cast, turn them to the threat (or the cast), and raise both hands at it."""
+    from bpy_extras.object_utils import world_to_camera_view
+    root = villain[0]
+    scene.frame_set(max(1, frames // 2))
+    bodies = []  # each cast member's screen centre x and width
+    for a in actors.values():
+        top = world_to_camera_view(scene, cam, a[2].matrix_world.translation)
+        low = world_to_camera_view(scene, cam, a[0].matrix_world.translation)
+        bodies.append((top.x, .42 * abs(top.y - low.y), abs(top.y - low.y)))
+    tallest = max([h for _, _, h in bodies] or [.5])
+    best = None
+    for x in (-2.2, -1.8, -1.4, 1.4, 1.8, 2.2, -1.0, 1.0):
+        for y in (.4, .9, 1.4, 1.9, 2.4):
+            spot = Vector((x, y, 0))
+            low, top = world_to_camera_view(scene, cam, spot), world_to_camera_view(scene, cam, spot + Vector((0, 0, 1.9)))
+            size = top.y - low.y
+            gap = min([abs(top.x - x) - .5 * (w + .42 * size) for x, w, _ in bodies] or [1])
+            if top.z <= .5 or not (.1 < top.x < .9 and top.y < .97 and low.y > .02) or gap < .02 or size > tallest:
+                continue
+            score = size + .5 * min(gap, .2)  # as big as the cast allows, never overlapping a body
+            if best is None or score > best[0]:
+                best = (score, spot)
+    if best:
+        root.location = best[1]
+    aim = CREATURE_HEAD if CREATURE_HEAD is not None else sum((a[2].matrix_world.translation for a in actors.values()),
+                                                               Vector()) / max(1, len(actors))
+    face = Vector((aim.x - root.location.x, aim.y - root.location.y))
+    # the rig faces -y; a three-quarter turn at most, so the villain's face still reads to the lens
+    root.rotation_euler.z = max(-1.0, min(1.0, math.atan2(face.x, -face.y))) if face.length > .1 else 0
+    scene.frame_set(1)
+    bpy.context.view_layer.update()
+    for frame in (1, frames):  # both hands up at the threat, pushing harder as the shot goes on
+        for i in range(2):
+            reach_with_arm(villain, i, aim + Vector((0, 0, .3 * (frame > 1))), 1.)
+            key(villain[7][i], frame, 'rotation_euler')
+            key(villain[8][i], frame, 'rotation_euler')
 
 
 def action_equipment(shot, actors, m, job):

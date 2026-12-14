@@ -41,5 +41,6 @@ Remaining limits:
 - Bodies are still short-legged blocks. Longer legs would break sitting poses.
 - Kit pieces chosen from place names, such as the fence and fountain, still use Classic colours.
 - Wide interior shots leave the actors small.
+- The hair shell's crown shows a faint whorl where the locks meet.
 - A 2D renderer is planned in the owner's vault.
 

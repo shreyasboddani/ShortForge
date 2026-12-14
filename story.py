@@ -323,7 +323,7 @@ class CreatureLook(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
     name: Annotated[str, StringConstraints(strip_whitespace=True, max_length=44)] = 'the monster'
-    shape: Literal['blob', 'giant', 'beast']
+    shape: Literal['blob', 'giant', 'beast', 'vortex']  # vortex: anime runaway spells and storms
     color: Literal['silver', 'black', 'red', 'blue', 'green', 'purple', 'gold', 'white']
 
 

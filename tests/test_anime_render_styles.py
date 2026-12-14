@@ -40,8 +40,10 @@ class AnimeRenderStyles(unittest.TestCase):
 
         class Power: reveal_line, color = '', 'green'
         class Hero: wardrobe, power = dress.id, Power
-        class Brief: hero, story_shape, axes, hero_look, other_look = Hero, 'underdog_reveal', {}, None, None
-        class Story: anime = Brief
+        class Threat: name, kind, form, color, words = 'Wash Spin', 'runaway_spell', '', '', []
+        class Brief: hero, story_shape, axes, hero_look, other_look, threat, villain = (Hero, 'underdog_reveal', {},
+                                                                                        None, None, Threat, None)
+        class Story: anime, beats, script = Brief, [], ''
         snap = ac.snapshot(Story, p)
         self.assertEqual(snap['target_outfit'], dress.target_outfit)
         self.assertEqual((snap['cast_style'], snap['power_style']), (p.render_map.cast_style, p.render_map.power_style))
