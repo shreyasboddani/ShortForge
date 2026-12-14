@@ -36,6 +36,13 @@ class AnimePage(TestCase):
             self.assertEqual(win.pages.currentIndex(),6)
             win.go(5)
             self.assertEqual(win.pages.currentIndex(),win.pages.count()-1)
+            self.assertTrue(win.anime_view.isHidden() or not win.anime_view.isVisible())
+            self.assertEqual(win.anime_builder(),dict(count=5,seconds=120,avoid=True))
+            if folder:=os.environ.get('SF_ANIME_SCREENSHOTS'):
+                win.resize(1280,800)
+                self.app.processEvents()
+                win.grab().save(str(Path(folder)/'quick.png'))
+            win.anime_advanced.setChecked(True)
             for uid in ('black_clover','demon_slayer','naruto'):
                 win.settings.setValue('anime/universe',uid)
                 win.anime_filter()

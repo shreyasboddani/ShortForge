@@ -804,10 +804,12 @@ class StudioWindow(QMainWindow):
     def build_anime(self):
         import anime_cloud as ac
         from PySide6.QtWidgets import QBoxLayout, QListView, QSizePolicy
-        widget, root = self.page('Anime Universe Studio', 'Original cast   /   Classic Blender   /   Separate anime-1 writer')
+        widget, root = self.page('Anime Universe Studio', 'ChatGPT writes the story and directs each shot. Blender renders it on this PC.')
         scroller = QScrollArea()
         scroller.setWidgetResizable(True)
         scroller.setFrameShape(QFrame.NoFrame)
+        self.anime_advanced=QCheckBox('Show universe library and manual controls')
+        root.addWidget(self.anime_advanced)
         root.addWidget(scroller)
         inner = QWidget()
         scroller.setWidget(inner)
@@ -815,7 +817,18 @@ class StudioWindow(QMainWindow):
         self.anime_columns = columns
         library, left = card('Universes')
         detail, middle = card('World guide')
-        controls, right = card('Story builder')
+        controls, main = card('Cloud writer')
+        manual=QWidget()
+        right=QVBoxLayout(manual)
+        main.addWidget(manual)
+        quick=QWidget()
+        simple=QVBoxLayout(quick)
+        simple.setContentsMargins(0,0,0,0)
+        self.anime_quick_title=label('','muted')
+        simple.addWidget(self.anime_quick_title)
+        simple.addLayout(layout_buttons(button('Suggest another world',self.suggest_anime),
+                                        button('Copy writer update',lambda:self.anime_copy('setup'))))
+        main.addWidget(quick)
         for part, weight in ((library, 3),(detail,4),(controls,4)):
             part.setMinimumWidth(214)
             columns.addWidget(part,weight)
@@ -897,26 +910,31 @@ class StudioWindow(QMainWindow):
         self.anime_cloud_panel=panel=QWidget()
         box=QVBoxLayout(panel)
         box.setContentsMargins(0,0,0,0)
-        box.addLayout(layout_buttons(button('Copy setup',lambda:self.anime_copy('setup')),
+        right.addLayout(layout_buttons(button('Copy setup',lambda:self.anime_copy('setup')),
                                      button('Copy update',lambda:self.anime_copy('update'))))
         box.addWidget(button('Copy batch prompt',lambda:self.anime_copy('batch'),True))
         box.addWidget(button('Fetch from ChatGPT',lambda:self.anime_task('fetch')))
-        self.anime_raw=multiline(placeholder='Paste anime-1 JSON',height=85)
+        self.anime_raw=multiline(placeholder='Paste the JSON reply here or open the file below.',height=105)
         box.addWidget(self.anime_raw)
         box.addLayout(layout_buttons(button('Open JSON',self.anime_open),button('Check',lambda:self.anime_task('check'))))
         self.anime_auto=check('auto','Auto-upload · public YouTube')
         box.addWidget(self.anime_auto)
         box.addWidget(button('Stage && render'.replace('&&','&'),lambda:self.anime_task('stage'),True))
-        right.addWidget(panel)
+        main.addWidget(panel)
         self.anime_button=button('Write locally',self.create_anime,True)
         right.addWidget(self.anime_button)
         self.anime_report=multiline(read_only=True,height=76,placeholder='Story checks and import results')
-        right.addWidget(self.anime_report)
-        right.addStretch()
+        main.addWidget(self.anime_report)
+        main.addStretch()
         def switch():
-            cloud=self.anime_writer.currentData()=='cloud'
+            detailed=self.anime_advanced.isChecked()
+            for w in (library,detail,manual):
+                w.setVisible(detailed)
+            quick.setVisible(not detailed)
+            cloud=not detailed or self.anime_writer.currentData()=='cloud'
             panel.setVisible(cloud)
             self.anime_button.setVisible(not cloud)
+        self.anime_advanced.toggled.connect(switch)
         self.anime_writer.currentIndexChanged.connect(switch)
         switch()
         self.events.anime_text.connect(self.anime_raw.setPlainText)
@@ -929,6 +947,11 @@ class StudioWindow(QMainWindow):
             obj.currentIndexChanged.connect(self.anime_filter)
         self.anime_lru.toggled.connect(self.anime_filter)
         self.anime_filter()
+        if not self.anime_view.currentIndex().isValid():
+            self.anime_search.clear()
+            self.anime_genre.setCurrentIndex(0)
+            self.anime_status.setCurrentIndex(0)
+            self.anime_filter()
         return widget
 
     def resizeEvent(self,event):
@@ -953,6 +976,8 @@ class StudioWindow(QMainWindow):
         from datetime import date
         recent=[r['universe_id'] for r in ac.history() if (date.today()-date.fromisoformat(r['date'])).days<14]
         rows=[r for r in self.anime_model.all if r['status']!='draft']
+        if len(rows)>1 and hasattr(self,'anime_profile'):
+            rows=[r for r in rows if r['id']!=self.anime_profile.id]
         if not rows:
             return self.error('No reviewed profiles available')
         uid=min(rows,key=lambda r:(recent.count(r['id']),self.anime_model.used.get(r['id'],'')))['id']
@@ -972,6 +997,7 @@ class StudioWindow(QMainWindow):
         self.anime_title.setText(p.title)
         self.anime_banner.setText(('Draft profile: facts not verified' if p.status=='draft' else p.status.title())+
                                   f'  ·  v{p.version}  ·  {u.estimate(u.universe_packet(p))} tokens')
+        self.anime_quick_title.setText(f'{p.title}   /   {p.status.title()}   /   5 stories · 120 seconds · Auto')
         self.anime_auto.setEnabled(p.status!='draft')
         for k,rows in [('story_shape',p.story_shapes),('power_category',ps.categories),
                        ('start_tier',sorted(ps.tiers,key=lambda t:t.order)[:3]),('threat',p.threats)]:
@@ -1013,6 +1039,8 @@ class StudioWindow(QMainWindow):
         self.settings.setValue('anime/anchors/'+self.anime_profile.id,','.join(ids))
 
     def anime_builder(self):
+        if not self.anime_advanced.isChecked():
+            return dict(count=5,seconds=120,avoid=True)
         anchors=[self.anime_anchors.item(i) for i in range(self.anime_anchors.count())]
         return dict(count=self.anime_count.currentData(),seconds=self.anime_seconds.value(),spin=self.anime_idea.text(),
                     avoid=self.anime_avoid.isChecked(),setting_anchors=[x.data(Qt.UserRole) for x in anchors if x.checkState()==Qt.Checked],
@@ -1042,10 +1070,25 @@ class StudioWindow(QMainWindow):
             return self.error('Select a universe and finish the active job first.')
         p=self.anime_profile
         raw=self.anime_raw.toPlainText()
+        if action!='fetch' and not self.anime_advanced.isChecked():
+            try:
+                data=json.loads(ac.C.extract_json_text(raw))
+                uid=data.get('universe_id') if isinstance(data,dict) else None
+                if uid and uid!=p.id:
+                    if uid not in {row['id'] for row in self.anime_model.all}:
+                        raise ValueError('Unknown universe_id')
+                    self.anime_search.clear()
+                    self.anime_genre.setCurrentIndex(0)
+                    self.anime_status.setCurrentIndex(0)
+                    self.settings.setValue('anime/universe',uid)
+                    self.anime_filter()
+                    p=self.anime_profile
+            except (ValueError,TypeError) as e:
+                return self.error(e)
         config=self.anime_builder()
         seconds=config['seconds']
         preset,encoder=self.preset.currentData(),self.encoder.currentData()
-        plans=self.anime_write_only.isChecked()
+        plans=self.anime_advanced.isChecked() and self.anime_write_only.isChecked()
         auto=None
         if action=='stage' and not plans:
             try:
