@@ -233,5 +233,6 @@ Base `c6ab6cca3d74b763afb483bee02118a1d1fcbe50` incorporates the four local fixe
   - A per-universe hero model with 3 new hair shapes and 16 accessories.
   - Power colours follow each universe's palette.
   - Per-universe architecture (8 world styles) for rooms and streets, with world uniforms and civilian clothes for everyone on screen.
+  - R15 anime avatars with clumped ribbon hair. Per-beat storyboard direction from the writer: camera moves, VFX, transitions, impact frames and synthesized SFX, all anime only. Per-story hero and other looks stay inside the world's uniform colours.
 - **Verification.** 206 unit tests pass. Two offline 120 s anime films were rendered and passed `verify-cut`. The benchmark is in `anime/AUDIT.md`.
 - **Limits.** The renderer is stylised 3D, not 2D anime linework. Profiles are drafts until verified. The first live ChatGPT batch still needs the owner.

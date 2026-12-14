@@ -34,10 +34,11 @@ Both packages came from local files: `anime/gold.json` and a hand-written Demon 
 |---|---|---|---|---|---|---|---|
 | The Laundry Boy (job 21eb1b5738f9) | Black Clover · none yet | fcd933b | 39 | ~27 min | passed | 15-frame sheet | **Rejected by the owner.** Classic rooms, pink shop rows and a varsity jacket did not read as the anime. |
 | The Laundry Boy (job 230066806239) | Black Clover · medieval_fantasy | 0ee4bd3 | 39 | 26.2 min (40 s/shot) | passed: 125.8 s, 1080×1920, 30 fps, H.264/AAC, peak −1.4 dBFS, mean −18.0 dBFS, no black or freeze | 21-frame sheet, every 6 s | Timber town under a castle, stone hall with crest banners and candle wheel, Kit in a navy knight robe. The tower floor was bare, so flagstones were added afterwards. |
+| The Laundry Boy (job ee268ad79b36) | Black Clover · medieval_fantasy | 187e3ba | 39 | 27.7 min (43 s/shot, motion blur +6%) | passed: 125.8 s, 1080×1920, 30 fps, H.264/AAC, peak −1.4 dBFS, mean −18.2 dBFS, no black or freeze | 20-frame sheet, raw shot frames, impact and whip frames, per-shot SFX residual | Clumped anime hair and big eyes on R15 blocks. The hook opens on a white flash, crash zoom and speed lines. Impact frames invert for 2 frames, whips blur into the cut, and SFX sit under the voice (shot 1 boom peaks −0.1 dBFS before the master). |
 | Little Fish (job ab986b9a8cd8) | Demon Slayer · feudal_japan | 0ee4bd3 | 36 | paused by the owner at shot 6 | not run | look-dev stills only | Machiya street, shoji and tatami rooms, haori. The full cut is pending the owner's resume. |
 
 Remaining limits:
-- Block-figure faces and hands are the weakest anime cue.
+- Bodies are still short-legged blocks. Longer legs would break sitting poses.
 - Kit pieces chosen from place names, such as the fence and fountain, still use Classic colours.
 - Wide interior shots leave the actors small.
 - A 2D renderer is planned in the owner's vault.
