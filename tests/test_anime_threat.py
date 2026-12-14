@@ -74,6 +74,28 @@ class ThreatTest(unittest.TestCase):
         self.assertEqual([s['blocking']['creature'] for s in shots],
                          ['none', 'none', 'none', 'attack', 'attack', 'still', 'none'])
 
+    def test_head_tags_pop_in_only_where_the_story_is_about_them(self):
+        lines = ['In this gym, every player wears a tag.', 'Riku points at my cabbage.', 'My rank drops to C4.',
+                 'We walk home.', 'The maid waits.', 'I smile.']
+        shots = [shot(t) for t in lines]
+        shots[4]['blocking']['featured'] = 'RANK'
+        shots[5]['blocking']['rule'] = 'changed'
+        rule = {'kind': 'label', 'left': {'text': 'L7'}, 'right': {'text': 'C4'}, 'crowd': {'text': 'MAID'}}
+        D.tags(shots, rule)
+        self.assertEqual([s['blocking'].get('rule', 'shown') for s in shots],
+                         ['shown', 'hidden', 'shown', 'hidden', 'shown', 'changed'])
+        villain = [shot('The rival grins.')]
+        villain[0]['blocking']['featured'] = 'VIOLET'
+        D.tags(villain, rule, {'name': 'the rival'})
+        self.assertEqual(villain[0]['blocking']['featured'], 'RIVAL')  # not the glow colour as a tag
+        self.assertTrue(D.acts('the rival', 'I mount my bike as the rival challenges our Sprinter.'))
+        self.assertTrue(D.acts('the noble', 'The noble stops his spell.'))
+        self.assertFalse(D.acts('the rival', 'We finish well behind the rival.'))
+        self.assertFalse(D.acts('the rival', "I pass the rival's bike."))
+        aura = [shot('x')]
+        D.tags(aura, {'kind': 'aura'})
+        self.assertNotIn('rule', aura[0]['blocking'])  # Classic-style aura and trail worlds are untouched
+
 
 if __name__ == '__main__':
     unittest.main()

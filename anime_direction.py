@@ -105,6 +105,27 @@ def is_person(text):
     return bool(re.search(rf"\b(?:{PERSON})\w*\b(?!'s)", text, re.I))
 
 
+def head(name):
+    """A name's own noun: "magic beast from a dungeon" -> "beast". Modifiers like "magic" are every line's world words."""
+    import re
+    words = re.findall(r"[A-Za-z]{3,}", re.split(r'\b(?:from|of|in|with|at|on|under|that|who|which)\b',
+                                                  name or '', maxsplit=1, flags=re.I)[0])
+    return words[-1] if words else ''
+
+
+def name_words(name):
+    """A villain's distinctive words: "towering read-block team" is cued by "towering", "read", "block" or "team"."""
+    import re
+    return [w for w in re.findall(r"[A-Za-z]{4,}", name or '') if w.casefold() not in ('the', 'with', 'from')]
+
+
+def acts(name, text):
+    """The villain is the subject of a clause: "The noble stops his spell", "as the rival opens a gap"."""
+    import re
+    return any(re.search(rf"^\W*(?:(?:the|a|an)\s+)?{w}\b|\b(?:the|their)\s+{w}(?!'s)\s+\w+(?:s|ed)\b", text, re.I)
+               for w in map(re.escape, name_words(name)))
+
+
 def stage(shots, aligned, plan, anime):
     """Put the threat and villain on screen where the writer said (on_screen), or where a line names them.
     Close cameras on those shots open up so the threat is in the picture; after a line beats the threat it is
@@ -112,11 +133,6 @@ def stage(shots, aligned, plan, anime):
     import re
     threat, villain = anime.get('threat_look') or {}, anime.get('villain') or {}
     told = anime.get('direction') or {}
-
-    def head(name):  # "magic beast from a dungeon" -> "beast": modifiers like "magic" are every line's world words
-        words = re.findall(r"[A-Za-z]{3,}", re.split(r'\b(?:from|of|in|with|at|on|under|that|who|which)\b',
-                                                      name or '', maxsplit=1, flags=re.I)[0])
-        return words[-1] if words else ''
 
     def named(name, text):
         return bool(head(name) and re.search(rf'\b{re.escape(head(name))}\b', text, re.I))
@@ -133,7 +149,7 @@ def stage(shots, aligned, plan, anime):
                        re.search(rf"\b(?:{threat['words']})", text, re.I) or seen and threat.get('later') and
                        re.search(rf"\b{threat['later']}\b", text, re.I) or last and re.search(r'\bit\b', text, re.I)):
             want.add('threat')  # "it" right after a threat line still means the threat
-        if villain and named(villain.get('name'), text):
+        if villain and any(re.search(rf'\b{re.escape(w)}\b', text, re.I) for w in name_words(villain.get('name'))):
             want.add('villain')
         place = getattr(hint, 'place', '') or place
         told_here = set(want)
@@ -150,8 +166,7 @@ def stage(shots, aligned, plan, anime):
             shown = True
         if 'crowd' in want:
             b['crowd'] = max(b.get('crowd') or 0, 4)
-        if 'villain' in told_here and villain and re.match(rf"\W*(?:(?:the|a|an)\s+)?{re.escape(
-                villain['name'].split()[-1])}\b", text, re.I):  # "The noble stops his spell": the villain acts it
+        if 'villain' in told_here and villain and acts(villain['name'], text):  # the villain plays the line
             b.update(cast='both', featured=AURA.get(villain.get('aura'), 'VIOLET'))
             shot['actor'] = 'right'
         if want & {'threat', 'villain'}:
@@ -165,6 +180,32 @@ def stage(shots, aligned, plan, anime):
         seen = seen or 'threat' in want
         haunts |= {place} if 'threat' in want else set()
     return shown
+
+
+TAG_WORDS = (r"numbers?|jersey|position|rank\w*|roles?|scor\w*|points?\b(?!\s+(?:at|to|toward|towards|out|up|down))|"
+             r"records?|weight class|bount\w*|talent|formula\w*|inventions?|call sign|specialt\w*|stats?|percent\w*|"
+             r"meter|coefficient|worldline|hp|trion|life points|labels?|tags?|levels?")
+
+
+def tags(shots, rule, villain=None):
+    """Anime label worlds: the head tags pop in where the story is about them (the rule line, a line that names a
+    score, rank or tag, the twist, a featured stranger's tag) instead of hanging over every head in every shot."""
+    import re
+    if (rule or {}).get('kind') != 'label':
+        return
+    texts = {(rule.get(k) or {}).get('text', '') for k in ('left', 'right', 'crowd', 'changed')}
+    texts = {t for t in texts if re.search(r'\d', t)}  # "L7" is said as a tag; "MAID" or "VANE" is just a noun
+    said = rf"\b(?:{TAG_WORDS}|{'|'.join(re.escape(t) for t in texts) or '$^'})\b"
+    twist = False
+    for i, shot in enumerate(shots):
+        b = shot['blocking']
+        if b.get('featured') in AURA.values() and villain:  # a villain's glow word is no tag: show who they are
+            b['featured'] = head(villain.get('name')).upper()[:7]
+        first_change = b.get('rule') == 'changed' and not twist
+        twist = twist or b.get('rule') == 'changed'
+        if not (i == 0 or first_change or b.get('marks') or b.get('featured') is not None
+                or re.search(said, shot.get('text', ''), re.I)):
+            b['rule'] = 'hidden'
 
 
 # Match visible verbs before generic reaction beats. A cue does not authorize inventing a transfer.

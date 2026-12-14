@@ -273,7 +273,7 @@ SKYLINE = {  # what tells you the world from a field or a beach: one landmark fa
     'feudal_japan': lambda night, rng: pagoda(5, 16, rng),
     'modern_japan': lambda night, rng: [box('Far tower', (i * 2.4, 22, 5), (1.8, 1.6, 10), paint('navy', .7), .02)
                                         for i in range(-5, 6)],
-    'japanese_school': lambda night, rng: school_building(14, night, rng),
+    'japanese_school': lambda night, rng: school_building(30, night, rng),  # far back: the sea or hills stay in view
     'scifi_city': lambda night, rng: [box('Far spire', (i * 2.6, 22, 7), (1.4, 1.4, 14), paint('navy', .5, .3), .02)
                                       for i in range(-5, 6)],
     'victorian_industrial': lambda night, rng: [disk('Smokestack', (x, 20, 4.5), .45, 9, paint('brown', .9), vertices=12)
@@ -283,7 +283,7 @@ SKYLINE = {  # what tells you the world from a field or a beach: one landmark fa
 }
 
 
-SETTLED = r'village|town|square|market|street|plaza|city|capital|district|port|alley|station|road|gate|yard|campus'
+SETTLED = r'village|town|square|market|street|plaza|city|capital|district|port|alley|station|gate|yard|campus'
 
 
 def exterior(arch, kind, night, rng, accent, name=''):
@@ -306,7 +306,95 @@ def walls(tone, name='Room wall'):
     return w
 
 
-def interior(arch, wall, night, rng, accent):
+MODERN = ('japanese_school', 'modern_japan', 'scifi_city')  # worlds that have gyms and steel kitchens
+ROOMS = (('kitchen', r'kitchen|cook|canteen|cafeteria|dining hall|restaurant|diner|bakery'),
+         ('sports', r'gym|court|arena|stadium|rink|velodrome|sports hall|field house'),
+         ('locker', r'club ?room|locker'))
+SCHOOLROOM = r'class|school|homeroom|lecture|study|exam|academy|library|lab|student|council|teacher'
+
+
+def room_use(arch, name):
+    """What a modern world's room is for, from its name: a gym is not a classroom with a chalkboard."""
+    return next((use for use, pattern in ROOMS if re.search(pattern, name or '', re.I)), None) if arch in MODERN else None
+
+
+def sports_hall(night, rng, accent):
+    walls((.80, .78, .72), 'Gym wall')
+    pad = paint('blue', .8)
+    box('Wall pad', (0, 2.93, .6), (7, .06, 1.2), pad, .01)
+    for side in (-1, 1):
+        box('Side wall pad', (side * 3.28, -.8, .6), (.06, 8, 1.2), pad, .01)
+    glass = material('Gym window', (.04, .08, .22) if night else (.75, .85, 1), 0, .1, .8 if night else 2.0)
+    for k in range(-3, 4):
+        box('High window', (k * .95, 2.93, 2.75), (.75, .04, .5), glass, 0)
+    for x in (-2.2, 2.2):
+        box('Team banner', (x, 2.89, 1.85), (.8, .03, .9), paint(accent, .9), .01)
+        box('Banner stripe', (x, 2.87, 1.65), (.8, .01, .1), paint('white', .6), 0)
+    box('Court floor', (0, .4, .006), (6.7, 8.6, .012), material('Court maple', (.78, .55, .30), 0, .35), 0)
+    line = paint('white', .5)
+    for y in (.3, 2.6):
+        box('Court line', (0, y, .014), (5.8, .06, .004), line, 0)
+    for side in (-1, 1):
+        box('Court line', (side * 2.9, -.4, .014), (.06, 6.0, .004), line, 0)
+    box('Ceiling', (0, -.8, 3.25), (7, 8.0, .1), paint('gray', .7), 0)
+    for k in range(-3, 4):
+        rod('Roof truss', (k * .95, -3.5, 3.15), (k * .95, 2.9, 3.15), .04, paint('gray', .4, .7))
+    for x in (-1.6, 1.6):
+        disk('Gym light', (x, .8, 3.16), .3, .05, paint('white', .3, 0, 5), vertices=16)
+    lamp_light((0, .8, 2.9), (1, .95, .85), 120, .5)
+
+
+def kitchen_room(night, rng, accent):
+    walls((.86, .86, .84), 'Kitchen wall')
+    grout = paint('gray', .6)
+    for k in range(-17, 18):
+        box('Tile grout', (k * .2, 2.94, 1.4), (.008, .01, 1.0), grout, 0)
+    for z in range(6):
+        box('Tile grout', (0, 2.94, .9 + z * .2), (7, .01, .008), grout, 0)
+    steel = material('Kitchen steel', (.72, .73, .75), .8, .3)
+    box('Back counter', (0, 2.62, .45), (6.6, .6, .9), paint('white', .4), .01)
+    box('Counter top', (0, 2.6, .92), (6.7, .66, .05), steel, .005)
+    for x in (-2.2, -1.0):
+        for dx in (-.2, .2):
+            disk('Burner', (x + dx, 2.55, .955), .1, .02, paint('black', .4))
+        disk('Stock pot', (x - .2, 2.55, 1.1), .17, .28, steel)
+        disk('Fry pan', (x + .2, 2.5, .98), .16, .04, paint('black', .3, .6))
+    box('Range hood', (-1.6, 2.75, 2.45), (2.0, .5, .45), steel, .01)
+    box('Plate shelf', (1.8, 2.86, 1.95), (1.6, .22, .04), steel, 0)
+    for k in range(7):
+        disk('Shelf plate', (1.25 + k * .18, 2.84, 2.1), .11, .02, paint('white', .3), front=True)
+    rod('Pan rail', (.4, 2.85, 2.3), (2.9, 2.85, 2.3), .015, steel)
+    for k in range(4):
+        disk('Hanging pan', (.7 + k * .6, 2.83, 2.05), .13, .03, paint('gray', .3, .7), front=True)
+    box('Ceiling', (0, -.8, 3.25), (7, 8.0, .1), paint('white', .8), 0)
+    for x in (-1.5, 1.5):
+        ellipsoid('Pendant lamp', (x, 1.2, 2.75), (.18, .18, .12), glow('cream', night, 1.5, 4))
+        lamp_light((x, 1.2, 2.6), (1, .85, .65), 70, .2)
+
+
+def locker_room(night, rng, accent):
+    walls((.62, .70, .74), 'Painted block')
+    for k in range(1, 10):
+        box('Block course', (0, 2.945, k * .32), (7, .012, .016), paint('gray', .8), 0)
+    for x in (-2.3, -1.0, 1.4, 2.7):
+        kit.locker(x, 2.65, accent, '', rng)
+    box('Notice board', (.2, 2.92, 1.7), (.9, .03, .7), paint('wood', .8), .01)
+    for k in range(3):
+        box('Pinned sheet', (-.05 + k * .25, 2.9, 1.72 + (k % 2) * .12), (.18, .01, .24), paint('white', .7), 0)
+    box('Ceiling', (0, -.8, 3.25), (7, 8.0, .1), paint('white', .9), 0)
+    for x in (-1.6, 1.6):
+        box('Fluorescent tube', (x, .6, 3.17), (1.2, .12, .04), paint('white', .3, 0, 4), 0)
+
+
+ROOM = {'sports': sports_hall, 'kitchen': kitchen_room, 'locker': locker_room}
+
+
+def interior(arch, wall, night, rng, accent, name=''):
+    use = room_use(arch, name)
+    if use:
+        return ROOM[use](night, rng, accent)
+    if arch == 'japanese_school' and name and not re.search(SCHOOLROOM, name, re.I):
+        return kit.shell(wall, rng, name)  # a bike shop or a home in a school world is not a classroom
     glass = material('Window night' if night else 'Window day', (.04, .08, .22) if night else (.75, .85, 1),
                      0, .1, .8 if night else 2.4)
     if arch == 'feudal_japan':
@@ -421,3 +509,109 @@ def interior(arch, wall, night, rng, accent):
             ellipsoid('Candle flame', (.3 + .55 * math.cos(a), 1.2 + .55 * math.sin(a), 2.66), (.03, .03, .06),
                       glow('orange', night, 3, 6))
         lamp_light((.3, 1.2, 2.4), (1, .6, .3), 70, .3)
+
+
+# ---------- pieces the Classic kit lacks: sport and kitchen props named by anime writers ----------
+def sport_net(x, y, c, text, rng):
+    y, post, mesh = max(y, 1.9), paint('gray', .3, .7), paint('black', .8)
+    for side in (-1, 1):
+        rod('Net post', (side * 2.7, y, 0), (side * 2.7, y, 2.15), .045, post)
+    box('Net top band', (0, y, 2.0), (5.4, .02, .07), paint('white', .5), 0)
+    box('Net bottom band', (0, y, 1.25), (5.4, .02, .04), paint('white', .5), 0)
+    for k in range(-26, 27):
+        box('Net cord', (k * .1, y, 1.62), (.008, .01, .72), mesh, 0)
+    for z in range(1, 7):
+        box('Net cord', (0, y, 1.25 + z * .107), (5.4, .01, .008), mesh, 0)
+
+
+def ball_cart(x, y, c, text, rng):
+    metal = paint('gray', .3, .7)
+    for dx in (-.4, .4):
+        for dy in (-.25, .25):
+            rod('Cart leg', (x + dx, y + dy, .08), (x + dx, y + dy, .95), .02, metal)
+            disk('Cart wheel', (x + dx, y + dy, .05), .05, .04, paint('black', .6))
+    for z in (.35, .95):
+        for dy in (-.25, .25):
+            box('Cart rail', (x, y + dy, z), (.84, .02, .02), metal, 0)
+        for dx in (-.4, .4):
+            box('Cart rail', (x + dx, y, z), (.02, .52, .02), metal, 0)
+    for i in range(10):
+        ellipsoid('Ball', (x - .28 + (i % 4) * .19, y - .12 + (i // 4 % 2) * .24, .5 + i // 8 * .2 + .05 * (i % 2)),
+                  (.105, .105, .105), paint(('yellow', 'blue', 'white')[i % 3], .5))
+
+
+def scoreboard(x, y, c, text, rng):
+    box('Scoreboard', (x, 2.85, 2.35), (1.5, .12, .8), paint('black', .4), .02)
+    for dx, tone in ((-.38, 'red'), (.38, 'yellow')):
+        box('Score panel', (x + dx, 2.78, 2.35), (.5, .02, .5), paint('white', .5), 0)
+        kit.label(str(rng.randint(8, 24)), (x + dx, 2.76, 2.35), .32, paint(tone, .4, 0, 2))
+
+
+def bleachers(x, y, c, text, rng):
+    seat = paint(c if c not in ('wood', 'brown') else 'blue', .6)
+    for tier in range(3):
+        box('Bleacher riser', (x, y + tier * .45, .22 + tier * .4), (2.6, .45, .44 + tier * .8), paint('gray', .7), .01)
+        box('Bleacher seat', (x, y + tier * .45 - .12, .46 + tier * .4 * 2), (2.6, .2, .05), seat, .01)
+
+
+def cookpot(x, y, c, text, rng):
+    kit.stove(x, y, c, text, rng)
+    steel = material('Kitchen steel', (.72, .73, .75), .8, .3)
+    disk('Stock pot', (x - .17, y, 1.06), .15, .28, steel)
+    disk('Pot lid', (x - .17, y, 1.21), .155, .02, steel)
+    disk('Fry pan', (x + .17, y, .94), .14, .04, paint('black', .3, .6))
+    rod('Pan handle', (x + .3, y, .95), (x + .6, y - .05, .96), .02, paint('black', .5))
+
+
+def plates(x, y, c, text, rng, n=3, width=1.0):
+    for k in range(n):
+        px = x + (k - (n - 1) / 2) * width / n
+        disk('Plate', (px, y, .79), .17, .02, paint('white', .3))
+        ellipsoid('Plated food', (px, y, .83), (.1, .08, .05), paint(rng.choice(('orange', 'gold', 'green', 'brown')), .6))
+
+
+def judge_table(x, y, c, text, rng):
+    box('Judge table', (x, y, .74), (2.4, .7, .07), paint('wood', .6), .01)
+    box('Table cloth', (x, y - .3, .55), (2.4, .04, .4), paint('white', .8), 0)
+    for dx in (-1.1, 1.1):
+        box('Table leg', (x + dx, y, .36), (.07, .6, .72), paint('wood'), 0)
+    plates(x, y, c, text, rng, 3, 2.1)
+    for k in range(3):
+        box('Name card', (x - .7 + k * .7, y - .25, .82), (.22, .02, .1), paint('cream', .6), 0)
+
+
+def dish(x, y, c, text, rng):
+    kit.table(x, y, c, text, rng)
+    plates(x, y, c, text, rng, 2, .9)
+
+
+def bike_rollers(x, y, c, text, rng):
+    frame = paint('gray', .3, .7)
+    for dy in (-.2, .2):
+        box('Roller rail', (x, y + dy, .04), (1.5, .04, .04), frame, 0)
+    for dx in (-.52, .42, .62):
+        drum = disk('Roller drum', (x + dx, y, .06), .055, .38, paint('black', .4, .3))
+        drum.rotation_euler = (math.pi / 2, 0, 0)
+    kit.bicycle(x, y, c, text, rng)
+
+
+def bike_rack(x, y, c, text, rng):
+    metal = paint('gray', .3, .7)
+    for k in range(4):
+        torus('Rack loop', (x - .75 + k * .5, y + .25, .45), .3, .025, metal, front=True)
+    kit.bicycle(x - .5, y, c, text, rng)
+    kit.bicycle(x + .6, y + .12, 'blue' if c in ('wood', 'red') else 'red', text, rng)
+
+
+PIECES = ((('volleyball_net', 'tennis_net', 'net'), sport_net), (('ball_cart', 'ball_basket', 'ball_bin', 'balls'), ball_cart),
+          (('scoreboard', 'score_board', 'score'), scoreboard), (('bleachers', 'bleacher', 'stands', 'grandstand'), bleachers),
+          (('judge', 'judges', 'tasting'), judge_table), (('pot', 'pan', 'wok', 'saucepan', 'cookware'), cookpot),
+          (('dish', 'plate', 'platter', 'meal'), dish), (('rollers', 'roller', 'trainer'), bike_rollers),
+          (('bike_rack',), bike_rack))
+
+
+def piece(kind):
+    """An anime piece builder for a writer's object name ("scoreboard_flip", "judge_table"), or None."""
+    if re.search(r'flower|plant|satellite|radar', kind):  # a flower pot is not cookware, a satellite dish not a meal
+        return None
+    return next((fn for keys, fn in PIECES for k in keys if re.search(rf'(?:^|_){k}(?:_|$)', kind)), None)

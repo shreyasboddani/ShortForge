@@ -1558,7 +1558,7 @@ def build(spec, phase, seed, arch=None, accent='red'):
     if arch:
         import anime_sets  # anime only; keeps Classic imports unchanged
         if interior:
-            anime_sets.interior(arch, spec.get('walls') or 'cream', night, rng, accent)
+            anime_sets.interior(arch, spec.get('walls') or 'cream', night, rng, accent, spec.get('name', ''))
         else:
             anime_sets.exterior(arch, spec.get('backdrop', 'none'), night, rng, accent, spec.get('name', ''))
     elif interior:
@@ -1575,7 +1575,7 @@ def build(spec, phase, seed, arch=None, accent='red'):
         if piece['kind'] == 'court_lines':
             continue
         kind = piece['kind']
-        builder = BUILDERS.get(kind)
+        builder = (arch and anime_sets.piece(kind)) or BUILDERS.get(kind)  # anime: sport and kitchen props first
         spot = piece['spot']
         x, y = SPOTS[spot]
         if interior and spot.startswith('far'):

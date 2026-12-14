@@ -440,12 +440,14 @@ def dress(rig, m, job, actors, paths, camera):
             elif kind == 'trail':
                 moving = shot['action'] in MOVING and (shot['actor'] == side or shot.get('_together'))
                 trail(actor, mark, paths.get(side, [])[::2] if moving else [])
+    hidden = shot['blocking'].get('rule') == 'hidden'  # anime only: the tag is off this shot, the power color is not
     if shot['action'] in ('cast', 'power') and shot['actor'] in actors:
         styles = job.get('anime') or {}
-        power_fx(actors[shot['actor']], mark_for(rule, shot['actor'], shot) if kind else None, shot['action'],
+        mark = mark_for(rule, shot['actor'], shot) or (rule.get(shot['actor']) if hidden else None)
+        power_fx(actors[shot['actor']], mark if kind else None, shot['action'],
                  job['frames'], styles.get('cast_style' if shot['action'] == 'cast' else 'power_style'),
                  next((a[0].location for s, a in actors.items() if s != shot['actor']), None))
     count = shot['blocking'].get('crowd', 0)
     if count and shot['camera'] != 'insert':
-        townsfolk(rig, m, job['seed'], job['setting'], rule, job['frames'], min(6, count), camera,
+        townsfolk(rig, m, job['seed'], job['setting'], dict(rule, kind='') if hidden else rule, job['frames'], min(6, count), camera,
                   varied=job.get('mode') == 'anime_drama', camera_kind=shot['camera'])

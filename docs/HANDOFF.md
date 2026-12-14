@@ -1,5 +1,14 @@
 # ShortForge handoff
 
+## 2026-12-14 Anime tags, sets and villains
+
+From the review of the batch of 10. All changes are anime-only. The Classic digest is unchanged (6/6) and 228 tests pass.
+- **Head tags.** In label worlds the tags pop in only on the rule line, on lines about a score, rank or tag, on the twist, and over a featured stranger (`anime_direction.tags`). A hidden shot keeps its power colour, and the crowd drops its tags. A villain's tag is their noun ("RIVAL"), not a glow colour.
+- **Rooms.** In modern worlds the room follows the place name (`anime_sets.room_use`): gym, court and arena become a sports hall, kitchen and canteen a kitchen, club room and locker room a locker room. A non-school room in a school world uses the named Classic shell, so a bike shop is no longer a classroom.
+- **Pieces.** New anime pieces: sports net, ball cart, scoreboard, bleachers, cookpot, judges' table, plated dish, bike on rollers, bike rack (`anime_sets.piece`).
+- **Outdoors.** A road keeps its landscape, and the school skyline stands far back.
+- **Threats and villains.** A threat enters on its own noun and can leave ("flies into the clouds"). A villain acts in any clause where it is the subject ("as the rival opens a gap").
+
 ## 2026-12-14 Anime Universe Studio · 5294064
 
 Cloud Auto defaults to five 120-second stories. Restart Studio, copy the full writer update once, then use a new request each time. Manual controls are collapsed. Import resolves the returned universe ID. Live browser transfer and publishing were not tested.
