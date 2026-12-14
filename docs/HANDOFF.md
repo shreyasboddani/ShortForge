@@ -346,3 +346,9 @@ reflects the room) and a compositor `vignette`. Measured on 7 Batch 06 stills: 2
 - **Bystanders:** a line like "a student notices my seven" used to show only the narrator. `STRANGER` (a determiner plus a townsperson noun, never "I was a kid") now puts the stranger beside the lead (`cast='both'` plus `featured`, wearing the town's crowd mark) in a forced two-shot. `blender/rules.featured_side` places a featured stranger on the right in two-shots and in the lead's spot otherwise. Lines with "we" or he/she still skip strangers, because only two people can stand in the shot.
 - **Set art coverage:** sculpted focal pieces were capped at 24 set slots, while cloud stories use about 36, so the endings lost them. The cap is now 40 (`MAX_SETS`). The local art model still skips some places, so a video can still have scenes without a focal piece.
 - **Known limits:** the action vocabulary cannot show story-specific verbs ("breaks a cookie"), and exterior backdrops look alike (a `plaza` exterior shows city towers).
+
+## Mixed-world anime imports · 2026-12-14
+
+Anime Universe Studio exports a 10-story all-worlds prompt. Return one UTF-8 object with contract "anime-batch-1" and a flat stories array of 1–20 complete AnimeStory entries. No root universe_id. Each story carries anime.universe_id and anime.profile_version. Existing anime-1 packages still work. Open JSON also reads legacy ZIPs of individual anime-1 files.
+
+anime_cloud.parse_batch validates each world separately before queue creation and preserves input order. One cloud-source.json and episode.json per job. Draft profiles require manual review. The browser Fetch button still requests the selected single world. For mixed requests attach the exported text and open the returned JSON. Tests cover two real profile routes in an isolated queue, saved sources and profile hashes, rejection before queueing, ZIP import and Qt summary. No live GPT generation or full video render in this change.

@@ -395,7 +395,7 @@ def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT
         from cloud_story import parse_cloud_payload
         from manifest_prompt import strict_cloud_enabled
         from shot_manifest import CloudManifestV2
-        parsed = ac.parse(clean_json, profile, seconds=seconds).stories if anime_request else parse_cloud_payload(clean_json)
+        parsed = ac.parse_batch(clean_json, profile, seconds=seconds).stories if anime_request else parse_cloud_payload(clean_json)
         if not anime_request and strict_cloud_enabled() and not all(isinstance(item, CloudManifestV2) for item in parsed):
             raise ValueError('Strict Blender strict mode requires schema_version 2 JSON; use the strict setup prompt.')
         out_path = save_cloud_package(clean_json, label=chat_title)

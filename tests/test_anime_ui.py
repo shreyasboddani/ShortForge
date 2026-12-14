@@ -38,6 +38,18 @@ class AnimePage(TestCase):
             self.assertEqual(win.pages.currentIndex(),win.pages.count()-1)
             self.assertTrue(win.anime_view.isHidden() or not win.anime_view.isVisible())
             self.assertEqual(win.anime_builder(),dict(count=5,seconds=120,avoid=True))
+            import anime_cloud as ac
+            from copy import deepcopy
+            stories=deepcopy(ac.GOLD['stories'])
+            stories.append(deepcopy(stories[0]))
+            stories[1]['anime']['universe_id']='naruto'
+            reply=Path(tmp)/'multi.json'
+            reply.write_text(ac.compact(dict(contract='anime-batch-1',stories=stories)),encoding='utf8')
+            with mock.patch.object(d.QFileDialog,'getOpenFileNames',return_value=([str(reply)],'')):
+                win.anime_open()
+            self.assertIn('2 stories · 2 worlds',win.anime_quick_title.text())
+            self.assertFalse(win.anime_auto.isEnabled())
+            win.anime_raw.clear()
             if folder:=os.environ.get('SF_ANIME_SCREENSHOTS'):
                 win.resize(1280,800)
                 self.app.processEvents()

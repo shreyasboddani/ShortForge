@@ -912,12 +912,14 @@ class StudioWindow(QMainWindow):
         box.setContentsMargins(0,0,0,0)
         right.addLayout(layout_buttons(button('Copy setup',lambda:self.anime_copy('setup')),
                                      button('Copy update',lambda:self.anime_copy('update'))))
-        box.addWidget(button('Copy batch prompt',lambda:self.anime_copy('batch'),True))
+        box.addWidget(button('Save all-worlds packet · 10 stories',self.anime_export_all,True))
+        box.addWidget(button('Copy single-world prompt',lambda:self.anime_copy('batch')))
         box.addWidget(button('Fetch from ChatGPT',lambda:self.anime_task('fetch')))
-        self.anime_raw=multiline(placeholder='Paste the JSON reply here or open the file below.',height=105)
+        self.anime_raw=multiline(placeholder='Open one mixed-world JSON or paste the reply. Each story uses its own universe.',height=105)
         box.addWidget(self.anime_raw)
         box.addLayout(layout_buttons(button('Open JSON',self.anime_open),button('Check',lambda:self.anime_task('check'))))
         self.anime_auto=check('auto','Auto-upload · public YouTube')
+        self.anime_raw.textChanged.connect(self.anime_import_summary)
         box.addWidget(self.anime_auto)
         box.addWidget(button('Stage && render'.replace('&&','&'),lambda:self.anime_task('stage'),True))
         main.addWidget(panel)
@@ -997,8 +999,7 @@ class StudioWindow(QMainWindow):
         self.anime_title.setText(p.title)
         self.anime_banner.setText(('Draft profile: facts not verified' if p.status=='draft' else p.status.title())+
                                   f'  ·  v{p.version}  ·  {u.estimate(u.universe_packet(p))} tokens')
-        self.anime_quick_title.setText(f'{p.title}   /   {p.status.title()}   /   5 stories · 120 seconds · Auto')
-        self.anime_auto.setEnabled(p.status!='draft')
+        self.anime_import_summary()
         for k,rows in [('story_shape',p.story_shapes),('power_category',ps.categories),
                        ('start_tier',sorted(ps.tiers,key=lambda t:t.order)[:3]),('threat',p.threats)]:
             obj=self.anime_choices[k]
@@ -1056,11 +1057,45 @@ class StudioWindow(QMainWindow):
         QApplication.clipboard().setText(text)
         self.statusBar().showMessage(f'Copied {key} · approximately {ac.U.estimate(text)} tokens')
 
-    def anime_open(self):
-        path,_=QFileDialog.getOpenFileName(self,'Anime Writer batch','','JSON (*.json)')
+    def anime_import_summary(self):
+        if not hasattr(self,'anime_profile'):
+            return
+        p=self.anime_profile
+        self.anime_quick_title.setText(f'Single world · {p.title} · {p.status.title()} · 5 stories · 120 seconds')
+        self.anime_auto.setEnabled(p.status!='draft')
+        text=self.anime_raw.toPlainText()
+        if 'anime-batch-1' not in text:
+            return
+        import anime_cloud as ac
+        self.anime_auto.setEnabled(False)
+        try:
+            batch=ac.AnimeBatch.model_validate_json(ac.C.extract_json_text(text))
+        except ValueError:
+            self.anime_quick_title.setText('Mixed batch · Check JSON for errors')
+            return
+        ids={s.anime.universe_id for s in batch.stories}
+        reviewed={r['id'] for r in self.anime_model.all if r['status']!='draft'}
+        review=not ids.issubset(reviewed)
+        self.anime_auto.setEnabled(not review and p.status!='draft')
+        self.anime_quick_title.setText(f'{len(batch.stories)} stories · {len(ids)} worlds · Separate render plans'
+                                       + (' · Manual review' if review else ''))
+
+    def anime_export_all(self):
+        import anime_cloud as ac
+        path,_=QFileDialog.getSaveFileName(self,'Save writer packet','ShortForge-Auto-All-100-Anime.txt','Text (*.txt)')
         if path:
             try:
-                self.anime_raw.setPlainText(Path(path).read_text('utf-8-sig'))
+                Path(path).write_text(ac.all_world_packet(),encoding='utf8')
+                self.anime_report.setPlainText('Attach the packet to ChatGPT, then open its single JSON reply here.')
+            except (OSError,ValueError) as e:
+                self.error(e)
+
+    def anime_open(self):
+        import anime_cloud as ac
+        paths,_=QFileDialog.getOpenFileNames(self,'Anime Writer batch','','Anime batches (*.json *.zip)')
+        if paths:
+            try:
+                self.anime_raw.setPlainText(ac.read_packages(paths))
             except (OSError,ValueError) as e:
                 self.error(e)
 
@@ -1074,7 +1109,7 @@ class StudioWindow(QMainWindow):
             try:
                 data=json.loads(ac.C.extract_json_text(raw))
                 uid=data.get('universe_id') if isinstance(data,dict) else None
-                if uid and uid!=p.id:
+                if uid and uid!=p.id and data.get('contract')!='anime-batch-1':
                     if uid not in {row['id'] for row in self.anime_model.all}:
                         raise ValueError('Unknown universe_id')
                     self.anime_search.clear()
@@ -1107,8 +1142,8 @@ class StudioWindow(QMainWindow):
                     self.events.anime_text.emit(Path(dest).read_text('utf8'))
                     result='Fetched and checked. Inspect before staging.'
                 elif action=='check':
-                    pkg=ac.parse(raw,p,seconds=seconds)
-                    result='\n'.join(f'{i}. {s.title} · passed' for i,s in enumerate(pkg.stories,1))
+                    pkg=ac.parse_batch(raw,p,seconds=seconds)
+                    result='\n'.join(f'{i}. {s.title} · {s.anime.universe_id} · passed' for i,s in enumerate(pkg.stories,1))
                 else:
                     batch,n=ac.enqueue_anime(raw,p,seconds,preset=preset,encoder=encoder,use_local_writer=False,
                                              notify=self.events.text.emit,auto_youtube=auto)

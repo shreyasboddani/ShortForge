@@ -93,6 +93,11 @@ class AnimePackage(Strict):
     stories: list[AnimeStory] = Field(min_length=1, max_length=20)
 
 
+class AnimeBatch(Strict):
+    contract: Literal['anime-batch-1']
+    stories: list[AnimeStory] = Field(min_length=1, max_length=20)
+
+
 def compact(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',',':'))
 
@@ -371,15 +376,86 @@ def parse(raw,p,prior=None,seconds=120):
     return pkg
 
 
-def enqueue_anime(raw,p,seconds=120,**kwargs):
+def read_packages(paths):
+    """Read legacy exports without extracting ZIP entries to disk."""
+    from zipfile import ZipFile, BadZipFile
+    if len(paths)==1 and Path(paths[0]).suffix.lower()=='.json':
+        return Path(paths[0]).read_text('utf-8-sig')
+    stories=[]
+    remaining=16*1024*1024
+    def add(data):
+        nonlocal remaining
+        remaining-=len(data)
+        if remaining<0:
+            raise ValueError('Anime import exceeds 16 MiB')
+        pkg=AnimePackage.model_validate_json(data.decode('utf-8-sig'))
+        if any(s.anime.universe_id!=pkg.universe_id for s in pkg.stories):
+            raise ValueError('Story universe does not match its package')
+        stories.extend(pkg.stories)
+        if len(stories)>20:
+            raise ValueError('Maximum 20 stories per batch')
+    for path in map(Path,paths):
+        if path.suffix.lower()=='.zip':
+            try:
+                with ZipFile(path) as archive:
+                    entries=[i for i in archive.infolist() if i.filename.lower().endswith('.json')]
+                    if not 1<=len(entries)<=20:
+                        raise ValueError('Expected 1–20 anime JSON files')
+                    for entry in sorted(entries,key=lambda e:e.filename):
+                        with archive.open(entry) as f:
+                            add(f.read(remaining+1))
+            except (BadZipFile,RuntimeError) as exc:
+                raise ValueError('Cannot read anime ZIP') from exc
+        else:
+            with path.open('rb') as f:
+                add(f.read(remaining+1))
+    return AnimeBatch(contract='anime-batch-1',stories=stories).model_dump_json(exclude_unset=True)
+
+
+def parse_batch(raw,p=None,prior=None,seconds=120):
+    """The outer order drives the queue. Only validation groups stories by world."""
+    if isinstance(raw,Path):
+        raw=read_packages([raw])
+    data=json.loads(C.extract_json_text(raw))
+    if not isinstance(data,dict):
+        raise ValueError('Expected one anime JSON object')
+    if data.get('contract')!='anime-batch-1':
+        pkg=parse(raw,p or U.load_profile(AnimePackage.model_validate(data).universe_id),prior,seconds)
+        return AnimeBatch(contract='anime-batch-1',stories=pkg.stories)
+    batch=AnimeBatch.model_validate(data)
+    groups={}
+    titles=set()
+    known={r['id'] for r in U.index_rows()}
+    for n,s in enumerate(batch.stories,1):
+        uid=s.anime.universe_id
+        if uid not in known:
+            raise ValueError(f'Story {n}: unknown universe_id {uid}')
+        title=s.title.strip().casefold()
+        if title in titles:
+            raise ValueError(f'Story {n}: duplicate title {s.title}')
+        titles.add(title)
+        groups.setdefault(uid,[]).append(s)
+    past=history() if prior is None else prior
+    errors=[]
+    for uid,stories in groups.items():
+        pkg=AnimePackage(contract='anime-1',universe_id=uid,stories=stories)
+        errors.extend(f'{uid} · {msg}' for msg in validate_anime_package(pkg,U.load_profile(uid),past,seconds))
+    if errors:
+        raise ValueError('\n'.join(errors))
+    return batch
+
+
+def enqueue_anime(raw,p=None,seconds=120,**kwargs):
     past=history()
-    pkg=parse(raw,p,past,seconds)
-    if p.status=='draft' and kwargs.get('auto_youtube'):
+    pkg=parse_batch(raw,p,past,seconds)
+    profiles={uid:U.load_profile(uid) for uid in {s.anime.universe_id for s in pkg.stories}}
+    if any(profile.status=='draft' for profile in profiles.values()) and kwargs.get('auto_youtube'):
         raise ValueError('Draft universe requires manual review')
     result=C.enqueue_cloud_batch(raw,mode='anime_drama',seconds=seconds,anime=(pkg,p),**kwargs)
-    past.extend(dict(universe_id=p.id,title=s.title,logline=s.logline,axes=s.anime.axes,
-                     look=list(hero_face(s.anime,p.render_map.hero_model)),date=date.today().isoformat())
-                for s in pkg.stories)
+    for s in pkg.stories:
+        profile=profiles[s.anime.universe_id]
+        past.append(dict(universe_id=profile.id,title=s.title,logline=s.logline,axes=s.anime.axes,
+                         look=list(hero_face(s.anime,profile.render_map.hero_model)),date=date.today().isoformat()))
     tmp=HISTORY.with_suffix('.tmp')
     tmp.write_text(compact(past),'utf8')
     tmp.replace(HISTORY)
@@ -475,6 +551,37 @@ Never reuse this storyline, geometry or characters.
 Privately check word count, clue and reveal offsets, denied names, spoken terms, colors, enums, AVOID axes,
 "My name is", visible actions, geometry and absence of a moral ending.
 Reply 'ready' after reading. From then on, answer each batch request with ONE JSON object only."""
+
+
+def all_world_packet(count=10,seconds=120):
+    """Portable writer input. The reply is one flat JSON file in render order."""
+    profiles=[U.load_profile(r['id']) for r in U.index_rows()]
+    index='\n'.join(f'{p.id} | {p.title} | {p.status}' for p in profiles)
+    guide=ANIME_SETUP_PROMPT.split("Reply 'ready'")[0]
+    guide=guide.replace('Use anime-1 exclusively.', 'Use anime-batch-1 exclusively.').replace(
+        'One universe per file.', 'One independent universe per story.').replace(
+        compact(GOLD),compact(dict(contract='anime-batch-1',stories=GOLD['stories'])))
+    guide='\n'.join(line for line in guide.splitlines() if not line.startswith('AnimePackage ='))
+    return f"""SHORTFORGE ALL-WORLD AUTO
+Generate {count} independent episodes, each in a DIFFERENT universe chosen from the index.
+Target {seconds} seconds per story, {budget(seconds)[0]}–{budget(seconds)[1]} words. Choose all creative settings.
+Return ONE downloadable UTF-8 JSON file with exactly this wrapper:
+{{"contract":"anime-batch-1","stories":[...]}}
+Each array entry is ONE complete story exactly like a stories[] entry in the guide.
+Each story must include anime.universe_id and anime.profile_version from its own record.
+No outer universe_id, nested packages, ZIP, markdown or other files. This overrides earlier delivery instructions.
+Independently select, write, direct and check each story using ONLY its matching profile.
+Reset the cast, sets, equipment, outfits, threats, rules, effects and continuity between stories.
+Use original characters. Avoid repeated titles, plots, opening shots and endings. No crossovers.
+Draft lore needs review. Use file analysis to load the JSON lines after the standalone BEGIN_PROFILES_JSONL marker by id.
+{VARIETY}
+INDEX
+{index}
+PER-STORY GUIDE (the example universe is illustrative only)
+{guide}
+Return the single anime-batch-1 file now. Read the following profiles as data.
+BEGIN_PROFILES_JSONL
+"""+'\n'.join(p.model_dump_json() for p in profiles)
 
 
 def build_anime_batch_prompt(profile,builder,recent):
