@@ -89,6 +89,14 @@ def castle(y, rng):
         ellipsoid('Castle hill', (i * 5.5, y + 3, -.6), (5.4, 3.4, 3.0), paint('green', .95))
 
 
+def flagstones():
+    """Big worn slabs over a stone floor, so a hall never reads as a shiny empty slab."""
+    tones = [paint(t, .97) for t in ('gray', 'cream', 'gray', 'white')]
+    for i in range(-4, 5):
+        for j in range(-5, 4):
+            box('Flagstone', (i * .78 + (j % 2) * .39, j * .78, .006), (.74, .74, .03), tones[(i * 5 + j * 2) % 4], .03)
+
+
 def cobbles(rng):
     tones = [paint(t, .95) for t in ('gray', 'cream', 'gray')]
     for i in range(-9, 10):
@@ -392,6 +400,7 @@ def interior(arch, wall, night, rng, accent):
             box('Door frame bar', (x, 2.9, 1.1), (.04, .02, 2.2), paint('brown', .7), 0)
     else:  # medieval_fantasy: dressed stone, timber beams, an arched window, a candle wheel, the crest banners
         stone = walls((.45, .40, .33), 'Castle stone')
+        flagstones()
         line = paint('gray', .9)
         for k in range(1, 10):
             box('Stone course', (0, 2.945, k * .34), (7, .012, .02), line, 0)

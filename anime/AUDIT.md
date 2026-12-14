@@ -25,3 +25,20 @@
 - Local anime-1 source probes at 131.33 seconds. The transcript segments contain 416 whitespace tokens, not a verified spoken word count. The supplied 127-second beat map is editorial guidance. Do not duplicate the book reveal, hero, designs or score.
 - Owner chose Classic pacing and the label Anime Universe Studio. Allow contextually useful institution references under the profile budget (default two). No count establishes rights clearance. Keep names, signature combinations, dialogue and plot original. Human title, thumbnail, music and visual review remain necessary.
 - Real media, queue data, research working files and personal notes stay outside the repository. No posts or live writer session during validation.
+
+## Phase 6 · offline end-to-end benchmark · 2026-12-13
+
+Both packages came from local files: `anime/gold.json` and a hand-written Demon Slayer test package kept outside Git. They ran through `compile_cloud_story(mode='anime_drama', seconds=120, use_local_art=False)`, then `shortforge.py render`, then `verify-cut`. There was no live writer session and no upload. Render: Blender 5.2 Vulkan on an RX 9070 XT, balanced preset, AMF encode.
+
+| Film | Universe · world | Commit | Shots | Render | QA | Frames checked | Look verdict |
+|---|---|---|---|---|---|---|---|
+| The Laundry Boy (job 21eb1b5738f9) | Black Clover · none yet | fcd933b | 39 | ~27 min | passed | 15-frame sheet | **Rejected by the owner.** Classic rooms, pink shop rows and a varsity jacket did not read as the anime. |
+| The Laundry Boy (job 230066806239) | Black Clover · medieval_fantasy | 0ee4bd3 | 39 | 26.2 min (40 s/shot) | passed: 125.8 s, 1080×1920, 30 fps, H.264/AAC, peak −1.4 dBFS, mean −18.0 dBFS, no black or freeze | 21-frame sheet, every 6 s | Timber town under a castle, stone hall with crest banners and candle wheel, Kit in a navy knight robe. The tower floor was bare, so flagstones were added afterwards. |
+| Little Fish (job ab986b9a8cd8) | Demon Slayer · feudal_japan | 0ee4bd3 | 36 | paused by the owner at shot 6 | not run | look-dev stills only | Machiya street, shoji and tatami rooms, haori. The full cut is pending the owner's resume. |
+
+Remaining limits:
+- Block-figure faces and hands are the weakest anime cue.
+- Kit pieces chosen from place names, such as the fence and fountain, still use Classic colours.
+- Wide interior shots leave the actors small.
+- A 2D renderer is planned in the owner's vault.
+
