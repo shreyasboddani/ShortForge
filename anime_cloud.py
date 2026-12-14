@@ -215,6 +215,14 @@ def validate_anime_package(pkg,profile,history,seconds=120):
         sys=p.power_system
         try:
             ep,_=C.compile_cloud_story(s,mode='anime_drama',seconds=seconds,use_local_art=False,anime=snapshot(s,p))
+            visible={k for row in ep.anime['shot_direction'] for k in row.get('on_screen',[])}
+            for key in ('threat','villain'):
+                if any(key in beat.on_screen for beat in s.beats) and key not in visible:
+                    fail('beats.on_screen',f'{key} cue was lost. Check exact line, name and form.')
+            if b.threat.form and b.threat.form!='none' and 'threat' not in visible:
+                fail('anime.threat.words','include an exact spoken threat noun or on_screen cue')
+            if b.villain and 'villain' not in visible:
+                fail('anime.villain.name','use the spoken name and mark on_screen')
             for issue in visual_preflight(ep):
                 fail('visual_preflight',issue)
         except (KeyError,TypeError,ValueError,RuntimeError,IndexError) as exc:
@@ -256,6 +264,14 @@ def validate_anime_package(pkg,profile,history,seconds=120):
                 if getattr(x,k) not in C.CLOUD_ALLOWED[k]:
                     fail(f'places.{j}.{k}','unsupported')
         for j,x in enumerate(s.beats):
+            if x.actor and x.actor not in ('left','right'):
+                fail(f'beats.{j}.actor','use left or right')
+            if x.action == 'give' and x.cast and x.cast!='both':
+                fail(f'beats.{j}.cast','give requires both actors')
+            if x.camera == 'follow' and x.action and x.action not in ('walk','run','climb','board'):
+                fail(f'beats.{j}.camera','follow requires travel')
+            if x.on_screen and 'threat' in x.on_screen and b.threat.form=='none':
+                fail(f'beats.{j}.on_screen','form none cannot display a creature, use villain for a person')
             for k in ('cast','camera','action','expression','prop_state'):
                 allowed=C.CLOUD_ALLOWED[k] | ({'power','cast'} if k=='action' else set())
                 if getattr(x,k) and getattr(x,k) not in allowed:
@@ -410,6 +426,13 @@ Show two named normal categories beaten before the reveal. Quote clue_line by 40
 Provide 4–8 motivated places, each with a landmark, all extra prop geometry and hero_geometry.
 Only Me left and other_person right speak. Use ordinary nouns for bystanders. Two for exchanges,
 shoulder for dialogue, insert for evidence, follow for travel. Use cast and power for visible effects.
+Use anime.threat.form vortex for runaway spells, beast for animals, giant for towering creatures, blob for swarms,
+none for human conflicts. threat.words lists up to four exact spoken nouns. Give the person behind it
+anime.villain.name exactly as spoken, aura and optional look. Explicitly list on_screen on EACH relevant beat
+using threat, villain, crowd. Keep danger visible until defeated. Wide or low for scale, two for confrontations.
+Quote the exact line in each beat. Name who acts. Show cause, contact and visible result across successive angles.
+An offered hand is reach, not give. Give needs two people and a prop. Follow only travel. Insert only an object.
+Never add filler pointing, waving or celebration. Reserve cast and power for actual visible abilities.
 Storyboard every beat like an anime episode: move, fx (0-3), sfx (0-3), transition, intensity 1-5.
 Beat 1 is the hook: intensity 5, crash_zoom, speed_lines or burst, flash, and something hits the screen in the first
 second while the rule is spoken. Escalate intensity to the climax. Give the reveal_line beat push_in, aura_flare
@@ -437,9 +460,17 @@ ordinary proofs. 24–36 (10%) public wound. 36–46 (8%) odd clue. 46–68 (19%
 underdog_reveal flips ridicule. rival_to_ally turns the rival's failed test into cooperation.
 mentor_debt returns a lesson at personal cost. exam_trial sacrifices the result. monster_hunt identifies a pattern.
 tournament_upset reinterprets a scoring rule. protector_secret exposes the price. forbidden_power accepts a limit.
-Each keeps proof, failure, choice, reread and payoff. Use only listed shapes.
+Each keeps proof, failure, choice, reread and payoff. Use only listed shapes. For each story give 4 distinct terms_used IDs actually spoken, 4 distinct lore_checks with rule and how, and a specific closing object plus verb. Keep the story script and the consecutive lines identical in wording. Never put placeholders or markdown inside the file.
 """+C.DIRECTION[C.DIRECTION.index('Model every story object'):C.DIRECTION.index('Use two for an exchange')]+ANIME_UPDATE_PROMPT+"""
-Gold example, format only. Never reuse this storyline, geometry or characters.
+For Auto decide every artistic choice yourself. Fill real IDs, not "auto". One universe per file.
+Allowed other_person_role: sibling, best friend, rival, mentor, parent, captain. Articulate each person's relationship
+before their first decision. Use about 30–38 chronological beats with exact unique text. Make the acting subject
+explicit. No overloaded beats. For a visible antagonist include villain and threat cues rather than relying on inference.
+A human villain goes in anime.villain, not anime.threat.villain. Example subset for a spell cast by an official:
+"villain":{"name":"the official","aura":"purple"}, "threat":{"form":"vortex","color":"blue","words":["whirlpool"]}
+Add all remaining required threat fields. On the first confrontation put "on_screen":["threat","villain"] on the beat.
+Golden example below is for base format only. Add explicit on_screen, looks, movement and FX even when omitted here.
+Never reuse this storyline, geometry or characters.
 """+compact(GOLD)+"""
 Privately check word count, clue and reveal offsets, denied names, spoken terms, colors, enums, AVOID axes,
 "My name is", visible actions, geometry and absence of a moral ending.

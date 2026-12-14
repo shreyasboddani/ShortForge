@@ -151,9 +151,117 @@ def stage(shots, aligned, plan, anime):
             b['cast'] = 'both' if b['cast'] == 'empty' else b['cast']
             if told_here & {'threat', 'villain'} and shot['camera'] in ('left', 'right', 'shoulder', 'insert'):
                 shot['camera'] = 'two' if b['cast'] == 'both' else 'low'
-                b['object'] = 'none'
+                if shot.get('action') not in ('give','set_down','pick_up','draw','press') and b.get('state')!='changed':
+                    b['object'] = 'none'
         d['on_screen'] = sorted(want)
         last = 'threat' in want and not beaten
         seen = seen or 'threat' in want
         haunts |= {place} if 'threat' in want else set()
     return shown
+
+
+# Match visible verbs before generic reaction beats. A cue does not authorize inventing a transfer.
+PERFORMANCES = (
+    (r'\b(?:holds? out (?:her|his|their|a) hand|asks? for|reach(?:es)? for)\b','reach','offer','two'),
+    (r'\b(?:tuck|hug|clutch|hold tight|hold on to)\b','reach','clutch','left'),
+    (r'\b(?:grabs?|pulls?|catches|catch|drags?|yanks?)\b','reach',None,'two'),
+    (r'\b(?:runs?|running|rush(?:es)?|sprint(?:s|ing)?)\b','run',None,'follow'),
+    (r'\b(?:climb|climbs|climbing)\b','climb',None,'low'),
+    (r'\b(?:walk|walks|head down|follow the|step outside|step sideways)\b','walk',None,'follow'),
+    (r'\b(?:laughs?|laughing|giggles?)\b','nod','laugh','two'),
+    (r'\b(?:shakes? (?:his|her|my|their) head|refuse|refuses)\b','shake',None,'right'),
+    (r'\b(?:sits? down|take a seat)\b','sit',None,'two'),
+    (r'\b(?:kneels?|kneeling)\b','kneel',None,'low'),
+    (r'\b(?:remember|realize|notice|recognize|work out)\b','ponder','inspect','left'),
+    (r'\b(?:listen|hear|sounds like)\b','look','listen','shoulder'),
+    (r'\b(?:slide across|slip back|stumbles?|flinch|falls? back)\b','recoil','step_back','wide'),
+    (r'\b(?:stops? (?:his|her|the) spell|goes quiet)\b','look','resolve','two'),
+    (r'\b(?:see|spot|look up|watch|stare|see where)\b','look','follow_gaze','shoulder'),
+)
+
+
+def perform(shots, aligned, other='', universe=None):
+    import re
+    from story import Blocking
+    from typing import get_args
+    gestures = get_args(get_args(Blocking.model_fields['gesture'].annotation)[0])
+    categories = []
+    if universe:
+        import anime_universe as u
+        if u.resolve(universe):
+            profile=u.load_profile(universe)
+            if profile.render_map.mark_kind=='aura':
+                categories=profile.power_system.categories
+    previous = []
+    for i, shot in enumerate(shots):
+        text = shot.get('text','').lower()
+        if not text or not shot.get('blocking'):
+            continue
+        b = shot['blocking']
+        hint, first = aligned[i] if i < len(aligned) else (None,False)
+        cue = hint if first else None
+        action = getattr(cue,'action','')
+        camera = getattr(cue,'camera','')
+        gesture = getattr(cue,'performance','')
+        refused = re.search(r'\b(?:holds? out .*? hand for|instead of giving|won.t hand|refuse to give)\b',text)
+        if refused:
+            action,camera,gesture = 'reach','two','offer'
+        elif action in ('cast','power'):
+            gesture = ''
+        elif action in ('give','pick_up','set_down','draw','press') and b['object']!='none':
+            gesture = ''
+        elif not gesture and action in ('','idle','look','point','nod','shake','ponder','reach','wave','celebrate'):
+            for pattern,verb,pose,view in PERFORMANCES:
+                if re.search(pattern,text) and not re.search(r'\b(?:never|not|cannot|can.t|don.t|doesn.t) '+pattern,text):
+                    action,gesture,camera = verb,pose,camera or view
+                    break
+        if not action or action in ('point','wave','celebrate') and not re.search(r'\b'+action,text):
+            action = shot['action']
+            if action in ('point','wave','celebrate') and not re.search(r'\b'+action,text):
+                action,gesture='look','follow_gaze'
+        if action in ('give','pick_up','set_down') and b['object']=='none':
+            action='reach'
+        if action in ('walk','run','board','climb','kneel') and b.get('seated'):
+            b['seated']=None
+        if action=='give' or refused:
+            b['cast']='both'
+            camera='two'
+        if b['cast']=='empty':
+            continue
+        name=other.split(',')[0].strip().casefold()
+        if name and re.search(r'(?:^|[,.!?] )'+re.escape(name)+r'\s+(?:laughs|comes|runs|sits|grabs|pulls|holds|walks|kneels|offers|shakes)\b',text):
+            shot['actor']='right'
+            b.update(cast='both',featured=None)
+            if camera=='left':
+                camera='right'
+            if re.search(r'\blaughs?\b',text):
+                action,gesture='nod','laugh'
+            elif re.search(r'\b(grabs?|pulls?)\b',text):
+                action,gesture,camera='reach',None,'two'
+        if b['cast'] in ('left','right'):
+            shot['actor']=b['cast']
+        for cat in categories:
+            if (re.search(r'\b'+re.escape(cat.name.casefold())+r'\b',text)
+                    and re.search(r'\b(?:uses|tries|hits|pours|casts|fires|blocks|floats)\b',text)
+                    and not re.search(r'\b(?:i|my)\s+(?:use|try|cast|fire|block)?\s*'+re.escape(cat.name.casefold()),text)):
+                b.update(cast='both',featured=cat.color.upper())
+                shot['actor']='right'
+                action,gesture=('power' if action=='power' else 'cast'),None
+                camera=camera if camera in ('two','wide','low','right') else 'right'
+                if camera in previous[-1:]:
+                    camera=next(v for v in ('low','wide','right') if v not in previous[-2:])
+                break
+        if action!=shot['action'] or cue or gesture:
+            b['gesture']=gesture if gesture in gestures else None
+        shot['action']=action
+        camera=camera or shot['camera']
+        if camera=='follow' and action not in ('walk','run','board','climb'):
+            camera='wide'
+        if camera=='insert' and b['object']=='none':
+            camera=shot['actor']
+        if camera=='shoulder' and b['cast']!='both':
+            camera=shot['actor']
+        if previous[-2:]==[camera,camera] and action!='give':
+            camera=next(v for v in (shot['actor'],'low','wide') if v!=camera)
+        shot['camera']=camera
+        previous.append(camera)

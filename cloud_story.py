@@ -1177,7 +1177,7 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
     if isinstance(cloud_story, CloudManifestV2):
         from render_backend import compile_cloud_manifest
         return compile_cloud_manifest(cloud_story, mode, seconds, history, world)
-    script = W.clean_script(cloud_story.script)
+    script = (cloud_story.script.strip() if mode == 'anime_drama' and anime else W.clean_script(cloud_story.script))
     if len(script.split()) < 80:
         raise ValueError(f'Story "{cloud_story.title}" is too short ({len(script.split())} words)')
     premise = W.Pitch(
@@ -1370,6 +1370,7 @@ def compile_cloud_story(cloud_story, mode='block_story', seconds=DEFAULT_SECONDS
                 shot['action'] = hint.action
                 shot['actor'] = hint.actor or 'left'
                 shot['blocking']['cast'] = hint.cast or 'both'
+        anime_direction.perform(shots, aligned, production.other, anime.get('universe_id'))
         plan = anime_direction.plan(shots, aligned, anime.get('direction') or {}, anime.get('reveal_line', ''))
         if anime_direction.stage(shots, aligned, plan, anime) and not creature:  # the threat on screen, not only told
             look = anime['threat_look']
