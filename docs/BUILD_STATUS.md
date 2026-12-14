@@ -236,3 +236,11 @@ Base `c6ab6cca3d74b763afb483bee02118a1d1fcbe50` incorporates the four local fixe
   - R15 anime avatars with clumped ribbon hair. Per-beat storyboard direction from the writer: camera moves, VFX, transitions, impact frames and synthesized SFX, all anime only. Per-story hero and other looks stay inside the world's uniform colours.
 - **Verification.** 206 unit tests pass. Two offline 120 s anime films were rendered and passed `verify-cut`. The benchmark is in `anime/AUDIT.md`.
 - **Limits.** The renderer is stylised 3D, not 2D anime linework. Profiles are drafts until verified. The first live ChatGPT batch still needs the owner.
+
+## 2026-12-14 Anime Universe Studio · 5294064
+
+Cloud Auto defaults to five 120-second stories. Restart Studio, copy the full writer update once, then use a new request each time. Manual controls are collapsed. Import resolves the returned universe ID. Live browser transfer and publishing were not tested.
+
+e8949dd added antagonist staging. 60010d5 applies anime_direction.perform during cloud compilation, resolving actions, actor, camera and featured power users from line cues. Use anime_cloud.py and tests/test_anime_performance.py for the writer contract and regressions. Recompile source JSON to refresh older plans. Existing videos stay unchanged.
+
+218 tests passed including Classic compatibility checks. Laundry Boy local Blender preview passed verify-cut at 124.9 seconds, 432×768, 30 fps. The 39 shots use 14 action labels and 8 camera labels. Sampled frames show the noble and vortex, separate orange and blue casts in shots 20–21 and Kit offering in 25. Shot 20 previously showed the lead's green magic. Sparks still read weakly as flame and steam. A cast cue cannot simulate water turning to steam. Repeated two-shots remain. Prioritize persistent supporting actors, cloth contact and state changes across cuts in blender/journey.py and blender/rules.py. Verify each outcome in motion before release. Technical QA does not certify story fidelity.
