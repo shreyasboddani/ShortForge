@@ -62,6 +62,18 @@ class ThreatTest(unittest.TestCase):
         self.assertEqual((shots[4]['actor'], shots[4]['blocking']['featured']), ('right', 'VIOLET'))
         self.assertEqual(plan[5].get('on_screen'), [])
 
+    def test_name_modifiers_do_not_summon_it_and_it_can_leave(self):
+        lines = ['In this kingdom, every magic attribute casts spells.', 'I cast a bright dot.',
+                 'We hurry into the ancient dungeon hall.', 'A black magic beast bursts across the doorway.',
+                 'I crouch as the water retreats.', 'The beast flies into the clouds.', 'We walk home.']
+        places = ['Hall', 'Hall', 'Dungeon', 'Dungeon', 'Dungeon', 'Dungeon', 'Road']
+        shots = [shot(t) for t in lines]
+        anime = {'threat_look': {'name': 'magic beast from a dungeon', 'shape': 'beast', 'color': 'black',
+                                 'words': 'beast|monster', 'later': ''}}
+        self.assertTrue(D.stage(shots, [(Hint(t, p), True) for t, p in zip(lines, places)], [{} for _ in shots], anime))
+        self.assertEqual([s['blocking']['creature'] for s in shots],
+                         ['none', 'none', 'none', 'attack', 'attack', 'still', 'none'])
+
 
 if __name__ == '__main__':
     unittest.main()

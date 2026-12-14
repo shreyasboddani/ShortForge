@@ -113,9 +113,16 @@ def stage(shots, aligned, plan, anime):
     threat, villain = anime.get('threat_look') or {}, anime.get('villain') or {}
     told = anime.get('direction') or {}
 
+    def head(name):  # "magic beast from a dungeon" -> "beast": modifiers like "magic" are every line's world words
+        words = re.findall(r"[A-Za-z]{3,}", re.split(r'\b(?:from|of|in|with|at|on|under|that|who|which)\b',
+                                                      name or '', maxsplit=1, flags=re.I)[0])
+        return words[-1] if words else ''
+
     def named(name, text):
-        words = [w for w in re.findall(r"[A-Za-z]{4,}", name or '') if w.casefold() not in ('the', 'with', 'from')]
-        return any(re.search(rf'\b{re.escape(w)}\b', text, re.I) for w in words)
+        return bool(head(name) and re.search(rf'\b{re.escape(head(name))}\b', text, re.I))
+
+    leaves = '|'.join(filter(None, (threat.get('words'), head(threat.get('name')), 'it')))
+    leaves = rf"\b(?:{leaves})\b\W+(?:\w+\s+)?(?:flies|flew|soars?|retreats?|flees|fled|escapes?|leaves|left|runs? (?:off|away))\b"
 
     aligned = [*aligned, *[(None, False)] * (len(shots) - len(aligned))]
     beaten, shown, last, seen, place, haunts = False, False, False, False, '', set()
@@ -138,7 +145,7 @@ def stage(shots, aligned, plan, anime):
             want.discard('villain')
         b = shot['blocking']
         if 'threat' in want:
-            beaten = bool(re.search(BEATEN, text, re.I))
+            beaten = bool(re.search(BEATEN, text, re.I) or re.search(leaves, text, re.I))  # beaten, or the threat itself leaves
             b['creature'] = 'still' if beaten else 'attack'
             shown = True
         if 'crowd' in want:
