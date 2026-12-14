@@ -257,7 +257,8 @@ def ensure_chrome(port=DEFAULT_PORT, url='https://chatgpt.com/', profile=DEFAULT
 
 def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT_SECONDS, theme='',
                                mode='block_story', port=DEFAULT_PORT, profile=DEFAULT_PROFILE,
-                               include_setup=False, timeout_seconds=420, say=print, cancel_check=None, anime_request=None):
+                               include_setup=False, timeout_seconds=420, say=print, cancel_check=None, anime_request=None,
+                               profile_request=None):
     """Drive ChatGPT inside the user's Chrome window (selected profile, e.g. Work / Profile 3) cleanly."""
     cdp = ensure_chrome(port=port, profile=profile, say=say)
     try:
@@ -325,11 +326,13 @@ def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT
                 a => a.innerText.trim() === 'ShortForge Anime Writer' && a.pathname === location.pathname)"""):
                 raise ValueError('Could not confirm the selected ShortForge Anime Writer chat. No request sent.')
             batch_prompt, profile = anime_request
+        elif profile_request:  # (setup text, request text, output path) for universe profiles
+            setup_text, batch_prompt, profile_out = profile_request
         else:
             batch_prompt = build_batch_prompt(count=count, seconds=seconds, theme=theme, mode=mode)
         # If this ChatGPT thread is blank/new (0 replies yet) or caller requested setup, include the Master Prompt automatically
         if baseline_count == 0 or include_setup:
-            prompt = f'{ac.ANIME_SETUP_PROMPT if anime_request else selected_setup_prompt()}\n\n---\nFIRST BATCH REQUEST:\n{batch_prompt}'
+            prompt = f'{setup_text if profile_request else ac.ANIME_SETUP_PROMPT if anime_request else selected_setup_prompt()}\n\n---\nFIRST BATCH REQUEST:\n{batch_prompt}'
             say(f'Thread has no prior context — sending Master Setup Prompt + batch request ({count} stories)...')
         else:
             prompt = batch_prompt
@@ -386,6 +389,9 @@ def fetch_stories_from_chatgpt(count=5, chat_title=DEFAULT_CHAT, seconds=DEFAULT
             raise TimeoutError('Timed out waiting for ChatGPT story generation to complete')
 
         clean_json = extract_json_text(raw_reply)
+        if profile_request:
+            Path(profile_out).write_text(clean_json, 'utf8')
+            return profile_out
         from cloud_story import parse_cloud_payload
         from manifest_prompt import strict_cloud_enabled
         from shot_manifest import CloudManifestV2

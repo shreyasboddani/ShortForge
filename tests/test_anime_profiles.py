@@ -41,3 +41,11 @@ class Profiles(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'two distinct'):
             u.UniverseProfile.model_validate(data)
 
+
+    def test_writer_prompt_matches_schema(self):
+        import sys; sys.path.insert(0,'tools'); from anime_profiles import writer_prompt
+        from cloud_story import CLOUD_ALLOWED
+        text=writer_prompt()
+        for key in [*CLOUD_ALLOWED['backdrop'],*u.UniverseProfile.model_fields]:
+            self.assertIn(key,text)
+        self.assertIn('"ace_of_diamond"',writer_prompt('ace_of_diamond'))
