@@ -16,7 +16,7 @@ import threading
 import time
 import wave
 
-from sound import FPS, Voice, caption_groups, captions, load_voice_settings
+from sound import FPS, Voice, anime_sfx, caption_groups, captions, load_voice_settings
 import abort
 from story import MAX_SECONDS, MIN_SECONDS
 
@@ -177,6 +177,18 @@ def command(args, limits, cwd=None, logfile=None, on_line=None):
             if process.poll() is None:
                 process.kill()
                 process.wait()
+
+
+def anime_cut(plan, frames, first):
+    """Anime only: ffmpeg filters for the shot's entry transition, its impact frame and a light vignette."""
+    cue = 6 if first else max(2, round(frames * .38))  # the frame Blender times hits to
+    out = {'flash': ',fade=in:0:6:color=white', 'fade_white': ',fade=in:0:12:color=white',
+           'fade_black': ',fade=in:0:10', 'smash': ',fade=in:0:2:color=white',
+           'whip': ",avgblur=sizeX=60:sizeY=1:enable='lt(n,4)'"}.get(plan.get('transition'), '')
+    if 'impact_frame' in (plan.get('fx') or []):  # two inverted, crushed frames: the anime impact flash
+        hit = f"enable='between(n,{cue},{cue + 1})'"
+        out += f",negate={hit},hue=s=0:{hit},eq=contrast=2.2:{hit}"
+    return out + ',vignette=angle=PI/6'
 
 
 def shot_signature(episode, shot, index, preset, encoder):
@@ -387,6 +399,9 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
             image_filter = 'scale=in_range=full:out_range=limited'
             if shot.blocking and shot.blocking.transition == 'memory':
                 image_filter += ',fade=in:0:5:color=white'
+            plans = (episode.anime or {}).get('shot_direction') or []
+            if i < len(plans):
+                image_filter += anime_cut(plans[i], int(frames), i == 0)
             command([ff, '-hide_banner', '-v', 'error', '-y', '-framerate', '30', '-start_number', '1', '-i',
                      'frame-%04d.jpg', '-frames:v', frames,
                      '-vf', image_filter + ',ass=captions.ass', '-an',
@@ -424,12 +439,16 @@ def render_episode(episode, folder, preset, encoder, limits, progress, caption_o
         f"file '{p.name}/picture.mp4'\nduration {duration:.9f}\n"
         for p, duration in zip(parts, durations)
     ), encoding='ascii')
+    plans = (episode.anime or {}).get('shot_direction') or []
     with wave.open(str(folder / 'dialogue.wav'), 'wb') as merged:
         for i, part in enumerate(parts):
             with wave.open(str(part / 'mix.wav'), 'rb') as audio:
                 if i == 0:
                     merged.setparams(audio.getparams())
-                merged.writeframes(audio.readframes(audio.getnframes()))
+                samples = audio.readframes(audio.getnframes())
+                if i < len(plans):  # anime: storyboard sound effects on top of the voice and bed
+                    samples = anime_sfx(samples, plans[i], episode.seed + i, i == 0)
+                merged.writeframes(samples)
     master = folder / 'episode.pending.mp4'
     soundtrack = HOME / 'music/background.mp3'
     total = sum(durations)

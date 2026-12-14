@@ -47,5 +47,22 @@ class Direction(unittest.TestCase):
             ac.AnimePackage.model_validate(bad)
 
 
+    def test_story_looks_stay_in_the_world_and_heroes_differ_in_a_batch(self):
+        p = ac.U.load_profile('black_clover')
+        model = p.render_map.hero_model.model_dump()
+        pkg = json.loads(json.dumps(ac.GOLD))
+        story = pkg['stories'][0]
+        story['anime']['hero_look'] = dict(model, coat='orange' if model['coat'] != 'orange' else 'teal')
+        errors = ac.validate_anime_package(ac.AnimePackage.model_validate(pkg), p, [])
+        self.assertTrue(any('hero_look' in e and 'uniform' in e for e in errors))
+        story['anime']['hero_look'] = None
+        pkg['stories'].append(json.loads(json.dumps(story)))
+        errors = ac.validate_anime_package(ac.AnimePackage.model_validate(pkg), p, [])
+        self.assertTrue(any('different hair' in e for e in errors))
+        pkg['stories'][1]['anime']['hero_look'] = dict(model, hair='ponytail' if model['hair'] != 'ponytail' else 'bob')
+        errors = ac.validate_anime_package(ac.AnimePackage.model_validate(pkg), p, [])
+        self.assertFalse(any('different hair' in e or 'uniform' in e for e in errors))
+
+
 if __name__ == '__main__':
     unittest.main()

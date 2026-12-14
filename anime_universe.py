@@ -373,6 +373,7 @@ def universe_packet(p, level=1):
             *(f'{s.id}={s.kind},{s.floor},{s.walls},{s.backdrop},{s.mood}|{",".join(s.key_objects[:2])}' for s in w.environments),
             'Dress: '+join(f'{d.id}={d.renderer_outfit} {brief(d.who)}' for d in look.wardrobe),
             'Gear: '+join(f'{x.name} {brief(x.looks_like)}' for x in look.gear),
+            'Faces: '+join(map(brief,look.hair_face)),
             'Art: '+join(map(brief,[dna.linework,dna.shading,dna.lighting,dna.atmosphere,*dna.signature_shapes[:2]])),
             'Tone: '+join(map(brief,[p.tone.vibe,p.tone.stakes,p.tone.humor,p.tone.pacing])),
             *(f'{t.id}={t.kind}|{brief(t.signature)}|{brief(t.counter_hint)}' for t in p.threats),

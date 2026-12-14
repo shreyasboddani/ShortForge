@@ -598,3 +598,100 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 def escape_ass(text):
     return text.translate({ord('\\'): '／', ord('{'): '（', ord('}'): '）', ord('\n'): ' ', ord('\r'): ' '})
+
+
+# Anime only: a synthesized sound-effect bank, mixed at the shot's cue (the same frame Blender times its hits to).
+def _env(n, attack, decay):
+    t = np.arange(n) / RATE
+    return np.minimum(1, t / max(attack, 1e-4)) * np.exp(-t / max(decay, 1e-4))
+
+
+def _noise(n, rng, smooth=1):
+    x = rng.standard_normal(n).astype(np.float32)
+    if smooth > 1:  # crude low-pass: a moving average darkens the hiss
+        x = np.convolve(x, np.ones(smooth) / smooth, mode='same') * math.sqrt(smooth)
+    return x
+
+
+def _tone(n, start, end):
+    freq = np.geomspace(start, end, n)
+    return np.sin(np.cumsum(2 * np.pi * freq / RATE))
+
+
+def sfx_sound(kind, rng):
+    """One effect as float samples, peak about 1; the mixer sets its level."""
+    s = lambda seconds: int(seconds * RATE)
+    if kind == 'whoosh':
+        n = s(.55); t = np.linspace(0, 1, n)
+        return _noise(n, rng, 6) * np.sin(np.pi * t) ** 2 * .6
+    if kind == 'impact':
+        n = s(.5)
+        return _tone(n, 90, 38) * _env(n, .002, .12) + _noise(n, rng, 2) * _env(n, .001, .015) * .7
+    if kind == 'boom':
+        n = s(1.6)
+        return _tone(n, 62, 28) * _env(n, .004, .45) + _noise(n, rng, 40) * _env(n, .01, .5) * .8
+    if kind == 'charge':
+        n = s(.9); t = np.linspace(0, 1, n)
+        return _tone(n, 180, 960) * t ** 2 * (.7 + .3 * np.sin(2 * np.pi * 18 * t))
+    if kind == 'riser':
+        n = s(1.4); t = np.linspace(0, 1, n)
+        return (_noise(n, rng, 3) * .5 + _tone(n, 220, 880) * .5) * t ** 3
+    if kind == 'sting':
+        n = s(1.4)
+        return sum(np.sin(2 * np.pi * f * np.arange(n) / RATE) for f in (659, 880, 1109, 1319)) / 4 * _env(n, .004, .4)
+    if kind == 'shimmer':
+        n = s(1.1); t = np.arange(n) / RATE
+        return sum(np.sin(2 * np.pi * f * t) for f in (1760, 2217, 2637)) / 3 * np.sin(np.pi * t / t[-1]) * \
+            (.6 + .4 * np.sin(2 * np.pi * 11 * t))
+    if kind == 'heartbeat':
+        n = s(1.6); out = np.zeros(n)
+        for at in (0, .22, .8, 1.02):
+            k = s(.18); i = s(at)
+            out[i:i + k] += _tone(k, 70, 45) * _env(k, .004, .05)
+        return out
+    if kind == 'swell':
+        n = s(2.2); t = np.linspace(0, 1, n)
+        return sum(np.sin(2 * np.pi * f * np.arange(n) / RATE) for f in (220, 277, 330, 440)) / 4 * \
+            np.sin(np.pi * t) ** 1.5
+    if kind == 'slash':
+        n = s(.22); t = np.linspace(0, 1, n)
+        return _noise(n, rng) * np.sin(np.pi * t) * .8 + _tone(n, 3000, 900) * (1 - t) * .3
+    if kind == 'thunder':
+        n = s(2.4)
+        return _noise(n, rng, 60) * _env(n, .02, .7) * (1 + .6 * (rng.random(n) > .996))
+    if kind == 'crowd':
+        n = s(2.0); t = np.linspace(0, 1, n)
+        return _noise(n, rng, 14) * (.6 + .4 * np.sin(2 * np.pi * 1.3 * t)) * np.sin(np.pi * t) * .5
+    if kind == 'footsteps':
+        n = s(1.3); out = np.zeros(n)
+        for at in (0, .32, .64, .96):
+            k = s(.08); i = s(at)
+            out[i:i + k] += _noise(k, rng, 8) * _env(k, .001, .02)
+        return out
+    return np.zeros(1)
+
+
+LEADS = {'charge', 'riser'}         # build up and end on the cue
+HEADS = {'swell', 'crowd', 'footsteps', 'heartbeat'}  # under the whole shot from its start
+LEVEL = {'boom': .26, 'impact': .30, 'thunder': .20, 'whoosh': .24, 'slash': .20, 'sting': .20, 'charge': .16,
+         'riser': .16, 'shimmer': .10, 'heartbeat': .30, 'swell': .10, 'crowd': .10, 'footsteps': .16}
+
+
+def anime_sfx(raw, plan, seed, first):
+    """Mix a shot's storyboard sound effects into its 16-bit mono mix bytes; returns new bytes of the same length."""
+    mix = np.frombuffer(raw, '<i2').astype(np.float32) / 32767
+    rng = np.random.default_rng(seed)
+    frames = len(mix) // (RATE // FPS)
+    cue = (6 if first else max(2, round(frames * .38))) * (RATE // FPS)
+    kinds = list(plan.get('sfx') or [])
+    if plan.get('transition') in ('whip', 'smash') and 'whoosh' not in kinds:
+        kinds.append('whoosh')
+    for kind in kinds:
+        sound = sfx_sound(kind, rng) * LEVEL.get(kind, .2) * (.8 + .05 * plan.get('intensity', 2))
+        at = 0 if kind in HEADS or (kind == 'whoosh' and plan.get('transition') in ('whip', 'smash')) else \
+            max(0, cue - len(sound)) if kind in LEADS else cue
+        end = min(len(mix), at + len(sound))
+        mix[at:end] += sound[:end - at]
+    over = np.abs(mix) > .8  # soft knee above -2 dB only, so dialogue level is untouched
+    mix[over] = np.sign(mix[over]) * (.8 + .2 * np.tanh((np.abs(mix[over]) - .8) / .2))
+    return (mix * 32767).astype('<i2').tobytes()

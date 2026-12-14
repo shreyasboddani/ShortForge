@@ -2011,6 +2011,11 @@ def main(job):
         cast_look['left'] = dict(cast_look.get('left') or {}, silhouette=model['hair'], jacket=model['coat'],
                                  trim=model['trim'], anime_hair=ANIME_HAIR[model['hair_color']],
                                  eye_rgb=ANIME_EYES[model['eyes']], accessory=model['accessory'])
+    other = (job.get('anime') or {}).get('other_model')
+    if other:  # the story's other speaker: their own hair, eyes and item, still in the world uniform
+        cast_look['right'] = dict(cast_look.get('right') or {}, silhouette=other['hair'],
+                                  anime_hair=ANIME_HAIR[other['hair_color']], eye_rgb=ANIME_EYES[other['eyes']],
+                                  accessory=other['accessory'])
     stranger = rules.featured_side(b) if b.get('featured') is not None else None
     extra_id = b.get('extra_id') if b.get('extra_id') is not None else job.get('index', 0)
     if stranger:  # a townsperson the line is about: in the lead's spot, or beside the lead in a two-shot
