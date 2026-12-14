@@ -16,7 +16,10 @@ Lines that make the world do something now show it, in every future anime compil
 - **Proofs.** `scripts/anime_proof.py --job ID|story.json --shots 18,33 --out DIR [--patch JSON] [--still .5]` recompiles a saved cloud source, or one never-imported anime-1 story file, in a disposable home and renders isolated clips. It refuses the live home.
 - **Scoring sets.** "We lose that practice set" and "win the set" are the scoring unit, not a touch (`SCORE_SET`). "Into the stands" is out, and a ball knocked out off "their" player came from our side.
 - **Coverage.** Recompiling the 10 anime sources plans 8 Haikyuu ball shots, 4 Apothecary chain shots and 1 Food Wars portions shot; the other 7 plan none. Classic scene digests are identical (6/6); 248 tests pass. No writer schema change.
+- **Full proof (d56edbc).** *Nine Steps Behind the Line* is a new original Haikyuu-world story that was never imported or queued. It passes full anime-1 validation. Rendered at 1080×1920, balanced (40 samples with the finish), 35 shots: 126.4 s h264 + aac in about 65 min of render time. It planned 8 ball events, with event in-frame shares between 0.59 (shot 28) and 1.0.
 - **Open:**
+  - In wide arena shots the ball reads small. Shot 28 frames 59% of its event points, and a spectator's head crowds the ace in shot 31.
+  - The arena and school gym look alike.
   - Shot 20's third-player block is staged on the shot actor.
   - The fold hand is a box hand.
   - The proof harness clips are under verify-cut's minimum length, so they were checked with ffprobe and frames.
