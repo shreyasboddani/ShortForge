@@ -308,7 +308,8 @@ def walls(tone, name='Room wall'):
 
 MODERN = ('japanese_school', 'modern_japan', 'scifi_city')  # worlds that have gyms and steel kitchens
 ROOMS = (('kitchen', r'kitchen|cook|canteen|cafeteria|dining hall|restaurant|diner|bakery'),
-         ('sports', r'gym|court|arena|stadium|rink|velodrome|sports hall|field house'),
+         ('arena', r'arena|stadium|dome|coliseum|tournament|championship|nationals?\b'),  # before 'sports': a court inside
+         ('sports', r'gym|court|rink|velodrome|sports hall|field house'),
          ('locker', r'club ?room|locker'))
 SCHOOLROOM = r'class|school|homeroom|lecture|study|exam|academy|library|lab|student|council|teacher'
 
@@ -342,6 +343,54 @@ def sports_hall(night, rng, accent):
     for x in (-1.6, 1.6):
         disk('Gym light', (x, .8, 3.16), .3, .05, paint('white', .3, 0, 5), vertices=16)
     lamp_light((0, .8, 2.9), (1, .95, .85), 120, .5)
+
+
+def arena_hall(night, rng, accent):
+    """A tournament hall, not the school gym: dark walls and stands packed with fans, glowing courtside boards,
+    a hanging scoreboard and spotlights, so the court and the ball are the brightest things in frame."""
+    walls((.05, .06, .11), 'Arena wall')
+    box('Free zone floor', (0, .4, .005), (6.7, 8.6, .01), material('Arena free zone', (.06, .16, .34), 0, .3), 0)
+    box('Arena court', (0, -.3, .009), (5.8, 4.4, .01), material('Arena court', (.80, .42, .16), 0, .32), 0)
+    line = paint('white', .5)
+    for y in (-2.5, -.3, 1.9):
+        box('Court line', (0, y, .015), (5.8, .06, .004), line, 0)
+    for side in (-1, 1):
+        box('Court line', (side * 2.9, -.3, .015), (.06, 4.4, .004), line, 0)
+    riser = paint('black', .8)
+    skins = [material('Fan skin', tone, 0, .7) for tone in ((.96, .80, .66), (.85, .64, .48), (.62, .44, .30), (.98, .86, .74))]
+    shirts = (accent, 'white', 'navy', 'red', 'yellow', accent, 'gray')
+    fans = 0
+    for tier in range(4):  # stands rise against the back wall behind the far court, one row per tier
+        y, z = 2.62 + tier * .1, .55 + tier * .42
+        box('Stand riser', (0, y, z / 2), (6.6, .12, z), riser, .005)
+        for k in range(15):
+            if rng.random() < .12:
+                continue  # an empty seat now and then reads as a real crowd
+            x = -3.0 + k * .43 + rng.uniform(-.06, .06)
+            body = box('Fan', (x, y - .02, z + .17), (.24, .1, .32), paint(rng.choice(shirts), .8), .02)
+            ellipsoid('Fan head', (x, y - .02, z + .43), (.1, .1, .11), rng.choice(skins))
+            if rng.random() < .25:
+                rod('Cheering arm', (x + .1, y - .02, z + .3), (x + .16, y - .05, z + .58), .03, body.active_material)
+            fans += 1
+    for k in range(-3, 4):  # dark courtside boards with a glowing team stripe: a bright ball reads against them
+        box('Courtside board', (k * .95, 2.56, .2), (.9, .04, .32), paint('black', .5), .01)
+        box('Board stripe', (k * .95, 2.535, .3), (.86, .01, .05), paint(accent if k % 2 else 'white', .4, 0, 3), 0)
+    for side in (-1, 1):
+        for tier in range(3):  # side stands, angled toward the court
+            z = .5 + tier * .4
+            box('Side stand', (side * (3.05 + tier * .1), -.2, z / 2), (.18, 4.4, z), riser, .005)
+    box('Ceiling', (0, -.8, 3.25), (7, 8.0, .1), paint('black', .9), 0)
+    for k in range(-3, 4):
+        rod('Roof truss', (k * .95, -3.5, 3.12), (k * .95, 2.9, 3.12), .035, paint('gray', .4, .8))
+    box('Hanging scoreboard', (0, 1.6, 2.92), (1.4, .5, .4), paint('black', .5), .02)
+    for dx, tone in ((-.36, accent), (.36, 'white')):
+        box('Scoreboard face', (dx, 1.34, 2.92), (.6, .02, .3), paint(tone, .4, 0, 3), 0)
+    for x in (-2.4, -.8, .8, 2.4):
+        disk('Arena light', (x, .3, 3.18), .22, .05, paint('white', .3, 0, 8), vertices=16)
+        spot = kit.lamp_light((x, .3, 3.1), (1, .97, .92), 260, .35)
+        spot.data.type = 'SPOT'
+        spot.data.spot_size, spot.data.spot_blend = 1.1, .5  # the light pools on the court; the stands fall dark
+    return fans
 
 
 def kitchen_room(night, rng, accent):
@@ -386,7 +435,7 @@ def locker_room(night, rng, accent):
         box('Fluorescent tube', (x, .6, 3.17), (1.2, .12, .04), paint('white', .3, 0, 4), 0)
 
 
-ROOM = {'sports': sports_hall, 'kitchen': kitchen_room, 'locker': locker_room}
+ROOM = {'arena': arena_hall, 'sports': sports_hall, 'kitchen': kitchen_room, 'locker': locker_room}
 
 
 def interior(arch, wall, night, rng, accent, name=''):
@@ -548,6 +597,8 @@ def scoreboard(x, y, c, text, rng):
 
 
 def bleachers(x, y, c, text, rng):
+    if any(o.name.startswith('Stand riser') for o in kit.bpy.data.objects):
+        return  # an arena already seats its crowd: no loose stair block on the court
     seat = paint(c if c not in ('wood', 'brown') else 'blue', .6)
     for tier in range(3):
         box('Bleacher riser', (x, y + tier * .45, .22 + tier * .4), (2.6, .45, .44 + tier * .8), paint('gray', .7), .01)

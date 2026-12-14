@@ -1548,6 +1548,27 @@ def backdrop(kind, night, rng):
             box('Shopfront beam', (x, 7.4, 2.3), (1.6, .08, .25), paint('gold' if kind == 'bank_street' else 'navy', .4), 0)
 
 
+def line_wall(made, x, y, wall=3.2):
+    """Stand a courtside piece against the side wall: turned lengthwise along it, its outer edge at the wall."""
+    tops = [o for o in made if o.parent is None]
+
+    def extent():
+        bpy.context.view_layer.update()
+        pts = [o.matrix_world @ Vector(c) for o in made if o.type == 'MESH' for c in o.bound_box]
+        return (min(p.x for p in pts), max(p.x for p in pts), min(p.y for p in pts), max(p.y for p in pts)) if pts else None
+    box_ = extent()
+    if box_ and box_[1] - box_[0] > box_[3] - box_[2]:
+        for o in tops:
+            dx, dy = o.location.x - x, o.location.y - y
+            o.location.x, o.location.y = x - dy, y + dx
+            o.rotation_euler.z += math.pi / 2
+        box_ = extent()
+    if box_:
+        shift = wall - box_[1] if x > 0 else -wall - box_[0]
+        for o in tops:
+            o.location.x += shift
+
+
 def build(spec, phase, seed, arch=None, accent='red'):
     """Build one story set. Returns True when it is enclosed (dimmer exterior lights). arch (anime only) swaps
     the Classic room shells and skylines for the universe's own architecture."""
@@ -1586,11 +1607,17 @@ def build(spec, phase, seed, arch=None, accent='red'):
         used.add(spot)
         if interior and kind in WALL_HUNG:
             y = 2.92
+        courtside = (arch and interior and not spot.startswith(('back', 'far')) and not re.search(r'net|score|hoop', kind)
+                     and anime_sets.room_use(arch, spec.get('name', '')) in ('sports', 'arena'))
+        if courtside:  # a court is for play: furniture lines the side wall, out of the rally
+            x = math.copysign(2.85, x or 1)
         before = set(bpy.data.objects)
         if builder:
             builder(x, y, piece.get('color', 'wood'), piece.get('text', ''), rng)
         else:
             custom_piece(kind, x, y, piece.get('color', 'wood'), piece.get('text', ''), rng)
+        if courtside:
+            line_wall(set(bpy.data.objects) - before, x, y)
         for obj in set(bpy.data.objects) - before:
             obj['piece'] = number
     if interior and not arch:

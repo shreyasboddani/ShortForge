@@ -21,7 +21,7 @@ from scene import box, disk, ellipsoid, key, material, pivot, place, rod, torus 
 
 G, R, FPS = 9.8, .11, 30
 ROOM = None
-SEE_THROUGH = __import__('re').compile(r'(?i)net|cord|window|glass|fleck|ring')
+SEE_THROUGH = __import__('re').compile(r'(?i)net|cord|window|glass|fleck|ring|speed line|trail')
 SAFE = (.07, .93, .27, .94)  # frame x and y bounds: off the edges and above the caption band
 
 
@@ -97,12 +97,31 @@ def court(actors, mirror):
 
 def make_ball():
     root = pivot('Event ball', (0, 0, -5))
-    ellipsoid('Ball shell', (0, 0, 0), (2 * R, 2 * R, 2 * R), material('Ball yellow', (.98, .78, .12), 0, .45), root)
+    ellipsoid('Ball shell', (0, 0, 0), (2 * R, 2 * R, 2 * R), material('Ball yellow', (.98, .78, .12), 0, .4, .35), root)  # a faint glow: the ball reads against any floor
     stripe = material('Ball blue', (.08, .22, .75), 0, .45)
     for i, rot in enumerate(((math.pi / 2, 0, 0), (0, math.pi / 2, 0))):
         band = torus(f'Ball panel {i}', (0, 0, 0), R * .99, .016, stripe, root)
         band.rotation_euler = rot
     return root
+
+
+def trail(samples, frames, ghosts=4):
+    """Anime afterimages: fading copies a frame apart behind a fast ball, so its path reads at phone size. They
+    shrink to nothing once the ball slows (rolling, resting)."""
+    at = dict(samples)
+    glow = material('Ball trail', (1, .93, .62), 0, .5, .8)
+    for j in range(1, ghosts + 1):
+        mat = glow.copy()
+        mat.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = .55 * (1 - j / (ghosts + 1))
+        ghost = ellipsoid(f'Ball trail {j}', (0, 0, -5), (R * (1 - .14 * j),) * 3, mat)
+        size = ghost.scale.copy()  # the sphere's radius lives in its scale
+        for f in range(1, frames + 1):
+            p, prior = at.get(f - j), at.get(f - j - 1)
+            fast = p is not None and prior is not None and (p - prior).length > .06  # faster than about 2 m/s
+            ghost.location = p if p is not None else Vector((0, 0, -5))
+            ghost.scale = size if fast else (0, 0, 0)
+            key(ghost, f, 'location', 'scale')
+        interp(ghost, 'CONSTANT', 'scale')
 
 
 def solve_over(p0, p1, net, t0=.5, t1=1.7, clear=.07):
@@ -196,7 +215,7 @@ def ball(scene, cam, actors, shot, job, frames, e, reach):
         bpy.context.view_layer.update()
         face = facing(aim)
         shoulders = (actor[7][0].matrix_world.translation + actor[7][1].matrix_world.translation) / 2
-        target = shoulders + face * (.36 if e.get('receive') else .12) + Vector((0, 0, -.30 if e.get('receive') else .46))
+        target = shoulders + face * (.36 if e.get('receive') else .42) + Vector((0, 0, -.30 if e.get('receive') else .52))  # a serve is struck at arm's reach, clear of the hair
         side = Vector((-face.y, face.x, 0)) * .055  # forearms together: one platform, not two hands
         for f in range(max(1, fc - 14), min(frames, fc + 18) + 1):  # anticipation, contact, follow-through
             w = ease((f - fc + 12) / 9) * (1 - ease((f - fc - 6) / 10))
@@ -260,6 +279,7 @@ def ball(scene, cam, actors, shot, job, frames, e, reach):
         key(ob, f, 'location', 'rotation_euler')
     interp(ob, 'LINEAR', 'location')
     interp(ob, 'LINEAR', 'rotation_euler')
+    trail(samples, frames)
     if keys.get('land') and keys['land'] <= frames:
         ring = torus('Landing ring', (land_at.x, land_at.y, .02), .16, .012,
                      material('Landing ring', (1, .95, .8), 0, .3, 3))
@@ -274,9 +294,9 @@ def ball(scene, cam, actors, shot, job, frames, e, reach):
     land = keys.get('land', frames)
     points = [(lambda f, track=track: track.get(f), first, frames, .12, .7),  # the flight, most of the time
               (Vector((cx, net_y, c['top'])), 1, frames, .12, .9),
-              (land_at, land - 2, land + 10, .12, 1.)]  # the landing, every frame
+              (land_at, land - 2, land + 10, .12, 1., .03)]  # the landing, every frame, at least 3% of the frame wide
     if actor and keys.get('contact'):  # the touch itself: ball and platform in the clear on the contact frames
-        points.append((lambda f, track=track: track.get(f), keys['contact'] - 2, keys['contact'] + 2, .02, 1.))
+        points.append((lambda f, track=track: track.get(f), keys['contact'] - 2, keys['contact'] + 2, .02, 1., .025))
         points.append((lambda f, a=actor: a[2].matrix_world.translation.copy(), keys['contact'] - 3, keys['contact'] + 3, .35, .8))
     if lead and not actor and keys.get('land'):  # the witness who reacts shares the frame with the landing
         points.append((lambda f, a=lead: a[2].matrix_world.translation.copy(), keys['land'] - 6, keys['land'] + 14, .35, .8))
@@ -284,7 +304,9 @@ def ball(scene, cam, actors, shot, job, frames, e, reach):
     mid = (anchor + land_at + Vector((cx, net_y, 0))) / 3
     # the lens stands on the witness's far side from the landing, so the body never covers the result
     view = {'target': Vector((mid.x, mid.y, .8)), 'origin': Vector((anchor.x - 1.0 * m, anchor.y - 3.2, 2.3)), 'lens': 34,
-            'orbit': (0, -30 * m, 30 * m, -55 * m, 55 * m)}
+            'orbit': ((-55 * m, 55 * m, -80 * m, 80 * m, -30 * m, 30 * m, 0) if actor and keys.get('contact') and not e.get('receive')
+                      else (0, -30 * m, 30 * m, -55 * m, 55 * m, -80 * m, 80 * m)),  # a strike reads in three-quarter or profile
+            'clear': track}  # the flight never skims the lens
     entry = samples[0]
     log = {'id': e['id'], 'times': {**t, **keys}, 'net_clear': True, 'notes': notes, '_entry': (ob, entry, samples[1][1] - entry[1]),
            'landing': [round(v, 3) for v in land_at], 'side': e['target']}
@@ -295,7 +317,7 @@ def clear_court(cx, y0, y1, actors):
     """A ball needs open floor: hide loose set furniture standing in the court between y0 and y1 (benches, carts),
     never walls, floor, lines, the net or the cast."""
     cast = {o.name for a in actors.values() for o in (a[0], *a[0].children_recursive)}
-    keep = __import__('re').compile(r'(?i)wall|floor|line|court|net|ceiling|window|light|truss|pad|banner|event|ball')
+    keep = __import__('re').compile(r'(?i)wall|floor|line|court|net|ceiling|window|light|truss|pad|banner|event|ball|fan|stand|board|stripe')
     for ob in bpy.data.objects:
         if ob.type != 'MESH' or ob.name in cast or keep.search(ob.name) or max(ob.dimensions) > 2.6:
             continue
@@ -512,11 +534,20 @@ def portions(scene, cam, actors, shot, job, frames, e, reach):
 WHY = {}
 
 
-def project(scene, cam, p, own, skin=.12, tag=None):
+def project(scene, cam, p, own, skin=.12, tag=None, size=0):
     v = world_to_camera_view(scene, cam, p)
     if not (v.z > 0 and SAFE[0] <= v.x <= SAFE[1] and SAFE[2] <= v.y <= SAFE[3]):
         WHY.setdefault(tag, f'off frame at {v.x:.2f},{v.y:.2f}')
         return False
+    if (p - cam.matrix_world.translation).length < 1.5:  # an out-of-focus blur across the lens hides more than it shows
+        WHY.setdefault(tag, 'too close to the lens')
+        return False
+    if size:  # the ball must be big enough to read at phone size, not a speck at the far wall
+        right = cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))
+        wide = abs(world_to_camera_view(scene, cam, p + right * 2 * R).x - v.x)
+        if wide < size:
+            WHY.setdefault(tag, f'too small at {wide:.3f} of the frame')
+            return False
     ob = sight(scene, cam.matrix_world.translation, p, own, skin)
     if ob:
         WHY.setdefault(tag, f'hidden by {ob}')
@@ -593,13 +624,19 @@ def hold(scene, cam, need, view, start, end, frames, own):
                     point = p(f) if callable(p) else p
                     if point is not None:
                         tally[n][0] += 1
-                        tally[n][1] += project(scene, cam, point, own, rest[0] if rest else .12, tag=n)
-        passed = all(not total or good >= (need[n][4] if len(need[n]) > 4 else 1) * total
-                     for n, (total, good) in enumerate(tally))
-        return passed, sum(g for _, g in tally) / max(1, sum(t for t, _ in tally)), dict(WHY)
+                        tally[n][1] += project(scene, cam, point, own, rest[0] if rest else .12, tag=n,
+                                               size=rest[2] if len(rest) > 2 else 0)
+            near = [p for g in range(f - 2, f + 3) for p in (view.get('clear', {}).get(g),) if p is not None]
+            if any((p - cam.location).length < 1.6 for p in near):  # a blur the size of the frame, not a ball
+                WHY.setdefault('clear', 'the flight skims the lens')
+                tally.append([1, 0])
+        quota = [need[n][4] if n < len(need) and len(need[n]) > 4 else 1 for n in range(len(tally))]
+        meets = [not total or good >= q * total for (total, good), q in zip(tally, quota)]
+        return (all(meets), sum(g for _, g in tally) / max(1, sum(t for t, _ in tally)), dict(WHY),
+                sum((2 if q >= 1 else 1) * ok for ok, q in zip(meets, quota)))  # strict moments (contact, landing) count double
 
     tried, best = [], None
-    for back in (0, .5, 1.0, 1.6, 2.3, 3.0):
+    for back in (0, -.7, .5, -1.3, 1.0, 1.6, 2.3, 3.0):  # pushing in makes a small subject read; backing off fits more
         for turn in view.get('orbit', (0,)):
             for aside in (0, .5, -.5) if 'orbit' in view else (0, .45, -.45, .9, -.9, 1.4, -1.4):
                 result = score(back, aside, turn)
@@ -611,10 +648,12 @@ def hold(scene, cam, need, view, start, end, frames, own):
                 break
         if best:
             break
-    if not best:  # nothing clears every quota: the smallest move that is nearly as good, never a far wide for 1%
-        top = max(r[1] for r, *_ in tried)
-        best = next(t for t in tried if t[0][1] >= top - .03)
-    (passed, share, why), back, aside, turn = best
+    if not best:  # nothing clears every quota: keep the most required moments (a contact is not traded for a few
+        most = max(r[3] for r, *_ in tried)  # landing frames), then the smallest move nearly as good
+        kept = [t for t in tried if t[0][3] == most]
+        top = max(r[1] for r, *_ in kept)
+        best = next(t for t in kept if t[0][1] >= top - .03)
+    (passed, share, why, _), back, aside, turn = best
     for f in keyed:  # write the chosen framing
         cam.location, cam.rotation_euler, cam.data.lens, cam.data.dof.focus_distance = base[f]
         apply(f, back, aside, turn)
@@ -648,6 +687,30 @@ def enter(scene, cam, ob, first, step):
                 for kp in [kp for kp in c.keyframe_points if f - k < kp.co.x <= f and kp.co.y == 0]:
                     c.keyframe_points.remove(kp)
     return f - k
+
+
+def unblock(scene, cam, actors, frames):
+    """A crowd member standing nearer the lens than the cast, inside the frame, is a foreground wall, not a
+    witness: leave them out of the whole shot (no pop). Returns the names removed."""
+    cast = {a[0] for a in actors.values()}
+    roots = [o for o in bpy.data.objects if o.parent is None and o not in cast
+             and o.name.startswith(('Ferry passenger', 'Traveler'))]
+    gone = []
+    for f in range(1, frames + 1, 6):
+        scene.frame_set(f)
+        eye = cam.matrix_world.translation
+        near = min(((a[2].matrix_world.translation - eye).length for a in actors.values()), default=4)
+        for root in roots:
+            if root.name in gone:
+                continue
+            head = root.matrix_world @ Vector((0, 0, 1.3))
+            v = world_to_camera_view(scene, cam, head)
+            if v.z > 0 and -.15 <= v.x <= 1.15 and -.15 <= v.y <= 1.15 and (head - eye).length < max(1.6, near - .4):
+                for ob in (root, *root.children_recursive):
+                    ob.hide_render = True
+                gone.append(root.name)
+    scene.frame_set(1)
+    return gone
 
 
 STAGE = {'ball': ball, 'chain': chain, 'portions': portions}

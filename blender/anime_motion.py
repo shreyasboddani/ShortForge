@@ -22,7 +22,7 @@ def curves(idblock, path, index=None):
         for strip in getattr(layer, 'strips', ()) or ():
             for bag in getattr(strip, 'channelbags', ()) or ():
                 found.extend(bag.fcurves)
-    return [c for c in found if c.data_path == path and (index is None or c.array_index == index)]
+    return [c for c in found if (path is None or c.data_path == path) and (index is None or c.array_index == index)]
 
 
 def smooth(t):
@@ -143,8 +143,8 @@ def aura(actor, rgb, start, frames):
     rng = random.Random(start)
     mat = glow('Aura spark', rgb, 12)
     for i in range(16):
-        a, r = rng.uniform(0, math.tau), rng.uniform(.35, .6)
-        spark = ellipsoid('Aura spark', (0, 0, 0), (.025, .025, .06), mat, actor)
+        a, r = rng.uniform(-.3, math.pi + .3), rng.uniform(.35, .6)  # behind the body (+y): a rim, never over the face
+        spark = ellipsoid('Aura spark', (0, 0, 0), (.02, .02, .05), mat, actor)
         begin = start + rng.randint(0, 20)
         for step in range(0, 31, 6):
             spark.location = (r * math.cos(a + step * .08), r * math.sin(a + step * .08) * .6, .2 + step * .055)
@@ -179,14 +179,30 @@ def weather(kind, target, frames, rng):
 
 
 def speed_lines(cam, start, end, rng):
-    """Radial streaks fixed to the lens, flickering like hand-drawn anime speed lines."""
+    """Anime focus lines: tapered streaks fixed to the lens that frame the action from the edges and leave the
+    centre clear. A driver keeps them at the frame edge through any lens change (crash zoom, the event's lens)."""
+    scene = bpy.context.scene
+    lens0 = cam.data.lens
+    corners = cam.data.view_frame(scene=scene)  # the real frame edge at the current lens and sensor fit
+    h, v = (max(abs(c[i] / c.z) for c in corners) for i in (0, 1))
+    rig = bpy.data.objects.new('Speed line rig', None)
+    scene.collection.objects.link(rig)
+    rig.parent = cam
+    for axis in (0, 1):  # a longer lens narrows the frame: pull the lines in with it
+        drive = rig.driver_add('scale', axis).driver
+        drive.type = 'SCRIPTED'
+        var = drive.variables.new()
+        var.name, var.targets[0].id_type, var.targets[0].id = 'lens', 'CAMERA', cam.data
+        var.targets[0].data_path = 'lens'
+        drive.expression = f'{lens0:.3f} / max(lens, 1)'
     mat = glow('Speed line', (1, 1, 1), 6)
     for i in range(40):
         a = i / 40 * math.tau + rng.uniform(-.05, .05)
-        way = Vector((math.cos(a) * .42, math.sin(a) * .75, 0))
-        line = cone('Speed line', (0, 0, 0), .007, .42, mat, cam, 4)  # tapered like an ink stroke
-        line.location = way * rng.uniform(1.0, 1.25) + Vector((0, 0, -1))
-        line.rotation_euler = (-way).to_track_quat('Z', 'Y').to_euler()  # tip points at the centre
+        edge = Vector((math.cos(a) * h, math.sin(a) * v, 0))
+        base, tip = edge * rng.uniform(1.05, 1.3), edge * rng.uniform(.6, .72)  # the middle stays clear
+        line = cone('Speed line', (0, 0, 0), .011 * v, (base - tip).length, mat, rig, 4)  # tapered like ink
+        line.location = (base + tip) / 2 + Vector((0, 0, -1))
+        line.rotation_euler = (-edge).to_track_quat('Z', 'Y').to_euler()  # tip points at the centre
         for f in range(start, end + 1, 2):
             line.scale = (1, 1, 1) if rng.random() < .7 else (.001,) * 3
             key(line, f, 'scale')
@@ -254,11 +270,33 @@ def grade(scene):
     scene.compositing_node_group = tree
 
 
+def crisp(scene, cam, frames, jump=.35, turn=.3):
+    """A camera that jumps between two frames is a cut: hold the old view to the frame and switch on the next,
+    so motion blur never smears one frame across both angles. Returns the cut frames."""
+    owners = [o for o in (cam, cam.data, getattr(cam.data, 'dof', None)) if getattr(o, 'animation_data', None)
+              and o.animation_data.action]
+    views = []
+    for f in range(1, frames + 1):
+        scene.frame_set(f)
+        views.append(cam.matrix_world.copy())
+    cuts = [f for f in range(1, frames) if (views[f].translation - views[f - 1].translation).length > jump
+            or views[f].to_quaternion().rotation_difference(views[f - 1].to_quaternion()).angle > turn]
+    for c in (c for o in owners for c in curves(o, None)):
+        for f in cuts:
+            before, after = c.evaluate(f), c.evaluate(f + 1)
+            c.keyframe_points.insert(f + 1, after, options={'FAST'})
+            c.keyframe_points.insert(f, before, options={'FAST'}).interpolation = 'CONSTANT'
+        c.update()
+    scene.frame_set(1)
+    return cuts
+
+
 def direct(scene, cam, actors, shot, job, frames, plan):
     """Apply one shot's direction: motion blur, the camera move, hits and effects."""
     finish(scene, job)
     scene.render.use_motion_blur = True
     scene.render.motion_blur_shutter = .5
+    scene.render.motion_blur_position = 'START'  # the shutter opens on the frame, so it never straddles a cut
     rng = random.Random(job['seed'] * 31 + job.get('index', 0))
     first = job.get('index', 0) == 0
     cue = 6 if first else max(2, round(frames * .38))

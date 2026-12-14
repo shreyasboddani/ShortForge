@@ -2226,6 +2226,10 @@ def main(job):
         events.stage(scene, cam, actors, shot, job, frames, plans[job.get('index', 0)]['events'], reach_with_arm)
     if villain:  # after the storyboard move, so the spot is judged through the final lens
         frame_villain(scene, cam, actors, villain, frames)
+    if job.get('index', 0) < len(plans):  # anime only: no passer-by between the lens and the cast
+        import events
+        events.unblock(scene, cam, actors, frames)
+        anime_motion.crisp(scene, cam, frames)
     scene.frame_start = job.get('start', 1)
     scene.frame_end = job.get('end', frames)
     scene.render.filepath = str(Path(job['output']) / 'frame-')
