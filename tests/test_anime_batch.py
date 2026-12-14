@@ -49,6 +49,19 @@ class MixedBatch(TestCase):
                     z.writestr(f'{i}.json',a.compact(dict(contract='anime-1',universe_id=s['anime']['universe_id'],stories=[s])))
             self.assertEqual(len(a.parse_batch(path,prior=[]).stories),2)
 
+    def test_draft_requires_explicit_batch_choice(self):
+        raw=a.compact(mixed())
+        opt={'soundtrack_cleared':True,'made_for_kids':False}
+        with TemporaryDirectory() as tmp, mock.patch.object(a,'HISTORY',Path(tmp)/'history.json'), \
+                mock.patch.object(a.C,'enqueue_cloud_batch') as queue, \
+                mock.patch.object(a,'parse_batch',return_value=a.AnimeBatch.model_validate(mixed())), \
+                mock.patch.object(a.U,'load_profile',return_value=a.U.load_profile('naruto')):
+            with self.assertRaisesRegex(ValueError,'draft worlds'):
+                a.enqueue_anime(raw,auto_youtube=opt)
+            queue.assert_not_called()
+            a.enqueue_anime(raw,auto_youtube=opt,draft_opt_in=True)
+            self.assertEqual(queue.call_args.kwargs['auto_youtube'],opt)
+
     def test_packet(self):
         packet=a.all_world_packet()
         self.assertIn('anime-batch-1',packet)

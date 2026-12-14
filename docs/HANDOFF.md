@@ -352,3 +352,7 @@ reflects the room) and a compositor `vignette`. Measured on 7 Batch 06 stills: 2
 Anime Universe Studio exports a 10-story all-worlds prompt. Return one UTF-8 object with contract "anime-batch-1" and a flat stories array of 1–20 complete AnimeStory entries. No root universe_id. Each story carries anime.universe_id and anime.profile_version. Existing anime-1 packages still work. Open JSON also reads legacy ZIPs of individual anime-1 files.
 
 anime_cloud.parse_batch validates each world separately before queue creation and preserves input order. One cloud-source.json and episode.json per job. Draft profiles require manual review. The browser Fetch button still requests the selected single world. For mixed requests attach the exported text and open the returned JSON. Tests cover two real profile routes in an isolated queue, saved sources and profile hashes, rejection before queueing, ZIP import and Qt summary. No live GPT generation or full video render in this change.
+
+## Draft-world auto-upload · 2026-12-14
+
+Supersedes the mixed import note above. Draft lore still defaults to manual review. The new batch-only public YouTube checkbox explicitly includes draft profiles and resets when input changes. Existing soundtrack and post-render QA checks remain. Verified in an isolated Qt run with ten worlds and simulated render dispatch. No live upload.

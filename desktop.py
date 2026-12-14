@@ -919,8 +919,13 @@ class StudioWindow(QMainWindow):
         box.addWidget(self.anime_raw)
         box.addLayout(layout_buttons(button('Open JSON',self.anime_open),button('Check',lambda:self.anime_task('check'))))
         self.anime_auto=check('auto','Auto-upload · public YouTube')
+        self.anime_draft_auto=QCheckBox('Auto-upload · public YouTube · include draft worlds for this batch')
+        self.anime_draft_auto.setToolTip('Draft lore is unverified. Only videos passing render QA and staging checks can post.')
+        self.anime_draft_auto.hide()
+        self.anime_raw.textChanged.connect(lambda: self.anime_draft_auto.setChecked(False))
         self.anime_raw.textChanged.connect(self.anime_import_summary)
         box.addWidget(self.anime_auto)
+        box.addWidget(self.anime_draft_auto)
         box.addWidget(button('Stage && render'.replace('&&','&'),lambda:self.anime_task('stage'),True))
         main.addWidget(panel)
         self.anime_button=button('Write locally',self.create_anime,True)
@@ -1062,23 +1067,35 @@ class StudioWindow(QMainWindow):
             return
         p=self.anime_profile
         self.anime_quick_title.setText(f'Single world · {p.title} · {p.status.title()} · 5 stories · 120 seconds')
-        self.anime_auto.setEnabled(p.status!='draft')
         text=self.anime_raw.toPlainText()
-        if 'anime-batch-1' not in text:
-            return
         import anime_cloud as ac
+        self.anime_draft_auto.hide()
+        self.anime_auto.show()
         self.anime_auto.setEnabled(False)
         try:
-            batch=ac.AnimeBatch.model_validate_json(ac.C.extract_json_text(text))
+            data=json.loads(ac.C.extract_json_text(text)) if text.strip() else {}
+            if not isinstance(data,dict):
+                raise ValueError()
+            mixed=data.get('contract')=='anime-batch-1'
+            if mixed:
+                batch=ac.AnimeBatch.model_validate(data)
+                ids={s.anime.universe_id for s in batch.stories}
+            else:
+                ids={str(data.get('universe_id',p.id))}
         except ValueError:
-            self.anime_quick_title.setText('Mixed batch · Check JSON for errors')
+            self.anime_quick_title.setText('Check JSON for errors')
             return
-        ids={s.anime.universe_id for s in batch.stories}
-        reviewed={r['id'] for r in self.anime_model.all if r['status']!='draft'}
-        review=not ids.issubset(reviewed)
-        self.anime_auto.setEnabled(not review and p.status!='draft')
-        self.anime_quick_title.setText(f'{len(batch.stories)} stories · {len(ids)} worlds · Separate render plans'
-                                       + (' · Manual review' if review else ''))
+        statuses={r['id']:r['status'] for r in self.anime_model.all}
+        if not ids.issubset(statuses):
+            self.anime_quick_title.setText('Unknown universe · Check JSON')
+            return
+        drafts=sum(statuses[uid]=='draft' for uid in ids)
+        self.anime_auto.setVisible(not drafts)
+        self.anime_auto.setEnabled(not drafts)
+        self.anime_draft_auto.setVisible(bool(drafts))
+        if mixed:
+            self.anime_quick_title.setText(f'{len(batch.stories)} stories · {len(ids)} worlds'
+                                           + (f' · {drafts} with unverified lore' if drafts else ''))
 
     def anime_export_all(self):
         import anime_cloud as ac
@@ -1124,11 +1141,14 @@ class StudioWindow(QMainWindow):
         seconds=config['seconds']
         preset,encoder=self.preset.currentData(),self.encoder.currentData()
         plans=self.anime_advanced.isChecked() and self.anime_write_only.isChecked()
+        draft_opt_in=not self.anime_draft_auto.isHidden() and self.anime_draft_auto.isChecked()
         auto=None
         if action=='stage' and not plans:
             try:
                 self.check_music()
-                if self.anime_auto.isEnabled():
+                if draft_opt_in:
+                    auto=self._auto_youtube_choice(self.anime_draft_auto)
+                elif self.anime_auto.isEnabled():
                     auto=self._auto_youtube_choice(self.anime_auto)
             except (OSError,ValueError) as e:
                 return self.error(e)
@@ -1146,7 +1166,7 @@ class StudioWindow(QMainWindow):
                     result='\n'.join(f'{i}. {s.title} · {s.anime.universe_id} · passed' for i,s in enumerate(pkg.stories,1))
                 else:
                     batch,n=ac.enqueue_anime(raw,p,seconds,preset=preset,encoder=encoder,use_local_writer=False,
-                                             notify=self.events.text.emit,auto_youtube=auto)
+                                             notify=self.events.text.emit,auto_youtube=auto,draft_opt_in=draft_opt_in)
                     if plans:
                         result=f'{batch} · staged {n} plans. Check Queue for status.'
                     else:

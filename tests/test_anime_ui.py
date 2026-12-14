@@ -49,7 +49,12 @@ class AnimePage(TestCase):
                 win.anime_open()
             self.assertIn('2 stories · 2 worlds',win.anime_quick_title.text())
             self.assertFalse(win.anime_auto.isEnabled())
+            self.assertFalse(win.anime_draft_auto.isHidden())
+            self.assertFalse(win.anime_draft_auto.isChecked())
+            win.anime_draft_auto.click()
+            self.assertTrue(win.anime_draft_auto.isChecked())
             win.anime_raw.clear()
+            self.assertFalse(win.anime_draft_auto.isChecked())
             if folder:=os.environ.get('SF_ANIME_SCREENSHOTS'):
                 win.resize(1280,800)
                 self.app.processEvents()

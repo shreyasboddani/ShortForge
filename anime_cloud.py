@@ -445,12 +445,13 @@ def parse_batch(raw,p=None,prior=None,seconds=120):
     return batch
 
 
-def enqueue_anime(raw,p=None,seconds=120,**kwargs):
+def enqueue_anime(raw,p=None,seconds=120,*,draft_opt_in=False,**kwargs):
     past=history()
     pkg=parse_batch(raw,p,past,seconds)
     profiles={uid:U.load_profile(uid) for uid in {s.anime.universe_id for s in pkg.stories}}
-    if any(profile.status=='draft' for profile in profiles.values()) and kwargs.get('auto_youtube'):
-        raise ValueError('Draft universe requires manual review')
+    if kwargs.get('auto_youtube') and draft_opt_in is not True and any(
+            profile.status=='draft' for profile in profiles.values()):
+        raise ValueError('Select include draft worlds for this batch or leave auto-upload off')
     result=C.enqueue_cloud_batch(raw,mode='anime_drama',seconds=seconds,anime=(pkg,p),**kwargs)
     for s in pkg.stories:
         profile=profiles[s.anime.universe_id]
