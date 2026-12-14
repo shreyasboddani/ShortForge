@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -373,7 +373,15 @@
       "wide",
       "insert",
       "overhead"
-    ]
+    ],
+    "hero_model": {
+      "hair": "ponytail",
+      "hair_color": "teal",
+      "eyes": "gray",
+      "coat": "charcoal",
+      "trim": "slate",
+      "accessory": "headset"
+    }
   },
   "character_design": {
     "silhouettes": [

@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Tomodachi Game · tomodachi-anime.com",
@@ -372,7 +372,15 @@
       "insert",
       "two",
       "overhead"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "brown",
+      "eyes": "gray",
+      "coat": "cream",
+      "trim": "navy",
+      "accessory": "necktie"
+    }
   },
   "character_design": {
     "silhouettes": [

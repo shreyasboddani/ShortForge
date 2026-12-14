@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "World Trigger manga, early and rank war arcs",
@@ -375,7 +375,15 @@
       "overhead",
       "wide",
       "low"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "teal",
+      "eyes": "blue",
+      "coat": "red",
+      "trim": "white",
+      "accessory": "headset"
+    }
   },
   "character_design": {
     "silhouettes": [

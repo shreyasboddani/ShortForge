@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Yowamushi Pedal · yenpress.com",
@@ -370,7 +370,15 @@
       "follow",
       "low",
       "overhead"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "red",
+      "eyes": "gold",
+      "coat": "green",
+      "trim": "white",
+      "accessory": "goggles"
+    }
   },
   "character_design": {
     "silhouettes": [

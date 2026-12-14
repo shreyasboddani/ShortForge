@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Made in Abyss manga, first five layers",
@@ -375,7 +375,15 @@
       "wide",
       "overhead",
       "two"
-    ]
+    ],
+    "hero_model": {
+      "hair": "twin_tails",
+      "hair_color": "brown",
+      "eyes": "green",
+      "coat": "sand",
+      "trim": "gold",
+      "accessory": "goggles"
+    }
   },
   "character_design": {
     "silhouettes": [

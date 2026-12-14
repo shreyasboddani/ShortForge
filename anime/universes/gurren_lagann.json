@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -373,7 +373,15 @@
       "low",
       "wide",
       "insert"
-    ]
+    ],
+    "hero_model": {
+      "hair": "wild",
+      "hair_color": "chestnut",
+      "eyes": "gold",
+      "coat": "brick",
+      "trim": "yellow",
+      "accessory": "long_scarf"
+    }
   },
   "character_design": {
     "silhouettes": [

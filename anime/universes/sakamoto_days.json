@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Sakamoto Days manga, early volumes",
@@ -375,7 +375,15 @@
       "follow",
       "insert",
       "low"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "blonde",
+      "eyes": "blue",
+      "coat": "charcoal",
+      "trim": "white",
+      "accessory": "necktie"
+    }
   },
   "character_design": {
     "silhouettes": [

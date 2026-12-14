@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -374,7 +374,15 @@
       "insert",
       "shoulder",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "ponytail",
+      "hair_color": "black",
+      "eyes": "gray",
+      "coat": "charcoal",
+      "trim": "white",
+      "accessory": "necktie"
+    }
   },
   "character_design": {
     "silhouettes": [

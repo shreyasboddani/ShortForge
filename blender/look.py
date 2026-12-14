@@ -313,7 +313,7 @@ def character(rig, m, setting, side, silhouette=None):
         ellipsoid('Thumb', (-.052 * s, -.029, -.030), (.031, .052, .047), palm.data.materials[0], hand)
     box('Lapel fold', (-.155, -.219, .50), (.103, .034, .209), tint, .014, torso).rotation_euler.y = -.26
     box('Pocket stitch', (.193, -.232, .215), (.10, .015, .012), tint, .004, torso)
-    if silhouette not in ('cap', 'beanie', 'hood', 'bun', 'fedora', 'ponytail', 'mohawk'):
+    if silhouette not in ('cap', 'beanie', 'hood', 'bun', 'fedora', 'ponytail', 'mohawk', 'wild', 'twin_tails', 'topknot'):
         for j in range(3):
             ellipsoid('Hair texture lock', ((j - 1) * .112, .138, .400 - .019 * j),
                       (.062, .038, .055), m['ink'], head)

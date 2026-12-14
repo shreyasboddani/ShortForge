@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -371,7 +371,15 @@
       "wide",
       "low",
       "follow"
-    ]
+    ],
+    "hero_model": {
+      "hair": "ponytail",
+      "hair_color": "purple",
+      "eyes": "gold",
+      "coat": "white",
+      "trim": "red",
+      "accessory": "headset"
+    }
   },
   "character_design": {
     "silhouettes": [

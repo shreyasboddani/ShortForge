@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Yu-Gi-Oh! · www.yugioh.com",
@@ -375,7 +375,15 @@
       "low",
       "insert",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "purple",
+      "eyes": "violet",
+      "coat": "navy",
+      "trim": "gold",
+      "accessory": "armband"
+    }
   },
   "character_design": {
     "silhouettes": [

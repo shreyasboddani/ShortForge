@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Gintama manga, early and middle arcs",
@@ -375,7 +375,15 @@
       "two",
       "low",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "topknot",
+      "hair_color": "black",
+      "eyes": "red",
+      "coat": "teal",
+      "trim": "white",
+      "accessory": "katana_hip"
+    }
   },
   "character_design": {
     "silhouettes": [

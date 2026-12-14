@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Rurouni Kenshin manga, Tokyo and Kyoto arcs",
@@ -376,7 +376,15 @@
       "low",
       "follow",
       "two"
-    ]
+    ],
+    "hero_model": {
+      "hair": "topknot",
+      "hair_color": "black",
+      "eyes": "brown",
+      "coat": "blue",
+      "trim": "white",
+      "accessory": "katana_hip"
+    }
   },
   "character_design": {
     "silhouettes": [

@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Hell's Paradise manga, island arcs",
@@ -376,7 +376,15 @@
       "low",
       "two",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "topknot",
+      "hair_color": "black",
+      "eyes": "gold",
+      "coat": "charcoal",
+      "trim": "orange",
+      "accessory": "kasa"
+    }
   },
   "character_design": {
     "silhouettes": [

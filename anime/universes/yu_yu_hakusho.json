@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Yu Yu Hakusho · publisher or series page",
@@ -377,7 +377,15 @@
       "low",
       "two",
       "shoulder"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "blonde",
+      "eyes": "brown",
+      "coat": "blue",
+      "trim": "white",
+      "accessory": "headband"
+    }
   },
   "character_design": {
     "silhouettes": [

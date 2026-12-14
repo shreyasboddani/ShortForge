@@ -13,7 +13,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Dragon Ball · publisher or series page",
@@ -383,7 +383,15 @@
       "low",
       "wide",
       "follow"
-    ]
+    ],
+    "hero_model": {
+      "hair": "topknot",
+      "hair_color": "chestnut",
+      "eyes": "brown",
+      "coat": "blue",
+      "trim": "red",
+      "accessory": "headband"
+    }
   },
   "character_design": {
     "silhouettes": [

@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -336,7 +336,15 @@
       "houses",
       "plaza",
       "hills"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "teal",
+      "eyes": "brown",
+      "coat": "navy",
+      "trim": "white",
+      "accessory": "long_scarf"
+    }
   },
   "character_design": {
     "silhouettes": [

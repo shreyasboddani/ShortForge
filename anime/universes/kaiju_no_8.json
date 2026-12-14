@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Kaiju No. 8 · publisher or series page",
@@ -371,7 +371,15 @@
       "low",
       "wide",
       "follow"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "blonde",
+      "eyes": "blue",
+      "coat": "slate",
+      "trim": "teal",
+      "accessory": "headset"
+    }
   },
   "character_design": {
     "silhouettes": [

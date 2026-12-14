@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Puella Magi Madoka Magica · madokamagicausa.com",
@@ -386,7 +386,15 @@
       "low",
       "insert",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "ponytail",
+      "hair_color": "teal",
+      "eyes": "green",
+      "coat": "white",
+      "trim": "yellow",
+      "accessory": "hair_flower"
+    }
   },
   "character_design": {
     "silhouettes": [

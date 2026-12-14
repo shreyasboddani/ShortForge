@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Mushoku Tensei light novel and anime, childhood and journey arcs",
@@ -375,7 +375,15 @@
       "wide",
       "two",
       "follow"
-    ]
+    ],
+    "hero_model": {
+      "hair": "long",
+      "hair_color": "ash",
+      "eyes": "gold",
+      "coat": "cream",
+      "trim": "blue",
+      "accessory": "circlet"
+    }
   },
   "character_design": {
     "silhouettes": [

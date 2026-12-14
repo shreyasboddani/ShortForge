@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Tokyo Revengers manga, first arcs",
@@ -375,7 +375,15 @@
       "low",
       "follow",
       "two"
-    ]
+    ],
+    "hero_model": {
+      "hair": "mohawk",
+      "hair_color": "blonde",
+      "eyes": "brown",
+      "coat": "ink",
+      "trim": "gold",
+      "accessory": "armband"
+    }
   },
   "character_design": {
     "silhouettes": [

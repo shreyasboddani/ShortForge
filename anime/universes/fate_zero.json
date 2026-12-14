@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Fate/Zero light novel and anime",
@@ -376,7 +376,15 @@
       "low",
       "wide",
       "two"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "black",
+      "eyes": "blue",
+      "coat": "navy",
+      "trim": "gold",
+      "accessory": "circlet"
+    }
   },
   "character_design": {
     "silhouettes": [

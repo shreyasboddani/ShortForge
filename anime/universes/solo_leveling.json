@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -339,7 +339,15 @@
       "alley",
       "ruins",
       "suburban"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "ash",
+      "eyes": "blue",
+      "coat": "charcoal",
+      "trim": "teal",
+      "accessory": "blade_back"
+    }
   },
   "character_design": {
     "silhouettes": [

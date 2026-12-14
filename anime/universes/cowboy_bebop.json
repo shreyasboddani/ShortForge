@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -375,7 +375,15 @@
       "wide",
       "low",
       "shoulder"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "chestnut",
+      "eyes": "brown",
+      "coat": "brick",
+      "trim": "sand",
+      "accessory": "headset"
+    }
   },
   "character_design": {
     "silhouettes": [

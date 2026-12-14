@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "One-Punch Man · publisher or series page",
@@ -371,7 +371,15 @@
       "low",
       "wide",
       "insert"
-    ]
+    ],
+    "hero_model": {
+      "hair": "wild",
+      "hair_color": "red",
+      "eyes": "gold",
+      "coat": "green",
+      "trim": "white",
+      "accessory": "goggles"
+    }
   },
   "character_design": {
     "silhouettes": [

@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "The Prince of Tennis · www.viz.com",
@@ -373,7 +373,15 @@
       "insert",
       "low",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "chestnut",
+      "eyes": "gold",
+      "coat": "blue",
+      "trim": "white",
+      "accessory": "headband"
+    }
   },
   "character_design": {
     "silhouettes": [

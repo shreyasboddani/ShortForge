@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -373,7 +373,15 @@
       "low",
       "follow",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "mohawk",
+      "hair_color": "black",
+      "eyes": "brown",
+      "coat": "charcoal",
+      "trim": "orange",
+      "accessory": "goggles"
+    }
   },
   "character_design": {
     "silhouettes": [

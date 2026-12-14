@@ -42,6 +42,22 @@ class AnimeRenderStyles(unittest.TestCase):
         snap = ac.snapshot(Story, p)
         self.assertEqual(snap['target_outfit'], dress.target_outfit)
         self.assertEqual((snap['cast_style'], snap['power_style']), (p.render_map.cast_style, p.render_map.power_style))
+        self.assertEqual(snap['hero_model'], p.render_map.hero_model.model_dump())
+
+    def test_every_hero_model_part_has_a_builder(self):
+        source = (BLENDER / 'journey.py').read_text(encoding='utf-8')
+        for kind in choices(u.HeroModel, 'accessory') - {'none', 'armband'}:
+            self.assertIn(f"kind == '{kind}'", source)
+        self.assertIn("== 'armband'", source)
+        for hair in choices(u.HeroModel, 'hair') - {'long'}:  # 'long' is the rig's fallback branch
+            self.assertIn(f"silhouette == '{hair}'", source)
+        self.assertEqual(set(constant('journey.py', 'ANIME_HAIR')), choices(u.HeroModel, 'hair_color'))
+        self.assertEqual(set(constant('journey.py', 'ANIME_EYES')), choices(u.HeroModel, 'eyes'))
+
+    def test_every_universe_has_its_own_hero_model(self):
+        models = [p.render_map.hero_model for p in map(u.read_profile, u.DIRECTORY.glob('*.json'))]
+        self.assertTrue(all(models))
+        self.assertEqual(len({tuple(m.model_dump().values()) for m in models}), len(models))
 
     def test_library_uses_the_costumes(self):
         used = {d.target_outfit for p in map(u.read_profile, u.DIRECTORY.glob('*.json')) for d in p.character_design.wardrobe}

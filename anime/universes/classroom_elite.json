@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Classroom of the Elite · sevenseasentertainment.com",
@@ -373,7 +373,15 @@
       "insert",
       "two",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "long",
+      "hair_color": "purple",
+      "eyes": "violet",
+      "coat": "red",
+      "trim": "cream",
+      "accessory": "necktie"
+    }
   },
   "character_design": {
     "silhouettes": [

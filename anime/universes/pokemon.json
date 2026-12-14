@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Pokemon · www.pokemon.com",
@@ -384,7 +384,15 @@
       "low",
       "wide",
       "follow"
-    ]
+    ],
+    "hero_model": {
+      "hair": "curls",
+      "hair_color": "blonde",
+      "eyes": "green",
+      "coat": "orange",
+      "trim": "white",
+      "accessory": "none"
+    }
   },
   "character_design": {
     "silhouettes": [

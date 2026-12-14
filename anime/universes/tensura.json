@@ -13,7 +13,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "That Time I Got Reincarnated as a Slime light novel and anime, early arcs",
@@ -377,7 +377,15 @@
       "wide",
       "two",
       "low"
-    ]
+    ],
+    "hero_model": {
+      "hair": "ponytail",
+      "hair_color": "ash",
+      "eyes": "gold",
+      "coat": "brick",
+      "trim": "white",
+      "accessory": "horns"
+    }
   },
   "character_design": {
     "silhouettes": [

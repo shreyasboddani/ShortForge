@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -372,7 +372,15 @@
       "insert",
       "shoulder",
       "two"
-    ]
+    ],
+    "hero_model": {
+      "hair": "curls",
+      "hair_color": "black",
+      "eyes": "brown",
+      "coat": "white",
+      "trim": "teal",
+      "accessory": "none"
+    }
   },
   "character_design": {
     "silhouettes": [

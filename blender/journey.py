@@ -443,6 +443,81 @@ def anime_outfit(outfit, torso, coat, trim, m):
             box('Belt tail', (s * .06, -.22, .0), (.06, .02, .16), m['ink'], .006, torso)
 
 
+ANIME_HAIR = {'black': (.025, .022, .03), 'brown': (.12, .055, .03), 'chestnut': (.22, .07, .03), 'blonde': (.62, .45, .16),
+              'ash': (.38, .37, .36), 'white': (.80, .80, .82), 'red': (.50, .05, .04), 'orange': (.75, .25, .05),
+              'pink': (.80, .30, .45), 'blue': (.06, .15, .55), 'teal': (.04, .38, .38), 'green': (.08, .35, .10),
+              'purple': (.25, .08, .45)}
+ANIME_EYES = {'brown': (.26, .16, .08), 'blue': (.12, .32, .62), 'green': (.14, .48, .26), 'gold': (.70, .48, .08),
+              'red': (.60, .06, .05), 'violet': (.36, .14, .60), 'gray': (.35, .37, .40)}
+
+
+def anime_accessory(kind, head, torso, trim, m):
+    """The universe's signature item on the lead (anime jobs only), from the same block kit as the costumes."""
+    if kind == 'headband':
+        box('Headband', (0, -.005, .40), (.65, .51, .07), trim, .02, head)
+        for s in (-1, 1):
+            box('Headband tail', (s * .05, .26, .30), (.06, .03, .20), trim, .006, head).rotation_euler.y = s * .3
+    elif kind == 'long_scarf':
+        box('Scarf wrap', (0, -.02, .66), (.58, .43, .13), trim, .05, torso)
+        box('Scarf front tail', (-.15, -.23, .46), (.13, .035, .30), trim, .015, torso).rotation_euler.y = -.12
+        box('Scarf back tail', (.18, .23, .36), (.14, .04, .58), trim, .015, torso).rotation_euler.y = .18
+    elif kind == 'witch_hat':
+        disk('Hat brim', (0, 0, .47), .52, .035, m['ink'], head, vertices=24)
+        box('Hat band', (0, .02, .53), (.42, .42, .06), trim, .02, head)
+        cone('Hat cone', (0, .05, .78), .25, .56, m['ink'], head).rotation_euler.x = .22
+    elif kind == 'kasa':
+        cone('Kasa', (0, 0, .55), .56, .20, m['sand'], head)
+        torus('Kasa rim', (0, 0, .46), .53, .012, m['wood'], head)
+    elif kind == 'goggles':
+        box('Goggle strap', (0, 0, .44), (.645, .505, .05), m['ink'], .015, head)
+        for s in (-1, 1):
+            disk('Goggle rim', (s * .12, -.262, .45), .08, .04, trim, head, front=True)
+            disk('Goggle lens', (s * .12, -.285, .45), .06, .01, m['glass'], head, front=True)
+    elif kind == 'side_mask':
+        mask = pivot('Pushed-up mask', (.12, -.20, .50), head)  # worn on the forehead so every angle reads it
+        mask.rotation_euler = (-.7, 0, .3)
+        ellipsoid('Mask face', (0, 0, 0), (.13, .05, .15), m['white'], mask)
+        for dx in (-.05, .05):
+            ellipsoid('Mask mark', (dx, -.045, .03), (.03, .01, .012), m['red'], mask)
+    elif kind == 'katana_hip':
+        rod('Sheath', (-.27, -.20, .10), (-.36, .45, -.18), .045, m['ink'], torso)
+        disk('Guard', (-.27, -.235, .115), .06, .02, m['brass'], torso, front=True)
+        rod('Hilt', (-.27, -.24, .115), (-.22, -.42, .19), .035, trim, torso)
+    elif kind == 'blade_back':
+        box('Back blade', (0, .25, .45), (.17, .04, 1.0), m['slate'], .01, torso).rotation_euler.y = .6
+        rod('Back hilt', (.28, .25, .86), (.36, .25, .99), .04, trim, torso)
+        box('Blade strap', (0, -.205, .35), (.06, .03, .80), m['wood'], .008, torso).rotation_euler.y = -.6
+    elif kind == 'horns':
+        for s in (-1, 1):
+            cone('Horn', (s * .17, -.04, .57), .055, .20, m['cream'], head).rotation_euler.y = s * .3
+    elif kind == 'circlet':
+        torus('Circlet', (0, -.01, .40), .33, .018, m['gold'], head)
+        disk('Circlet gem', (0, -.345, .40), .035, .02, trim, head, front=True)
+    elif kind == 'headset':
+        for s in (-1, 1):
+            disk('Earpiece', (s * .32, .01, .23), .08, .05, m['charcoal'], head, vertices=14).rotation_euler.y = 1.5708
+        rod('Mic boom', (.33, -.02, .20), (.15, -.27, .11), .014, m['charcoal'], head)
+        ellipsoid('Mic tip', (.15, -.28, .11), (.025, .025, .025), trim, head)
+    elif kind == 'grimoire_hip':
+        box('Hip book pages', (.25, -.25, -.02), (.25, .06, .31), m['cream'], .01, torso)
+        box('Hip book cover', (.24, -.285, -.02), (.26, .02, .34), m['ink'], .01, torso)
+        disk('Book seal', (.24, -.30, .0), .06, .012, trim, torso, front=True)
+        rod('Book chain', (.12, -.22, .12), (.20, -.29, .14), .012, m['brass'], torso)
+    elif kind == 'sports_cap':
+        box('Cap crown', (0, .02, .49), (.64, .51, .17), trim, .07, head)
+        box('Cap bill', (0, -.33, .42), (.42, .26, .03), trim, .015, head)
+    elif kind == 'hair_flower':
+        for i in range(5):
+            a = i * 1.2566
+            ellipsoid('Petal', (.20 + .06 * math.cos(a), -.25, .45 + .06 * math.sin(a)), (.05, .02, .05), m['coral'], head)
+        ellipsoid('Flower heart', (.20, -.27, .45), (.03, .015, .03), m['gold'], head)
+    elif kind == 'necktie':
+        for s in (-1, 1):
+            box('Shirt collar', (s * .07, -.21, .62), (.10, .03, .07), m['white'], .008, torso).rotation_euler.y = s * .5
+        box('Tie knot', (0, -.22, .58), (.08, .03, .06), trim, .008, torso)
+        box('Tie blade', (0, -.225, .40), (.10, .025, .30), trim, .008, torso)
+
+
 def rig(side, m, seed, setting, look=None):
     left = side == 'left'
     x = .02 if left else 1.10
@@ -462,6 +537,8 @@ def rig(side, m, seed, setting, look=None):
     if look and 'skin_rgb' in look:
         skin = material('Authored skin', look['skin_rgb'], roughness=.38, subsurf=.14)
         hair = material('Authored hair', look['hair_rgb'], roughness=.52)
+    if look and look.get('anime_hair'):
+        hair = material(f'Anime hair {side}', look['anime_hair'], roughness=.45)
     wardrobe = {
         'alpine': ('red', 'cream'), 'metro': ('slate', 'brick'),
         'garden': ('green', 'sand'), 'orbital': ('cream', 'paint'),
@@ -477,7 +554,7 @@ def rig(side, m, seed, setting, look=None):
     for s in (-1, 1):
         box('Utility pocket', (s * .177, -.205, .17), (.16, .036, .14), coat, .016, torso)
     outfit = (look or {}).get('outfit')
-    trim = m['cream'] if (look or {}).get('jacket') not in ('cream', 'gold') else m['navy']
+    trim = m[look['trim']] if (look or {}).get('trim') else m['cream'] if (look or {}).get('jacket') not in ('cream', 'gold') else m['navy']
     if outfit in ('varsity', 'striped'):
         for z in ((.09, .15) if outfit == 'varsity' else (.16, .30, .44, .58)):
             box('Ribbed band', (0, -.212, z), (.68, .04, .045), trim, .007, torso)
@@ -579,7 +656,7 @@ def rig(side, m, seed, setting, look=None):
         box('Side taper right', (.26, .02, .41), (.08, .44, .12), hair, .025, head)
         for k, (y_off, h_off) in enumerate(((-.14, .15), (0, .20), (.14, .17))):
             box('Mohawk spike', (0, y_off, .51 + .03 * (k == 1)), (.12, .13, h_off),
-                m['teal'] if silhouette == 'mohawk' and left else hair, .022, head)
+                m['teal'] if left and not (look or {}).get('anime_hair') else hair, .022, head)
     elif silhouette == 'fedora':
         disk('Hat brim', (0, 0, .44), .46, .045, m['charcoal'], head, vertices=16)
         box('Hat crown', (0, .01, .53), (.52, .46, .18), m['charcoal'], .042, head)
@@ -589,11 +666,32 @@ def rig(side, m, seed, setting, look=None):
         for dx, dy, rot in ((-.16, -.10, -.32), (0, -.13, 0), (.16, -.10, .32), (-.12, .09, -.25), (.12, .09, .25)):
             sp = box('Hair spike', (dx, dy, .555), (.13, .13, .19), hair, .025, head)
             sp.rotation_euler.y = rot
+    elif silhouette == 'wild':
+        box('Wild base', (0, .03, .45), (.64, .50, .19), hair, .052, head)
+        for dx, dy, z, ry, rx in ((-.22, -.05, .56, -.6, 0), (-.08, -.10, .61, -.2, 0), (.08, -.10, .61, .2, 0),
+                                  (.22, -.05, .56, .6, 0), (-.18, .15, .57, -.5, .4), (0, .18, .61, 0, .5),
+                                  (.18, .15, .57, .5, .4), (0, .28, .42, 0, 1.2)):
+            spike = box('Wild spike', (dx, dy, z), (.15, .15, .30), hair, .03, head)
+            spike.rotation_euler = (rx, ry, 0)
+        for dx in (-.13, 0, .13):
+            box('Wild bang', (dx, -.235, .40), (.11, .06, .16), hair, .02, head).rotation_euler.y = dx * 2
+    elif silhouette == 'twin_tails':
+        box('Twin crown', (0, .035, .455), (.62, .485, .20), hair, .058, head)
+        box('Twin bangs', (0, -.21, .41), (.46, .08, .12), hair, .032, head)
+        for s in (-1, 1):
+            ellipsoid('Tail tie', (s * .34, .06, .40), (.07, .07, .07), m['gold'], head)
+            box('Twin tail', (s * .41, .06, .14), (.15, .16, .48), hair, .05, head).rotation_euler.y = s * .2
+    elif silhouette == 'topknot':
+        box('Slick crown', (0, .04, .44), (.62, .48, .17), hair, .05, head)
+        box('Knot tie', (0, .12, .55), (.12, .12, .04), m['cream'], .01, head)
+        ellipsoid('Topknot', (0, .12, .61), (.11, .11, .10), hair, head)
     else:
         box('Shoulder-length back', (0, .172, .263), (.626, .18, .52), hair, .059, head)
         for x in (-.217, .217):
             box('Side lock', (x, -.020, .30), (.142, .365, .43), hair, .057, head)
         ellipsoid('Center part', (0, .025, .439), (.285, .234, .135), hair, head)
+    if look and look.get('accessory'):
+        anime_accessory(look['accessory'], head, torso, trim, m)
     eyes, pupils, brows, brow_outers, lids_top, lids_bot = [], [], [], [], [], []
     iris_palette = ((.12, .32, .52), (.26, .16, .08), (.14, .42, .26), (.40, .24, .09))
     iris_mat = material(f'Iris {side}', look['eye_rgb'] if look and 'eye_rgb' in look else iris_palette[(profile + (1 if not left else 0)) % 4], 0, .08)
@@ -636,6 +734,8 @@ def rig(side, m, seed, setting, look=None):
     for s in (-1, 1):
         arm = pivot('Shoulder', (s * .362, 0, .53), torso)
         box('Upper sleeve', (0, 0, -.13), (.24, .28, .29), trim if outfit == 'varsity' else coat, .022, arm)
+        if s < 0 and (look or {}).get('accessory') == 'armband':
+            box('Armband', (0, 0, -.12), (.255, .295, .08), trim, .01, arm)
         elbow = pivot('Elbow', (0, 0, -.267), arm)
         box('Lower sleeve', (0, 0, -.112), (.205, .225, .246), trim if outfit == 'varsity' else coat, .022, elbow)
         if outfit in WIDE_SLEEVES:
@@ -1873,6 +1973,11 @@ def main(job):
     costume = (job.get('anime') or {}).get('target_outfit')
     if costume in ANIME_OUTFITS:  # anime only: the hero wears the universe's costume
         cast_look['left'] = dict(cast_look.get('left') or {}, outfit=costume)
+    model = (job.get('anime') or {}).get('hero_model')
+    if model:  # anime only: the universe's hero model (hair, eyes, colours, signature item)
+        cast_look['left'] = dict(cast_look.get('left') or {}, silhouette=model['hair'], jacket=model['coat'],
+                                 trim=model['trim'], anime_hair=ANIME_HAIR[model['hair_color']],
+                                 eye_rgb=ANIME_EYES[model['eyes']], accessory=model['accessory'])
     stranger = rules.featured_side(b) if b.get('featured') is not None else None
     extra_id = b.get('extra_id') if b.get('extra_id') is not None else job.get('index', 0)
     if stranger:  # a townsperson the line is about: in the lead's spot, or beside the lead in a two-shot

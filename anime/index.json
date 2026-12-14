@@ -12,7 +12,7 @@
     "system_name": "Drone-war deception: spider tanks, handlers and the Legion",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "b6d33ae1aa016853f5abf5a095f25f9a1f2b11981b429b4aa24a2c8c829b89a2"
+    "file_sha": "c1600f45293cc712f5bf3ce7186ace4cdc31925b44b1698ecfe93419b7273a3c"
   },
   {
     "id": "ace_of_diamond",
@@ -27,7 +27,7 @@
     "system_name": "High school baseball: pitching arsenals, batteries and the summer tournament",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "0a2d4964c680a504bf606d6b8edc220a421c9898589bcaa32a508d39793aad29"
+    "file_sha": "52057a80df38b731d3b3d09526fed20c759120a632a691a38a17c8cd7c2f5376"
   },
   {
     "id": "akira",
@@ -42,7 +42,7 @@
     "system_name": "Psychic awakening in a rebuilt megacity under military secrecy",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "8335c96df88bb02680e2dfa08ffb742917cb3e3d7cd8a16cff5167d56dd7945d"
+    "file_sha": "f96931d55337e965470b578870079cbae466b9cd6a7d843ca3929af0a1a4f218"
   },
   {
     "id": "bookworm",
@@ -57,7 +57,7 @@
     "system_name": "Mana devouring fever, noble magic tools and modern know-how",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "0b8ece693b1be4831e8dc2d98ddd6b7a080c99baf040d07f144cb603e9b2ff6c"
+    "file_sha": "2ae1bd096e0928654002c847988b83044105ac1fbfcd611807f1a71bfe2ceb74"
   },
   {
     "id": "assassination_classroom",
@@ -72,7 +72,7 @@
     "system_name": "Misfit class training under an impossible teacher",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "c9c55afd2a88032c3c069cd9749181ac89d9d02a1f8cbc795f8e4ba8f0b64403"
+    "file_sha": "643967a7e1b8c0f443f9cf9d240ca6251fb9da3c81d4ab5ceae2b38bc111a14d"
   },
   {
     "id": "attack_on_titan",
@@ -88,7 +88,7 @@
     "system_name": "Wall districts, cadet training and ODM mobility",
     "status": "draft",
     "depth_score": 86,
-    "file_sha": "9a0dd34b51d38953878d928aeb59f330e042a0f1079ebfb28697155fe070dc68"
+    "file_sha": "36918a33be2984bd6e59df83f74ef694a016445380c865c1910a869492056010"
   },
   {
     "id": "berserk",
@@ -104,7 +104,7 @@
     "system_name": "Mercenary steel, cursed brands and apostle transformations",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "0b037031069ff1768a53abedd2f7fdf693ca2862159b4021d8c643c570638e22"
+    "file_sha": "905d2388e2f072b103efd3f9af0b637f9ca25d9ada9d51316977a58bfa8b3aa3"
   },
   {
     "id": "beyblade",
@@ -120,7 +120,7 @@
     "system_name": "Spinning tops, launch technique and bit-beast spirits",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "2cf874e45a6652f068c6e2baa9b49f865e9f085ae97ef62f8ec66e6883bf8b6b"
+    "file_sha": "ad2e00ed05a752f4727478a14984c5a226087f5c8e7fe7fdff605bb266699b22"
   },
   {
     "id": "black_butler",
@@ -136,7 +136,7 @@
     "system_name": "Demon contracts, reaper scythes and Victorian intrigue",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "d36d105092370fab9dd8936edc275da53784c6c3298f73c423c65f54f197ee08"
+    "file_sha": "09f80d7c9629acde3ae2ac902490395e7830a41f3c19c39087f74b7a4aa1dcf8"
   },
   {
     "id": "black_clover",
@@ -152,7 +152,7 @@
     "system_name": "Grimoire magic (mana)",
     "status": "reviewed",
     "depth_score": 100,
-    "file_sha": "97cf0024090980a0214592903781160a47f6339aac145ae1315ca15321ef45ad"
+    "file_sha": "99d2d77e3dfa76cb9aeb5044a5005b00f276df174359359c867f2a40eb8ee515"
   },
   {
     "id": "bleach",
@@ -169,7 +169,7 @@
     "system_name": "Reiryoku, reiatsu and Soul Reaper disciplines",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "5737897f489efbf07952e81620f5abd89aa30a576c1fa23af37ac562c808a1f8"
+    "file_sha": "824f1a159821909e76a98391dfeb0fe78c74fbc64aadc59b08b7d7130c85626f"
   },
   {
     "id": "blue_exorcist",
@@ -185,7 +185,7 @@
     "system_name": "Exorcism meisters vs demons of Gehenna",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "a8e9ef33d2d8a6a580e2587d4c6ac7b40f1a6a0a8faa7e2d72e5e7d5c3628b52"
+    "file_sha": "7a182062124c99f0fe6105a4bfa630b037e2fcedc588695973fd831dcf05a205"
   },
   {
     "id": "blue_lock",
@@ -201,7 +201,7 @@
     "system_name": "Egoist striker training: weapons, rankings and elimination",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "5d3c4c9043f193cb30562f32cae744a044e05e9c156fa4d6e1d2b59e86b91406"
+    "file_sha": "617c4df47eb673e2c9f2397ad41f00e3f23bf550106088c3179a6e86f433c7d8"
   },
   {
     "id": "bungo_stray_dogs",
@@ -218,7 +218,7 @@
     "system_name": "Literary gifts, rival agencies and port city mafia",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "83e41a70c422bebbc52f51abdc639d4a2700cda50be6bfefa2946974c961bc71"
+    "file_sha": "eea6bedeb436acbbdef91d91b1430603d7c25fbbba3d78d42b2c741eecb1005b"
   },
   {
     "id": "cardcaptor_sakura",
@@ -234,7 +234,7 @@
     "system_name": "Living magic cards, sealing wands and a guardian beast",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "5bd76383f138d1a69e98dc06bc261a16b28ffd390b0db360ef4d10346bc6b5bb"
+    "file_sha": "283f5a5c42e0bc589df4dcee86f1ee1adbd127d655116026806623dd52555510"
   },
   {
     "id": "chainsaw_man",
@@ -250,7 +250,7 @@
     "system_name": "Devils born from fear, contracts and hybrid hearts",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "0343631549c27fd5e1b28c1b9a4ac6825a68c448560bccff52689cf3ad43b58f"
+    "file_sha": "e63371c9119b2afbf4b9f52fbda652f0007bdac10525dfcd0e45ab3f82861d59"
   },
   {
     "id": "classroom_elite",
@@ -265,7 +265,7 @@
     "system_name": "Point-based school society: class points, private points and special exams",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "a71c2a46e58bd2dffae0d206ed87277e3934e2e9033a76773615f51621e0b6ec"
+    "file_sha": "ff8938025f36a88dc14d51964fb95574e47bc6b76db4cbe82eaf31c3b4d11185"
   },
   {
     "id": "code_geass",
@@ -280,7 +280,7 @@
     "system_name": "Geass contracts and Knightmare Frame warfare under an occupying empire",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "8925197e314476f7961c4ce98a12bde1fc5707773a3b4ed697f74b9207b36ed3"
+    "file_sha": "c90ca03709a67d89664b76430492a2b82c6619b82aa6fc41e1250c8c30ad491c"
   },
   {
     "id": "cowboy_bebop",
@@ -295,7 +295,7 @@
     "system_name": "Bounty hunting across a colonized solar system",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "2c83ab7355ab786746a4c0a29548885a1bed10aa50e3fe1b61b0fee46b525ede"
+    "file_sha": "9e7a87685156b12a66345e7bdbc9dfc56c2fb16e9c289623b765bafd9a4a9014"
   },
   {
     "id": "cyberpunk_edgerunners",
@@ -310,7 +310,7 @@
     "system_name": "Cyberware, netrunning and the edge of cyberpsychosis",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "b606df36a149cad88d5f2f9e13357c09a7e6ed3b3023bf26bd8e350c60a26ffd"
+    "file_sha": "a80ef47ea35cac862b8553c522201ee052a15b3d4289e199f154a06729dddbf1"
   },
   {
     "id": "dandadan",
@@ -326,7 +326,7 @@
     "system_name": "Ghosts, aliens and spirit powers (yokai vs UFOs)",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "e042b1715ee46d5ff7f64d507f99674499464d489cd418eb733ee5a906675296"
+    "file_sha": "d3266c0fbf93226cc1cffa4d534ffd0de2f1ef09b7a102c72dfb3e48971d5dfa"
   },
   {
     "id": "danganronpa",
@@ -341,7 +341,7 @@
     "system_name": "Ultimate talents, class trials and a robot headmaster's killing game",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "abe678fc50bdf8d05b93c5ed6661f779537d0599cb588428fe23a6fbb2529a09"
+    "file_sha": "afff3052a6cde2657f4005433fd41614d95f5b054d33523f6399cdf007235bc7"
   },
   {
     "id": "darling_franxx",
@@ -356,7 +356,7 @@
     "system_name": "Paired pilots, Franxx and klaxosaurs in moving fortress cities",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "9352dbb4227733c5d34b6bd975f4998cfe787f183c1fab63d783ec62608ba289"
+    "file_sha": "8c5a6aa9da0cabd17c80a0cef458fe1f4bb62873f49402cc7f77b1f62b1b760b"
   },
   {
     "id": "death_note",
@@ -372,7 +372,7 @@
     "system_name": "Death god notebooks, rules and the eyes trade",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "9b6c7ad62d68a8aad980dead78c5f5b991acd48b7d2220c89d6db7a182fb54e2"
+    "file_sha": "c6ecb01666212eec5b35e0574a8b025dad90dd82bbc901aea41a9df54bccfa9a"
   },
   {
     "id": "delicious_in_dungeon",
@@ -387,7 +387,7 @@
     "system_name": "Dungeon ecology, monster cooking and ancient magic",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "628564d9fa9cc14766efeb6758a88eebe5865e3a6aa67febc53aa8d4020754fd"
+    "file_sha": "d052a85aafe34e0f9c87ec78cb462f5410483261ccdbfbe8785a2df9a5584124"
   },
   {
     "id": "demon_slayer",
@@ -405,7 +405,7 @@
     "system_name": "Total Concentration Breathing and Blood Demon Arts",
     "status": "reviewed",
     "depth_score": 96,
-    "file_sha": "d14580efe13832cff72fc89da66938a5fa63c2c0972a6594f8d02de93d8037be"
+    "file_sha": "e8b241386778d01e1990110cdede237ff0adc5013830aff38be758b194dc4a3d"
   },
   {
     "id": "digimon",
@@ -420,7 +420,7 @@
     "system_name": "Digital monster partners, digivolution and chosen-child devices",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "c39df5db59dfa6536d3b130d4c2350f39892636e898432dee6d38ce6a03547f1"
+    "file_sha": "691ffc7b50282d04002b388061f06e0914797621e235077f0a0013ded0c9f9af"
   },
   {
     "id": "dorohedoro",
@@ -436,7 +436,7 @@
     "system_name": "Sorcerer smoke, magic types and devil contracts",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "251c0e966f56ce36ee22c4857f37eefb6fe5bc20f31ed9a20b3620fce91b2eca"
+    "file_sha": "2bb5f0d2df01adb964cc190e712840c1c8a2194f8cf8fd035391715f6c50bfa9"
   },
   {
     "id": "dr_stone",
@@ -453,7 +453,7 @@
     "system_name": "Rebuilt science, petrification and revival fluid",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "f1f3064fdd1ddd0dd10fe3122b4557d1f17e8f52d9b746c1b0f8049f65c32d7c"
+    "file_sha": "bcc0f74f851a495a2539a7ba653919c11c0bb64db615681a1a611874f0f82018"
   },
   {
     "id": "dragon_ball",
@@ -471,7 +471,7 @@
     "system_name": "Ki (life energy) martial arts",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "741b5630642fbfaecdc110ca2c52dc6a6b2d40e630b5503ff49c75a9bb094289"
+    "file_sha": "0ebe9b0b9434a7776f30ea9de79132784274f12fff293525e989d94ff9704ded"
   },
   {
     "id": "erased",
@@ -486,7 +486,7 @@
     "system_name": "Revival: short time rewinds triggered by danger nearby",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "3c6ba4401b3041a89b8cb04042e18b52037f10a83c04b5ab2f480c418b6a123b"
+    "file_sha": "c3698eead6870020c0ba16d78c857d2640dd120ca7d7016706995a39f4c5a6cf"
   },
   {
     "id": "fairy_tail",
@@ -501,7 +501,7 @@
     "system_name": "Guild wizard magic (Ethernano and magic power)",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "6dcc1e7e9e925a4c60bbc92b2abe8af7a17b1aae71fc7cc8554fa8b65e4eb58e"
+    "file_sha": "56ccc63ff6c291081ce5d819fbef56ce7a8136c9d3ef97ba46b636876735a7e8"
   },
   {
     "id": "fate_zero",
@@ -518,7 +518,7 @@
     "system_name": "Magi circuits, summoned heroic spirits and command seals",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "c74a596f2e79caf576f46b61e4d611a13993420b89f8e0e7285b33fe95fb59fc"
+    "file_sha": "c34bcce867a332bc8f37e5794682f06f1881617dd9354315df432bd761852fc0"
   },
   {
     "id": "fire_force",
@@ -534,7 +534,7 @@
     "system_name": "Pyrokinesis and Infernals (Special Fire Force)",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "865882f77ed5f74021cad8a902ed520f4c900d9f2c511f10098c36e9e486af29"
+    "file_sha": "e43a940f9829585a5c2120a32f05e051f42ddfeeebe14e4b6c4ea4525a0e5228"
   },
   {
     "id": "food_wars",
@@ -549,7 +549,7 @@
     "system_name": "Elite culinary academy: cooking duels, specialties and judges",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "1d78ca40de8b996e336da5441748eecf38740881324ab497f5e30faf934cbd7b"
+    "file_sha": "89f0cd38348a0ee521c78d3e83b866b887e21f4bba623aed19fa678b4e65e519"
   },
   {
     "id": "frieren",
@@ -564,7 +564,7 @@
     "system_name": "Studied spellcraft, mana concealment and the long memory of elves",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "f1bfb9270077faf86f13f1d8c314d65aa3e48f71f9c1943d3bf29a2870a0f417"
+    "file_sha": "d92a7a4436d2bd9b5e3a023c21c442f1771687fe7433c4c079caf3ab8c101d68"
   },
   {
     "id": "fullmetal_alchemist",
@@ -583,7 +583,7 @@
     "system_name": "Alchemy circles, equal trade and forbidden transmutation",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "4185743512be723efd0c6f077b62aec679fbc390b4a76711aae65cda4753c624"
+    "file_sha": "2f573885139fae4ee9aa855d885f86797c03155431d2100c6d65e62298cb2093"
   },
   {
     "id": "future_diary",
@@ -598,7 +598,7 @@
     "system_name": "Phone diaries that predict their owner's future",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "d84bab3f4f9df7b74afdc6cec1826fc0d3a0d5807f920db21a3f2b63aa538d65"
+    "file_sha": "6f8d1c9150556a34c6585e46877e10b1addce905bb57415d86f9f1d065873d48"
   },
   {
     "id": "ghost_in_the_shell",
@@ -613,7 +613,7 @@
     "system_name": "Cyberbrains, prosthetic bodies and net warfare",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "4b0ae644b8a7927666201488d1205c6142136db2e5cf3bb84272fb3675db795f"
+    "file_sha": "483c800d7dc6af3c9ff0009e6098cf303ea7c129d4ac42473a02203f324a9172"
   },
   {
     "id": "gintama",
@@ -629,7 +629,7 @@
     "system_name": "Samurai spirit, alien tech and wooden swords",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "53cfa14007325ce9f68ff4205d7446a96472c1bbc6a23c48c197ae38c03559bc"
+    "file_sha": "e76583739be5bc4ba3aa9815a06ec9bf07a59d52ef5e708ff326020c13a5aa49"
   },
   {
     "id": "gurren_lagann",
@@ -644,7 +644,7 @@
     "system_name": "Spiral energy and combining Gunmen",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "829c01c726f2254448e0dbb92b02c0856c611e34d688f66aff88908a255c0721"
+    "file_sha": "60281d8f2f29807ebdbae3d6541fe07b7dd82f787f943adda70b190e71e0d1b8"
   },
   {
     "id": "haikyuu",
@@ -660,7 +660,7 @@
     "system_name": "High school volleyball: positions, tempo and rotation",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "416317ae6fb67e7169fb066e98b0e2c7b4c00a9a1538acd8999ede9127e5a628"
+    "file_sha": "746bece33319afad70b05477173567e5ecca91f3933f48f8a798f9e9866dfd20"
   },
   {
     "id": "hajime_no_ippo",
@@ -676,7 +676,7 @@
     "system_name": "Professional boxing: styles, weight classes and fighting spirit",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "c355a332c54b7fb7c285be371ea4553ffb02e16213ce4ab24cbcfe70d5fd3603"
+    "file_sha": "3a3e2c3b43df4241980dbe17af658f4ca554495672e054bd71f35880fd830b8f"
   },
   {
     "id": "hells_paradise",
@@ -693,7 +693,7 @@
     "system_name": "Tao life force, elemental balance and island immortals",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "4b26b07c92931f3da701e81d128ab8b128f59af52b1acc8aa63a0a495847adbe"
+    "file_sha": "7801b2a6eaed6cc3ef0ecd29dfdf269617d3f1bc9b54aac084de94c6eb1b8c3b"
   },
   {
     "id": "hunter_x_hunter",
@@ -710,7 +710,7 @@
     "system_name": "Nen and aura affinities",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "cc34f60eeaea65f3dea7e0b9802e285aba3f133898602f4626d1df6e1e26d799"
+    "file_sha": "9f07a910648ab69d1f61134adf786f1c8ccd54df5341594337bc0b3c6ce0f18d"
   },
   {
     "id": "inuyasha",
@@ -727,7 +727,7 @@
     "system_name": "Spiritual power, demon blood and jewel shards",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "26d3339e825794269d900186703bf91fda6ddfad3c4d7de856f6815bd2400fda"
+    "file_sha": "71117d3f0d69f2206a1c1e988d1d65c61119bc4536be9f5b58ccd295a9dbddca"
   },
   {
     "id": "jojo",
@@ -744,7 +744,7 @@
     "system_name": "Stands, ripple breathing and bloodline fate",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "4c033842ed3e3e165d7eedb689e2d409c779e6d395f1ae4b263a2d710072abd3"
+    "file_sha": "382562bcff6c7c5902aa465c4062715fab0fa4b32be14dcb0e4e31a5388bb15d"
   },
   {
     "id": "jujutsu_kaisen",
@@ -761,7 +761,7 @@
     "system_name": "Cursed energy and jujutsu",
     "status": "draft",
     "depth_score": 86,
-    "file_sha": "6bf32724b8c183b8b45ce1962e23b3a73534fe24b87df2e032a2f1e53ea26500"
+    "file_sha": "e0cc1a53884378cd5d6e241346801a8ee88f02ae591403446408d8816b299eb9"
   },
   {
     "id": "kaiju_no_8",
@@ -778,7 +778,7 @@
     "system_name": "Defense Force combat suits vs kaiju",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "d591c87b5d51556265b4de3c92ddebecde02a93afba7a35643593f3f580336dd"
+    "file_sha": "59353458c6527b54d4e0548733a6fc7e422e6792284b7d285ece5d2fc1ec4c6e"
   },
   {
     "id": "kill_la_kill",
@@ -795,7 +795,7 @@
     "system_name": "Living fiber uniforms, star ranks and a scissor blade",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "4df223cdb59083b76c3b7559fc9582c54b700a05e3f3980ad934399ea7c0d3d7"
+    "file_sha": "8f54a43b5bf819996c7e86900edf947ea71657ed15f0bb651097d997aa8043e4"
   },
   {
     "id": "konosuba",
@@ -812,7 +812,7 @@
     "system_name": "Adventurer cards, class skills and point-bought magic",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "09f074e6d91a799fb8e516d42987aa8b63c3448bd43f655cce88608e9bd8f898"
+    "file_sha": "654b9cec0298873d164c7b95352eba5e573988376bd53a697ae5235e41177ef8"
   },
   {
     "id": "kuroko",
@@ -827,7 +827,7 @@
     "system_name": "High school basketball with exaggerated signature plays and the Zone",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "ca6f627fd8112b7e6686587fa2255e2432b72f41d40d282be6b8378c4e7b4e88"
+    "file_sha": "fa2875f10111adab144a1e63ea91371a7b7a9686886adcbc088b0ddad54c8e7c"
   },
   {
     "id": "little_witch_academia",
@@ -842,7 +842,7 @@
     "system_name": "Witch academy spells, ley lines and belief-powered magic",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "13c127e0ce6efe76155ff0d8c49894d63ce5ad7d737141a23086b73b5f9d1044"
+    "file_sha": "f62528c34a36f6f39b33f269ed4ecded548d9cc56c72f51dff9ef054f8c3477c"
   },
   {
     "id": "macross",
@@ -857,7 +857,7 @@
     "system_name": "Transforming Valkyrie fighters and the power of song",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "a92b96211cf941314d777d32cfa614fd0f16bee5d24dff47afdecf5390e95a0e"
+    "file_sha": "59ad184c549bb66a9582b965870f7d47e405614fd632f08e80898e3928a774b3"
   },
   {
     "id": "made_in_abyss",
@@ -873,7 +873,7 @@
     "system_name": "Abyss layers, the ascent curse and relic tools",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "2a72a41ce94944cea1790c54bb9a74329a19de8c13a4e433f56fb5678faf88b9"
+    "file_sha": "7200c4f5ff28cbb42a08dcfee816aca5c4ade23ec2b192349132da0c80e26eb1"
   },
   {
     "id": "magi",
@@ -889,7 +889,7 @@
     "system_name": "Rukh, magoi, Djinn Metal Vessels and magic",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "577f916cce8f656ad718f6f37a7646d8745e255ebb508ba1a262e73e8e0001c8"
+    "file_sha": "523c9103865859828a2ecb93d249bb7a7632eb1da1ee2cb46354fe3587bc55c5"
   },
   {
     "id": "mashle",
@@ -905,7 +905,7 @@
     "system_name": "Magic marks and wand magic in a magic-ruled society",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "20123584e546fe17068be2655f99fdffdcb26a14e3519a5a10bb6e847541e83d"
+    "file_sha": "3d3fa24120d6bbf9fcf4a90f34c9dddce163796917fca51ba81f16aa616da5e5"
   },
   {
     "id": "megalo_box",
@@ -921,7 +921,7 @@
     "system_name": "Gear-assisted boxing in a walled future city",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "e6d8350f723a4d824304770c28b12bbbbd8bfa5942fb4d7fa99e9c26385cbed1"
+    "file_sha": "28cadceedf8291af5fecfe8c2f3d513c756525ae80196c95376442203401bada"
   },
   {
     "id": "mob_psycho_100",
@@ -937,7 +937,7 @@
     "system_name": "Psychic powers (espers) and evil spirits",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "419732bdb68f955632f998f5b24d7a16288fc1b93f5454f47647e0e50b7c8e64"
+    "file_sha": "ca8f2d930ec24be5a73d2292046464ef320f79b8ab2660203e33913b304b6d34"
   },
   {
     "id": "gundam_uc",
@@ -952,7 +952,7 @@
     "system_name": "Mobile suits, Minovsky particles and Newtype intuition",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "78a0e514e0255532d5c211d25763a330869e4ad839f6e12310facf86d74f25cb"
+    "file_sha": "a4586d0e15da40d14c7984414f75060f7fbcc026728295b8f6c45aa7da68e560"
   },
   {
     "id": "gundam_witch",
@@ -967,7 +967,7 @@
     "system_name": "Corporate academy duels, Permet links and banned GUND tech",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "938d11e9a5c0024c893677ab26e3a4c827f70df9be773e138fb6e6758a5eb32a"
+    "file_sha": "bae97d8395217088b2dcce54e814639bf997017a9ea632e13932695635168b00"
   },
   {
     "id": "mushoku_tensei",
@@ -983,7 +983,7 @@
     "system_name": "Incantation-free magic, sword god schools and demon eyes",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "7d67c11f365ef0d3a1ffa0af0fcdbdd1e7928c0aa4042cd713f8365f4845df5d"
+    "file_sha": "2c2167ccbadc1f027f2c119c6cc16d196a116efc1094316be84eee1969e7e30f"
   },
   {
     "id": "my_hero_academia",
@@ -1000,7 +1000,7 @@
     "system_name": "Quirks and hero licensing",
     "status": "draft",
     "depth_score": 86,
-    "file_sha": "2d8a0374fb0a744ec32a5c7a59683b1c1f055ae4ae023cfbf3c88da663bb66cb"
+    "file_sha": "2608a37b91327f0e76aa6f828316a5940b5562bade94e5c69380d5cfcccabd6a"
   },
   {
     "id": "naruto",
@@ -1017,7 +1017,7 @@
     "system_name": "Chakra and nature transformation",
     "status": "draft",
     "depth_score": 88,
-    "file_sha": "33d2a0652a266e145ec638fa1f5708f8d820866355a3b2a092ff1409b9944071"
+    "file_sha": "756f20a0342cf6b1e684ec8d9551aa761b91a5f8af43cc8a9a1f7b944417e1be"
   },
   {
     "id": "evangelion",
@@ -1032,7 +1032,7 @@
     "system_name": "Synchronized bio-mechs, AT fields and the Angels",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "679ea7c5b2abe9afd99b14f88216f14ac911cb2d3ca248fb605fb7d40ac4824d"
+    "file_sha": "15deab9a2675032119f29d52e8b0a713cfea582ecb586eeb537f3f83dda34165"
   },
   {
     "id": "noragami",
@@ -1048,7 +1048,7 @@
     "system_name": "Gods, regalia spirits and phantoms from the far shore",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "dda93658fbbf5cc9fa1e805c98f9fda0c3f91541dae5843a701ccd8ad07740c9"
+    "file_sha": "86e09a3aaf53575c5e836b5d9a8de6a4b9f388edfc2937144a025875a46912b9"
   },
   {
     "id": "one_piece",
@@ -1064,7 +1064,7 @@
     "system_name": "Devil Fruits and Haki",
     "status": "draft",
     "depth_score": 89,
-    "file_sha": "606ab556eb2b964070abc30dcfdb9e176bf18b2c2ec3976e58e44c28e26e8aab"
+    "file_sha": "9812f19a00749c926b7d5075dabc0f68d704246ee2b6fda0a923bb14b39e2b6c"
   },
   {
     "id": "one_punch_man",
@@ -1080,7 +1080,7 @@
     "system_name": "Professional heroes vs monsters (Hero Association ranks)",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "9515827c0e865fc135b2705408f5091ea52beb6fc5324d8ce38f9987ce9416b4"
+    "file_sha": "f19add9cb6944d9043903d3fe4afa27aa40bd8eb06f3c06a771d3a80eb52bb16"
   },
   {
     "id": "overlord",
@@ -1096,7 +1096,7 @@
     "system_name": "Tiered magic, game-born levels and loyal guardians",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "07df6c9ababad5bd83b1ca998bdc7f07c1f392bb7896232e1d6e42c18e97de8c"
+    "file_sha": "a28843f0e2bbd995f38ea11b8d13d96df3bb529ea104b90dd01deeaa1e0c4da6"
   },
   {
     "id": "parasyte",
@@ -1113,7 +1113,7 @@
     "system_name": "Shape-shifting parasites, fused cells and human resolve",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "5eb383b7d662cd0d936696a6aee383102c8b0adc3f3033c79257053587940e14"
+    "file_sha": "0bcc917f784d775625e30a38fcb2f748016a3a57915521b996e2aef5264489fa"
   },
   {
     "id": "pokemon",
@@ -1128,7 +1128,7 @@
     "system_name": "Elemental creature partners, type matchups and trainer bonds",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "83a1e4ab7ffc9a153134c51f6f420250d3427fbed0e2c75ba547922d96040387"
+    "file_sha": "e5e3ed795eb903d2f1438e09732379cae011c3fff44c8c6f4d6689e4f079e471"
   },
   {
     "id": "promare",
@@ -1143,7 +1143,7 @@
     "system_name": "Burnish pyrokinesis, rescue mechs and ice-tech firefighting",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "441de37871b97d4e0b994a5fb5514ba9bd5752dac51525561d302d9123bd9b92"
+    "file_sha": "154b803500de09f225950d06777f2c46b6064eca0a6cdbc76f52a878d7dceb7b"
   },
   {
     "id": "psycho_pass",
@@ -1159,7 +1159,7 @@
     "system_name": "Psycho-Pass scans, Crime Coefficients and judgment guns",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "c6467ef37995ed55577d1d1b4d18026c1757eca02b91815904ebc1cc280055ce"
+    "file_sha": "82cfca0bdaf1841e6b5ec029289421153d7f4e6f01c1578b342622685c55c1a1"
   },
   {
     "id": "madoka_magica",
@@ -1175,7 +1175,7 @@
     "system_name": "Wish contracts, soul gems and witch labyrinths",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "cba5a1115060003c12eb4e3be4391780269f47ecdd3b6f4f7dcedec05634a844"
+    "file_sha": "3401c0201025b34d8555dcdd0d06fc609bd65c4183ea46e5fd250163f7357b9f"
   },
   {
     "id": "re_zero",
@@ -1193,7 +1193,7 @@
     "system_name": "Elemental magic, spirits, divine protections and a looping return",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "77ba6d3ccc35b0ab836ba2d163b433c8b03659241a11b4deaa8708541f1ecd1e"
+    "file_sha": "6eface675c7683c3a08fab54697d6c8bb48b2e46cbe4ee653b3b118df17a9f26"
   },
   {
     "id": "rurouni_kenshin",
@@ -1210,7 +1210,7 @@
     "system_name": "Sword schools, god-speed technique and a vow never to kill",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "b59c286d14db3ce1ff939a67358ba93ea40094dce4f2b744116b7c827e342ed0"
+    "file_sha": "4d19cf8689a0fbbaa68d91610d9e7b0189b367041f2dbc5a1852ee3e9ef106cb"
   },
   {
     "id": "sailor_moon",
@@ -1225,7 +1225,7 @@
     "system_name": "Planetary guardian transformations and crystal power",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "6a7e0f83a098d3ffac46e8db1510d75b16873336e31b100d1397c24488da9da2"
+    "file_sha": "79c9da8c83137cd743c1ced98a697c76806b8648d018e38a571885f687bd3fe2"
   },
   {
     "id": "sakamoto_days",
@@ -1241,7 +1241,7 @@
     "system_name": "Retired assassin skill, everyday weapons and trained instincts",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "5235c1ccdff9b79a48eb8ff4b240f2de25047e435a256582d144e4625162112d"
+    "file_sha": "30d465af79ede8f1f0042813060e7029b20f5e21d40c24caa0ef5a23e9bb1f44"
   },
   {
     "id": "shaman_king",
@@ -1256,7 +1256,7 @@
     "system_name": "Shamans, guardian ghosts and over soul",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "034651476a59a4d1eb78e775d31fff908b830e6a45c022bae6a155b81c15d862"
+    "file_sha": "6055964bdea6e8441074750b6c391211e331d602a0610cb44ecd4ead1d2a0990"
   },
   {
     "id": "slam_dunk",
@@ -1271,7 +1271,7 @@
     "system_name": "Grounded 1990s high school basketball: fundamentals, rebounding and grit",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "9d949a32888b2360e76db5f1eb4df4af7364a68624b23a1e0129cc661e23f6dc"
+    "file_sha": "4e9abaf3e23be619d4b0aaf3a2500a94c1d1d8a6a35181b18040c2953c6ac1bf"
   },
   {
     "id": "solo_leveling",
@@ -1287,7 +1287,7 @@
     "system_name": "Awakened hunters, mana ranks and gates",
     "status": "draft",
     "depth_score": 87,
-    "file_sha": "db2aa2840a7a0c30f559d3ad31460a174139075c08b8c3f6acdccc9672d0405b"
+    "file_sha": "0b36089591313c3fc11eed7560f725378ffe7bfee3ba6fe20e1cc847031a3bdd"
   },
   {
     "id": "soul_eater",
@@ -1301,7 +1301,7 @@
     "system_name": "Weapons and meisters (soul resonance)",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "255bab7ec72684515d3f2f0b3cb797d83c21fba634423921bdf3513d28692979"
+    "file_sha": "404c95cbac2d8b9e9e8a96a0f2dc9156236230f792fcf4bfc04f17cfb68cc2f0"
   },
   {
     "id": "spy_x_family",
@@ -1317,7 +1317,7 @@
     "system_name": "Secret identities, spycraft, assassin skills and one mind-reading kid",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "4e0b43afd3cf4f637e4469f2216292896ce393f36fb1a784453056f2283f049f"
+    "file_sha": "1f01cdb6817aa583d8b1be25b8ff2abebaa79630f8aac7e3a73058674474c1b2"
   },
   {
     "id": "steins_gate",
@@ -1333,7 +1333,7 @@
     "system_name": "Phone-microwave time messages, worldlines and reading steiner",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "84490a9522f3f958e867a3145b7d4ea3dd07292cdfda4600a5a519b715f77514"
+    "file_sha": "13ee07ab70d66f57aa0764c85c2a568f3d193a4dab4382df5a94032ea41892c0"
   },
   {
     "id": "sword_art_online",
@@ -1349,7 +1349,7 @@
     "system_name": "Full-dive game skills, levels and sword techniques",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "009f8d0a70b6b8970092cf87f058a7af06de2370e4bf00e43e76edb15dfc4e9a"
+    "file_sha": "b11cfe5334ee04bc532c20ae319433505f80f1cc5418eb514b80aea1b7940e0c"
   },
   {
     "id": "tensura",
@@ -1367,7 +1367,7 @@
     "system_name": "Unique skills, naming and monster evolution",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "3103c01c57e8fcfc3f6b4dd1874f66481e19020b04562d03bb09a91fbfb46ea7"
+    "file_sha": "0acf9780badbf29597e326a6de03bb08d2887b1b87bafe8b1327100ca6fb71c6"
   },
   {
     "id": "apothecary_diaries",
@@ -1382,7 +1382,7 @@
     "system_name": "Herbal medicine, poison knowledge and palace intrigue",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "ce8623bfcf31ba59930e6b72eb29e287d42b63b72b986bafa8556acd5959c7b4"
+    "file_sha": "1f15fae36195e145b09ea9d9d7330352a92b0ac4604ccf61a6b9f4d50a74e4a7"
   },
   {
     "id": "prince_of_tennis",
@@ -1397,7 +1397,7 @@
     "system_name": "Middle school tennis with signature shots that bend physics",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "96f5972b2634b400f6a81e9348f0af91bf65517ddc314d372965ea14d4eb5835"
+    "file_sha": "cb8a7750126131d7311279a2f294d4a72e51210d116e5490d212856ce652c501"
   },
   {
     "id": "promised_neverland",
@@ -1413,7 +1413,7 @@
     "system_name": "Orphanage-farm escape: intelligence, test scores and the pact",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "4e45e455e2cd3bf0f51618b6f1562a3e7196ffa8efaebc80077874c3907f0ba3"
+    "file_sha": "26e418b838b38582578c4c8c91fc54678e44a0e68dfcbc1716a0fae8d895c3d7"
   },
   {
     "id": "seven_deadly_sins",
@@ -1428,7 +1428,7 @@
     "system_name": "Innate magic, power levels and the clans of Britannia",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "4f25cee5b623968ab973238d3cbdc598e6d83bebbf454b0a29fd30da2ab2ba8e"
+    "file_sha": "75becd030f18446712399ff57081d7816e66af12fa600f38c01e3143b72e93c1"
   },
   {
     "id": "tokyo_ghoul",
@@ -1444,7 +1444,7 @@
     "system_name": "Ghoul predator organs, investigator weapons and half-ghoul hunger",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "2c30682acb4c1a912d559cdd56d7cdbeec0fd0655f6e4bed266fbe3d54a9b18b"
+    "file_sha": "270544d4430de0cf1bf9ec61cbeb57cd5cdd2242f5254401cfccdffdb0673138"
   },
   {
     "id": "tokyo_revengers",
@@ -1460,7 +1460,7 @@
     "system_name": "Time leaps, handshakes and delinquent gang fists",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "83b6f75d7c54f9cd86d50c536274919dfc3f93c65f8c63826574d6dfe2e73c65"
+    "file_sha": "a8e51fe4f22bf2f0bc7d62840a587e67454b83135a7bdcc25003d615dd12c926"
   },
   {
     "id": "tomodachi_game",
@@ -1475,7 +1475,7 @@
     "system_name": "Friendship trust games run by a masked game master",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "35123410130475ae31382e9fa64b979056c3f2eed3a80e14a6c4c63d6c7d4942"
+    "file_sha": "9f3e877a25c9b43e92af611210ccf0aa3c125efac222fb6ad9354c242d217358"
   },
   {
     "id": "undead_unluck",
@@ -1490,7 +1490,7 @@
     "system_name": "Negators: abilities that deny a law of reality",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "4bacb5445887033ae91bfada1eced02368bc52e793884d1c38aa9ede829a3a09"
+    "file_sha": "6be37e0ca1d33835c8cad6da2fb066629d354d99857d3465d58116d15b0493d7"
   },
   {
     "id": "vinland_saga",
@@ -1506,7 +1506,7 @@
     "system_name": "Viking warrior skill, oaths and the choice to stop fighting",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "b1cca1cebe3e4518e14833ab1387654f74f03598061903c2d5572f83e04362c8"
+    "file_sha": "30c7d699b43675c9a49659c90c6beaf6806b7671f078616502f1152cbb2ffec9"
   },
   {
     "id": "witch_hat_atelier",
@@ -1522,7 +1522,7 @@
     "system_name": "Drawn glyphs, special ink and secret witch law",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "2ae04d2ecc8b4756f109ea3634c6d7f3be1c447843a9ea447e61c58af738b8a7"
+    "file_sha": "b80bdf6556bf30a10cef92e2fece591e777889f5aa86629687509410091dd2d0"
   },
   {
     "id": "world_trigger",
@@ -1538,7 +1538,7 @@
     "system_name": "Trion bodies, triggers and squad rank wars",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "2f2658d9582da30f1b56a686e282821af45405f8fdcc769c25b4e9f2e460241d"
+    "file_sha": "14297f07f2788c07df4287e328c282f98bfd52d27bdf1be9d85a6939c6d1b6e3"
   },
   {
     "id": "yowamushi_pedal",
@@ -1553,7 +1553,7 @@
     "system_name": "High school road racing: climbers, sprinters and team roles",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "f08c74dd2aeb6c60b8c5eaf339d0556673e811d3a9483e468d6b37782d97d71c"
+    "file_sha": "3a29ec4515660bff3c72f298ca8c13ecfadf58e15f191bb65ba6a97099eb5aa4"
   },
   {
     "id": "yu_yu_hakusho",
@@ -1570,7 +1570,7 @@
     "system_name": "Spirit energy, demon energy and the three worlds",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "98a7e9b16bb963927d89ab5f23df1a1a2d6391d198c9dba8429e087aef9139bd"
+    "file_sha": "6d2a9182f9625ee61708980bcdef441904dd051ac42bebdb7cf2132ca92b2348"
   },
   {
     "id": "yu_gi_oh",
@@ -1586,6 +1586,6 @@
     "system_name": "Card duels, summoned monsters and ancient game spirits",
     "status": "draft",
     "depth_score": 90,
-    "file_sha": "ba8dd89591a7e50848f67c74b9054e8398d4019a7f02bd524ff4bae1a47065da"
+    "file_sha": "e0da59335a99f79f4054aa65854561f4243fbddcc8302ea9bb1267faab7789ff"
   }
 ]

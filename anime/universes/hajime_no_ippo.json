@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Hajime no Ippo · www.ntv.co.jp",
@@ -371,7 +371,15 @@
       "low",
       "two",
       "insert"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "brown",
+      "eyes": "gray",
+      "coat": "red",
+      "trim": "white",
+      "accessory": "long_scarf"
+    }
   },
   "character_design": {
     "silhouettes": [

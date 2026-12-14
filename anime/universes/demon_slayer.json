@@ -13,7 +13,7 @@
  "status": "reviewed",
  "confidence": "medium",
  "last_verified": "2026-12-13",
- "version": 1,
+ "version": 2,
  "sources": [
   {
    "title": "TV anime episode 4",
@@ -442,7 +442,15 @@
    "low",
    "insert",
    "follow"
-  ]
+  ],
+  "hero_model": {
+   "hair": "swept",
+   "hair_color": "chestnut",
+   "eyes": "gray",
+   "coat": "ink",
+   "trim": "teal",
+   "accessory": "katana_hip"
+  }
  },
  "character_design": {
   "silhouettes": [

@@ -14,7 +14,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Fullmetal Alchemist manga, complete run",
@@ -378,7 +378,15 @@
       "low",
       "two",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "chestnut",
+      "eyes": "gray",
+      "coat": "navy",
+      "trim": "gold",
+      "accessory": "armband"
+    }
   },
   "character_design": {
     "silhouettes": [

@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Danganronpa · store.steampowered.com",
@@ -373,7 +373,15 @@
       "insert",
       "overhead",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "curls",
+      "hair_color": "red",
+      "eyes": "violet",
+      "coat": "white",
+      "trim": "ink",
+      "accessory": "necktie"
+    }
   },
   "character_design": {
     "silhouettes": [

@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Undead Unluck · publisher or series page",
@@ -373,7 +373,15 @@
       "low",
       "insert",
       "follow"
-    ]
+    ],
+    "hero_model": {
+      "hair": "wild",
+      "hair_color": "ash",
+      "eyes": "gold",
+      "coat": "charcoal",
+      "trim": "yellow",
+      "accessory": "none"
+    }
   },
   "character_design": {
     "silhouettes": [

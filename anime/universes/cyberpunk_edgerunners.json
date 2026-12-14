@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -373,7 +373,15 @@
       "follow",
       "low",
       "insert"
-    ]
+    ],
+    "hero_model": {
+      "hair": "mohawk",
+      "hair_color": "pink",
+      "eyes": "gold",
+      "coat": "charcoal",
+      "trim": "teal",
+      "accessory": "headset"
+    }
   },
   "character_design": {
     "silhouettes": [

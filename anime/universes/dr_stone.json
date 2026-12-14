@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Dr. Stone manga, Stone World and Kingdom of Science arcs",
@@ -376,7 +376,15 @@
       "low",
       "insert",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "curls",
+      "hair_color": "brown",
+      "eyes": "gray",
+      "coat": "sand",
+      "trim": "wood",
+      "accessory": "goggles"
+    }
   },
   "character_design": {
     "silhouettes": [

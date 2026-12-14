@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "kind": "official",
@@ -320,7 +320,15 @@
       "walls",
       "alley",
       "hills"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "ash",
+      "eyes": "gray",
+      "coat": "sand",
+      "trim": "wood",
+      "accessory": "katana_hip"
+    }
   },
   "character_design": {
     "silhouettes": [

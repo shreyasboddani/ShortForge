@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Masashi Kishimoto, Naruto, vols. 1–5 and 35",
@@ -338,7 +338,15 @@
       "cool",
       "pastel",
       "gloomy"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "chestnut",
+      "eyes": "gray",
+      "coat": "slate",
+      "trim": "green",
+      "accessory": "headband"
+    }
   },
   "character_design": {
     "silhouettes": [

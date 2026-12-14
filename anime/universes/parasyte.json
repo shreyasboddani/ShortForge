@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Parasyte manga, complete run",
@@ -376,7 +376,15 @@
       "shoulder",
       "insert",
       "low"
-    ]
+    ],
+    "hero_model": {
+      "hair": "bun",
+      "hair_color": "black",
+      "eyes": "brown",
+      "coat": "cream",
+      "trim": "navy",
+      "accessory": "none"
+    }
   },
   "character_design": {
     "silhouettes": [

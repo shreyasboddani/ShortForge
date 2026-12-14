@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Ascendance of a Bookworm · j-novel.club",
@@ -372,7 +372,15 @@
       "two",
       "insert",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "bun",
+      "hair_color": "brown",
+      "eyes": "gray",
+      "coat": "sand",
+      "trim": "purple",
+      "accessory": "none"
+    }
   },
   "character_design": {
     "silhouettes": [

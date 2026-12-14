@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Magi: The Labyrinth of Magic · publisher or series page",
@@ -374,7 +374,15 @@
       "wide",
       "low",
       "two"
-    ]
+    ],
+    "hero_model": {
+      "hair": "curls",
+      "hair_color": "black",
+      "eyes": "gold",
+      "coat": "cream",
+      "trim": "teal",
+      "accessory": "circlet"
+    }
   },
   "character_design": {
     "silhouettes": [

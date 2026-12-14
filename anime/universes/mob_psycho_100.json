@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "Mob Psycho 100 · publisher or series page",
@@ -370,7 +370,15 @@
       "wide",
       "low",
       "insert"
-    ]
+    ],
+    "hero_model": {
+      "hair": "curls",
+      "hair_color": "red",
+      "eyes": "brown",
+      "coat": "navy",
+      "trim": "white",
+      "accessory": "none"
+    }
   },
   "character_design": {
     "silhouettes": [

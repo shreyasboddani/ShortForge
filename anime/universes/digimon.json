@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Digimon Adventure · lineup.toei-anim.co.jp",
@@ -374,7 +374,15 @@
       "low",
       "wide",
       "two"
-    ]
+    ],
+    "hero_model": {
+      "hair": "curls",
+      "hair_color": "brown",
+      "eyes": "brown",
+      "coat": "orange",
+      "trim": "white",
+      "accessory": "armband"
+    }
   },
   "character_design": {
     "silhouettes": [

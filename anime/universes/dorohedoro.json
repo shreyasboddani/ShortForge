@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Dorohedoro manga, early volumes",
@@ -375,7 +375,15 @@
       "low",
       "two",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "black",
+      "eyes": "gold",
+      "coat": "charcoal",
+      "trim": "red",
+      "accessory": "side_mask"
+    }
   },
   "character_design": {
     "silhouettes": [

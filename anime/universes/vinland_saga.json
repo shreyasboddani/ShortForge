@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Vinland Saga manga, prologue and farm arcs",
@@ -375,7 +375,15 @@
       "wide",
       "follow",
       "low"
-    ]
+    ],
+    "hero_model": {
+      "hair": "long",
+      "hair_color": "red",
+      "eyes": "gray",
+      "coat": "wood",
+      "trim": "brick",
+      "accessory": "katana_hip"
+    }
   },
   "character_design": {
     "silhouettes": [

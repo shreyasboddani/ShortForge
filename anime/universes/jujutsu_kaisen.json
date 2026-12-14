@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Gege Akutami, Jujutsu Kaisen, vols. 1–3",
@@ -317,7 +317,15 @@
       "gloomy",
       "warm",
       "neon"
-    ]
+    ],
+    "hero_model": {
+      "hair": "ponytail",
+      "hair_color": "chestnut",
+      "eyes": "gray",
+      "coat": "ink",
+      "trim": "gold",
+      "accessory": "none"
+    }
   },
   "character_design": {
     "silhouettes": [

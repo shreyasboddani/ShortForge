@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -372,7 +372,15 @@
       "low",
       "wide",
       "follow"
-    ]
+    ],
+    "hero_model": {
+      "hair": "spiky",
+      "hair_color": "black",
+      "eyes": "gold",
+      "coat": "orange",
+      "trim": "white",
+      "accessory": "headset"
+    }
   },
   "character_design": {
     "silhouettes": [

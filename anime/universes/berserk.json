@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Berserk manga, golden age and early black swordsman arcs",
@@ -375,7 +375,15 @@
       "wide",
       "low",
       "shoulder"
-    ]
+    ],
+    "hero_model": {
+      "hair": "long",
+      "hair_color": "brown",
+      "eyes": "green",
+      "coat": "slate",
+      "trim": "brass",
+      "accessory": "katana_hip"
+    }
   },
   "character_design": {
     "silhouettes": [

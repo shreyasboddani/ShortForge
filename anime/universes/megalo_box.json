@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Megalo Box · megalobox.com",
@@ -374,7 +374,15 @@
       "low",
       "insert",
       "two"
-    ]
+    ],
+    "hero_model": {
+      "hair": "mohawk",
+      "hair_color": "ash",
+      "eyes": "gray",
+      "coat": "slate",
+      "trim": "orange",
+      "accessory": "goggles"
+    }
   },
   "character_design": {
     "silhouettes": [

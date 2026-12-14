@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -371,7 +371,15 @@
       "wide",
       "insert",
       "low"
-    ]
+    ],
+    "hero_model": {
+      "hair": "long",
+      "hair_color": "brown",
+      "eyes": "violet",
+      "coat": "cream",
+      "trim": "teal",
+      "accessory": "necktie"
+    }
   },
   "character_design": {
     "silhouettes": [

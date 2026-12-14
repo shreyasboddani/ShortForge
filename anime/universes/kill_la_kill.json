@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Kill la Kill anime",
@@ -376,7 +376,15 @@
       "low",
       "wide",
       "two"
-    ]
+    ],
+    "hero_model": {
+      "hair": "twin_tails",
+      "hair_color": "blonde",
+      "eyes": "violet",
+      "coat": "navy",
+      "trim": "gold",
+      "accessory": "armband"
+    }
   },
   "character_design": {
     "silhouettes": [

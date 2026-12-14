@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Black Butler manga, early arcs",
@@ -375,7 +375,15 @@
       "two",
       "low",
       "insert"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "chestnut",
+      "eyes": "blue",
+      "coat": "navy",
+      "trim": "gold",
+      "accessory": "necktie"
+    }
   },
   "character_design": {
     "silhouettes": [

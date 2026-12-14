@@ -11,7 +11,7 @@
  "status": "reviewed",
  "confidence": "medium",
  "last_verified": "2026-12-13",
- "version": 1,
+ "version": 2,
  "sources": [
   {
    "title": "TV anime world guide",
@@ -462,7 +462,15 @@
    "low",
    "insert",
    "wide"
-  ]
+  ],
+  "hero_model": {
+   "hair": "ponytail",
+   "hair_color": "chestnut",
+   "eyes": "green",
+   "coat": "cream",
+   "trim": "gold",
+   "accessory": "grimoire_hip"
+  }
  },
  "character_design": {
   "silhouettes": [

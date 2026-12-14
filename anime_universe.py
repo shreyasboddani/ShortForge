@@ -113,6 +113,19 @@ class VisualDNA(Strict):
     vfx_language: list[str] = Field(min_length=3)
     signature_shapes: list[str] = Field(min_length=3)
 
+Swatch = Literal['blue','brass','brick','charcoal','coral','cream','gold','green','ink','navy','orange','paint','purple',
+                 'red','sand','slate','teal','white','wood','yellow']  # rig material names
+
+class HeroModel(Strict):          # anime-only Blender look for an original lead; never a canon character's design
+    hair: Literal['spiky','wild','swept','ponytail','twin_tails','topknot','bob','long','bun','curls','mohawk']
+    hair_color: Literal['black','brown','chestnut','blonde','ash','white','red','orange','pink','blue','teal','green',
+                        'purple']
+    eyes: Literal['brown','blue','green','gold','red','violet','gray']
+    coat: Swatch
+    trim: Swatch
+    accessory: Literal['none','headband','long_scarf','witch_hat','kasa','goggles','side_mask','katana_hip','blade_back',
+                       'horns','circlet','headset','grimoire_hip','sports_cap','hair_flower','necktie','armband']
+
 class RenderMap(Strict):          # VisualDNA translated into what the renderer can actually do
     mark_kind: Literal['aura','label','trail'] = 'aura'
     mark_meaning: str              # what the glow/label/trail represents in this world
@@ -126,6 +139,7 @@ class RenderMap(Strict):          # VisualDNA translated into what the renderer 
     cast_style: Literal['orb','slash','beam','ring'] = 'orb'    # Phase 5; 'orb' = today's power_fx
     power_style: Literal['sparks','ring','flare'] = 'sparks'
     camera_bias: list[str] = []    # from CLOUD_ALLOWED camera
+    hero_model: HeroModel | None = None  # world flavour for the lead's block rig
 
 class Threat(Strict):
     id: str = Id

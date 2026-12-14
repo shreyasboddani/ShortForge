@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Chainsaw Man manga, part one",
@@ -375,7 +375,15 @@
       "low",
       "shoulder",
       "follow"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "black",
+      "eyes": "gold",
+      "coat": "charcoal",
+      "trim": "white",
+      "accessory": "necktie"
+    }
   },
   "character_design": {
     "silhouettes": [

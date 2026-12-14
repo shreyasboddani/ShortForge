@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Spy x Family · www.viz.com",
@@ -373,7 +373,15 @@
       "insert",
       "two",
       "shoulder"
-    ]
+    ],
+    "hero_model": {
+      "hair": "bun",
+      "hair_color": "chestnut",
+      "eyes": "green",
+      "coat": "navy",
+      "trim": "gold",
+      "accessory": "necktie"
+    }
   },
   "character_design": {
     "silhouettes": [

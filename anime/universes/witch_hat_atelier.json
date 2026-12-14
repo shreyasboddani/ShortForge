@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Witch Hat Atelier manga, early volumes",
@@ -375,7 +375,15 @@
       "insert",
       "two",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "ponytail",
+      "hair_color": "chestnut",
+      "eyes": "blue",
+      "coat": "cream",
+      "trim": "wood",
+      "accessory": "witch_hat"
+    }
   },
   "character_design": {
     "silhouettes": [

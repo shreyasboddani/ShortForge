@@ -12,7 +12,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Inuyasha manga, complete run",
@@ -376,7 +376,15 @@
       "low",
       "two",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "ponytail",
+      "hair_color": "chestnut",
+      "eyes": "brown",
+      "coat": "purple",
+      "trim": "cream",
+      "accessory": "katana_hip"
+    }
   },
   "character_design": {
     "silhouettes": [

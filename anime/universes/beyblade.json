@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Beyblade · beyblade.com",
@@ -374,7 +374,15 @@
       "low",
       "insert",
       "overhead"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "teal",
+      "eyes": "gold",
+      "coat": "orange",
+      "trim": "ink",
+      "accessory": "goggles"
+    }
   },
   "character_design": {
     "silhouettes": [

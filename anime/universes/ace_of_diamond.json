@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Ace of Diamond · kodansha.us",
@@ -370,7 +370,15 @@
       "insert",
       "low",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "black",
+      "eyes": "brown",
+      "coat": "white",
+      "trim": "navy",
+      "accessory": "sports_cap"
+    }
   },
   "character_design": {
     "silhouettes": [

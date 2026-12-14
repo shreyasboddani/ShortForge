@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Slam Dunk · www.viz.com",
@@ -373,7 +373,15 @@
       "wide",
       "low",
       "insert"
-    ]
+    ],
+    "hero_model": {
+      "hair": "curls",
+      "hair_color": "chestnut",
+      "eyes": "brown",
+      "coat": "white",
+      "trim": "navy",
+      "accessory": "armband"
+    }
   },
   "character_design": {
     "silhouettes": [

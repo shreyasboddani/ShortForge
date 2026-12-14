@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Delicious in Dungeon · yenpress.com",
@@ -386,7 +386,15 @@
       "two",
       "insert",
       "wide"
-    ]
+    ],
+    "hero_model": {
+      "hair": "curls",
+      "hair_color": "orange",
+      "eyes": "green",
+      "coat": "wood",
+      "trim": "sand",
+      "accessory": "long_scarf"
+    }
   },
   "character_design": {
     "silhouettes": [

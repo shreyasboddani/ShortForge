@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "low",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Overlord light novel and anime, first volumes",
@@ -375,7 +375,15 @@
       "low",
       "wide",
       "two"
-    ]
+    ],
+    "hero_model": {
+      "hair": "long",
+      "hair_color": "ash",
+      "eyes": "red",
+      "coat": "purple",
+      "trim": "gold",
+      "accessory": "circlet"
+    }
   },
   "character_design": {
     "silhouettes": [

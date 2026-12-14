@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "Sailor Moon · www.viz.com",
@@ -386,7 +386,15 @@
       "low",
       "wide",
       "insert"
-    ]
+    ],
+    "hero_model": {
+      "hair": "long",
+      "hair_color": "chestnut",
+      "eyes": "blue",
+      "coat": "white",
+      "trim": "coral",
+      "accessory": "circlet"
+    }
   },
   "character_design": {
     "silhouettes": [

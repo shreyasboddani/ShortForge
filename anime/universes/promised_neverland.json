@@ -11,7 +11,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "title": "The Promised Neverland · www.viz.com",
@@ -372,7 +372,15 @@
       "insert",
       "wide",
       "overhead"
-    ]
+    ],
+    "hero_model": {
+      "hair": "curls",
+      "hair_color": "chestnut",
+      "eyes": "green",
+      "coat": "white",
+      "trim": "navy",
+      "accessory": "none"
+    }
   },
   "character_design": {
     "silhouettes": [

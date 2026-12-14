@@ -126,7 +126,8 @@ def snapshot(s,p):
     return dict(target_outfit=dress.target_outfit if dress else '',universe_id=p.id,profile_version=p.version,profile_sha=U.profile_sha(p),
                 story_shape=b.story_shape,axes=b.axes,wardrobe=b.hero.wardrobe,
                 colors=[c.color for c in p.power_system.categories],
-                cast_style=p.render_map.cast_style,power_style=p.render_map.power_style)
+                cast_style=p.render_map.cast_style,power_style=p.render_map.power_style,
+                hero_model=p.render_map.hero_model.model_dump() if p.render_map.hero_model else {})
 
 
 def validate_anime_package(pkg,profile,history,seconds=120):

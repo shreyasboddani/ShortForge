@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "kind": "official",
@@ -372,7 +372,15 @@
       "wide",
       "low",
       "insert"
-    ]
+    ],
+    "hero_model": {
+      "hair": "swept",
+      "hair_color": "blonde",
+      "eyes": "blue",
+      "coat": "white",
+      "trim": "blue",
+      "accessory": "headset"
+    }
   },
   "character_design": {
     "silhouettes": [

@@ -10,7 +10,7 @@
   "status": "draft",
   "confidence": "medium",
   "last_verified": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "title": "The Seven Deadly Sins · publisher or series page",
@@ -387,7 +387,15 @@
       "wide",
       "low",
       "insert"
-    ]
+    ],
+    "hero_model": {
+      "hair": "ponytail",
+      "hair_color": "brown",
+      "eyes": "green",
+      "coat": "slate",
+      "trim": "purple",
+      "accessory": "none"
+    }
   },
   "character_design": {
     "silhouettes": [
